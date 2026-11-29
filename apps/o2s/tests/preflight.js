@@ -217,6 +217,7 @@ const MARKERS = [
   ['<a class="qs-launch" href="/"',        1, 'Launcher button in the header (2026-11-27e, D-385)'],
   ['function ypInfo(',                     1, 'Your people as a compact grid (2026-11-27f, D-386)'],
   ['function tdNameLine(',                 1, 'Names on the lab and QA cards (2026-11-27g, D-387)'],
+  ['function smpLabSend(',                 1, 'Lab grade FOC samples (2026-11-27h, D-388)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

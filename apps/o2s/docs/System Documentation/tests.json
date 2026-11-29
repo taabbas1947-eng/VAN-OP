@@ -98,6 +98,18 @@
         "2026-11-27g: the name line run in a sandbox: Review drafted by; Approve drafted by and reviewed by; 2 analysts both named; batch with no lots; UNFIT job and empty names give no line; escaped; Pack QC latest waiting entry with +N more, inspected, other PO, held and old entries left out; wiring display only; Guide, build, changelog and D-387",
         "D-387",
         "23 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "foc1127h.test.js",
+        "2026-11-27h: lab grade samples in a sandbox: type required; grams and ml; the Plant Manager's grant job (not the COO's); only the Plant Manager or COO grants; refusing needs a reason; the QCM's send job and its required fields; no DC, gate pass, issue or QA; no 'did it arrive'; feedback after 30 days; refused and cancel paths; commercial unchanged; the QCM may open a sample; alerts; Guide, build, changelog and D-388",
+        "D-388",
+        "47 passed, 0 failed (29 Nov 2026)"
+       ],
+       [
+        "voidcause1127i.test.js",
+        "2026-11-27i: lineCause names voided runs (count, kg, latest date, who) from packingLog (not the load repair's duplicates), only when they cover the whole gap, other POs left out; the old text stays with no voided run; nothing saved; build, changelog, D-389",
+        "D-389",
+        "9 passed, 0 failed (29 Nov 2026)"
        ]
       ]
      }

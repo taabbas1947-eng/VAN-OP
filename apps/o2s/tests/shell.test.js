@@ -518,7 +518,7 @@ ok('a browser that remembered All actions or the Dashboard lands on Today', /if\
 /* 24o: the sign-offs are jobs on the Guide */
 {
   const f = new Function('actionItems', 'TD_RIGHT', 'mayRole', H.grabTopVar('TD_SIGN_JOBS', '{') + '\n' + grab('tdRoleJobs') + '\nreturn tdRoleJobs;')(() => [], {}, () => false);   /* 07h: the sign-offs table is top level */
-  ok('a QCM with nothing waiting still has Approve; an AQCM Review; a QA officer Pack QC and Inspect', JSON.stringify(f('QCM')) === '["Approve"]' && JSON.stringify(f('AQCM')) === '["Review"]' && JSON.stringify(f('QA Inspector')) === '["Pack QC","Inspect","Check sample"]' && JSON.stringify(f('Warehouse')) === '["Review truck","Issue sample","Sample gate pass"]');
+  ok('a QCM with nothing waiting still has Approve; an AQCM Review; a QA officer Pack QC and Inspect', JSON.stringify(f('QCM')) === '["Approve","Send lab sample"]' /* 2026-11-27h: the QCM sends lab grade samples */ && JSON.stringify(f('AQCM')) === '["Review"]' && JSON.stringify(f('QA Inspector')) === '["Pack QC","Inspect","Check sample"]' && JSON.stringify(f('Warehouse')) === '["Review truck","Issue sample","Sample gate pass"]');
   ok('BUILD_ID is 2026-09-24o or later', /var BUILD_ID='2026-(09-(24[o-z]|2[5-9][a-z]|3[0-1][a-z])|1[0-2]-[0-3][0-9][a-z])'/.test(html));
 }
 /* 24p: a person changes their own password from the name menu (PLATFORM: POST /api/me/password) */

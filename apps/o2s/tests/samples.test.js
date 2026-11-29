@@ -1,6 +1,7 @@
 /* 25o — free samples (FOC), their own path. Run: node samples.test.js */
 const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, report, grab, html } = H;
-const FN = ['smpList','smpById','smpKg','smpNextNo','smpStamp','smpMine','smpOwner','smpSince','smpFeedbackDue','smpLog','smpUnit','smpProducts','smpPeople','smpJobs','smpSubmit','smpDecide','smpIssue','smpCheck','smpDispatch','smpArrived','smpFeedback','smpCancel','smpCoaOf','nextGatePassNo','smpMaxNos','acStageOf','smpSentDate','smpReviewLapsed','smpReview','smpRelease','smpExpOf','smpLotsFor'];
+/* 2026-11-27h: every sample now has a type; these forms are commercial (kind: 'comm'), the path this test pins. */
+const FN = ['smpStatusTxt','smpLabUnit','smpLineTxt','smpQtyTxt','smpLabMayGrant','smpLabMaySend','smpLabSend','smpList','smpById','smpKg','smpNextNo','smpStamp','smpMine','smpOwner','smpSince','smpFeedbackDue','smpLog','smpUnit','smpProducts','smpPeople','smpJobs','smpSubmit','smpDecide','smpIssue','smpCheck','smpDispatch','smpArrived','smpFeedback','smpCancel','smpCoaOf','nextGatePassNo','smpMaxNos','acStageOf','smpSentDate','smpReviewLapsed','smpReview','smpRelease','smpExpOf','smpLotsFor'];
 function mk(role, user) {
   const b = { console, toasts: [], state: { role, currentUser: { name: user, username: user }, samples: [], shipments: [{ gatePass: 'GP-0007' }], orders: [{ po: 'P', lines: [{ id: 'L', ordered: 10 }] }], actionLog: [],
       packingLog: [{ id: 'K1', brand: 'Max Potash', kg: 500, baseBatchId: 'B1', brandBatchNo: 'MP-11', mfgDate: '2026-08-01', expDate: '2028-08-01', po: 'P' }],
@@ -12,18 +13,18 @@ function mk(role, user) {
     toast(m) { b.toasts.push(m); }, denyRight: c => 'no ' + c, confirm: () => true };
   b.may = c => ({ 'sample.request': ['KAM', 'Finance', 'Finance Desk Officer', 'CFO', 'COO'], 'sample.approve': ['COO'], 'sample.issue': ['Warehouse', 'Supply Chain Officer', 'COO'], 'sample.check': ['QA Inspector', 'COO'] }[c] || []).indexOf(b.state.role) > -1;
   b._uRole = () => ({ by: b.state.currentUser.name, user: b.state.currentUser.username, role: b.state.role });
-  vm.createContext(b); vm.runInContext("var SMP_QA=['a','b','c','d','e']; var SMP_FEEDBACK_DAYS=14; var smpForm=null, smpAct=null;\n" + FN.map(grab).join('\n'), b); return b; }
+  vm.createContext(b); vm.runInContext("var SMP_QA=['a','b','c','d','e']; var SMP_LAB_HOW=['Courier','By hand']; var SMP_STATUS={}; var SMP_FEEDBACK_DAYS=14; var smpForm=null, smpAct=null;\n" + FN.map(grab).join('\n'), b); return b; }
 (async () => {
 const b = mk('KAM', 'irfan'); const S = b.state;
 const as = (role, user) => { S.role = role; S.currentUser = { name: user, username: user }; };
-b.smpForm = { client: 'SYNGENTA', purpose: 'Product trial', why: 'trial on 5 acres', lines: [{ brand: 'Max Potash', pack: '25', packs: '2' }], neededBy: '2026-10-01', how: 'Courier' };
+b.smpForm = { kind: 'comm', client: 'SYNGENTA', purpose: 'Product trial', why: 'trial on 5 acres', lines: [{ brand: 'Max Potash', pack: '25', packs: '2' }], neededBy: '2026-10-01', how: 'Courier' };
 vm.runInContext('smpForm=this.smpForm', b); b.smpSubmit();
 eq('a KAM asks for himself', S.samples.length, 1); const x = S.samples[0];
 eq('...the kg is packs × pack', x.lines[0].kg, 50); eq('...it waits on the COO', x.status, 'requested'); eq('...numbered', x.no, 'SMP-0001');
 eq('the COO has the job', JSON.stringify(b.smpJobs().map(j => [j.role, j.label])), '[["COO","Approve sample"]]');
-as('Finance', 'ismaeel'); vm.runInContext("smpForm={reqUser:'mali',client:'__new',prospect:'Green Farms',city:'Multan',purpose:'Other',why:'new grower, first contact',lines:[{brand:'Cal-Mag V',pack:'1',packs:'3'}],neededBy:'2026-10-02',how:'Courier'}", b); b.smpSubmit();
+as('Finance', 'ismaeel'); vm.runInContext("smpForm={kind:'comm',reqUser:'mali',client:'__new',prospect:'Green Farms',city:'Multan',purpose:'Other',why:'new grower, first contact',lines:[{brand:'Cal-Mag V',pack:'1',packs:'3'}],neededBy:'2026-10-02',how:'Courier'}", b); b.smpSubmit();
 const y = S.samples[0]; ok('Finance asks on behalf of Muhammad Ali, both kept', y.requester.name === 'Muhammad Ali' && y.onBehalf && y.entered.by === 'ismaeel' && y.prospect && y.lines[0].unit === 'L');
-vm.runInContext("smpForm={client:'X',purpose:'Other',why:'short',lines:[{brand:'Max Potash',pack:'25',packs:'1'}],neededBy:'2026-10-02',how:'Courier',reqUser:'mali'}", b); b.smpSubmit(); eq('a request needs a real why', S.samples.length, 2);
+vm.runInContext("smpForm={kind:'comm',client:'X',purpose:'Other',why:'short',lines:[{brand:'Max Potash',pack:'25',packs:'1'}],neededBy:'2026-10-02',how:'Courier',reqUser:'mali'}", b); b.smpSubmit(); eq('a request needs a real why', S.samples.length, 2);
 as('Warehouse', 'shoaib'); vm.runInContext(`smpAct={id:'${x.id}',lots:[{lot:'B1',kg:'50'}],marks:[],note:''}`, b); b.smpIssue(); eq('nothing is issued before the COO approves', x.status, 'requested');
 as('KAM', 'irfan'); vm.runInContext(`smpAct={id:'${x.id}',note:''}`, b); b.smpDecide(true); eq('a KAM cannot approve', x.status, 'requested');
 as('COO', 'tahir'); vm.runInContext(`smpAct={id:'${y.id}',note:''}`, b); b.smpDecide(false); eq('not approving needs a reason', y.status, 'requested');
@@ -61,7 +62,7 @@ ok('the chain is on Today and the Guide', /smpJobs\(\)/.test(grab('actionItems')
 ok('the four rights exist, the approval is the COO’s alone', /code:'sample\.approve'[\s\S]{0,200}legacy:\{kind:'hard', roles:\[\]\}/.test(html));
 ok('Samples (28b) is no longer a header word; only the people in the chain are offered it, on Today and in Back Office', !/label:'FOC samples'/.test(html) && /smpListOK\(\)/.test(grab('tdStarts')) && /smpListOK\(\)/.test(grab('boDesks')));
 ok('sample jobs are never counted as Production', b.acStageOf('Issue sample') === 'FOC samples' && b.acStageOf('Sample feedback') === 'FOC samples');
-{ const c = mk('COO', 'tahir'); const T = c.state; vm.runInContext("smpForm={reqUser:'__other',reqOther:'Tahir Abbas',client:'SYN',purpose:'Other',why:'client visit, handed over',lines:[{brand:'Max Potash',pack:'25',packs:'1'}],neededBy:'2026-10-02',how:'Our staff carries it'}", c); c.smpSubmit();
+{ const c = mk('COO', 'tahir'); const T = c.state; vm.runInContext("smpForm={kind:'comm',reqUser:'__other',reqOther:'Tahir Abbas',client:'SYN',purpose:'Other',why:'client visit, handed over',lines:[{brand:'Max Potash',pack:'25',packs:'1'}],neededBy:'2026-10-02',how:'Our staff carries it'}", c); c.smpSubmit();
   const z = T.samples[0]; vm.runInContext(`smpAct={id:'${z.id}',note:''}`, c); c.smpDecide(true); eq('the COO approving what he entered himself must write a note', z.status, 'requested');
   vm.runInContext(`smpAct={id:'${z.id}',note:'visit to Syngenta'}`, c); c.smpDecide(true); ok('...then it goes, marked as his own', z.status === 'approved' && z.approval.self === true);
   T.role = 'Warehouse'; vm.runInContext(`smpAct={id:'${z.id}',lots:[{lot:'B2',kg:'25'}]}`, c); c.smpIssue(); eq('a batch of another product is refused', z.status, 'approved');

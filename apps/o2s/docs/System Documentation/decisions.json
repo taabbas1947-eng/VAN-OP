@@ -21534,6 +21534,54 @@
      "p": "Display only: who gets the job, who may sign, the check that nobody reviews their own draft, the days, the colours and saved data do not change. Names are escaped. Test: names1127g.test.js."
     }
    ]
+  },
+  {
+   "id": "D-388",
+   "title": "FOC samples: commercial or lab grade (2026-11-27h)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-005"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 27 Nov 2026: 'FOC should be defined at 2 levels: commercial sample or lab grade sample. Commercial takes the existing path; lab scale goes to the Plant Manager as a notification and a job to the QCM, and he needs to close it.' Also: 'make sure the notice on Today has an end-completed path'.",
+    "Tahir, 27 Nov 2026, panel answers: the Plant Manager grants; the QCM records what was sent with no gate pass; after close only the 30-day feedback; the Plant Manager gets a Today card and a phone alert; no stock change; grams or ml; the same people may ask",
+    "Design page O2S FOC samples: commercial and lab grade, approved by Tahir 27 Nov 2026 ('Yes, build it')",
+    "o2s.html smpSubmit, smpRenderForm, smpJobs, smpRenderOpen, smpDecide, smpLabSend, smpFeedbackDue, smpSentDate, screenSamples, TD_LABEL, TD_SIGN_JOBS, acStageOf, guideRules R-005, guideMyJob; notify-routes.js JOB_ROLES"
+   ],
+   "blocks": [
+    {
+     "p": "Every new sample is asked as a Commercial sample or a Lab grade sample (x.lab). Older samples read as commercial. Commercial keeps its path unchanged. Lab grade: quantity in g (solid) or ml (liquid), kg = qty / 1000 for the year totals. The Plant Manager grants or refuses (job Grant lab sample, alert to the Plant Manager); either tap closes the card, so the notice always ends. Granted: job Send lab sample to the QCM (alert); the QCM records batch and quantity per product, date, Courier or By hand, who carried it and a note; saving sets status sent and closes it. After 30 days the asker gets Sample feedback. No warehouse issue, QA check, DC, gate pass, review, release, 'did it arrive' step or stock change."
+    },
+    {
+     "p": "Claude's choice, stated to Tahir on 27 Nov 2026 and open to his ruling: the COO can also grant and send a lab grade sample (cover, as on other Plant Manager jobs), so a lab grade grant reaches the COO when the Plant Manager is away. The QCM was added to the people who may open a sample (smpMayView). Test: foc1127h.test.js; samples.test.js, shell.test.js and fixesC.test.js updated."
+    },
+    {
+     "p": "Independent review, 29 Nov 2026: nothing blocking; commercial path unchanged; every lab status has one next owner and every job closes by a tap. Fixes applied: the person covering the QCM on leave (labCovers) may send a lab sample; the status filter reads Waiting for a grant (COO or Plant Manager). Noted, not changed: adding the QCM to smpMayView also lets him see sample DC rows in Documents (read only)."
+    }
+   ]
+  },
+  {
+   "id": "D-389",
+   "title": "A line whose packing runs were voided says so (2026-11-27i)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Abdul Majid, 29 Nov 2026 (via Tahir, screenshot of PO 23214 Max Sulfur): after the packing entries were voided, the PO shows 420 packed with no packing record",
+    "Tahir, 29 Nov 2026, panel: Majid uses Bring packed back to its records; the message is corrected; voiding still does not change the line by itself",
+    "o2s.html lineCause, dfSubmitVoid (comment: voiding deliberately does not touch the order line, RUD26824)"
+   ],
+   "blocks": [
+    {
+     "p": "Voiding a packing run in Correct a record does not lower the line's packed number (by design, so a line is never adjusted twice). The line screen's 'What the records show' now finds voided runs on that line (packingLog entries marked void) and says how many, how much, the latest date and by whom, and points to Bring packed back to its records. Before, it said no record shows how and blamed imported orders. Display only. Test: voidcause1127i.test.js."
+    },
+    {
+     "p": "Independent review, 29 Nov 2026: nothing blocking. Fixes applied: voidedRows is left out (it holds duplicates the load repair removed, by System, not runs someone voided); the message shows only when the voided kg covers the whole gap (lineFacts gap), otherwise the later causes are still looked for. Noted, not changed: the older split and phantom causes are escaped twice."
+    }
+   ]
   }
  ]
 }

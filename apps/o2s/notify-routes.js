@@ -35,6 +35,7 @@ const JOB_ROLES = {
   /* 17c provisional release */ 'Release provisionally': ['AQCM', 'QCM'], 'Provisional lot UNFIT': ['Plant Manager'], 'Provisional lot referred': ['COO'],
   'Approve sample': null, 'Issue sample': null, 'Check sample': null, 'Sample gate pass': null, 'Review sample': null,
   'Release sample': null, 'Sample arrived': null, 'Sample feedback': null, 'Sample not approved': null,
+  'Grant lab sample': ['Plant Manager'], 'Send lab sample': ['QCM'],   /* 2026-11-27h: lab grade FOC samples (Tahir 27 Nov) */
   /* 16e complaints (Tahir 16 Oct: no alerts for his own complaint jobs). His jobs are listed with the Plant Manager only,
      so they alert the Plant Manager while Tahir is marked away (the job then carries the Plant Manager in alsoRoles) and never Tahir. */
   'Route complaint': ['Plant Manager'], 'Review complaint': ['Plant Manager'], 'Independent findings': ['Plant Manager'],
@@ -113,7 +114,7 @@ function alertText(data, j, fromName) {
   if (ref.b) { const b = ((data && data.batches) || []).find(x => x && x.id === ref.b); if (b) { batchNo = b.batchNo || ''; product = product || b.brand || b.base || ''; po = po || (b.kind === 'po' ? (b.po || '') : ''); } }
   if (ref.lot) { const p = ((data && data.packingLog) || []).find(x => x && x.id === ref.lot); if (p) { product = product || p.brand || ''; po = po || p.po || ''; batchNo = batchNo || p.brandBatchNo || ''; } }
   if (ref.d) { const s = ((data && data.shipments) || []).find(x => x && (x.dispId === ref.d || x.id === ref.d)); if (s) { product = product || s.brand || ''; po = po || s.po || ''; } }
-  if (ref.s) { const sm = ((data && data.samples) || []).find(x => x && x.id === ref.s); if (sm) product = product || sm.product || sm.brand || ''; }
+  if (ref.s) { const sm = ((data && data.samples) || []).find(x => x && x.id === ref.s); if (sm) product = product || sm.product || sm.brand || (((sm.lines || [])[0] || {}).brand || ''); }
   let cmpNo = '';
   if (ref.cm) { const c = ((data && data.complaints) || []).find(x => x && x.id === ref.cm); if (c) { cmpNo = c.no || ''; product = product || (((c.items || [])[0] || {}).brand || ''); po = po || c.po || ''; } }   /* 16e: the complaint number, never the customer */
   if (cmpNo) parts.push(clip(cmpNo, 20));

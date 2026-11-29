@@ -1766,7 +1766,7 @@
   {
    "id": "PF-17",
    "title": "FOC samples",
-   "owner": "COO (grants every sample)",
+   "owner": "COO grants every commercial sample; the Plant Manager grants a lab grade sample (2026-11-27h)",
    "rules": [
     "R-005",
     "R-003",
@@ -1790,7 +1790,9 @@
     "SCREENS samples owners COO, KAM, Finance, CFO",
     "fn guideRules (FOC samples)",
     "tests/samples.test.js",
-    "tests/samplesdocs.test.js"
+    "tests/samplesdocs.test.js",
+    "fn smpLabSend, smpLabMayGrant, smpLabMaySend, smpStatusTxt (2026-11-27h)",
+    "tests/foc1127h.test.js"
    ],
    "blocks": [
     {
@@ -1857,6 +1859,43 @@
      }
     },
     {
+     "p": "Lab grade sample (2026-11-27h, D-388, Tahir 27 Nov 2026). Every sample is asked as Commercial (the path above, unchanged) or Lab grade. The lanes below are the lab grade path."
+    },
+    {
+     "lanes": {
+      "roles": [
+       "KAM",
+       "Plant Manager",
+       "QCM"
+      ],
+      "steps": [
+       {
+        "role": "KAM",
+        "text": "Ask, type Lab grade: the same form, products in grams (solid) or ml (liquid).",
+        "kind": "start",
+        "rule": "R-005"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Grant lab sample job, with a phone alert. Grant? yes: to the QCM; no: write why, the asker gets Sample not approved. Either tap closes the card. The COO can also grant (cover).",
+        "kind": "decision",
+        "rule": "R-005"
+       },
+       {
+        "role": "QCM",
+        "text": "Send lab sample job, with a phone alert: batch and quantity sent for each product, date, how it went (Courier or By hand), who carried it, note. Saving closes the job. No DC, gate pass, QA check, review, release or stock change.",
+        "kind": "task",
+        "rule": "R-005"
+       },
+       {
+        "role": "KAM",
+        "text": "30 days after the QCM's date: Sample feedback, what the client said. No 'did it arrive' step.",
+        "kind": "end"
+       }
+      ]
+     }
+    },
+    {
      "states": {
       "name": "FOC sample",
       "rows": [
@@ -1897,6 +1936,21 @@
        ],
        [
         "requested or approved",
+        "asker or COO cancels",
+        "cancelled"
+       ],
+       [
+        "requested (lab grade)",
+        "Plant Manager (or COO) grants / refuses",
+        "granted / rejected"
+       ],
+       [
+        "granted",
+        "QCM records what he sent",
+        "sent"
+       ],
+       [
+        "granted",
         "asker or COO cancels",
         "cancelled"
        ]

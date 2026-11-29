@@ -844,7 +844,7 @@
       "rows": [
        [
         "requested",
-        "Asked; waits for the COO."
+        "Asked; waits for the COO (commercial) or the Plant Manager (lab grade)."
        ],
        [
         "approved",
@@ -852,7 +852,7 @@
        ],
        [
         "rejected",
-        "Not approved by the COO, with the reason."
+        "Not approved by the COO, or for a lab grade sample by the Plant Manager, with the reason."
        ],
        [
         "issued",
@@ -879,8 +879,16 @@
         "The person who asked confirmed it arrived."
        ],
        [
+        "granted",
+        "Lab grade: granted by the Plant Manager (or the COO); waits for the QCM to send it."
+       ],
+       [
+        "sent",
+        "Lab grade: the QCM recorded what he sent; the job is closed. Feedback is asked 30 days later."
+       ],
+       [
         "cancelled",
-        "Cancelled before it was issued."
+        "Cancelled before it was issued (commercial) or sent (lab grade)."
        ]
       ]
      }
@@ -907,6 +915,14 @@
        [
         "issue.lines[].source",
         "pool (from the sampling pool) or other."
+       ],
+       [
+        "labSend.how",
+        "Courier or By hand (SMP_LAB_HOW)."
+       ],
+       [
+        "lines[].unit (lab grade)",
+        "g for a solid, ml for a liquid (smpLabUnit, from the product's form)."
        ]
       ]
      }

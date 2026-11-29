@@ -2881,7 +2881,7 @@
    ],
    "status": "confirmed",
    "src": [
-    "o2s.html fn smpSubmit, smpDecide, smpIssue, smpCheck, smpDispatch, smpReview, smpRelease, smpArrived, smpFeedback, smpCancel, smpLog, smpStamp, smpNextNo"
+    "o2s.html fn smpSubmit, smpDecide, smpIssue, smpCheck, smpDispatch, smpReview, smpRelease, smpArrived, smpFeedback, smpCancel, smpLog, smpStamp, smpNextNo, smpLabSend"
    ],
    "id": "SC-16",
    "title": "samples: FOC samples",
@@ -2912,6 +2912,14 @@
         "requested",
         "Stage (DD-09).",
         "every smp function"
+       ],
+       [
+        "lab",
+        "yes/no",
+        "no",
+        "false (every sample before 2026-11-27h)",
+        "Lab grade sample (D-388). False or missing: commercial.",
+        "smpSubmit"
        ],
        [
         "requester, entered, onBehalf",
@@ -2947,7 +2955,7 @@
        ],
        [
         "lines[]",
-        "list {brand, base, pack, packs, kg, unit}",
+        "list {brand, base, pack, packs, kg, unit}; lab grade: {brand, base, lab, qty, unit g or ml, kg = qty / 1000}",
         "yes",
         "",
         "Products asked.",
@@ -2958,7 +2966,7 @@
         "stamp + {yes, note, self}",
         "no",
         "",
-        "COO decision.",
+        "COO decision; for a lab grade sample the Plant Manager's (or the COO's) grant.",
         "smpDecide"
        ],
        [
@@ -3000,6 +3008,14 @@
         "",
         "Arrived.",
         "smpArrived"
+       ],
+       [
+        "labSend",
+        "stamp + {date, how Courier or By hand, carrier, tracking, note, lines[{brand, batch, qty, unit}]}",
+        "no",
+        "",
+        "What the QCM sent; saving it closes a lab grade sample (status sent).",
+        "smpLabSend"
        ],
        [
         "feedback[]",

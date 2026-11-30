@@ -84,8 +84,10 @@ for (const [r, w] of [['AQCM', true], ['QCM', true], ['Lab Rep', false], ['Plant
   eq('4c packable', s.batchPackableKg(b), 2000);
   ok('4d a batch with only a provisional lot is lab-cleared', s.batchLabApproved({ lots: [b.lots[0]] }));
   ok('4e batchHasProv', s.batchHasProv(b));
-  eq('4f cleared from the release day', s._plFirstOk({ lots: [b.lots[0]] }), TODAY);
-  eq('4g the Pack job counts from it', s.packJobSince({ lots: [b.lots[0]] }), TODAY);
+  /* 2026-11-30: the release is stamped with the real time (prov.at), so the day to expect is the release's own day, not the test's fixed TODAY (failed every day after 17 Oct) */
+  const relDay = String(b.lots[0].prov.at).slice(0, 10);
+  eq('4f cleared from the release day', s._plFirstOk({ lots: [b.lots[0]] }), relDay);
+  eq('4g the Pack job counts from it', s.packJobSince({ lots: [b.lots[0]] }), relDay);
   const ob = { kind: 'po', po: 'P1', lineId: 'LN', lots: [b.lots[0]] }; s.state.batches.push(ob);
   eq('4h PO line approved Kg counts it', s.lineApprovedProducedKg({ po: 'P1' }, { id: 'LN' }), 1000);
   b.lots[0].coa.status = 'approved'; b.lots[0].coa.certifiedKg = 1000;

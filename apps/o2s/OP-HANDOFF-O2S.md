@@ -8097,3 +8097,14 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
 - Pushed: NO. Independent review of 30l requested.
 - NEXT after this: Majid's answer on VU26196; the 3 known test faults (audit17c dates, truckback17a crash, labcover Sunday); then, if Tahir asks, the small old faults (apostrophe onclick, dead CSS, header keyboard).
 - Independent review of 30l: nothing blocking; no truck stranded; COO refused too (fits the ruling). Fix applied: the time check moved after the sent-back check. whbar1130l 20 passed; 154 files, only audit17c and truckback17a fail (known); preflight ok. READY TO PUSH (not pushed).
+- 30 Nov 2026, 22:51: Tahir pushed 30l (commit d4a57b2, 6 files, all under apps/o2s). Live: BUILD_ID 2026-11-30l, byte for byte the same as apps/o2s/o2s.html; app loads (rev 22279, 106 orders). In memory, nothing saved: warehouse header "Today | Trucks | Reports | Morning view | Plant | Guide", COO header unchanged; DC 5305 still V-Zinc 80 + V-Ammonium Phosphate 200, Fahad's line 200/200/200. The "What's changed" window shows the 30l entry. NEXT: Majid's answer on VU26196; the 3 known test faults.
+
+## 30 Nov 2026 (29) - the 3 known test faults fixed (tests only, no app change); READY TO PUSH (not pushed) · MODULE: O2S
+
+- Tahir asked (30 Nov): fix the 3 known test faults. All 3 were the tests, not O2S: each mixed a fixed test day with a time O2S stamps from the real clock.
+- audit17c (4f, 4g): the provisional release is stamped with the real time (prov.at); the test expected its fixed day 2026-10-17. Now expects the release's own day.
+- truckback17a (crash at line 60): cbApprove stamps the real time; the test's day is 17 Oct, so the 2-day QA carry window looked past and cbCarryQA returned nothing. The test now pins the approval to 17 Oct 07:30.
+- labcover (failed every Sunday): its weekday afternoon cases used the real date; on a Sunday the rule correctly makes no job. Those cases now count as a weekday while keeping the real date; the Sunday case is unchanged. Proved on a clock moved to Sunday 6 Dec 15:00 ($HOME/work/sunday.js): fixed file 69 passed; the old file fails the same 4 checks as on 29 Nov.
+- Tests: 154 files; all pass except dcreject28a's speed check ("under 2 seconds": 2,080 ms) when 6 files run at once; alone it passes 3 times out of 3. Not changed (not asked).
+- A temporary copy of the old labcover test was made in tests/ by mistake and removed (Tahir's computer asked for the delete permission; nothing else deleted).
+- Files: tests/audit17c.test.js, tests/truckback17a.test.js, tests/labcover.test.js, this handoff. o2s.html and the System Documentation unchanged (tests.json already records these 3 as passing: 109, 38, 69).

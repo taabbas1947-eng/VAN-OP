@@ -38,6 +38,8 @@ ok('the Plant Manager decides; Supply Chain does not', box('Plant Manager', 'fah
   eq('asking changes nothing on the line', st.orders[0].lines[0].dispatched, 19120);
   const p = box('Plant Manager', 'fahim', st);
   vm.runInContext("cbForm={dispId:'DB', no:''}; cbApprove();", p);
+  /* 2026-11-30: cbApprove stamps the real time; the test's day is 17 Oct (TODAY), so the 2-day carry window is measured from that day (it failed every day after 19 Oct) */
+  st.shipments.forEach(x => { if (x && x.cameBack && x.cameBack.approved) x.cameBack.approved.at = '2026-10-17T07:30:00.000Z'; });
   const l = st.orders[0].lines[0], b = st.shipments[1];
   eq('approved: shipped off the line', l.dispatched, 6000);
   eq('approved: delivered off the line', l.delivered, 6000);

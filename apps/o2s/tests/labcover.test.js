@@ -78,6 +78,7 @@ function withCert(c, status, extra) {
       reviewer: { name: '', date: '' }, approver: { name: '', date: '' } }, extra || {}) };
   run(c, 'state.batches.push(__b);');
 }
+/* 2026-11-30: the weekday cases below keep the real date but never fall on a Sunday (they failed every Sunday); the Sunday case sets its own Sunday. */
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const day = n => { const d = new Date(today()); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -272,18 +273,18 @@ const pm = c => run(c, 'actionItems()').filter(it => it.label === 'Name a cover'
   withCert(c, 'reviewed', { reviewer: { name: 'Masab Khan', user: 'masab', role: 'AQCM', date: 'x' } });
   run(c, 'state.batches=state.batches.filter(function(b){return b.id==="B-COV";});');  /* only this certificate, so the counts are this test's */
   run(c, `state.batches.find(function(b){return b.id==="B-COV";}).closedDate="${old}"; state.actionLog=[];`);
-  run(c, 'labNow=function(){ var d=new Date(); d.setHours(14,0,0,0); return d; }');
+  run(c, 'labNow=function(){ var d=new Date(); d.setHours(14,0,0,0); if(d.getDay()===0) d.getDay=function(){ return 1; }; return d; }');
   let it = pm(c);
   eq('a certificate 2 days waiting for Himayat, who has done nothing today: 1 job', it.length, 1);
   ok('...saying so', it[0] && /Himayat Hussain/.test(it[0].what) && /nothing in O2S today/.test(it[0].what), it[0] && it[0].what);
   ok('...and it opens the cover screen for the QCM signature', it[0] && /openLabCover\('','QCM'\)/.test(it[0].act));
   run(c, 'state.actionLog.unshift({t:new Date().toISOString(),by:"Himayat Hussain",role:"QCM",what:"Signed in"});');
   eq('once he has done anything today, no job', pm(c).length, 0);
-  run(c, 'state.actionLog=[]; labNow=function(){ var d=new Date(); d.setHours(9,0,0,0); return d; }');
+  run(c, 'state.actionLog=[]; labNow=function(){ var d=new Date(); d.setHours(9,0,0,0); if(d.getDay()===0) d.getDay=function(){ return 1; }; return d; }');
   eq('not before midday: nobody is late at 9 in the morning', pm(c).length, 0);
   run(c, 'labNow=function(){ var d=new Date(); d.setHours(14,0,0,0); while(d.getDay()!==0) d.setDate(d.getDate()+1); return d; }');
   eq('not on a Sunday', pm(c).length, 0);
-  run(c, 'labNow=function(){ var d=new Date(); d.setHours(14,0,0,0); return d; }');
+  run(c, 'labNow=function(){ var d=new Date(); d.setHours(14,0,0,0); if(d.getDay()===0) d.getDay=function(){ return 1; }; return d; }');
   run(c, `(function(b){ b.closedDate="${today()}"; (b.lots&&b.lots.length?b.lots:[b]).forEach(function(u){ if(u.coa){ u.coa.reviewer=Object.assign({},u.coa.reviewer||{},{date:"${today()} 10:00"}); } }); })(state.batches.find(function(b){return b.id==="B-COV";}));`);
   eq('a certificate waiting less than a day (reviewed today; 30b: Approve counts from the reviewer date): no job', pm(c).length, 0);
   run(c, `(function(b){ (b.lots&&b.lots.length?b.lots:[b]).forEach(function(u){ if(u.coa){ u.coa.reviewer.date="${old} 10:00"; } }); })(state.batches.find(function(b){return b.id==="B-COV";}));`);

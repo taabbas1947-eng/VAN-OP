@@ -21582,6 +21582,34 @@
      "p": "Independent review, 29 Nov 2026: nothing blocking. Fixes applied: voidedRows is left out (it holds duplicates the load repair removed, by System, not runs someone voided); the message shows only when the voided kg covers the whole gap (lineFacts gap), otherwise the later causes are still looked for. Noted, not changed: the older split and phantom causes are escaped twice."
     }
    ]
+  },
+  {
+   "id": "D-390",
+   "title": "DC 5305: 200 Kg V-Ammonium Phosphate to Fahad Basraa, a one-off COO correction (2026-11-29j)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-007",
+    "R-008",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Shoaib Sabir, email of 27 Nov 2026 to Tahir (cc Fahim Asghar, Saad Jamal): transfer V-Ammonium Phosphate 20 x 10 = 200 Kg from COBO-2608-4613 to SO SAL-ORD-2026-00352; dispatched 18 Nov; ERP MAT-DN-2026-00830; DC 5305 attached",
+    "Tahir, 29 Nov 2026, panel: a one-off COO correction moves the 200 Kg record to Fahad Basraa's order and adds it to the existing DC 5305; no new DC; batch, COA and QA go with it; R-007 unchanged; COBO-2608-4613 stays open",
+    "Live snapshot of 29 Nov 2026 (COO download): PK2284-zvks AP26012 300 Kg QA passed 26 Aug, printed Rs 8,900; FRM-2611-2894 line O97_6483-auqxL1 200 Kg closed short 24 Nov as Supply From OUT SIDE STOCK (Saad, approved Fahim); DC 5305 row SHmwm46y7o4vxmfz V-Zinc 80 Kg delivered 19 Nov",
+    "o2s.html fixDC5305V1, called in ensureState after restoreDC5264V1"
+   ],
+   "blocks": [
+    {
+     "p": "fixDC5305V1 runs on every load and acts only while every record is exactly as in the 29 Nov snapshot. It moves 200 Kg as pmvApply does (new run PKfix5305-0 on Fahad Basraa's line with movedFrom; PK2284-zvks 300 to 100 Kg with movedOut), sets the COBO line to 100 packed and produced, sets Fahad Basraa's line to 200 packed, produced, dispatched and delivered, reopens its 24 Nov close short with the true reason, adds row SHfix5305L1 to DC 5305 (same truck, born delivered 19 Nov, dcRevised), and writes poMoves FIX5305, correction CRfix5305, audit AUfix5305 and action log ALfix5305. Fixed ids: applied once, a second load does nothing; no done flag (as restoreDC5264V1), so a save clash cannot lose it."
+    },
+    {
+     "p": "Checked: the full load sequence (ensureState) run twice on the full 29 Nov snapshot in a test page gave the same result both times; neither line shows What is wrong; no new Today job on Fahad Basraa's PO. Not confirmed: the price on the bags after Shoaib's repack (the moved run keeps Rs 8,900 from the original bags, with a note). Test: fix5305j.test.js."
+    },
+    {
+     "p": "Independent data-safety review, 30 Nov 2026: nothing blocking; guards all run before the first write; fixed ids and the second load prove it applies once; merge clashes roll it back whole and the next load puts it back. Fix applied: if a clash kept only the new DC row or only the moved run, the next load makes the rest and replaces the kept record (not doubled). Render check on the corrected snapshot: Stock moved between POs, the corrections register and the printed DC 5305 (V-Ammonium Phosphate 200 Kg AP26012 + V-Zinc 80 Kg, revised) show it with no blank values."
+    }
+   ]
   }
  ]
 }

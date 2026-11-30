@@ -8065,3 +8065,15 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
 - Shoaib (email 27 Nov): Tahir ruled 29 Nov: a one-off COO correction moves the 200 kg V-Ammonium Phosphate record from COBO-2608-4613 to Fahad Basraa's order and adds it to the existing DC 5305 (18 Nov, GP-0227); no new DC; batch, COA and QA go with it; R-007 unchanged. COBO-2608-4613 stays open (Supply Chain decides it through the normal close-short request).
 - Blocked: the correction needs the live record ids. data/state.json on this computer is from 11 Nov and has no orders. Asked Tahir for a live snapshot (Back Office, COO: Download a snapshot).
 - NEXT: with the snapshot, write the guarded one-off correction (as the 27 Oct ruling fix), test, review. Then phase E item 3.
+- 29 Nov 2026: Tahir pushed 27h and 27i (commit fcb63f0, 14 files, all under apps/o2s). Live check: BUILD_ID 2026-11-27i, byte for byte the same as apps/o2s/o2s.html. Still waiting: the live snapshot for Shoaib's correction.
+
+## 30 Nov 2026 (26) - build 2026-11-29j: DC 5305, 200 Kg V-Ammonium Phosphate to Fahad Basraa, one-off COO correction (D-390); READY TO PUSH (not pushed) · MODULE: O2S
+
+- Tahir gave the live snapshot of 29 Nov (COO download). Kept at data/snap-2026-11-29.json (git-ignored, live data: never commit).
+- Facts from it: PK2284-zvks (COBO-2608-4613, AP26012, 300 Kg, QA passed 26 Aug, printed Rs 8,900); Fahad Basraa FRM-2611-2894 already had a V-Ammonium Phosphate line (200 Kg), closed short 24 Nov by Saad as "Supply From OUT SIDE STOCK", approved by Fahim; DC 5305 had only the V-Zinc 80 Kg row (delivered 19 Nov).
+- fixDC5305V1 (called in ensureState after restoreDC5264V1): moves 200 Kg as pmvApply (PKfix5305-0), COBO line 300 to 100, Fahad's line 200 packed, dispatched, delivered, its close short reopened with the true reason, row SHfix5305L1 added to DC 5305 (same truck, revised), poMoves FIX5305, correction CRfix5305, audit and action log with fixed ids. Acts only while the records are as in the snapshot; no done flag.
+- Checked: full ensureState twice on the snapshot in jsdom ($HOME/work/jd.js on the device VM): same result, no What is wrong on either line, no new Today job on Fahad's PO; render of Stock moved, the corrections register and the printed DC 5305 fine. Independent data-safety review: nothing blocking; fix applied (a clash that kept only one new record is finished on the next load). Test fix5305j.test.js (22 passed) with fixture fix5305-fixture.json (snapshot records, driver details blanked). dcrow28d and firstsave updated (load order; 7 audit writers).
+- Tests: 152 files; failing only audit17c and truckback17a (known). Preflight ok.
+- Open (not confirmed): the price printed on the bags after Shoaib's repack; the moved run keeps Rs 8,900 with a note.
+- Majid told (via Tahir) to use Bring packed back to its records on 23214; with the live data the line now names his 2 voided runs (420 Kg, 27 Nov).
+- After the push: DC 5305 should be printed again for the file. NEXT: phase E item 3.

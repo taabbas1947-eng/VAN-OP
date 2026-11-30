@@ -1,0 +1,369 @@
+{
+ "orders": [
+  {
+   "id": "O43_2015-f9fe",
+   "po": "COBO-2608-4613",
+   "client": "VITAL AGRI NUTRIENTS (PVT) LTD",
+   "lines": [
+    {
+     "id": "O43_2015-f9feL13",
+     "brand": "V-Ammonium Phosphate",
+     "base": "V-Ammonium Phosphate",
+     "pack": 10,
+     "note": "",
+     "committed": "2026-08-31",
+     "ordered": 2000,
+     "printPrice": 0,
+     "invoicePrice": 729.4286,
+     "invoicePack": 7294.29,
+     "produced": 300,
+     "packed": 300,
+     "dispatched": 0,
+     "delivered": 0,
+     "rmCheck": "2026-08-21",
+     "rmModel": "confirm",
+     "rmStatus": "full",
+     "rmReady": "2026-08-21",
+     "canMakeKg": null,
+     "rmPR": null,
+     "prRaised": "",
+     "prodStart": "2026-08-21",
+     "prodComplete": "",
+     "delayReason": "RM Shortage",
+     "respDept": "Supply Chain",
+     "shortClose": {
+      "requestedBy": "Saad Jamal",
+      "requestedAt": "2026-09-26T09:08:03.622Z",
+      "reasonCode": "customer_reduced",
+      "reason": "",
+      "orderedAtClose": 2000,
+      "deliveredAtClose": 0,
+      "packedAtClose": 300,
+      "approvedBy": "Fahim Asghar",
+      "approvedAt": "2026-09-26T09:11:25.730Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "O97_6483-auqx",
+   "po": "FRM-2611-2894",
+   "client": "Fahad Basraa",
+   "lines": [
+    {
+     "id": "O97_6483-auqxL0",
+     "brand": "V-Zinc",
+     "base": "Zinc 10%",
+     "pack": 20,
+     "note": "",
+     "committed": "2026-11-19",
+     "ordered": 80,
+     "printPrice": 0,
+     "invoicePrice": 275,
+     "priceCheck": {
+      "lastNet": 275,
+      "lastPo": "FRM-2608-4875",
+      "lastDate": "2026-08-14",
+      "own": true,
+      "diffPct": 0,
+      "reason": ""
+     },
+     "invoicePack": 5500,
+     "produced": 80,
+     "packed": 80,
+     "dispatched": 80,
+     "delivered": 80,
+     "rmCheck": "2026-11-12",
+     "rmModel": "confirm",
+     "rmStatus": "full",
+     "rmReady": "2026-11-12",
+     "canMakeKg": null,
+     "rmPR": null,
+     "prRaised": "",
+     "rmRecheckAt": "",
+     "prodStart": "2026-11-18",
+     "prodComplete": "2026-11-18",
+     "qcPass": "2026-11-18",
+     "dispatchDate": "2026-11-18",
+     "deliveredDate": "2026-11-19"
+    },
+    {
+     "id": "O97_6483-auqxL1",
+     "brand": "V-Ammonium Phosphate",
+     "base": "V-Ammonium Phosphate",
+     "pack": 10,
+     "note": "",
+     "committed": "2026-11-19",
+     "ordered": 200,
+     "printPrice": 0,
+     "invoicePrice": 495.0476,
+     "priceCheck": {
+      "lastNet": 495.05,
+      "lastPo": "FRM-2608-4875",
+      "lastDate": "2026-08-14",
+      "own": true,
+      "diffPct": 0,
+      "reason": ""
+     },
+     "invoicePack": 4950.48,
+     "produced": 0,
+     "packed": 0,
+     "dispatched": 0,
+     "delivered": 0,
+     "rmCheck": "2026-11-12",
+     "rmModel": "confirm",
+     "rmStatus": "full",
+     "rmReady": "2026-11-12",
+     "canMakeKg": null,
+     "rmPR": null,
+     "prRaised": "",
+     "rmRecheckAt": "",
+     "shortClose": {
+      "requestedBy": "Saad Jamal",
+      "requestedAt": "2026-11-24T06:18:52.971Z",
+      "requestedUser": "saad",
+      "requestedRole": "Supply Chain",
+      "reasonCode": "outside_o2s",
+      "reason": "Supply From OUT SIDE STOCK",
+      "orderedAtClose": 200,
+      "deliveredAtClose": 0,
+      "packedAtClose": 0,
+      "approvedBy": "Fahim Asghar",
+      "approvedAt": "2026-11-24T06:19:39.862Z"
+     }
+    }
+   ]
+  }
+ ],
+ "packingLog": [
+  {
+   "date": "2026-08-26",
+   "base": "V-Ammonium Phosphate",
+   "brand": "V-Ammonium Phosphate",
+   "kg": 300,
+   "by": "Ali Raza",
+   "po": "COBO-2608-4613",
+   "id": "PK2284-zvks",
+   "lid": "O43_2015-f9feL13",
+   "baseBatchId": "B2062-9qas",
+   "baseBatchNo": "AP26012",
+   "brandBatchNo": "AP26012",
+   "mfgDate": "2026-08-21",
+   "expDate": "2028-08-21",
+   "shelfMonths": 24,
+   "actualDate": "2026-08-26",
+   "recordedAt": "2026-08-26T10:00:24.457Z",
+   "recordedBy": "Ali Raza",
+   "poPrintPrice": null,
+   "printOnPack": null,
+   "priceSource": "unknown",
+   "priceVerifiedBy": "Ali Raza",
+   "priceVerifiedAt": "2026-08-26T10:00:24.460Z",
+   "printedPrice": 8900,
+   "printPrice": 8900,
+   "priceMismatch": false,
+   "shipKg": 0,
+   "insKg": 300
+  },
+  {
+   "date": "2026-11-18",
+   "base": "Zinc 10%",
+   "brand": "V-Zinc",
+   "kg": 80,
+   "by": "Jawad Naseer",
+   "po": "FRM-2611-2894",
+   "id": "PK6729-gufo",
+   "lid": "O97_6483-auqxL0",
+   "baseBatchId": "B1980-9e1j",
+   "baseBatchNo": "VZ10453",
+   "brandBatchNo": "VZ10453",
+   "mfgDate": "2026-08-01",
+   "expDate": "2028-08-01",
+   "shelfMonths": 24,
+   "shift": "Morning",
+   "incharge": "Muhammad Imran",
+   "packs": 4,
+   "packSize": 20,
+   "bagMfg": "2026-11",
+   "bagExp": "2028-11",
+   "byUser": "jawad.naseer",
+   "printedMfg": "2026-11",
+   "actualDate": "2026-11-18",
+   "recordedAt": "2026-11-18T11:04:06.671Z",
+   "recordedBy": "Jawad Naseer",
+   "poPrintPrice": null,
+   "printOnPack": true,
+   "priceSource": "list",
+   "priceVerifiedBy": "Jawad Naseer",
+   "priceVerifiedAt": "2026-11-18T11:04:06.672Z",
+   "printedPrice": 8850,
+   "printPrice": 8850,
+   "priceMismatch": false,
+   "shipKg": 80,
+   "insKg": 80
+  }
+ ],
+ "shipments": [
+  {
+   "id": "SHmwm46y7o4vxmfz",
+   "dispId": "DSPmwm46y7nvapita",
+   "po": "FRM-2611-2894",
+   "client": "Fahad Basraa",
+   "brand": "V-Zinc",
+   "lid": "O97_6483-auqxL0",
+   "kg": 80,
+   "batches": [
+    {
+     "lotId": "PK6729-gufo",
+     "batch": "VZ10453",
+     "brand": "VZ10453",
+     "kg": 80
+    }
+   ],
+   "lotChosen": false,
+   "lotExact": true,
+   "pack": 20,
+   "dispatch": "2026-11-18",
+   "destination": "Rahim Yar Khan",
+   "focalPerson": "x",
+   "focalPhone": "x",
+   "carrier": "BUILTY LOCAL",
+   "vehicle": "x",
+   "dc": "5305",
+   "shipNo": "1118262345305",
+   "bilty": "",
+   "so": "SAL-ORD-2026-00352",
+   "transportType": "VAN-delivered",
+   "driver": "x",
+   "driverContact": "x",
+   "seal": "N/A",
+   "dcStatus": "approved",
+   "stage": "in_transit",
+   "approvedBy": "Fahim Asghar",
+   "approvedDate": "2026-11-18",
+   "dispCounted": true,
+   "delivered": "2026-11-19",
+   "remarks": "",
+   "qa": {
+    "actualDate": "2026-11-18",
+    "recordedAt": "2026-11-18T12:51:04.523Z",
+    "recordedBy": "Muhammad Asif",
+    "pass": true,
+    "fail": false,
+    "by": "Muhammad Asif",
+    "date": "2026-11-18",
+    "checklist": [
+     {
+      "item": "Packaging intact & correct",
+      "result": "pass"
+     },
+     {
+      "item": "Label / artwork correct",
+      "result": "pass"
+     },
+     {
+      "item": "Net weight / count verified",
+      "result": "pass"
+     },
+     {
+      "item": "Seal & closure OK",
+      "result": "pass"
+     },
+     {
+      "item": "Cleanliness — no contamination",
+      "result": "pass"
+     },
+     {
+      "item": "Batch & expiry printed",
+      "result": "pass"
+     },
+     {
+      "item": "No leakage / damage",
+      "result": "pass"
+     },
+     {
+      "item": "Loading condition (on pallets): pallets sound, stack stable, no torn bags",
+      "result": "pass"
+     }
+    ],
+    "packChecks": [
+     {
+      "key": "pack",
+      "form": "liquid",
+      "item": "Liquid pack: Cap tight, induction seal under the cap in place",
+      "result": "pass"
+     },
+     {
+      "key": "pack",
+      "form": "liquid",
+      "item": "Liquid pack: Leak check: bottle turned upside down and pressed by hand, no drip",
+      "result": "pass"
+     },
+     {
+      "key": "pack",
+      "form": "liquid",
+      "item": "Liquid pack: Cartons dry, no wet or stained spots",
+      "result": "pass"
+     }
+    ],
+    "onPallets": "yes",
+    "checkedWhen": "during",
+    "verify": [
+     {
+      "key": "price",
+      "item": "Price on the pack is correct",
+      "result": "pass"
+     },
+     {
+      "key": "batch",
+      "item": "Batch # on the pack matches the record",
+      "result": "pass"
+     },
+     {
+      "key": "dates",
+      "item": "Mfg &amp; expiry on the bags match the expected months",
+      "result": "pass"
+     },
+     {
+      "key": "priceSeen",
+      "item": "Price printed on the bag (read off the bag, checked against the current price list)",
+      "result": "8850",
+      "priceSeen": 8850
+     },
+     {
+      "key": "pallet",
+      "item": "Bags: V-Zinc VZ10453 (80 Kg/L) is the batch on the DC",
+      "result": "pass"
+     }
+    ],
+    "remarks": "okey physical inspected by ehtisham."
+   },
+   "by": "Warehouse",
+   "actualDate": "2026-11-18",
+   "recordedAt": "2026-11-18T12:45:43.476Z",
+   "recordedBy": "Muhammad Shoaib",
+   "loadStarted": "2026-11-18",
+   "loadedBy": "Muhammad Shoaib",
+   "loadedByUser": "shoaib",
+   "loadedByRole": "Warehouse",
+   "gatePass": "GP-0227",
+   "gatePassAt": "2026-11-18T12:51:25.920Z",
+   "gatePassBy": "Muhammad Shoaib",
+   "gatePassByUser": "shoaib",
+   "gatePassByRole": "Warehouse",
+   "scReview": {
+    "by": "Saad Jamal",
+    "user": "saad",
+    "role": "Supply Chain",
+    "at": "2026-11-18T13:19:23.579Z"
+   },
+   "releasedAt": "2026-11-18T13:50:36.808Z",
+   "handoverDue": true,
+   "handedAt": "2026-11-18T15:40:24.564Z",
+   "handedBy": "Zain Ghaffar",
+   "handedByUser": "zain",
+   "deliveredVia": "Phone call",
+   "deliveryNote": "Fahad Basra"
+  }
+ ]
+}

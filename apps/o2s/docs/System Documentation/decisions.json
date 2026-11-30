@@ -21610,6 +21610,29 @@
      "p": "Independent data-safety review, 30 Nov 2026: nothing blocking; guards all run before the first write; fixed ids and the second load prove it applies once; merge clashes roll it back whole and the next load puts it back. Fix applied: if a clash kept only the new DC row or only the moved run, the next load makes the rest and replaces the kept record (not doubled). Render check on the corrected snapshot: Stock moved between POs, the corrections register and the printed DC 5305 (V-Ammonium Phosphate 200 Kg AP26012 + V-Zinc 80 Kg, revised) show it with no blank values."
     }
    ]
+  },
+  {
+   "id": "D-391",
+   "title": "Time left on the Review truck card (2026-11-30k)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 27 Nov 2026: phase E scope ruling, item 3 of 3",
+    "Checked 30 Nov 2026 (read only): the Review truck card said only Review truck, PO, gate pass, then the Plant Manager approves; Today redraws only when the server's data changes",
+    "Tahir, 30 Nov 2026, panel answers on the design page O2S time left on the Review truck card, phase E3: time left and clock time; amber at 30 minutes; truck only (not the FOC sample review); build it",
+    "o2s.html truckReviewDue, trLeftTxt, trSoon, trLeftHTML, trTick, qsTickClock, tdCardHTML, renderTruckSign, guideHow"
+   ],
+   "blocks": [
+    {
+     "p": "The Review truck card (1 truck) and the review sheet show 'X h Y min left · to the Plant Manager at H:MM AM/PM'. The deadline is truckReviewSince (gate pass, QA pass or send-back fix, whichever is last) plus TRUCK_REVIEW_HOURS (2). Minutes round up, so it never shows 0 min. 30 minutes or less (TRUCK_REVIEW_SOON_MIN): the line and the card edge turn amber. trTick runs with the header clock every 30 seconds and updates the text; when the time is up it redraws Today once, but not while a sheet is open, a box is being typed in or an entry is unsaved (it tries again at the next tick)."
+    },
+    {
+     "p": "Display only: the 2-hour rule, who may review, the release and the alerts do not change; nothing is saved. Test: trleft1130k.test.js."
+    }
+   ]
   }
  ]
 }

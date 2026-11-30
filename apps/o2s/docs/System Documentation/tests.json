@@ -116,6 +116,12 @@
         "2026-11-29j: fixDC5305V1 on the 29 Nov snapshot's own records: COBO 100, Fahad 200 delivered, close short reopened with the reason, source and moved runs, DC 5305 2 rows on the same truck, no new DC, register written once; a second load changes nothing; 6 changed-record cases change nothing; called after restoreDC5264V1; build, changelog, D-390",
         "D-390",
         "22 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "trleft1130k.test.js",
+        "2026-11-30k: the review deadline from the gate pass, QA pass or fix; the line at 2 h, 85, 12 and part of a minute; none when up; amber at 30 not 31; wiring on the card, the sheet and the clock tick; redraw held back while a sheet, a box or an entry is open, tried again; nothing saved; the sample review and the 2-hour rule unchanged; Guide, build, changelog, D-391",
+        "D-391",
+        "24 passed, 0 failed (30 Nov 2026)"
        ]
       ]
      }

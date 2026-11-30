@@ -27,6 +27,7 @@ ok('it ticks with the header clock', /trTick\(\)/.test(grab('qsTickClock')));
 const tick = grab('trTick');
 ok('time up: Today is redrawn once, not while a sheet is open, a box is being typed in or an entry is unsaved', /render\(\)/.test(tick) && /modalBg/.test(tick) && /INPUT\|SELECT\|TEXTAREA/.test(tick) && /hasUnsavedEntry/.test(tick));
 ok('a held-back redraw is tried again at the next tick', /_hold\(\)/.test(tick));
+ok('time up while held back: the line says so, never an old figure', /Time is up \\u00b7 now with the Plant Manager/.test(tick));
 ok('nothing is saved', !/save\(\)/.test(tick + grab('trLeftTxt') + grab('truckReviewDue')));
 ok('the FOC sample review card is not changed', !/Review sample/.test(card.match(/2026-11-30k[\s\S]{0,400}/)[0]));
 ok('the 2-hour rule is unchanged', /var TRUCK_REVIEW_HOURS=2;/.test(html) && /function truckReviewLapsed\(r\)\{ var t=truckReviewSince\(r\); if\(!t\) return false; return \(Date\.now\(\)-new Date\(t\)\.getTime\(\)\)>=TRUCK_REVIEW_HOURS\*3600000; \}/.test(html));

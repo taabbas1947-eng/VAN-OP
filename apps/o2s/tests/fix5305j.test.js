@@ -7,6 +7,7 @@ const H = require('./harness.js'); const vm = require('vm'); const fs = require(
 const FX = fs.readFileSync(__dirname + '/fix5305-fixture.json', 'utf8');
 const b = { console }; vm.createContext(b); vm.runInContext(grab('fixDC5305V1'), b);
 const fresh = () => JSON.parse(FX);
+const canon = x => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, q) => (a[q] = v[q], a), {}) : v);
 const line = (s, po, id) => s.orders.find(o => o.po === po).lines.find(l => l.id === id);
 let s = fresh(); b.fixDC5305V1(s);
 const A = line(s, 'COBO-2608-4613', 'O43_2015-f9feL13'), B = line(s, 'FRM-2611-2894', 'O97_6483-auqxL1');
@@ -37,6 +38,14 @@ tamper.forEach(([n, f]) => { const t = fresh(); f(t); const before = JSON.string
   b.fixDC5305V1(t); eq('only the row was kept: the rest is made again, 1 row, same result', JSON.stringify(t), want);
   const u = fresh(); u.packingLog.unshift(JSON.parse(JSON.stringify(full.packingLog.find(p => p.id === 'PKfix5305-0'))));
   b.fixDC5305V1(u); eq('only the moved run was kept: the rest is made again, 1 run, same result', JSON.stringify(u), want); }
+/* 30 Nov 2026, live: a save clash kept the new keys (the reopening, qcPass, dispatch and delivery dates) and rolled back the rest; the
+   reopening then stopped the correction. The live partial state is rebuilt here: the next load must finish the correction. */
+{ const full = fresh(); b.fixDC5305V1(full); const want = JSON.stringify(full);
+  const t = fresh(); const L = line(t, 'FRM-2611-2894', 'O97_6483-auqxL1'), F = line(full, 'FRM-2611-2894', 'O97_6483-auqxL1');
+  L.shortClose = JSON.parse(JSON.stringify(F.shortClose)); L.qcPass = F.qcPass; L.dispatchDate = F.dispatchDate; L.deliveredDate = F.deliveredDate; L.prodStart = F.prodStart; L.prodComplete = F.prodComplete;
+  b.fixDC5305V1(t); eq('the live partial state of 30 Nov: the next load finishes the correction', canon(t), canon(full));
+  const u = fresh(); line(u, 'FRM-2611-2894', 'O97_6483-auqxL1').shortClose.reopenedAt = 'x'; line(u, 'FRM-2611-2894', 'O97_6483-auqxL1').shortClose.reopenedBy = 'Saad Jamal';
+  const before = JSON.stringify(u); b.fixDC5305V1(u); eq('reopened by a person: nothing is changed', JSON.stringify(u), before); }
 ok('it runs on every load, after the DC 5264 repair', /restoreDC5264V1\(s\); fixDC5305V1\(s\);/.test(html));
 ok('BUILD_ID 2026-11-29j or later', /var BUILD_ID='2026-(11-(29[j-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-29j', /ver:'2026-11-29j'/.test(html));

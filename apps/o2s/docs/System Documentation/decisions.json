@@ -21608,6 +21608,9 @@
     },
     {
      "p": "Independent data-safety review, 30 Nov 2026: nothing blocking; guards all run before the first write; fixed ids and the second load prove it applies once; merge clashes roll it back whole and the next load puts it back. Fix applied: if a clash kept only the new DC row or only the moved run, the next load makes the rest and replaces the kept record (not doubled). Render check on the corrected snapshot: Stock moved between POs, the corrections register and the printed DC 5305 (V-Ammonium Phosphate 200 Kg AP26012 + V-Zinc 80 Kg, revised) show it with no blank values."
+    },
+    {
+     "p": "Correction, 30 Nov 2026 (Shoaib's email of 30 Nov, 3:10 PM: DC 5305 could not be printed; the One customer report showed FRM-2611-2894 V-Ammonium Phosphate 200 left to ship). Live data at rev 22171: the line's close short was reopened and its qcPass, dispatch and delivery dates set, but packed, dispatched and delivered were 0, and the moved run, the DC row, the move and the correction were missing. Cause: the page takes its merge baseline after this correction runs on load; a save that clashed with another save treated the correction as the other side's change, kept only the new fields and rolled back the rest; the guard then saw the close short already reopened and stopped. Fix (2026-11-30k): the guard accepts a reopening by 'System (ruling of 29 Nov 2026)', so the next load finishes the correction and the next save carries it whole. Checked against the live data in memory (would apply; nothing saved). Test: fix5305j.test.js (the live partial state rebuilt)."
     }
    ]
   },
@@ -21628,6 +21631,9 @@
    "blocks": [
     {
      "p": "The Review truck card (1 truck) and the review sheet show 'X h Y min left · to the Plant Manager at H:MM AM/PM'. The deadline is truckReviewSince (gate pass, QA pass or send-back fix, whichever is last) plus TRUCK_REVIEW_HOURS (2). Minutes round up, so it never shows 0 min. 30 minutes or less (TRUCK_REVIEW_SOON_MIN): the line and the card edge turn amber. trTick runs with the header clock every 30 seconds and updates the text; when the time is up it redraws Today once, but not while a sheet is open, a box is being typed in or an entry is unsaved (it tries again at the next tick)."
+    },
+    {
+     "p": "Screen check, 30 Nov 2026 (the app drawn in a test page on the 29 Nov snapshot, clock moved on): 75 min left green; 15 min left amber line and card edge; time up: the line says 'Time is up · now with the Plant Manager' and Today redraws once; with a sheet open or a box in focus the redraw waits and happens at the next tick after."
     },
     {
      "p": "Display only: the 2-hour rule, who may review, the release and the alerts do not change; nothing is saved. Test: trleft1130k.test.js."

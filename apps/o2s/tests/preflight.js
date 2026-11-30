@@ -219,6 +219,7 @@ const MARKERS = [
   ['function tdNameLine(',                 1, 'Names on the lab and QA cards (2026-11-27g, D-387)'],
   ['function smpLabSend(',                 1, 'Lab grade FOC samples (2026-11-27h, D-388)'],
   ['function fixDC5305V1(',                1, 'DC 5305 correction (2026-11-29j, D-390)'],
+  ['function trTick(',                     1, 'Time left on the Review truck card (2026-11-30k, D-391)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

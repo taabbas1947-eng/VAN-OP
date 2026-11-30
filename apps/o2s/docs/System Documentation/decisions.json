@@ -21637,6 +21637,48 @@
     },
     {
      "p": "Display only: the 2-hour rule, who may review, the release and the alerts do not change; nothing is saved. Test: trleft1130k.test.js."
+    },
+    {
+     "p": "Live review of 30k, 30 Nov 2026 (independent): nothing to fix; deadline matches the job's own lapse to the millisecond; local browser time as the header clock. It raised one rule question, ruled as D-393."
+    }
+   ]
+  },
+  {
+   "id": "D-392",
+   "title": "Warehouse top bar: Trucks and Reports after Today (2026-11-30l)",
+   "owner": "Tahir (ruling)",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 27 Nov 2026: a top bar per role, designed later on its own page, tried with 1 role first",
+    "Live check 30 Nov 2026 (read only): every role saw the same words filtered by rights (3 to 6: Today, Morning view, Plant, How are we doing, Back Office, Guide); the warehouse saw Today, Morning view, Plant, Guide and could open Shipments (enter) and Reports (read)",
+    "Tahir, 30 Nov 2026, panel: first role the warehouse (Shoaib); add 1 to 2 shortcuts, keep today's words; design page O2S warehouse top bar, phase E4: Trucks + Reports",
+    "o2s.html QS_ROLE_SHORTCUTS, qsRoleShortcuts, renderTopNav, guideHow"
+   ],
+   "blocks": [
+    {
+     "p": "The warehouse role gets 2 words right after Today: Trucks (setScreen('ship'), the Shipments screen) and Reports (setScreen('reports')). Only screens the role can already open (canView); the word is marked on when that screen is open; every other word keeps its place; no other role changes. Further roles are added to QS_ROLE_SHORTCUTS one at a time, each with its own page and ruling. Test: whbar1130l.test.js."
+    }
+   ]
+  },
+  {
+   "id": "D-393",
+   "title": "No truck review after the 2 hours (2026-11-30l)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Independent review of 30k, 30 Nov 2026: reviewTruck did not check truckReviewLapsed, so a sheet left open past the 2 hours could still record a review",
+    "Tahir, 30 Nov 2026, panel: refuse it"
+   ],
+   "blocks": [
+    {
+     "p": "reviewTruck refuses when truckReviewLapsed: 'Time is up: the truck is now with the Plant Manager.' It writes nothing, closes the sheet and redraws. The Plant Manager releases it unreviewed, as before. Test: whbar1130l.test.js."
+    },
+    {
+     "p": "Independent review, 30 Nov 2026: nothing blocking; no truck is stranded (after 2 hours the Release card goes to the Plant Manager and approveRelease allows it); the COO is refused too, which fits the ruling. Fix applied: the time check comes after the sent-back check, so a sent-back truck still says it is waiting for the warehouse."
     }
    ]
   }

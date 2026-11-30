@@ -122,6 +122,12 @@
         "2026-11-30k: the review deadline from the gate pass, QA pass or fix; the line at 2 h, 85, 12 and part of a minute; none when up; amber at 30 not 31; wiring on the card, the sheet and the clock tick; redraw held back while a sheet, a box or an entry is open, tried again; nothing saved; the sample review and the 2-hour rule unchanged; Guide, build, changelog, D-391",
         "D-391",
         "25 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "whbar1130l.test.js",
+        "2026-11-30l: the warehouse's Trucks and Reports after Today, marked on, a screen it cannot open left out, no shortcuts for 6 other roles, nothing else moves; a review after the 2 hours refused before anything is written; Guide, build, changelog, D-392, D-393",
+        "D-392, D-393",
+        "20 passed, 0 failed (30 Nov 2026)"
        ]
       ]
      }

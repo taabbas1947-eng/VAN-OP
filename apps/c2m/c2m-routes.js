@@ -508,7 +508,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     /* Speed (11 Nov 2026, push 8b): a cold open spent most of its time on reads that wait for each other, each costing about 150 ms.
        The reads below need nothing from the others, so they start now, together with loadAll, and are awaited where they were read before. Same SQL, same result.
        A failed read is raised where it is awaited, as before (the catch here only stops a second, unhandled report of it). */
-    const eApply = applyDueRevisions(); eApply.catch(() => {}); // push 10g (C-03): its read goes first, so the reads that wait for it start sooner
+    const eApply = applyDueRevisions().then(() => applyDueReviews()); eApply.catch(() => {}); // D-200: due client reviews issue their lists after the due list revisions // push 10g (C-03): its read goes first, so the reads that wait for it start sooner
     const earlyQ = (sql, p) => { const pr = q(sql, p); pr.catch(() => {}); return pr; };
     const earlySoft = (sql, p) => { const pr = softQ(sql, p); pr.catch(() => {}); return pr; };
     const noticeKeys = acc.admin ? [role] : [...new Set([role, ...(has('recipe.edit') || has('recipe.step.draft') ? ['production'] : []), ...(has('recipe.step.review') ? ['qc'] : []), ...(has('recipe.step.endorse') ? ['plant'] : []), ...(has('recipe.step.cost') && has('see.margin') ? ['cfo'] : [])])]; // cfo notices also carry prices and lists: only a finance role reads them (review 7f, 1)
@@ -724,7 +724,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       });
       let urgRows = []; try { [urgRows] = await pq("SELECT entity, entity_id, why FROM c2m_audit WHERE action='urgent' AND entity IN ('price','list_revision')"); } catch (_) {} // R33
       const urgOf = (e, id) => { const u = urgRows.filter(x => x.entity === e && String(x.entity_id) === String(id)).pop(); return u ? u.why : null; };
-      out.proposals = (() => { const all = prices.filter(p => p.status !== 'approved' || p.decided_at), open = new Set(all.filter(p => p.status === 'proposed' || p.status === 'sent_back').map(p => p.id)), last = new Set(all.slice(-60).map(p => p.id)); return all.filter(p => open.has(p.id) || last.has(p.id)); })().map( /* D-198 (A1): a price waiting for the COO or sent back is always sent, however many came after it; the last 60 of the rest as before */p => ({ urgent: urgOf('price', p.id), byAdmin: byAd(p.proposed_by), id: p.id, packId: p.client_pack_id, price: Number(p.price), prev: p.prev_price == null ? null : Number(p.prev_price), status: p.status,
+      out.proposals = (() => { const all = prices.filter(p => p.status !== 'approved' || p.decided_at), open = new Set(all.filter(p => p.status === 'proposed' || p.status === 'sent_back').map(p => p.id)), last = new Set(all.slice(-60).map(p => p.id)); return all.filter(p => open.has(p.id) || last.has(p.id)); })().map( /* D-198 (A1): a price waiting for the COO or sent back is always sent, however many came after it; the last 60 of the rest as before */p => ({ urgent: urgOf('price', p.id), byAdmin: byAd(p.proposed_by), batchId: p.batch_id == null ? null : Number(p.batch_id), id: p.id, packId: p.client_pack_id, price: Number(p.price), prev: p.prev_price == null ? null : Number(p.prev_price), status: p.status,
         reason: p.reason, belowReason: p.below_target_reason, backReason: p.back_reason, by: p.proposed_by, at: p.proposed_at, decidedBy: p.decided_by, decidedAt: p.decided_at, from: p.valid_from, to: p.valid_to || null }));
       // 0.9.0 (read only, no new table): every approved price with its dates, for Price history and the PO price report (R3)
       // 'replaced' with no send-back reason = approved, then ended by a newer price (review 18 Oct, finding 1)
@@ -765,6 +765,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       }
       T('sales');
       const [[ia]] = await pq("SELECT MIN(at) at FROM c2m_recipe_step WHERE action='imported'"); out.importedAt = ia && ia.at ? String(ia.at) : null; // the day Yawar's sheets were loaded: age of the sheet items
+      { try { const [rw] = await q('SELECT kind, ref, month, outcome, ref_id, by_user, at FROM c2m_review WHERE month>=? ORDER BY id', [monthOf(today())]); out.reviews = rw; out.m019 = true; } catch (e) { if (!e || (e.code !== 'ER_NO_SUCH_TABLE')) throw e; out.reviews = []; out.m019 = false; } } // D-200
       { try { const [ac] = await pq("SELECT id, kind, ref, reason, until_day, gp_at, cost_at, price_at, by_user, at FROM c2m_accept WHERE status='active' ORDER BY id"); out.accepts = ac.map(a => ({ id: a.id, kind: a.kind, ref: a.ref, reason: a.reason, until: String(a.until_day instanceof Date ? a.until_day.toISOString() : a.until_day).slice(0, 10), gp: a.gp_at == null ? null : Number(a.gp_at), cost: a.cost_at == null ? null : Number(a.cost_at), price: a.price_at == null ? null : Number(a.price_at), by: a.by_user, at: String(a.at) })); out.acceptReady = true; } catch (e) { if (!e || e.code !== 'ER_NO_SUCH_TABLE') throw e; out.accepts = []; out.acceptReady = false; } } // D-199: accepted below target (migration 018)
       if (has('pricedoc.all')) { try { out.docsState = await docsState(D); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } } // D-198 (K1): issued lists behind today's prices, or ended
       const [[nd]] = await eNextDoc; out.nextDocRef = `VAN/PL/${today().slice(0, 4)}/${String(Number(nd.n) + 1).padStart(3, '0')}`;
@@ -1964,15 +1965,14 @@ module.exports = function mountC2mRoutes(app, deps) {
     const c = engine.packCost(D, p);
     return { D, p, cp, gaps: c && !c.costed ? c.gaps : [], cost: c && c.costed ? c.total : null, target: lib.targetOr(cp.target_gp, D.settings && D.settings.values ? D.settings.values.budget_gp : null) }; // no target set = the company GP target (D-75)
   }
-  app.post('/api/c2m/prices/propose', can('price.propose'), wrap(async (req, res) => {
-    const { packId, price, reason, belowReason, replaceId, validFrom, validTo, urgent, urgentWhy: uWhy } = req.body || {};
+  /* D-200: a white label price is proposed for the day the COO approves it (no Monday, no urgent); 1 price, or 1 of a package */
+  async function proposeOne(req, body) {
+    const { packId, price, reason, belowReason, replaceId, validTo } = body || {};
     const v = strictNum(price); if (!(v > 0)) throw bad('Type a price above 0, digits only.');
     if (Math.abs(v - Math.round(v)) > 1e-9) throw bad(`A client price is a whole rupee. Type ${Math.ceil(v)} (the next whole rupee) or another whole number.`); // Tahir, 22 Oct 2026
     const P = await packInfo(packId);
     if (engine.isVanBrand(P.cp)) throw bad('A VAN brand pack is priced per channel through the VAN brand list revisions (Prices, VAN brand lists), not here.'); // D-44
-    if (validFrom && !isDate(validFrom)) throw bad('From must be a date.');
-    if (validFrom && validFrom < today()) throw bad('The From date cannot be in the past: pick today or a later day.');
-    const from0 = cycleFrom(validFrom, !!urgent, uWhy, 'a price'); // R33
+    const from0 = today(); // D-200
     if (validTo && (!isDate(validTo) || validTo < from0)) throw bad('Till must be the From date or later (it is the last day the price applies).');
     // No price for a pack that is not costed, including one whose recipe is not in C2M yet (D-40; Tahir 18 Oct, I-24)
     if (P.cost == null) throw bad(`This pack is not costed (${P.gaps.join(', ')}), so its GP cannot be checked. Fix its cost first, then propose the price.`);
@@ -1990,42 +1990,56 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [r] = await q("INSERT INTO c2m_price (client_pack_id, price, prev_price, valid_from, valid_to, reason, below_target_reason, status, proposed_by, proposed_at) VALUES (?,?,?,?,?,?,?,'proposed',?,?)",
         [P.p.id, v, cur ? cur.price : null, from0, validTo || null, String(reason || '').slice(0, 400) || null, String(belowReason || '').slice(0, 400) || null, req.c2m.user, now()]);
       await audit(req.c2m.user, 'price', r.insertId, 'propose', cur ? cur.price : null, v, reason);
-      if (urgent) await audit(req.c2m.user, 'price', r.insertId, 'urgent', null, null, String(uWhy).trim().slice(0, 400)); // R33: Tahir reads why on Approvals
       return r.insertId;
     });
+    return id;
+  }
+  app.post('/api/c2m/prices/propose', can('price.propose'), wrap(async (req, res) => {
+    const id = await tx(async () => { const id0 = await proposeOne(req, req.body);
+      try { await q('UPDATE c2m_price SET batch_id=? WHERE id=?', [id0, id0]); const cl = await clientOfPack((req.body || {}).packId); if (cl) await clientPackageReview(cl, id0, req.c2m.user); } catch (e) { if (!e || !['ER_BAD_FIELD_ERROR', 'ER_NO_SUCH_TABLE'].includes(e.code)) throw e; } // review of D-200: after migration 019 a single price is a package of 1
+      return id0; });
     res.json({ id });
   }));
+  /* D-200 (Tahir, 1 Dec 2026): a white label price is in force the day the COO approves it (no Monday rule). approveOne approves 1 proposed
+     price inside the caller's transaction; the single approve and the package approve both use it. */
+  async function approveOne(p, req) {
+    const from = String(p.valid_from).slice(0, 10) > today() ? String(p.valid_from).slice(0, 10) : today(); // D-200: the day approved; a proposal made before D-200 for a later date keeps it (review)
+    if (p.valid_to && String(p.valid_to).slice(0, 10) < from) throw bad(`Its Till date (${String(p.valid_to).slice(0, 10)}) is before it would start (${from}). Send it back for new dates.`);
+    // Only 1 price may wait for its date: a newer approval cancels the waiting one, puts back what it shortened, and says so
+    const [waiting] = await q("SELECT * FROM c2m_price WHERE client_pack_id=? AND status='approved' AND valid_from>? AND id<>? FOR UPDATE", [p.client_pack_id, today(), p.id]);
+    for (const w of waiting) {
+      const [c] = await q("UPDATE c2m_price SET status='cancelled' WHERE id=? AND status='approved'", [w.id]); if (!c.affectedRows) continue;
+      await restoreCut(w, req.c2m.user, `cancelled by the newer approval ${p.id}`);
+      await audit(req.c2m.user, 'price', w.id, 'cancelled', w.price, null, `Waiting price from ${String(w.valid_from).slice(0, 10)} cancelled by the newer approval ${p.id}`);
+    }
+    const cur = await priceInForce(p.client_pack_id);
+    let cutId = null, cutPrev = null;
+    if (cur && (!cur.valid_to || String(cur.valid_to).slice(0, 10) >= from)) {
+      // The price in force ends the day before the new one starts; its old end date is kept on the new row
+      cutId = cur.id; cutPrev = cur.valid_to ? String(cur.valid_to).slice(0, 10) : null;
+      // A price that started the same day (or later) is replaced outright; its end date is never set before its own start (audit, 23 Oct 2026)
+      const sameDay = String(cur.valid_from).slice(0, 10) >= from, endTo = sameDay ? String(cur.valid_from).slice(0, 10) : dayBefore(from);
+      await q(`UPDATE c2m_price SET valid_to=?${from <= today() || sameDay ? ", status='replaced'" : ''} WHERE id=?`, [endTo, cur.id]);
+      await audit(req.c2m.user, 'price', cur.id, sameDay ? 'replaced' : 'ended', cutPrev, endTo, sameDay ? `Replaced by price ${p.id} on its first day, ${from}` : `Ends before price ${p.id} starts on ${from}`);
+    }
+    const [u] = await q("UPDATE c2m_price SET status='approved', prev_price=?, valid_from=?, cut_price_id=?, cut_prev_to=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [cur ? cur.price : null, from, cutId, cutPrev, req.c2m.user, now(), p.id]);
+    if (!u.affectedRows) throw moved();
+    await audit(req.c2m.user, 'price', p.id, 'approve', cur ? cur.price : null, p.price, null);
+    if (waiting.length) { const issued = []; for (const w of waiting) issued.push(...await docsShowingPrice(w));
+      await notice('cfo', `A price waiting for a later date was cancelled by the COO's newer approval for the same pack (price ${p.id}).${issued.length ? ` Already issued with the cancelled price: ${issued.join(', ')}. Tell the client.` : ''}`, req.c2m.user); }
+    return { from, cancelled: waiting.length };
+  }
+  async function clientOfPack(packId) { const [[x]] = await q('SELECT cu.name FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id WHERE k.id=?', [packId]); return x ? x.name : null; }
   app.post('/api/c2m/prices/:id/approve', can('price.approve'), wrap(async (req, res) => {
     await tx(async () => {
       const [[p]] = await q("SELECT * FROM c2m_price WHERE id=? AND status='proposed' FOR UPDATE", [req.params.id]); if (!p) throw moved(); await notSelf(p.proposed_by, req);
-      const urg = await urgentWhy('price', p.id);
-      const from0 = String(p.valid_from).slice(0, 10) > today() ? String(p.valid_from).slice(0, 10) : today();
-      const from = urg ? today() : mondayFrom(from0); // R33: a price whose Monday passed while it waited takes the next Monday; urgent goes in today
-      if (p.valid_to && String(p.valid_to).slice(0, 10) < from) throw bad(`Its Till date (${String(p.valid_to).slice(0, 10)}) is before it would start (${from}). Send it back for new dates.`);
-      // Only 1 price may wait for its date: a newer approval cancels the waiting one, puts back what it shortened, and says so
-      const [waiting] = await q("SELECT * FROM c2m_price WHERE client_pack_id=? AND status='approved' AND valid_from>? AND id<>? FOR UPDATE", [p.client_pack_id, today(), p.id]);
-      for (const w of waiting) {
-        const [c] = await q("UPDATE c2m_price SET status='cancelled' WHERE id=? AND status='approved'", [w.id]); if (!c.affectedRows) continue;
-        await restoreCut(w, req.c2m.user, `cancelled by the newer approval ${p.id}`);
-        await audit(req.c2m.user, 'price', w.id, 'cancelled', w.price, null, `Waiting price from ${String(w.valid_from).slice(0, 10)} cancelled by the newer approval ${p.id}`);
-      }
-      const cur = await priceInForce(p.client_pack_id);
-      let cutId = null, cutPrev = null;
-      if (cur && (!cur.valid_to || String(cur.valid_to).slice(0, 10) >= from)) {
-        // The price in force ends the day before the new one starts; its old end date is kept on the new row
-        cutId = cur.id; cutPrev = cur.valid_to ? String(cur.valid_to).slice(0, 10) : null;
-        // A price that started the same day (or later) is replaced outright; its end date is never set before its own start (audit, 23 Oct 2026)
-        const sameDay = String(cur.valid_from).slice(0, 10) >= from, endTo = sameDay ? String(cur.valid_from).slice(0, 10) : dayBefore(from);
-        await q(`UPDATE c2m_price SET valid_to=?${from <= today() || sameDay ? ", status='replaced'" : ''} WHERE id=?`, [endTo, cur.id]);
-        await audit(req.c2m.user, 'price', cur.id, sameDay ? 'replaced' : 'ended', cutPrev, endTo, sameDay ? `Replaced by price ${p.id} on its first day, ${from}` : `Ends before price ${p.id} starts on ${from}`);
-      }
-      const [u] = await q("UPDATE c2m_price SET status='approved', prev_price=?, valid_from=?, cut_price_id=?, cut_prev_to=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [cur ? cur.price : null, from, cutId, cutPrev, req.c2m.user, now(), p.id]);
-      if (!u.affectedRows) throw moved();
-      await audit(req.c2m.user, 'price', p.id, 'approve', cur ? cur.price : null, p.price, from > today() ? `Takes over on ${from}` : null);
-      await tellSender(p.proposed_by, async () => `Approved by the COO: Rs ${lib.fmtRs2(Number(p.price))} for ${await packWords(p.client_pack_id)}, ${from > today() ? 'in force from ' + dWords(from) : 'in force from today'}.`, req.c2m.user); // D-199
-      res.locals.out = { ok: true, waitsUntil: from > today() ? from : null, cancelled: waiting.length };
-      if (waiting.length) { const issued = []; for (const w of waiting) issued.push(...await docsShowingPrice(w));
-        await notice('cfo', `A price waiting for a later date was cancelled by the COO's newer approval for the same pack (price ${p.id}).${issued.length ? ` Already issued with the cancelled price: ${issued.join(', ')}. Tell the client.` : ''}`, req.c2m.user); }
+      if (p.batch_id != null) { const [[n]] = await q("SELECT COUNT(*) n FROM c2m_price WHERE batch_id=? AND status='proposed'", [p.batch_id]); if (Number(n.n) > 1) throw bad('This price is part of a package for its client: open the package and approve it, or send it back, as a whole.'); } // D-200: a package of 1 is approved as itself
+      const o = await approveOne(p, req);
+      await tellSender(p.proposed_by, async () => `Approved by the COO: Rs ${lib.fmtRs2(Number(p.price))} for ${await packWords(p.client_pack_id)}, ${o.from > today() ? 'in force from ' + dWords(o.from) : 'in force from today'}.`, req.c2m.user); // D-199
+      /* D-200: the client's monthly list is issued again once no other price of that client waits for the COO */
+      const cl = await clientOfPack(p.client_pack_id);
+      if (cl) { const [[w]] = await q("SELECT COUNT(*) n FROM c2m_price pr JOIN c2m_client_pack k ON k.id=pr.client_pack_id JOIN c2m_client_product c ON c.id=k.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id WHERE pr.status='proposed' AND cu.name=?", [cl]); if (!Number(w.n)) await autoClientDoc(cl, today(), null, req.c2m.user); }
+      res.locals.out = { ok: true, waitsUntil: o.from > today() ? o.from : null, cancelled: o.cancelled };
     });
     res.json(res.locals.out);
   }));
@@ -2049,6 +2063,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     await tx(async () => {
       const [[p]] = await q("SELECT * FROM c2m_price WHERE id=? AND status IN ('proposed','sent_back') FOR UPDATE", [req.params.id]); if (!p) throw moved(); // W2, 24 Nov 2026: a sent-back price can be dropped too, not only proposed again
       if (p.proposed_by !== req.c2m.user && !req.c2m.admin) throw bad('Only the person who proposed this price can take it back.');
+      if (p.batch_id != null) { const [u0] = await q("UPDATE c2m_price SET status='withdrawn' WHERE batch_id=? AND status=?", [p.batch_id, p.status]); await audit(req.c2m.user, 'price_package', p.batch_id, 'taken back', null, { n: u0.affectedRows }, 'The whole package is taken back (D-200)'); return; } // review of D-200: never 1 price of a package
       await q("UPDATE c2m_price SET status='withdrawn' WHERE id=? AND status=?", [p.id, p.status]);
       await audit(req.c2m.user, 'price', p.id, 'taken back', p.price, null, p.status === 'sent_back' ? 'Dropped by the proposer after it was sent back' : 'Taken back by the proposer');
     });
@@ -2066,7 +2081,8 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.post('/api/c2m/prices/:id/sendback', can('price.approve'), wrap(async (req, res) => {
     const reason = String((req.body || {}).reason || '').trim(); if (!reason) throw bad('Write a reason.');
     await tx(async () => { // W7, 24 Nov 2026: the change and its record are saved together
-      const [[p0]] = await q("SELECT proposed_by, client_pack_id, price FROM c2m_price WHERE id=? AND status='proposed' FOR UPDATE", [req.params.id]);
+      const [[p0]] = await q("SELECT * FROM c2m_price WHERE id=? AND status='proposed' FOR UPDATE", [req.params.id]);
+      if (p0 && p0.batch_id != null) { const [[n]] = await q("SELECT COUNT(*) n FROM c2m_price WHERE batch_id=? AND status='proposed'", [p0.batch_id]); if (Number(n.n) > 1) throw bad('This price is part of a package for its client: send the package back as a whole, with a note.'); } // D-200
       const [r] = await q("UPDATE c2m_price SET status='sent_back', back_reason=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [reason.slice(0, 400), req.c2m.user, now(), req.params.id]);
       if (!r.affectedRows || !p0) throw bad('Nothing to send back.');
       await audit(req.c2m.user, 'price', req.params.id, 'sent_back', null, null, reason);
@@ -3247,8 +3263,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (!String(reason || '').trim()) throw bad('Write the reason for the revision.');
     if (validFrom && !isDate(validFrom)) throw bad('From must be a date.');
     if (validFrom && validFrom < today()) throw bad('The From date cannot be in the past: pick today or a later day.');
-    validFrom = cycleFrom(validFrom, !!urgent, uWhy, 'a list revision'); // R33
-    if (validTill && (!isDate(validTill) || validTill < validFrom)) throw bad('Till must be after the From date.');
+    const LD0 = listDates((req.body || {}).when === 'month' ? 'month' : 'now'); validFrom = LD0.from; // D-200: the 1st of next month (monthly review) or the day approved (mid-month)
     if (!Array.isArray(items) || (!items.length && !renew)) throw bad('Change at least 1 price, or renew the list dates only.');
     const [rows] = await q('SELECT id, data_json FROM c2m_list_price WHERE list_name=?', [list]); const byId = new Map(rows.map(r => [r.id, JSON.parse(r.data_json)]));
     const out = [];
@@ -3296,7 +3311,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       if (out.some(it => it.added)) { const [cur1] = await q('SELECT data_json FROM c2m_list_price WHERE list_name=? FOR UPDATE', [list]); const on1 = new Set(cur1.map(r => JSON.parse(r.data_json).packId).filter(v => v != null).map(Number)); const hit1 = out.filter(it => it.added && on1.has(Number(it.packId)));
         if (hit1.length) throw Object.assign(new Error(`${hit1.map(it => it.product + ' ' + it.pack).join(', ')} was put on this list a moment ago (a row was moved onto it). Nothing was sent: reload the page; its price now goes on that row.`), { status: 409 }); } // checked again with the rows locked: an added pack never lands on a row moved onto it at the same moment (review 1.0.3, fourth check, finding 5)
       if (out.some(it => it.added)) { for (const it of out.filter(x => x.added)) { const [[c]] = await q('SELECT c.active, c.brand FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id WHERE k.id=?', [it.packId]); if (!c || !Number(c.active)) throw bad(`${it.product} ${it.pack} is out of use (Setup, Products and variants): it cannot be added to a list.`); } } // review 1.0.2 re-check 2, finding 1
-      const [[wait]] = await q("SELECT valid_from FROM c2m_list_revision WHERE list_name=? AND status='approved' AND applied=0 FOR UPDATE", [list]);
+      const [[wait]] = await q("SELECT valid_from FROM c2m_list_revision WHERE list_name=? AND status='approved' AND applied=0 AND NOT (items_json='[]' AND ?='now') FOR UPDATE", [list, (req.body || {}).when === 'month' ? 'month' : 'now']); // review of D-200: next month's No change does not block a mid-month change
       if (wait) throw bad(`A revision of this list is approved and waits for ${String(wait.valid_from).slice(0, 10)}. Ask the COO to withdraw it first, or wait until it takes effect.`);
       const [[open]] = await q("SELECT id FROM c2m_list_revision WHERE list_name=? AND status='proposed' FOR UPDATE", [list]); if (open) throw bad('This list already has a revision waiting for the COO.');
       { const ids = out.filter(it => it.id != null).map(it => Number(it.id)); if (ids.length) { const [still] = await q(`SELECT id FROM c2m_list_price WHERE list_name=? AND id IN (${qs(ids)}) FOR UPDATE`, [list, ...ids]); const on = new Set(still.map(r => Number(r.id))); const gone = out.filter(it => it.id != null && !on.has(Number(it.id)));
@@ -3305,9 +3320,9 @@ module.exports = function mountC2mRoutes(app, deps) {
       // 1.0.0: a new revision of the list also closes any older sent-back revision of it (review 19 Oct)
       const [oldR] = await q("SELECT id FROM c2m_list_revision WHERE list_name=? AND status='sent_back' FOR UPDATE", [list]);
       for (const o of oldR) { await q("UPDATE c2m_list_revision SET status='replaced' WHERE id=?", [o.id]); await audit(req.c2m.user, 'list_revision', o.id, 'replaced', 'sent_back', 'replaced', 'A newer revision of the same list was sent'); }
-      const [r] = await q('INSERT INTO c2m_list_revision (list_name, items_json, reason, valid_from, valid_till, proposed_by, proposed_at) VALUES (?,?,?,?,?,?,?)', [list, JSON.stringify(out), String(reason).slice(0, 400), validFrom, validTill || null, req.c2m.user, now()]);
+      const [r] = await q('INSERT INTO c2m_list_revision (list_name, items_json, reason, valid_from, valid_till, proposed_by, proposed_at) VALUES (?,?,?,?,?,?,?)', [list, JSON.stringify(out), String(reason).slice(0, 400), validFrom, LD0.till, req.c2m.user, now()]);
+      if ((req.body || {}).when === 'month') { try { const [[o]] = await q("SELECT id, outcome, ref_id FROM c2m_review WHERE kind='list' AND ref=? AND month=? FOR UPDATE", [list, monthOf(validFrom)]); if (o && (await reviewOpen(o, 'list'))) await q('DELETE FROM c2m_review WHERE id=?', [o.id]); if (!o || (await reviewOpen(o, 'list'))) await q("INSERT INTO c2m_review (kind, ref, month, outcome, ref_id, by_user, at, issued) VALUES ('list', ?, ?, 'package', ?, ?, ?, 1)", [list, monthOf(validFrom), r.insertId, req.c2m.user, now()]); } catch (e) { if (!e || (e.code !== 'ER_NO_SUCH_TABLE')) throw e; } } // D-200
       await audit(req.c2m.user, 'list_revision', r.insertId, 'propose', null, { list, rows: out.length }, reason);
-      if (urgent) await audit(req.c2m.user, 'list_revision', r.insertId, 'urgent', null, null, String(uWhy).trim().slice(0, 400)); // R33
       return r.insertId;
     });
     res.json({ id, rows: out.length });
@@ -3319,15 +3334,14 @@ module.exports = function mountC2mRoutes(app, deps) {
       { const ids = JSON.parse(r.items_json).filter(it => it.id != null).map(it => Number(it.id)); if (ids.length) { const [still] = await q(`SELECT id FROM c2m_list_price WHERE list_name=? AND id IN (${qs(ids)}) FOR UPDATE`, [r.list_name, ...ids]); if (still.length < new Set(ids).size) throw bad('A row of this revision is no longer on the list (taken off, or left at the carry-over into the master): send this revision back to the CFO.'); } } // review 1.0.3, code finding 2
       { const adds = JSON.parse(r.items_json).filter(it => it.id == null && it.added); if (adds.length) { for (const it of adds) { const [[c]] = await q('SELECT c.active FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id WHERE k.id=?', [it.packId]); if (!c || !Number(c.active)) throw bad(`${it.product} ${it.pack} is out of use now: send this revision back to the CFO.`); } } } // review 1.0.2 re-check 2, finding 1
       /* R33: the list changes on a Monday; one whose Monday passed while it waited takes the next Monday; urgent goes in today. */
-      const urg = await urgentWhy('list_revision', r.id), f0 = String(r.valid_from).slice(0, 10) > today() ? String(r.valid_from).slice(0, 10) : today();
-      const from = urg ? today() : mondayFrom(f0);
-      if (r.valid_till && String(r.valid_till).slice(0, 10) < from) throw bad(`Its Till date (${String(r.valid_till).slice(0, 10)}) is before it would start (${from}). Send it back for new dates.`);
+      const from = String(r.valid_from).slice(0, 10) > today() ? String(r.valid_from).slice(0, 10) : today(); // D-200: no Monday; the monthly package on its 1st, else the day approved
+      { const till = monthEnd(from); if (String(r.valid_till || '').slice(0, 10) !== till) { await q('UPDATE c2m_list_revision SET valid_till=? WHERE id=?', [till, r.id]); r.valid_till = till; } }
       if (from !== String(r.valid_from).slice(0, 10)) { await q('UPDATE c2m_list_revision SET valid_from=? WHERE id=?', [from, r.id]); r.valid_from = from; }
       const [u] = await q("UPDATE c2m_list_revision SET status='approved', decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [req.c2m.user, now(), r.id]); if (!u.affectedRows) throw moved();
       const waits = from > today() ? from : null;
       if (!waits) await applyRevision(r);
       await audit(req.c2m.user, 'list_revision', r.id, 'approve', null, { list: r.list_name, waitsUntil: waits }, r.reason);
-      { const n = JSON.parse(r.items_json).length; await tellSender(r.proposed_by, async () => `Approved by the COO: ${LISTW[r.list_name] || r.list_name}, ${n ? n + (n === 1 ? ' price' : ' prices') : 'new dates only'}, ${waits ? 'in force from ' + dWords(waits) : 'in force from today'}. Issue the new PDF so the KAMs have it.`, req.c2m.user); } // D-199
+      { const n = JSON.parse(r.items_json).length; await tellSender(r.proposed_by, async () => `Approved by the COO: ${LISTW[r.list_name] || r.list_name}, ${n ? n + (n === 1 ? ' price' : ' prices') : 'new dates only'}, ${waits ? 'in force from ' + dWords(waits) : 'in force from today'}. C2M issues its PDF that day.`, req.c2m.user); } // D-199
       res.locals.out = { ok: true, waitsUntil: waits };
     });
     res.json(res.locals.out);
@@ -3370,6 +3384,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       }
       if (r.valid_till) await q('UPDATE c2m_list_price SET issued=?, valid_till=? WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_till).slice(0, 10), r.list_name]);
       else await q('UPDATE c2m_list_price SET issued=?, valid_till=IF(valid_till IS NOT NULL AND valid_till >= ?, valid_till, NULL) WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_from).slice(0, 10), r.list_name]);
+      await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m'); // D-200: C2M issues the list's PDFs the day it takes effect
       return true;
   }
   /** Revisions approved ahead of their date take effect on it (checked whenever C2M loads). */
@@ -3455,6 +3470,146 @@ module.exports = function mountC2mRoutes(app, deps) {
     const data = await docData(aud, { client: b.client, eff: b.eff, till: b.till && isDate(b.till) ? b.till : null });
     res.json({ eff: data.eff, rows: PL.rows(aud, data, b.reasons && typeof b.reasons === 'object' ? b.reasons : {}) });
   }));
+  async function distIssued(data) { // A distributor list issued is the list the distributors now have: each row's printed price becomes its prev (D-42)
+     { const nmk = x => `${x.p}|${x.pack || ''}`; const byPack = new Map((data.list || []).filter(x => x.packId != null).map(x => ['p' + Number(x.packId), x.now])), byName = new Map((data.list || []).map(x => [nmk(x), x.now])); const printed = { has: k => byPack.has(k) || byName.has(k), get: k => byPack.has(k) ? byPack.get(k) : byName.get(k) }; const pk = d => d.packId != null && byPack.has('p' + Number(d.packId)) ? 'p' + Number(d.packId) : nmk(d); // by master pack after the carry-over (D-87); before it the printed rows carry no pack, so by name as before (review 1.0.3, seventh check, finding 1) // by master pack (D-87): the printed name comes from the master
+        const [all] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='dist' FOR UPDATE");
+        for (const row of all) { const d = JSON.parse(row.data_json); const k = pk(d); if (!printed.has(k) || printed.get(k) == null) continue; d.prev = printed.get(k); d.sentSet = 1; delete d.prevPack; await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), row.id]); } 
+        /* a pack added by a revision approved and waiting for its date, printed on this list: that price is what distributors now have (review 1.0.3, sixth check, finding 2) */
+        const [wr] = await q("SELECT id, items_json FROM c2m_list_revision WHERE list_name='dist' AND status='approved' AND applied=0 FOR UPDATE");
+        for (const w of wr) { const its = JSON.parse(w.items_json); let ch = 0; for (const it of its) { if (!(it.id == null && it.added)) continue; const v = printed.get('p' + Number(it.packId)); if (v == null) continue; it.keep = { ...(it.keep || {}), prev: v }; ch = 1; } if (ch) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(its), w.id]); } }
+  }
+  /* ---------- D-200 (Tahir, 1 Dec 2026): the monthly price list cycle ----------
+     VAN brand lists run from the 1st to the last day of a month. By the 25th the CFO reviews each list for the next month: "No change"
+     renews it by itself; a package of changes takes effect on the 1st (or the day the COO approves it, if later). A mid-month package takes
+     effect the day it is approved. White label: a monthly review per client; a package takes effect the day it is approved. C2M issues
+     the new PDF of a list itself on the day it takes effect. */
+  const monthOf = d => String(d).slice(0, 7);
+  const firstOf = m => m + '-01';
+  const monthEnd = d => { const [y, m] = String(d).slice(0, 7).split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
+  const nextMonth = d => { const [y, m] = String(d).slice(0, 7).split('-').map(Number); return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); };
+  /** The month a review made today is for: from the 15th, the next month; before it, this month. */
+  const revMonth = () => Number(today().slice(8, 10)) >= 15 ? nextMonth(today()) : monthOf(today());
+  /** A VAN list package's dates: 'month' = the monthly review, from the 1st of the next month; 'now' = mid-month, from the day approved. */
+  const listDates = when => { const T = today(); const f = when === 'month' ? firstOf(nextMonth(T)) : T; return { from: f, till: monthEnd(f) }; };
+  const LIST_AUDS = { dist: ['dist'], dealer: ['dealer'], farmer: ['farmer_pb', 'farmer_sn', 'farmer_snc', 'web'] };
+  const need019 = e => e && (e.code === 'ER_NO_SUCH_TABLE' || e.code === 'ER_BAD_FIELD_ERROR') ? bad('This needs migration 019 (monthly price reviews). Run it first; nothing was saved.') : e;
+  /** Issue 1 numbered document (the builder's Create PDF, and C2M's own on a list's start date). Inside the caller's transaction when there is one. */
+  async function issueDoc(aud, fields, opts, reasons, by, ctx) {
+    return tx(async () => {
+      const yr = today().slice(0, 4);
+      const ref = await plNextRef(yr); // push 10e (C-33): a counter per year, never a count
+      const data = await docData(aud, { ...opts, ref }, ctx);
+      const [r] = await q('INSERT INTO c2m_price_doc (ref, audience, addressee, fields_json, effective, valid_till, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)',
+        [ref, aud, data.addressee || PL.title(aud, data).to, JSON.stringify({ fields, client: opts.client || null, reasons, note: data.note, snapshot: data }), data.eff, data.till, by, now()]);
+      await audit(by, 'price_doc', r.insertId, 'create', null, { ref, aud, client: opts.client || null }, null);
+      if (aud === 'dist') await distIssued(data);
+      return { id: r.insertId, ref };
+    });
+  }
+  const defFields = aud => PL.fieldsFor(aud).filter(f => f[2]).map(f => f[0]);
+  /** C2M issues the documents of a VAN list on the day the list takes effect (renewed or changed). A failure is told, never blocks. */
+  async function autoListDocs(list, from, till, by) {
+    const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => autoListDocs(list, from, till, by)); return []; } // review of D-200: after the commit, so a PDF can never undo an approval
+    const made = [];
+    for (const aud of LIST_AUDS[list] || []) { try { made.push((await issueDoc(aud, defFields(aud), { eff: from, till }, {}, by, {})).ref); } catch (e) { console.error('[c2m] list PDF not issued: ' + e.message); await notice('cfo', `C2M could not issue the ${PL.AUDIENCES[aud]} PDF (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); } }
+    return made;
+  }
+  /** A white label client's list, issued by C2M: from eff, till the end of that month (or later when given). */
+  async function autoClientDoc(client, eff, till, by) {
+    const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => autoClientDoc(client, eff, till, by)); return null; } // review of D-200: after the commit
+    try { return (await issueDoc('wl', defFields('wl'), { client, eff, till: till || monthEnd(eff) }, {}, by, {})).ref; }
+    catch (e) { console.error('[c2m] client PDF not issued: ' + e.message); await notice('cfo', `C2M could not issue the ${client} price list (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); return null; }
+  }
+  /** A review "No change" for a client of a later month: its list is issued on the 1st of that month (run when C2M loads). */
+  async function applyDueReviews() {
+    let due = []; try { [due] = await q("SELECT * FROM c2m_review WHERE kind='client' AND outcome='nochange' AND issued=0 AND month<=?", [monthOf(today())]); } catch (e) { if (!need019(e).status) throw e; return; }
+    for (const r of due) { const [u] = await q('UPDATE c2m_review SET issued=1 WHERE id=? AND issued=0', [r.id]); if (!u.affectedRows) continue; if (r.month < monthOf(today())) continue; /* review: a month gone by is not issued backwards */ await autoClientDoc(r.ref, today() > firstOf(r.month) ? today() : firstOf(r.month), monthEnd(firstOf(r.month)), 'c2m'); writeVer++; }
+  }
+  /** Review of D-200: a review row still holds unless what it named was sent back, taken back, withdrawn or replaced. */
+  async function reviewOpen(r, kind) {
+    if (kind === 'list') { const [[v]] = await q('SELECT status FROM c2m_list_revision WHERE id=?', [r.ref_id]); return !v || ['sent_back', 'withdrawn', 'replaced', 'cancelled'].includes(v.status); }
+    if (r.outcome !== 'package') return false;
+    const [[n]] = await q("SELECT COUNT(*) n FROM c2m_price WHERE batch_id=? AND status IN ('proposed','approved')", [r.ref_id]); return !Number(n.n);
+  }
+  /* The CFO's monthly review: "No change" for a VAN list or a white label client, for this month or the next. */
+  app.post('/api/c2m/reviews', wrap(async (req, res) => {
+    const b = req.body || {}; const kind = b.kind === 'list' || b.kind === 'client' ? b.kind : null; if (!kind) throw bad('Pick a list or a client.');
+    if (!mayDo(req, kind === 'list' ? 'list.revise' : 'price.propose')) throw Object.assign(new Error('Your role cannot do this in C2M.'), { status: 403 });
+    const ref = String(b.ref || '').trim(); const T = today(), M = String(b.month || '');
+    if (![monthOf(T), nextMonth(T)].includes(M)) throw bad('Review this month or the next.');
+    if (kind === 'list' && !LIST_AUDS[ref]) throw bad('Pick the list.');
+    if (kind === 'client') { const [[c]] = await q("SELECT id FROM c2m_customer WHERE name=?", [ref]); if (!c) throw bad('This client is no longer in C2M.'); }
+    let out = {};
+    try { await tx(async () => {
+      const [[dup]] = await q('SELECT id, outcome, ref_id FROM c2m_review WHERE kind=? AND ref=? AND month=? FOR UPDATE', [kind, ref, M]);
+      if (dup) { if (!(await reviewOpen(dup, kind))) throw bad(`Already reviewed for ${M} (${dup.outcome === 'nochange' ? 'no change' : 'prices sent'}).`); await q('DELETE FROM c2m_review WHERE id=?', [dup.id]); } // review of D-200: a package sent back or taken back, or a renewal withdrawn, leaves the month open
+      if (kind === 'list') {
+        const [[busy]] = await q("SELECT id, status FROM c2m_list_revision WHERE list_name=? AND (status='proposed' OR (status='approved' AND applied=0)) FOR UPDATE", [ref]);
+        if (busy) throw bad(busy.status === 'proposed' ? 'A package of this list waits for the COO: it is this month\'s review. Wait for his decision, or take it back first.' : 'A package of this list is approved and waits for its date. It already renews the list.');
+        const from = T > firstOf(M) ? T : firstOf(M), till = monthEnd(firstOf(M));
+        const [r] = await q("INSERT INTO c2m_list_revision (list_name, items_json, reason, valid_from, valid_till, status, proposed_by, proposed_at, decided_by, decided_at) VALUES (?, '[]', ?, ?, ?, 'approved', ?, ?, ?, ?)", [ref, `Monthly review for ${M}: no change`, from, till, req.c2m.user, now(), req.c2m.user, now()]);
+        await audit(req.c2m.user, 'list_revision', r.insertId, 'no_change', null, { list: ref, month: M }, 'Monthly review: no change');
+        await q("INSERT INTO c2m_review (kind, ref, month, outcome, ref_id, by_user, at, issued) VALUES ('list', ?, ?, 'nochange', ?, ?, ?, 1)", [ref, M, r.insertId, req.c2m.user, now()]);
+        if (from <= T) { const [[rv]] = await q('SELECT * FROM c2m_list_revision WHERE id=?', [r.insertId]); await applyRevision(rv); }
+        out = { renewedFrom: from, till };
+      } else {
+        const issueNow = M === monthOf(T);
+        await q("INSERT INTO c2m_review (kind, ref, month, outcome, by_user, at, issued) VALUES ('client', ?, ?, 'nochange', ?, ?, ?)", [ref, M, req.c2m.user, now(), issueNow ? 1 : 0]);
+        await audit(req.c2m.user, 'review', ref, 'no_change', null, { month: M }, 'Monthly review: no change');
+        if (issueNow) out.ref = await autoClientDoc(ref, T, monthEnd(T), req.c2m.user);
+        out.issueOn = issueNow ? T : firstOf(M);
+      }
+      await notice('coo', `${personNm(req)} reviewed ${kind === 'list' ? LISTW[ref] : ref} for ${M}: no change. ${kind === 'list' ? 'The list is renewed' : 'Its monthly list is issued'} ${out.renewedFrom && out.renewedFrom > T ? 'on ' + dWords(out.renewedFrom) : out.issueOn && out.issueOn > T ? 'on ' + dWords(out.issueOn) : 'today'}.`, req.c2m.user);
+    }); } catch (e) { throw need019(e); }
+    res.json({ ok: true, ...out });
+  }));
+  /* White label: 1 package per client, approved or sent back as a whole (D-200). */
+  /** A client package is that client's review of the month, unless the month was already settled with No change (then the package stands on its own). */
+  async function clientPackageReview(client, batch, by) {
+    const M = revMonth(); const [[r]] = await q("SELECT id, outcome, ref_id FROM c2m_review WHERE kind='client' AND ref=? AND month=? FOR UPDATE", [client, M]);
+    if (r && !(await reviewOpen(r, 'client'))) return;
+    if (r) await q('DELETE FROM c2m_review WHERE id=?', [r.id]);
+    await q("INSERT INTO c2m_review (kind, ref, month, outcome, ref_id, by_user, at, issued) VALUES ('client', ?, ?, 'package', ?, ?, ?, 1)", [client, M, batch, by, now()]);
+  }
+  app.post('/api/c2m/prices/package', can('price.propose'), wrap(async (req, res) => {
+    const b = req.body || {}; const items = Array.isArray(b.items) ? b.items : []; if (!items.length) throw bad('Type at least 1 new price.');
+    const client = String(b.client || '').trim(); if (!client) throw bad('Pick the client.');
+    let ids = [];
+    try { await tx(async () => {
+      for (const it of items) { const cl = await clientOfPack(it.packId); if (cl !== client) throw bad('Every pack of a package belongs to its client.');
+        try { ids.push(await proposeOne(req, { ...it, reason: b.reason, belowReason: it.below ? b.belowReason : null })); } catch (e) { const P = await packWords(it.packId).catch(() => 'a pack'); throw Object.assign(new Error(`${P}: ${e.message}`), { status: e.status || 400 }); } }
+      await q(`UPDATE c2m_price SET batch_id=? WHERE id IN (${qs(ids)})`, [ids[0], ...ids]);
+      await clientPackageReview(client, ids[0], req.c2m.user);
+      await audit(req.c2m.user, 'price_package', ids[0], 'propose', null, { client, n: ids.length }, b.reason);
+    }); } catch (e) { throw need019(e); }
+    res.json({ ok: true, batch: ids[0], n: ids.length });
+  }));
+  app.post('/api/c2m/prices/package/:batch/approve', can('price.approve'), wrap(async (req, res) => {
+    let out = {};
+    await tx(async () => {
+      const [P] = await q("SELECT * FROM c2m_price WHERE batch_id=? AND status='proposed' ORDER BY id FOR UPDATE", [req.params.batch]); if (!P.length) throw moved();
+      for (const p of P) { await notSelf(p.proposed_by, req); await approveOne(p, req); }
+      const cl = await clientOfPack(P[0].client_pack_id);
+      let rv = null; try { [[rv]] = await q("SELECT month FROM c2m_review WHERE kind='client' AND ref_id=? AND outcome='package'", [P[0].batch_id]); } catch (e) { if (!e || e.code !== 'ER_NO_SUCH_TABLE') throw e; }
+      const tillM = rv && rv.month > monthOf(today()) ? rv.month : monthOf(today());
+      await audit(req.c2m.user, 'price_package', P[0].batch_id, 'approve', null, { n: P.length }, null);
+      out = { ok: true, n: P.length, cl, tillM, by: P[0].proposed_by };
+    });
+    const ref = out.cl ? await autoClientDoc(out.cl, today(), monthEnd(firstOf(out.tillM)), req.c2m.user) : null; // after the commit
+    await tellSender(out.by, `Approved by the COO: ${out.n} ${out.n === 1 ? 'price' : 'prices'} for ${out.cl}, in force from today.${ref ? ` Its price list ${ref} is issued.` : ''}`, req.c2m.user);
+    res.json({ ok: true, n: out.n, ref });
+  }));
+  app.post('/api/c2m/prices/package/:batch/sendback', can('price.approve'), wrap(async (req, res) => {
+    const reason = String((req.body || {}).reason || '').trim(); if (!reason) throw bad('Write the note for the CFO: what to change.');
+    await tx(async () => {
+      const [P] = await q("SELECT id, proposed_by, client_pack_id FROM c2m_price WHERE batch_id=? AND status='proposed' FOR UPDATE", [req.params.batch]); if (!P.length) throw moved();
+      await q("UPDATE c2m_price SET status='sent_back', back_reason=?, decided_by=?, decided_at=? WHERE batch_id=? AND status='proposed'", [reason.slice(0, 400), req.c2m.user, now(), req.params.batch]);
+      await audit(req.c2m.user, 'price_package', req.params.batch, 'sent_back', null, { n: P.length }, reason);
+      const cl = await clientOfPack(P[0].client_pack_id);
+      await tellSender(P[0].proposed_by, `Sent back by the COO: ${P.length} ${P.length === 1 ? 'price' : 'prices'} for ${cl}. Note: ${reason.slice(0, 200)}`, req.c2m.user);
+    });
+    res.json({ ok: true });
+  }));
   app.post('/api/c2m/pricedocs', wrap(async (req, res) => {
     const b = req.body || {}; const aud = b.audience;
     if (!PL.AUDIENCES[aud]) throw bad('Pick who the list is for.');
@@ -3471,22 +3626,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (!viewer && b.till && (!isDate(b.till) || (b.eff && b.till < b.eff))) throw bad('Till must be a date after the From date.');
     const opts = viewer ? { client: b.client } : { client: b.client, eff: b.eff, till: b.till, note: b.note };
     const reasons = viewer ? {} : (b.reasons && typeof b.reasons === 'object' ? b.reasons : {});
-    const id = await tx(async () => {
-      const yr = today().slice(0, 4);
-      const ref = await plNextRef(yr); // push 10e (C-33): a counter per year, never a count
-      const data = await docData(aud, { ...opts, ref });
-      const [r] = await q('INSERT INTO c2m_price_doc (ref, audience, addressee, fields_json, effective, valid_till, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)',
-        [ref, aud, data.addressee || PL.title(aud, data).to, JSON.stringify({ fields, client: b.client || null, reasons, note: data.note, snapshot: data }), data.eff, data.till, req.c2m.user, now()]);
-      await audit(req.c2m.user, 'price_doc', r.insertId, 'create', null, { ref, aud, client: b.client || null }, null);
-      // A distributor list issued is the list the distributors now have: each row's printed price becomes its prev (D-42)
-      if (aud === 'dist') { const nmk = x => `${x.p}|${x.pack || ''}`; const byPack = new Map((data.list || []).filter(x => x.packId != null).map(x => ['p' + Number(x.packId), x.now])), byName = new Map((data.list || []).map(x => [nmk(x), x.now])); const printed = { has: k => byPack.has(k) || byName.has(k), get: k => byPack.has(k) ? byPack.get(k) : byName.get(k) }; const pk = d => d.packId != null && byPack.has('p' + Number(d.packId)) ? 'p' + Number(d.packId) : nmk(d); // by master pack after the carry-over (D-87); before it the printed rows carry no pack, so by name as before (review 1.0.3, seventh check, finding 1) // by master pack (D-87): the printed name comes from the master
-        const [all] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='dist' FOR UPDATE");
-        for (const row of all) { const d = JSON.parse(row.data_json); const k = pk(d); if (!printed.has(k) || printed.get(k) == null) continue; d.prev = printed.get(k); d.sentSet = 1; delete d.prevPack; await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), row.id]); } 
-        /* a pack added by a revision approved and waiting for its date, printed on this list: that price is what distributors now have (review 1.0.3, sixth check, finding 2) */
-        const [wr] = await q("SELECT id, items_json FROM c2m_list_revision WHERE list_name='dist' AND status='approved' AND applied=0 FOR UPDATE");
-        for (const w of wr) { const its = JSON.parse(w.items_json); let ch = 0; for (const it of its) { if (!(it.id == null && it.added)) continue; const v = printed.get('p' + Number(it.packId)); if (v == null) continue; it.keep = { ...(it.keep || {}), prev: v }; ch = 1; } if (ch) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(its), w.id]); } }
-      return { id: r.insertId, ref };
-    });
+    const id = await issueDoc(aud, fields, opts, reasons, req.c2m.user); // D-200: the same function C2M uses for its own documents
     res.json(id);
   }));
   /** The latest issued document of every list (and of every white label client): the Price lists tab downloads these, so a download makes no new number (Tahir, 11 Nov 2026). */

@@ -443,3 +443,11 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Accepted below target | A pack price or white label client the COO accepts below target until a review date | c2m_accept; state accepts, acceptReady |
 | Acceptance ended | The acceptance no longer holds: cost up, price down, GP more than 2 points below the accepted GP, or the date passed | page only (accOf) |
 | decide_reason | The COO's reason for refusing a setting or target change | c2m_setting_request, c2m_target_request |
+
+## 10.32 1 Dec 2026 (D-200)
+| Term | Meaning | Where |
+|---|---|---|
+| Monthly price review | The CFO's review of each VAN list and white label client for a month: No change, or a package | c2m_review; state reviews, m019 |
+| Package | The new prices of 1 client (or 1 VAN list) sent together, approved or sent back as a whole | c2m_price.batch_id; c2m_list_revision (1 per list) |
+| Monthly review / Mid-month | A VAN list package from the 1st of next month, or from the day the COO approves it | POST /lists/revise when: month | now |
+| Review month | From the 15th, next month; before it, this month | revMonth (server), revMonthC (page) |

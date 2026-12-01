@@ -1691,3 +1691,20 @@ Files changed since the last entry: docs 12, this entry. Not pushed. Ready to pu
 - Next: Tahir pushes (and runs migration 018 on production when he chooses); Claude checks live, read only. Still open for Yawar on live: set the 5 list targets and freight; renew the 3 VAN lists; give V-Borate 17% 1 kg a packing bill.
 
 Files changed since the last entry: c2m-routes.js, c2m.js, c2m.css, migrations/018 (2 new), tests/page-199.test.js and routes-199.test.js (new), tests/page-198.test.js, page-appr.test.js, tests/README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (7): Yawar's price list report; D-200 ruled (MODULE: C2M)
+- Live, read only: D-199 is live (What's changed 2026-12-01b). The Distributor list's New price boxes are locked because Yawar's revision of that list (1 price, sent 1 Dec, id 1) waits for Tahir; only a hover tooltip says so. Approving or sending it back unlocks the list.
+- Tahir ruled D-200 (docs 06): monthly certification per list, "No change" renews by itself; changes as 1 package per list; white label as 1 package per client; C2M issues the PDFs itself. Dates to confirm (proposed: 1st to month end, review due by the 25th). Not built.
+
+Files changed since the last entry: docs 06, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (8): D-200 built: the monthly price cycle (MODULE: C2M)
+- Tahir ruled the dates and "Yes, build it". Built (docs 06, D-200): no Monday rule for prices (a client price is in force the day the COO approves it); VAN lists run 1st to month end, a package is "Monthly review" (from the 1st) or "Mid-month" (from the day approved); the Monthly price review for the CFO (from the 15th, due the 25th; a VAN list with no list this month at once): No change renews a list by itself (no COO step; he gets a notice), a client's list is issued on the 1st; white label prices go as 1 package per client, approved or sent back with a note as a whole; C2M issues the new PDFs itself, after the decision is saved.
+- Migration 019_c2m_price_review (.sql and .PRODUCTION.sql). Before it: client prices 1 at a time, Renew (D-198) for VAN lists, the review says it is needed; the dates and PDFs work without it.
+- What's changed 2026-12-01c; Guide: Do the monthly price review; Approve a client's price package; 3 jobs reworded. Docs 01, 03, 04, 06, 07, 08, 10, 11, 12.
+- Tests: page-200 (20), routes-200 (40); 4 older tests adjusted. Whole suite 997 pass. Independent review: 7 bugs fixed.
+- On live now (seen today): Yawar's distributor revision (id 1, 1 price) waits for Tahir and locks that list's boxes; Tahir approves or sends it back.
+- Next: Tahir pushes D-199 and D-200 together (or in turn) and runs migrations 018 and 019 on production when he chooses; Claude checks live, read only.
+
+Files changed since the last entry: c2m-routes.js, c2m.js, c2m.css, migrations/019 (2 new), tests/page-200.test.js and routes-200.test.js (new), tests/page-185, page-199, routes-198, routes-199, README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.
+- Correction to the entry above: D-199 is already pushed (commit c971f27, main in sync with origin). Only D-200 is waiting. Migrations 018 and 019 both still go to production by hand.

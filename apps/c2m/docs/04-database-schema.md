@@ -866,3 +866,9 @@ File: apps/c2m/migrations/018_c2m_accept_decide.sql and .PRODUCTION.sql. Safe to
 - c2m_accept (new): id, kind VARCHAR(10) (pack | client), ref VARCHAR(160) (pack id or client name), reason VARCHAR(400), until_day DATE (review date), gp_at DECIMAL(8,3), cost_at DECIMAL(12,4), price_at DECIMAL(12,4) (at acceptance), status VARCHAR(12) (active | ended | replaced), by_user, at, ended_by, ended_at; KEY ix_accept (kind, ref, status).
 - c2m_setting_request.decide_reason and c2m_target_request.decide_reason (new, VARCHAR(400) NULL): the reason of a refusal, read by the CFO.
 Local first (van_platform); production later by hand (Tahir, 23 Sept 2026 rule). Until 018 runs, Accept below target says the migration is needed and a refusal keeps its reason in the change record and the notice only.
+
+## 4.26 Migration 019 (1 Dec 2026, D-200): monthly price review; white label packages
+File: apps/c2m/migrations/019_c2m_price_review.sql and .PRODUCTION.sql. Safe to run twice.
+- c2m_review (new): id, kind VARCHAR(10) (list | client), ref VARCHAR(160) (dist, dealer, farmer, or the client's name), month CHAR(7), outcome VARCHAR(10) (nochange | package), ref_id INT (the list revision, or the package's batch_id), by_user, at, issued TINYINT (a client's No change: 1 once its list is issued); UNIQUE uq_review (kind, ref, month).
+- c2m_price.batch_id (new, INT NULL, KEY ix_price_batch): the id of the first price of the package, on every price of it.
+Local first (van_platform); production later by hand. Until 019 runs: client prices 1 at a time, Renew for VAN lists, the review says the migration is needed; the dates and the PDFs work without it.

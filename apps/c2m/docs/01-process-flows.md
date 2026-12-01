@@ -952,3 +952,9 @@ flowchart TD
 1. A person sends something (a price, a list revision, a setting, a target, a cost change, a recipe step). It shows amber, "With <next person> since …", on its row and under What I sent.
 2. The COO approves: it turns green, "Approved …, in force from …", and the sender gets a notice. He sends back or refuses (with a reason): it turns red with the reason, and the sender gets a notice; the sender revises and resends, or drops it.
 3. A price or white label client that stays below target on purpose: the COO presses Accept below target, writes why and a review date. It shows grey and leaves the red counts. It turns red again by itself when it gets worse (cost up, price down, GP more than 2 points lower) or the date passes; the COO then accepts it again or acts.
+
+## 1.54 The monthly price cycle (owner: Tahir rules; Yawar reviews; Tahir approves; D-200, 1 Dec 2026)
+1. From the 15th, Approvals gives the CFO "Monthly price review for <next month>", due by the 25th; a VAN list with no list for this month is asked for at once.
+2. For each VAN list: No change (renewed by itself from the 1st to the month end; C2M issues its PDF that day), or new prices as 1 package from the 1st. The COO approves it (it waits for the 1st) or sends it back with a note.
+3. For each white label client: No change (its list is issued on the 1st), or its new prices as 1 package. The COO approves the whole package (in force that day; C2M issues the client's list) or sends it back with a note.
+4. Mid-month: a VAN list package marked Mid-month, or a client package, takes effect the day the COO approves it.

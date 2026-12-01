@@ -1123,3 +1123,8 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Tests: page-199 (33), routes-199 (30); page-198 and page-appr changed (What's changed order; the 4th tab). Whole suite 937 pass (874 + 63). routes-199 fails on the routes before D-199.
 - Independent review: 5 bugs fixed (Clients page without tags or Accept; Margin acceptance on 2 bases; blocked text from the wrong version; notices inside the transaction; an ended acceptance stuck red) and 2 minors (a failed cost change red; an unused constant).
 - Not tested: a deadlock on the notice itself (the code path is covered: notices run after commit); the page before migration 018 on live data. Not confirmed: whether the Margin GP filter counts should also leave out accepted clients (built so: yes).
+
+## 1 Dec 2026: D-200 built, tests and independent review
+- Built: no Monday rule for prices; the When choice of a VAN list package; the monthly price review (No change, packages); white label packages; PDFs issued by C2M. Migration 019 (c2m_review; c2m_price.batch_id): written, run on the throwaway test database; not on van_platform (XAMPP's MySQL does not start); production by Tahir by hand.
+- Tests: page-200 (20), routes-200 (40); page-185 (belowT now in 6 places), page-199 and routes-198 and routes-199 adjusted (What's changed order; C2M issues the distributor PDF itself; the notice wording). Whole suite 997 pass (937 + 60).
+- Independent review: 7 bugs fixed (docs 06, D-200).

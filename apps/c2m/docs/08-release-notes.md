@@ -1301,3 +1301,10 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - Accept below target (COO) for a price or a white label client, with a reason and a review date: grey until it gets worse or the date passes.
 - Approve cost says before the press which pack is not costed yet and why.
 - Migration 018 (c2m_accept; decide_reason): local file; production by hand.
+
+## 2026-12-01c: the monthly price review; prices in force the day approved (D-200)
+- No Monday rule for prices: white label prices in force the day the COO approves them; VAN list packages from the 1st (monthly review) or the day approved (mid-month), to the month end.
+- Monthly price review for the CFO, due by the 25th: No change renews a VAN list by itself; a client's list is issued on the 1st.
+- White label prices go as 1 package per client; the COO approves or sends back the whole package with a note.
+- C2M issues the new PDFs itself the day a list takes effect.
+- Migration 019 (c2m_review; c2m_price.batch_id): local file; production by hand.

@@ -75,7 +75,7 @@ setTimeout(async () => {
     // 6. Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())');
     ok(/Accept a price or a client below target/.test(G) && /See what you sent and what became of it/.test(G), 'Guide: the 2 new jobs (for the COO)');
-    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01b' && E('CHANGELOG[CHANGELOG.length - 1].items.length') === 5, "What's changed: 2026-12-01b is the newest, 5 items");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01b') || { items: [] }).items.length") === 5 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-01b')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-01a')") + 1, "What's changed: 2026-12-01b, 5 items, after 01a (D-200 came later)");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-199: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

@@ -73,7 +73,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
     R = await post('yawar', '/api/c2m/lists/revise', { list: 'dist', items: [{ id: row.id, values: { now: '5100' } }], reason: 'Urea up', urgent: true, urgentWhy: 'test' }); ok(R.s === 200, 'Lists: a distributor price revision is sent: ' + JSON.stringify(R.j));
     const [[n]] = await pdq("SELECT id FROM c2m_list_revision WHERE list_name='dist' AND status='proposed'"); R = await post('tahir', `/api/c2m/lists/revisions/${n.id}/approve`); ok(R.s === 200, 'Lists: approved');
     const r = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const a = ((r.j || {}).docs || []).find(x => x.id === distDoc), b = ((r.j || {}).docs || []).find(x => x.id === farmDoc);
-    ok(a && a.behind === true, 'Lists: after the approved revision the distributor PDF is behind: ' + JSON.stringify(a));
+    const dNew = ((r.j || {}).docs || []).find(x => x.audience === 'dist'); /* D-200: C2M issues the distributor PDF itself the day the revision takes effect, so the latest is current */
+    ok(!a && dNew && dNew.id > distDoc && dNew.behind === false, 'Lists: after the approved revision C2M issued a new distributor PDF, not behind: ' + JSON.stringify(dNew));
     ok(b && b.behind === false, 'Lists: the farmer PDF, untouched, is not: ' + JSON.stringify(b)); }
 
   // A1: a waiting price is never cut off by the last 60

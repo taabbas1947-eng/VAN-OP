@@ -711,3 +711,6 @@ main details.box:not(.form)[open]>summary{border-bottom:1px solid var(--line)}
 .stag.s-off{color:var(--muted);background:var(--clay)}
 .jrow.sent{border-left:3px solid var(--line)}.jrow.sent.s-wait{border-left-color:var(--late)}.jrow.sent.s-ok{border-left-color:var(--ok)}.jrow.sent.s-back{border-left-color:var(--over)}
 tr.r-acc td:first-child{box-shadow:inset 3px 0 0 var(--clay)}
+/* D-200: when a VAN list package takes effect */
+fieldset.cycm{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0;display:grid;gap:6px;flex:1 1 320px}fieldset.cycm legend{font-size:12px;font-weight:600;color:var(--muted);padding:0 4px}fieldset.cycm label{display:flex;gap:8px;align-items:center;font-weight:400}
+.cycn{align-self:center}

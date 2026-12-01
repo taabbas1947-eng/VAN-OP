@@ -15,7 +15,7 @@ setTimeout(async () => {
     ok(!/\.total \/ \(1 - |c \/ \(1 - t \/ 100\) :|C\(k\) \/ \(1 - /.test(src.replace(/const tpFor = [^\n]*/, '')), 'C6: no screen writes the formula itself any more');
     // C3 on the New client prices grid and the COO's card (review M1, m3): 1 helper, with the allowance
     ok(E('belowT(22.97, 23)') === false && E('belowT(22.94, 23)') === true && E('belowT(22.97, null)') === false && E('belowT(null, 23)') === false, 'C3: belowT has the 0.05 point allowance');
-    ok(!/ngp < r\.t\b/.test(src) && !/gp < t \? 'late'/.test(src) && (src.match(/belowT\(r\.ngp, r\.t\)/g) || []).length === 5, 'C3: the New client prices grid uses belowT in all 5 places: ' + (src.match(/belowT\(r\.ngp, r\.t\)/g) || []).length);
+    ok(!/ngp < r\.t\b/.test(src) && !/gp < t \? 'late'/.test(src) && (src.match(/belowT\(r\.ngp, r\.t\)/g) || []).length === 6, 'C3: the New client prices grid uses belowT in all 6 places (D-200: the package send is the 6th): ' + (src.match(/belowT\(r\.ngp, r\.t\)/g) || []).length);
     // C3: the below-target reason follows the pack colour's 0.05 point allowance
     const K = t => ({ cost: { total: 77.03 }, approvedCost: 77.03, product: { target: t } });
     w.__K = K(23); E("propose = { v: '100' }"); let N = E('propNow(window.__K)');

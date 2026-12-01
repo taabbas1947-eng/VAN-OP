@@ -1316,3 +1316,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - 1 table, the 5 lists side by side; price by hand, GP on cost beside it; with FED under lists 1 and 2; checks (Sindh above Punjab, credit above cash) that never block.
 - Review before send; 1 send for every list; the COO approves it all or sends it back with a note.
 - 1 price for distributors and dealers (no extra discount, no FRP). Migration 020.
+
+## 2026-12-01f: prices in whole rupees (D-203)
+- VAN brand list prices are typed and shown as whole rupees; a decimal is named before sending and refused by the server.

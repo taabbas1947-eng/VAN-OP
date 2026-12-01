@@ -248,3 +248,6 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 ## 1 Dec 2026 (change list 2026-12-01e, D-202)
 - Change VAN brand list prices: rewritten for the master price table (type by hand, GP beside it, Review and send, 1 send for every list).
 - New job, COO: Approve the VAN price lists (1 send, Approve all or Send back with a note).
+
+## 1 Dec 2026 (change list 2026-12-01f, D-203)
+- Change VAN brand list prices, step 2: "Type the new prices by hand, in whole rupees."

@@ -1156,3 +1156,10 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Saved on live, at Tahir's request: product 49 renamed VL-Potash -> VL-Potash Special (Setup, Products and variants, Edit; the first try, VL-Potash 3 L, was refused: no pack size in a name). Its O2S names kept (VL-Potash (3 L recipe), VL-Potash).
 - Walked with screenshots as Tahir, and Approvals with the CFO's rights set in the page: Approvals, Clients (White Label, Syngenta; VAN Brands master table), Margin, Costs, Price lists, Products, Reports, Setup, Guide. No page error in the console.
 - Fixed in code after the walk: the "price lists have ended" job still said Renew and issue the PDF (now: the monthly review; C2M issues the PDF); the above-MRP job pointed to See all 5 side by side and the FRP buttons; a client price below cost read "below target" (now "below cost"); the Sindh Recommended MRP had lost its button with the FRP one (now "Change Recommended MRP, list 2 (Sindh)"). Page tests 672 pass.
+
+## 1 Dec 2026: D-203 built; D-204 ruled
+- D-203: page-202 +1 (a decimal named in the review), routes-202 +1 (a decimal refused, named). Whole suite 1042 pass. F2 of the review of 1 Dec settled: whole rupees.
+- D-204: list targets for Margin only; no code change. Open: a Sindh distributor on list 1 or list 2.
+
+## 1 Dec 2026: D-205
+- routes-202 +1 (listFor: a Sindh distributor on list 2, others and unknown on list 1, a Sindh dealer on list 2). Whole suite 1043 pass.

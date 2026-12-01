@@ -36,7 +36,7 @@ Each file can also run alone, for example `node apps/c2m/tests/page-10g.test.js`
 `<name>: <n> pass, <m> fail`; run.js adds them up, shows why a file gave no result, and ends with exit code 1 if any
 check failed.
 
-## What they check (1 Dec 2026: 1040 checks)
+## What they check (1 Dec 2026: 1043 checks)
 
 | File | Checks | What |
 |---|---|---|
@@ -61,8 +61,8 @@ check failed.
 | routes-199.test.js | 30 | D-199: notices to the sender (price approved, sent back; none to oneself), a refusal needs a reason, kept and told (setting, target), target approved told; accept below target (COO only, reason, date after today and within a year, pack or client known, 1 active, end once, state, change record); list revision approved and sent back told; a failed decision sends nothing |
 | page-200.test.js | 24 | D-200: no Monday for client prices, the When choice of a VAN package, the monthly review (which lists and clients, before and from the 15th, colours, No change only where due, before migration 019), a package as 1 COO job and its panel, Guide and What's changed; D-201: nothing waits for Monday (What's changed, Guide, the cost form line) |
 | routes-200.test.js | 40 | D-200: No change for a VAN list this month and next (dates, PDF issued by C2M, once a month, the right), a mid-month package in force the day approved with its PDF, the monthly package waits for the 1st and is the review, a client package refused all or nothing, approved as a whole in force today with its list, sent back with a note, a price of a package not decided alone, client No change waits for the 1st; a waiting renewal does not block a mid-month package; a sent-back package reopens the month; taking back 1 price takes back its package |
-| page-202.test.js | 19 | D-202: the master price table (5 lists, no target column, with FED under lists 1 and 2, GP on cost, the checks), review before send, 1 send after migration 020, the COO's 1 job and panel, the CFO's 1 sent-back line, 1 review row for the 5 lists, Guide and What's changed |
-| routes-202.test.js | 23 | D-202: 1 send for 3 stores (1 bundle), a member not decided alone, sent back with a note as a whole, replaced by a new send, taken back as a whole, approved as a whole in force today, 1 price on the Sindh list (no discount, with FED), every list's PDF issued, 1 No change for every list |
+| page-202.test.js | 21 | D-202: the master price table (5 lists, no target column, with FED under lists 1 and 2, GP on cost, the checks), review before send, 1 send after migration 020, the COO's 1 job and panel, the CFO's 1 sent-back line, 1 review row for the 5 lists, Guide and What's changed |
+| routes-202.test.js | 25 | D-202: 1 send for 3 stores (1 bundle), a member not decided alone, sent back with a note as a whole, replaced by a new send, taken back as a whole, approved as a whole in force today, 1 price on the Sindh list (no discount, with FED), every list's PDF issued, 1 No change for every list |
 | routes-195.test.js | 14 | The 2 routes of D-195: Remind (COO only, the step's role, once a day, change record) and red clients seen (COO only, bounded, not in the change record) |
 | routes-p4.test.js | 55 | Phase 4: a recipe from draft to approved cost (QC nutrient and packing bill blockers, the cost rollup, every step in the change record), a price, a target and a setting through the COO; a rate change to a re-approval item and the new approved cost; an unmatched O2S name settled and its trucks costed |
 | page-bar.test.js | 21 | The top bar of 24 Nov: 7 places, the gear and the Guide beside the name, what folds under More, the phone bar, the Guide's wording (D-189) |

@@ -52,7 +52,7 @@ function isCash(terms) {
 /** The list and column a VAN brand PO line is compared with, or { none } with the reason it is not compared. channel: O2S words. */
 function listFor(channel, region, terms, opts) {
   const ch = String(channel || '').trim().toLowerCase(), reg = regionOf(region);
-  if (ch === 'distributor') return { list: 'dist', col: 'now' };
+  if (ch === 'distributor') return reg === 'Sindh' ? { list: 'dealer', col: 'net' } : { list: 'dist', col: 'now' }; // D-205 (Tahir, 1 Dec 2026): a Sindh distributor is on list 2, Distributor and dealer, Sindh; any other, or region unknown, list 1
   if (ch === 'dealer') {
     if (reg === 'Punjab') return { list: 'dist', col: 'now' };
     if (reg === 'Sindh') return { list: 'dealer', col: 'net' };

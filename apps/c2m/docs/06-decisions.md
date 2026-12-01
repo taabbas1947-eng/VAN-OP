@@ -395,3 +395,17 @@ The full record with every option and discussion is "E:\Cost and Pricing\Costing
 - Open for Tahir: whether Margin should keep judging VAN brand sales against each list's target and freight (R55), now that pricing no longer uses them.
 
 - 1 Dec 2026, after the live walk: the Sindh list (list 2) keeps its Recommended MRP, changed with "Change Recommended MRP, list 2 (Sindh)" under the master table (beside list 1's); only its FRP and extra discount are gone. Tahir ruled the 3 L VL-Potash a separate product with a separate recipe; renamed "VL-Potash Special" on live by Claude at his request (a pack size in a name is refused, ruling of 20 Oct 2026).
+
+## D-203, 1 Dec 2026: prices in whole rupees (Tahir: "price to be as round off whole number, no decimal"). Ruled; F2 of the review of 1 Dec settled.
+- Every price prints and is typed as a whole rupee, no decimal: the price list PDFs already round to whole rupees (c2m-pricelist.js rs()); docs 09 F-21 (2 decimals) is to be changed to whole rupees. White label client prices are already whole rupees (22 Oct 2026). Not built yet: the master table of the VAN lists still takes and shows decimals (e.g. farmer prices 1,098.9 and 1,230.77 on live), and prices worked out with FED are shown to the rupee only on the PDF.
+- Also open: how Margin judges VAN brand sales (R55, the list targets); to be discussed with Tahir.
+
+## D-203 built, 1 Dec 2026: whole rupees on the VAN lists
+- The master table shows each list price to the rupee; a decimal typed is named in Review and send and refused before anything goes; the server refuses a list price with a decimal ("a list price is a whole rupee ... Type 5001"). The discount field (a fraction, no longer used) is not checked. Prices already stored with a decimal (some farmer prices on live) stay as they are until revised and print rounded, as before. Docs 09 F-21 changed. What's changed 2026-12-01f; Guide: Change VAN brand list prices, step 2.
+
+## D-204, 1 Dec 2026: list targets for Margin only (Tahir: "List targets, Margin only")
+- How Margin judges VAN brand sales stays as it is (R55): each truck is put on the price list of its channel and region (distributor: list 1; dealer Punjab or elsewhere: list 1; dealer Sindh: list 2; farmer Punjab and VGreen: list 3; farmer Sindh cash and COBO: list 4; farmer Sindh credit: list 5); GP = sales − (approved cost on the truck's date + that list's freight); judged against that list's target GP. The list targets and freight are used by Margin only, never for pricing (D-202); set on the list cards ("Open them" above the master table), the CFO proposes, the COO approves. On live 1 Dec 2026 only list 1 has a target (35%) and no list has freight: sales on lists 2 to 5 show GP, not judged, until their targets are set.
+- Not ruled (asked 1 Dec 2026): whether a Sindh distributor's sales move from list 1 to list 2 (Distributor and dealer, Sindh). Today: list 1.
+
+## D-205, 1 Dec 2026: a Sindh distributor is on list 2 (Tahir: "Yes, move to list 2")
+- A truck or PO of a distributor in Sindh is priced and judged on list 2, Distributor and dealer, Sindh (its 1 price; its target and freight in Margin); any other distributor, or one whose region is not known, on list 1. Dealers as before (Punjab or elsewhere list 1, Sindh list 2). Changed in c2m-pricecheck.js listFor, used by the VAN brand PO price check and by Margin. Docs 09 F-32. Margin and the price check of past trucks of Sindh distributors move to list 2 at the next read.

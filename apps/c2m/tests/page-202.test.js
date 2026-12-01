@@ -32,6 +32,7 @@ setTimeout(async () => {
     ok(rr.length === 2 && /2\. Distributor and dealer, Sindh/.test(rr[0]) && /1,200/.test(rr[0]) && /1,300/.test(rr[0]) && /with FED 1,365/.test(rr[0]), 'the review lists each change with now, new and with FED: ' + rr.join(' | '));
     ok(/Every check is fine/.test(h.textContent), 'with the new prices every check is fine');
     ok(h.querySelector('#nmxr') && h.querySelector('input[name="nmxm"]') && h.querySelector('[data-ncp-mxsend]') && /2 prices on 2 lists go to the COO as 1 send/.test(h.textContent), 'reason, When and Send in the review; 1 send');
+    E("ncp.mx = { '5001|dealer|nsv': '1300.5' }"); ok(/Whole rupees only:.*1300\.5/.test(E('mxReviewBody()')), 'D-203: a decimal is named in the review');
     E("ncp.mx = { '5001|dealer|nsv': '1100' }"); h = frag(E('mxReviewBody()')); ok(/Checks \(you can still send\): 2/.test(h.textContent) && h.querySelector('[data-ncp-mxsend]'), 'a check never stops the send');
     ok(/api\('\/api\/c2m\/lists\/revise-all'/.test(SRC) && /if \(ST\.m020 && !only\)/.test(SRC), 'the send is 1 call for every list after migration 020');
     E('ncp.mx = {}');
@@ -50,7 +51,7 @@ setTimeout(async () => {
     h = frag(E('reviewBody()')); ok(h.querySelector(`[data-revno='["lists","all","2026-12"]']`), 'No change for the 5 lists at once');
     // 5. Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/Review and send/.test(G) && /master price table/.test(G), 'Guide: the master table and Review and send');
-    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01e' && E('CHANGELOG[CHANGELOG.length - 1].items.length') === 3, "What's changed: 2026-12-01e is the newest");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01e') || { items: [] }).items.length") === 3 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01f', "What's changed: 2026-12-01e (3 items), then 01f, whole rupees");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-202: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

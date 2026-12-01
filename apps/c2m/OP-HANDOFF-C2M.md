@@ -1777,3 +1777,23 @@ Files changed since the last entry: this entry. Not pushed. Ready to push.
 - Fixed in code: the ended-lists job text, the above-MRP job text, "below cost" on a client price row, the Sindh Recommended MRP button. Page tests 672 pass. Not pushed. Ready to push.
 
 Files changed since the last entry: c2m.js, tests/page-202.test.js, docs 06, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (19): the 4 fixes live (MODULE: C2M)
+- Tahir pushed. Live, read only (the CFO's rights set in the page): the ended-lists job points to the monthly review; the above-MRP job points to the master table and the 2 Recommended MRP buttons, both under the table; VL-Potash Special in place.
+- Next: Yawar's December review (Nitro Sulfur 25 kg below cost on 4 lists; 6 prices above the printed MRP; VL-Potash 1 L farmer prices). Open for Tahir: Margin's list targets (R55); F2 (PDF whole rupees or 2 decimals).
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (20): D-203 whole rupees built; D-204 list targets for Margin only (MODULE: C2M)
+- Tahir: prices as whole rupees, no decimal; Margin keeps judging VAN sales against the list targets (Margin only). Built D-203 (the master table shows whole rupees; a decimal is named in the review and refused by the server). D-204 needs no code: the list targets and freight are set on the list cards ("Open them" above the master table); only list 1 has a target (35%) on live.
+- Tests: whole suite 1042 pass. What's changed 2026-12-01f.
+- Open for Tahir: a Sindh distributor's sales on list 1 (today) or list 2.
+- Next: Tahir pushes; Yawar sets the other 4 list targets (and freight, if any) and does the December review.
+
+Files changed since the last entry: c2m-routes.js, c2m.js, tests/page-202.test.js, routes-202.test.js, README.md, docs 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (21): D-205 Sindh distributors on list 2 (MODULE: C2M)
+- Tahir: move Sindh distributors to list 2. Built: listFor picks list 2 for a distributor in Sindh (price check and Margin). Whole suite 1043 pass.
+- Next: Tahir pushes (D-203, D-205 together); Claude checks live, read only. Yawar: the other 4 list targets for Margin; the December review.
+
+Files changed since the last entry: c2m-pricecheck.js, tests/routes-202.test.js, README.md, docs 06, 09, 12, this entry. Not pushed. Ready to push.

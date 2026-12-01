@@ -31,6 +31,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   { const s = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; ok(s.m020 === true, 'the state says migration 020 is there'); }
   // 1. 1 send for every list
   let R = await post('yawar', '/api/c2m/lists/revise-all', { lists: {}, reason: 'x', when: 'now' }); ok(R.s === 400, 'an empty send is refused');
+  R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { dist: [{ id: d1.insertId, values: { now: '5000.5' } }] }, reason: 'x', when: 'now' }); ok(R.s === 400 && /whole rupee/.test(R.j.error) && /Type 5001/.test(R.j.error), 'D-203: a list price with a decimal is refused, named: ' + JSON.stringify(R.j));
   R = await send(5000, 5100, 6000); ok(R.s === 200 && R.j.lists === 3 && R.j.rows === 3, 'the CFO sends 3 lists at once: ' + JSON.stringify(R.j)); const b1 = R.j.bundle;
   { const V = await revs(); ok(V.length === 3 && V.every(v => v.status === 'proposed' && Number(v.bundle_id) === b1), 'they are 1 send (1 bundle): ' + JSON.stringify(V)); }
   { const s = (await call('yawar', 'GET', '/api/c2m/state')).j || {}; ok((s.listRevisions || []).filter(r => Number(r.bundle_id) === b1).length === 3, 'the state carries the send'); }
@@ -58,6 +59,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   R = await post('yawar', '/api/c2m/reviews', { kind: 'lists', month: N }); ok(R.s === 200 && R.j.renewed.length === 0 && R.j.skipped.length === 3, 'a second press renews nothing');
   R = await post('tahir', '/api/c2m/lists/bundle/999999/approve'); ok(R.s === 409, 'an unknown send: ' + R.s);
 
+  { const PC = require(path.join(__dirname, '..', 'c2m-pricecheck.js')); const k = (c, r) => JSON.stringify(PC.listFor(c, r, null, {}));
+    ok(k('Distributor', 'Sindh') === JSON.stringify({ list: 'dealer', col: 'net' }) && k('Distributor', 'Punjab') === JSON.stringify({ list: 'dist', col: 'now' }) && k('Distributor', null) === JSON.stringify({ list: 'dist', col: 'now' }) && k('Dealer', 'Sindh') === JSON.stringify({ list: 'dealer', col: 'net' }), 'D-205: a Sindh distributor is on list 2; others and unknown on list 1; a Sindh dealer stays on list 2'); }
   srv.close(); await pool.end();
   console.log(`routes-202: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

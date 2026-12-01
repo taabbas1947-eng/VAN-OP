@@ -1708,3 +1708,18 @@ Files changed since the last entry: docs 06, this entry. Not pushed. Ready to pu
 
 Files changed since the last entry: c2m-routes.js, c2m.js, c2m.css, migrations/019 (2 new), tests/page-200.test.js and routes-200.test.js (new), tests/page-185, page-199, routes-198, routes-199, README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.
 - Correction to the entry above: D-199 is already pushed (commit c971f27, main in sync with origin). Only D-200 is waiting. Migrations 018 and 019 both still go to production by hand.
+
+## 1 Dec 2026 (9): D-200 live (MODULE: C2M)
+- Tahir pushed D-200. Live check, read only, as Tahir (the CFO rights set in the page; nothing saved): What's changed 2026-12-01c. Migration 018 has run on production (Accept below target ready); 019 has not, so the page runs the fallback as built: the review panel says 019 is needed, Yawar has Renew for the Dealer and Farmer lists, client prices go 1 at a time. The When choice (Monthly review from 1 Jan 2027, or Mid-month to 31 Dec) and "In force the day the COO approves it" show. Yawar's What I sent: 2 urgent cost changes and 1 price with the COO, 2 cost changes for Monday 7 Dec, 1 setting (Distributor target 35%) with the COO.
+- Waiting for Tahir on Approvals: urgent cost changes (packing bills of V-Borate 17% 1 kg and V-Germinator Pro 5 L), urgent price Orbit-K 25 kg, the Distributor list revision (id 1), the setting change (Distributor list target 35%).
+- Next: Tahir runs migration 019 on production when he chooses; then the monthly review replaces Renew. Claude checks live after it, read only.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (10): D-200 live with migration 019; D-201 built: nothing waits for Monday (MODULE: C2M)
+- Live, read only: migration 019 has run; Tahir approved every waiting price, the urgent packing bills and the 2 setting changes; C2M issued the Rudolf list itself (VAN/PL/2026/003). The Distributor revision is sent back ("Lets work out again"): Yawar revises it as a package, Monthly review (from 1 Jan) or Mid-month (in force the day Tahir approves it).
+- Tahir: "no monday rule at all so nothing should wait". Built D-201 (docs 06): every cost change goes in when saved; the 2 changes waiting for Monday 7 Dec go in at the next load. Guide: 3 Monday jobs removed, 3 notes reworded. What's changed 2026-12-01d.
+- Tests: whole suite 997 pass (routes-p4 and page-200 adjusted).
+- Next: Tahir pushes; Claude checks live, read only.
+
+Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-p4.test.js, tests/page-200.test.js, tests/README.md, docs 03, 06, 07, 08, 12, this entry. Not pushed. Ready to push.

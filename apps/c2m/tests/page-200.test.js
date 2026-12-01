@@ -58,7 +58,10 @@ setTimeout(async () => {
     // 4. Guide and What's changed
     E(`ST.me = Object.assign({}, __CFO)`); const G = E('JSON.stringify(GUIDE_JOBS())');
     ok(/Do the monthly price review/.test(G) && !/takes effect on a Monday/.test(G), 'Guide: the monthly review; no Monday rule for prices');
-    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01c' && E('CHANGELOG[CHANGELOG.length - 1].items.length') === 4, "What's changed: 2026-12-01c is the newest, 4 items");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01c') || { items: [] }).items.length") === 4 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-01c')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-01b')") + 1, "What's changed: 2026-12-01c, 4 items, after 01b (D-201 came later)");
+    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01d' && /Nothing waits for Monday/.test(E('CHANGELOG[CHANGELOG.length - 1].title')), "D-201: What's changed 2026-12-01d, nothing waits for Monday");
+    ok(!/Change or drop a cost waiting for Monday|Make a cost change urgent|Approve an urgent cost change/.test(E('JSON.stringify(GUIDE_JOBS())')) && /goes in when it is saved \(D-201/.test(E('JSON.stringify(GUIDE_JOBS())')), 'D-201: the Guide has no Monday cost jobs; a cost change goes in when saved');
+    E("ST.weekly = { ready: true, monday: true, noWait: true, next: '2026-12-07' }; ST.pending = []; ST.golive = { on: false, until: '2026-11-30' }"); ok(/It goes in when saved/.test(E("weekNote('rate', false, false)")) && !/Monday/.test(E("weekNote('rate', false, false)")), 'D-201: a cost form says it goes in when saved: ' + E("weekNote('rate', false, false)"));
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-200: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

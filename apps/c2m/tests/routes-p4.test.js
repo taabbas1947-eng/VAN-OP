@@ -87,10 +87,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   { const isMon = new Date().getDay() === 1; // Monday is cost day: the change goes in at once; any other day it waits, and urgent goes to the COO
     R = await post('yawar', '/api/c2m/rates', { gradeId: grade, rate: 120, source: 'Supplier price, 26 Nov', confirmed: true, urgent: true, reason: 'Supplier raised the price today' });
     ok(R.s === 200, 'the CFO saves Urea at Rs 120 (was 100), as urgent: ' + JSON.stringify(R.j).slice(0, 200));
-    if (!isMon) { const [[pd]] = await pdq("SELECT id, status FROM c2m_cost_pending WHERE status='waiting' ORDER BY id DESC LIMIT 1"); ok(!!pd, 'not Monday: the change waits for the COO');
-      { const [[cv0]] = await pdq('SELECT total FROM c2m_cost_version WHERE client_pack_id=? ORDER BY id DESC LIMIT 1', [pack]); const [[rr0]] = await pdq("SELECT COUNT(*) n FROM c2m_reapproval WHERE status='open'"); ok(Number(cv0.total) === 112 && Number(rr0.n) === 0, 'nothing moves before the COO approves'); }
-      if (pd) { R = await post('yawar', `/api/c2m/costs/pending/${pd.id}/approve`); ok(R.s === 403, 'the CFO cannot approve an urgent change');
-        R = await post('tahir', `/api/c2m/costs/pending/${pd.id}/approve`); ok(R.s === 200, 'the COO approves it now: ' + JSON.stringify(R.j).slice(0, 200)); } }
+    /* D-201 (Tahir, 1 Dec 2026): no Monday rule: the change goes in when saved, whatever the day; nothing waits for the COO */
+    { const [[pd]] = await pdq("SELECT COUNT(*) n FROM c2m_cost_pending WHERE status='waiting'"); ok(Number(pd.n) === 0, 'D-201: nothing waits, whatever the day (' + (isMon ? 'Monday' : 'not Monday') + ')'); }
     const [[re]] = await pdq("SELECT id, items_json, cause FROM c2m_reapproval WHERE status='open' ORDER BY id DESC LIMIT 1");
     const items = re ? JSON.parse(re.items_json) : []; const it0 = items.find(x => Number(x.packId) === Number(pack));
     ok(!!it0, 'a re-approval item names the pack: ' + (re && re.cause) + ' ' + JSON.stringify(it0));

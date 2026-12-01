@@ -1308,3 +1308,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - White label prices go as 1 package per client; the COO approves or sends back the whole package with a note.
 - C2M issues the new PDFs itself the day a list takes effect.
 - Migration 019 (c2m_review; c2m_price.batch_id): local file; production by hand.
+
+## 2026-12-01d: nothing waits for Monday (D-201)
+- A material, packing or freight change goes in when it is saved, every day. What was waiting for Monday went in at once.

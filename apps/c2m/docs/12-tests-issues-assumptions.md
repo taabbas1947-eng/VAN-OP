@@ -1128,3 +1128,8 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Built: no Monday rule for prices; the When choice of a VAN list package; the monthly price review (No change, packages); white label packages; PDFs issued by C2M. Migration 019 (c2m_review; c2m_price.batch_id): written, run on the throwaway test database; not on van_platform (XAMPP's MySQL does not start); production by Tahir by hand.
 - Tests: page-200 (20), routes-200 (40); page-185 (belowT now in 6 places), page-199 and routes-198 and routes-199 adjusted (What's changed order; C2M issues the distributor PDF itself; the notice wording). Whole suite 997 pass (937 + 60).
 - Independent review: 7 bugs fixed (docs 06, D-200).
+
+## 1 Dec 2026: live check of D-200; D-201 built
+- Live, read only: migration 019 has run (m019 true). Tahir approved every waiting price (8 today), the 2 urgent packing bills, and the 2 setting changes (Distributor target 35%; rate warning 5%, re-approval 3%). The Rudolf list was issued by C2M itself (VAN/PL/2026/003, 1 to 31 Dec). The Distributor revision (id 1) is sent back: "Lets work out again". 2 cost changes waited for Monday 7 Dec.
+- D-201 (nothing waits for Monday): routes-p4's Monday checks replaced by 1 check (nothing waits, whatever the day); page-200 +3 (What's changed 01d, the Guide, the cost form line). Whole suite 997 pass.
+- Checked by Claude (small change, no separate review): the weekly path's Monday branch already replaces anything waiting for the same item; applyDue runs at the state load and on its timer, so the 2 waiting changes go in at the next open of C2M.

@@ -799,7 +799,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       } else out.lf = { ready: false };
       /* Next week's costs (push 2b, D-149): waiting changes, and those that failed or went in during the last 8 days. */
       T('margin_misc');
-      { const ready = await (early ? early.pr : pendReady()); if (ready) await (early ? early.ad : applyDue()).catch(() => {}); /* due Monday changes go in before the list is read (review 2b, finding 8) */ const T = today(); out.weekly = { ready, monday: isMonday(T), next: nextMonday(T) }; out.pending = [];
+      { const ready = await (early ? early.pr : pendReady()); if (ready) await (early ? early.ad : applyDue()).catch(() => {}); /* due Monday changes go in before the list is read (review 2b, finding 8) */ const T = today(); out.weekly = { ready, monday: NO_WAIT || isMonday(T), noWait: NO_WAIT, next: nextMonday(T) }; /* D-201: every day is cost day */ out.pending = [];
         if (ready) { const since = new Date(Date.parse(T + 'T00:00:00Z') - 8 * 864e5).toISOString().slice(0, 10);
           const [pr] = await q("SELECT id, kind, target, label, now_value, new_value, effect_json, apply_on, urgent, reason, status, saved_by, saved_at, decided_by, decided_at, result_text, body_json FROM c2m_cost_pending WHERE status IN ('waiting','failed') OR (status='applied' AND decided_at>=?) ORDER BY urgent DESC, id DESC LIMIT 200", [since]);
           out.pending = pr.map(x => ({ id: x.id, kind: x.kind, target: x.target, label: x.label, now: x.now_value == null ? null : Number(x.now_value), next: x.new_value == null ? null : Number(x.new_value), effect: (() => { try { return JSON.parse(x.effect_json || 'null'); } catch (_) { return null; } })(), applyOn: String(x.apply_on).slice(0, 10), urgent: !!x.urgent, reason: x.reason, status: x.status, by: x.saved_by, at: x.saved_at, decidedBy: x.decided_by, decidedAt: x.decided_at, result: x.result_text, body: (() => { try { return JSON.parse(x.body_json || '{}'); } catch (_) { return {}; } })() })); } }
@@ -1274,6 +1274,9 @@ module.exports = function mountC2mRoutes(app, deps) {
      (save again) or dropped. A first cost (a material or packing item with none yet, a freight region with none in force, a new bill or a
      bill no pack uses) goes in at once, since nothing costed moves. For 1 hour after a change goes in, its saver can correct it at once.
      Labour and FOH are not in this cycle (monthly, push 2c). Until migration 010 is run every change goes in when saved, as before. */
+  /* D-201 (Tahir, 1 Dec 2026: "no Monday rule at all so nothing should wait"): every day is cost day. A cost change goes in when saved;
+     anything still waiting goes in at the next load. Next week's costs keeps its history. */
+  const NO_WAIT = true;
   const PEND = { has: null, at: 0 };
   async function pendReady() {
     if (PEND.has != null && Date.now() - PEND.at < 60000) return PEND.has;
@@ -1357,7 +1360,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       return res.json(a);
     }
     if (d.first || d.at) return fn(req, res);
-    if (isMonday(T) || glOn()) { // Monday is cost day, and in the go-live window every day is (D-170): in at once; anything still waiting for this item is replaced by it, in the same transaction
+    if (NO_WAIT || isMonday(T) || glOn()) { // D-201: every day; was: Monday is cost day, and in the go-live window every day is (D-170): in at once; anything still waiting for this item is replaced by it, in the same transaction
       let a; await tx(async () => { await q("UPDATE c2m_cost_pending SET status='replaced', waiting_key=NULL, decided_by=?, decided_at=? WHERE kind=? AND target=? AND status='waiting'", [req.c2m.user, now(), kind, d.target]); a = await callFn(fn, req); });
       return res.json(a);
     }
@@ -1415,13 +1418,13 @@ module.exports = function mountC2mRoutes(app, deps) {
   async function applyDue() {
     if (applyBusy || !(await pendReady())) return 0; applyBusy = true; let n = 0, bad1 = 0;
     try {
-      const [rows] = await q("SELECT * FROM c2m_cost_pending WHERE status='waiting' AND apply_on<=? ORDER BY id", [today()]);
+      const [rows] = await q(`SELECT * FROM c2m_cost_pending WHERE status='waiting'${NO_WAIT ? '' : ' AND apply_on<=?'} ORDER BY id`, NO_WAIT ? [] : [today()]); // D-201: whatever waits goes in now
       for (const r of rows) {
         try { await applyPending(r, 'monday'); n++; }
         catch (e) { if (e && e.status === 409) continue; bad1++; // approved or dropped a moment before: not a failure (review 2b, finding 9)
  await q("UPDATE c2m_cost_pending SET status='failed', waiting_key=NULL, decided_by='monday', decided_at=?, result_text=? WHERE id=? AND status='waiting'", [now(), String(e.message || e).slice(0, 400), r.id]).catch(() => {}); }
       }
-      if (n || bad1) { const t = `Monday costs: ${n} change(s) went in${bad1 ? `, ${bad1} could not (see Costs, Next week's costs)` : ''}.`; await notice('coo', t, 'C2M'); if (bad1) await notice('cfo', t, 'C2M'); }
+      if (n || bad1) { const t = `${NO_WAIT ? 'Waiting cost changes' : 'Monday costs'}: ${n} change(s) went in${bad1 ? `, ${bad1} could not (see Costs, Next week's costs)` : ''}.`; await notice('coo', t, 'C2M'); if (bad1) await notice('cfo', t, 'C2M'); }
     } finally { applyBusy = false; if (n || bad1) writeVer++; } // push 10e (C-32)
     return n;
   }
@@ -4242,7 +4245,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       for (const { ex, k } of keep) {
         const bill = mode === 'bulk' ? null : (k.billId ? Number(k.billId) : null); if (bill) { const [[bb]] = await q('SELECT id FROM c2m_packing_bill WHERE id=?', [bill]); if (!bb) throw bad('A packing bill you picked is not in C2M.');
           if (Number(bill) !== Number(ex.packing_bill_id || 0)) { const [[o]] = await softQ("SELECT entity_id FROM c2m_out_of_use WHERE entity='packing_bill' AND entity_id=?", [bill]); if (o) throw bad('This packing bill is out of use. Put it back in use in Costs, Packing cost, or pick another.'); } } // W3, 24 Nov 2026: the same check as /packing/assign
-        if (mode !== 'bulk' && ex.packing_bill_id != null && (bill || null) !== (ex.packing_bill_id || null) && await pendReady() && !isMonday(today()) && !glOn()) throw bad(`Moving the ${Number(ex.pack_size)} pack to another packing bill waits for Monday: do it on Costs, Packing cost (tick it on the bill), or on Monday here.`); // review 2d, finding 2
+        if (mode !== 'bulk' && ex.packing_bill_id != null && (bill || null) !== (ex.packing_bill_id || null) && await pendReady() && !NO_WAIT && !isMonday(today()) && !glOn()) throw bad(`Moving the ${Number(ex.pack_size)} pack to another packing bill waits for Monday: do it on Costs, Packing cost (tick it on the bill), or on Monday here.`); // review 2d, finding 2
         if (mode !== 'bulk' && (bill || null) !== (ex.packing_bill_id || null) && !req.c2m.admin && !req.c2m.can.has('packing.manage')) throw Object.assign(new Error('Your role cannot change a pack\'s packing bill. Everything else on this form can be saved without it.'), { status: 403 }); // W4, D-187: the same right as Costs, Packing cost
         if (mode !== 'bulk' && (bill || null) !== (ex.packing_bill_id || null)) { await q('UPDATE c2m_client_pack SET packing_bill_id=? WHERE id=?', [bill, ex.id]); await audit(req.c2m.user, 'client_pack', ex.id, 'packing_bill', ex.packing_bill_id, bill, 'Edit'); ch.push(`packing bill of the ${Number(ex.pack_size)} pack`); recost = true; }
         const only = !!k.clientOnly, was = D.packExt.has(Number(ex.id));

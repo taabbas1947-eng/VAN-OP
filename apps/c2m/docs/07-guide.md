@@ -240,3 +240,7 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 - New job, CFO: Do the monthly price review. New job, COO: Approve a client's price package.
 - Change VAN brand list prices: step 3 picks Monthly review or Mid-month; Send to the COO, 1 package; note on the locked boxes while a package waits; C2M issues the PDF.
 - Change a client price, Approve a price…, the Clients and Prices help: in force the day the COO approves it (no Monday). Renew a VAN brand list: replaced by the monthly review once migration 019 has run.
+
+## 1 Dec 2026 (change list 2026-12-01d, D-201)
+- Removed: Approve an urgent cost change; Change or drop a cost waiting for Monday; Make a cost change urgent.
+- Update a material, packing, labour or FOH cost (note), Give packs a packing bill (note), Correct a cost that went in (note): a change goes in when it is saved; nothing waits for Monday.

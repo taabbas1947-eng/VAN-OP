@@ -1753,3 +1753,10 @@ Files changed since the last entry: docs 06, this entry. Not pushed. Ready to pu
 - Next: Tahir pushes and runs migration 020 on production; Claude checks live, read only.
 
 Files changed since the last entry: c2m-routes.js, c2m.js, c2m-lib.js, c2m-pricelist.js, c2m.css, migrations/020 (2 new), tests/page-202.test.js and routes-202.test.js (new), tests/page-198, page-200, README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (15): D-202 live (MODULE: C2M)
+- Tahir pushed and ran migration 020. Live, read only: the master table works (49 packs, 5 lists, GP on cost, with FED under lists 1 and 2, no check firing, 1 price below cost); the Sindh rows are 1 price (22 kept their old discount as a record); the review shows 1 row for the 5 lists.
+- Before Yawar prices: the carry-over into the master (89 rows; Approvals line "Carry the price lists into the master"), or many packs show no price in the table (not linked: distributor 9, Sindh 27, farmer 32). Then the December review: No change, or Review and send.
+- Fixed: the review due-line wording. Not pushed. Ready to push.
+
+Files changed since the last entry: c2m.js, docs 12, this entry. Not pushed. Ready to push.

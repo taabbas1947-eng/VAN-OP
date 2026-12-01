@@ -1137,3 +1137,8 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 1 Dec 2026: live check of D-201
 - Read only, as Tahir (the CFO's rights set in the page): What's changed 2026-12-01d; state weekly.noWait true. The 2 changes that waited for Monday went in (ids 7 and 9, applied); the Guide has no Monday cost rule left. The CFO's Approvals: Monthly price review for December 2026, 3 of 3 left; List revision sent back: Distributor list; Re-approve cost: V-Borate 17% 1 kg.
 - Fixed after it: the review panel said "Due by 25 December for December 2026" for this month's gap; it now says "Due now: December 2026 has no price list for …". The change record named the 2 changes as applied by "monday"; from now it names C2M. page-200 +1. Whole suite 998 pass.
+
+## 1 Dec 2026: D-202 built, tests and independent review
+- Built: the master price table of the 5 VAN lists (price by hand, GP on cost, with FED under lists 1 and 2, the Sindh checks), review before send, 1 send (migration 020), the COO's 1 approval, 1 price for distributors and dealers, 1 No change for the 5 lists.
+- Tests: page-202 (19), routes-202 (23); page-198 and page-200 adjusted (the F1 target checks replaced by D-202's GP on cost; new list names; What's changed order). Whole suite 1040 pass. Independent review: 6 bugs fixed (docs 06, D-202).
+- Not tested: a deadlock between a send's approval and another save (the lock order is fixed in the code); the page before migration 020 with the old cards (unchanged code).

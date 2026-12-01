@@ -958,3 +958,8 @@ flowchart TD
 2. For each VAN list: No change (renewed by itself from the 1st to the month end; C2M issues its PDF that day), or new prices as 1 package from the 1st. The COO approves it (it waits for the 1st) or sends it back with a note.
 3. For each white label client: No change (its list is issued on the 1st), or its new prices as 1 package. The COO approves the whole package (in force that day; C2M issues the client's list) or sends it back with a note.
 4. Mid-month: a VAN list package marked Mid-month, or a client package, takes effect the day the COO approves it.
+
+## 1.55 The master price table (owner: Tahir rules; Yawar types and sends; Tahir approves; D-202, 1 Dec 2026)
+1. The CFO opens Clients, VAN Brands, List prices: the master table. He types the new prices of any list by hand; each GP shows beside its price; a check marks a Sindh price not above Punjab, or credit not above cash.
+2. He presses Review and send: every change, its GP and the checks; he writes the reason, picks Monthly review or Mid-month, and sends once.
+3. The COO approves the whole send (the monthly review on the 1st, mid-month the same day; C2M issues the PDFs that day) or sends it back with a note; the CFO changes the prices and sends again.

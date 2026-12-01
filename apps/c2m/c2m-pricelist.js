@@ -10,14 +10,14 @@ const fs = require('fs');
 const lib = require('./c2m-lib');
 
 const AUDIENCES = {
-  wl: 'White label client (monthly)', dist: 'Distributor and channel partner', dealer: 'Dealer, Sindh',
+  wl: 'White label client (monthly)', dist: 'Distributor and dealer', dealer: 'Distributor and dealer, Sindh', /* D-202: 1 price per pack for distributors and dealers */
   farmer_pb: 'Farmer, Punjab', farmer_sn: 'Farmer, Sindh', farmer_snc: 'Farmer, Sindh credit', web: 'Website',
   mrp: 'MRP printing list (packing and printer)', // D-122
 };
 const FIELDS = {
   wl: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Current price, Rs per kg or L', 1], ['ppack', 'Price per pack, Rs ex FED', 1], ['prev', 'Previous price', 1], ['chg', '% change', 1], ['reason', 'Reason for change', 1], ['eff', 'Effective date', 1]],
   dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['mrp', 'Recommended MRP', 1], ['terms', 'Payment terms', 1]],
-  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Net price ex FED', 1], ['disc', 'Additional discount', 1], ['netfed', 'Net price with FED', 1], ['frp', 'FRP', 1], ['mrp', 'Recommended MRP', 1]],
+  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['mrp', 'Recommended MRP', 1]], // D-202: 1 price; the extra discount and FRP are gone
   farmer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Sale price, Rs', 1]],
   mrp: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['mrp', 'MRP, Rs', 1], ['basis', 'Based on', 0]],
 };
@@ -47,7 +47,7 @@ function rows(aud, data, reasons = {}) {
     return { product: d.p, spec: d.d, pack: d.pack, cur: rs(d.now), fed: rs(d.fed), prev: rs(d.prev), chg: noPrice ? '' : ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
       reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch };
   });
-  if (aud === 'dealer') return data.list.map(d => ({ product: d.p, spec: d.d, pack: d.pack, cur: rs(d.net), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed), frp: rs(d.frp), mrp: rs(d.mrp) }));
+  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp) }; });
   if (aud === 'mrp') return mrpRows(data.list);
   const col = aud === 'farmer_sn' ? 'sn' : aud === 'farmer_snc' ? 'snc' : 'pb';
   return data.list.map(f => { const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, cur: f[col] != null ? rs(f[col]) : '' }; });
@@ -55,8 +55,8 @@ function rows(aud, data, reasons = {}) {
 
 function title(aud, data) {
   if (aud === 'wl') { const q = String(data.date || data.eff).split('-'); /* the month it is issued (Tahir, 22 Oct 2026) */ return { t: 'Price List', to: data.addressee, sub: `Monthly price list for ${MONL[+q[1] - 1]} ${q[0]}` }; }
-  if (aud === 'dist') return { t: 'Price List for Distribution Partners', to: 'Distribution partners', sub: 'Prices per pack' };
-  if (aud === 'dealer') return { t: 'Dealer Price List, Sindh', to: 'Sindh dealers', sub: 'Cash sales policy' };
+  if (aud === 'dist') return { t: 'Price List for Distributors and Dealers', to: 'Distributors and dealers', sub: 'Prices per pack' };
+  if (aud === 'dealer') return { t: 'Price List for Distributors and Dealers, Sindh', to: 'Distributors and dealers, Sindh', sub: 'Prices per pack' }; // D-202
   if (aud === 'web') return { t: 'Product Prices', to: 'van.com.pk', sub: 'Retail prices, Punjab' };
   if (aud === 'mrp') return { t: 'MRP Printing List', to: 'Packing and printer', sub: 'MRP printed on each pack' };
   return { t: 'Farmer Price List', to: { farmer_pb: 'Punjab', farmer_sn: 'Sindh', farmer_snc: 'Sindh, credit' }[aud], sub: 'Retail prices' };
@@ -68,7 +68,7 @@ function notes(aud, data) {
   const n = [];
   if (aud === 'wl') { n.push(`Prices are ex-factory and exclude FED (${fedTxt(data)}).`); if (data.rule === 'time') n.push('POs received before the effective date are supplied at the price on the PO.'); n.push('Prices apply to the packing arrangement agreed for each product.'); if (!data.till) n.push('Valid until replaced by a later list.'); }
   if (aud === 'dist') n.push(`Price with FED includes FED at ${fedTxt(data)}. Recommended MRP is a suggested retail price, not the MRP printed on the pack.`);
-  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); n.push('FRP and Recommended MRP are suggested retail prices, not the MRP printed on the pack.'); }
+  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); n.push('Recommended MRP is a suggested retail price, not the MRP printed on the pack.'); }
   if (aud === 'mrp') { n.push(`MRP includes FED (${fedTxt(data)}). It is the Farmer, Sindh credit price rounded up to the next Rs 50; a pack with no Sindh credit price uses its highest farmer price, rounded the same way.`); n.push('Print this MRP on packs filled from the effective date. It changes only with a new MRP printing list.'); }
   if (aud.startsWith('farmer') || aud === 'web') n.push(`Prices include FED (${fedTxt(data)}) and may change; check the latest list.`);
   if (data.note) n.push(data.note);

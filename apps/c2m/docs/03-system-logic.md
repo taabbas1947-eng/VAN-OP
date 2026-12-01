@@ -793,3 +793,8 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 
 ## 3.83 No Monday wait (D-201, 1 Dec 2026)
 - c2m-routes.js NO_WAIT = true: weekly() takes the Monday branch every day; the bill-move refusal is off; applyDue selects every waiting row (no apply_on test); its notice reads "Waiting cost changes". State weekly = { ready, monday: true, noWait: true, next }. Page: weekNote and wkStrip0 word it as "goes in when saved"; wkHeld() is false (monday true).
+
+## 3.84 The master price table (D-202, 1 Dec 2026)
+- Server: the revise, approve and send back routes are named handlers (reviseList, approveRev, sendbackRev) and also run through callFn (its fake reply now has locals). POST /lists/revise-all (list.revise): 1 transaction, reviseList per store, bundle_id = the first id. POST /lists/bundle/:id/approve and /sendback (list.approve; a note needed): each revision of the send, with req.c2mBundle; approveRev and sendbackRev refuse a member of a send of 2 or more otherwise; retract of a member withdraws the send. POST /reviews kind lists renews each store not reviewed or busy. deriveList dealer: disc 0, net = nsv. State m020.
+- Page: ncpVan (GP on cost, with FED under lists 1 and 2, mxChecks marks), mxReviewBody (panel mxrev), bundleBody (panel bundle), jobs: Approve VAN price lists (COO, 1 per send), VAN price lists sent back (CFO, 1 per send). reviewItems merges the list rows into 1 when m020. List prices opens the master table when m020.
+- PDF (c2m-pricelist.js): dealer fields cur (price without FED), netfed (with FED), mrp; rows read nsv (no discount) and work out with FED at the document's FED %.

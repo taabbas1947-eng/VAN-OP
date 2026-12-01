@@ -1730,3 +1730,26 @@ Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-p4.test.
 - Next: Tahir pushes; Yawar does the December review (No change or a package for each list).
 
 Files changed since the last entry: c2m.js, c2m-routes.js, tests/page-200.test.js, tests/README.md, docs 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (12): the 2 fixes live; RESUME HERE pointer (MODULE: C2M)
+- Tahir pushed. Live, read only: the review panel reads "Due now: December 2026 has no price list for Distributor list, Dealer list, Sindh, Farmer list yet."
+- State at the end of 1 Dec: D-198 to D-201 live; migrations 018 and 019 run on production. Waiting on Yawar: the December review of the 3 VAN lists (No change or a package each), the Distributor revision sent back, Re-approve V-Borate 17% 1 kg, Nov labour and FOH certification, Nov actuals and tie to the books; the 5 list targets and freight (Distributor target 35% approved; the rest not set, so the grid judges only where both are set).
+- Open for Tahir (docs 12, review of 1 Dec): F2 (PDF whole rupees or 2 decimals), F3 to F5, A3, A5, A8, A9; whether the Margin GP filter counts should leave accepted clients out (built so). Security register: S-19, S-20.
+- Next session: read this entry and the entries of 1 Dec (1) to (11). Tests: 998, run as in tests/README.md on a throwaway MariaDB (make a new one; the scratchpad one is gone).
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (13): D-202 ruled in part: 1 master price table for the 5 VAN lists (MODULE: C2M)
+- Tahir asked for 1 master table driving the 5 VAN lists (base distributor and dealer; Sindh distributor and dealer; farmer Punjab; farmer Sindh; farmer Sindh credit), each price typed by hand with its GP beside it, no single GP number; checks (never blocking) that Sindh is above Punjab and credit above cash. Picture shown; Tahir: "Yes". 4 details taken as the recommended options, to confirm before building (docs 06, D-202). Not built.
+
+Files changed since the last entry: docs 06, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (14): D-202 built: the master price table of the 5 VAN lists (MODULE: C2M)
+- Tahir confirmed: 1 price per pack for distributors and dealers; FED as printed (lists 1 and 2 without, showing with FED too; farmer lists with); 1 send for all 5 lists, with a review before send. Built (docs 06, D-202): Clients, VAN Brands, List prices = the master table (1 row per pack, the 5 lists, price by hand, GP on cost beside it, no target); checks that never block (Sindh above Punjab, credit above cash); Review and send; 1 send (migration 020); the COO approves or sends back the whole send; the Sindh list is 1 price (old discount and FRP kept as a record); 1 No change for the 5 lists.
+- Migration 020_c2m_list_bundle (.sql and .PRODUCTION.sql). Before it: the master table and its checks and review work; the send goes 1 revision per list; List prices keeps the cards.
+- What's changed 2026-12-01e; Guide: Change VAN brand list prices (rewritten), Approve the VAN price lists (new). Docs 01, 03, 04, 06, 07, 08, 10, 11, 12.
+- Tests: page-202 (19), routes-202 (23); page-198, page-200 adjusted. Whole suite 1040 pass. Independent review: 6 bugs fixed.
+- Open for Tahir: Margin's list targets (R55) now that pricing does not use them.
+- Next: Tahir pushes and runs migration 020 on production; Claude checks live, read only.
+
+Files changed since the last entry: c2m-routes.js, c2m.js, c2m-lib.js, c2m-pricelist.js, c2m.css, migrations/020 (2 new), tests/page-202.test.js and routes-202.test.js (new), tests/page-198, page-200, README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.

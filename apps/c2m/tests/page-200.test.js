@@ -26,7 +26,7 @@ setTimeout(async () => {
     ok(!/"client"/.test(I) && /"dealer"/.test(I) === false, 'before the 15th no client is asked for, nor a covered list');
     let J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)).map(j => [j.t, j.kind]))");
     ok(/Monthly price review for December 2026/.test(J) && /"red"/.test(J), 'the CFO gets the review job at once when a list has no list this month: ' + J);
-    ok(/Due now: December 2026 has no price list for Distributor list, Farmer list yet/.test(E('reviewBody()')), 'this month\'s gap reads "Due now", not "due by the 25th"');
+    ok(/Due now: December 2026 has no price list for Distributor and dealer list, Farmer lists yet/.test(E('reviewBody()')), 'this month\'s gap reads "Due now", not "due by the 25th"');
     E("ST.today = '2026-12-10'; ST.docsState.lists.dist.till = '2026-12-31'; ST.docsState.lists.farmer.till = '2026-12-31'"); J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)))");
     ok(J === '[]', 'with every list covered, no job before the 15th');
     E("ST.today = '2026-12-16'"); J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)).map(j => [j.t, j.due]))");
@@ -60,7 +60,7 @@ setTimeout(async () => {
     E(`ST.me = Object.assign({}, __CFO)`); const G = E('JSON.stringify(GUIDE_JOBS())');
     ok(/Do the monthly price review/.test(G) && !/takes effect on a Monday/.test(G), 'Guide: the monthly review; no Monday rule for prices');
     ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01c') || { items: [] }).items.length") === 4 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-01c')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-01b')") + 1, "What's changed: 2026-12-01c, 4 items, after 01b (D-201 came later)");
-    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01d' && /Nothing waits for Monday/.test(E('CHANGELOG[CHANGELOG.length - 1].title')), "D-201: What's changed 2026-12-01d, nothing waits for Monday");
+    ok(/Nothing waits for Monday/.test(E("(CHANGELOG.find(c => c.ver === '2026-12-01d') || {}).title")), "D-201: What's changed 2026-12-01d, nothing waits for Monday");
     ok(!/Change or drop a cost waiting for Monday|Make a cost change urgent|Approve an urgent cost change/.test(E('JSON.stringify(GUIDE_JOBS())')) && /goes in when it is saved \(D-201/.test(E('JSON.stringify(GUIDE_JOBS())')), 'D-201: the Guide has no Monday cost jobs; a cost change goes in when saved');
     E("ST.weekly = { ready: true, monday: true, noWait: true, next: '2026-12-07' }; ST.pending = []; ST.golive = { on: false, until: '2026-11-30' }"); ok(/It goes in when saved/.test(E("weekNote('rate', false, false)")) && !/Monday/.test(E("weekNote('rate', false, false)")), 'D-201: a cost form says it goes in when saved: ' + E("weekNote('rate', false, false)"));
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }

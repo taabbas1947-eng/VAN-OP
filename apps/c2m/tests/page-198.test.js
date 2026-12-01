@@ -17,32 +17,33 @@ setTimeout(async () => {
     // 1. F1: the grid judges after the list's freight, on the list's target (cost per pack 950, freight 50, price 1,250: 20.0%, on the target of 20)
     let h = frag(E("ncpVan('')"));
     const cellTxt = () => [...h.querySelectorAll('.vgrid td .ag')].map(x => x.textContent.trim()).join(' | ');
-    ok(/^20\.0%/.test(cellTxt()), 'F1: GP after the list freight, 20.0% (was 24.0% before freight): ' + cellTxt());
-    ok(!/below/.test(cellTxt()) && h.querySelector('.vgrid td .ag.green'), 'F1: on the list target of 20%, not "below" the product target of 25%: ' + cellTxt());
+    /* D-202 (1 Dec 2026) replaced F1: the master table shows GP on cost only (no list target, no list freight); red only below cost */
+    ok(/^GP 24\.0%/.test(cellTxt()), 'D-202: GP on cost only, 24.0% (950 against 1,250): ' + cellTxt());
+    ok(!/below/.test(cellTxt()) && !h.querySelector('.vgrid td .ag.green, .vgrid td .ag.amber'), 'D-202: not judged against a target: no colour: ' + cellTxt());
     ok(E("lcRows(LCARD[0], ncpGrid(), 20, 2)[0].gp.toFixed(1)") === '20.0', 'F1: the List prices card gives the same figure');
     E("ST.settings = ST.settings.filter(x => x.k !== 'lf_dist'); _pi = null"); h = frag(E("ncpVan('')"));
-    ok(/not judged/.test(cellTxt()) && !h.querySelector('.vgrid td .ag.green, .vgrid td .ag.amber, .vgrid td .ag.red'), 'F1: freight not set: not judged, no colour: ' + cellTxt());
+    ok(/^GP 24\.0%/.test(cellTxt()), 'D-202: the list freight does not change the GP: ' + cellTxt());
     E("ST.settings = ST.settings.concat([{ k: 'lf_dist', v: '2' }]); ST.listItems[0].data.now = 900; _pi = null"); h = frag(E("ncpVan('')"));
     ok(h.querySelector('.vgrid td .ag.red') && /below/.test(cellTxt()), 'F1: below cost is red: ' + cellTxt());
     E("ST.listItems[0].data.now = 1250; _pi = null");
-    ok(/Product target %/.test(E("ncpVan('')")), 'F1: the target column says it is the product\'s own');
+    ok(!/Product target %/.test(E("ncpVan('')")), 'D-202: no target column');
     // 2. K1: jobs for the CFO
     E(`ST.me = { role: 'cfo', admin: false, label: 'CFO', user: 'yawar', name: 'Yawar', actions: ['see.cost', 'see.margin', 'see.products', 'see.price', 'price.propose', 'pricedoc.all', 'list.revise', 'reapproval.decide'], nav: ['approvals', 'clients', 'margin', 'costs', 'pricelists'], more: ['setup'] };
       ST.docsState = { docs: [{ id: 1, ref: 'VAN/PL/2026/003', audience: 'wl', client: 'BKK', effective: '2026-11-01', till: null, behind: true, ended: false }, { id: 2, ref: 'VAN/PL/2026/004', audience: 'dealer', effective: '2026-10-11', till: '2026-10-20', behind: false, ended: true }, { id: 3, ref: 'VAN/PL/2026/005', audience: 'dist', effective: '2026-10-11', till: '2026-10-20', behind: false, ended: true }],
         lists: { dist: { issued: '2026-10-11', till: '2026-10-20' }, dealer: { issued: '2026-11-01', till: null } } }; ST.listRevisions = []; _pi = null`);
     let J = E('JSON.stringify(jobs0().map(j => j.t + " || " + j.d))');
     ok(/Issue a new PDF: 1 price list is older than today's prices/.test(J) && /BKK \(VAN\/PL\/2026\/003\)/.test(J), 'K1: Issue a new PDF names the list and its number');
-    ok(/Renew Distributor list: ended 20 Oct/.test(J), 'K1: an ended VAN list is a Renew job: ' + J.slice(0, 300));
-    ok(/1 price list has ended/.test(J) && /Dealer, Sindh, ended/.test(J) && !/Distribution partner[^"]*ended/.test(J), 'K1: the ended dealer PDF is a job; the distributor one is left to Renew');
+    ok(/Renew Distributor and dealer list: ended 20 Oct/.test(J), 'K1: an ended VAN list is a Renew job: ' + J.slice(0, 300));
+    ok(/1 price list has ended/.test(J) && /Distributor and dealer, Sindh, ended/.test(J) && !/"Distributor and dealer, ended/.test(J), 'K1: the ended dealer PDF is a job; the distributor one is left to Renew');
     E("ST.listRevisions = [{ id: 7, list_name: 'dist', status: 'proposed', items: [], valid_from: '2026-11-23' }]"); J = E('JSON.stringify(jobs0().map(j => j.t))');
     ok(!/Renew Distributor/.test(J), 'K1: no Renew job while a revision of the list waits');
     E("ST.listRevisions = []; ST.me.admin = true"); J = E('JSON.stringify(jobs0().map(j => j.t))');
     ok(!/Issue a new PDF/.test(J), 'K1: the jobs are the CFO\'s, not the administrator\'s'); E('ST.me.admin = false');
     // 3. Renew: the button under the grid, the form, the wording
     h = frag(E("ncpVan('')"));
-    ok(h.querySelector('[data-revstart="dist"][data-revrenew]') && /Distributor list ended on 20 Oct 2026/.test(h.textContent), 'Renew: the button under the grid, with the date it ended');
+    ok(h.querySelector('[data-revstart="dist"][data-revrenew]') && /Distributor and dealer list ended on 20 Oct 2026/.test(h.textContent), 'Renew: the button under the grid, with the date it ended');
     E("rev = { list: 'dist', renew: true, vals: {} }"); h = frag(E('revBox(false)'));
-    ok(/Renew the dates: Distributor list/.test(h.textContent) && !h.querySelector('table') && h.querySelector('#rvr') && h.querySelector('#rvt') && h.querySelector('[data-revsend]'), 'Renew: the form has dates and a reason, no price table');
+    ok(/Renew the dates: Distributor and dealer list/.test(h.textContent) && !h.querySelector('table') && h.querySelector('#rvr') && h.querySelector('#rvt') && h.querySelector('[data-revsend]'), 'Renew: the form has dates and a reason, no price table');
     ok(/items: rev\.renew \? \[\] : Object\.values\(items\)/.test(SRC) && /\.\.\.\(rev\.renew \? \{ renew: true \} : \{\}\)/.test(SRC), 'Renew: Send posts no item and renew: true');
     E('rev = null');
     ok(E("revRedo({ id: 8, list_name: 'dist', items: [], reason: 'Renew', valid_from: '2026-11-23', valid_till: '2026-12-31', back_reason: 'shorter' }).renew") === true, 'review: a renewal sent back opens again as a renewal');

@@ -244,3 +244,7 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 ## 1 Dec 2026 (change list 2026-12-01d, D-201)
 - Removed: Approve an urgent cost change; Change or drop a cost waiting for Monday; Make a cost change urgent.
 - Update a material, packing, labour or FOH cost (note), Give packs a packing bill (note), Correct a cost that went in (note): a change goes in when it is saved; nothing waits for Monday.
+
+## 1 Dec 2026 (change list 2026-12-01e, D-202)
+- Change VAN brand list prices: rewritten for the master price table (type by hand, GP beside it, Review and send, 1 send for every list).
+- New job, COO: Approve the VAN price lists (1 send, Approve all or Send back with a note).

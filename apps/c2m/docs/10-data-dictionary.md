@@ -451,3 +451,11 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Package | The new prices of 1 client (or 1 VAN list) sent together, approved or sent back as a whole | c2m_price.batch_id; c2m_list_revision (1 per list) |
 | Monthly review / Mid-month | A VAN list package from the 1st of next month, or from the day the COO approves it | POST /lists/revise when: month | now |
 | Review month | From the 15th, next month; before it, this month | revMonth (server), revMonthC (page) |
+
+## 10.33 1 Dec 2026 (D-202)
+| Term | Meaning | Where |
+|---|---|---|
+| Master price table | The 5 VAN lists side by side, 1 row per pack, price by hand, GP on cost beside it | page (ncpVan) |
+| The 5 lists | 1 Distributor and dealer (store dist, now); 2 Distributor and dealer, Sindh (dealer, nsv); 3 Farmer, Punjab (farmer, pb); 4 Farmer, Sindh (sn); 5 Farmer, Sindh credit (snc) | c2m_list_price |
+| Send (bundle) | The revisions of 1 send of the master table | c2m_list_revision.bundle_id |
+| Check | A price that is not above the price it should be above (list 2 over 1, 4 over 3, 5 over 4); never blocks | page (mxChecks) |

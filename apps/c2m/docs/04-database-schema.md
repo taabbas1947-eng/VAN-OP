@@ -872,3 +872,8 @@ File: apps/c2m/migrations/019_c2m_price_review.sql and .PRODUCTION.sql. Safe to 
 - c2m_review (new): id, kind VARCHAR(10) (list | client), ref VARCHAR(160) (dist, dealer, farmer, or the client's name), month CHAR(7), outcome VARCHAR(10) (nochange | package), ref_id INT (the list revision, or the package's batch_id), by_user, at, issued TINYINT (a client's No change: 1 once its list is issued); UNIQUE uq_review (kind, ref, month).
 - c2m_price.batch_id (new, INT NULL, KEY ix_price_batch): the id of the first price of the package, on every price of it.
 Local first (van_platform); production later by hand. Until 019 runs: client prices 1 at a time, Renew for VAN lists, the review says the migration is needed; the dates and the PDFs work without it.
+
+## 4.27 Migration 020 (1 Dec 2026, D-202): 1 send for the VAN price lists
+File: apps/c2m/migrations/020_c2m_list_bundle.sql and .PRODUCTION.sql. Safe to run twice.
+- c2m_list_revision.bundle_id (new, INT NULL, KEY ix_lrev_bundle): the id of the first revision of a send, on every revision of it.
+Local first (van_platform); production later by hand. Until 020 runs: 1 revision per list, the List prices cards; the master table, its checks and the review before send work.

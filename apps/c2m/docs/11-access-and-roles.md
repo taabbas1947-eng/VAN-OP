@@ -347,3 +347,5 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 - 1 Dec 2026 (D-199): Accept below target (POST /api/c2m/accepts, /accepts/:id/end) needs price.approve (the COO). The accepted list (state accepts) goes to roles with see.margin. Refusing a setting or a target needs a reason. What I sent shows each person only what they sent.
 
 - 1 Dec 2026 (D-200): the monthly review (POST /reviews) needs list.revise for a VAN list and price.propose for a client; a client package needs price.propose to send and price.approve to approve or send back.
+
+- 1 Dec 2026 (D-202): POST /lists/revise-all needs list.revise; POST /lists/bundle/:id/approve and /sendback need list.approve; the review kind lists needs list.revise.

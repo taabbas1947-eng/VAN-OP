@@ -1420,7 +1420,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     try {
       const [rows] = await q(`SELECT * FROM c2m_cost_pending WHERE status='waiting'${NO_WAIT ? '' : ' AND apply_on<=?'} ORDER BY id`, NO_WAIT ? [] : [today()]); // D-201: whatever waits goes in now
       for (const r of rows) {
-        try { await applyPending(r, 'monday'); n++; }
+        try { await applyPending(r, NO_WAIT ? 'c2m' : 'monday'); n++; } // D-201: the record names C2M, not a Monday
         catch (e) { if (e && e.status === 409) continue; bad1++; // approved or dropped a moment before: not a failure (review 2b, finding 9)
  await q("UPDATE c2m_cost_pending SET status='failed', waiting_key=NULL, decided_by='monday', decided_at=?, result_text=? WHERE id=? AND status='waiting'", [now(), String(e.message || e).slice(0, 400), r.id]).catch(() => {}); }
       }

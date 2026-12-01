@@ -1723,3 +1723,10 @@ Files changed since the last entry: this entry. Not pushed. Ready to push.
 - Next: Tahir pushes; Claude checks live, read only.
 
 Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-p4.test.js, tests/page-200.test.js, tests/README.md, docs 03, 06, 07, 08, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (11): D-201 live; 2 small fixes (MODULE: C2M)
+- Tahir pushed D-201. Live, read only: nothing waits; the 2 Monday changes went in; the Guide has no Monday cost rule. Yawar now has: Monthly price review for December (Distributor, Dealer, Farmer: no list since 20 Oct), the Distributor revision sent back, Re-approve V-Borate 17% 1 kg, Certify Nov labour and FOH.
+- Fixed: the review panel's due line for this month ("Due now"); the applied-by name (C2M, not "monday"). Whole suite 998 pass.
+- Next: Tahir pushes; Yawar does the December review (No change or a package for each list).
+
+Files changed since the last entry: c2m.js, c2m-routes.js, tests/page-200.test.js, tests/README.md, docs 12, this entry. Not pushed. Ready to push.

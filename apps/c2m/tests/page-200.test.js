@@ -26,6 +26,7 @@ setTimeout(async () => {
     ok(!/"client"/.test(I) && /"dealer"/.test(I) === false, 'before the 15th no client is asked for, nor a covered list');
     let J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)).map(j => [j.t, j.kind]))");
     ok(/Monthly price review for December 2026/.test(J) && /"red"/.test(J), 'the CFO gets the review job at once when a list has no list this month: ' + J);
+    ok(/Due now: December 2026 has no price list for Distributor list, Farmer list yet/.test(E('reviewBody()')), 'this month\'s gap reads "Due now", not "due by the 25th"');
     E("ST.today = '2026-12-10'; ST.docsState.lists.dist.till = '2026-12-31'; ST.docsState.lists.farmer.till = '2026-12-31'"); J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)))");
     ok(J === '[]', 'with every list covered, no job before the 15th');
     E("ST.today = '2026-12-16'"); J = E("JSON.stringify(jobs0().filter(j => /Monthly price review/.test(j.t)).map(j => [j.t, j.due]))");

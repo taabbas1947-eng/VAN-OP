@@ -1797,3 +1797,47 @@ Files changed since the last entry: c2m-routes.js, c2m.js, tests/page-202.test.j
 - Next: Tahir pushes (D-203, D-205 together); Claude checks live, read only. Yawar: the other 4 list targets for Margin; the December review.
 
 Files changed since the last entry: c2m-pricecheck.js, tests/routes-202.test.js, README.md, docs 06, 09, 12, this entry. Not pushed. Ready to push.
+
+## RESUME HERE (1 Dec 2026, end of day): state, what is due, every open question (MODULE: C2M)
+Start the next chat by reading this entry. It replaces the RESUME HERE of 26 Nov 2026 (late evening); the detail of each step is in the dated entries "1 Dec 2026" to "1 Dec 2026 (21)" above, docs 06 (D-198 to D-205) and docs 12.
+
+### A. Where things stand
+- Live and pushed: everything up to D-205 (What's changed 2026-12-01f seen live). Migrations 018, 019 and 020 have run on production (Tahir, by hand). XAMPP's own MySQL still does not start, so no migration was run on van_platform; each ran on a throwaway test database.
+- Built and live today:
+  - B3a checked: the go-live close (1 Dec 00:12) closed all 5 re-approval items; 18 packs took that day's cost.
+  - D-198: issued price lists checked against today (behind, ended); KAM told when his PDF is older; review fixes (Approvals never cuts off waiting items, dismiss of a re-approval item, urgent self-saved, replaced price wording).
+  - D-199: What I sent in colour (amber outline with the next person, green approved, red sent back or refused, grey closed); notices to the sender; a refusal needs a reason; Accept below target (COO) for a pack or a white label client, until a review date; a blocked Approve cost says why first.
+  - D-200: no Monday rule for prices; VAN lists run 1st to month end; the monthly price review (from the 15th, due the 25th; No change renews by itself); white label prices as 1 package per client; C2M issues the PDFs itself.
+  - D-201: nothing waits for Monday (cost changes go in when saved).
+  - D-202: the master price table of the 5 VAN lists (1 Distributor and dealer; 2 Distributor and dealer, Sindh; 3 Farmer Punjab; 4 Farmer Sindh; 5 Farmer Sindh credit): price by hand, GP on cost beside it, with FED under lists 1 and 2, checks that never block (list 2 > 1, 4 > 3, 5 > 4), Review and send, 1 send for all lists, the COO approves or sends back the whole send; 1 price for distributors and dealers (Sindh discount and FRP kept as a record only); 1 No change for the 5 lists.
+  - D-203: whole rupees on the VAN lists. D-204: list targets for Margin only (no code). D-205: a Sindh distributor is on list 2.
+- Data done on live today: the carry-over into the master (every list row has its pack); the 3 L VL-Potash renamed "VL-Potash Special" by Claude at Tahir's request (a separate product and recipe; O2S names kept).
+- Tests: apps/c2m/tests, 1043 checks, all pass. Run as tests/README.md says, against a throwaway MariaDB on port 3307 started from the XAMPP binaries with its own data folder (mysql_install_db.exe --datadir=<scratch>/testdb/data --port=3307, then mysqld.exe --defaults-file=<that>/my.ini; wait for mysqladmin ping; CREATE DATABASE c2m_test). The scratchpad one is gone in a new session: make a new one.
+
+### B. Waiting on Yawar (on live)
+1. The December price review: 1 row, "The 5 VAN price lists" (No change, or new prices with Review and send). Before it: Nitro Sulfur 25 kg is below cost on 4 lists (GP -12% to -45%) and fails 1 check (Farmer Sindh not above Punjab); 6 list prices are above the printed MRP (the Sindh Recommended MRP of Cal-Mag V 1 L, Crop Star 1 kg, V-Compost 20 kg and 3 more: "Change Recommended MRP, list 2 (Sindh)" under the table); VL-Potash 1 L has no farmer prices (no MRP).
+2. The list targets for Margin on lists 2 to 5 (only list 1 has one: 35%), and freight if VAN pays any: "Open them" above the master table; the COO approves.
+3. Nov 2026 month end: certify labour and FOH (due 5 Dec), actual labour and FOH, tie to the books; then the COO's rate check, COO check and lock.
+4. The white label monthly review for January opens on the 15th (due the 25th).
+5. Not costed: Ferti Climate, Ferti Magic (LCI), Numeric Ultra (UDPL) have no recipe (Majid); Chelated Zinc, V-NPK 20:20:20 (VAN brand) no recipe and no packing bill.
+
+### C. Open questions for Tahir (none blocks anything)
+1. From the review of 1 Dec (docs 12): F3 a revision that adds a pack already linked meanwhile can mark an older PO "Not on its list"; F4 a blank or 0 reapprove_pct differs between page and server; F5 forward_months blank gives "–"; A3 a pending cost change edited while approved; A5 2 open requests for 1 setting; A8 a waiting change replaced leaves no change-record line (mostly moot since D-201); A9 recipe steps kept apart by roles only.
+2. Older ones still open (RESUME HERE of 26 Nov): Products flat table (D-190); topic chips with the tabs (D-191); a name with open orders but no truck on Approvals (D-193); the brand column width (D-193); W12 which change-record entries need a reason; Edit this product with client.add alone adding a pack with a bill.
+3. Not confirmed: whether the Margin red count should also leave out accepted clients (built so, D-199).
+
+### D. Open items, all low
+- Earlier audit items still open: W6, W7 in part, W8, W10, W11, W13, C7 to C10 (docs 12, 24 Nov).
+- Seen and kept: a send's approval sends the CFO 1 notice per list (3); 1 No change for the 5 lists sends the COO 3 notices; a client renamed while its No change waits for the 1st is not issued (the CFO is told).
+- Not tested end to end: a white label package sent through the route with fully costed packs; a deadlock between a send's approval and another save.
+
+### E. Outside C2M (needs a declared MODULE: PLATFORM session)
+- docs/SECURITY-REGISTER.md: S-19 (a KAM receives the dates of every VAN list) and S-20 (a KAM's first download issues a numbered list and resets the distributor baseline), raised 1 Dec. Nothing newer.
+- CLAUDE.md §3.0 still describes 28 Sept and PD; it could point to this entry for C2M.
+
+### F. How to work here (what held today)
+- Ask Tahir first (AskUserQuestion with a recommended option), record the ruling in docs 06 before building, then build. Every push: What's changed (CHANGELOG, newest by ver), Guide (GUIDE_JOBS and docs 07), docs 03, 06, 08, 09 and 12 as they apply, a migration in 2 files (.sql and .PRODUCTION.sql) when a table or column is new, page and route tests (a new test must fail on the old file), the whole suite, and an independent review before "ready to push" (every review today found real bugs). Claude never pushes.
+- Live checks are read only as Tahir in Chrome (Claude in Chrome); the page's API needs the van_token header (authH()). Other roles: set ST.me with the role's rights from /api/c2m/rolesvc/roles, never save. Saving on live only when Tahir asks for it in his own words (as the VL-Potash rename).
+- This file is append only: re-read it from disk before writing, never rebuild it.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.

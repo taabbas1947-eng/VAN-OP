@@ -231,3 +231,7 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 - Change VAN brand list prices, note: once approved, issue the new PDF.
 - Re-approve costs after a rate change, note: Close: the change was wrong needs a reason; correct the rate first, the item's packs are then left out until the next change.
 - Download a price list as PDF (KAM): step 3 now "Press Download (the button carries the list's name)"; note: if the page says prices have changed since the PDF was issued, ask the CFO for the new list; a blank price means no approved price yet.
+
+## 1 Dec 2026 (change list 2026-12-01b, D-199)
+- New job, all who send (CFO, COO, Production Manager, QC Head, Plant Manager): See what you sent and what became of it. Steps: open Approvals (or Today); read What I sent under your list (the COO: the tab); amber outline = with the next person, green = approved and from when, red = sent back or refused with the reason; a notice comes when the COO decides.
+- New job, COO: Accept a price or a client below target. Steps: on a client price row, on White label prices to change, or on a red client in Margin by client, press Accept below target; write why and pick a review date; press Accept below target. Note: red again by itself when cost rises, price falls, GP falls more than 2 points below, or the date passes.

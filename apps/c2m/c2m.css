@@ -702,3 +702,12 @@ main details.box:not(.form)[open]>summary{border-bottom:1px solid var(--line)}
 .mchelp .ans{margin:0 0 8px;font-size:14px}.mchelp .ans:last-child{margin:0}
 .mcact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media (min-width:900px){.mcgrid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+/* D-199 (Tahir, 1 Dec 2026): what a person sent, in colour. Amber outline = with the next person (filled amber stays "needs you");
+   green = approved; red = sent back or refused; grey = closed, or accepted below target. */
+.stag{display:inline-block;font-size:12px;font-weight:600;line-height:18px;border-radius:999px;padding:1px 9px;border:1px solid transparent;white-space:normal;vertical-align:middle}
+.stag.s-wait{color:var(--late);background:transparent;border-color:var(--late)}
+.stag.s-ok{color:var(--ok);background:var(--okbg)}
+.stag.s-back{color:var(--over);background:var(--overbg)}
+.stag.s-off{color:var(--muted);background:var(--clay)}
+.jrow.sent{border-left:3px solid var(--line)}.jrow.sent.s-wait{border-left-color:var(--late)}.jrow.sent.s-ok{border-left-color:var(--ok)}.jrow.sent.s-back{border-left-color:var(--over)}
+tr.r-acc td:first-child{box-shadow:inset 3px 0 0 var(--clay)}

@@ -36,7 +36,7 @@ Each file can also run alone, for example `node apps/c2m/tests/page-10g.test.js`
 `<name>: <n> pass, <m> fail`; run.js adds them up, shows why a file gave no result, and ends with exit code 1 if any
 check failed.
 
-## What they check (1 Dec 2026: 874 checks)
+## What they check (1 Dec 2026: 937 checks)
 
 | File | Checks | What |
 |---|---|---|
@@ -57,6 +57,8 @@ check failed.
 | page-195.test.js | 23 | B7 Find above 12 rows; B10 newly red only, seen list kept and pruned; B11 due on the 5th, overdue; B12 List prices; B14 Remind (D-195) |
 | page-198.test.js | 29 | D-198: issued lists behind or ended as CFO jobs, Renew a VAN list with new dates only, All 5 side by side judged after list freight on the list target, the KAM told when the PDF is older, an urgent change the saver cannot approve, a replaced price, Guide and What's changed |
 | routes-198.test.js | 29 | D-198: docsState (behind after a newer approved price, cleared by a new PDF, ended), behind on latest and latest-mine, a revision with renew and no price approved and applied, a waiting price and an open setting request never cut off; a renewal sent back and resent; a distributor and a farmer list issued today not behind, the distributor one behind after an approved revision |
+| page-199.test.js | 33 | D-199: What I sent (4 groups, 4 colours, 30 days, the COO's tab and the others' section), row tags (green 7 days), accepted below target (holds, ends on cost up, price down, GP 2 points lower, date), the client row and prices to change, the panel and the COO-only button, a blocked Approve cost says why, a refusal asks why, Guide and What's changed |
+| routes-199.test.js | 30 | D-199: notices to the sender (price approved, sent back; none to oneself), a refusal needs a reason, kept and told (setting, target), target approved told; accept below target (COO only, reason, date after today and within a year, pack or client known, 1 active, end once, state, change record); list revision approved and sent back told; a failed decision sends nothing |
 | routes-195.test.js | 14 | The 2 routes of D-195: Remind (COO only, the step's role, once a day, change record) and red clients seen (COO only, bounded, not in the change record) |
 | routes-p4.test.js | 58 | Phase 4: a recipe from draft to approved cost (QC nutrient and packing bill blockers, the cost rollup, every step in the change record), a price, a target and a setting through the COO; a rate change to a re-approval item and the new approved cost; an unmatched O2S name settled and its trucks costed |
 | page-bar.test.js | 21 | The top bar of 24 Nov: 7 places, the gear and the Guide beside the name, what folds under More, the phone bar, the Guide's wording (D-189) |

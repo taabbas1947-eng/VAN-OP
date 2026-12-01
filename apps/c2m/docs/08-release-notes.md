@@ -1294,3 +1294,10 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - All 5 side by side judges each price after the list's freight, on the list's target, as the List prices cards do.
 - KAMs: told when the PDF is older than the page; a blank price explained; the page has no number of its own.
 - Waiting prices, settings, targets and list revisions always reach Approvals. An urgent change you saved yourself no longer shows Approve now. A replaced price reads so. Close: the change was wrong does not bring the item straight back.
+
+## 2026-12-01b: what you sent, in colour; accepted below target (D-199)
+- What I sent on Approvals: the last 30 days, amber (with the next person), green (approved), red (sent back or refused, with the reason). Tags on client price rows and above each VAN list.
+- Notices to the sender on every approval, send-back and refusal; a refusal needs a reason.
+- Accept below target (COO) for a price or a white label client, with a reason and a review date: grey until it gets worse or the date passes.
+- Approve cost says before the press which pack is not costed yet and why.
+- Migration 018 (c2m_accept; decide_reason): local file; production by hand.

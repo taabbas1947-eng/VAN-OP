@@ -860,3 +860,9 @@ Local first (van_platform); production later by hand (Tahir, 23 Sept 2026 rule).
 ## D-195, 26 Nov 2026: 2 new kinds of change record row, no new table
 - c2m_audit entity red_seen: by_user = the administrator; new_value = {"clients": [names]}; the last row per person is the list of red clients seen. Not shown in the change record.
 - c2m_audit entity recipe_remind: entity_id = the recipe version id; new_value = {"state", "role"}; shown in the change record.
+
+## 4.25 Migration 018 (1 Dec 2026, D-199): accepted below target; a refusal's reason
+File: apps/c2m/migrations/018_c2m_accept_decide.sql and .PRODUCTION.sql. Safe to run twice.
+- c2m_accept (new): id, kind VARCHAR(10) (pack | client), ref VARCHAR(160) (pack id or client name), reason VARCHAR(400), until_day DATE (review date), gp_at DECIMAL(8,3), cost_at DECIMAL(12,4), price_at DECIMAL(12,4) (at acceptance), status VARCHAR(12) (active | ended | replaced), by_user, at, ended_by, ended_at; KEY ix_accept (kind, ref, status).
+- c2m_setting_request.decide_reason and c2m_target_request.decide_reason (new, VARCHAR(400) NULL): the reason of a refusal, read by the CFO.
+Local first (van_platform); production later by hand (Tahir, 23 Sept 2026 rule). Until 018 runs, Accept below target says the migration is needed and a refusal keeps its reason in the change record and the notice only.

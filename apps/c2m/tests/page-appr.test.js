@@ -30,7 +30,7 @@ setTimeout(() => {
     const apg = m.querySelector('.apg'); const kids = [...apg.children].map(c => c.className.split(' ')[0]); ok(kids.join() === 'akpi,nextmove,appr2', 'figures, then the next move, then the 2 columns: ' + kids.join());
     ok(m.querySelectorAll('.nextmove').length === 1 && /Approve 3 prices for Syngenta/.test(m.querySelector('.nextmove').textContent), 'the next move is drawn once');
     const tabs = [...m.querySelectorAll('.jtabs [data-jtab]')];
-    ok(tabs.map(b => b.textContent.replace(/\s+/g, ' ').trim()).join('|') === 'To approve 2|Stuck with others 2|To do 1', 'the 3 tabs with their counts: ' + tabs.map(b => b.textContent.replace(/\s+/g, ' ').trim()).join('|'));
+    ok(tabs.map(b => b.textContent.replace(/\s+/g, ' ').trim()).join('|') === 'To approve 2|Stuck with others 2|To do 1|What I sent 0' && tabs[3].disabled, 'the 3 tabs with their counts, then What I sent (D-199; nothing sent here, so it cannot be pressed): ' + tabs.map(b => b.textContent.replace(/\s+/g, ' ').trim()).join('|'));
     ok(tabs[0].getAttribute('aria-selected') === 'true' && !m.querySelector('[data-jtp="appr"]').hidden && m.querySelector('[data-jtp="stuck"]').hidden && m.querySelector('[data-jtp="todo"]').hidden, 'To approve shows first; the other 2 are in the page, hidden');
     ok(m.querySelector('.aL .jl') && m.querySelector('.aR .verdict.vch svg, .aR .verdict.vch .vfoot'), 'the list is on the wide side, the chart on the narrow side');
     ok(/grid-template-columns:minmax\(0,65fr\) minmax\(0,35fr\)/.test(css), '65 to 35');

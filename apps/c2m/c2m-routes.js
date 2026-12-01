@@ -103,11 +103,12 @@ module.exports = function mountC2mRoutes(app, deps) {
   async function tx(fn) {
     if (!deps.pool || txStore.getStore()) return fn();
     txHeld++; let c; try { c = await deps.pool.getConnection(); } catch (e) { txHeld--; nextRead(); throw e; } // push 10g (review m-1): reads leave 1 connection for saves
-    txWrote.set(c, new Set());
-    try { await c.beginTransaction(); const r = await txStore.run(c, fn); await c.commit(); return r; }
+    txWrote.set(c, new Set()); txNotes.set(c, []);
+    try { await c.beginTransaction(); const r = await txStore.run(c, fn); await c.commit(); const nn = txNotes.get(c) || []; txNotes.delete(c); for (const f of nn) await f(); return r; } // D-199 (review): a notice to the sender goes out only once the decision is saved
     catch (e) { await c.rollback().catch(() => {}); throw e; }
-    finally { rcTouch(txWrote.get(c) || []); txWrote.delete(c); c.release(); txHeld--; nextRead(); }
+    finally { rcTouch(txWrote.get(c) || []); txWrote.delete(c); txNotes.delete(c); c.release(); txHeld--; nextRead(); }
   }
+  const txNotes = new WeakMap();
   const moved = () => Object.assign(new Error('Someone else changed this a moment ago. Check before retrying.'), { status: 409 });
   /* Effect before saving (Tahir and Yawar, 5 Nov 2026, R14; push 2a). A cost save called with ?dry=1 runs exactly as a real
      save, inside 1 transaction, and is then rolled back: nothing is kept, no notice is sent. reapprovalFor collects the packs
@@ -323,6 +324,13 @@ module.exports = function mountC2mRoutes(app, deps) {
     const [docs] = await q("SELECT ref, effective, fields_json FROM c2m_price_doc WHERE audience='wl' AND effective>=?", [String(p.valid_from).slice(0, 10)]);
     return docs.filter(d => { try { return (JSON.parse(d.fields_json).snapshot.wl || []).some(r => Number(r.packId) === Number(p.client_pack_id) && Number(r.cur) === Number(p.price)); } catch (_) { return false; } }).map(d => d.ref);
   }
+  /* D-199 (Tahir, 1 Dec 2026): the person who sent something is told what became of it: approved, or sent back or refused with the reason.
+     Notices go to a role; the sender's C2M role is looked up. Nothing is sent to a person who decided his own item. */
+  async function tellSender(user, text, by) { if (!user || String(user).toLowerCase() === String(by || '').toLowerCase()) return; const go = async () => { try { const t = typeof text === 'function' ? await text() : text; const [[r]] = await q("SELECT role FROM user_module_roles WHERE username=? AND module='c2m'", [user]); if (r && r.role) await notice(r.role, t, by); } catch (e) { console.error('[c2m] notice to the sender not sent: ' + e.message); } }; const c = txStore.getStore(); if (c && txNotes.has(c)) { txNotes.get(c).push(go); return; } await go(); }
+  async function packWords(id) { const [[x]] = await q('SELECT c.brand, k.pack_size, c.sold_per, cu.name cust FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id LEFT JOIN c2m_customer cu ON cu.id=c.customer_id WHERE k.id=?', [id]); return x ? `${x.brand} ${Number(x.pack_size)} ${x.sold_per} for ${x.cust}` : 'pack ' + id; }
+  const LISTW = { dist: 'Distributor list', dealer: 'Dealer list, Sindh', farmer: 'Farmer list' };
+  /** A refusal's reason (D-199), kept when migration 018 has run; before it, the reason is in the change record and the notice only. */
+  async function decideReason(table, id, why) { try { await q(`UPDATE ${table} SET decide_reason=? WHERE id=?`, [why.slice(0, 400), id]); } catch (e) { if (!e || e.code !== 'ER_BAD_FIELD_ERROR') throw e; } }
   async function notice(forRole, text, by) { await q('INSERT INTO c2m_notice (for_role, text, by_user, at) VALUES (?,?,?,?)', [forRole, String(text).slice(0, 400), by, now()]); } // the column holds 400
   /** A cost input that moves GP (labour and FOH rates, packing bills, product type, reprocessed) is saved by Yawar alone;
    *  Tahir is told each time, with how many packs moved (cost review 18 Oct 2026, D-63; ruling 12). */
@@ -757,6 +765,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       }
       T('sales');
       const [[ia]] = await pq("SELECT MIN(at) at FROM c2m_recipe_step WHERE action='imported'"); out.importedAt = ia && ia.at ? String(ia.at) : null; // the day Yawar's sheets were loaded: age of the sheet items
+      { try { const [ac] = await pq("SELECT id, kind, ref, reason, until_day, gp_at, cost_at, price_at, by_user, at FROM c2m_accept WHERE status='active' ORDER BY id"); out.accepts = ac.map(a => ({ id: a.id, kind: a.kind, ref: a.ref, reason: a.reason, until: String(a.until_day instanceof Date ? a.until_day.toISOString() : a.until_day).slice(0, 10), gp: a.gp_at == null ? null : Number(a.gp_at), cost: a.cost_at == null ? null : Number(a.cost_at), price: a.price_at == null ? null : Number(a.price_at), by: a.by_user, at: String(a.at) })); out.acceptReady = true; } catch (e) { if (!e || e.code !== 'ER_NO_SUCH_TABLE') throw e; out.accepts = []; out.acceptReady = false; } } // D-199: accepted below target (migration 018)
       if (has('pricedoc.all')) { try { out.docsState = await docsState(D); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } } // D-198 (K1): issued lists behind today's prices, or ended
       const [[nd]] = await eNextDoc; out.nextDocRef = `VAN/PL/${today().slice(0, 4)}/${String(Number(nd.n) + 1).padStart(3, '0')}`;
       const [imp] = await pq('SELECT * FROM c2m_import_item ORDER BY status, id'); out.imports = imp;
@@ -2013,6 +2022,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [u] = await q("UPDATE c2m_price SET status='approved', prev_price=?, valid_from=?, cut_price_id=?, cut_prev_to=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [cur ? cur.price : null, from, cutId, cutPrev, req.c2m.user, now(), p.id]);
       if (!u.affectedRows) throw moved();
       await audit(req.c2m.user, 'price', p.id, 'approve', cur ? cur.price : null, p.price, from > today() ? `Takes over on ${from}` : null);
+      await tellSender(p.proposed_by, async () => `Approved by the COO: Rs ${lib.fmtRs2(Number(p.price))} for ${await packWords(p.client_pack_id)}, ${from > today() ? 'in force from ' + dWords(from) : 'in force from today'}.`, req.c2m.user); // D-199
       res.locals.out = { ok: true, waitsUntil: from > today() ? from : null, cancelled: waiting.length };
       if (waiting.length) { const issued = []; for (const w of waiting) issued.push(...await docsShowingPrice(w));
         await notice('cfo', `A price waiting for a later date was cancelled by the COO's newer approval for the same pack (price ${p.id}).${issued.length ? ` Already issued with the cancelled price: ${issued.join(', ')}. Tell the client.` : ''}`, req.c2m.user); }
@@ -2056,9 +2066,11 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.post('/api/c2m/prices/:id/sendback', can('price.approve'), wrap(async (req, res) => {
     const reason = String((req.body || {}).reason || '').trim(); if (!reason) throw bad('Write a reason.');
     await tx(async () => { // W7, 24 Nov 2026: the change and its record are saved together
+      const [[p0]] = await q("SELECT proposed_by, client_pack_id, price FROM c2m_price WHERE id=? AND status='proposed' FOR UPDATE", [req.params.id]);
       const [r] = await q("UPDATE c2m_price SET status='sent_back', back_reason=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [reason.slice(0, 400), req.c2m.user, now(), req.params.id]);
-      if (!r.affectedRows) throw bad('Nothing to send back.');
+      if (!r.affectedRows || !p0) throw bad('Nothing to send back.');
       await audit(req.c2m.user, 'price', req.params.id, 'sent_back', null, null, reason);
+      await tellSender(p0.proposed_by, async () => `Sent back by the COO: Rs ${lib.fmtRs2(Number(p0.price))} for ${await packWords(p0.client_pack_id)}. Reason: ${reason.slice(0, 200)}`, req.c2m.user); // D-199
     });
     res.json({ ok: true });
   }));
@@ -2085,6 +2097,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     res.json({ applied: direct.length, pending: Object.keys(pend).length });
   }));
   app.post('/api/c2m/settings/requests/:id/:act(approve|refuse)', can('settings.approve'), wrap(async (req, res) => {
+    const why = String((req.body || {}).reason || '').trim(); if (req.params.act === 'refuse' && !why) throw bad('Write why it is refused: the CFO reads it.'); // D-199 (A4)
     await tx(async () => {
       const [[r]] = await q("SELECT * FROM c2m_setting_request WHERE id=? AND status='open' FOR UPDATE", [req.params.id]); if (!r) throw moved(); if (req.params.act === 'approve') await notSelf(r.by_user, req);
       const [u] = await q("UPDATE c2m_setting_request SET status=?, decided_by=?, decided_at=? WHERE id=? AND status='open'", [req.params.act === 'approve' ? 'approved' : 'refused', req.c2m.user, now(), r.id]); if (!u.affectedRows) throw moved();
@@ -2095,7 +2108,9 @@ module.exports = function mountC2mRoutes(app, deps) {
         await audit(req.c2m.user, 'setting', k, 'change', old ? old.v : null, v, 'Approved request ' + r.id);
         if (k === 'fed_pct') await refedLists(req.c2m.user);
       }
-      await audit(req.c2m.user, 'setting_request', r.id, req.params.act, null, r.summary, null);
+      await audit(req.c2m.user, 'setting_request', r.id, req.params.act, null, r.summary, why || null);
+      if (req.params.act === 'refuse') await decideReason('c2m_setting_request', r.id, why);
+      await tellSender(r.by_user, () => req.params.act === 'approve' ? `Approved by the COO: ${r.summary}.` : `Refused by the COO: ${r.summary}. Reason: ${why.slice(0, 200)}`, req.c2m.user); // D-199
     });
     res.json({ ok: true });
   }));
@@ -2118,12 +2133,43 @@ module.exports = function mountC2mRoutes(app, deps) {
     res.json({ id: rid });
   }));
   app.post('/api/c2m/targets/:id/:act(approve|refuse)', can('targets.approve'), wrap(async (req, res) => {
+    const why = String((req.body || {}).reason || '').trim(); if (req.params.act === 'refuse' && !why) throw bad('Write why it is refused: the CFO reads it.'); // D-199 (A4)
     await tx(async () => {
       const [[r]] = await q("SELECT * FROM c2m_target_request WHERE id=? AND status='open' FOR UPDATE", [req.params.id]); if (!r) throw moved(); if (req.params.act === 'approve') await notSelf(r.by_user, req);
       const [u] = await q("UPDATE c2m_target_request SET status=?, decided_by=?, decided_at=? WHERE id=? AND status='open'", [req.params.act === 'approve' ? 'approved' : 'refused', req.c2m.user, now(), r.id]); if (!u.affectedRows) throw moved();
       if (req.params.act === 'approve') await q('UPDATE c2m_client_product SET target_gp=? WHERE id=?', [Number(r.to_gp) > 0 ? r.to_gp : null, r.client_product_id]); // 0 = back to the company target
-      await audit(req.c2m.user, 'target', r.client_product_id, req.params.act, r.from_gp, r.to_gp, r.reason);
+      await audit(req.c2m.user, 'target', r.client_product_id, req.params.act, r.from_gp, r.to_gp, req.params.act === 'refuse' ? 'Refused: ' + why : r.reason);
+      if (req.params.act === 'refuse') await decideReason('c2m_target_request', r.id, why);
+      await tellSender(r.by_user, async () => { const [[cp]] = await q('SELECT c.brand, cu.name cust FROM c2m_client_product c LEFT JOIN c2m_customer cu ON cu.id=c.customer_id WHERE c.id=?', [r.client_product_id]); const w = cp ? `the target of ${cp.brand} for ${cp.cust}` : 'a target change';
+        return req.params.act === 'approve' ? `Approved by the COO: ${w}, ${Number(r.to_gp) > 0 ? Number(r.to_gp) + '%' : 'the company target'}.` : `Refused by the COO: ${w}. Reason: ${why.slice(0, 200)}`; }, req.c2m.user); // D-199
     });
+    res.json({ ok: true });
+  }));
+
+  /* ---------- D-199 (Tahir, 1 Dec 2026): accepted below target, until a review date ----------
+     The COO accepts a pack's price, or a white label client, below its target with a reason and a review date. The page shows it grey
+     and leaves it out of the red counts while it holds; it turns red again by itself (the page checks it against today's figures):
+     cost up, price down, GP more than 2 points below the accepted GP, or the date passed. 1 active acceptance per pack or client. */
+  const noAccept = e => e && e.code === 'ER_NO_SUCH_TABLE' ? bad('Accept below target needs migration 018 (c2m_accept). Run it first; nothing was saved.') : e;
+  app.post('/api/c2m/accepts', can('price.approve'), wrap(async (req, res) => {
+    const b = req.body || {}; const kind = b.kind === 'pack' || b.kind === 'client' ? b.kind : null; if (!kind) throw bad('Pick a pack or a client.');
+    const ref = String(b.ref == null ? '' : b.ref).trim().slice(0, 160); if (!ref) throw bad('Pick a pack or a client.');
+    const reason = String(b.reason || '').trim(); if (!reason) throw bad('Write why it is accepted below target.');
+    const until = String(b.until || '').trim(), T = today(); if (!isDate(until) || until <= T) throw bad('Pick a review date after today.');
+    if ((Date.parse(until) - Date.parse(T)) / 864e5 > 366) throw bad('Pick a review date within a year.');
+    const num = v => v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);
+    if (kind === 'pack') { const [[k]] = await q('SELECT id FROM c2m_client_pack WHERE id=?', [Number(ref)]); if (!k) throw bad('This pack is no longer in C2M.'); }
+    else { const [[c]] = await q('SELECT id FROM c2m_customer WHERE name=?', [ref]); if (!c) throw bad('This client is no longer in C2M.'); }
+    let id; try { id = await tx(async () => {
+      const [old] = await q("SELECT id FROM c2m_accept WHERE kind=? AND ref=? AND status='active' FOR UPDATE", [kind, ref]);
+      for (const o of old) { await q("UPDATE c2m_accept SET status='replaced', ended_by=?, ended_at=? WHERE id=?", [req.c2m.user, now(), o.id]); await audit(req.c2m.user, 'accept', o.id, 'replaced', null, null, 'A newer acceptance of the same ' + kind); }
+      const [r] = await q('INSERT INTO c2m_accept (kind, ref, reason, until_day, gp_at, cost_at, price_at, by_user, at) VALUES (?,?,?,?,?,?,?,?,?)', [kind, ref, reason.slice(0, 400), until, num(b.gp), num(b.cost), num(b.price), req.c2m.user, now()]);
+      await audit(req.c2m.user, 'accept', r.insertId, 'accept', null, { kind, ref, until, gp: num(b.gp) }, reason);
+      return r.insertId; }); } catch (e) { throw noAccept(e); }
+    res.json({ ok: true, id });
+  }));
+  app.post('/api/c2m/accepts/:id/end', can('price.approve'), wrap(async (req, res) => {
+    try { await tx(async () => { const [u] = await q("UPDATE c2m_accept SET status='ended', ended_by=?, ended_at=? WHERE id=? AND status='active'", [req.c2m.user, now(), req.params.id]); if (!u.affectedRows) throw moved(); await audit(req.c2m.user, 'accept', req.params.id, 'end', null, null, 'Acceptance ended by the COO'); }); } catch (e) { throw noAccept(e); }
     res.json({ ok: true });
   }));
 
@@ -3281,6 +3327,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const waits = from > today() ? from : null;
       if (!waits) await applyRevision(r);
       await audit(req.c2m.user, 'list_revision', r.id, 'approve', null, { list: r.list_name, waitsUntil: waits }, r.reason);
+      { const n = JSON.parse(r.items_json).length; await tellSender(r.proposed_by, async () => `Approved by the COO: ${LISTW[r.list_name] || r.list_name}, ${n ? n + (n === 1 ? ' price' : ' prices') : 'new dates only'}, ${waits ? 'in force from ' + dWords(waits) : 'in force from today'}. Issue the new PDF so the KAMs have it.`, req.c2m.user); } // D-199
       res.locals.out = { ok: true, waitsUntil: waits };
     });
     res.json(res.locals.out);
@@ -3334,9 +3381,11 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.post('/api/c2m/lists/revisions/:id/sendback', can('list.approve'), wrap(async (req, res) => {
     const reason = String((req.body || {}).reason || '').trim(); if (!reason) throw bad('Write a reason.');
     await tx(async () => { // W7, 24 Nov 2026: the change and its record are saved together
+      const [[r0]] = await q("SELECT proposed_by, list_name FROM c2m_list_revision WHERE id=? AND status='proposed' FOR UPDATE", [req.params.id]);
       const [u] = await q("UPDATE c2m_list_revision SET status='sent_back', back_reason=?, decided_by=?, decided_at=? WHERE id=? AND status='proposed'", [reason.slice(0, 400), req.c2m.user, now(), req.params.id]);
-      if (!u.affectedRows) throw moved();
+      if (!u.affectedRows || !r0) throw moved();
       await audit(req.c2m.user, 'list_revision', req.params.id, 'sent_back', null, null, reason);
+      await tellSender(r0.proposed_by, async () => `Sent back by the COO: the ${LISTW[r0.list_name] || r0.list_name} revision. Reason: ${reason.slice(0, 200)}`, req.c2m.user); // D-199
     });
     res.json({ ok: true });
   }));

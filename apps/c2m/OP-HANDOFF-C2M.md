@@ -1673,3 +1673,21 @@ Files changed since the last entry: docs 12, this entry, docs/SECURITY-REGISTER.
 - Next: Tahir pushes; Claude checks live, read only (Approvals as CFO, the VAN grid, Price lists, a KAM's page through See what they see).
 
 Files changed since the last entry: c2m-routes.js, c2m.js, tests/page-198.test.js (new), tests/routes-198.test.js (new), tests/page-197.test.js, tests/README.md, docs 03, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (5): D-198 live; Yawar's 3 points (MODULE: C2M)
+- Tahir pushed D-198. Live check, read only (docs 12): What's changed 2026-12-01a; Yawar's Approvals has "Renew" for the 3 VAN lists; the VAN grid has the Renew buttons. Only 1 PDF ever issued (distributor, ended 20 Oct); no white label list issued yet.
+- Found: no list target or freight is set on live, so the VAN grid and the List prices cards judge nothing ("not judged").
+- Yawar's V-Borate 17%: refused because its 1 kg pack has no packing bill; he adds it in Costs, Packing, then approves. The button should say so before the press.
+- Yawar's "stuck" price: 6 of his 1 Dec prices were approved by Tahir within 30 minutes; Orbit-K 5 kg (11:27) is still with Tahir. Nothing shows the proposer what he sent and what became of it.
+- Tahir asked for: (1) 1 status colour language for everything a person sends (waiting, approved, sent back), app-wide; (2) a process for prices and clients that stay below target, so red keeps its meaning. Proposal given; waiting for his rulings.
+
+Files changed since the last entry: docs 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (6): D-199 built: what you sent in colour; accepted below target (MODULE: C2M)
+- Tahir: "Yes, build it" on his rulings of 1 Dec (docs 06, D-199). Built: What I sent on Approvals (the COO a tab, the others a section): amber outline with the next person, green approved, red sent back or refused with the reason, grey closed; the same tags on client price rows, the VAN grid and the list cards; a notice to the sender on every approval, send-back and refusal; a refusal needs a reason. Accept below target (COO) for a pack price or a white label client, with a reason and a review date: grey until cost up, price down, GP more than 2 points lower, or the date passes. Approve cost says first which pack is not costed and why (Yawar's V-Borate).
+- Migration 018_c2m_accept_decide (.sql and .PRODUCTION.sql). Not run on van_platform (XAMPP's MySQL does not start); run on the throwaway test database. Production: Tahir, by hand, when he chooses; until then Accept says the migration is needed and a refusal keeps its reason in the change record and the notice only.
+- What's changed 2026-12-01b; Guide: 2 new jobs. Docs 01, 03, 04, 06, 07, 08, 10, 11, 12.
+- Tests: page-199 (33), routes-199 (30); page-198 and page-appr adjusted. Whole suite 937 pass. Independent review: 5 bugs fixed (docs 06).
+- Next: Tahir pushes (and runs migration 018 on production when he chooses); Claude checks live, read only. Still open for Yawar on live: set the 5 list targets and freight; renew the 3 VAN lists; give V-Borate 17% 1 kg a packing bill.
+
+Files changed since the last entry: c2m-routes.js, c2m.js, c2m.css, migrations/018 (2 new), tests/page-199.test.js and routes-199.test.js (new), tests/page-198.test.js, page-appr.test.js, tests/README.md, docs 01, 03, 04, 06, 07, 08, 10, 11, 12, this entry. Not pushed. Ready to push.

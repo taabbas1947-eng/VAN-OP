@@ -434,3 +434,12 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Public holiday | A day the COO lists; working days skip it | c2m_holiday (day, name, added_by, added_at); state holidays |
 | pl_seq_<year> | The last VAN/PL number used in that year | c2m_setting k pl_seq_2026 and so on; not shown in Company settings |
 | targetOwn, targetDefault | On a product, sale or open PO in the page: the server's own target, and true when the page filled it from the company target | page state only |
+
+## 10.31 1 Dec 2026 (D-199)
+| Term | Meaning | Where |
+|---|---|---|
+| What I sent | The last 30 days of what a person sent and what became of it | page only (mySent) |
+| Sent tag | Amber outline = with the next person; green = approved; red = sent back or refused; grey = closed or accepted | page only (.stag s-wait, s-ok, s-back, s-off) |
+| Accepted below target | A pack price or white label client the COO accepts below target until a review date | c2m_accept; state accepts, acceptReady |
+| Acceptance ended | The acceptance no longer holds: cost up, price down, GP more than 2 points below the accepted GP, or the date passed | page only (accOf) |
+| decide_reason | The COO's reason for refusing a setting or target change | c2m_setting_request, c2m_target_request |

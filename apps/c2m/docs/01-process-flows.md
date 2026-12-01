@@ -947,3 +947,8 @@ flowchart TD
 1. The COO sees a recipe stuck with someone on Approvals, Stuck with others, and presses Remind. That person finds the notice in C2M. Once a day at most.
 2. When a white label client turns red on margin, the COO gets 1 job naming it. Open margin shows the red clients and marks them as seen.
 3. The rate check of last month is due on the 5th; after the 5th it shows as overdue on the list of the person who does it.
+
+## 1.53 What a person sent, and accepted below target (owner: Tahir rules; Claude built; D-199, 1 Dec 2026)
+1. A person sends something (a price, a list revision, a setting, a target, a cost change, a recipe step). It shows amber, "With <next person> since …", on its row and under What I sent.
+2. The COO approves: it turns green, "Approved …, in force from …", and the sender gets a notice. He sends back or refuses (with a reason): it turns red with the reason, and the sender gets a notice; the sender revises and resends, or drops it.
+3. A price or white label client that stays below target on purpose: the COO presses Accept below target, writes why and a review date. It shows grey and leaves the red counts. It turns red again by itself when it gets worse (cost up, price down, GP more than 2 points lower) or the date passes; the COO then accepts it again or acts.

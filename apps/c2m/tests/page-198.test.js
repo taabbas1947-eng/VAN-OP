@@ -76,7 +76,7 @@ setTimeout(async () => {
     const G = E('JSON.stringify(GUIDE_JOBS())');
     ok(/Renew a VAN brand list with no price change/.test(G), 'Guide: the Renew job');
     ok(/issue a new one after every approved price or list revision/.test(G), 'Guide: Make a price list PDF says to issue a new PDF');
-    ok(E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01a' && E('CHANGELOG[CHANGELOG.length - 1].items.length') === 6, "What's changed: 2026-12-01a is the newest, 6 items");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01a') || { items: [] }).items.length") === 6 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-01a')") === E("CHANGELOG.findIndex(c => c.ver === '2026-11-26f')") + 1, "What's changed: 2026-12-01a, 6 items, right after 26f (D-199 came later)");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-198: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

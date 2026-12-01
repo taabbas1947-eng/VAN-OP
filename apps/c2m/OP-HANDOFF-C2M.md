@@ -1760,3 +1760,20 @@ Files changed since the last entry: c2m-routes.js, c2m.js, c2m-lib.js, c2m-price
 - Fixed: the review due-line wording. Not pushed. Ready to push.
 
 Files changed since the last entry: c2m.js, docs 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (16): carry-over done; live check (MODULE: C2M)
+- Live, read only: the carry-over is done; the master table holds every list row. For Yawar: Nitro Sulfur 25 kg is below cost on 4 lists; 6 list prices above the printed MRP (the Sindh Recommended MRP); VL-Potash 1 L needs farmer prices; then the December review. Question for Tahir: 2 products named VL-Potash (1/20/200 L and 3 L): 1 product or 2?
+- Fixed: the MRP messages' list names. Not pushed. Ready to push.
+
+Files changed since the last entry: c2m-lib.js, c2m.js, docs 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (17): VL-Potash 3 L is its own product (MODULE: C2M)
+- Both VL-Potash products came from Yawar's cost sheets (imported 19 Oct 2026), not from O2S: product 48 (1, 20, 200 L; Phosphoric Acid 75% 0.089 per L) and product 49 (3 L; 0.025 per L), named "VL-Potash (3 L recipe)" in the sheet. Tahir ruled: the 3 L is a separate product with a separate recipe. So: 2 products stay; product 49 is renamed (proposed "VL-Potash 3 L") by Tahir or Yawar in Setup, Product names. Both keep the O2S name "VL-Potash": O2S sells both under it and C2M tells them apart by pack size (3 L against 1, 20, 200 L). No code change.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (18): VL-Potash Special; live walk; 4 wording and button fixes (MODULE: C2M)
+- On live at Tahir's request: the 3 L VL-Potash renamed VL-Potash Special (O2S names kept). Walked every place; no console error.
+- Fixed in code: the ended-lists job text, the above-MRP job text, "below cost" on a client price row, the Sindh Recommended MRP button. Page tests 672 pass. Not pushed. Ready to push.
+
+Files changed since the last entry: c2m.js, tests/page-202.test.js, docs 06, 12, this entry. Not pushed. Ready to push.

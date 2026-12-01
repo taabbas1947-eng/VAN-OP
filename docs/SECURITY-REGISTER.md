@@ -267,6 +267,16 @@ platform point: setting `NODE_ENV=production` in Render hides stack traces for e
 
 R-051 (a KAM sees only his own clients) is applied in the browser: `kamRun` narrows the lists before a screen is drawn. The browser of a KAM still receives the whole O2S dataset from `GET /api/state` (all clients, orders and prices), as every login does (S-01). Until build 2026-11-27a the Ctrl K search also ran outside `kamRun` and listed every client's POs to a KAM; that screen gap is closed in that build. What it allows: a KAM who opens the browser's developer tools, or calls `/api/state`, can read other KAMs' clients and their prices. Suggested handling: same as S-01, S-05 and S-15: the server sends a KAM only his own clients' records.
 
+### S-19 · A KAM receives the dates of every VAN price list · MODULE: C2M
+**Severity: low · Confirmed from the code · Raised 2026-12-01**
+
+`GET /api/c2m/state` for a Price list viewer (apps/c2m/c2m-routes.js, KAM branch, `out.lists.issued`, `till`, `dates`) carries the issue and valid-till dates of all 3 VAN brand lists, whatever the person is granted. Seen live on 1 Dec 2026 through See what they see (Irfan, granted dealer and farmer lists, receives the distributor list's dates). Only dates, no prices. The state also carries every product family and variant name. What it allows: a KAM learns when lists not granted to him were issued and end. Suggested handling: send only the dates of granted lists.
+
+### S-20 · A KAM's first download issues a numbered list and resets the distributor baseline · MODULE: C2M
+**Severity: low · Confirmed from the code · Raised 2026-12-01**
+
+`POST /api/c2m/pricedocs` (apps/c2m/c2m-routes.js, viewer branch, push 10a) lets a Price list viewer create the first document of a granted list when none exists. That uses a VAN/PL number, and for the distributor list it rewrites the previous price of every distributor row (rule D-42), the baseline of the next revision. The "already issued" check runs outside the transaction, so 2 first downloads at once can make 2 numbers. What it allows: a person with read-only intent changes master list data and the document numbering. Suggested handling: only pricedoc.all issues; a viewer only downloads.
+
 ## Closed items
 
 _None yet._
@@ -288,3 +298,5 @@ _None yet._
 | 2026-10-16 | S-15 raised by the independent audit of the complaint design: cost and responsibility hidden on screen only (ruled), still in /api/state. |
 | 2026-10-17 | S-16 and S-17 raised by the independent reviews of the C2M platform change (C2M CFO/COO self-grant closed in that change). |
 | 2026-11-27 | S-18 raised while building O2S 2026-11-27a (search): the KAM client limit is applied on screen only; the search gap itself is closed in that build. |
+
+| 2026-12-01 | S-19 and S-20 raised by the review of the C2M KAM path: list dates of ungranted lists in the KAM state; a KAM can issue the first numbered list. |

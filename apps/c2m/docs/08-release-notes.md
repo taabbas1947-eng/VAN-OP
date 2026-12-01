@@ -1287,3 +1287,10 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-11-26f: the material card saves once; Recipes stays lit (D-197)
 - 1 Save on a material card for the nutrients and the density; its help beside the form.
 - A recipe opened from Recipes keeps Recipes lit; "All recipes" leads back.
+
+## 2026-12-01a: price lists kept current; VAN prices judged alike (D-198)
+- Approvals: "Issue a new PDF" when an issued list is older than today's prices; ended lists; "Renew <list>" for a VAN brand list past its Till date. Price lists: such a card is amber.
+- A VAN brand list can be renewed with new dates and no price change.
+- All 5 side by side judges each price after the list's freight, on the list's target, as the List prices cards do.
+- KAMs: told when the PDF is older than the page; a blank price explained; the page has no number of its own.
+- Waiting prices, settings, targets and list revisions always reach Approvals. An urgent change you saved yourself no longer shows Approve now. A replaced price reads so. Close: the change was wrong does not bring the item straight back.

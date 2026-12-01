@@ -57,7 +57,7 @@ setTimeout(async () => {
     E("scr = 'clients'; openProd = null; recFrom = true; try { renderPage() } catch (e) {}"); ok(E('recFrom') === false, 'leaving the product page clears it');
     // 6. Guide and What's changed
     ok(/Press \*\*Save\*\*: it saves the nutrients and the density together/.test(E('JSON.stringify(GUIDE_JOBS())')), 'Guide: density step 5 says Save');
-    ok(/2026-11-26f/.test(E('JSON.stringify(CHANGELOG)')) && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-11-26f', "What's changed has 2026-11-26f, last (newest)");
+    ok(/2026-11-26f/.test(E('JSON.stringify(CHANGELOG)')) && E("CHANGELOG.findIndex(c => c.ver === '2026-11-26f')") === E("CHANGELOG.findIndex(c => c.ver === '2026-11-26e')") + 1, "What's changed has 2026-11-26f, right after 26e (D-198 came later)");
     ok(/D-197/.test(fs.readFileSync(path.join(__dirname, '..', 'docs', '06-decisions.md'), 'utf8')), 'docs 06 records D-197');
   } catch (e) { fail++; console.log('ERROR', e && e.stack); }
   console.log(`page-197: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

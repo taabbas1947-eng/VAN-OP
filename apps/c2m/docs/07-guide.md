@@ -224,3 +224,10 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 ## 26 Nov 2026 (change list 2026-11-26f, D-197)
 - Enter the density of a material, step 5: "Press **Save**: it saves the nutrients and the density together." (was Save density).
 - No step changed for opening a recipe: Recipes now stays lit, and "All recipes" leads back.
+
+## 1 Dec 2026 (change list 2026-12-01a, D-198)
+- New job, CFO: Renew a VAN brand list with no price change. Steps: open Clients, VAN Brands, All 5 side by side; under the grid press Renew beside the list; set From, Till and the reason; Send to the COO; once approved, issue the new PDF on Price lists.
+- Make a price list PDF, note: KAMs download the latest issued PDF, so issue a new one after every approved price or list revision; Approvals shows Issue a new PDF when one is older than today's prices.
+- Change VAN brand list prices, note: once approved, issue the new PDF.
+- Re-approve costs after a rate change, note: Close: the change was wrong needs a reason; correct the rate first, the item's packs are then left out until the next change.
+- Download a price list as PDF (KAM): step 3 now "Press Download (the button carries the list's name)"; note: if the page says prices have changed since the PDF was issued, ask the CFO for the new list; a blank price means no approved price yet.

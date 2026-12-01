@@ -36,7 +36,7 @@ Each file can also run alone, for example `node apps/c2m/tests/page-10g.test.js`
 `<name>: <n> pass, <m> fail`; run.js adds them up, shows why a file gave no result, and ends with exit code 1 if any
 check failed.
 
-## What they check (26 Nov 2026: 816 checks)
+## What they check (1 Dec 2026: 874 checks)
 
 | File | Checks | What |
 |---|---|---|
@@ -55,6 +55,8 @@ check failed.
 | page-197.test.js | 22 | D-197: the material card has 1 Save (density, then nutrients; a new source alone saves), its help beside the form; a recipe opened from Recipes keeps Recipes lit and leads back to Recipes |
 | page-196.test.js | 51 | D-196, the VAN look: tokens and fonts, 5 type sizes, 2 heights, table rows, no inner scroll, the top bar, Clients' switch under the title, the facts line in the page head, Today without repeats, Packing cost •••, Inputs values alone |
 | page-195.test.js | 23 | B7 Find above 12 rows; B10 newly red only, seen list kept and pruned; B11 due on the 5th, overdue; B12 List prices; B14 Remind (D-195) |
+| page-198.test.js | 29 | D-198: issued lists behind or ended as CFO jobs, Renew a VAN list with new dates only, All 5 side by side judged after list freight on the list target, the KAM told when the PDF is older, an urgent change the saver cannot approve, a replaced price, Guide and What's changed |
+| routes-198.test.js | 29 | D-198: docsState (behind after a newer approved price, cleared by a new PDF, ended), behind on latest and latest-mine, a revision with renew and no price approved and applied, a waiting price and an open setting request never cut off; a renewal sent back and resent; a distributor and a farmer list issued today not behind, the distributor one behind after an approved revision |
 | routes-195.test.js | 14 | The 2 routes of D-195: Remind (COO only, the step's role, once a day, change record) and red clients seen (COO only, bounded, not in the change record) |
 | routes-p4.test.js | 58 | Phase 4: a recipe from draft to approved cost (QC nutrient and packing bill blockers, the cost rollup, every step in the change record), a price, a target and a setting through the COO; a rate change to a re-approval item and the new approved cost; an unmatched O2S name settled and its trucks costed |
 | page-bar.test.js | 21 | The top bar of 24 Nov: 7 places, the gear and the Guide beside the name, what folds under More, the phone bar, the Guide's wording (D-189) |

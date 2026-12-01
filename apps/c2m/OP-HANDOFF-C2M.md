@@ -1636,3 +1636,40 @@ Start the next chat by reading this entry. It replaces the RESUME HERE of 26 Nov
 - Local preview: scratchpad mkpreview.js builds a page from the repo files with the test fixture (`node mkpreview.js <apps/c2m> <out.html>`); the fixture has no materials or recipes, so set them in the page.
 
 Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026: B3a checked live (MODULE: C2M)
+- Read only, as Tahir in Chrome (the app's own browser pane had no sign-in; the API needs the van_token header, not the cookie). Nothing saved.
+- The window close ran at 2026-12-01 00:12: 18 packs took the cost that day as their approved cost; 9 not fully costed were left as they were; all 5 open re-approval items (the 47 packs of items 1 and 2, and items 3, 4, 5) were closed, each with a line in the change record. None named a pack left not costed, so 0 stayed open. B3a is done; nothing for the CFO to decide.
+- Still open after the close: the 9 packs not fully costed have no approved cost (the notice names Humi Grow 25 kg, V-Borate 17% 1 kg, V-NPK 20:20:20 20 kg, Chelated Zinc 2 kg). They reach one through the normal approval once costed.
+- Seen in passing: Yawar added Numeric Ultra for UDPL, 25 kg, at 10:41 today.
+- Next: Tahir's own feedback; the open questions of the RESUME HERE of 26 Nov (section C) still stand.
+
+Files changed since the last entry: docs 12, this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (2): open jobs per person, read live (MODULE: C2M)
+- Read only, as Tahir in Chrome; each role's job list drawn in the page with that role's live rights (rolesvc/roles), nothing saved.
+- Yawar (CFO), 11: approve cost of V-Borate 17% v1 (since 25 Nov, stuck), Farm Booster v1 and Ferti Huma-Pellet v1 (since 27 Nov, stuck); certify Nov labour and FOH (due 5 Dec); not costed 6 white label packs; 6 packs costed with no price; 38 items from his sheets; 45 client prices to change (4 below cost, 21 below target); Nov actual labour and FOH; tie Nov to the books; carry the price lists into the master (89 rows). Packing bills missing (packing.manage, his): Chelated Zinc 2 and 25 kg, Humi Grow 25 kg, V-Borate 17% 1 kg, V-NPK 20:20:20 20 kg.
+- Majid (production), 5 first recipes: Ferti Climate, Ferti Magic (LCI), Numeric Ultra (UDPL), Chelated Zinc, V-NPK 20:20:20 (VAN brand).
+- Himayat (QC) and Fahim (plant): 0 jobs today; recipe states 74 approved, 3 at cost, none at review or endorse. Their work starts when Majid sends the 5 recipes.
+- Tahir: Nov rate check against the purchase register; 6 white label clients newly red on margin; after Yawar ties Nov to the books, the COO check and Lock of Nov.
+- Next: Tahir writes to each person; Claude checks live again on his word.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 1 Dec 2026 (3): review of KAM path, formulas, approval flows; Tahir's pricing questions (MODULE: C2M)
+- Tahir asked for a review of the KAM path, pricing formulas, every screen and flow, and how pricing and price lists work. 3 independent reviews (code, read only) plus a live check of the KAM screens (See what they see). Each top finding checked in the code by Claude. Full list: docs 12, entry of 1 Dec 2026.
+- Main points for Tahir: the 3 VAN lists ended on 20 Oct (KAMs are told to ask the CFO); a KAM's PDF goes stale after any approved revision until the CFO issues a new one (K1); the VAN grid and the List prices cards judge GP differently (F1); Approvals shows only the last 60 price rows (A1); dismiss of a re-approval item brings it back (A2). Security: S-19, S-20.
+- Nothing fixed. Next: Tahir's rulings on which to fix, in which order; a fixes push with tests, Guide and docs.
+
+Files changed since the last entry: docs 12, this entry, docs/SECURITY-REGISTER.md (S-19, S-20). Not pushed. Ready to push.
+
+## 1 Dec 2026 (4): D-198 built: price lists kept current, VAN prices judged alike, nothing waiting cut off (MODULE: C2M)
+- Tahir: "Yes, build it" (the fixes push for K1, F1, A1, A2 and the wording). Built as D-198 (docs 06), What's changed 2026-12-01a, Guide: new job "Renew a VAN brand list with no price change" and 4 notes (docs 07).
+- K1: each latest issued PDF is checked against what it would print today; the CFO gets "Issue a new PDF" and "N price lists have ended" on Approvals, and "Renew <list>" for a VAN list past its Till; Price lists cards turn amber; the KAM's page says when his PDF is older. A list revision may carry new dates only (Renew, under the VAN grid). K3: the KAM page has no number of its own; a blank price explained.
+- F1: All 5 side by side judges after the list's freight on the list's target (as the List prices cards). A1: every waiting or sent-back item always reaches Approvals. A2: Close: the change was wrong no longer brings the item straight back. A6, A7: wording.
+- Tests: page-198 (29), routes-198 (29); page-197 changed (it pinned 26f as newest). Whole suite 874 pass (816 + 58) on a throwaway MariaDB on port 3307 (scratchpad testdb, stopped at the end). Independent review: 4 bugs fixed (speed of the check, resend of a renewal, Renew dropping a sent-back revision, Close leaving out packs moved again) and 2 minors.
+- After the push, on live (Yawar): renew the 3 VAN lists (ended 20 Oct), Tahir approves, then issue the new PDFs; then issue new PDFs for any client list marked older. Not confirmed: documents issued before the carry-over of 20 Oct may read as older once; a new PDF clears it.
+- Still open from the review, for Tahir: F2 (PDF whole rupees or 2 decimals?), F3 to F5, A3 to A5, A8, A9, K2; S-19, S-20 (security register).
+- Next: Tahir pushes; Claude checks live, read only (Approvals as CFO, the VAN grid, Price lists, a KAM's page through See what they see).
+
+Files changed since the last entry: c2m-routes.js, c2m.js, tests/page-198.test.js (new), tests/routes-198.test.js (new), tests/page-197.test.js, tests/README.md, docs 03, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.

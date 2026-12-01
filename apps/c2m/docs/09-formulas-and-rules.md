@@ -1,6 +1,7 @@
 # 9. Formulas and business rules
 
 Version 1.0.3 · 20 Oct 2026 · Owner: Yawar; Tahir rules · Rule: R-5h item 9 (D-20)
+Changed on 1 Dec 2026 (D-198): F-25 judges after the list's freight on the list's target, as F-44.
 Changed in 1.0.3 (20 Oct 2026; 1.0.2 went live on 20 Oct at 11:24): B-27 added (1 master list, D-87); B-26 changed: names to settle are O2S names only.
 Changed in 1.0.2 (19 to 20 Oct 2026; 1.0.1 went live on its own on 19 Oct at 23:19): B-26 added (product names, D-85); 20 Oct 2026: B-26 changed after review.
 Changed in 1.0.1 (19 Oct 2026): F-22 against each product's target (D-81); B-24 and B-25 added (D-80, D-83); the 5 points confirmed (D-84).
@@ -56,7 +57,7 @@ All worked examples below are example figures. Product A, Product B, Material M,
 |---|---|---|---|---|---|
 | F-23 | Margin sums for a group of trucks: Sales = sum(qty x price); Cost = sum(qty x cost on the truck's date) (restated: cost today); GP = Sales - Cost; GP % = GP / Sales x 100 (never an average of %); Target % = sum(target % x truck sales) / Sales; Against target Rs = GP - sum(target % / 100 x truck sales) | Rs, rounded to whole Rs on screen; % to 1 place | 2 trucks: 100 kg at 50 with cost 40 (target 20%), 200 kg at 60 with cost 45 (target 25%): Sales 17,000; Cost 13,000; GP 4,000; GP 23.5%; Target 23.5%; against target 4,000 - (1,000 + 3,000) = 0 | D-79 | c2m100 T-04, T-05, T-06 |
 | F-24 | Client price: GP % = (price - cost today) / price x 100; price for target = cost today / (1 - target %); new GP % on a typed price the same way | Rs per kg or L to 2 places; % to 1 place | cost 80, target 20%: price for target 100.00; typed 110: new GP 27.3% | D-78 | c2m100 T-08, T-09 |
-| F-25 | VAN brand price grid: cost per pack = (cost today - freight) x pack size; GP % on each list = (price ex FED - cost per pack) / price ex FED x 100; distributor price is ex FED; dealer NSV is ex FED, before the additional discount; farmer price ex FED = price / (1 + FED %) | Rs per pack; % to 1 place | cost 40 per kg, freight 2, 25 kg: 950 per pack; farmer price 1,575 with FED 5%: 1,500 ex FED; GP 36.7% | D-77, D-72 | c2m100 T-10 |
+| F-25 | VAN brand price grid: cost per pack = (cost today - freight) x pack size; GP % on each list = (price ex FED - cost per pack - the list's freight x pack size) / price ex FED x 100, judged on the list's own target, as F-44 (changed 1 Dec 2026, D-198: was before the list's freight, on the product's target; not judged while the list's target or freight is not set); distributor price is ex FED; dealer NSV is ex FED, before the additional discount; farmer price ex FED = price / (1 + FED %) | Rs per pack; % to 1 place | cost 40 per kg, freight 2, 25 kg: 950 per pack; farmer price 1,575 with FED 5%: 1,500 ex FED; GP 36.7% | D-77, D-72 | c2m100 T-10 |
 
 ## Business rules with a test
 

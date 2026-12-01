@@ -8108,3 +8108,18 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
 - Tests: 154 files; all pass except dcreject28a's speed check ("under 2 seconds": 2,080 ms) when 6 files run at once; alone it passes 3 times out of 3. Not changed (not asked).
 - A temporary copy of the old labcover test was made in tests/ by mistake and removed (Tahir's computer asked for the delete permission; nothing else deleted).
 - Files: tests/audit17c.test.js, tests/truckback17a.test.js, tests/labcover.test.js, this handoff. o2s.html and the System Documentation unchanged (tests.json already records these 3 as passing: 109, 38, 69).
+
+## 1 Dec 2026 (30) - O2S pending list made (docs only, no code change); RESUME HERE · MODULE: O2S
+
+- Tahir asked (30 Nov, after pushing 12f52c9 "4 FIXES"): read back and list every task and feature not built, built but not tested, weak, not complete, or not reviewed for long, plus the ones still to do.
+- Made from: this file (8,110 lines, 272 entries, 21 Jun to 30 Nov 2026), decisions D-354 to D-393, the 18 Nov audit doc (Claude Docs F2A2V6Q2zLnbrWgxgJigvR, fix list of 19) and the O2S memory rulings. An item is listed only if no later entry closes it; items last seen open long ago are marked "Not confirmed".
+- Result: Claude Doc "O2S Pending List, 30 Nov 2026", https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP. 9 groups:
+  1. Ruled, not built (7): base change Max Amino / Tornado- / Tornado 500 ML (ruled 2 Nov, due 20 Nov passed); the group after it (both bases counted, Open button names, Printed only on a real print, brand owner Option 2); 30g product ids and row merge; new committed date at reopen; split in whole bags (when a split exists); refuse no-COA batch / unmatched bags (27 Oct ruling to re-read); top bar for the next role.
+  2. Designed, waiting: F17 Start and Close shift (Majid's 8 points, since 21 Nov); labour utilisation (after F17 and the batches); phase E 4 asks for a ruling.
+  3. Audit not started: batch 2 F18, F10, F9, F2, F3, F5, F4; batch 3 F13, F1, F8. Batch 1 done except F17.
+  4. Built, not used or checked by real people (10): 27h lab grade samples, 30k/30l, 17a Warehouse page (Shoaib, Zain), 18a record (Majid), 30a comments, 30d cases, 19a Near expiry, 13 Oct role views, print Back bar on Tahir's phone, monthly targets entry.
+  5. Live data (12): AM26002, 2,857 Kg/L on closed lines, VU26196, VG 26002, BS26001 row, VAN6JW001, DC 11, 22 lab-template keys, duplicate Vital Agri Centers, Tornado- hyphen, DC 5305 bag price, HG26026.
+  6. Weak points left as they are (24), from the 3 Nov, 2 Nov, Oct, 17 Nov and Sep reviews.
+  7. Parked by Tahir (6). 8. Tests and records (6). 9. Other modules: C2M reopened-line read (not confirmed); security only in docs/SECURITY-REGISTER.md.
+- Files changed: this file only. Nothing in o2s.html, tests or System Documentation. Not pushed (this entry needs pushing).
+- NEXT: resume from the pending list with Tahir; he picks which group or item goes first. Rules unchanged: design page and his rulings first, safe-edit sequence, tests, Guide, docs, independent review, no push by Claude.

@@ -69,7 +69,7 @@ module.exports = function mountC2mRoutes(app, deps) {
      or rolls back. Reads inside a transaction, reads of other tables (sign-in, roles, O2S data) and reads that name the clock are never
      kept. A change made outside C2M (by hand in phpMyAdmin, a migration) shows within 5 minutes. */
   const RC = new Map(), TV = new Map(), RC_TTL = 300000, RC_MAX = 800; const txWrote = new WeakMap(); const rcStore = new AsyncLocalStorage();
-  app.locals.c2mForgetKept = () => RC.clear(); // for tests that write to the database directly, as a hand change in phpMyAdmin would
+  app.locals.c2mForgetKept = () => { RC.clear(); DS = { key: null, p: null }; }; // DS: the issued lists checked (D-198) // for tests that write to the database directly, as a hand change in phpMyAdmin would
   const writtenIn = sql => [...new Set(sql.match(/\bc2m_\w+/g) || [])];
   const readFrom = sql => { const t = []; const re = /\b(?:FROM|JOIN)\s+`?(\w+)`?/gi; let m; while ((m = re.exec(sql))) t.push(m[1]); return [...new Set(t)]; };
   const rcTouch = t => { for (const x of t) TV.set(x, (TV.get(x) || 0) + 1); };
@@ -540,8 +540,8 @@ module.exports = function mountC2mRoutes(app, deps) {
       "SELECT * FROM c2m_reapproval WHERE status='open' ORDER BY id",
       "SELECT MIN(at) at FROM c2m_recipe_step WHERE action='imported'",
       'SELECT * FROM c2m_import_item ORDER BY status, id',
-      'SELECT * FROM c2m_setting_request ORDER BY id DESC LIMIT 20',
-      'SELECT r.*, c.brand, cu.name customer FROM c2m_target_request r JOIN c2m_client_product c ON c.id=r.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id ORDER BY r.id DESC LIMIT 30',
+      "SELECT * FROM c2m_setting_request WHERE status='open' OR id > (SELECT COALESCE(MAX(id), 0) - 20 FROM c2m_setting_request) ORDER BY id DESC",
+      "SELECT r.*, c.brand, cu.name customer FROM c2m_target_request r JOIN c2m_client_product c ON c.id=r.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id WHERE r.status='open' OR r.id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_target_request) ORDER BY r.id DESC",
       'SELECT * FROM c2m_list_grant ORDER BY username',
       "SELECT a.username, a.name, r.role FROM user_module_roles r JOIN auth_users a ON a.username=r.username WHERE r.module='c2m'",
       'SELECT * FROM c2m_monthly_actual ORDER BY month',
@@ -553,7 +553,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       "SELECT entity_id, by_user, at FROM c2m_audit WHERE entity='product_name' ORDER BY id DESC LIMIT 400",
       "SELECT c.id, c.brand, c.o2s_brand, c.sold_per, GROUP_CONCAT(k.pack_size ORDER BY k.pack_size) sizes FROM c2m_client_product c LEFT JOIN c2m_client_pack k ON k.client_product_id=c.id WHERE c.channel='VAN brand' AND c.active=0 GROUP BY c.id, c.brand, c.o2s_brand, c.sold_per ORDER BY c.brand",
       'SELECT id, list_name, data_json FROM c2m_list_price ORDER BY id',
-      "SELECT * FROM c2m_list_revision WHERE (status='approved' AND applied=0) OR id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_list_revision) ORDER BY id DESC",
+      "SELECT * FROM c2m_list_revision WHERE (status='approved' AND applied=0) OR status IN ('proposed', 'sent_back') OR id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_list_revision) ORDER BY id DESC",
       "SELECT entity_id FROM c2m_audit WHERE entity='list_revision' AND action='replaced' AND why LIKE 'Closed at the carry-over%'",
       "SELECT id, list_name, items_json, valid_from, decided_at FROM c2m_list_revision WHERE status='approved' AND applied=1 ORDER BY id",
       ...(has('see.margin') ? ["SELECT entity, entity_id, why FROM c2m_audit WHERE action='urgent' AND entity IN ('price','list_revision')", OO_SQL] : [])]) { const pr = q(sql); pr.catch(() => {}); pre.set(sql, pr); }
@@ -716,7 +716,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       });
       let urgRows = []; try { [urgRows] = await pq("SELECT entity, entity_id, why FROM c2m_audit WHERE action='urgent' AND entity IN ('price','list_revision')"); } catch (_) {} // R33
       const urgOf = (e, id) => { const u = urgRows.filter(x => x.entity === e && String(x.entity_id) === String(id)).pop(); return u ? u.why : null; };
-      out.proposals = prices.filter(p => p.status !== 'approved' || p.decided_at).slice(-60).map(p => ({ urgent: urgOf('price', p.id), byAdmin: byAd(p.proposed_by), id: p.id, packId: p.client_pack_id, price: Number(p.price), prev: p.prev_price == null ? null : Number(p.prev_price), status: p.status,
+      out.proposals = (() => { const all = prices.filter(p => p.status !== 'approved' || p.decided_at), open = new Set(all.filter(p => p.status === 'proposed' || p.status === 'sent_back').map(p => p.id)), last = new Set(all.slice(-60).map(p => p.id)); return all.filter(p => open.has(p.id) || last.has(p.id)); })().map( /* D-198 (A1): a price waiting for the COO or sent back is always sent, however many came after it; the last 60 of the rest as before */p => ({ urgent: urgOf('price', p.id), byAdmin: byAd(p.proposed_by), id: p.id, packId: p.client_pack_id, price: Number(p.price), prev: p.prev_price == null ? null : Number(p.prev_price), status: p.status,
         reason: p.reason, belowReason: p.below_target_reason, backReason: p.back_reason, by: p.proposed_by, at: p.proposed_at, decidedBy: p.decided_by, decidedAt: p.decided_at, from: p.valid_from, to: p.valid_to || null }));
       // 0.9.0 (read only, no new table): every approved price with its dates, for Price history and the PO price report (R3)
       // 'replaced' with no send-back reason = approved, then ended by a newer price (review 18 Oct, finding 1)
@@ -757,10 +757,11 @@ module.exports = function mountC2mRoutes(app, deps) {
       }
       T('sales');
       const [[ia]] = await pq("SELECT MIN(at) at FROM c2m_recipe_step WHERE action='imported'"); out.importedAt = ia && ia.at ? String(ia.at) : null; // the day Yawar's sheets were loaded: age of the sheet items
+      if (has('pricedoc.all')) { try { out.docsState = await docsState(D); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } } // D-198 (K1): issued lists behind today's prices, or ended
       const [[nd]] = await eNextDoc; out.nextDocRef = `VAN/PL/${today().slice(0, 4)}/${String(Number(nd.n) + 1).padStart(3, '0')}`;
       const [imp] = await pq('SELECT * FROM c2m_import_item ORDER BY status, id'); out.imports = imp;
-      const [sreq] = await pq('SELECT * FROM c2m_setting_request ORDER BY id DESC LIMIT 20'); out.settingRequests = sreq.map(r => ({ ...r, byAdmin: byAd(r.by_user) }));
-      const [treq] = await pq('SELECT r.*, c.brand, cu.name customer FROM c2m_target_request r JOIN c2m_client_product c ON c.id=r.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id ORDER BY r.id DESC LIMIT 30'); out.targetRequests = treq.map(r => ({ ...r, byAdmin: byAd(r.by_user) }));
+      const [sreq] = await pq("SELECT * FROM c2m_setting_request WHERE status='open' OR id > (SELECT COALESCE(MAX(id), 0) - 20 FROM c2m_setting_request) ORDER BY id DESC"); out.settingRequests = sreq.map(r => ({ ...r, byAdmin: byAd(r.by_user) }));
+      const [treq] = await pq("SELECT r.*, c.brand, cu.name customer FROM c2m_target_request r JOIN c2m_client_product c ON c.id=r.client_product_id JOIN c2m_customer cu ON cu.id=c.customer_id WHERE r.status='open' OR r.id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_target_request) ORDER BY r.id DESC"); out.targetRequests = treq.map(r => ({ ...r, byAdmin: byAd(r.by_user) }));
       const [nt] = await eNoticesMargin; out.notices = nt; // push 7f: by the step rights held, last 30 days (review 7f, 5)
       const [gr] = await pq('SELECT * FROM c2m_list_grant ORDER BY username'); out.grants = gr;
       const [people] = await pq("SELECT a.username, a.name, r.role FROM user_module_roles r JOIN auth_users a ON a.username=r.username WHERE r.module='c2m'"); const RR = acc.roles || await loadRoles(); out.people = people.map(p => { const r = RR.get(p.role); return { ...p, roleLabel: r ? r.label : p.role, grantee: isViewerRole(r) }; });
@@ -796,7 +797,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       out.listMaster = { carried: await (early ? early.mo : masterOn()), old: li0.length - li.length }; // 1.0.3 (D-87): the carry-over, and the rows kept read only that left the lists
       out.listOld = li0.filter(r => !MASTER_LISTS.includes(r.list_name)).map(r => { const d = JSON.parse(r.data_json); const l = String(r.list_name).replace(/_old$/, ''); const pk1 = d.packId != null ? D.packs.find(k => Number(k.id) === Number(d.packId)) : null; const c1 = pk1 ? D.cps.find(c => Number(c.id) === Number(pk1.client_product_id)) : null; const z1 = lib.rowSize(l, d); const fitsP = pk1 && (!z1 || !c1 || (Math.abs(z1.v - Number(pk1.pack_size)) < 1e-6 && z1.u === (c1.sold_per || 'kg')));
         return { id: r.id, list: l, packId: fitsP ? Number(d.packId) : null, name: `${d.p || ''}${l !== 'farmer' && d.pack ? ' ' + d.pack : ''}`, prices: Object.fromEntries((LIST_FIELDS[l] || []).map(f => [f, d[f] ?? null])), left: d.left || null }; }); // rows off the lists, with their prices, read only (Tahir, 20 Oct 2026)
-      const [lr] = await pq("SELECT * FROM c2m_list_revision WHERE (status='approved' AND applied=0) OR id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_list_revision) ORDER BY id DESC"); const liById = new Map(li.map(r => [r.id, JSON.parse(r.data_json)]));
+      const [lr] = await pq("SELECT * FROM c2m_list_revision WHERE (status='approved' AND applied=0) OR status IN ('proposed', 'sent_back') OR id > (SELECT COALESCE(MAX(id), 0) - 30 FROM c2m_list_revision) ORDER BY id DESC"); const liById = new Map(li.map(r => [r.id, JSON.parse(r.data_json)]));
       { const [cc] = await pq("SELECT entity_id FROM c2m_audit WHERE entity='list_revision' AND action='replaced' AND why LIKE 'Closed at the carry-over%'"); const ccs = new Set(cc.map(x => Number(x.entity_id))); // revisions closed at the carry-over, shown with their prices (review 1.0.3, third check)
         const [crv] = ccs.size ? await q(`SELECT id, list_name, items_json, reason, back_reason, valid_from FROM c2m_list_revision WHERE id IN (${qs([...ccs])})`, [...ccs]) : [[]]; out.closedAtCarry = crv.map(r => ({ id: r.id, list: r.list_name, reason: r.reason, back: r.back_reason, items: JSON.parse(r.items_json).map(it => ({ product: it.product, pack: it.pack, to: it.to })) })); }
       out.listRevisions = lr.map(r => { const open = r.status === 'proposed' || r.status === 'sent_back' || (r.status === 'approved' && !Number(r.applied));
@@ -1488,10 +1489,14 @@ module.exports = function mountC2mRoutes(app, deps) {
     const why = String((req.body || {}).why || '').trim(); if (!why) throw bad('Write why, e.g. "rate typed wrong".');
     // 1 transaction (audit 3 Nov 2026, D-145): if the re-batch fails, the dismiss is undone, so no moved cost is left without an item
     const again = await tx(async () => {
+      const [[r0]] = await q("SELECT items_json FROM c2m_reapproval WHERE id=? AND status='open' FOR UPDATE", [req.params.id]); if (!r0) throw moved();
       const [u] = await q("UPDATE c2m_reapproval SET status='dismissed', decided_by=?, decided_at=? WHERE id=? AND status='open'", [req.c2m.user, now(), req.params.id]); if (!u.affectedRows) throw moved();
       await audit(req.c2m.user, 'reapproval', req.params.id, 'dismiss', null, null, why);
       // Packs whose cost still differs from the approved cost for another reason (a rule or packing change) are batched again (review S6)
-      return reapprovalFor(`Costs still moved after closing item ${req.params.id}, ${today()}`);
+      /* D-198 (A2): the dismissed item's own packs are left out, so 'rate typed wrong' does not come straight back; once the rate is corrected, a later change batches them as usual */
+      let own = new Map(); try { own = new Map(JSON.parse(r0.items_json || '[]').map(i => [Number(i.packId), i.to == null ? null : Number(i.to)])); } catch (_) {}
+      /* review of D-198 (S6 kept): a pack of the closed item whose cost moved again since (a rule or packing change) is batched as before */
+      return reapprovalFor(`Costs still moved after closing item ${req.params.id}, ${today()}`, (p, D2) => { if (!own.has(Number(p.id))) return true; const to = own.get(Number(p.id)); if (to == null) return false; const c = D2 ? engine.packCost(D2, p) : null; return !!(c && c.costed && Math.abs(c.total - to) > 0.005); });
     });
     res.json({ ok: true, reapproval: again });
   }));
@@ -3191,14 +3196,14 @@ module.exports = function mountC2mRoutes(app, deps) {
     res.json(out);
   }));
   app.post('/api/c2m/lists/revise', can('list.revise'), wrap(async (req, res) => {
-    const { list, items, reason, validTill, replaceId, urgent, urgentWhy: uWhy } = req.body || {}; let { validFrom } = req.body || {};
+    const { list, items, reason, validTill, replaceId, urgent, urgentWhy: uWhy } = req.body || {}; let { validFrom } = req.body || {}; const renew = (req.body || {}).renew === true; // D-198: new dates with no price changed (an ended list renewed)
     if (!LIST_FIELDS[list]) throw bad('Pick the list.');
     if (!String(reason || '').trim()) throw bad('Write the reason for the revision.');
     if (validFrom && !isDate(validFrom)) throw bad('From must be a date.');
     if (validFrom && validFrom < today()) throw bad('The From date cannot be in the past: pick today or a later day.');
     validFrom = cycleFrom(validFrom, !!urgent, uWhy, 'a list revision'); // R33
     if (validTill && (!isDate(validTill) || validTill < validFrom)) throw bad('Till must be after the From date.');
-    if (!Array.isArray(items) || !items.length) throw bad('Change at least 1 price.');
+    if (!Array.isArray(items) || (!items.length && !renew)) throw bad('Change at least 1 price, or renew the list dates only.');
     const [rows] = await q('SELECT id, data_json FROM c2m_list_price WHERE list_name=?', [list]); const byId = new Map(rows.map(r => [r.id, JSON.parse(r.data_json)]));
     const out = [];
     /* 1.0.0, VAN brand price grid (Tahir, 19 Oct 2026, D-77): a price typed for a VAN brand pack that has no row on this list
@@ -3237,7 +3242,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const from = Object.fromEntries(Object.keys(to).map(f => [f, cur[f] ?? null]));
       out.push({ id: Number(it.id), product: cur.p, pack: cur.pack || null, from, to, packAt: it.wasPack !== undefined ? (it.wasPack == null ? null : Number(it.wasPack)) : (cur.packId != null ? Number(cur.packId) : null) }); // packAt: the pack the price is for; a resend after a move is refused
     }
-    if (!out.length) throw bad('No price changed.');
+    if (!out.length && !renew) throw bad('No price changed.');
     const id = await tx(async () => {
       await lockNames(); // always first, as Take off a list: names, then list rows, then revisions (review 1.0.3 re-check, finding 4)
       { const ids = out.filter(it => it.id != null).map(it => Number(it.id)); if (ids.length) { const [st0] = await q(`SELECT id, data_json FROM c2m_list_price WHERE list_name=? AND id IN (${qs(ids)}) FOR UPDATE`, [list, ...ids]); const now0 = new Map(st0.map(r => [Number(r.id), JSON.parse(r.data_json)]));
@@ -3348,10 +3353,10 @@ module.exports = function mountC2mRoutes(app, deps) {
   }));
 
   /* ---------- Price list documents ---------- */
-  async function docData(aud, b) {
-    await applyDueRevisions();
-    const fed = await fedNow();
-    const [lp] = await q('SELECT id, list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id');
+  async function docData(aud, b, ctx) { // ctx (D-198): { D, prices } already loaded by the caller, and the due revisions already applied
+    if (!ctx) await applyDueRevisions();
+    const fed = ctx && ctx.fed != null ? ctx.fed : await fedNow();
+    const [lp] = ctx && ctx.lp ? [ctx.lp.map(r => ({ ...r }))] : await q('SELECT id, list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id'); // ctx: copies, as a document dated ahead changes its rows
     const listKey = aud === 'dist' ? 'dist' : aud === 'dealer' ? 'dealer' : 'farmer';
     // A document dated ahead shows the list as it will be on that date: the waiting revision applied over today's rows
     if (aud !== 'wl' && b.eff && isDate(b.eff) && b.eff > today()) {
@@ -3364,11 +3369,11 @@ module.exports = function mountC2mRoutes(app, deps) {
         for (const row of lp.filter(x => x.list_name === r.list_name)) { row.issued = r.valid_from; row.valid_till = r.valid_till || (row.valid_till && String(row.valid_till).slice(0, 10) >= String(r.valid_from).slice(0, 10) ? row.valid_till : null); }
       }
     }
-    const M = await listMaster(); const L = groupLists(lp, null, M, !!M); // the pack goes with each row only once every row has 1 (before the carry-over 2 rows could share a pack: prev stays by name; review 1.0.3)
+    const M = ctx && ctx.M !== undefined ? ctx.M : await listMaster(); const L = groupLists(lp, null, M, !!M); // the pack goes with each row only once every row has 1 (before the carry-over 2 rows could share a pack: prev stays by name; review 1.0.3)
     const own = L.dates[listKey] || {};
     const base = { ref: b.ref, date: today(), eff: b.eff || (aud === 'wl' ? null : own.issued || L.issued), till: b.till || (aud === 'wl' || aud === 'mrp' ? null : own.till) || null, note: String(b.note || '').slice(0, 300), fedPct: fed }; // the FED % printed stays with the document (D-72)
     if (aud === 'wl') {
-      const D = await engine.loadAll(q); const [prices] = await q("SELECT * FROM c2m_price WHERE status='approved'");
+      const D = ctx && ctx.D ? ctx.D : await engine.loadAll(q); const prices = ctx && ctx.prices ? ctx.prices : (await q("SELECT * FROM c2m_price WHERE status='approved'"))[0];
       const ap = inForce(prices, b.eff && isDate(b.eff) ? b.eff : today()); // prices in force on the document's own date
       const wl = (await wlListData(D, ap, [b.client]))[b.client]; if (!wl) throw bad('Pick a white label client.');
       // Effective date: Yawar's date if he set one, else the latest start date of this client's approved prices (review M3)
@@ -3436,12 +3441,41 @@ module.exports = function mountC2mRoutes(app, deps) {
     res.json(id);
   }));
   /** The latest issued document of every list (and of every white label client): the Price lists tab downloads these, so a download makes no new number (Tahir, 11 Nov 2026). */
+  /* D-198 (K1, Tahir 1 Dec 2026): the latest issued document of each list and white label client, and whether it still matches today.
+     behind: today's rows (prices, names, FED) differ from what the document printed, so a KAM who downloads it gets old prices;
+     ended: its Till date has passed. An older document with no snapshot rebuilds from today's prices, so it is never behind. */
+  const DOC_SIG = ['product', 'pack', 'cur', 'ppack', 'fed', 'disc', 'netfed', 'frp', 'mrp'];
+  const docSig = (aud, data) => { try { return PL.rows(aud, data, {}).map(r => DOC_SIG.map(k => r[k] == null ? '' : String(r[k])).join('|')).sort().join('\n'); } catch (_) { return null; } };
+  /* Review of D-198 (finding 1): kept until the next save or the next day; only the head of each document is read to find the latest ones,
+     then only their snapshots; the list rows, FED and the master are read once for all of them. */
+  let DS = { key: null, p: null };
+  function docsState(D0) { const key = writeVer + '|' + today() + '|' + Math.floor(Date.now() / RC_TTL); /* a change made outside C2M shows within 5 minutes, as the kept reads */ if (DS.key === key && DS.p) return DS.p; const p = docsState0(D0); DS = { key, p }; p.catch(() => { if (DS.p === p) DS = { key: null, p: null }; }); return p; }
+  async function docsState0(D0) {
+    const [heads] = await q('SELECT id, ref, audience, effective, valid_till, created_at, LEFT(fields_json, 2000) head FROM c2m_price_doc ORDER BY id DESC');
+    const clientOf = h => { const m = /"client":(null|"((?:[^"\\]|\\.)*)")/.exec(h.head || ''); if (!m) return undefined; try { return m[1] === 'null' ? null : JSON.parse(m[1]); } catch (_) { return undefined; } };
+    const seen = new Set(), pick = [];
+    for (const d of heads) { let client = d.audience === 'wl' ? clientOf(d) : null;
+      if (client === undefined) { const [[f]] = await q('SELECT fields_json FROM c2m_price_doc WHERE id=?', [d.id]); try { client = JSON.parse(f.fields_json).client || null; } catch (_) { client = null; } } // a head too long to hold the client: read it whole
+      const k = d.audience + '|' + (client || ''); if (seen.has(k)) continue; seen.add(k); if (d.audience !== 'mrp') pick.push({ d, client }); }
+    const T = today(); const open = pick.filter(x => !(x.d.valid_till && String(x.d.valid_till).slice(0, 10) < T));
+    const snaps = new Map(); if (open.length) { const [S] = await q(`SELECT id, fields_json FROM c2m_price_doc WHERE id IN (${qs(open.map(x => x.d.id))})`, open.map(x => x.d.id)); S.forEach(r => { try { snaps.set(Number(r.id), JSON.parse(r.fields_json).snapshot || null); } catch (_) {} }); }
+    let ctx = null; const out = [];
+    for (const { d, client } of pick) {
+      const till = d.valid_till ? String(d.valid_till).slice(0, 10) : null, eff = String(d.effective).slice(0, 10), ended = !!till && till < T, snap = snaps.get(Number(d.id));
+      let behind = false;
+      if (!ended && snap) { try { if (!ctx) { await applyDueRevisions(); ctx = { D: D0 || await engine.loadAll(q), prices: (await q("SELECT * FROM c2m_price WHERE status='approved'"))[0], fed: await fedNow(), lp: (await q('SELECT id, list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id'))[0], M: await listMaster() }; }
+        const a = docSig(d.audience, snap), b = docSig(d.audience, await docData(d.audience, { client, eff: eff > T ? eff : undefined }, ctx)); behind = a != null && b != null && a !== b; } catch (_) { /* a client no longer in C2M: not judged */ } }
+      out.push({ id: Number(d.id), ref: d.ref, audience: d.audience, client, effective: eff, till, at: String(d.created_at).slice(0, 10), behind, ended }); }
+    const [ld] = await q("SELECT list_name, MAX(issued) issued, MAX(valid_till) till FROM c2m_list_price WHERE list_name IN ('dist','dealer','farmer') GROUP BY list_name");
+    return { docs: out, lists: Object.fromEntries(ld.map(r => [r.list_name, { issued: r.issued ? String(r.issued).slice(0, 10) : null, till: r.till ? String(r.till).slice(0, 10) : null }])) };
+  }
   app.get('/api/c2m/pricedocs/latest', can('pricedoc.all'), wrap(async (req, res) => {
     const [rows] = await q('SELECT id, ref, audience, effective, valid_till, created_by, created_at, fields_json FROM c2m_price_doc ORDER BY id DESC');
     const seen = new Set(), docs = [];
     for (const d of rows) { let client = null; if (d.audience === 'wl') { try { client = JSON.parse(d.fields_json).client || null; } catch (_) {} }
       const k = d.audience + '|' + (client || ''); if (seen.has(k)) continue; seen.add(k);
       docs.push({ id: Number(d.id), ref: d.ref, audience: d.audience, client, effective: d.effective ? String(d.effective).slice(0, 10) : null, till: d.valid_till ? String(d.valid_till).slice(0, 10) : null, by: d.created_by, at: String(d.created_at).slice(0, 19) }); }
+    { let st = null; try { st = await docsState(); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } if (st) { const by = new Map(st.docs.map(x => [x.id, x])); docs.forEach(x => { const s = by.get(x.id); x.behind = !!(s && s.behind); x.ended = !!(s && s.ended); }); } } // D-198 (K1)
     res.json({ docs });
   }));
   /** A Price list viewer's lists (push 10a, C-07; Tahir 11 Nov 2026): the latest issued document of each list granted to the person,
@@ -3456,6 +3490,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const k = d.audience + '|' + (client || ''); if (seen.has(k)) continue; seen.add(k);
       if (!all && !mayG(d.audience, client)) continue;
       docs.push({ id: Number(d.id), ref: d.ref, audience: d.audience, client, effective: d.effective ? String(d.effective).slice(0, 10) : null, till: d.valid_till ? String(d.valid_till).slice(0, 10) : null }); }
+    if (docs.length) { let st = null; try { st = await docsState(); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } if (st) { const by = new Map(st.docs.map(x => [x.id, x])); docs.forEach(x => { x.behind = !!(by.get(x.id) || {}).behind; }); } } // D-198 (K1): the KAM is told when today's prices are newer than the PDF
     res.json({ docs });
   }));
   app.get('/api/c2m/pricedocs/:id/pdf', wrap(async (req, res) => {

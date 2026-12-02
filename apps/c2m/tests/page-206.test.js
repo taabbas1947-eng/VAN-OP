@@ -30,7 +30,7 @@ setTimeout(async () => {
     ok(/RAP\(\)/.test(E('String(p3FollowPending)')), 'p3FollowPending reads RAP()');
     // Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/1 change per setting waits at a time/.test(G) && /whole months from 1 to 24/.test(G), 'Guide: Change a setting says 1 waiting change per setting and the forward months range');
-    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02a') || { items: [] }).items.length") === 3 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-02a', "What's changed: 2026-12-02a, 3 items, newest");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02a') || { items: [] }).items.length") === 3 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-02a')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-02b')") - 1, "What's changed: 2026-12-02a, 3 items, before 02b");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-206: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

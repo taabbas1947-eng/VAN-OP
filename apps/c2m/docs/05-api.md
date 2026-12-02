@@ -494,3 +494,7 @@ No route added or removed.
 ## 2 Dec 2026 (D-206)
 - POST /api/c2m/settings: 400 when a setting named in the send already has a request waiting for the COO ("... already waits for the COO"); nothing in that send is saved. 400 when forward_months is not a whole number from 1 to 24.
 - List revision apply (on approval or on its date): an added item that lands on a row already linked to its pack is rewritten in items_json as {id: that row, from: its values before, to, linked: 1}.
+
+## 2 Dec 2026 (D-207)
+- POST /api/c2m/lists/revise-all and POST /api/c2m/lists/revise: farmer items take pmrp (printed MRP, whole rupee); dist and dealer no longer take mrp. 400 "A price cannot be above the MRP printed on the pack" naming up to 6 prices when the send leaves a price of a pack it touches above its printed MRP; nothing is saved.
+- GET /api/c2m/state: lists.dist and lists.dealer rows carry mrp = the pack's printed MRP; lists.farmer rows carry pmrp. mrpIssues no longer names a Recommended MRP and names Farmer, Sindh credit.

@@ -1324,3 +1324,7 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - A setting already waiting for the COO cannot be sent again until he decides.
 - Forward months take whole months from 1 to 24. The page uses the server's re-approval % and forward months, also when a setting is missing (3 for both).
 - The price check of an older PO no longer marks it "Not on its list" when a later list revision gave new prices to a row already on its pack.
+
+## 2026-12-02b: 1 printed MRP, in the master price table (D-207)
+- The printed MRP is the last column of the master price table, typed, first filled with each pack's MRP of today; lists 1 and 2 print it; the Recommended MRP is gone.
+- No price of a pack may be above its printed MRP: Review and send, and the server, refuse it until it is corrected.

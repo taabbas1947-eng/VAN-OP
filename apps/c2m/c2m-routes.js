@@ -508,7 +508,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     /* Speed (11 Nov 2026, push 8b): a cold open spent most of its time on reads that wait for each other, each costing about 150 ms.
        The reads below need nothing from the others, so they start now, together with loadAll, and are awaited where they were read before. Same SQL, same result.
        A failed read is raised where it is awaited, as before (the catch here only stops a second, unhandled report of it). */
-    const eApply = dealerOnePrice().then(() => applyDueRevisions()).then(() => applyDueReviews()); eApply.catch(() => {}); // D-202: the Sindh rows to 1 price, once // D-200: due client reviews issue their lists after the due list revisions // push 10g (C-03): its read goes first, so the reads that wait for it start sooner
+    const eApply = dealerOnePrice().then(() => printedMrpOnce()).then(() => applyDueRevisions()).then(() => applyDueReviews()); eApply.catch(() => {}); // D-202: the Sindh rows to 1 price, once // D-200: due client reviews issue their lists after the due list revisions // push 10g (C-03): its read goes first, so the reads that wait for it start sooner
     const earlyQ = (sql, p) => { const pr = q(sql, p); pr.catch(() => {}); return pr; };
     const earlySoft = (sql, p) => { const pr = softQ(sql, p); pr.catch(() => {}); return pr; };
     const noticeKeys = acc.admin ? [role] : [...new Set([role, ...(has('recipe.edit') || has('recipe.step.draft') ? ['production'] : []), ...(has('recipe.step.review') ? ['qc'] : []), ...(has('recipe.step.endorse') ? ['plant'] : []), ...(has('recipe.step.cost') && has('see.margin') ? ['cfo'] : [])])]; // cfo notices also carry prices and lists: only a finance role reads them (review 7f, 1)
@@ -828,7 +828,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   function docAllowed(acc, f) { return acc.can.has('guide.all') || /^07-|^11-/.test(f) || (acc.can.has('see.products') && /^01-/.test(f)); }
   function listOf(aud) { return aud === 'dist' ? 'dist' : aud === 'dealer' ? 'dealer' : aud === 'wl' ? 'wl' : 'farmer'; }
   /* Only price fields ever leave the server: the import pack carries cost and margin on some rows (review M1, 16 Oct). */
-  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc'];
+  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc', 'pmrp'];
   const safeRow = (d, farmerCols) => Object.fromEntries(Object.entries(d).filter(([k]) => LIST_SAFE.includes(k) && (!farmerCols || !['pb', 'sn', 'snc'].includes(k) || farmerCols.includes(k))));
   /** The 3 VAN brand lists as they print. M (the master packs, once the lists are carried into the master, D-87): each row under its
    * master pack's official name and pack, in master order, products A to Z, packs small to large. Rows left at the carry-over
@@ -837,7 +837,10 @@ module.exports = function mountC2mRoutes(app, deps) {
     const g = { dist: [], dealer: [], farmer: [], issued: null, till: null, dates: {} }; const by = { dist: [], dealer: [], farmer: [] };
     lp.forEach(r => { if (!by[r.list_name]) return; let d = JSON.parse(r.data_json); const m = M && d.packId != null ? M.get(Number(d.packId)) : null;
       if (m) { d = lib.officialRow(r.list_name, d, m.brand, m.size, m.soldPer).nd; d.d = String(m.spec || '').trim(); if (d.prevPack != null && Number(d.prevPack) !== Number(d.packId)) d.prev = null; } // the description too: C2M's spec only, the same on all 3 lists (Tahir, 20 Oct 2026); none typed yet prints none (the carry screen names those products)
-      const o = safeRow(d, r.list_name === 'farmer' ? farmerCols : null); if (withPack && d.packId != null) o.packId = Number(d.packId); by[r.list_name].push({ d: o, m, i: by[r.list_name].length }); g.issued = r.issued; g.till = r.valid_till; g.dates[r.list_name] = { issued: r.issued, till: r.valid_till }; });
+      const o = safeRow(d, r.list_name === 'farmer' ? farmerCols : null); if (withPack && d.packId != null) o.packId = Number(d.packId); by[r.list_name].push({ d: o, m, i: by[r.list_name].length, pid: d.packId != null ? Number(d.packId) : null, raw: d }); g.issued = r.issued; g.till = r.valid_till; g.dates[r.list_name] = { issued: r.issued, till: r.valid_till }; });
+    { const pm = new Map(by.farmer.filter(x => x.pid != null).map(x => [x.pid, lib.printMrp(x.raw)])); /* D-207: lists 1 and 2 show and print the pack's printed MRP (the farmer row's), never a Recommended MRP of their own */
+      for (const l of ['dist', 'dealer']) for (const x of by[l]) { const mm = x.pid != null ? pm.get(x.pid) : null; if (mm) x.d.mrp = mm.mrp; else delete x.d.mrp; }
+      for (const x of by.farmer) { const mm = lib.printMrp(x.raw); if (mm) x.d.pmrp = mm.mrp; } }
     for (const l of MASTER_LISTS) { const a = by[l]; if (M) a.sort((x, y) => (x.m ? 0 : 1) - (y.m ? 0 : 1) || (x.m && y.m ? lib.masterCmp(x.m, y.m) : 0) || x.i - y.i); g[l] = a.map(x => x.d); }
     return g;
   }
@@ -2799,7 +2802,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.post('/api/c2m/notices/seen', can('notices.see'), wrap(async (req, res) => { await q('UPDATE c2m_notice SET seen=1 WHERE for_role=?', [req.c2m.role]); res.json({ ok: true }); }));
 
   /* ---------- VAN brand list price revisions: Yawar proposes, Tahir approves or sends back (ruled 16 Oct) ---------- */
-  const LIST_FIELDS = { dist: ['now', 'mrp'], dealer: ['nsv', 'disc', 'frp', 'mrp'], farmer: ['pb', 'sn', 'snc'] };
+  const LIST_FIELDS = { dist: ['now'], dealer: ['nsv', 'disc', 'frp'], farmer: ['pb', 'sn', 'snc', 'pmrp'] }; // D-207: 1 printed MRP, on the farmer row (pmrp); the Recommended MRP of lists 1 and 2 is gone
   /** Derived figures (D-72): distributor price with FED = price x (1 + FED %); dealer net = NSV less discount, with FED = net x (1 + FED %). */
   /** The data of a row added by a revision (D-77). The farmer list names each pack in the product column ("Brand 25 kg"),
    * as its loaded rows do and as its price list prints, so the size goes into p there; the other lists keep a pack column. */
@@ -2817,11 +2820,42 @@ module.exports = function mountC2mRoutes(app, deps) {
   function deriveList(list, d, fed) {
     const o = { ...d }; const f = 1 + lib.fedPct(fed) / 100;
     if (list === 'dist' && o.now != null) o.fed = lib.round(Number(o.now) * f, 2);
+    if (list === 'farmer' && !(Number(o.pmrp) > 0)) { const m = lib.workedMrp(o); if (m) o.pmrp = m.mrp; } // D-207: a pack's first printed MRP is the one worked out (Sindh credit with FED, up to the next Rs 50)
     if (list === 'dealer' && o.nsv != null) { if (Number(o.disc || 0)) o.wasDisc = Number(o.disc); if (o.frp != null) { o.wasFrp = o.frp; delete o.frp; } o.disc = 0; o.net = lib.round(Number(o.nsv), 2); o.netfed = lib.round(o.net * f, 2); } // D-202: 1 price per pack for distributors and dealers; the old discount and FRP kept as a record (wasDisc, wasFrp)
     return o;
   }
   /** The FED % in force (setting fed_pct; 5 when the row is not there yet, D-72). */
   async function fedNow(lock) { const [[r]] = await q("SELECT v FROM c2m_setting WHERE k='fed_pct'" + (lock ? ' LOCK IN SHARE MODE' : '')); return lib.fedPct(r && r.v); } // lock: inside a transaction, wait for a FED change being approved (review 19 Oct)
+  /** D-207, once: every farmer row takes its printed MRP as a typed figure (the one worked out today); the Recommended MRP of lists 1
+   *  and 2 is kept as a record only (wasMrp), never printed or checked again. */
+  let mrpOnce = false;
+  async function printedMrpOnce() {
+    if (mrpOnce) return; mrpOnce = true;
+    try { await tx(async () => { const [all] = await q("SELECT id, list_name, data_json FROM c2m_list_price WHERE list_name IN ('farmer','dist','dealer') FOR UPDATE"); let n = 0, w = 0;
+      for (const r of all) { const d = JSON.parse(r.data_json);
+        if (r.list_name === 'farmer') { if (Number(d.pmrp) > 0) continue; const m = lib.workedMrp(d); if (!m) continue; d.pmrp = m.mrp; n++; }
+        else { if (d.mrp == null) continue; d.wasMrp = d.mrp; delete d.mrp; w++; }
+        await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), r.id]); }
+      if (n || w) { await audit('c2m', 'list_master', 'farmer', 'printed_mrp', null, { filled: n, recommendedKept: w }, 'D-207: 1 printed MRP per pack, typed in the master price table; the Recommended MRP kept as a record'); writeVer++; } }); } catch (e) { mrpOnce = false; console.error('[c2m] printed MRP carry-over failed: ' + (e && e.message)); }
+  }
+  /** D-207: no price of a pack touched by these revisions may be above its printed MRP once they are in force (lists 1 and 2 with FED,
+   *  lists 3 to 5 as printed). Read inside the send's transaction, after its revisions are written. Throws 400 naming each. */
+  async function mrpBlock(revIds) {
+    if (!revIds.length) return;
+    const [R] = await q(`SELECT list_name, items_json FROM c2m_list_revision WHERE id IN (${qs(revIds)})`, revIds); const fed = await fedNow(true);
+    /* review of D-207 (1): revisions approved and waiting for their date are laid over today's rows first, so a send is judged on the lists as they will stand */
+    const [W] = await q(`SELECT list_name, items_json FROM c2m_list_revision WHERE status='approved' AND applied=0 AND id NOT IN (${qs(revIds)}) ORDER BY valid_from, id`, revIds);
+    const [rows] = await q("SELECT id, list_name, data_json FROM c2m_list_price WHERE list_name IN ('farmer','dist','dealer')");
+    const L = { dist: [], dealer: [], farmer: [] }, byId = new Map(); for (const r of rows) { const d = JSON.parse(r.data_json); byId.set(Number(r.id), d); L[r.list_name].push(d); }
+    for (const r of W) for (const it of JSON.parse(r.items_json)) { if (it.id == null && it.added) { L[r.list_name].push({ p: it.product, pack: it.pack, packId: Number(it.packId), ...it.to }); continue; } const d = byId.get(Number(it.id)); if (d) Object.assign(d, it.to); }
+    const touched = new Set();
+    for (const r of R) for (const it of JSON.parse(r.items_json)) {
+      if (it.id == null && it.added) { const d = { p: it.product, pack: it.pack, packId: Number(it.packId), ...it.to }; L[r.list_name].push(d); touched.add(Number(it.packId)); continue; }
+      const d = byId.get(Number(it.id)); if (!d) continue; Object.assign(d, it.to); if (d.packId != null) touched.add(Number(d.packId)); }
+    const G = { dist: L.dist.map(d => deriveList('dist', d, fed)), dealer: L.dealer.map(d => deriveList('dealer', d, fed)), farmer: L.farmer.map(d => deriveList('farmer', d, fed)) };
+    const bad1 = lib.mrpIssues(G).filter(x => x.packId != null && touched.has(Number(x.packId)));
+    if (bad1.length) { const r = v => lib.fmtInt(Number(v)); throw bad(`A price cannot be above the MRP printed on the pack (D-207): ${bad1.slice(0, 6).map(x => `${x.name}, ${x.word} Rs ${r(x.price)} above its printed MRP Rs ${r(x.mrp)}`).join('; ')}${bad1.length > 6 ? `; and ${bad1.length - 6} more` : ''}. Lower the price, or raise the printed MRP in the same send. Nothing was sent.`); }
+  }
   /** D-202 (review): once, the Sindh rows are rewritten to 1 price (net = the price, with FED from it); their old discount and FRP stay as wasDisc and wasFrp. */
   let dealerOnce = false;
   async function dealerOnePrice() {
@@ -3099,7 +3133,7 @@ module.exports = function mountC2mRoutes(app, deps) {
      it is on; 2 rows that would give 1 pack 2 prices on 1 list are chosen between; every row that would leave the printed lists
      is shown first. Rows not carried are kept, read only, under <list>_old (never printed or priced), each in the change record. */
   const MASTER_LISTS = ['dist', 'dealer', 'farmer'];
-  const FIELD_WORD = { now: 'price', mrp: 'Recommended MRP', nsv: 'NSV', disc: 'discount', frp: 'FRP', pb: 'Punjab', sn: 'Sindh', snc: 'Sindh credit' };
+  const FIELD_WORD = { now: 'price', mrp: 'Recommended MRP', pmrp: 'printed MRP', nsv: 'NSV', disc: 'discount', frp: 'FRP', pb: 'Punjab', sn: 'Sindh', snc: 'Sindh credit' };
   const priceWords = (list, o) => (LIST_FIELDS[list] || []).filter(f => o && o[f] != null).map(f => `${FIELD_WORD[f]} ${f === 'disc' ? lib.round(Number(o[f]) * 100, 1) + '%' : 'Rs ' + lib.fmtInt(Number(o[f]))}`).join(', '); // plain words in messages (review 1.0.3, third check)
   const LIST_WORD = { dist: 'distributor', dealer: 'dealer, Sindh', farmer: 'farmer (Punjab, Sindh, Sindh credit and the website)' }; // never the code "dist" in a message (review 1.0.3)
   /** The carry-over, if done: who and when (the change record is the flag: no setting, no table change). */
@@ -3304,6 +3338,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         const to = {};
         for (const f of LIST_FIELDS[list]) if (it.values && it.values[f] != null && it.values[f] !== '') { const v = strictNum(it.values[f]); if (!(v > 0) || (f === 'disc' && v >= 1)) throw bad(`${cp.brand}: ${f} must be a number above 0${f === 'disc' ? ' and below 1' : ''}.`); if (f !== 'disc' && !Number.isInteger(v)) throw bad(`${cp.brand}: a list price is a whole rupee (D-203). Type ${Math.round(v)} or another whole number.`); to[f] = v; }
         if (!Object.keys(to).length) continue;
+        if (list === 'farmer' && !['pb', 'sn', 'snc'].some(f => to[f] != null)) throw bad(`${cp.brand} ${Number(pk.pack_size)} ${cp.sold_per}: type its farmer prices with its printed MRP; a pack is not put on the farmer lists with an MRP alone (D-207).`);
         let keep = null; { /* a pack coming back to a list: the prices it left with (discount, FRP, MRP, terms) come back too, shown to Tahir; typed ones win (review 1.0.3 re-check, finding 3) */
           const [old] = await q('SELECT data_json FROM c2m_list_price WHERE list_name=? ORDER BY id DESC', [list + '_old']); const o = old.map(x => JSON.parse(x.data_json)).filter(x => { if (Number(x.packId) !== pid || (x.left && x.left.dup)) return false; const z = lib.rowSize(list, x); return !z || (Math.abs(z.v - Number(pk.pack_size)) < 1e-6 && z.u === (cp.sold_per || 'kg')); })
             .sort((x, y) => String((y.left && (y.left.ts || y.left.at)) || '').localeCompare(String((x.left && (x.left.ts || x.left.at)) || '')))[0]; // only a row that was on this pack, of its size (third check, finding 3); the one that left last, never a row dropped because another was kept for its pack (fourth check, finding 1)
@@ -3339,6 +3374,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [r] = await q('INSERT INTO c2m_list_revision (list_name, items_json, reason, valid_from, valid_till, proposed_by, proposed_at) VALUES (?,?,?,?,?,?,?)', [list, JSON.stringify(out), String(reason).slice(0, 400), validFrom, LD0.till, req.c2m.user, now()]);
       if ((req.body || {}).when === 'month') { try { const [[o]] = await q("SELECT id, outcome, ref_id FROM c2m_review WHERE kind='list' AND ref=? AND month=? FOR UPDATE", [list, monthOf(validFrom)]); if (o && (await reviewOpen(o, 'list'))) await q('DELETE FROM c2m_review WHERE id=?', [o.id]); if (!o || (await reviewOpen(o, 'list'))) await q("INSERT INTO c2m_review (kind, ref, month, outcome, ref_id, by_user, at, issued) VALUES ('list', ?, ?, 'package', ?, ?, ?, 1)", [list, monthOf(validFrom), r.insertId, req.c2m.user, now()]); } catch (e) { if (!e || (e.code !== 'ER_NO_SUCH_TABLE')) throw e; } } // D-200
       await audit(req.c2m.user, 'list_revision', r.insertId, 'propose', null, { list, rows: out.length }, reason);
+      if (!req.c2mAll) await mrpBlock([r.insertId]); // D-207: a list sent alone is checked too; in 1 send, the whole send is checked at once
       return r.insertId;
     });
     res.json({ id, rows: out.length });
@@ -3408,7 +3444,10 @@ module.exports = function mountC2mRoutes(app, deps) {
       if (relinked) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(ITS), r.id]); // D-206 (F3)
       if (r.valid_till) await q('UPDATE c2m_list_price SET issued=?, valid_till=? WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_till).slice(0, 10), r.list_name]);
       else await q('UPDATE c2m_list_price SET issued=?, valid_till=IF(valid_till IS NOT NULL AND valid_till >= ?, valid_till, NULL) WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_from).slice(0, 10), r.list_name]);
-      await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m'); // D-200: C2M issues the list's PDFs the day it takes effect
+      await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m');
+      if (r.list_name === 'farmer' && JSON.parse(r.items_json).some(it => it.to && it.to.pmrp != null)) { /* review of D-207 (3): lists 1 and 2 print the printed MRP; a list not in the same send is issued again with its own dates */
+        const [same] = r.bundle_id != null ? await q("SELECT list_name FROM c2m_list_revision WHERE bundle_id=? AND status='approved'", [r.bundle_id]) : [[]];
+        for (const l of ['dist', 'dealer'].filter(l => !same.some(x => x.list_name === l))) { const [[dt]] = await q('SELECT issued, valid_till FROM c2m_list_price WHERE list_name=? LIMIT 1', [l]); if (dt) await autoListDocs(l, String(r.valid_from).slice(0, 10), dt.valid_till ? String(dt.valid_till).slice(0, 10) : null, r.decided_by || 'c2m'); } } // D-200: C2M issues the list's PDFs the day it takes effect
       return true;
   }
   /** Revisions approved ahead of their date take effect on it (checked whenever C2M loads). */
@@ -3439,7 +3478,8 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (!use.length) throw bad('Type at least 1 new price.');
     const ids = []; let rows = 0;
     try { await tx(async () => {
-      for (const l of use) { let a; try { a = await callFn(reviseList, { ...req, body: { list: l, items: L[l], reason: b.reason, when: b.when, replaceId: (b.replace || {})[l] } }); } catch (e) { throw Object.assign(new Error(`${LISTW[l] || l}: ${e.message}`), { status: e.status || 400 }); } ids.push(a.id); rows += Number(a.rows) || 0; }
+      for (const l of use) { let a; try { a = await callFn(reviseList, { ...req, c2mAll: true, body: { list: l, items: L[l], reason: b.reason, when: b.when, replaceId: (b.replace || {})[l] } }); } catch (e) { throw Object.assign(new Error(`${LISTW[l] || l}: ${e.message}`), { status: e.status || 400 }); } ids.push(a.id); rows += Number(a.rows) || 0; }
+      await mrpBlock(ids); // D-207
       await q(`UPDATE c2m_list_revision SET bundle_id=? WHERE id IN (${qs(ids)})`, [ids[0], ...ids]);
       { const [old] = await q("SELECT id FROM c2m_list_revision WHERE status='sent_back' AND bundle_id IS NOT NULL AND bundle_id<>? FOR UPDATE", [ids[0]]); /* review of D-202: a new send replaces every older send the COO sent back, also its lists not typed again */
         for (const o of old) { await q("UPDATE c2m_list_revision SET status='replaced' WHERE id=? AND status='sent_back'", [o.id]); await audit(req.c2m.user, 'list_revision', o.id, 'replaced', 'sent_back', 'replaced', 'A newer send of the VAN price lists'); } }
@@ -3483,7 +3523,7 @@ module.exports = function mountC2mRoutes(app, deps) {
 
   /* ---------- Price list documents ---------- */
   async function docData(aud, b, ctx) { // ctx (D-198): { D, prices } already loaded by the caller, and the due revisions already applied
-    if (!ctx) { await dealerOnePrice(); await applyDueRevisions(); } // D-202: the Sindh rows are 1 price before any document is built
+    if (!ctx) { await dealerOnePrice(); await printedMrpOnce(); await applyDueRevisions(); } // D-202: the Sindh rows are 1 price before any document is built
     const fed = ctx && ctx.fed != null ? ctx.fed : await fedNow();
     const [lp] = ctx && ctx.lp ? [ctx.lp.map(r => ({ ...r }))] : await q('SELECT id, list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id'); // ctx: copies, as a document dated ahead changes its rows
     const listKey = aud === 'dist' ? 'dist' : aud === 'dealer' ? 'dealer' : 'farmer';
@@ -3509,7 +3549,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const last = wl.rows.map(r => String(ap.get(r.packId).valid_from).slice(0, 10)).sort().pop();
       return { ...base, eff: base.eff || last || today(), addressee: (() => { const cu = D.customers.find(c => c.name === b.client); return cu.print_name || cu.name; })(), rule: wl.rule, wl: wl.rows };
     }
-    const list = aud === 'dist' ? L.dist : aud === 'dealer' ? L.dealer : L.farmer; // mrp: the farmer list in force on the document's date (D-122)
+    const list = aud === 'dist' ? L.dist : aud === 'dealer' ? L.dealer : L.farmer; // mrp: the farmer list in force on the document's date (D-122); D-207: lists 1 and 2 carry the printed MRP (groupLists)
     return { ...base, list };
   }
   async function viewerMay(user, aud, client) {

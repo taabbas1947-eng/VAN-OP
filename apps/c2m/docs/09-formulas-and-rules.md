@@ -298,3 +298,9 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 | F-12 (changed) | Forward months | Whole months from 1 to 24 (the server refuses others). On the page a missing figure, or one below 1, is 3 (FWD() in c2m.js). |
 | F-32 (changed) | A revision that adds a pack already on a row | Recorded when applied as a change of that row with its values before; the price check of an older PO puts the row back as it was (rowsOnDate). |
 | B-88 | 1 waiting request per setting | A company setting (list targets and freight included) has at most 1 request waiting for the COO; a send naming one already waiting is refused whole. |
+
+## 2 Dec 2026 (D-207)
+| Rule | Subject | Text |
+|---|---|---|
+| F-21 (changed) | Printed MRP | The printed MRP of a pack is a typed whole rupee with FED (pmrp on the farmer row), changed only through a list send approved by the COO. Its first figure is the D-122 rule: Sindh credit price with FED rounded up to the next Rs 50 (with no credit price, the highest farmer price, rounded the same way). Lists 1 and 2 print this MRP; there is no Recommended MRP. |
+| B-89 | No price above the printed MRP | A send is refused while any price of a pack it touches is above that pack's printed MRP: list 1 and list 2 with FED, lists 3, 4 and 5 as typed. A case on a pack not touched stays on Approvals as a job. The other checks of D-202 still never block. |

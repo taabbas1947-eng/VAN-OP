@@ -1849,3 +1849,12 @@ Files changed since the last entry: this entry. Not pushed. Ready to push.
 - Next: Tahir pushes. Then the other open items of the RESUME HERE of 1 Dec (B, C2, C3, D).
 
 Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-206.test.js, tests/page-206.test.js, tests/page-202.test.js, tests/README.md, docs 05, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.
+
+## 2 Dec 2026 (2): D-207, 1 printed MRP in the master price table (MODULE: C2M)
+- Tahir asked about the Approvals line "6 VAN brand list prices are above the printed MRP" (all 6 were a typed Recommended MRP of list 2 above the MRP worked out). Ruled: 1 MRP, typed in the table, last column; prefilled with today's MRP, typed to change, sent with the prices; block a send that leaves a price above it.
+- Built: pmrp on the farmer row (a carry-over fills it once; the Recommended MRP kept as wasMrp); lists 1 and 2 print the printed MRP; mrpBlock on revise-all and revise (waiting revisions counted); an MRP change re-issues lists 1 and 2; Printed MRP column, Review and send blocks, Recommended MRP buttons gone. What's changed 2026-12-02b. Docs 05, 06, 07, 08, 09, 12; Guide.
+- Tests: routes-207 (29), page-207 (14); page-202 and page-206 adjusted. Whole suite 1116 pass. Independent review: 4 fixed, 3 low kept (docs 12).
+- After the push, on live: the 6 Approvals lines go; check the first load filled every farmer row's MRP (change record: list_master printed_mrp).
+- Next: Tahir pushes. Then K2 and the older open items (RESUME HERE of 1 Dec).
+
+Files changed since the last entry: c2m-routes.js, c2m-lib.js, c2m-pricelist.js, c2m.js, tests/routes-207.test.js, tests/page-207.test.js, tests/page-202.test.js, tests/page-206.test.js, tests/README.md, docs 05, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.

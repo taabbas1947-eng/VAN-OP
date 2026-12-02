@@ -19,13 +19,13 @@ setTimeout(async () => {
     // 1. The master table
     let h = frag(E("ncpVan('')"));
     const ths = [...h.querySelectorAll('.vgrid thead th')].map(x => x.textContent.replace(/\s+/g, ' ').trim());
-    ok(ths.length === 7 && /1\. Distributor and dealer/.test(ths[2]) && /2\. Distributor and dealer, Sindh/.test(ths[3]) && /3\. Farmer, Punjab/.test(ths[4]) && /4\. Farmer, Sindh/.test(ths[5]) && /5\. Farmer, Sindh credit/.test(ths[6]) && !/target/i.test(ths.join()), 'the 5 lists side by side, no target column: ' + ths.join(' | '));
+    ok(ths.length === 8 && /Printed MRP/.test(ths[7]) /* D-207 */ && /1\. Distributor and dealer/.test(ths[2]) && /2\. Distributor and dealer, Sindh/.test(ths[3]) && /3\. Farmer, Punjab/.test(ths[4]) && /4\. Farmer, Sindh/.test(ths[5]) && /5\. Farmer, Sindh credit/.test(ths[6]) && !/target/i.test(ths.join()), 'the 5 lists side by side, no target column: ' + ths.join(' | '));
     const cells = [...h.querySelectorAll('.vgrid tbody tr')[0].querySelectorAll('td')].map(x => x.textContent.replace(/\s+/g, ' ').trim());
     ok(/with FED 1,313/.test(cells[2]) && /GP 24\.0%/.test(cells[2]), 'list 1: the price with FED under it, GP on cost (950 against 1,250): ' + cells[2]);
     ok(/with FED 1,260/.test(cells[3]) && !/with FED/.test(cells[4]), 'list 2 shows with FED too; farmer lists do not (typed with FED)');
     ok(/check: not above list 1/.test(cells[3]) && /check: not above list 4/.test(cells[6]) && !/check/.test(cells[5]), 'checks: Sindh 1,200 not above 1,250; credit 1,440 not above cash 1,450; Sindh farmer above Punjab is fine: ' + cells.slice(3).join(' | '));
     ok(/2 checks need a look/.test(h.textContent) && h.querySelector('[data-panmxrev]'), 'the page head counts the checks; Review and send');
-    ok(!/Change Dealer FRP/.test(h.textContent) && h.querySelector('[data-revstart="dealer"][data-revonly="mrp"]') && h.querySelector('[data-revstart="dist"][data-revonly="mrp"]'), 'the Dealer FRP button is gone; the Recommended MRP of lists 1 and 2 can still be changed');
+    ok(!/Change Dealer FRP/.test(h.textContent) && !h.querySelector('[data-revonly="mrp"]'), 'the Dealer FRP button is gone; D-207: the Recommended MRP buttons are gone too');
     // 2. Review before send
     E("ncp.mx = { '5001|dealer|nsv': '1300', '5001|farmer|snc': '1500' }"); h = frag(E('mxReviewBody()'));
     const rr = [...h.querySelectorAll('tbody tr')].map(x => x.textContent.replace(/\s+/g, ' ').trim());

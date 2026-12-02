@@ -36,7 +36,7 @@ Each file can also run alone, for example `node apps/c2m/tests/page-10g.test.js`
 `<name>: <n> pass, <m> fail`; run.js adds them up, shows why a file gave no result, and ends with exit code 1 if any
 check failed.
 
-## What they check (2 Dec 2026: 1074 checks)
+## What they check (2 Dec 2026: 1116 checks)
 
 | File | Checks | What |
 |---|---|---|
@@ -65,6 +65,8 @@ check failed.
 | routes-202.test.js | 25 | D-202: 1 send for 3 stores (1 bundle), a member not decided alone, sent back with a note as a whole, replaced by a new send, taken back as a whole, approved as a whole in force today, 1 price on the Sindh list (no discount, with FED), every list's PDF issued, 1 No change for every list |
 | page-206.test.js | 13 | D-206: the page's re-approval % and forward months follow the server (missing is 3, 0 re-approves every move), never null%, Guide and What's changed |
 | routes-206.test.js | 17 | D-206: 1 waiting request per setting (a second refused whole, direct settings in it not saved), forward months 1 to 24, a revision adding a pack already on a row recorded as a change of that row so an older PO still finds it |
+| page-207.test.js | 14 | D-207: the Printed MRP column (typed, no GP), Review and send and the send refuse a price above it, the MRP in the same send, the Recommended MRP buttons gone, lists 1 and 2 print the MRP on the pack, Guide and What's changed |
+| routes-207.test.js | 29 | D-207: the carry-over (pmrp; Recommended MRP kept as wasMrp), lists 1 and 2 show the printed MRP, a send above it refused whole (lists 1, 2 with FED; farmer; a list alone; an untouched pack does not block; a touched one does), a whole-rupee MRP, an added pack's worked-out MRP, no MRP alone, lists 1 and 2 issued again on an MRP change, a waiting lower MRP counts, lib |
 | routes-195.test.js | 14 | The 2 routes of D-195: Remind (COO only, the step's role, once a day, change record) and red clients seen (COO only, bounded, not in the change record) |
 | routes-p4.test.js | 55 | Phase 4: a recipe from draft to approved cost (QC nutrient and packing bill blockers, the cost rollup, every step in the change record), a price, a target and a setting through the COO; a rate change to a re-approval item and the new approved cost; an unmatched O2S name settled and its trucks costed |
 | page-bar.test.js | 21 | The top bar of 24 Nov: 7 places, the gear and the Guide beside the name, what folds under More, the phone bar, the Guide's wording (D-189) |

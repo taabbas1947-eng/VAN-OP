@@ -71,6 +71,12 @@ function piecePrice(perKg, piecesPerKg) { return Math.round(Number(perKg) / Numb
  *  the next Rs 50; with no credit price, the highest farmer price (Punjab or Sindh), rounded the same way. f: a farmer row. */
 function printMrp(f) {
   const n = v => (v == null || v === '' || !isFinite(Number(v)) ? 0 : Number(v));
+  if (n(f && f.pmrp) > 0) return { mrp: n(f.pmrp), basis: 'Printed MRP', base: n(f.pmrp) }; // D-207: the typed printed MRP, once a pack has one
+  return workedMrp(f);
+}
+/** The MRP worked out from the farmer prices (D-122): the first printed MRP of a pack (D-207 prefill). */
+function workedMrp(f) {
+  const n = v => (v == null || v === '' || !isFinite(Number(v)) ? 0 : Number(v));
   const snc = n(f && f.snc), base = snc > 0 ? snc : Math.max(n(f && f.pb), n(f && f.sn)); if (!(base > 0)) return null;
   const b2 = Math.round(base * 100) / 100; return { mrp: Math.ceil(b2 / 50 - 1e-9) * 50, basis: snc > 0 ? 'Sindh credit' : (n(f && f.pb) >= n(f && f.sn) ? 'Farmer Punjab (no credit price)' : 'Farmer Sindh (no credit price)'), base: b2 };
 }
@@ -80,9 +86,9 @@ function printMrp(f) {
 function mrpIssues(L) {
   const by = new Map(); (L.farmer || []).forEach(f => { if (f.packId == null) return; const m = printMrp(f); if (m) by.set(Number(f.packId), { m, f }); });
   const out = []; const chk = (pid, name, list, field, word, v) => { const x = by.get(Number(pid)); if (!x || v == null || v === '' || !(Number(v) > x.m.mrp + 0.004)) return; out.push({ packId: Number(pid), name, list, field, word, price: Number(v), mrp: x.m.mrp }); };
-  (L.farmer || []).forEach(f => { const m = printMrp(f); if (!m) return; [['pb', 'Farmer, Punjab (and the website)'], ['sn', 'Farmer, Sindh']].forEach(([k, w]) => { const v = f[k]; if (v != null && v !== '' && Number(v) > m.mrp + 0.004) out.push({ packId: f.packId != null ? Number(f.packId) : null, name: f.p, list: 'farmer', field: k, word: w, price: Number(v), mrp: m.mrp }); }); }); // each farmer row against its own MRP: needs no link to a pack
-  (L.dealer || []).forEach(d => { if (d.packId == null) return; const nm = `${d.p}${d.pack ? ' ' + d.pack : ''}`; { const f = Number(d.net) > 0 && Number(d.netfed) > 0 ? Number(d.netfed) / Number(d.net) : null; const nf = d.nsv != null && f ? Math.round(Number(d.nsv) * f * 100) / 100 : d.netfed; chk(d.packId, nm, 'dealer', 'netfed', 'Distributor and dealer, Sindh, price with FED', nf); } /* D-202: 1 price, no FRP */ chk(d.packId, nm, 'dealer', 'mrp', 'Distributor and dealer, Sindh, Recommended MRP', d.mrp); });
-  (L.dist || []).forEach(d => { if (d.packId == null) return; const nm = `${d.p}${d.pack ? ' ' + d.pack : ''}`; chk(d.packId, nm, 'dist', 'fed', 'Distributor and dealer, with FED', d.fed); chk(d.packId, nm, 'dist', 'mrp', 'Distributor and dealer, Recommended MRP', d.mrp); });
+  (L.farmer || []).forEach(f => { const m = printMrp(f); if (!m) return; [['pb', 'Farmer, Punjab (and the website)'], ['sn', 'Farmer, Sindh'], ['snc', 'Farmer, Sindh credit']].forEach(([k, w]) => { const v = f[k]; if (v != null && v !== '' && Number(v) > m.mrp + 0.004) out.push({ packId: f.packId != null ? Number(f.packId) : null, name: f.p, list: 'farmer', field: k, word: w, price: Number(v), mrp: m.mrp }); }); }); // each farmer row against its own MRP: needs no link to a pack
+  (L.dealer || []).forEach(d => { if (d.packId == null) return; const nm = `${d.p}${d.pack ? ' ' + d.pack : ''}`; { const f = Number(d.net) > 0 && Number(d.netfed) > 0 ? Number(d.netfed) / Number(d.net) : null; const nf = d.nsv != null && f ? Math.round(Number(d.nsv) * f * 100) / 100 : d.netfed; chk(d.packId, nm, 'dealer', 'netfed', 'Distributor and dealer, Sindh, price with FED', nf); } /* D-202: 1 price, no FRP; D-207: no Recommended MRP */ });
+  (L.dist || []).forEach(d => { if (d.packId == null) return; const nm = `${d.p}${d.pack ? ' ' + d.pack : ''}`; chk(d.packId, nm, 'dist', 'fed', 'Distributor and dealer, with FED', d.fed); /* D-207: no Recommended MRP */ });
   return out;
 }
 
@@ -438,7 +444,7 @@ module.exports = {
   noRs, newMaterialClass, fieldLabel, safeLabel, MEASURES, cleanNutrient, nutrientBackfill, gradeCheck, BASES, perUnitPct, toBasis,
   rowNameKey, looseKey, rowSize, masterCmp, sameRegion,
   listRowIs, listRowSize, officialRow, officialPack, restoreRow,
-  round, rateWarning, materialCost, recipeTotal, packingPerUnit, buyOf, buyNote, sourceText, piecePrice, printMrp, mrpIssues, mrpMissing, pickConversionRule, conversionFor, costBreakdown,
+  round, rateWarning, materialCost, recipeTotal, packingPerUnit, buyOf, buyNote, sourceText, piecePrice, printMrp, workedMrp, mrpIssues, mrpMissing, pickConversionRule, conversionFor, costBreakdown,
   marginPct, targetPrice, contributionFloor, fedPct, netPoPrice, needsReapproval, reapprovePct, exposure, flag,
   RECIPE_FLOW, RECIPE_FLOW_OTHER, lineSig, resendTo, RECIPE_WHO, fmtInt, fmtRs2, pkToday, pkNow, FAMILY_COLOURS, familyColour, CATS, FARMER_LINE, buyerLine, targetOr, priceCountsForPo, REAPPROVE_DEFAULT,
 };

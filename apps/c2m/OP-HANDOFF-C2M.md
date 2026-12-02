@@ -1858,3 +1858,52 @@ Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-206.test
 - Next: Tahir pushes. Then K2 and the older open items (RESUME HERE of 1 Dec).
 
 Files changed since the last entry: c2m-routes.js, c2m-lib.js, c2m-pricelist.js, c2m.js, tests/routes-207.test.js, tests/page-207.test.js, tests/page-202.test.js, tests/page-206.test.js, tests/README.md, docs 05, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.
+## 2 Dec 2026 (3): D-206 and D-207 live (MODULE: C2M)
+- Tahir pushed (67e9443). Live check, read only, as Tahir in Chrome; nothing saved: What's changed shows 2026-12-02a and 02b; the master price table has the Printed MRP as its 8th column, filled (Cal-Mag V 1 L: 1,250); no Recommended MRP button.
+- The carry-over ran at 12:01:06 (change record: list_master printed_mrp): all 34 farmer rows have a printed MRP; no distributor or dealer row keeps a Recommended MRP; lists 1 and 2 show the printed MRP (Cal-Mag V 1 L 1,250, Crop Star 1 kg 950).
+- Approvals: 0 prices above the printed MRP (the 6 lines of 1 Dec are gone). 1 pack with no printed MRP: VL-Potash 1 L (no farmer prices; already in the RESUME HERE of 1 Dec).
+- Next: Yawar's December review (Nitro Sulfur 25 kg below cost; VL-Potash 1 L farmer prices and MRP); then K2 and the older open items.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## RESUME HERE (2 Dec 2026, end of session): state, what is due, every open question (MODULE: C2M)
+Start the next chat by reading this entry. It replaces the RESUME HERE of 1 Dec 2026 (end of day); detail in the entries "2 Dec 2026" to "2 Dec 2026 (3)" above, docs 06 (D-206, D-207) and docs 12.
+
+### A. Where things stand
+- Live and pushed (67e9443, checked live 2 Dec): everything up to D-207. The only change not pushed is this handoff file (the live-check entry and this one).
+- Built and live on 2 Dec:
+  - D-206, the open items of the review of 1 Dec: a setting already waiting for the COO cannot be sent again (A5); the page uses the server's re-approval % and forward months, forward months 1 to 24 (F4, F5); a revision adding a pack already on a row no longer marks older POs "Not on its list" (F3). Closed with no code: A9 (roles are enough), A3 and A8 (moot since D-201).
+  - D-207, 1 printed MRP: the last column of the master price table (Printed MRP, with FED, whole rupees), held as pmrp on the farmer row, first filled with the MRP worked out from Sindh credit; typed to change, in the same send as the prices, approved by the COO. The Recommended MRP of lists 1 and 2 is gone (kept as wasMrp, a record only); lists 1 and 2 print the printed MRP. A send that leaves any price of a pack it touches above its MRP is refused (page and server); approved revisions waiting for their date count. An MRP change alone re-issues the list 1 and 2 PDFs.
+- Live after the push: the carry-over ran 2 Dec 12:01 (all 34 farmer rows have an MRP); 0 prices above the MRP; 1 pack with no MRP: VL-Potash 1 L (no farmer prices).
+- Tests: apps/c2m/tests, 1116 checks, all pass. Run as tests/README.md says, against a throwaway MariaDB on port 3307 from the XAMPP binaries with its own data folder (mysql_install_db.exe --datadir=<scratch>/testdb/data --port=3307, then mysqld.exe --defaults-file=<that>/data/my.ini; mysqladmin ping; CREATE DATABASE c2m_test; set C2M_TEST_DB=throwaway and C2M_TEST_DATABASE_URL=mysql://root:@127.0.0.1:3307/c2m_test). XAMPP's own MySQL still does not start. The scratchpad database is gone in a new session: make a new one. Stop it after with mysqladmin -P3307 shutdown.
+
+### B. Waiting on Yawar (on live)
+1. The December price review: 1 row, "The 5 VAN price lists" (No change, or new prices with Review and send). Before it: Nitro Sulfur 25 kg is below cost on 4 lists (GP -12% to -45%) and fails 1 check (Farmer Sindh not above Punjab); VL-Potash 1 L has no farmer prices and so no printed MRP (type both in the master table). A price above the printed MRP now cannot be sent: lower it or raise the Printed MRP.
+2. The list targets for Margin on lists 2 to 5 (only list 1 has one: 35%), and freight if VAN pays any: "Open them" above the master table; the COO approves. 1 waiting request per setting (D-206).
+3. Nov 2026 month end: certify labour and FOH (due 5 Dec), actual labour and FOH, tie to the books; then the COO's rate check, COO check and lock.
+4. The white label monthly review for January opens on the 15th (due the 25th).
+5. Not costed: Ferti Climate, Ferti Magic (LCI), Numeric Ultra (UDPL) have no recipe (Majid); Chelated Zinc, V-NPK 20:20:20 (VAN brand) no recipe and no packing bill.
+
+### C. Open questions for Tahir (none blocks anything)
+1. From the review of 1 Dec: only K2 is left: when a list has ended, the KAM is told "Ask the CFO for the current list" (should C2M do more?).
+2. Older ones still open: Products flat table (D-190); topic chips with the tabs (D-191); a name with open orders but no truck on Approvals (D-193); the brand column width (D-193); W12 which change-record entries need a reason; Edit this product with client.add alone adding a pack with a bill.
+3. Not confirmed: whether the Margin red count should also leave out accepted clients (built so, D-199); whether any revision applied before 2 Dec hit the F3 case; whether an older list 1 or 2 document, opened again, should keep showing the Recommended MRP it printed (it now shows the printed MRP of its date; the PDFs issued at the time are unchanged).
+
+### D. Open items, all low
+- From the review of D-206: 2 saves of 1 setting at the same moment with no request open can give 409 instead of 400; values saved before 2 Dec are not re-checked against 1 to 24 on approval.
+- From the review of D-207: without migration 020 the page sends list by list and the server checks each list alone (live has 020); a list 1 or 2 PDF dated ahead prints today's MRP, not one waiting for that date; a KAM with the Punjab farmer list sees the printed MRP.
+- Earlier audit items still open: W6, W7 in part, W8, W10, W11, W13, C7 to C10 (docs 12, 24 Nov).
+- Seen and kept: a send's approval sends the CFO 1 notice per list (3); 1 No change for the 5 lists sends the COO 3 notices; a client renamed while its No change waits for the 1st is not issued (the CFO is told).
+- Not tested end to end: a white label package sent through the route with fully costed packs; a deadlock between a send's approval and another save.
+
+### E. Outside C2M (needs a declared MODULE: PLATFORM session)
+- docs/SECURITY-REGISTER.md: S-19 and S-20 (raised 1 Dec). Nothing new on 2 Dec.
+- CLAUDE.md section 3.0 still describes 28 Sept and PD; it could point to this entry for C2M.
+
+### F. How to work here (what held on 1 and 2 Dec)
+- Ask Tahir first (AskUserQuestion with a recommended option and the context inside each question), record the ruling in docs 06 before building, then build. Every push: What's changed (CHANGELOG, newest by ver; a test pinning "newest" must be loosened when a newer entry is added), Guide (GUIDE_JOBS and docs 07, the same row replaced, never a second row), docs 03, 05, 06, 08, 09 and 12 as they apply, a migration in 2 files when a table or column is new (D-207 needed none: JSON fields), page and route tests (a new test must fail on the old file: run it against `git show HEAD:<file>`), the whole suite, and an independent review before "ready to push" (both reviews on 2 Dec found real items). Claude never pushes.
+- Large edits to c2m.js: write a Python script to the scratchpad with exact replacements asserted to occur once, keeping CRLF or LF as found; a bash heredoc with backticks can cut off.
+- Live checks are read only as Tahir in Chrome (Claude in Chrome); wait for ST.me after load (the first open can take 30 seconds). Leave What's changed unread for Tahir. Saving on live only when Tahir asks in his own words.
+- This file is append only: re-read it from disk before writing, never rebuild it.
+
+Files changed since the last entry: this entry. Not pushed. Ready to push.

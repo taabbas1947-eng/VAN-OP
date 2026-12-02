@@ -409,3 +409,11 @@ The full record with every option and discussion is "E:\Cost and Pricing\Costing
 
 ## D-205, 1 Dec 2026: a Sindh distributor is on list 2 (Tahir: "Yes, move to list 2")
 - A truck or PO of a distributor in Sindh is priced and judged on list 2, Distributor and dealer, Sindh (its 1 price; its target and freight in Margin); any other distributor, or one whose region is not known, on list 1. Dealers as before (Punjab or elsewhere list 1, Sindh list 2). Changed in c2m-pricecheck.js listFor, used by the VAN brand PO price check and by Margin. Docs 09 F-32. Margin and the price check of past trucks of Sindh distributors move to list 2 at the next read.
+
+## D-206, 2 Dec 2026: the open items of the review of 1 Dec (Tahir, answers of 2 Dec 2026)
+- A5 (Tahir: "Refuse the second"): 1 waiting request per company setting, list targets and freight included. A send that names a setting already waiting for the COO is refused whole, naming the setting; the CFO waits for the decision or asks the COO to refuse the waiting request. Built: POST /api/c2m/settings (the open requests are locked while checked).
+- F4 and F5 (Tahir: "Page follows server"): the page uses the server's figures. Re-approval %: missing or blank is 3 (lib.REAPPROVE_DEFAULT); 0 stays allowed and means every move waits, on both sides. Forward months: whole months from 1 to 24, refused otherwise by the server; on the page a missing figure, or one below 1, is 3. Built: RAP() and FWD() in c2m.js replace every read of the 2 settings.
+- F3 (code fault, no ruling needed): a list revision that adds a pack already on a row of its list (linked after the revision was sent) is now recorded, when it is applied, as a change of that row with its values before (item id, from, linked: 1). The price check of a PO dated before the revision puts the row back as it was instead of taking it off the list ("Not on its list"). Revisions applied before 2 Dec keep their old record: Not confirmed whether any on live hit this case (the link was blocked while a revision waits from review 1.0.0, so likely none).
+- A9 (Tahir: "No, roles are enough"): recipe steps stay kept apart by roles only; closed, no code.
+- A3 and A8 (Tahir: "Close as moot"): both needed a cost change waiting for Monday; since D-201 nothing waits. Closed, no code.
+- What's changed 2026-12-02a.

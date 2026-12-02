@@ -490,3 +490,7 @@ No route added or removed.
 - POST /api/c2m/redseen {clients: [names]}: administrator only; at most 300 names; saves the list of red white label clients seen. Answers {ok, clients}.
 - POST /api/c2m/recipes/:id/remind: administrator only; the recipe must be waiting at a step; once a day per recipe. Writes a notice to that step's role and a change record row. Answers {ok, role}.
 - GET /api/c2m/state: for the administrator also redSeen (list or null) and remindedToday (recipe version ids).
+
+## 2 Dec 2026 (D-206)
+- POST /api/c2m/settings: 400 when a setting named in the send already has a request waiting for the COO ("... already waits for the COO"); nothing in that send is saved. 400 when forward_months is not a whole number from 1 to 24.
+- List revision apply (on approval or on its date): an added item that lands on a row already linked to its pack is rewritten in items_json as {id: that row, from: its values before, to, linked: 1}.

@@ -290,3 +290,11 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 | B-85 | Window close and re-approval | When the go-live window closes, each costed pack's cost that day becomes its approved cost (D-170) and every open re-approval item is closed with it. An item that names a pack not fully costed at the close stays open. |
 | B-86 | Certificate correction | A labour and FOH certificate is given once per month. It is corrected only after the COO reopened that month later than the certificate, and while the month is not locked. |
 | B-87 | Client-packed and packing bills | A product whose packing the client supplies needs no packing bill and may carry one (VAN adds a carton or a label). A bulk product carries none. |
+
+## 2 Dec 2026 (D-206)
+| Rule | Subject | Text |
+|---|---|---|
+| F-11 (changed) | Re-approval % on the page | The page uses the server's figure: missing or blank is 3, 0 is every move (RAP() in c2m.js; lib.reapprovePct on the server). |
+| F-12 (changed) | Forward months | Whole months from 1 to 24 (the server refuses others). On the page a missing figure, or one below 1, is 3 (FWD() in c2m.js). |
+| F-32 (changed) | A revision that adds a pack already on a row | Recorded when applied as a change of that row with its values before; the price check of an older PO puts the row back as it was (rowsOnDate). |
+| B-88 | 1 waiting request per setting | A company setting (list targets and freight included) has at most 1 request waiting for the COO; a send naming one already waiting is refused whole. |

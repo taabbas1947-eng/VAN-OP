@@ -2104,13 +2104,17 @@ module.exports = function mountC2mRoutes(app, deps) {
     for (const L of LIST_ROWS) if (!rows.some(r => r.k === L.k)) rows.push({ ...L }); /* a list's target and freight: not set until first approved (D-153) */
     for (const [k, v] of Object.entries(ch)) if (/^lt_/.test(k) && isListSet(k) && String(v).trim() !== '' && !(strictNum(v) > 0 && strictNum(v) < 100)) throw bad('A list target is a % above 0 and below 100.'); // D-75: waits for Tahir, under the name Setup shows (no SQL needed)
     const pend = {}, direct = [];
-    for (const r of rows) if (ch[r.k] != null && String(ch[r.k]) !== String(r.v)) { if (String(ch[r.k]).trim() === '' || !(strictNum(ch[r.k]) >= 0)) throw bad(`${r.label}: type a number (digits only). An empty box is not saved, since it would count as 0 (audit 4 Nov 2026, fault A3).`); if (r.k === 'fed_pct' && !(Number(ch[r.k]) > 0 && Number(ch[r.k]) < 100)) throw bad(`${r.label}: type a % above 0 and below 100.`); if (/_gp$/.test(r.k) && !(strictNum(ch[r.k]) < 100)) throw bad(`${r.label}: type a % below 100.`); /* C2, 24 Nov 2026: a GP target of 100% or more has no price that meets it */ (r.needs_approval ? (pend[r.k] = String(ch[r.k])) : direct.push([r, String(ch[r.k])])); }
+    for (const r of rows) if (ch[r.k] != null && String(ch[r.k]) !== String(r.v)) { if (String(ch[r.k]).trim() === '' || !(strictNum(ch[r.k]) >= 0)) throw bad(`${r.label}: type a number (digits only). An empty box is not saved, since it would count as 0 (audit 4 Nov 2026, fault A3).`); if (r.k === 'fed_pct' && !(Number(ch[r.k]) > 0 && Number(ch[r.k]) < 100)) throw bad(`${r.label}: type a % above 0 and below 100.`); if (r.k === 'forward_months' && !(Number.isInteger(strictNum(ch[r.k])) && strictNum(ch[r.k]) >= 1 && strictNum(ch[r.k]) <= 24)) throw bad(`${r.label}: type whole months, from 1 to 24.`); /* D-206 (F5) */ if (/_gp$/.test(r.k) && !(strictNum(ch[r.k]) < 100)) throw bad(`${r.label}: type a % below 100.`); /* C2, 24 Nov 2026: a GP target of 100% or more has no price that meets it */ (r.needs_approval ? (pend[r.k] = String(ch[r.k])) : direct.push([r, String(ch[r.k])])); }
     await tx(async () => {
       for (const [r, v] of direct) { await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), r.k]); await notice('coo', `Setting changed: ${r.label} ${r.v} to ${v}`, req.c2m.user); await audit(req.c2m.user, 'setting', r.k, 'change', r.v, v, null); if (r.k === 'fed_pct') await refedLists(req.c2m.user); }
       if (Object.keys(pend).length) {
         const why = String((req.body || {}).why || '').trim().slice(0, 200); /* a list's target or freight carries why, for Tahir (D-153) */
         const summary = (rows.filter(r => pend[r.k] != null).map(r => `${r.label} ${String(r.v).trim() === '' ? 'not set' : r.v} to ${pend[r.k]}`).join('; ') + (why ? `. Why: ${why}` : '')).slice(0, 400); /* the column holds 400 (review 3b, finding 6) */
         if (Object.keys(pend).some(isListSet) && !why) throw bad('Write why the list target or freight changes: the COO reads it before he approves.');
+        /* D-206 (A5 of the review of 1 Dec 2026, Tahir: "Refuse the second"): 1 waiting request per setting; the open requests are locked, so 2 saves at once cannot both pass */
+        const [openR] = await q("SELECT id, changes_json FROM c2m_setting_request WHERE status='open' FOR UPDATE");
+        const busy = rows.filter(r => pend[r.k] != null && openR.some(o => { try { return Object.prototype.hasOwnProperty.call(JSON.parse(o.changes_json || '{}'), r.k); } catch (_) { return false; } }));
+        if (busy.length) throw bad(`${busy.map(r => r.label).join('; ')} already ${busy.length === 1 ? 'waits' : 'wait'} for the COO. Wait for his decision, or ask him to refuse the waiting request, then send again.`);
         await q('INSERT INTO c2m_setting_request (changes_json, summary, by_user, at) VALUES (?,?,?,?)', [JSON.stringify(pend), summary, req.c2m.user, now()]);
       }
     });
@@ -3382,11 +3386,15 @@ module.exports = function mountC2mRoutes(app, deps) {
       // takes each row's price before it as prev, once (sentSet).
       if (r.list_name === 'dist') { const [all] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='dist' FOR UPDATE");
         for (const row of all) { const d = JSON.parse(row.data_json); if (d.sentSet || d.now == null) continue; d.prev = d.now; d.sentSet = 1; await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), row.id]); } }
-      for (const it of JSON.parse(r.items_json)) {
+      const ITS = JSON.parse(r.items_json); let relinked = false;
+      for (const it of ITS) {
         if (it.id == null && it.added) { // a new row for a VAN brand pack (D-77)
-          /* If a row of this list was linked to the pack after the revision was sent, that row takes the prices: never a second row (review 1.0.0, finding 2). */
+          /* If a row of this list was linked to the pack after the revision was sent, that row takes the prices: never a second row (review 1.0.0, finding 2).
+             D-206 (F3 of the review of 1 Dec 2026): the item is then recorded as a change of that row, with its values before, so the price check of an
+             older PO puts the row back as it was instead of taking it off the list. */
           const [same] = await q('SELECT id, data_json FROM c2m_list_price WHERE list_name=? FOR UPDATE', [r.list_name]); const hit = same.find(x => Number(JSON.parse(x.data_json).packId) === Number(it.packId));
-          if (hit) { const d0 = JSON.parse(hit.data_json); if (r.list_name !== 'dist') d0.prevValues = { ...(d0.prevValues || {}), ...Object.fromEntries(Object.keys(it.to).map(f => [f, d0[f]])) }; Object.assign(d0, it.to); await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(deriveList(r.list_name, d0, fed)), hit.id]); continue; }
+          if (hit) { const d0 = JSON.parse(hit.data_json); const was = Object.fromEntries(Object.keys(it.to).map(f => [f, d0[f] === undefined ? null : d0[f]])); if (r.list_name !== 'dist') d0.prevValues = { ...(d0.prevValues || {}), ...was }; Object.assign(d0, it.to); await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(deriveList(r.list_name, d0, fed)), hit.id]);
+            it.id = Number(hit.id); it.from = was; delete it.added; it.linked = 1; relinked = true; continue; }
           const d = deriveList(r.list_name, addedRow(r.list_name, { ...it, ...((await packNameNow(it.packId)) || {}) }), fed); // under the official name of the day it takes effect (review 1.0.2, design finding 5)
           await q('INSERT INTO c2m_list_price (list_name, product, spec, pack, data_json, issued, valid_till) VALUES (?,?,?,?,?,?,?)', [r.list_name, d.p, null, d.pack || null, JSON.stringify(d), String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null]);
           continue;
@@ -3397,6 +3405,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         Object.assign(d, it.to);
         await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(deriveList(r.list_name, d, fed)), it.id]);
       }
+      if (relinked) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(ITS), r.id]); // D-206 (F3)
       if (r.valid_till) await q('UPDATE c2m_list_price SET issued=?, valid_till=? WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_till).slice(0, 10), r.list_name]);
       else await q('UPDATE c2m_list_price SET issued=?, valid_till=IF(valid_till IS NOT NULL AND valid_till >= ?, valid_till, NULL) WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_from).slice(0, 10), r.list_name]);
       await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m'); // D-200: C2M issues the list's PDFs the day it takes effect

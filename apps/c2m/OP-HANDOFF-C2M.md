@@ -1841,3 +1841,11 @@ Start the next chat by reading this entry. It replaces the RESUME HERE of 26 Nov
 - This file is append only: re-read it from disk before writing, never rebuild it.
 
 Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+## 2 Dec 2026: D-206, the open items of the review of 1 Dec (MODULE: C2M)
+- Tahir ruled (2 Dec): A5 refuse a second request for a setting already waiting; F4/F5 the page follows the server (re-approval % missing = 3, 0 = every move; forward months whole 1 to 24, page default 3); A9 roles are enough (closed); A3, A8 moot since D-201 (closed). F3 fixed as a code fault: a list revision adding a pack already on a row is recorded as a change of that row, so an older PO is not marked "Not on its list".
+- Tests: routes-206 (17), page-206 (13), page-202 newest-entry check loosened. Whole suite 1074 pass. Independent review: no high finding; 2 low kept in docs 12 (a deadlock can give 409 instead of 400 when 2 saves of 1 setting meet with no request open; old values not re-checked on approval). What's changed 2026-12-02a.
+- Still open from the 1 Dec review: K2. Not confirmed: whether any revision applied on live before 2 Dec hit the F3 case.
+- Next: Tahir pushes. Then the other open items of the RESUME HERE of 1 Dec (B, C2, C3, D).
+
+Files changed since the last entry: c2m-routes.js, c2m.js, tests/routes-206.test.js, tests/page-206.test.js, tests/page-202.test.js, tests/README.md, docs 05, 06, 07, 08, 09, 12, this entry. Not pushed. Ready to push.

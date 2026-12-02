@@ -51,7 +51,7 @@ setTimeout(async () => {
     h = frag(E('reviewBody()')); ok(h.querySelector(`[data-revno='["lists","all","2026-12"]']`), 'No change for the 5 lists at once');
     // 5. Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/Review and send/.test(G) && /master price table/.test(G), 'Guide: the master table and Review and send');
-    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01e') || { items: [] }).items.length") === 3 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-01f', "What's changed: 2026-12-01e (3 items), then 01f, whole rupees");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-01e') || { items: [] }).items.length") === 3 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-01f')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-01e')") + 1, "What's changed: 2026-12-01e (3 items), then 01f, whole rupees");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-202: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

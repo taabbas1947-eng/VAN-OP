@@ -1319,3 +1319,8 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-01f: prices in whole rupees (D-203)
 - VAN brand list prices are typed and shown as whole rupees; a decimal is named before sending and refused by the server.
+
+## 2026-12-02a: 1 waiting change per setting; forward months (D-206)
+- A setting already waiting for the COO cannot be sent again until he decides.
+- Forward months take whole months from 1 to 24. The page uses the server's re-approval % and forward months, also when a setting is missing (3 for both).
+- The price check of an older PO no longer marks it "Not on its list" when a later list revision gave new prices to a row already on its pack.

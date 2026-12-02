@@ -1163,3 +1163,9 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 
 ## 1 Dec 2026: D-205
 - routes-202 +1 (listFor: a Sindh distributor on list 2, others and unknown on list 1, a Sindh dealer on list 2). Whole suite 1043 pass.
+
+## 2 Dec 2026: D-206, the open items of the review of 1 Dec
+- Ruled and built: A5 (a second request for a waiting setting refused), F4 and F5 (the page uses the server's re-approval % and forward months; forward months 1 to 24), F3 (an added item that lands on a linked row is recorded as a change of it). Closed with no code: A9 (roles are enough), A3 and A8 (moot since D-201). Still open from that review: K2.
+- New checks: routes-206 (17; on the old routes file 11 fail), page-206 (13; on the old page 12 fail). page-202: its check that 2026-12-01f is the newest entry now checks it follows 2026-12-01e.
+- Not confirmed: whether a revision applied before 2 Dec on live added a pack already on a row (its old record would still drop the row for older POs).
+- Independent review of D-206: no high finding. Kept, low: with no open setting request at all, 2 saves of the same setting at the same moment can meet in a deadlock and the second gets 409 ("someone else changed this") instead of the 400; nothing wrong is saved. A request or forward_months value saved before 2 Dec is not checked again against 1 to 24 on approval (live holds 3). The test now proves a send with a waiting setting saves none of its direct settings either.

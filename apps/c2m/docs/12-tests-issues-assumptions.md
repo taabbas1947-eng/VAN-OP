@@ -1215,3 +1215,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 2 Dec 2026: D-212, Approvals sales figure
 - page-appr: the tile names (changed) and 2 new checks: the all-channels total and the part not costed, from ST.sales; a VAN brand truck with no cost is counted in all channels and named as not costed.
 - Open, Not confirmed: whether C2M's all-channels figure matches O2S's 35.83 Cr on live (question for Tahir after the push).
+
+## 2 Dec 2026: D-213, D-214
+- page-213 (6): pullFix's 3 answers and the fallback; both pull pages use it; the old line is gone. Against the code before: 0 of 6 pass.
+- page-214 (9): search gives Edit client for a client and Add as client only for a dealer, distributor, other or white label buyer with no client (never a farmer list line, never a client already in C2M); Edit client opens Setup, Clients filtered with the edit box open; Add as client fills the form; the row button. Against the code before: 6 of 9 fail.

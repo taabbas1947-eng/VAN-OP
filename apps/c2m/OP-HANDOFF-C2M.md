@@ -2061,3 +2061,11 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Tahir: O2S "This year we have sold PKR 35.83 Cr", C2M "297 million". Cause: Approvals' "Sales, FY to date" was white label trucks with an approved cost only (homeVerdict grp wl; nmRows drops uncosted), and as fresh as the last Pull. Tahir confirmed he read it as all of VAN's sales. Both apps: FY from 1 July, net of FED, FOC at 0; on the local O2S copy (to 10 Sep) both truck rules give 129.1 M.
 - Changed (c2m.js): tiles "White label sales, FY to date" and "White label gross profit, FY to date"; under the sales figure "all channels Rs X, of which Rs Y not costed yet"; the white label box (narrow layout) says it in a line with "As of the last pull from O2S". What's changed 2026-12-02k. Docs 06 (D-212), 08, 12. Test page-appr 24 (+2). Full suite 1243 pass, 0 fail.
 - Next: Tahir pushes; on live, compares "all channels" with O2S's 35.83 Cr (press Pull now first). A remaining gap would be a customer not matched in C2M (Setup, sync issues), to look at then.
+
+- D-212 pushed by Tahir as fbc66d8.
+
+## 2 Dec 2026 (late): D-213 pull issues say where they are fixed; D-214 Add as client and Edit client from search. MODULE: C2M. Not pushed.
+- Tahir: "Customer not matched in C2M: Naya Sawera Pesticides, what I need to do in O2S?" Nothing in O2S: matching is the client's O2S names in C2M. The pull pages said "Fixed in O2S, not in C2M" on every line; now pullFix says per line (customer: fix in C2M; PO price: fix in O2S).
+- Tahir: "The list doesn't allow to edit the Naya Sawera" (it is a buyer in sales, not a C2M client, so its row had no buttons) and "when I search, the bar doesn't show the Edit button". Now: Add as client on such a row (form filled with the name, VAN brand, its segment); search gives Edit client (opens Setup, Clients with the edit box open) and, for an O2S buyer with no client, Add as client.
+- c2m.js only (pullFix, GOTO cedit and cadd, finderItems, the row button, the p3cadd click). What's changed 2026-12-02l; Guide job "Add a client"; docs 06, 08, 12. Tests page-213 (6), page-214 (9). Full suite 1258 pass, 0 fail.
+- Next: Tahir pushes, then adds Naya Sawera Pesticides as a client (Dealer; region to pick), pulls O2S again; the line should go.

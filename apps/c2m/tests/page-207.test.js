@@ -39,7 +39,7 @@ setTimeout(async () => {
     ok(E("printMrp({ snc: 1490, pmrp: 1600 }).mrp") === 1600 && E("printMrp({ snc: 1490 }).mrp") === 1500, 'the page reads the typed MRP first, as the server');
     // 4. Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/\*\*Printed MRP\*\* cell, the last column/.test(G) && /cannot be sent: lower it or raise the MRP/.test(G), 'Guide: give a pack its MRP in the table; a price above it cannot be sent');
-    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02b') || { items: [] }).items.length") === 2 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-02b', "What's changed: 2026-12-02b, newest");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02b') || { items: [] }).items.length") === 2 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-02b')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-02c')") - 1, "What's changed: 2026-12-02b, before 02c");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-207: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 50);

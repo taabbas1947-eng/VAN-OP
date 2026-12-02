@@ -1175,3 +1175,14 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - On live after the push: the 6 Approvals lines of 1 Dec were all a Recommended MRP; they go. Any farmer price above the MRP worked out stays named until the CFO lowers it or raises the Printed MRP.
 - Independent review of D-207, fixed: (1) a price checked against today's MRP while a lower MRP waits for the 1st: the check now lays approved revisions waiting for their date over today's rows (and reads FED locked); (3) an MRP change alone left lists 1 and 2 printing the old MRP: its approval now issues them again, when they were not in the same send; (5) a pack put on the farmer list with an MRP and no farmer price printed a blank row: refused; (7) 3 texts still about the worked-out MRP or the Recommended MRP. Kept, low: (2) without migration 020 the page sends list by list and the server checks each list alone, so 1 list can go and another be refused (live has 020); (4) a list 1 or 2 PDF dated ahead prints today's MRP, not one waiting for that date; (6) a KAM with the Punjab farmer list sees the printed MRP (it is on the pack anyway).
 - Whole suite 1116 pass.
+
+## 2 Dec 2026: D-208, what needs fixing marked where it is
+- New check: page-208 (22): rows red and amber with their reasons, the outlined cells, the bar, the red going as the CFO types, a pack the server names, the Approvals job opening the grid at the pack, Show only these, Guide and What's changed. page-207: 2026-12-02b now comes before 02c.
+- Page checks 722 pass. Route checks not run (XAMPP's MySQL was not running on 2 Dec); no server file changed.
+- Seen in a static copy of the grid in the browser (the live server could not start without the database): red and amber rows, the outlined MRP cell, the bar. Not yet seen on the real app with live data.
+- Open: the same marks in the other tables Approvals points to (packs not costed, packs costed with no price, names to settle, materials, recipes). Not confirmed which first: question for Tahir.
+
+## 2 Dec 2026: D-208b, packs not costed
+- New check: page-208b (15): the red Approvals line, the panel rows and their words, the material with no rate named (not the one with a rate), Open the pack landing on the pack, the product's pack table, no red for a role without cost, Guide, What's changed, docs. page-208: 02c now comes before 02d.
+- Assumption: a recipe line whose grade is not in ST.rates at all counts as "no rate" (the engine cannot price it either). Not confirmed on live data.
+- Still open: the same marks on packs costed with no price, names to settle, materials, stuck recipes.

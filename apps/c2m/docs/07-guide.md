@@ -251,3 +251,10 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 
 ## 1 Dec 2026 (change list 2026-12-01f, D-203)
 - Change VAN brand list prices, step 2: "Type the new prices by hand, in whole rupees."
+
+## 2 Dec 2026 (change list 2026-12-02c, D-208)
+- New job "Find what needs fixing in a table" (CFO and COO): Approvals' button opens the table at the row; red must be fixed, amber checked; the outlined cell; Go to the first, Show only these, Show every row.
+- Give a VAN brand pack a printed MRP, step 1: the Approvals button is Show the packs; it opens the table at them, marked red, the Printed MRP cell outlined.
+
+## 2 Dec 2026 (change list 2026-12-02d, D-208b)
+- Fix packs that are not costed: each pack is red and names what is missing and where (materials with no rate named); Open the pack opens Cost by pack at that pack, marked red; the red goes when the pack is costed.

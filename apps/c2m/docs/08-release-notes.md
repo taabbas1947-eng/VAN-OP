@@ -1328,3 +1328,11 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-02b: 1 printed MRP, in the master price table (D-207)
 - The printed MRP is the last column of the master price table, typed, first filled with each pack's MRP of today; lists 1 and 2 print it; the Recommended MRP is gone.
 - No price of a pack may be above its printed MRP: Review and send, and the server, refuse it until it is corrected.
+
+## 2026-12-02c: what needs fixing is marked where it is (D-208)
+- In the master price table every pack that needs a fix is red, its reason under its name; a pack to check is amber; the cell to fill is outlined. A bar counts them, with Go to the first and Show only these.
+- Approvals' "… no printed MRP" and "… above the printed MRP" open the table at those packs. The table is easier to read: 1 line per name, quiet empty cells, Take off a list a small link.
+
+## 2026-12-02d: packs not costed, what is missing and where (D-208b)
+- Approvals' Not costed line is red. See the packs marks each pack red and says what is missing and where to fix it; a material with no rate is named.
+- Open the pack opens the product on Cost by pack at that pack, marked red; every pack not costed is red there too.

@@ -1907,3 +1907,22 @@ Start the next chat by reading this entry. It replaces the RESUME HERE of 1 Dec 
 - This file is append only: re-read it from disk before writing, never rebuild it.
 
 Files changed since the last entry: this entry. Not pushed. Ready to push.
+
+
+## 2 Dec 2026 (4): D-208, what needs fixing is marked where it is (MODULE: C2M)
+- Tahir: the master price table was hard to read, and an Approvals fault ("… no printed MRP") could not be found in it. Rule, for every table: a row that must be fixed is red, with its reason under its name; a row to check is amber; the cell to fill is outlined red ("needed"); a bar above the table counts them (Go to the first, Show only these); the Approvals line opens the table at that row. Recorded as D-208 in docs/06-decisions.md.
+- Built in the master price table (Clients, VAN Brands, List prices): red = no printed MRP, a price above the MRP, below cost, 2 rows on 1 list; amber = the D-202 checks. The red goes as the CFO types. Layout: 1 line per pack name, cells aligned at the top, quiet empty cells, Take off a list a small link, "on no list yet".
+- The shared pieces for every other table: fixBar, fixWhy, fixJump, fixApply in c2m.js; the D-208 block at the end of c2m.css. docs/03-system-logic.md 3.85 says how to use them.
+- Files: apps/c2m/c2m.js, c2m.css, docs 03, 06, 07, 08, 12, tests/page-208.test.js (new, 23), tests/page-207.test.js (changelog order). Page only: no server file, no migration.
+- Tests: page checks 723 pass, 0 fail. Route checks not run: XAMPP's MySQL was not running, so the local server could not start either; the grid was checked as a static copy in the browser. Check it on the real app after starting XAMPP.
+- Not pushed. Ready to push.
+- Next: the same marks in the other tables Approvals points to (packs not costed, packs costed with no price, names to settle, materials, stuck recipes). Which first: question for Tahir.
+
+
+## 2 Dec 2026 (5): D-208b, packs not costed marked (MODULE: C2M)
+- Tahir picked "Packs not costed" as the second table for the D-208 marks.
+- Approvals' "Not costed" line is red. See the packs: each pack a red row, each missing piece its own line in words with where to fix it; "a material has no rate" now names the materials. Open the pack opens the product on Cost by pack at that pack, flashed; every pack not costed is red there too, with a bar. Only roles that see cost see the red.
+- Files: apps/c2m/c2m.js, c2m.css (red bar wins over the old row stripe), docs 03 (3.86), 06, 07, 08, 12, tests/page-208b.test.js (new, 15), tests/page-208.test.js (changelog order). Page only.
+- Tests: page checks 738 pass, 0 fail. Route checks not run (XAMPP's MySQL off). Seen as a static copy in the browser, not on live data.
+- Not pushed. Ready to push.
+- Next: the same marks on packs costed with no price, names to settle, materials, stuck recipes.

@@ -716,3 +716,23 @@ fieldset.cycm{border:1px solid var(--line);border-radius:10px;padding:8px 12px;m
 .cycn{align-self:center}
 /* D-202: the master price table */
 .mxfed{color:var(--muted)}.mxchk{color:var(--late);font-weight:600}
+/* D-208 (Tahir, 2 Dec 2026): what needs fixing is marked where it is, in every table. Red: must fix. Amber: to check. */
+tr.fix-red>td{background:var(--overbg)}tr.fix-red>td:first-child,.wt tr.fix-red>td:first-child{box-shadow:inset 4px 0 0 var(--over)}
+tr.fix-amber>td{background:var(--latebg)}tr.fix-amber>td:first-child,.wt tr.fix-amber>td:first-child{box-shadow:inset 4px 0 0 var(--late)}
+.fixwhy{display:block;margin-top:3px;font-size:12px;line-height:1.35;font-weight:600;color:var(--over);white-space:normal}.fixwhy.amber{color:var(--late)}
+.fixwhy::before{content:"! ";font-weight:800}
+input.need,main input.need{border:2px solid var(--over)!important;background:#fff!important}input.need::placeholder{color:var(--over);opacity:1;font-weight:600}
+td.cneed>.num{color:var(--over);font-weight:700}
+.fixbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px solid var(--over);border-left:5px solid var(--over);border-radius:8px;background:var(--overbg);color:var(--ink)}
+.fixbar.amber{border-color:var(--late);background:var(--latebg)}.fixbar .fxt{flex:1 1 320px}.fixbar .fxt b{color:var(--over)}.fixbar.amber .fxt b{color:var(--late)}
+.fixbar .fxb{display:flex;gap:8px;flex-wrap:wrap}.fixbar .btn{white-space:nowrap}
+tr.fixhide{display:none}
+@keyframes fixflash{0%,100%{filter:none}50%{filter:brightness(.88)}}tr.fixflash>td{animation:fixflash .6s ease-in-out 3}
+/* D-208: the master price table, easier to read: 1 line per pack name, rows aligned at the top, empty cells quiet, the row under the mouse lit */
+main .vgrid td{vertical-align:top}.vgrid th:first-child,.vgrid td:first-child{min-width:200px;max-width:260px}
+.vgrid .pk{white-space:nowrap}.vgrid .notlist{color:var(--faint)}
+.vgrid input.np:placeholder-shown:not(:focus):not(.need){border-color:transparent;background:transparent;box-shadow:none}
+.vgrid tbody tr:hover input.np:placeholder-shown:not(.need){border-color:var(--line2,var(--line))}
+.vgrid tbody tr:not(.fix-red):not(.fix-amber):hover>td{background:var(--soft)}
+.vgrid td.r .sub2{white-space:nowrap}
+.mxoff{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}

@@ -1219,3 +1219,9 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 2 Dec 2026: D-213, D-214
 - page-213 (6): pullFix's 3 answers and the fallback; both pull pages use it; the old line is gone. Against the code before: 0 of 6 pass.
 - page-214 (9): search gives Edit client for a client and Add as client only for a dealer, distributor, other or white label buyer with no client (never a farmer list line, never a client already in C2M); Edit client opens Setup, Clients filtered with the edit box open; Add as client fills the form; the row button. Against the code before: 6 of 9 fail.
+
+## 2 Dec 2026: D-215, public price pages
+- routes-215 (26): old link 302 to farmers; farmers: Punjab and Sindh cash only, no credit, no trade; older feed farmer only; trade link: a guess 404, only CFO and COO get the code, never in settings, a KAM never; the trade page and JSON with the code; a wrong code 404; PDFs inline and attachment, no credit PDF, no distributor PDF on the farmer link, trade PDF refused without the code; no document or number made; a KAM cannot make a new code, the CFO can, the old link stops, the new one works; in the app ?view=1 inline, Download attachment.
+- page-10d +3: the 2 links on Price lists (Copy link, Make a new link with a confirm), View on an issued list; the first button of a current list is View.
+- Seen in the browser on a scratch server against c2m_test: the farmer page (Punjab, Sindh), the trade page, phone width.
+- Not confirmed: the company website's use of /api/public/c2m-prices (question for Tahir).

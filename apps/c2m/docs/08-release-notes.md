@@ -1367,3 +1367,7 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-02l: pull issues say where they are fixed; Add as client; Edit client from search (D-213, D-214)
 - Found in the last pull: a customer not matched is fixed in C2M, a PO price in O2S; each line says so.
 - Clients: an O2S buyer that is not a client has Add as client in its row. Search: Edit client opens the edit box; a buyer not yet a client gives Add as client.
+
+## 2026-12-02m: public price pages for farmers and for distributors and dealers; View (D-215)
+- Farmers: /c2m/prices/farmers (Punjab, Sindh); the old link opens it. Distributors and dealers: a secret link on Price lists, with Copy link and Make a new link. No credit price. Each page: the approved prices in force today in the price list layout, View PDF, Download PDF, Print.
+- Price lists: View opens a PDF in a new tab.

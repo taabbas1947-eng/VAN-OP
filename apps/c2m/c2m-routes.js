@@ -463,14 +463,48 @@ module.exports = function mountC2mRoutes(app, deps) {
     const L = groupLists(lp, ['pb'], await listMaster());
     const rowsOf = (aud, data, keep) => PL.rows(aud, data).filter(keep);
     const farmer = rowsOf('farmer_pb', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
-    const dist = rowsOf('dist', { list: L.dist }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, exFed: r.cur, withFed: r.fed }));
-    const dealer = rowsOf('dealer', { list: L.dealer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, exFed: r.cur, withFed: r.netfed }));
+    const farmerSn = rowsOf('farmer_sn', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
     const d = L.dates || {}, from = k => (d[k] && d[k].issued ? String(d[k].issued).slice(0, 10) : null);
-    const body = { punjab: { farmer: { from: from('farmer'), rows: farmer }, dist: { from: from('dist'), rows: dist } }, sindh: { dealer: { from: from('dealer'), rows: dealer }, dist: { from: from('dist'), rows: dist } }, updated: today() };
+    /* D-215 (Tahir, 2 Dec 2026): this older feed keeps its address but carries farmer prices only (Punjab, and Sindh cash); the
+       distributor and dealer prices moved to the secret trade link, and a credit price is never public. */
+    const body = { punjab: { farmer: { from: from('farmer'), rows: farmer } }, sindh: { farmer: { from: from('farmer'), rows: farmerSn } }, updated: today() };
     pubCache = { at: Date.now(), body }; return body;
   }
   app.get('/api/public/c2m-prices', pubLimit, (req, res) => publicPrices().then(b => { res.set('Cache-Control', 'public, max-age=60'); res.json(b); }, () => res.status(503).json({ error: 'Prices cannot be shown just now. Try again in a minute.' })));
-  app.get('/c2m/prices', (req, res) => { res.set('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'c2m-prices.html')); });
+  /* ---------- D-215 (Tahir, 2 Dec 2026): 2 public price links, each list in the price list's own layout ----------
+     Farmers (/c2m/prices/farmers, open to all): Farmer Punjab and Farmer Sindh cash. Dealers and distributors (/c2m/prices/trade/<code>):
+     the Distributor list and the Dealer list Sindh; the code is long and random (setting pub_trade_code, never sent with the settings),
+     so the link cannot be guessed; the CFO or the COO makes a new code on Price lists and the old link stops. A credit price is never on
+     either. Each list is built from today's approved lists (as a PDF made in the builder, with its default fields), marked "Prices in
+     force on <date>", with no VAN/PL number: that number belongs to an issued PDF. The old link /c2m/prices goes to the farmer page. */
+  const PUB = { farmers: ['farmer_pb', 'farmer_sn'], trade: ['dist', 'dealer'] };
+  async function tradeCode(make) {
+    const [[r]] = await q("SELECT v FROM c2m_setting WHERE k='pub_trade_code'"); if (r && /^[0-9a-f]{32}$/.test(String(r.v))) return String(r.v);
+    if (!make) return null;
+    await q("INSERT IGNORE INTO c2m_setting (k, v, label, needs_approval, updated_by, updated_at) VALUES ('pub_trade_code', ?, 'Secret code of the public dealer and distributor price link (D-215)', 0, 'system', ?)", [require('crypto').randomBytes(16).toString('hex'), now()]);
+    return tradeCode(false);
+  }
+  const codeOk = async c => { const k = await tradeCode(false); if (!k || typeof c !== 'string' || c.length !== k.length) return false; return require('crypto').timingSafeEqual(Buffer.from(c), Buffer.from(k)); };
+  const pubDocs = new Map(); // aud -> { at, data }: kept 60 seconds, as the older feed
+  async function pubDoc(aud) {
+    const c = pubDocs.get(aud); if (c && Date.now() - c.at < 60000) return c.data;
+    await applyDueRevisions(); const data = await docData(aud, { ref: '' }, {}); data.ref = ''; pubDocs.set(aud, { at: Date.now(), data }); return data;
+  }
+  async function pubList(aud) {
+    const data = await pubDoc(aud), F = PL.fieldsFor(aud).filter(f => f[2]), t = PL.title(aud, data);
+    const rows = PL.rows(aud, data).filter(r => r.cur !== '' && r.cur != null).map(r => F.map(f => r[f[0]] == null ? '' : String(r[f[0]])));
+    return { aud, title: t.t, to: t.to, sub: t.sub, basis: PL.BASIS(data)[aud.startsWith('farmer') ? 'farmer' : aud], date: data.date, eff: data.eff, till: data.till || null, cols: F.map(f => f[1]), num: F.map(f => ['cur', 'fed', 'netfed', 'mrp'].includes(f[0])), rows, notes: PL.notes(aud, data) };
+  }
+  const pubFail = res => () => res.status(503).json({ error: 'Prices cannot be shown just now. Try again in a minute.' });
+  const pubPage = (req, res) => { res.set('Cache-Control', 'no-cache'); res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'c2m-prices.html')); };
+  const pubPdf = (aud, res, download) => pubDoc(aud).then(data => PL.pdf(res, aud, data, PL.fieldsFor(aud).filter(f => f[2]).map(f => f[0]), {}, { pub: true, inline: !download }));
+  app.get('/c2m/prices', (req, res) => res.redirect(302, '/c2m/prices/farmers'));
+  app.get('/c2m/prices/farmers', pubPage);
+  app.get('/c2m/prices/trade/:code', (req, res) => codeOk(req.params.code).then(ok => ok ? pubPage(req, res) : res.status(404).type('html').send('<!doctype html><meta charset="utf-8"><title>Link not found</title><p style="font:16px system-ui;margin:40px">This price link is not in use. Ask VAN for the current link.</p>'), () => res.status(503).end()));
+  app.get('/api/public/c2m-prices/farmers', pubLimit, (req, res) => Promise.all(PUB.farmers.map(pubList)).then(lists => { res.set('Cache-Control', 'no-store'); res.json({ kind: 'farmers', lists }); }, pubFail(res)));
+  app.get('/api/public/c2m-prices/farmers/pdf/:aud', pubLimit, (req, res) => PUB.farmers.includes(req.params.aud) ? pubPdf(req.params.aud, res, req.query.download === '1').catch(pubFail(res)) : res.status(404).json({ error: 'No such list.' }));
+  app.get('/api/public/c2m-prices/trade/:code', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok ? Promise.all(PUB.trade.map(pubList)).then(lists => { res.set('Cache-Control', 'no-store'); res.json({ kind: 'trade', lists }); }) : res.status(404).json({ error: 'This price link is not in use. Ask VAN for the current link.' })).catch(pubFail(res)));
+  app.get('/api/public/c2m-prices/trade/:code/pdf/:aud', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok && PUB.trade.includes(req.params.aud) ? pubPdf(req.params.aud, res, req.query.download === '1') : res.status(404).json({ error: 'This price link is not in use. Ask VAN for the current link.' })).catch(pubFail(res)));
 
   app.use('/api/c2m', (req, res, next) => checkDates().then(f => f ? res.status(503).json({ error: f }) : next(), () => res.status(503).json({ error: 'C2M cannot reach the database. Try again in a minute.' })), auth, c2mAuth);
 
@@ -624,7 +658,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     });
 
     // Settings (budget and ambition GP, thresholds) go to Yawar and Tahir only (review S9)
-    const out = { m007: D.m007, outOfUseKeys: [...D.outOfUse], variantsReady: D.variantsReady, families: D.families.map(f => ({ id: f.id, name: f.name, variants: D.pvariants.filter(v => v.family_id === f.id).map(v => ({ id: v.id, name: v.name })) })), me: meOf(acc, user), settings: has('see.settings') ? D.settings.rows.filter(r => !/^golive_|^pl_seq_/.test(r.k)) : has('see.margin') ? D.settings.rows.filter(r => MARGIN_SETTINGS.includes(r.k) || isListSet(r.k)).map(r => ({ k: r.k, v: r.v })) : [], fedPct: lib.fedPct(D.settings.values.fed_pct), products, recipes, today: today() };
+    const out = { m007: D.m007, outOfUseKeys: [...D.outOfUse], variantsReady: D.variantsReady, families: D.families.map(f => ({ id: f.id, name: f.name, variants: D.pvariants.filter(v => v.family_id === f.id).map(v => ({ id: v.id, name: v.name })) })), me: meOf(acc, user), settings: has('see.settings') ? D.settings.rows.filter(r => !/^golive_|^pl_seq_|^pub_/.test(r.k)) : has('see.margin') ? D.settings.rows.filter(r => MARGIN_SETTINGS.includes(r.k) || isListSet(r.k)).map(r => ({ k: r.k, v: r.v })) : [], fedPct: lib.fedPct(D.settings.values.fed_pct), products, recipes, today: today() };
     out.m014 = D.m014; // push 7a (D-162): the nutrient list and declared grades; false until migration 014
     out.m015 = !!D.m015; // push 7c (D-164): a basis on each value, densities; false until migration 015
     if (D.m015 && (has('see.materials') || has('see.products'))) out.productDensity = Object.fromEntries([...D.density.product].filter(([k]) => D.cpById.has(k)));
@@ -768,6 +802,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       { try { const [c20] = await q("SHOW COLUMNS FROM c2m_list_revision LIKE 'bundle_id'"); out.m020 = c20.length > 0; } catch (_) { out.m020 = false; } } // D-202
       { try { const [rw] = await q('SELECT kind, ref, month, outcome, ref_id, by_user, at FROM c2m_review WHERE month>=? ORDER BY id', [monthOf(today())]); out.reviews = rw; out.m019 = true; } catch (e) { if (!e || (e.code !== 'ER_NO_SUCH_TABLE')) throw e; out.reviews = []; out.m019 = false; } } // D-200
       { try { const [ac] = await pq("SELECT id, kind, ref, reason, until_day, gp_at, cost_at, price_at, by_user, at FROM c2m_accept WHERE status='active' ORDER BY id"); out.accepts = ac.map(a => ({ id: a.id, kind: a.kind, ref: a.ref, reason: a.reason, until: String(a.until_day instanceof Date ? a.until_day.toISOString() : a.until_day).slice(0, 10), gp: a.gp_at == null ? null : Number(a.gp_at), cost: a.cost_at == null ? null : Number(a.cost_at), price: a.price_at == null ? null : Number(a.price_at), by: a.by_user, at: String(a.at) })); out.acceptReady = true; } catch (e) { if (!e || e.code !== 'ER_NO_SUCH_TABLE') throw e; out.accepts = []; out.acceptReady = false; } } // D-199: accepted below target (migration 018)
+      if (has('pricedoc.all')) { try { out.pubTrade = await tradeCode(true); } catch (e) { console.error('[c2m] trade link code not read: ' + e.message); } } // D-215: only the CFO and the COO receive the secret code
       if (has('pricedoc.all')) { try { out.docsState = await docsState(D); } catch (e) { console.error('[c2m] issued lists not checked: ' + e.message); } } // D-198 (K1): issued lists behind today's prices, or ended
       const [[nd]] = await eNextDoc; out.nextDocRef = `VAN/PL/${today().slice(0, 4)}/${String(Number(nd.n) + 1).padStart(3, '0')}`;
       const [imp] = await pq('SELECT * FROM c2m_import_item ORDER BY status, id'); out.imports = imp;
@@ -3774,6 +3809,13 @@ module.exports = function mountC2mRoutes(app, deps) {
     const [ld] = await q("SELECT list_name, MAX(issued) issued, MAX(valid_till) till FROM c2m_list_price WHERE list_name IN ('dist','dealer','farmer') GROUP BY list_name");
     return { docs: out, lists: Object.fromEntries(ld.map(r => [r.list_name, { issued: r.issued ? String(r.issued).slice(0, 10) : null, till: r.till ? String(r.till).slice(0, 10) : null }])) };
   }
+  /** D-215: the CFO or the COO makes a new secret code for the dealer and distributor link; the old link stops at once. */
+  app.post('/api/c2m/pubprices/newcode', can('pricedoc.all'), wrap(async (req, res) => {
+    const old = await tradeCode(true), code = require('crypto').randomBytes(16).toString('hex');
+    await q("UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k='pub_trade_code'", [code, req.c2m.user, now()]);
+    await audit(req.c2m.user, 'setting', 'pub_trade_code', 'new code', old ? old.slice(0, 4) + '…' : null, code.slice(0, 4) + '…', 'New dealer and distributor price link; the old link stopped');
+    res.json({ ok: true, code });
+  }));
   app.get('/api/c2m/pricedocs/latest', can('pricedoc.all'), wrap(async (req, res) => {
     const [rows] = await q('SELECT id, ref, audience, effective, valid_till, created_by, created_at, fields_json FROM c2m_price_doc ORDER BY id DESC');
     const seen = new Set(), docs = [];
@@ -3808,7 +3850,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       if (d.valid_till && String(d.valid_till).slice(0, 10) < today()) throw Object.assign(new Error(`This list ended on ${dWords(d.valid_till)}. Ask the CFO for the current list.`), { status: 409 }); } // Tahir, 20 Nov 2026: an ended list is not given out
     // The document prints exactly as issued: the rows were saved with it (older documents rebuild from today's prices).
     const data = meta.snapshot || await docData(d.audience, { client: meta.client, ref: d.ref, eff: String(d.effective).slice(0, 10), till: d.valid_till ? String(d.valid_till).slice(0, 10) : null, note: meta.note });
-    PL.pdf(res, d.audience, data, meta.fields, meta.reasons || {});
+    PL.pdf(res, d.audience, data, meta.fields, meta.reasons || {}, { inline: req.query.view === '1' }); // D-215: View opens it in the browser
   }));
 
   /* ---------- Roles: checks shared with the roles service (the System Administrator designs roles on the launcher, 28 Oct 2026). Logins stay in the platform's People and access. ---------- */

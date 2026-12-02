@@ -81,11 +81,12 @@ const FOOTER = 'Vital Agri Nutrients (Private) Limited · Head office: 605 Al-Ha
 const LOGO = path.join(__dirname, 'assets', 'van-logo.png');
 
 /** Write the PDF to a response stream. picked: array of field keys in order. */
-function pdf(res, aud, data, picked, reasons) {
+function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: opt.pub, the public copy (no number); opt.inline, opened in the browser
   const PDFDocument = require('pdfkit');
   const doc = new PDFDocument({ size: 'A4', layout: picked.length > 6 ? 'landscape' : 'portrait', margin: 36, bufferPages: true });
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="${String(data.ref).replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf"`);
+  const fname = opt.pub ? `VAN ${title(aud, data).t} ${data.date}` : String(data.ref);
+  res.setHeader('Content-Disposition', `${opt.inline ? 'inline' : 'attachment'}; filename="${fname.replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf"`);
   doc.pipe(res);
   const W = doc.page.width - 72, NAVY = '#14327e', INK = '#14233a', MUTED = '#4a5a70', RED = '#e5262a';
   // 0.9.0 letterhead (approved picture H, 18 Oct 2026): number, issued and effective dates top right (L1)
@@ -96,7 +97,7 @@ function pdf(res, aud, data, picked, reasons) {
   // The title sits top right, clear of the company name; a long title wraps and the dates move down (review 18 Oct, finding 3)
   doc.font('Helvetica-Bold').fontSize(13); const coEnd = 116 + doc.widthOfString('Vital Agri Nutrients (Private) Limited'); const ttw = 36 + W - coEnd - 14; doc.font('Helvetica-Bold').fontSize(14); const th = doc.heightOfString(t.t.toUpperCase(), { width: ttw, characterSpacing: 1 });
   doc.fillColor(NAVY).text(t.t.toUpperCase(), 36 + W - ttw, 30, { width: ttw, align: 'right', characterSpacing: 1 });
-  const meta = [['Number', data.ref], ['Issued', fmtD(data.date)], ['Effective from', fmtD(data.eff)]].concat(data.till ? [['Valid till', fmtD(data.till)]] : []);
+  const meta = (opt.pub ? [['Prices in force on', fmtD(data.date)], ['Effective from', fmtD(data.eff)]] : [['Number', data.ref], ['Issued', fmtD(data.date)], ['Effective from', fmtD(data.eff)]]).concat(data.till ? [['Valid till', fmtD(data.till)]] : []);
   let my = 34 + th; meta.forEach(([l, v]) => { doc.fillColor(MUTED).font('Helvetica').fontSize(8.5).text(l, 36 + W - 190, my, { width: 80 }); doc.fillColor(INK).text(v, 36 + W - 110, my, { width: 110, align: 'right' }); my += 12; });
   const ry = Math.max(92, my + 6);
   doc.moveTo(36, ry).lineTo(36 + W, ry).lineWidth(2.5).strokeColor(NAVY).stroke();

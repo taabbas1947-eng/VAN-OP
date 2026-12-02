@@ -351,3 +351,5 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 - 1 Dec 2026 (D-202): POST /lists/revise-all needs list.revise; POST /lists/bundle/:id/approve and /sendback need list.approve; the review kind lists needs list.revise.
 
 - 2 Dec 2026 (D-209, Tahir): only pricedoc.all (the CFO and the COO) issues a price list, its first PDF included. A Price list viewer (pricedoc.granted) no longer issues the first document of a list never issued (reverses that part of the 20 Nov 2026 entry above); POST /api/c2m/pricedocs answers him 403. He still downloads the latest issued document of a granted list.
+
+- 2 Dec 2026 (D-215): public, no sign-in: /c2m/prices/farmers and its JSON and PDFs (Farmer Punjab, Farmer Sindh cash). With the secret code only: /c2m/prices/trade/<code> and its JSON and PDFs (Distributor, Dealer Sindh). Only pricedoc.all (CFO, COO) receives the code and may make a new one (POST /api/c2m/pubprices/newcode). No credit price is public. The older feed /api/public/c2m-prices now carries farmer prices only.

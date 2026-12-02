@@ -3,78 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>VAN price lists</title>
 <link rel="icon" href="/assets/favicon.png">
+<!-- D-215 (Tahir, 2 Dec 2026): 2 public links. /c2m/prices/farmers: Farmer Punjab and Farmer Sindh cash. /c2m/prices/trade/<code>: the
+     Distributor list and the Dealer list Sindh, a secret link. No credit price on either. Each list is drawn as the price list PDF is
+     laid out, from today's approved lists; View PDF and Download PDF give that PDF, Print prints this sheet. -->
 <style>
 :root{--navy:#14327e;--red:#e5262a;--ink:#14233a;--muted:#4a5a70;--line:#d8dfe9;--band:#f4f6fa}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
-header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:3px solid var(--navy)}
-header img{height:44px;width:auto}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#eef1f6}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:3px solid var(--navy)}
+header img{height:40px;width:auto}
 header .co{font-weight:700;color:var(--navy)}
 header .sub{font-size:13px;color:var(--muted)}
 header a{margin-left:auto;font-size:13px;color:var(--navy);text-decoration:none;border:1px solid var(--navy);padding:6px 10px;border-radius:4px}
-main{max-width:900px;margin:0 auto;padding:18px}
-h1{font-size:20px;margin:0 0 4px;color:var(--navy)}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.tabs button{font:inherit;padding:8px 18px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.acts a,.acts button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .tabs button[aria-selected=true]{background:var(--navy);color:#fff}
-h2{font-size:16px;margin:22px 0 2px}
-.from{font-size:13px;color:var(--muted);margin-bottom:6px}
-.box{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
-table{border-collapse:collapse;width:100%;min-width:420px}
-th{background:var(--navy);color:#fff;font-size:13px;text-align:left;padding:8px 10px;position:sticky;top:0}
-td{padding:7px 10px;border-top:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.acts .main{background:var(--navy);color:#fff}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 30px 20px}
+.lh{display:flex;gap:16px;align-items:flex-start}
+.lh img{width:64px;height:auto}
+.lh .co b{display:block;color:var(--navy);font-size:15px}.lh .co span{color:var(--muted);font-size:12px}
+.lh .tt{margin-left:auto;text-align:right}
+.lh .tt h1{margin:0 0 6px;color:var(--navy);font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.meta{display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:12px;justify-content:end}.meta span{color:var(--muted)}.meta b{font-weight:500;text-align:right}
+.rule{height:3px;background:linear-gradient(90deg,var(--navy) 82%,var(--red) 82% 86%,var(--navy) 86%);margin:14px 0 10px}
+.for{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--band);padding:8px 12px;margin:0 0 12px}
+.for small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:1px}.for b{color:var(--navy);display:block}.for span{font-size:12px;color:var(--muted)}
+.box{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:13.5px}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:7px 9px}
+td{padding:6px 9px;border-bottom:1px solid var(--line)}
 tr:nth-child(even) td{background:var(--band)}
 td.n,th.n{text-align:right;white-space:nowrap}
+.notes{margin:12px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}
+.foot{margin-top:16px;padding-top:8px;border-top:2px solid var(--red);font-size:11px;color:var(--muted);text-align:center}
 #msg{padding:30px 0;color:var(--muted)}
-footer{padding:16px 18px;font-size:12px;color:var(--muted);border-top:2px solid var(--red);margin-top:30px;text-align:center}
+@media (max-width:640px){.sheet{padding:16px 12px}.lh{flex-wrap:wrap}.lh .tt{margin-left:0;text-align:left;width:100%}.meta{justify-content:start}.for{grid-template-columns:1fr}.acts{margin-left:0}}
+@media print{body{background:#fff}header,.bar,#msg{display:none!important}main{max-width:none;padding:0}.sheet{border:0;padding:0}table{min-width:0}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr:nth-child(even) td,.for{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header>
   <img src="/c2m/assets/van-logo.png" alt="VAN">
-  <div><div class="co">Vital Agri Nutrients</div><div class="sub">Price lists</div></div>
+  <div><div class="co">Vital Agri Nutrients</div><div class="sub" id="kind">Price lists</div></div>
   <a href="/">Team sign in</a>
 </header>
 <main>
-  <h1>Price lists by region and channel</h1>
-  <div class="tabs" role="tablist"><button role="tab" id="t-punjab" aria-selected="true">Punjab</button><button role="tab" id="t-sindh" aria-selected="false">Sindh</button></div>
+  <div class="bar"><div class="tabs" role="tablist" id="tabs"></div><div class="acts" id="acts"></div></div>
   <div id="msg">Loading prices…</div>
   <div id="out"></div>
 </main>
-<footer>Vital Agri Nutrients (Private) Limited · www.van.com.pk</footer>
 <script>
 (function(){
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],data=null,region='punjab';
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],data=null,cur=0;
   var $=function(i){return document.getElementById(i)};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function fmt(d){if(!d)return'';var p=d.split('-');return +p[2]+' '+MON[+p[1]-1]+' '+p[0]}
-  function table(cols,rows){
-    var h='<div class="box"><table><thead><tr>'+cols.map(function(c){return'<th'+(c[2]?' class="n"':'')+'>'+esc(c[1])+'</th>'}).join('')+'</tr></thead><tbody>';
-    rows.forEach(function(r){h+='<tr>'+cols.map(function(c){return'<td'+(c[2]?' class="n"':'')+'>'+esc(r[c[0]])+'</td>'}).join('')+'</tr>'});
-    return h+'</tbody></table></div>';
-  }
-  function block(title,sec,cols){
-    if(!sec||!sec.rows.length)return'';
-    return'<h2>'+esc(title)+'</h2>'+(sec.from?'<div class="from">Prices from '+esc(fmt(sec.from))+'</div>':'')+table(cols,sec.rows);
+  function fmt(d){if(!d)return'';var p=String(d).slice(0,10).split('-');return +p[2]+' '+MON[+p[1]-1]+' '+p[0]}
+  var m=/^\/c2m\/prices\/trade\/([0-9a-f]{32})\/?$/.exec(location.pathname), trade=!!m;
+  var api=trade?'/api/public/c2m-prices/trade/'+m[1]:'/api/public/c2m-prices/farmers';
+  var TAB={farmer_pb:'Punjab',farmer_sn:'Sindh',dist:'Distributors and dealers',dealer:'Dealers, Sindh'};
+  $('kind').textContent=trade?'Prices for distributors and dealers':'Farmer prices';
+  document.title=trade?'VAN prices for distributors and dealers':'VAN farmer prices';
+  function sheet(L){
+    var h='<div class="sheet" id="sheet"><div class="lh"><img src="/c2m/assets/van-logo.png" alt=""><div class="co"><b>Vital Agri Nutrients (Private) Limited</b><span>www.van.com.pk</span></div>';
+    h+='<div class="tt"><h1>'+esc(L.title)+'</h1><div class="meta"><span>Prices in force on</span><b>'+esc(fmt(L.date))+'</b><span>Effective from</span><b>'+esc(fmt(L.eff))+'</b>'+(L.till?'<span>Valid till</span><b>'+esc(fmt(L.till))+'</b>':'')+'</div></div></div>';
+    h+='<div class="rule"></div><div class="for"><div><small>FOR</small><b>'+esc(L.to)+'</b><span>'+esc(L.sub)+'</span></div><div><small>PRICES</small><b>'+esc(L.basis[0])+'</b><span>'+esc(L.basis[1])+'</span></div></div>';
+    h+='<div class="box"><table><thead><tr>'+L.cols.map(function(c,i){return'<th'+(L.num[i]?' class="n"':'')+'>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
+    if(!L.rows.length)h+='<tr><td colspan="'+L.cols.length+'">No prices are listed here yet.</td></tr>';
+    L.rows.forEach(function(r){h+='<tr>'+r.map(function(v,i){return'<td'+(L.num[i]?' class="n"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>'});
+    h+='</tbody></table></div>'+(L.notes.length?'<ul class="notes">'+L.notes.map(function(n){return'<li>'+esc(n)+'</li>'}).join('')+'</ul>':'');
+    return h+'<div class="foot">Vital Agri Nutrients (Private) Limited · Head office: 605 Al-Hafeez Heights, Gulberg III, Lahore · www.van.com.pk</div></div>';
   }
   function draw(){
-    if(!data)return;
-    var r=data[region],h='';
-    if(region==='punjab'){
-      h+=block('Farmer list, Punjab',r.farmer,[['product','Product'],['pack','Pack'],['price','Sale price, with FED',1]]);
-      h+=block('Distributor list',r.dist,[['product','Product'],['pack','Pack'],['exFed','Price ex FED',1],['withFed','Price with FED',1]]);
-    }else{
-      h+=block('Dealer list, Sindh',r.dealer,[['product','Product'],['pack','Pack'],['exFed','Net price ex FED',1],['withFed','Net price with FED',1]]);
-      h+=block('Distributor list',r.dist,[['product','Product'],['pack','Pack'],['exFed','Price ex FED',1],['withFed','Price with FED',1]]);
-    }
-    $('out').innerHTML=h;$('msg').style.display=h?'none':'block';if(!h)$('msg').textContent='No prices are listed here yet.';
+    var L=data.lists[cur]; if(!L)return;
+    $('tabs').innerHTML=data.lists.map(function(x,i){return'<button role="tab" data-i="'+i+'" aria-selected="'+(i===cur)+'">'+esc(TAB[x.aud]||x.title)+'</button>'}).join('');
+    var pdf=api+'/pdf/'+L.aud;
+    $('acts').innerHTML='<a href="'+pdf+'" target="_blank" rel="noopener">View PDF</a><a class="main" href="'+pdf+'?download=1">Download PDF</a><button type="button" id="pr">Print</button>';
+    $('pr').onclick=function(){window.print()};
+    $('out').innerHTML=sheet(L);$('msg').style.display='none';
+    [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){cur=+b.getAttribute('data-i');try{history.replaceState(null,'','#'+data.lists[cur].aud)}catch(e){}draw()}});
   }
-  function pick(x){region=x;$('t-punjab').setAttribute('aria-selected',x==='punjab');$('t-sindh').setAttribute('aria-selected',x==='sindh');draw()}
-  $('t-punjab').onclick=function(){pick('punjab')};$('t-sindh').onclick=function(){pick('sindh')};
-  fetch('/api/public/c2m-prices').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Prices cannot be shown just now.');return j})})
-    .then(function(j){data=j;draw()}).catch(function(e){$('msg').textContent=e.message});
+  fetch(api).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Prices cannot be shown just now.');return j})})
+    .then(function(j){data=j;var want=(location.hash||'').slice(1);data.lists.forEach(function(x,i){if(x.aud===want)cur=i});draw()}).catch(function(e){$('msg').textContent=e.message});
 })();
 </script>
 </body>

@@ -2069,3 +2069,14 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Tahir: "The list doesn't allow to edit the Naya Sawera" (it is a buyer in sales, not a C2M client, so its row had no buttons) and "when I search, the bar doesn't show the Edit button". Now: Add as client on such a row (form filled with the name, VAN brand, its segment); search gives Edit client (opens Setup, Clients with the edit box open) and, for an O2S buyer with no client, Add as client.
 - c2m.js only (pullFix, GOTO cedit and cadd, finderItems, the row button, the p3cadd click). What's changed 2026-12-02l; Guide job "Add a client"; docs 06, 08, 12. Tests page-213 (6), page-214 (9). Full suite 1258 pass, 0 fail.
 - Next: Tahir pushes, then adds Naya Sawera Pesticides as a client (Dealer; region to pick), pulls O2S again; the line should go.
+- Pushed by Tahir as a4d2f7d (2 Dec 2026). Next: on live, Add as client for Naya Sawera Pesticides (Dealer, pick region), Pull O2S now, the line goes; search a client name and check Edit client opens its edit box.
+
+---
+
+## 2 Dec 2026 (night, last): D-215, 2 public price pages and View. MODULE: C2M. Not pushed.
+- Tahir: separate links for farmers and for distributors and dealers; no credit price public; farmer prices for Punjab and Sindh; built from the latest approved lists; view, download PDF and print in the price list's format; View on the Price lists tab. His choices: secret code on the trade link; prices in force today with no VAN/PL number; the old link goes to the farmer page.
+- Built: /c2m/prices -> /c2m/prices/farmers (Farmer Punjab, Farmer Sindh cash); /c2m/prices/trade/<32 hex> (Distributor, Dealer Sindh); JSON and PDFs for each (PL.pdf opt pub and inline; "Prices in force on" in place of Number); the older feed /api/public/c2m-prices now farmer only. Code in setting pub_trade_code, never in the settings sent, only CFO and COO get it (state pubTrade); Make a new link (POST /api/c2m/pubprices/newcode) stops the old one. c2m-prices.html rewritten (sheet in the PDF layout, tabs, View PDF, Download PDF, Print). Price lists: View beside Download PDF; Public price pages with both links, Copy link, Make a new link. Guide job "Share the public price pages"; What's changed 2026-12-02m; docs 03, 05, 06 (D-215), 08, 11, 12.
+- Tests: routes-215 (26), page-10d 53. Full suite: 1286 pass, 0 fail, but in the full run routes-198 and routes-199 ended with no result (timed out); each passed alone straight after (33, 30). Watch the next full run.
+- Seen in the browser (scratch server on c2m_test): farmer page, trade page, phone width.
+- Not confirmed: whether the company website reads /api/public/c2m-prices for distributor or dealer prices (it now gets farmer prices only).
+- Next: Tahir pushes; on live, open Price lists, copy both links, open each; replace the old link on the website and WhatsApp with /c2m/prices/farmers; send the trade link to distributors and dealers only.

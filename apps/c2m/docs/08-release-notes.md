@@ -1336,3 +1336,19 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-02d: packs not costed, what is missing and where (D-208b)
 - Approvals' Not costed line is red. See the packs marks each pack red and says what is missing and where to fix it; a material with no rate is named.
 - Open the pack opens the product on Cost by pack at that pack, marked red; every pack not costed is red there too.
+
+## 2026-12-02e: packs costed with no price, marked (D-208c)
+- In a client's price table a pack with no price is red, its New price box outlined "needed"; below cost red; not costed amber; a bar counts them.
+- Approvals opens the client's table at those packs when they are of 1 client; the list of several clients links each row to its table.
+
+## 2026-12-02f: materials missing data, marked (D-208d)
+- In the materials table a material missing a class, a nutrient %, its density, its nutrients or its rate is red, the missing piece named; the cell to fill outlined; a bar counts them.
+- Both Approvals lines about materials are red and open the list at the first.
+
+## 2026-12-02g: stuck recipes, marked (D-208e)
+- A recipe waiting at a step for more than 2 working days is red in Recipes and Products, saying how long and with whom, stuck first; the recipe shows a red line on top.
+- Approvals' stuck group has See them in Products.
+
+## 2026-12-02h: O2S names to settle, marked (D-208f)
+- In Setup, Products and variants a name with sales or open orders waiting is red, one with nothing waiting amber, red first; the Product box outlined until picked; a bar counts them.
+- Approvals' Names to settle line is red and opens the table at them.

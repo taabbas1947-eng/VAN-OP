@@ -42,7 +42,7 @@ setTimeout(async () => {
     E("ST.me = { ...__CFO, actions: ['see.products'] }; 0"); h = frag(E('vProduct(ST.products.find(p => p.id === 910))')); ok(!h.querySelector('.fix-red') && !h.querySelector('[data-fixbar]'), 'no cost, no red'); E('ST.me = __CFO; 0');
     // 6. Guide, What's changed, documentation
     ok(/the materials with no rate are named/.test(E('JSON.stringify(GUIDE_JOBS())')) && /Open the pack/.test(E('JSON.stringify(GUIDE_JOBS())')), 'Guide: Fix packs that are not costed');
-    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02d') || { items: [] }).items.length") === 2 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-02d', "What's changed: 2026-12-02d, newest");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02d') || { items: [] }).items.length") === 2 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-02d')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-02e')") - 1, "What's changed: 2026-12-02d, before 02e");
     const path = require('path'); ok(/D-208b/.test(fs.readFileSync(path.join(__dirname, '..', 'docs', '06-decisions.md'), 'utf8')), 'docs 06 records D-208b');
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-208b: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

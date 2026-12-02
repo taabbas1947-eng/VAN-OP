@@ -258,3 +258,15 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 
 ## 2 Dec 2026 (change list 2026-12-02d, D-208b)
 - Fix packs that are not costed: each pack is red and names what is missing and where (materials with no rate named); Open the pack opens Cost by pack at that pack, marked red; the red goes when the pack is costed.
+
+## 2 Dec 2026 (change list 2026-12-02e, D-208c)
+- New job "Price packs costed with no price" (CFO): the red Approvals line; Show the packs for 1 client; the red rows and the "needed" New price box; Show every row.
+
+## 2 Dec 2026 (change list 2026-12-02f, D-208d)
+- Add the rate of a new material: the Approvals line is red; Show the materials opens the list, each marked red with "No rate: press Change cost and type it", the rate cell "needed".
+
+## 2 Dec 2026 (change list 2026-12-02g, D-208e)
+- New job "Find a recipe that is stuck" (everyone who sees products): red in Recipes and Products, with how long and with whom; the red line on the recipe; See them in Products on Approvals.
+
+## 2 Dec 2026 (change list 2026-12-02h, D-208f)
+- New job "Settle an O2S name": the red Approvals line, Show the names, red (waiting) and amber (nothing yet) names, the outlined Product box, Keep as O2S spelling.

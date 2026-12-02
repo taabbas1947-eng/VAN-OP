@@ -1186,3 +1186,19 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - New check: page-208b (15): the red Approvals line, the panel rows and their words, the material with no rate named (not the one with a rate), Open the pack landing on the pack, the product's pack table, no red for a role without cost, Guide, What's changed, docs. page-208: 02c now comes before 02d.
 - Assumption: a recipe line whose grade is not in ST.rates at all counts as "no rate" (the engine cannot price it either). Not confirmed on live data.
 - Still open: the same marks on packs costed with no price, names to settle, materials, stuck recipes.
+
+## 2 Dec 2026: D-208c, packs costed with no price
+- New check: page-208c (19, with the order: rows to fix first): the red, amber and plain rows, the "needed" box and the outlined box below cost, the bar, the box clearing as a price is typed, the COO's words, the Approvals line opening the client's table at the packs (only those shown, the first flashed and its box focused), the list for several clients, Guide, What's changed, docs. page-208b: 02d now comes before 02e.
+- Still open: the same marks on names to settle, materials, stuck recipes.
+
+## 2 Dec 2026: D-208d, materials missing data
+- New check: page-208d (13): no class (Class box outlined), a nutrient % missing named, complete materials plain, the bar, no rate for the CFO (cell "needed"), the words each role reads, both Approvals lines red and opening at the first, the flash, Guide, What's changed, docs. page-208c: 02e now comes before 02f. Checked on the table before migration 014 (the same matTable draws after it).
+- Still open: the same marks on names to settle and stuck recipes.
+
+## 2 Dec 2026: D-208e, stuck recipes
+- New check: page-208e (19): the words, 1 working day not stuck, the Recipes row red and first, the bar, "with you" for the holder, the red line on the recipe, Products red and plain, the stuck job red, See them in Products (only the stuck, the first flashed), Guide, What's changed, docs. page-208d: 02f now comes before 02g. Fixed in passing: Show only these hid the header row of tables drawn without thead (Materials, Recipes, Products).
+- Still open: the same marks on names to settle.
+
+## 2 Dec 2026: D-208f, O2S names to settle; D-208 complete
+- New check: page-208f (12): red first and amber last, the words for sales and for open orders, the outlined Product box, the bar, the Approvals line red and counting only names something waits on, Show the names opening the table at the first, Guide, What's changed, docs. page-208e: 02g now comes before 02h.
+- D-208 is now on all 6 tables Approvals points to. Not yet seen on live data: XAMPP's MySQL was off all session, so every check was on the page with test data and a static copy in the browser. Check on the real app after starting XAMPP.

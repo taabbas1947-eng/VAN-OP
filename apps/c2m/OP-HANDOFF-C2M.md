@@ -1926,3 +1926,42 @@ Files changed since the last entry: this entry. Not pushed. Ready to push.
 - Tests: page checks 738 pass, 0 fail. Route checks not run (XAMPP's MySQL off). Seen as a static copy in the browser, not on live data.
 - Not pushed. Ready to push.
 - Next: the same marks on packs costed with no price, names to settle, materials, stuck recipes.
+
+
+## 2 Dec 2026 (6): D-208c, packs costed with no price marked (MODULE: C2M)
+- Tahir picked "Costed, no price" as the third table for the D-208 marks.
+- Client price table (Clients, White Label, the client): a pack with no price is red ("No price: type one in New price, then send it to the COO"), its New price box outlined "needed"; below cost red, its box outlined; not costed amber. The rows to fix now come first (before, a no-price pack could sit under many packs below target). A bar counts them.
+- Approvals: 1 pack still opens its proposal; packs of 1 client open that client's table at them (Show the packs); packs of several clients keep the list, each row red with a link to its client's table.
+- Files: apps/c2m/c2m.js, docs 03 (3.87), 06, 07, 08, 12, tests/page-208c.test.js (new, 19), tests/page-208b.test.js (changelog order). Page only.
+- Tests: page checks 757 pass, 0 fail. Route checks not run (XAMPP's MySQL off). Seen as a static copy in the browser with test data.
+- Not pushed. Ready to push (with D-208 and D-208b).
+- Next: the same marks on names to settle, materials, stuck recipes.
+
+
+## 2 Dec 2026 (7): D-208d, materials missing data marked (MODULE: C2M)
+- Tahir picked "Materials" as the fourth table for the D-208 marks.
+- Materials table (Inputs, Materials, and the panel "Materials to complete"): a material missing data is red, each missing piece named with who fills it: no class (Class box outlined), a nutrient % (which), density, nutrients not entered, no rate (rate cell "needed"; only for those who see rates). Out of use is never red. A bar counts them.
+- Approvals: the QC Head's "… need a class or nutrient %" and the CFO's "… wait for your rate" are red, button Show the materials, opening at the first.
+- Files: apps/c2m/c2m.js, c2m.css (select.need), docs 03 (3.88), 06, 07, 08, 12, tests/page-208d.test.js (new, 13), tests/page-208c.test.js (changelog order). Page only.
+- Tests: page checks 770 pass, 0 fail. Route checks not run (XAMPP's MySQL off). Seen as a static copy in the browser.
+- Not pushed. Ready to push.
+- Next: the same marks on names to settle and stuck recipes.
+
+
+## 2 Dec 2026 (8): D-208e, stuck recipes marked (MODULE: C2M)
+- Tahir picked "Stuck recipes" as the fifth table for the D-208 marks.
+- A recipe at a step for more than 2 working days is red in Recipes (Production Manager, QC Head, Plant Manager) and in Products (CFO, COO): "Stuck N working days with the QC Head: not sent on" ("with you" for the holder; what blocks it at the cost step). Stuck ones first; a bar counts them. The recipe page has a red line on top with the date.
+- Approvals (COO): the group "… recipes stuck with the …" has See them in Products (only the stuck shown, the first flashed).
+- Fixed in passing: Show only these hid the header row of tables drawn without thead (Materials, Recipes, Products). fixApply now jumps across every table of a key (Products has 1 table per client).
+- Files: apps/c2m/c2m.js, docs 03 (3.89), 06, 07, 08, 12, tests/page-208e.test.js (new, 19), tests/page-208d.test.js (changelog order). Page only.
+- Tests: page checks 789 pass, 0 fail. Route checks not run (XAMPP's MySQL off). Seen as a static copy in the browser.
+- Not pushed. Ready to push.
+- Next: the last table, names to settle.
+
+
+## 2 Dec 2026 (9): D-208f, O2S names to settle marked; D-208 on all 6 tables (MODULE: C2M)
+- Setup, Products and variants, O2S names to settle: red when O2S sales or open orders wait on the name (no cost until placed), amber when nothing waits; red first; the Product box outlined until picked; a bar counts them. Approvals' "Names to settle" is red and Show the names opens the table at the first (it opened a list before).
+- D-208 is now on every table an Approvals fault points to: master price table, packs not costed, costed with no price, materials, stuck recipes, O2S names. Rule for every new table or Approvals line: follow D-208 (docs/06-decisions.md; how in docs/03-system-logic.md 3.85).
+- Files: apps/c2m/c2m.js, docs 03 (3.90), 06, 07, 08, 12, tests/page-208f.test.js (new, 12), tests/page-208e.test.js (changelog order). Page only.
+- Tests: page checks 801 pass, 0 fail. Route checks not run all session (XAMPP's MySQL off). Every table seen only as a static copy with test data: check them on the real app once XAMPP runs.
+- Not pushed. Ready to push.

@@ -808,3 +808,20 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - gapHow(p, gap) turns each cost gap of the server (c2m-engine.js: no approved recipe, the recipe has no lines, a material has no rate, no packing bill, its packing bill is missing or has no items, no price for an item, no labour or FOH rate, pack size 0) into words with where to fix it. noRateMats(p) names the lines of the approved recipe (of the followed product when the product follows one) whose grade has no rate in ST.rates or is marked noRate; when none can be named the generic words stay.
 - notCostedList: table notc, every row fix-red. Its button carries data-fixpack; the openprod click sets fixGoto { key: 'pkt', rowId } before the product draws.
 - vProduct, Cost by pack: a pack with no cost is fix-red with packGaps under its size, only with see.cost; fixBar('pkt') above the table.
+
+## 3.87 Packs costed with no price, marked (D-208c, 2 Dec 2026)
+- wlClient: fx(r) = amber "Not costed yet" when r.c is null; red "No price" when r.pr is empty with no proposal waiting (r.wait) and no dated price (r.nx), the same test as noPrice0; red "Price below cost" when r.gp < 0 and nothing waits. The New price input of a red row takes class need; "needed" only for no price. fixBar('wlc') above the table. The rows are put in order red, amber, then the rest, each group in the order of before (vPrices2's sort), so a pack with no price is never buried under packs below target.
+- The Approvals job: when every pack of noPrice() is of 1 client and there are 2 or more, go() opens Clients, White Label, that client, and fixJump('wlc', first pack). toChangeTable marks rows with "no price" fix-red, with a link (data-np-cl, data-np-pk) that closes the panel and does the same for its client.
+
+## 3.88 Materials missing data, marked (D-208d, 2 Dec 2026)
+- matTable: mfx(m) gives the reasons from matState (p-amber: to classify, to enter: fields, density needed, to enter) and, with seeR, the rate (noRate: added with no rate, or its rate is empty). isOutOf('grade') gives none. Rows fix-red with data-fixrow = gradeId; the Class select takes class need; the rate cell cneed and "needed". fixBar('mats').
+- The jobs: the QC Head's opens the panel mats with matFilter 'todo' and fixGoto to the first red row; the CFO's opens Inputs, Materials, filter norate, fixGoto to the first rate waiting.
+
+## 3.89 Stuck recipes, marked (D-208e, 2 Dec 2026)
+- recStuck(v): null unless v is at a step (STEP_ROLE) and its last step is older than 2 working days (isStuck); else { n, who, mine, since, txt }, txt adding costBlock(v) at the cost step. pStuck(p): the first stuck version of a product that does not follow another.
+- vRecipes sorts stuck and yours (0), stuck (1), yours (2), the rest (3). vProducts marks a product row fix-red with pStuck; fixBar('prods') counts the shown list. The group button data-stuckgo sets Products, prodF 'progress', FIXONLY.prods and fixGoto.
+- fixApply: with fixGoto, the row is looked for across every table with the key; a row holding th is never hidden (tables drawn without thead: Recipes, Products, Materials).
+
+## 3.90 O2S names to settle, marked (D-208f, 2 Dec 2026)
+- vNames: pnW(u) = u.rs > 0 or u.openKg > 0 (the same test as the Approvals job's Nw); red when true, amber otherwise; R.o2s sorted waiting first, then by sales, then by open kg. data-fixrow = u.key (pnKey(name) + '#' + size). The Product select takes class need while nothing is picked or guessed.
+- The job's go(): closePanel, goPlace('setup'), nsu 'names', fixJump('pnset', the first waiting key).

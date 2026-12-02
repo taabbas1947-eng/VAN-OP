@@ -721,7 +721,7 @@ tr.fix-red>td{background:var(--overbg)}tr.fix-red>td:first-child,.wt tr.fix-red>
 tr.fix-amber>td{background:var(--latebg)}tr.fix-amber>td:first-child,.wt tr.fix-amber>td:first-child{box-shadow:inset 4px 0 0 var(--late)}
 .fixwhy{display:block;margin-top:3px;font-size:12px;line-height:1.35;font-weight:600;color:var(--over);white-space:normal}.fixwhy.amber{color:var(--late)}
 .fixwhy::before{content:"! ";font-weight:800}
-input.need,main input.need{border:2px solid var(--over)!important;background:#fff!important}input.need::placeholder{color:var(--over);opacity:1;font-weight:600}
+select.need,main select.need,input.need,main input.need{border:2px solid var(--over)!important;background:#fff!important}input.need::placeholder{color:var(--over);opacity:1;font-weight:600}
 td.cneed>.num{color:var(--over);font-weight:700}
 .fixbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:10px 14px;border:1px solid var(--over);border-left:5px solid var(--over);border-radius:8px;background:var(--overbg);color:var(--ink)}
 .fixbar.amber{border-color:var(--late);background:var(--latebg)}.fixbar .fxt{flex:1 1 320px}.fixbar .fxt b{color:var(--over)}.fixbar.amber .fxt b{color:var(--late)}

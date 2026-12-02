@@ -2008,3 +2008,37 @@ Start the next chat by reading this entry. It replaces the RESUME HERE of 2 Dec 
 - A visual check without the live server: render the screen's function in jsdom with the test's data, write it with c2m.css into the scratchpad, serve it with python -m http.server on 127.0.0.1 and open it in the browser pane; stop the server after.
 
 Files changed since the push: this handoff file only. Not pushed.
+
+---
+
+## 2 Dec 2026 (afternoon): D-209, Price lists redrawn; only the CFO or the COO issues a list. MODULE: C2M. Not pushed.
+
+Tahir's ruling (2 Dec 2026, "Yes, CFO or COO only"): only pricedoc.all (CFO, COO) issues a price list, its first PDF included. Reverses the first-issue part of D-172; a KAM still downloads the latest issued PDF of a granted list.
+
+What changed
+- c2m-routes.js: POST /api/c2m/pricedocs answers a viewer 403 "This list has not been issued yet. Ask the CFO or the COO to issue it..." for a list never issued (after the existing 409s).
+- c2m.js: the KAM's Price lists line for a list never issued has no Download button, only that sentence. vPriceLists redrawn: answer line leads with what needs you; 3 tiles; table Needs you (older than today's prices, or ended) then table Current; columns List, Dates, Prices in the PDF, Sees it, buttons (Issue a new PDF first and filled when it needs you); the MRP list says Not checked; Never issued folds into 1 details line. Guide jobs "Download a price list" and "Ask for a list you cannot see", What's changed 2026-12-02i.
+- c2m.css: table.plt (stacks into rows on phones), .pltiles, details.plnev.
+- Docs: 03 (Lists, 2 Dec line), 06 (D-209), 07, 08 (02i), 11 (2 Dec entry), 12.
+- Tests: page-10d 42 to 50, page-10a 1 changed, routes-10a +1 (viewer 403, no number made), page-208f newest check now "02h before 02i". Page checks: 809 pass, 0 fail (baseline 801; +8 = the new checks).
+
+Not run: the route checks. XAMPP's MySQL will not start: its system table mysql.db is marked as crashed ("Index for table 'db' is corrupt"). Tahir to repair (XAMPP, or mysqlcheck --repair on mysql.db), then run the route checks (README) before pushing; routes-10a holds the new server check.
+Seen: the page as a static copy in the browser pane, desktop and phone (method in F of the entry above).
+
+Open, for Tahir
+- Not confirmed: should the MRP printing list be compared with today's prices like the others? Today docsState leaves it out; the page now says Not checked.
+- Older, unchanged: 10d m9 (a renamed white label client shows as never issued). The 9 white label lists marked "monthly" have never been issued.
+
+Next: repair local MySQL, run the route checks, then ready to push (not pushed). After the push, check live as Tahir that Price lists shows Distributor and dealer under Needs you with Issue a new PDF first, and as a KAM that a list never issued says ask the CFO or the COO.
+
+### Addendum, same session: D-210, the MRP printing list is checked (Tahir, 2 Dec 2026: "Yes, check MRP"). Not pushed.
+- Closes the MRP question in the entry above. c2m-routes.js docsState no longer leaves the MRP list out; a new printed MRP after the PDF marks it behind. c2m.js: Price lists shows it like the others (Not checked removed); the CFO's Approvals job "Issue a new PDF" adds "packs are printed with the old MRP" when the MRP list is among them; What's changed 02i item corrected (not pushed yet).
+- Docs: 06 (D-210), 03, 08, 12. Tests: routes-198 +3 (not run: MySQL down, see above), page-10d 51, page-198 31. Page checks: 812 pass, 0 fail (809 + 3 new).
+- Still to do before the push: repair local MySQL (mysql.db marked crashed), run the route checks (routes-10a and routes-198 hold the new server checks), then ready to push (not pushed).
+
+### Addendum 2, same session: local MySQL repaired; full suite clean. Not pushed.
+- XAMPP's MySQL had not started since 24 Nov 2026 (mysql.db index corrupt, first seen 15 Oct; aria_chk could not repair it). Tahir copied XAMPP's clean mysql.db from C:\xampp\mysql\backup\mysql\ (the damaged files kept in C:\xampp\mysql\backup-mysql-db-2026-12-02). MySQL now starts. c2m_test created.
+- Still to do by Tahir: the clean table lost the grant of user vanplatform (host %) on van_platform, so the local app cannot open its database until: GRANT ALL PRIVILEGES ON van_platform.* TO 'vanplatform'@'%'; FLUSH PRIVILEGES;
+- Full C2M suite: 1233 pass, 0 fail (812 page + 421 route; routes-10a 22, routes-198 33 hold the D-209 and D-210 checks). Note: the very first run on a just-created c2m_test crashed most route files; the second run was clean.
+- Ready to push (not pushed).
+- Done (same day): Tahir ran the grant; vanplatform@% has ALL PRIVILEGES on van_platform again (checked: SHOW GRANTS; van_platform has 36 tables).

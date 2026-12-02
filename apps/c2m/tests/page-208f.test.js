@@ -33,7 +33,7 @@ setTimeout(async () => {
     E('FIXONLY.pnset = false; 0');
     // 3. Guide, What's changed, docs
     ok(/Settle an O2S name/.test(E('JSON.stringify(GUIDE_JOBS())')), 'Guide');
-    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02h') || { items: [] }).items.length") === 2 && E('CHANGELOG[CHANGELOG.length - 1].ver') === '2026-12-02h', "What's changed: 2026-12-02h, newest");
+    ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02h') || { items: [] }).items.length") === 2 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-02h')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-02i')") - 1, "What's changed: 2026-12-02h, before 02i");
     const path = require('path'); ok(/D-208f/.test(fs.readFileSync(path.join(__dirname, '..', 'docs', '06-decisions.md'), 'utf8')), 'docs 06 records D-208f');
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-208f: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

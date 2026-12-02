@@ -3736,7 +3736,8 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [ex] = await q('SELECT id, valid_till, fields_json FROM c2m_price_doc WHERE audience=? ORDER BY id DESC', [aud]);
       const last = ex.find(x => aud !== 'wl' || (() => { try { return (JSON.parse(x.fields_json).client || null) === (b.client || null); } catch (_) { return false; } })());
       if (last && last.valid_till && String(last.valid_till).slice(0, 10) < today()) throw Object.assign(new Error(`This list ended on ${dWords(last.valid_till)}. Ask the CFO for the current list.`), { status: 409 });
-      if (last) throw Object.assign(new Error('This list is already issued. Press Refresh and download it.'), { status: 409 }); }
+      if (last) throw Object.assign(new Error('This list is already issued. Press Refresh and download it.'), { status: 409 });
+      throw Object.assign(new Error('This list has not been issued yet. Ask the CFO or the COO to issue it; you can download it here once it is issued.'), { status: 403 }); } // D-209 (Tahir, 2 Dec 2026): only the CFO or the COO (pricedoc.all) issues a list, its first PDF included; reverses D-172's first-issue rule
     if (!viewer && b.eff && !isDate(b.eff)) throw bad('From must be a date.');
     if (!viewer && b.till && (!isDate(b.till) || (b.eff && b.till < b.eff))) throw bad('Till must be a date after the From date.');
     const opts = viewer ? { client: b.client } : { client: b.client, eff: b.eff, till: b.till, note: b.note };
@@ -3760,7 +3761,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const seen = new Set(), pick = [];
     for (const d of heads) { let client = d.audience === 'wl' ? clientOf(d) : null;
       if (client === undefined) { const [[f]] = await q('SELECT fields_json FROM c2m_price_doc WHERE id=?', [d.id]); try { client = JSON.parse(f.fields_json).client || null; } catch (_) { client = null; } } // a head too long to hold the client: read it whole
-      const k = d.audience + '|' + (client || ''); if (seen.has(k)) continue; seen.add(k); if (d.audience !== 'mrp') pick.push({ d, client }); }
+      const k = d.audience + '|' + (client || ''); if (seen.has(k)) continue; seen.add(k); pick.push({ d, client }); } // D-210 (Tahir, 2 Dec 2026): the MRP printing list is checked too; it goes to the packing printer
     const T = today(); const open = pick.filter(x => !(x.d.valid_till && String(x.d.valid_till).slice(0, 10) < T));
     const snaps = new Map(); if (open.length) { const [S] = await q(`SELECT id, fields_json FROM c2m_price_doc WHERE id IN (${qs(open.map(x => x.d.id))})`, open.map(x => x.d.id)); S.forEach(r => { try { snaps.set(Number(r.id), JSON.parse(r.fields_json).snapshot || null); } catch (_) {} }); }
     let ctx = null; const out = [];

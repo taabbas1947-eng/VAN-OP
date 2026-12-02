@@ -1352,3 +1352,8 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-02h: O2S names to settle, marked (D-208f)
 - In Setup, Products and variants a name with sales or open orders waiting is red, one with nothing waiting amber, red first; the Product box outlined until picked; a bar counts them.
 - Approvals' Names to settle line is red and opens the table at them.
+
+## 2026-12-02i: Price lists, what needs you first; only the CFO or the COO issues a list (D-209)
+- Price lists, Lists: Needs you (older than today's prices, or ended) first, then Current; each row has its dates and the prices in the PDF as 2 columns, how many people see it, and 1 main button. The MRP printing list says Not checked. Never issued folds into 1 line.
+- Only the CFO or the COO issues a list, its first PDF included; a KAM is told to ask them.
+- The MRP printing list is checked too: a new printed MRP marks it older than today; Approvals says packs would be printed with the old MRP (D-210).

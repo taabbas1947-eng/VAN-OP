@@ -37,7 +37,7 @@ setTimeout(() => {
     ok(/data-plget="7"/.test(L) && !/data-mkpdf/.test(L) && /VAN\/PL\/2026\/001/.test(L), 'viewer downloads the issued list: ' + L.slice(0, 300));
     E("VPLX[0].till = '2026-10-20'; ST.today = '2026-11-24'"); L = E('vLists()'); ok(!/data-plget/.test(L) && !/data-mkpdf/.test(L) && /ended on/.test(L), 'ended list: no download, ask the CFO');
     E("VPLX[0].till = null"); L = E('vLists()'); ok(/data-plget="7"/.test(L), 'open-ended list downloads');
-    E('VPLX = []'); try { L = E('vLists()'); } catch (e) { L = 'ERR ' + e.message; } ok(/data-mkpdf/.test(L) && /not been issued yet/.test(L), 'never issued: makes the first ' + L.slice(0, 200));
+    E('VPLX = []'); try { L = E('vLists()'); } catch (e) { L = 'ERR ' + e.message; } ok(!/data-mkpdf/.test(L) && /not been issued yet\. Ask the CFO or the COO/.test(L), 'D-209: never issued: no make button, ask the CFO or the COO ' + L.slice(0, 200));
     // 10a-4: a grant tick that was not saved goes back (code check)
     ok(/if \(!r\) t\.checked = !t\.checked;/.test(html), 'grant revert present');
     // review m4: a failed read never offers to make a new number

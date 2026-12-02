@@ -349,3 +349,5 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 - 1 Dec 2026 (D-200): the monthly review (POST /reviews) needs list.revise for a VAN list and price.propose for a client; a client package needs price.propose to send and price.approve to approve or send back.
 
 - 1 Dec 2026 (D-202): POST /lists/revise-all needs list.revise; POST /lists/bundle/:id/approve and /sendback need list.approve; the review kind lists needs list.revise.
+
+- 2 Dec 2026 (D-209, Tahir): only pricedoc.all (the CFO and the COO) issues a price list, its first PDF included. A Price list viewer (pricedoc.granted) no longer issues the first document of a list never issued (reverses that part of the 20 Nov 2026 entry above); POST /api/c2m/pricedocs answers him 403. He still downloads the latest issued document of a granted list.

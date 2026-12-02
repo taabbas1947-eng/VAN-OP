@@ -88,6 +88,13 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
     const s = await state('zara'); ok((s.settingRequests || []).some(r => r.id === sq.insertId), 'A1: an open setting request is sent though 25 came after it'); }
   else ok(false, 'A1: setting request insert failed: ' + (sq.e && sq.e.message));
 
+  // D-210 (Tahir, 2 Dec 2026): the MRP printing list is checked against today's printed MRP
+  R = await post('tahir', '/api/c2m/pricedocs', { audience: 'mrp' }); ok(R.s === 200, 'D-210: the MRP list is issued: ' + JSON.stringify(R.j)); const mrpDoc = R.j && R.j.id;
+  { const r = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const m = ((r.j || {}).docs || []).find(x => x.id === mrpDoc); ok(m && m.behind === false, 'D-210: an MRP list issued now matches today: ' + JSON.stringify(m)); }
+  { const [[fr]] = await pdq("SELECT id, data_json FROM c2m_list_price WHERE list_name='farmer' AND product='Humi Grow 8 KG'"); const d = JSON.parse(fr.data_json); d.pmrp = 3300; await pdqT('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), fr.id]); }
+  { const r = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const m = ((r.j || {}).docs || []).find(x => x.id === mrpDoc); ok(m && m.behind === true, 'D-210: a new printed MRP makes the MRP list older than today: ' + JSON.stringify(m)); }
+  { const r = await call('ali', 'GET', '/api/c2m/pricedocs/latest-mine'); ok(!((r.j || {}).docs || []).some(x => x.audience === 'mrp'), 'D-210: a KAM still never sees the MRP list'); }
+
   srv.close(); await pool.end();
   console.log(`routes-198: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

@@ -18,17 +18,29 @@ setTimeout(() => {
     ok(/16 lists\. Only 1 has ever been issued, and it ended on 20 Oct 2026\./.test(t), 'answer line: ' + (t.match(/Price lists(.{0,100})/) || [])[1]);
     ok(d.querySelector('.phr [data-plmake]') && /Make a list/.test(d.querySelector('.phr').textContent), 'Make a list beside Help');
     const tabs = [...d.querySelectorAll('[data-pltab]')]; ok(tabs.length === 2 && tabs[0].getAttribute('aria-selected') === 'true' && /Who can see them\s*4 people/.test(tabs[1].textContent), 'tabs: ' + tabs.map(x => x.textContent).join('|'));
-    const cards = [...d.querySelectorAll('.pli')]; ok(cards.length === 1 && cards[0].classList.contains('s-end'), 'issued card ended');
-    ok(/Ended 20 Oct 2026, not replaced/.test(cards[0].textContent) && cards[0].querySelector('[data-plget="1"]') && cards[0].querySelector('[data-plnew="dist"]') && /Issue a new PDF/.test(cards[0].textContent) && /VAN\/PL\/2026\/001/.test(cards[0].textContent), 'issued card: ' + cards[0].textContent.replace(/\s+/g, ' '));
+    const cards = [...d.querySelectorAll('table.plt tbody tr')]; ok(cards.length === 1 && cards[0].classList.contains('s-end'), 'D-209: the ended list is a row under Needs you');
+    ok(/Ended 20 Oct 2026, not replaced/.test(cards[0].textContent) && cards[0].querySelector('[data-plget="1"]') && cards[0].querySelector('[data-plnew="dist"]') && /Issue a new PDF/.test(cards[0].textContent) && /VAN\/PL\/2026\/001/.test(cards[0].textContent), 'issued row: ' + cards[0].textContent.replace(/\s+/g, ' '));
+    ok(cards[0].querySelector('.plact .btn:not(.ghost)[data-plnew]') && cards[0].querySelector('.plact .btn').hasAttribute('data-plnew'), 'D-209: Issue a new PDF is the main button, first, on a list that needs you');
+    ok(/Not given out/.test(cards[0].textContent) && /^2$/.test(cards[0].querySelector('td[data-l="Sees it"]').textContent), 'D-209: an ended list prints no price state; Sees it counts ali and saad');
     const ni = [...d.querySelectorAll('table.plni tr')]; ok(ni.length === 15 && ni.every(r => r.querySelector('[data-plnew]') && /Make the first one/.test(r.textContent)), 'never issued 15 rows');
     ok(ni.filter(r => r.querySelector('[data-plclient]')).length === 9 && ni.filter(r => /VAN brand/.test(r.textContent)).length === 6, 'never issued kinds');
-    ok(/Never issued\s*15/.test(t) && /Issued\s*1/.test(t), 'section counts');
+    ok(/Never issued\s*15/.test(t) && /Needs you\s*1/.test(t) && [...d.querySelectorAll('h2.plh')].length === 1, 'section counts: no Current heading with nothing under it');
+    ok(d.querySelector('details.plnev') && !d.querySelector('details.plnev').open && /6 VAN brand, 9 white label\. Only the CFO or the COO issues a list/.test(d.querySelector('details.plnev summary').textContent), 'D-209: never issued folds into 1 line');
+    ok([...d.querySelectorAll('.pltiles .tile .v')].map(v => v.textContent).join(',') === '1,0,15', 'D-209: tiles Needs you, Current, Never issued');
     ok(d.querySelector('.plpub a[href="/c2m/prices"]') && /Public price page/.test(d.querySelector('.plpub').textContent), 'public page 1 line');
     ok(!/Download latest PDF|Make a new one|Who can see the lists/.test(d.innerHTML), 'old wording gone');
     // more issued: in force and later
     E('PLX = [{ id: 1, ref: "VAN/PL/2026/001", audience: "dist", client: null, effective: "2026-10-11", till: "2026-10-20" }, { id: 2, ref: "VAN/PL/2026/002", audience: "dealer", client: null, effective: "2026-11-01", till: "2026-12-31" }, { id: 3, ref: "VAN/PL/2026/003", audience: "wl", client: "BKK", effective: "2026-11-24", till: null }]');
-    d = V(); ok(/16 lists\. 3 issued \(1 ended and not replaced\), 13 never issued\./.test(d.textContent), 'answer with 3: ' + (d.textContent.match(/16 lists[^?]*/) || [])[0]);
-    const c2 = [...d.querySelectorAll('.pli')].map(c => c.className.split(' ')[1] + ':' + c.querySelector('.pill').textContent); ok(c2.join('|') === 's-end:Ended 20 Oct 2026, not replaced|s-on:In force till 31 Dec 2026|s-later:Starts 24 Nov 2026', 'states: ' + c2.join('|'));
+    d = V(); ok(/16 lists\. 1 needs you \(1 ended and not replaced\), 2 current, 13 never issued\./.test(d.textContent), 'answer with 3: ' + (d.textContent.match(/16 lists[^?]*/) || [])[0]);
+    const c2 = [...d.querySelectorAll('table.plt tbody tr')].map(c => c.className + ':' + c.querySelector('.pill').textContent); ok(c2.join('|') === 's-end:Ended 20 Oct 2026, not replaced|s-on:In force|s-later:Starts 24 Nov 2026', 'states: ' + c2.join('|'));
+    E('PLX[1].behind = true'); d = V(); const old = d.querySelector('tr.s-old');
+    ok(old && /In force/.test(old.textContent) && /Older than today's prices/.test(old.textContent) && /1 Nov 2026 to 31 Dec 2026/.test(old.textContent) && old.querySelector('.plact .btn').hasAttribute('data-plnew'), 'D-209: in force with old prices says both, Issue a new PDF first: ' + (old && old.textContent));
+    ok(/16 lists\. 2 need you \(1 older than today's prices, 1 ended and not replaced\), 1 current, 13 never issued\./.test(d.textContent), 'D-209: answer line leads with what needs you');
+    const bk = [...d.querySelectorAll('table.plt tbody tr')].find(r => /BKK/.test(r.textContent)); ok(bk && /Same as today/.test(bk.textContent) && bk.querySelector('.plact .btn').hasAttribute('data-plget') && bk.querySelector('td[data-l="Sees it"]').textContent === '1', 'D-209: a current list downloads first; BKK seen by 1');
+    E('PLX.push({ id: 4, ref: "VAN/PL/2026/004", audience: "mrp", client: null, effective: "2026-11-01", till: null })'); d = V(); const mr = [...d.querySelectorAll('table.plt tbody tr')].find(r => /VAN\/PL\/2026\/004/.test(r.textContent));
+    ok(mr && /Same as today/.test(mr.textContent) && !/Not checked/.test(mr.textContent) && /CFO, COO/.test(mr.textContent), 'D-210: the MRP list is checked like the others, seen by the CFO and COO');
+    E('PLX[PLX.length - 1].behind = true'); d = V(); const mr2 = [...d.querySelectorAll('table.plt tbody tr.s-old')].find(r => /VAN\/PL\/2026\/004/.test(r.textContent)); ok(mr2 && /Older than today's prices/.test(mr2.textContent), 'D-210: an MRP list behind today is under Needs you');
+    E('PLX.pop(); delete PLX[1].behind');
     E('PLX = []'); d = V(); ok(/16 lists\. None has been issued yet\./.test(d.textContent), 'none issued');
     E("PLX = 'loading'"); d = V(); ok(/Looking for the issued lists/.test(d.textContent) && !d.querySelector('.plni'), 'loading');
     E('PLX = [{ id: 1, ref: "VAN/PL/2026/001", audience: "dist", client: null, effective: "2026-10-11", till: "2026-10-20" }]');
@@ -58,11 +70,11 @@ setTimeout(() => {
     E('plTab = "lists"'); d = V(); ok(!d.querySelector('[data-plmake]') && !d.querySelector('[data-plnew]') && d.querySelector('[data-plget]'), 'no make without pricedoc.all');
     E("ST.me.actions.push('grants.give', 'pricedoc.all')");
     // clicks in the page
-    E('renderPage()'); ok(doc.querySelector('main .pli'), 'page renders Lists');
+    E('renderPage()'); ok(doc.querySelector('main table.plt'), 'page renders Lists');
     doc.querySelector('main [data-pltab="acc"]').click(); ok(doc.querySelector('main table.placc'), 'tab click shows the table');
     doc.querySelector('main [data-kam-open="ali"]').click(); ok(doc.querySelectorAll('main [data-kam-client]').length === 9 && E('KM.sel') === 'ali', 'Change click opens Ali');
     doc.querySelector('main [data-kam-open="ali"]').click(); ok(!doc.querySelector('main [data-kam-client]'), 'second click closes');
-    doc.querySelector('main [data-pltab="lists"]').click(); ok(doc.querySelector('main .pli') && E('plTab') === 'lists', 'back to Lists');
+    doc.querySelector('main [data-pltab="lists"]').click(); ok(doc.querySelector('main table.plt') && E('plTab') === 'lists', 'back to Lists');
     // a named person with another role, and a person in the ruling counted only when not in C2M at all
     E("ST.people.push({ username: 'bk', name: 'Bilal  khan', role: 'qc', roleLabel: 'QC Head', grantee: false })"); E('plTab = "acc"'); d = V(); const wb2 = d.querySelector('.plnote').textContent.replace(/\s+/g, ' ');
     ok(/holding another C2M role: Bilal khan \(QC Head\)/.test(wb2) && /6 more people named that day/.test(wb2) && !/Bilal Khan,/.test(wb2), 'other role: ' + wb2); E('ST.people.pop(); plTab = "lists"; renderPage()');

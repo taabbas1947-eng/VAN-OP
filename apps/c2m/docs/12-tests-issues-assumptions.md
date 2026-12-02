@@ -1202,3 +1202,9 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 2 Dec 2026: D-208f, O2S names to settle; D-208 complete
 - New check: page-208f (12): red first and amber last, the words for sales and for open orders, the outlined Product box, the bar, the Approvals line red and counting only names something waits on, Show the names opening the table at the first, Guide, What's changed, docs. page-208e: 02g now comes before 02h.
 - D-208 is now on all 6 tables Approvals points to. Not yet seen on live data: XAMPP's MySQL was off all session, so every check was on the page with test data and a static copy in the browser. Check on the real app after starting XAMPP.
+
+## 2 Dec 2026: D-209, Price lists redrawn; only the CFO or the COO issues a list
+- page-10d: 42 to 50 checks (rows instead of cards, Needs you first, Issue a new PDF the main button there, an in-force list with old prices says both, Sees it counts, the MRP list Not checked, never issued folded, tiles, answer line). page-10a: the viewer's never-issued line has no make button. routes-10a: +1, a viewer's POST for a granted list never issued is 403 and makes no number. page-208f: its newest-entry check now says 02h comes before 02i.
+- Open (Not confirmed, question for Tahir): the MRP printing list is not compared with today's prices; the page says Not checked.
+- Open, older (10d m9): a renamed white label client still shows as never issued.
+- D-210 (same day, Tahir "Yes, check MRP"): the MRP question above is closed. routes-198 +3 (an MRP list issued now matches; a new printed MRP makes it behind; a KAM never sees it). page-10d 50 to 51 (the MRP row says Same as today, and Older than today's prices under Needs you when behind).

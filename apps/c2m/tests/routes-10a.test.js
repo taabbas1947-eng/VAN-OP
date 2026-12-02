@@ -43,6 +43,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const p1b = await call('ali', 'GET', `/api/c2m/pricedocs/${d1.id}/pdf`); ok(p1b.s === 409 && /newer list/.test(p1b.j.error), 'an older list refused once a newer one is issued: ' + p1b.s);
   const p2 = await call('ali', 'GET', `/api/c2m/pricedocs/${d2.id}/pdf`); ok(p2.s === 403, 'ali cannot download dealer doc: ' + p2.s);
   const [[cnt]] = await pdqT('SELECT COUNT(*) n FROM c2m_price_doc'); ok(Number(cnt.n) === 3, 'no new document number made by downloads');
+  // D-209 (Tahir, 2 Dec 2026): a viewer cannot issue the first PDF of a granted list that was never issued
+  await pdqT("INSERT INTO c2m_list_grant (username, grant_kind, grant_value, granted_by, granted_at) VALUES ('ali','list','farmer_sn','tahir',NOW())");
+  const mk3 = await call('ali', 'POST', '/api/c2m/pricedocs', { audience: 'farmer_sn' }); const [[cnt3]] = await pdqT('SELECT COUNT(*) n FROM c2m_price_doc');
+  ok(mk3.s === 403 && /not been issued yet\. Ask the CFO or the COO/.test((mk3.j || {}).error || '') && Number(cnt3.n) === 3, 'D-209: a viewer cannot issue a first PDF: ' + mk3.s + JSON.stringify(mk3.j));
   // costNoticeTail: the logic, extracted from the file and run with stubs
   const src = require('fs').readFileSync(ROUTES, 'utf8'); const m = src.match(/function costNoticeTail\(re, info\) \{[\s\S]*?\r?\n  \}\r?\n/); ok(!!m, 'costNoticeTail found');
   const mk = (on) => new Function('glOn', 'dryStore', 'GL', 'dWords', 'addDay', m[0] + '; return costNoticeTail;')(() => on, { getStore: () => null }, { until: '2026-11-30' }, d => d, (d, n) => '2026-12-01');

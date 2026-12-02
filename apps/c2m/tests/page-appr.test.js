@@ -24,7 +24,12 @@ setTimeout(() => {
     E("jtab = 'appr'"); draw();
     const m = main();
     const tiles = [...m.querySelectorAll('.akpi .ak')]; ok(tiles.length === 4, '4 figures on top: ' + tiles.length);
-    ok(tiles.map(t => t.querySelector('.l').textContent).join('|') === 'White label GP, FY to date|Sales, FY to date|Gross profit, FY to date|Stuck with others', 'the 4 figures of the picture: ' + tiles.map(t => t.querySelector('.l').textContent).join('|'));
+    ok(tiles.map(t => t.querySelector('.l').textContent).join('|') === 'White label GP, FY to date|White label sales, FY to date|White label gross profit, FY to date|Stuck with others', 'D-212: the 4 figures say white label: ' + tiles.map(t => t.querySelector('.l').textContent).join('|'));
+    { const fy = E("JSON.stringify((ST.sales || []).filter(r => r.date >= fyStart() && r.date <= ST.today).map(r => [r.kg * r.price, nmCost(r) == null]))"); const F = JSON.parse(fy); const all = F.reduce((a, x) => a + x[0], 0), unc = F.filter(x => x[1]).reduce((a, x) => a + x[0], 0);
+      const sub = tiles[1].querySelector('.s').textContent; ok(sub.includes('all channels ' + E('rsM2(' + all + ')')) && (unc > 0 ? sub.includes(E('rsM2(' + unc + ')') + ' not costed yet') : !/not costed/.test(sub)), 'D-212: the sales figure says the all-channels total and what is not costed: ' + sub); }
+    { E("window.__S0 = ST.sales; ST.sales = (ST.sales || []).concat([{ date: ST.today, grp: 'VAN brand', cat: 'farm', brand: 'Uncosted X', pack: 1, packId: null, kg: 1000, price: 2500, cost: null, costBands: null }]); nmRows.reset && nmRows.reset()"); draw();
+      const t1 = [...main().querySelectorAll('.akpi .ak')][1].querySelector('.s').textContent; E('ST.sales = window.__S0; nmRows.reset && nmRows.reset()'); draw();
+      ok(/of which Rs [\d.,M]+ not costed yet/.test(t1) && /Rs 2,500,000|Rs 2\.50M/.test(t1), 'D-212: a VAN brand truck with no cost is in all channels and named as not costed: ' + t1); }
     ok(/^2 recipes$/.test(tiles[3].querySelector('.v').textContent) && /oldest \d+ working days/.test(tiles[3].querySelector('.s').textContent), 'stuck with others says how many and the oldest: ' + tiles[3].textContent);
     ok(/%/.test(tiles[0].querySelector('.v').textContent) && /target/.test(tiles[0].querySelector('.s').textContent), 'GP with its target: ' + tiles[0].textContent);
     const apg = m.querySelector('.apg'); const kids = [...apg.children].map(c => c.className.split(' ')[0]); ok(kids.join() === 'akpi,nextmove,appr2', 'figures, then the next move, then the 2 columns: ' + kids.join());

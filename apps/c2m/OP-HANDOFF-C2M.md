@@ -2053,3 +2053,11 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Next: Tahir pushes; types the VL Potash MRP in the app.
 - Tahir checked (same evening): VL Potash 3 L Special's Printed MRP cell is empty, so it is missing data, not a fault. He types it in the app; nothing to build.
 - Same evening: the send was refused (D-207: no MRP alone on the farmer lists; message named VL-Potash 1 L). Tahir: VL-Potash is sold to farmers, so he types its 3 farmer prices with the MRP. Nothing built. Small gap noted, not built: the table outlines the Printed MRP cell "needed" for a pack with no farmer row but not its 3 farmer price cells, which the send also needs.
+- Pushed by Tahir as 808182a (2 Dec 2026). Next: on live, check the Distributor and dealer PDF ends with the MRP column (no Payment terms); Tahir types VL-Potash farmer prices and MRP.
+
+---
+
+## 2 Dec 2026 (night): D-212, Approvals sales figure says white label. MODULE: C2M. Not pushed.
+- Tahir: O2S "This year we have sold PKR 35.83 Cr", C2M "297 million". Cause: Approvals' "Sales, FY to date" was white label trucks with an approved cost only (homeVerdict grp wl; nmRows drops uncosted), and as fresh as the last Pull. Tahir confirmed he read it as all of VAN's sales. Both apps: FY from 1 July, net of FED, FOC at 0; on the local O2S copy (to 10 Sep) both truck rules give 129.1 M.
+- Changed (c2m.js): tiles "White label sales, FY to date" and "White label gross profit, FY to date"; under the sales figure "all channels Rs X, of which Rs Y not costed yet"; the white label box (narrow layout) says it in a line with "As of the last pull from O2S". What's changed 2026-12-02k. Docs 06 (D-212), 08, 12. Test page-appr 24 (+2). Full suite 1243 pass, 0 fail.
+- Next: Tahir pushes; on live, compares "all channels" with O2S's 35.83 Cr (press Pull now first). A remaining gap would be a customer not matched in C2M (Setup, sync issues), to look at then.

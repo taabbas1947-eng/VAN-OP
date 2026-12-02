@@ -1211,3 +1211,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 
 ## 2 Dec 2026: D-211, Payment terms column removed
 - New check: page-211 (8): no list in c2m-pricelist.js or c2m.js has a terms field; the distributor list ends with the MRP; an older document that picked terms prints without it. Against the code before: 4 of 8 fail.
+
+## 2 Dec 2026: D-212, Approvals sales figure
+- page-appr: the tile names (changed) and 2 new checks: the all-channels total and the part not costed, from ST.sales; a VAN brand truck with no cost is counted in all channels and named as not costed.
+- Open, Not confirmed: whether C2M's all-channels figure matches O2S's 35.83 Cr on live (question for Tahir after the push).

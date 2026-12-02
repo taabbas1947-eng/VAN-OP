@@ -489,3 +489,9 @@ The full record with every option and discussion is "E:\Cost and Pricing\Costing
 - An issued PDF is rebuilt from its snapshot when downloaded, and only fields still defined are printed, so an older PDF downloaded again prints without the column. Its prices, number and dates are unchanged.
 - Not changed: the terms value kept on a distributor row (data, not printed), and the PO report's hidden "Payment terms" column, which shows the O2S PO's own terms (it picks which list a PO is compared with) and is not a price list.
 - Tests: page-211 (8).
+
+## D-212, 2 Dec 2026: Approvals' sales figure says it is white label, and gives all channels (Tahir, 2 Dec 2026: "This year we have sold PKR 35.83 Cr, this is O2S figure of sale while the C2M says 297 million"; "Yes, fix the box")
+- Why they differed: O2S's "This year we have sold" counts every channel's trucks out from 1 July, net of FED. C2M's Approvals figure "Sales, FY to date" counted only white label trucks with an approved cost (homeVerdict: grp wl, nmRows keeps only costed rows), and it is only as fresh as the last Pull from O2S. Both years start 1 July, both take FED out, both value FOC at 0. On the local copy of O2S's data (trucks to 10 Sep 2026) the 2 apps' rules for a truck that has left give the same total, 129.1 M; the live gap was not measured here (C2M's live data is not on this computer).
+- Changed: the tiles read "White label sales, FY to date" and "White label gross profit, FY to date"; under the sales figure: "all channels Rs X, of which Rs Y not costed yet" (every truck out this FY, all channels, FOC out, costed or not). The white label box (narrow layout) says the same in a line, "As of the last pull from O2S". The figures themselves are unchanged.
+- Not confirmed: that all channels now matches O2S's 35.83 Cr; what remains is trucks since the last Pull, or a customer not matched in C2M. Tahir to compare on live.
+- Tests: page-appr +2 (1 changed).

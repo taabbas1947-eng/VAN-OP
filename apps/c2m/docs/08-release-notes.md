@@ -1360,3 +1360,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-02j: no Payment terms column on the price lists (D-211)
 - The Distributor and dealer list ends with the MRP printed on the pack; Payment terms is gone from the PDF, the page and the field picker. An older PDF downloaded again prints without it.
+
+## 2026-12-02k: Approvals, the sales figure says white label (D-212)
+- "White label sales, FY to date" and "White label gross profit, FY to date"; under it, all channels this FY and how much has no approved cost yet.

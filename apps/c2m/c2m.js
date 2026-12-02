@@ -2073,6 +2073,8 @@ const CHANGELOG = [
  { t: 'A list revision waiting for the COO can now be taken back by the person who sent it: Take back, under List revisions. A price or a list revision the COO sent back can be dropped with Drop it when it is no longer wanted.', for: ['price.propose', 'list.revise'], guide: 'Correct a mistake' },
  { t: 'A new price within 0.05 points of its target no longer asks for a below-target reason: it already showed as on target.', for: ['price.propose'], guide: 'Change a client price or a target GP' },
  { t: 'A GP target of 100% or more is refused in Settings. Edit this product refuses a packing bill that is out of use, as Costs, Packing cost does.', for: ['settings.edit', 'client.add'], guide: null }] },
+  { ver: '2026-12-02k', date: '2026-12-02', title: 'Approvals: the sales figure says white label', items: [
+ { t: 'On Approvals the sales and gross profit figures are now named White label sales and White label gross profit, FY to date: they were always white label trucks with an approved cost only. Under the sales figure: all channels this FY, and how much of it has no approved cost yet, so it can be set against the sales O2S shows.', for: ['see.margin'], guide: null }] },
   { ver: '2026-12-02j', date: '2026-12-02', title: 'Price lists: no Payment terms column', items: [
  { t: 'The Distributor and dealer list no longer has a Payment terms column, on the PDF or on the page. Its last column is the MRP printed on the pack. An older PDF downloaded again prints without it.', for: ['pricedoc.all', 'see.granted_lists'], guide: null }] },
   { ver: '2026-12-02i', date: '2026-12-02', title: 'Price lists: what needs you first; only the CFO or the COO issues a list', items: [
@@ -2771,6 +2773,10 @@ function homeVerdict() {
   const keep = { per: nm.per, hist: nm.hist, grp: nm.grp }; Object.assign(nm, { per: 'fy', hist: 'approved', grp: 'wl' });
   try {
     const rows = nmRows().filter(r => nmGrp(r) && nmIn(r)); if (!rows.length) return null; const tot = nmSum(rows);
+    /* D-212 (Tahir, 2 Dec 2026: O2S says PKR 35.83 Cr sold this year, C2M said 297 million): the figures here are white label, costed
+       trucks only. Every truck out this FY, all channels, costed or not, is counted too, so the box can say what it leaves out. */
+    const fy = (ST.sales || []).filter(r => nmIn(r)), allRs = fy.reduce((a, r) => a + (Number(r.kg) || 0) * (Number(r.price) || 0), 0), uncRs = fy.filter(r => nmCost(r) == null).reduce((a, r) => a + (Number(r.kg) || 0) * (Number(r.price) || 0), 0);
+    tot.allRs = allRs; tot.uncRs = uncRs;
     const all = nmRows().filter(r => nmGrp(r) && r.date <= ST.today); const ms = [...new Set(all.map(r => r.date.slice(0, 7)))].sort().slice(-6);
     return { tot, pts: ms.map(m => ({ m, ...nmSum(all.filter(r => r.date.slice(0, 7) === m)) })).filter(p => p.pct != null && p.tgt != null) };
   } finally { Object.assign(nm, keep); }
@@ -2791,7 +2797,8 @@ function homeGrid(J, nm0, W, X) {
   if (V) { const o = V.tot, w = { red: 'Act', amber: 'Watch', green: 'On target', none: 'Not judged' }[o.st] || 'Not judged'; // push 10e (C-11): no target, no "undefined"
     const gp1 = o.jPct != null ? o.jPct : o.pct, gap = o.tgt > 0 && gp1 != null ? Math.round(o.tgt * 10) / 10 - Math.round(gp1 * 10) / 10 : null; const chip = gap == null || o.dir === 'none' ? w : o.dir === 'on' || Math.abs(gap) < 0.05 ? 'On target' : o.dir === 'short' ? `${Math.abs(gap).toFixed(1)} points below` : `${Math.abs(gap).toFixed(1)} points above`; // review 10b, m7: the GP the status uses // push 10b (U-05): the chip says what it means
     left = `<div class="verdict"><div class="vk">White label GP · FY to date (${esc(fmtShort(fyStart()))} to ${esc(fmtShort(ST.today))})</div><div class="vbig">${pc(o.pct)}<span class="st ${o.st}">${esc(chip)}</span></div><p class="vsub">${o.tgt > 0 ? `Target ${pc(o.tgt)}${o.dir === 'on' ? '' : ` · ${o.dir} by ${rsM2(Math.abs(o.ag))}`}.` : 'No target set.'}</p>${homeTrend(V.pts)}
-      <div class="vstats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${rsM2(o.sales)}</b><span>Sales, FY to date</span></div><div><b>${rsM2(o.gp)}</b><span>GP, FY to date</span></div></div>
+      <div class="vstats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${rsM2(o.sales)}</b><span>White label sales, FY to date</span></div><div><b>${rsM2(o.gp)}</b><span>White label GP, FY to date</span></div></div>
+      <p class="vfoot">All channels, FY to date: ${rsM2(o.allRs)}${o.uncRs > 0 ? `, of which ${rsM2(o.uncRs)} not costed yet` : ''}. As of the last pull from O2S.</p>
       <p class="vfoot">Trucks out, each at the cost approved on its date. <button class="btn ghost" data-scr="margin">Open margin</button></p></div>`; }
   else if (ADM()) { const k = stuckN ? 'red' : J.length ? 'amber' : 'green', w = stuckN ? `${stuckN} stuck` : J.length ? 'Waiting' : 'Clear'; /* D-196 (Tahir, 26 Nov 2026): the Your day card is gone for the other roles; the page head already says how many and how old */
     left = `<div class="verdict"><div class="vk">Your day</div><div class="vbig">${J.length}<span class="st ${k}">${w}</span></div><p class="vsub">${J.length ? `${pl(J.length, 'thing needs', 'things need')} you.` : 'Nothing needs you today.'}</p>
@@ -2839,7 +2846,7 @@ function homeGrid(J, nm0, W, X) {
   const stuckTile = ak('Stuck with others', sAll.length ? pl(sAll.length, 'recipe', 'recipes') : 'None', sAll.length ? (sMax ? `oldest ${pl(sMax, 'working day', 'working days')}` : 'since today') : 'no recipe waits on anyone', sAll.length ? 'bad' : '');
   let kpi, side = '';
   if (V) { const o = V.tot; const m = left.match(/<span class="st ([a-z]*)">([^<]*)<\/span>/) || [0, 'none', ''];
-    kpi = ak('White label GP, FY to date', pc(o.pct), `${o.tgt > 0 ? 'target ' + pc(o.tgt) : 'no target set'}${m[2] ? ` · <span class="st ${m[1]}">${m[2]}</span>` : ''}`) + ak('Sales, FY to date', rsM2(o.sales), `${esc(fmtShort(fyStart()))} to ${esc(fmtShort(ST.today))}`) + ak('Gross profit, FY to date', rsM2(o.gp), o.tgt > 0 && o.dir !== 'on' && o.dir !== 'none' ? `${o.dir} by ${rsM2(Math.abs(o.ag))}` : 'trucks out, at the approved cost') + stuckTile;
+    kpi = ak('White label GP, FY to date', pc(o.pct), `${o.tgt > 0 ? 'target ' + pc(o.tgt) : 'no target set'}${m[2] ? ` · <span class="st ${m[1]}">${m[2]}</span>` : ''}`) + ak('White label sales, FY to date', rsM2(o.sales), `${esc(fmtShort(fyStart()))} to ${esc(fmtShort(ST.today))} · all channels ${rsM2(o.allRs)}${o.uncRs > 0 ? `, of which ${rsM2(o.uncRs)} not costed yet` : ''}`) + ak('White label gross profit, FY to date', rsM2(o.gp), o.tgt > 0 && o.dir !== 'on' && o.dir !== 'none' ? `${o.dir} by ${rsM2(Math.abs(o.ag))}` : 'trucks out, at the approved cost') + stuckTile;
     side = `<div class="verdict vch"><div class="vk">GP by month against target</div>${homeTrend(V.pts)}<p class="vfoot">Trucks out, each at the cost approved on its date. <button class="btn ghost" data-scr="margin">Open margin</button></p></div>`; }
   else kpi = ak('Needs you', J.length, J.length ? '' : 'nothing today') + ak('Oldest waiting', oldest == null ? '–' : oldest ? pl(oldest, 'day', 'days') : 'today', '') + stuckTile + ak('With others', W.length, '');
   return `<div class="apg"><div class="akpi">${kpi}</div>${X.next}<div class="appr2"><div class="aL">${right}</div>${side || X.fyi ? `<div class="aR">${side}${X.fyi ? `<div class="afyi">${X.fyi}</div>` : ''}</div>` : ''}</div></div>`;

@@ -2080,3 +2080,4 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Seen in the browser (scratch server on c2m_test): farmer page, trade page, phone width.
 - Not confirmed: whether the company website reads /api/public/c2m-prices for distributor or dealer prices (it now gets farmer prices only).
 - Next: Tahir pushes; on live, open Price lists, copy both links, open each; replace the old link on the website and WhatsApp with /c2m/prices/farmers; send the trade link to distributors and dealers only.
+- Pushed by Tahir as f124b03 (2 Dec 2026), all 14 files.

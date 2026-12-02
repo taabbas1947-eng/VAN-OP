@@ -2043,3 +2043,13 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Ready to push (not pushed).
 - Done (same day): Tahir ran the grant; vanplatform@% has ALL PRIVILEGES on van_platform again (checked: SHOW GRANTS; van_platform has 36 tables).
 - Pushed by Tahir as 805ed32 (2 Dec 2026). Next: check live as Tahir (Price lists, Distributor and dealer under Needs you) and as a KAM (a never-issued list says ask the CFO or the COO).
+
+---
+
+## 2 Dec 2026 (evening): D-211, no Payment terms column; VL Potash 3 L Special MRP open. MODULE: C2M. Not pushed.
+- Tahir: "Remove the payment terms from all list last column where it is." Only the Distributor and dealer list had it. Removed from the list fields in c2m-pricelist.js (PDF) and c2m.js (page, field picker); an older PDF downloaded again prints without it. Not touched: the terms value kept on distributor rows, and the PO report's hidden Payment terms column (the O2S PO's own terms, not a price list).
+- What's changed 2026-12-02j; docs 06 (D-211), 08, 12; new test page-211 (8, 4 fail on the code before). Full suite: 1241 pass, 0 fail.
+- Tahir also asked to add the missing "MRP printed on the pack" of VL Potash 3 L Special on the distributor list. Not done: it is a price (master data, ground rule: ask, never invent), no figure was given, and C2M's data is only on the live server (the local van_platform has no c2m_ tables). How it works (D-207): lists 1 and 2 print the printed MRP of the pack's farmer row (pmrp, or one worked out from the farmer prices), matched by pack. Blank means that pack has no farmer row with a printed MRP, or its distributor row is not linked to the pack. To fix in the app: Clients, VAN Brands, master price table, the Printed MRP cell of VL Potash 3 L Special (outlined "needed"), send, the COO approves, then issue a new distributor PDF. If that cell already shows an MRP and the PDF is still blank, it is a link fault: tell the next session.
+- Next: Tahir pushes; types the VL Potash MRP in the app.
+- Tahir checked (same evening): VL Potash 3 L Special's Printed MRP cell is empty, so it is missing data, not a fault. He types it in the app; nothing to build.
+- Same evening: the send was refused (D-207: no MRP alone on the farmer lists; message named VL-Potash 1 L). Tahir: VL-Potash is sold to farmers, so he types its 3 farmer prices with the MRP. Nothing built. Small gap noted, not built: the table outlines the Printed MRP cell "needed" for a pack with no farmer row but not its 3 farmer price cells, which the send also needs.

@@ -16,7 +16,7 @@ const AUDIENCES = {
 };
 const FIELDS = {
   wl: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Current price, Rs per kg or L', 1], ['ppack', 'Price per pack, Rs ex FED', 1], ['prev', 'Previous price', 1], ['chg', '% change', 1], ['reason', 'Reason for change', 1], ['eff', 'Effective date', 1]],
-  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['mrp', 'MRP printed on the pack', 1], ['terms', 'Payment terms', 1]],
+  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['mrp', 'MRP printed on the pack', 1]] /* D-211 (Tahir, 2 Dec 2026): no Payment terms column on any list; an older PDF reprints without it */,
   dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['mrp', 'MRP printed on the pack', 1]], // D-202: 1 price; the extra discount and FRP are gone
   farmer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Sale price, Rs', 1]],
   mrp: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['mrp', 'MRP, Rs', 1], ['basis', 'Based on', 0]],

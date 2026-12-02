@@ -1208,3 +1208,6 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Open (Not confirmed, question for Tahir): the MRP printing list is not compared with today's prices; the page says Not checked.
 - Open, older (10d m9): a renamed white label client still shows as never issued.
 - D-210 (same day, Tahir "Yes, check MRP"): the MRP question above is closed. routes-198 +3 (an MRP list issued now matches; a new printed MRP makes it behind; a KAM never sees it). page-10d 50 to 51 (the MRP row says Same as today, and Older than today's prices under Needs you when behind).
+
+## 2 Dec 2026: D-211, Payment terms column removed
+- New check: page-211 (8): no list in c2m-pricelist.js or c2m.js has a terms field; the distributor list ends with the MRP; an older document that picked terms prints without it. Against the code before: 4 of 8 fail.

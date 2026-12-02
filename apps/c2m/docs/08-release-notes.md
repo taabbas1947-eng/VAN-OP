@@ -1357,3 +1357,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - Price lists, Lists: Needs you (older than today's prices, or ended) first, then Current; each row has its dates and the prices in the PDF as 2 columns, how many people see it, and 1 main button. The MRP printing list says Not checked. Never issued folds into 1 line.
 - Only the CFO or the COO issues a list, its first PDF included; a KAM is told to ask them.
 - The MRP printing list is checked too: a new printed MRP marks it older than today; Approvals says packs would be printed with the old MRP (D-210).
+
+## 2026-12-02j: no Payment terms column on the price lists (D-211)
+- The Distributor and dealer list ends with the MRP printed on the pack; Payment terms is gone from the PDF, the page and the field picker. An older PDF downloaded again prints without it.

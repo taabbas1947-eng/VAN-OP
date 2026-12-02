@@ -1965,3 +1965,46 @@ Files changed since the last entry: this entry. Not pushed. Ready to push.
 - Files: apps/c2m/c2m.js, docs 03 (3.90), 06, 07, 08, 12, tests/page-208f.test.js (new, 12), tests/page-208e.test.js (changelog order). Page only.
 - Tests: page checks 801 pass, 0 fail. Route checks not run all session (XAMPP's MySQL off). Every table seen only as a static copy with test data: check them on the real app once XAMPP runs.
 - Not pushed. Ready to push.
+
+
+## 2 Dec 2026 (10): D-208 to D-208f pushed (MODULE: C2M)
+- Tahir pushed: 439cf07 "table updates" (D-208, D-208b) and a809085 "c2m major chnages" (D-208c to D-208f). main is in sync with origin. Corrects "Not pushed" in entries (4) to (9).
+- Next: once Render has deployed, open each of the 6 tables on live and check the marks with real data (not yet seen with live data). Then start XAMPP and run the route checks (not run this session). No migration in this work.
+
+
+## RESUME HERE (2 Dec 2026, end of the D-208 session): state, what is due, every open question (MODULE: C2M)
+Start the next chat by reading this entry. It replaces the RESUME HERE of 2 Dec 2026 (end of session) above; sections B to F there still hold except where this entry says otherwise. Detail: the entries "2 Dec 2026 (4)" to "(10)" above, docs 06 (D-208 to D-208f), docs 03 (3.85 to 3.90), docs 12.
+
+### A. Where things stand
+- Pushed by Tahir: 439cf07 "table updates" and a809085 "c2m major chnages": everything up to D-208f. main in sync with origin. Only this handoff file has changed since (entry (10) and this one).
+- Built on 2 Dec, after D-207: D-208, "what needs fixing is marked where it is", Tahir's rule for every table. A row that must be fixed is red with its reason in words under its name; a row to check is amber; the cell to fill is outlined red ("needed"); a bar above the table counts them (Go to the first, Show only these); an Approvals line that names a fault opens its table at that row, flashed, its cell ready to type in. Now on all 6 tables Approvals points to:
+  - D-208 master price table (Clients, VAN Brands, List prices): red = no printed MRP, price above the MRP, below cost, 2 rows on 1 list; amber = Sindh/credit checks. Also re-laid out (1 line per name, cells aligned at the top, quiet empty cells, Take off a list a small link).
+  - D-208b packs not costed: each missing piece named with where to fix it (materials with no rate named); Open the pack lands on Cost by pack at the pack.
+  - D-208c costed with no price: client price table, no price and below cost red, not costed amber, rows to fix first; 1 client opens its table at them.
+  - D-208d materials: no class, nutrient %, density, nutrients not entered, no rate.
+  - D-208e stuck recipes (over 2 working days at a step): red in Recipes and Products, a red line on the recipe, See them in Products on Approvals.
+  - D-208f O2S names to settle: red when sales or open orders wait, amber otherwise; Show the names opens the table.
+- The Approvals lines for these faults are now red (were "do"); priorities unchanged.
+- How to add the marks to a new table: docs/03-system-logic.md 3.85 (fixBar, fixWhy, fixJump, fixApply in c2m.js; the D-208 block at the end of c2m.css). Every new table or Approvals line follows D-208.
+- All page-only: no server file, no migration.
+
+### B. To check first (not yet done)
+1. On live, after Render deploys a809085: open each of the 6 tables with real data and press each red Approvals button once. None of D-208 has been seen with live data: this session saw only test data, in jsdom and as static copies in the browser. Expected on live from the earlier check: VL-Potash 1 L red in the master price table, "No printed MRP", its Printed MRP cell "needed".
+2. Route checks were not run this session (XAMPP's MySQL was off and the port 3307 test database was not set up again). Page checks: 801 pass, 0 fail. No server file changed, so the route checks should be as on 2 Dec morning (1116 with the page checks of then), but run them: method in the RESUME HERE above, section A, last point.
+3. No independent review was run on D-208 to D-208f (the rule in section F above asks for one before "ready to push"). Worth one now, on the diff 67e9443..a809085 in apps/c2m/c2m.js and c2m.css.
+
+### C. Waiting on Yawar (on live): unchanged from the entry above, section B (December price review, list targets for Margin, Nov month end, January white label review from the 15th, the 5 products not costed).
+
+### D. Open questions for Tahir
+- All of section C of the entry above still open.
+- New, from D-208: none blocks anything. Not confirmed on live data: (1) a recipe line whose grade is missing from the rates counts as "no rate" (D-208b); (2) whether the amber "not costed yet" rows in a client's price table are useful or noise (D-208c); (3) whether "no approved recipe" in the master price table should be amber (left muted, to avoid false alarms).
+
+### E. Open items, all low
+- Section D of the entry above, unchanged.
+- From D-208: the Products list marks only stuck recipes (not costed and below cost there keep their pills, not a red row); the panel lists (Packs not costed, Set prices for several clients) mark every row red, with no bar since every row is a fault.
+
+### F. How to work here: section F of the entry above, plus
+- A test of "What's changed newest" must be loosened to "before <next ver>" when a newer entry is added (done for 207, 208, 208b to 208e this session).
+- A visual check without the live server: render the screen's function in jsdom with the test's data, write it with c2m.css into the scratchpad, serve it with python -m http.server on 127.0.0.1 and open it in the browser pane; stop the server after.
+
+Files changed since the push: this handoff file only. Not pushed.

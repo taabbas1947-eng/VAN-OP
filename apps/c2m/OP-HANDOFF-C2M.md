@@ -2042,3 +2042,4 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Full C2M suite: 1233 pass, 0 fail (812 page + 421 route; routes-10a 22, routes-198 33 hold the D-209 and D-210 checks). Note: the very first run on a just-created c2m_test crashed most route files; the second run was clean.
 - Ready to push (not pushed).
 - Done (same day): Tahir ran the grant; vanplatform@% has ALL PRIVILEGES on van_platform again (checked: SHOW GRANTS; van_platform has 36 tables).
+- Pushed by Tahir as 805ed32 (2 Dec 2026). Next: check live as Tahir (Price lists, Distributor and dealer under Needs you) and as a KAM (a never-issued list says ask the CFO or the COO).

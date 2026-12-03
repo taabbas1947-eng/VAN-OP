@@ -1374,3 +1374,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03a: fixes from an independent review (D-216)
 - Show only these: works on phones, across Products' client tables, keeps History and Detail lines, never hides the row being typed in. Approvals: an MRP fault on a row not linked to a pack is named apart. Search, Add as client: Dealer or Distributor as the buyer. Public pages: Sindh farmer prices in the older feed; PDFs list only packs with a price, named Punjab or Sindh.
+
+## 2026-12-03b: one page for each product (D-217)
+- The brand page under Clients is the product page's Overview tab: sales, GP, open POs, target, the recipe line, cost and price by pack. Every link opens it on Overview; Production and QC open on Recipe.

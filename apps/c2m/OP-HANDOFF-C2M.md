@@ -2092,3 +2092,26 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Full suite 1299 pass, 0 fail (every file ran); page checks again after the last edit 847 pass, 0 fail.
 - Open, Not confirmed: Products "Recipe in progress" filter may miss a product whose approved recipe has a newer version stuck.
 - Next: Tahir pushes; then the live page-by-page review, starting at Approvals, in Tahir's Chrome (look only; no Approve, Send or Save unless he says so).
+- Pushed by Tahir as 4dd7218 (3 Dec 2026).
+
+---
+
+## 3 Dec 2026: live review, independent design audit, Tahir's design choices. MODULE: C2M. Nothing built yet.
+- New standing rule (Tahir, 3 Dec 2026, also in Claude's memory): every design change is shown first as 2-3 drawn options (inline design or artifact) with a recommendation; build only the one he picks. Bug and wording fixes need no options.
+- Live check (Tahir's Chrome, look only): Approvals "all channels Rs 358.35M" = O2S's 35.83 Cr. Price lists live, 7 VAN lists issued 2 Dec, none needs you. Products "Recipe in progress" includes Pulsate (approved Main + another recipe being written): the D-216 open question is settled.
+- Independent design audit (no build context): findings in agreement with the live review. Main cause of "messy": 1 product has 2 pages (vBrand under Clients, vProduct under Products); 1 client is spread over 5 places; Clients has no list of clients; the product Recipe tab mixes recipes and versions in one chip row ("Version 2" may be another recipe); Products is folders by client; COO and CFO have no Recipes place.
+- Tahir's choices, 3 Dec 2026:
+  - Clients: option A. A client index (Client, Type, Sales FY, GP against target, what needs doing; D-208 rows), each client its own page: header, 4 tiles, tabs Packs and prices, Products and recipes, Cost, Margin, Price list, History. Products becomes the catalogue across clients; Costs rates only; Margin company-wide, a client opens its page. vBrand merged into vProduct (1 product page).
+  - Recipes: "dashboard as it currently but recipe as A, showing approve, v02". Read as: keep the Recipes screen as it is; on the product page, 1 lane per recipe (name, Default marked), versions as cards "v1 old", "v2 approved", the one in progress with its step and days; each card shows in small text the product's price in force, the recipe cost, the margin. Drawn and shown; Not confirmed until Tahir answers.
+  - Products: option A, a find-first flat table of every product with filters (client, VAN or white label, recipe step, cost, price), group by client optional, VAN and white label in 1 layout.
+  - Margin: Tahir asked to simplify company, client and product margin and to show which product causes a client's or the company's gap when a low-target product sells high volume. Explained today's rule (F-23: client and company target = targets weighted by sales; "short by" counts each product against its own target only, so a low target met at high volume is never flagged). Drawn options: A, a margin ladder (GP at company target, less targets agreed below it by product, = GP at agreed targets, less products below their own target, plus those above, = actual) with a "what pulls GP down" table and an Approvals line when a low target with high volume costs more than an amount Tahir sets; B, the table only; C, a volume and margin chart beside A. Waiting for his choice and the amount.
+- Margin: Tahir chose option A (the margin ladder plus "what pulls GP down"), 3 Dec 2026. The amount that raises the Approvals line (a low target times its volume, Rs a month) was not given: it will be a company setting he approves, empty until he sets it (no invented figure).
+- Build order proposed: 1 product page (merge vBrand into vProduct), then the client index and page, then recipe lanes, then the Products table, then the margin ladder; each its own push.
+- Figures in the drawings: Syngenta's 2 packs, prices, costs, targets, GP and expected kg are real (3-month expected kg, not FY); Maxim Agri sales, Open POs, the Alpha BKK card, and Pulsate's Main v1/v2 cards are invented for the drawing.
+
+- Product page (step 1): Tahir chose "A, Overview first" (drawn options A and B, 3 Dec 2026).
+
+## 3 Dec 2026: D-217, 1 page for each product (step 1 of the redesign). MODULE: C2M. Not pushed.
+- The brand page under Clients (vBrand) is now prodOverview, the Overview tab of the product page (vProduct): tabs Overview, Recipe, Cost by pack, History. Overview first, and the page opens on it, for see.price; Production and QC open on Recipe. Every way in (Clients product link, Find anything prod: and brand:, a step back to an old brand page) opens the product page on Overview. VAN brand products: cost only, prices on the 5 lists.
+- c2m.js only; What's changed 2026-12-03b; Guide job "Open a white label brand"; docs 03, 06 (D-217), 07, 08, 12. Test page-217 (11; 8 fail on the code before). Full suite 1310 pass, 0 fail. Seen rendered with the shared fixture.
+- Next: Tahir pushes; check on live that a product name on Clients opens the product page on Overview. Then step 2: the client index and client page (Clients option A), shown first as drawn options for any part not already drawn.

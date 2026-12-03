@@ -1229,3 +1229,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 3 Dec 2026: D-216, independent reviews
 - 2 independent reviews (no context from the building session): a809085..f124b03, 5 defects; 67e9443..a809085 (D-208), 6 defects; all fixed. page-216 (8) covers the D-208 ones (2 pass on the code before: the CSS rule and nothing else); routes-215 +5 (Sindh in the older feed, non-hex code 404 on page and JSON, pub_ refused in settings, the code unchanged, the PDF named for Sindh); page-214 checks the segment.
 - Open, Not confirmed: Products' "Recipe in progress" filter and a newer recipe version stuck at a step (question for the live check).
+
+## 3 Dec 2026: D-217, 1 product page
+- page-217 (11): a product opens on Overview, 4 tabs; the 4 figures; cost and price by pack; no template text leaks; 1 heading; the Clients link opens the product page on Overview; an old brand link and a step back to an old brand page open the product; a VAN brand product shows cost only; a role without prices opens on Recipe with no Overview. Against the code before: 8 of 11 fail.
+- Seen rendered (jsdom with the shared fixture, served locally): Overview with its figures and cost and price by pack.

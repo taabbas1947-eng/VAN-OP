@@ -2148,3 +2148,9 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - c2m.js (mixLadder, ladderBox, mixJobs, the box under Margin, the client Margin tab, the Approvals line, the send button; the client heading no longer repeats "below target"), c2m-routes.js (MIX_ROW like LIST_ROWS; MARGIN_SETTINGS), c2m.css; Guide job "Find what pulls GP down"; What's changed 2026-12-03g; docs 03, 06 (D-222), 08, 09 (F-27), 12. Tests page-222 (14), routes-222 (10). Full suite 1401 pass, 0 fail. Seen rendered: Syngenta matches the drawing.
 - Local MySQL was restarted this session (it stops when Claude's session ends): start it from XAMPP for the route checks.
 - Next: Tahir pushes (D-221 and D-222); on live: Products table; Margin "Where the gap comes from"; the CFO sends the Approvals amount and Tahir approves it. The 5 steps of the redesign are then done.
+- D-221 and D-222 pushed by Tahir together as f2f5cd0 (3 Dec 2026): all 5 steps of the redesign are on GitHub.
+
+## 3 Dec 2026: live check after f2f5cd0, 1 correction. MODULE: C2M. Not pushed.
+- Tahir: "nothing changes, all pages are old". Live serves the pushed files (fingerprints c2m.js 65885eaa8fc8, c2m.css cba5d96d425e match local); an open tab keeps the code it loaded until reloaded. Checked in Tahir's Chrome: Products is the new table; Margin shows Where the gap comes from on live data (company target 23.2%; Tervalis low target Rs 75,250; Max Sulfur, Maxim Agri, Rs 288,882 below its target).
+- Real fault found: Clients opened on VAN brand prices because the browser remembered that side, so the client list was not seen. Fixed in c2m.js (vClients: always the list). page-218 covers it (fails before). Page checks 927 pass, 0 fail. docs 06, 12.
+- Next: Tahir pushes; reload C2M (Ctrl+Shift+R) once after each deploy.

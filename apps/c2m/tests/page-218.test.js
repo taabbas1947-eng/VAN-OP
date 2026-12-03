@@ -15,8 +15,8 @@ setTimeout(() => {
       ST.sales.push({ date: '2026-11-12', cust: 'Farmer, Punjab', cat: 'farm', grp: 'VAN brand', brand: 'Green Sulfur', pack: 5, packId: null, kg: 10, price: 5000, cost: 2041 });
       ST.products[0].packs[0].price = null; FIX = null`);
     const main = () => doc.querySelector('main') || doc.body;
-    // the list
-    E("scr = 'clients'; cl = { kind: null, brand: null, last: null }; renderPage()");
+    // the list, even when the side last used was VAN brand prices (seen on live, 3 Dec 2026)
+    E("try { localStorage.setItem('c2m.clSide', 'van'); } catch (_) {} scr = 'clients'; cl = { kind: null, brand: null, last: 'van' }; renderPage()");
     let t = main().textContent;
     ok(E('cl.kind') === 'wl' && /^Clients/.test(main().querySelector('h1').textContent) && main().querySelector('table[data-fixt="clidx"]'), 'Clients opens on the list');
     ok([...main().querySelectorAll('.clsw [role=tab]')].map(b => b.textContent.trim()).join('|') === 'Clients|VAN brand prices', 'Clients and VAN brand prices are the 2 tabs');

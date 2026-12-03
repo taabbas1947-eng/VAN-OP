@@ -1255,3 +1255,4 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 3 Dec 2026: D-222, the margin ladder
 - page-222 (14): the sums (to Rs 1,000) and the identity; by product; the client page ladder lines as drawn; What pulls GP down (Naya red; Enrich not, above its target overall); the amount box; no amount, no line; 500,000 names both; the Approvals line text; 2,000,000 names none; Margin shows it with clients; clean. routes-222 (10): empty until set; a KAM refused; not a number refused; the CFO sends, it waits; not in force; the request text; the CFO cannot approve; the COO approves; in force; the page receives it.
 - Seen rendered: Syngenta's Margin tab.
+- 3 Dec 2026: page-218's first checks now open Clients with the VAN side remembered (it failed on the code before the correction). Page checks 927 pass, 0 fail.

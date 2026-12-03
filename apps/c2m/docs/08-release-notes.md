@@ -1380,3 +1380,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03c: Clients, a list and a page for each client (D-218)
 - Clients opens on a list of every client and any O2S buyer not yet a client; red, amber, filters. A client opens its own page: 4 figures and 6 tabs (Packs and prices, Products and recipes, Cost, Margin, Price list, History), Edit client on the page. VAN brand prices is a tab beside Clients.
+
+## 2026-12-03d: recipe lanes (D-219)
+- Product page, Recipe: 1 lane per recipe, the Default first; each version a card with its state, and the price, recipe cost and margin.

@@ -1238,3 +1238,8 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - page-218 (26): the list, 2 tabs, 6 filters, who is on it (no farmer list), a buyer not a client amber with Add and no page, red with its reason, red before amber, the Dealers filter; a client page: the row opens it, 6 tabs, 4 figures and Edit client, Packs and prices without a 2nd heading or picker, each tab draws clean, Products and recipes opens a product on Recipe, Margin by month and product, Price list buttons; a dealer page; search, an old way in, the crumbs and the top bar; VAN brand prices tab. Against the code before: all 8 checks that run fail.
 - page-193, page-208c (+1: the Approvals jump opens the client page), page-217 now open a client page.
 - Seen rendered with the shared fixture: the list, a client page, Products and recipes.
+
+## 3 Dec 2026: D-219, recipe lanes
+- page-219 (12): 2 lanes, Default first; Main v1 old, v2 approved, v3 at its step with working days; the other recipe its own v1; the Default's cost and 40.3%; another approved recipe's server cost and 38.2%; a version in progress est. 312.70 and 43.1%; the one in progress open and outlined; pressing a card; no chip row; clean; no prices: cost only; no costs: states only. Fails on the code before.
+- Assumption (not confirmed on live): v.materials is the version's materials cost per kg at today's rates (as the recipe table's Total shows); a version whose materials are not a number shows no cost.
+- Seen rendered: Pulsate with 2 lanes.

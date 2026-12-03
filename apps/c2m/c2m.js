@@ -2181,6 +2181,8 @@ const CHANGELOG = [
  { t: 'A list revision waiting for the COO can now be taken back by the person who sent it: Take back, under List revisions. A price or a list revision the COO sent back can be dropped with Drop it when it is no longer wanted.', for: ['price.propose', 'list.revise'], guide: 'Correct a mistake' },
  { t: 'A new price within 0.05 points of its target no longer asks for a below-target reason: it already showed as on target.', for: ['price.propose'], guide: 'Change a client price or a target GP' },
  { t: 'A GP target of 100% or more is refused in Settings. Edit this product refuses a packing bill that is out of use, as Costs, Packing cost does.', for: ['settings.edit', 'client.add'], guide: null }] },
+  { ver: '2026-12-03d', date: '2026-12-03', title: 'Recipes: 1 lane per recipe on the product page', items: [
+ { t: 'On a product page, Recipe shows 1 lane per recipe, the Default first. Each version is a card: old, approved, or the step it is at and for how many working days. On each card: the product\'s price, that recipe\'s cost and its margin, so 2 recipes or 2 versions compare at a glance; a version not approved yet says est. Press a card to open it below.', for: ['see.products'], guide: null }] },
   { ver: '2026-12-03c', date: '2026-12-03', title: 'Clients: a list, and a page for each client', items: [
  { t: 'Clients opens on a list of every client: white label, distributors, dealers and others, and any buyer O2S sends that is not a client yet (amber, with Add as client). Red first (prices to fix), then amber (below target, not costed), then by sales. Filters: All, White label, Distributors, Dealers, Other, Needs you. Farmers stay as lists, never named.', for: ['see.price'], guide: 'Change a client price or a target GP' },
  { t: 'A client opens its own page: sales, GP against target, open POs and packs below target, then 6 tabs: Packs and prices, Products and recipes, Cost, Margin (by month and by product), Price list (View, Download, Issue a new PDF) and History. Edit client is a button on the page.', for: ['see.price'], guide: 'Change a client price or a target GP' },
@@ -3197,6 +3199,25 @@ function p3EditOpen(p) {
 }
 /* ---------- The Default recipe (Tahir, 30 Oct 2026, D-140) ---------- */
 /** The approved recipes of a product: the Default first (it sets cost, price for target and margin), then the others with their cost beside it, for reading only. */
+/* D-219 (Tahir, 3 Dec 2026, recipe option A as drawn): on the product page, 1 lane per recipe, the Default first; each version a small card
+   with its state (old, approved, the step and days for one in progress, closed), and in small text the product's price in force, that
+   recipe's cost and its margin. Cost, per kg or L on the product's first costed pack: the approved Default is the pack's own cost; another
+   approved recipe, its cost as the server works it (p.others); a version not approved yet, the pack's packing, labour, overhead and
+   freight today plus that version's materials at today's rates (marked "estimate"). Pressing a card opens that version below. */
+function recLanes(p, vers, sel) {
+  const seeC = CAN('see.cost'), seeP = CAN('see.price') && p.channel !== 'VAN brand';
+  const k = p.packs.find(z => z.cost && z.price > 0) || p.packs.find(z => z.cost) || p.packs[0], kc = k && k.cost ? k.cost : null, pr = k && k.price > 0 ? k.price : null;
+  const defName = (vers.find(v => v.id === p.approvedVersionId) || {}).rname || p.defaultName || 'Main';
+  const by = new Map(); vers.slice().sort((a, b) => a.version - b.version).forEach(v => { const n = v.rname || 'Main'; if (!by.has(n)) by.set(n, []); by.get(n).push(v); });
+  const names = [...by.keys()].sort((a, b) => (a === defName ? -1 : b === defName ? 1 : a.localeCompare(b)));
+  const costOf = v => { if (!kc) return null; if (v.id === p.approvedVersionId) return { c: kc.total, est: false }; const o = (p.others || []).find(x => x.id === v.id); const op = o && (o.packs || []).find(x => x.id === k.id); if (op && op.total != null) return { c: op.total, est: false }; return typeof v.materials === 'number' && kc.materials != null ? { c: kc.total - kc.materials + v.materials, est: true } : null; };
+  const age = v => { const s = (v.steps || []).slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).pop(); return s ? wdays(String(s.at).slice(0, 10)) : null; };
+  const pill = v => { if (v.id === p.approvedVersionId || (v.state === 'approved' && (p.others || []).some(o => o.id === v.id))) return ['ok', 'approved']; if (STEP_ROLE[v.state]) { const d = age(v); return ['wip', `${stepTxt(v.state)}${d != null ? ` · ${pl(d, 'working day', 'working days')}` : ''}`]; } return ['old', v.state === 'closed' ? 'closed' : 'old']; };
+  const card = v => { const [cls, txt] = pill(v), c = seeC ? costOf(v) : null, g = c && pr ? (pr - c.c) / pr * 100 : null;
+    const f = seeC ? `<span class="rlf"><span>Price</span><b>${seeP ? (pr ? rs2(pr) : 'none') : 'on the lists'}</b><span>Recipe cost</span><b>${c ? rs2(c.c) + (c.est ? '<i> est.</i>' : '') : '–'}</b>${seeP ? `<span>Margin</span><b class="${g == null ? '' : g < 0 ? 'over' : g < tgtOf(p.target) ? 'late' : 'ok'}">${g == null ? '–' : pc(g)}</b>` : ''}</span>` : '';
+    return `<button class="rlc${sel && v.id === sel.id ? ' sel' : ''}" data-recver="${v.id}" aria-pressed="${!!(sel && v.id === sel.id)}" aria-label="${esc((v.rname || 'Main') + ' version ' + v.version + ', ' + txt)}"><span class="rlt">v${v.version} <span class="rlp ${cls}">${esc(txt)}</span></span>${f}</button>`; };
+  return `<div class="rlanes">${names.map(n => `<div class="rlane"><div class="rln"><b>${esc(n)}</b><small>${n === defName ? 'Default recipe' : 'another recipe'}</small></div><div class="rlcs">${by.get(n).map(card).join('')}</div></div>`).join('')}${seeC && kc ? `<p class="ans rlnote">Per ${p.soldPer} on the ${k.size} ${p.soldPer} pack. Recipe cost: materials at today's rates plus today's packing, labour, overhead and freight; "est." for a version not approved yet. ${seeP ? 'Margin = (price − cost) ÷ price.' : ''} Press a card to open it below.</p>` : ''}</div>`;
+}
 function recipesBox(p) {
   if (!p || !(p.others || []).length) return '';
   const def = (ST.recipes || []).find(v => v.id === p.approvedVersionId); const seeC = CAN('see.cost');
@@ -3567,7 +3588,7 @@ function vProduct(p) {
   let b = '';
   if (ptab === 'overview') b = prodOverview(p);
   else if (ptab === 'recipe') {
-    b = p.followsId ? p3FollowNote(p) + (appr ? '' : '') + (vers.length ? '' : '') : vers.length ? `<div class="chips" aria-label="Versions">${vers.map(v => `<button data-recver="${v.id}" aria-pressed="${v.id === sel.id}">Version ${v.version} · ${esc(stepTxt(v.state))}</button>`).join('')}</div>${vRecipe(sel, { product: true })}${recipesBox(p)}` : '<p class="ans">No recipe in C2M yet. The Production Manager writes the first version.</p>';
+    b = p.followsId ? p3FollowNote(p) + (appr ? '' : '') + (vers.length ? '' : '') : vers.length ? `${recLanes(p, vers, sel)}${vRecipe(sel, { product: true })}${recipesBox(p)}` : '<p class="ans">No recipe in C2M yet. The Production Manager writes the first version.</p>';
   } else if (ptab === 'cost') {
     const hidePr = van || !CAN('see.price'); // a role without prices sees cost only, not "price none" (review r4, finding 6)
     const bills = ST.packingBills || []; const costed = p.packs.filter(k => k.cost); const wk = costed.find(k => k.id === wfPack) || (k0 && k0.cost ? k0 : costed[0]);

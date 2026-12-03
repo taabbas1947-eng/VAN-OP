@@ -131,7 +131,7 @@ function check(l, ctx) {
   const row = rowFor(pick.list, rows, l.packId, ctx.packNames(l.packId), l.size, ctx.soldPer(l.packId));
   const base = { list: pick.list, col: pick.col, colLabel: COL_LABEL[pick.col], ...(pick.dflt ? { dflt: true } : {}) }; // dflt: a farmer with no region, taken as Punjab (R59)
   const lp = row && row[pick.col] != null && Number(row[pick.col]) > 0 ? Number(row[pick.col]) : null;
-  if (lp == null) return { ...base, state: 'off', why: row ? `On the list with no price in its ${COL_LABEL[pick.col].replace(/^.*?, /, '')} column` : `Not on the ${COL_LABEL[pick.col].toLowerCase()}` };
+  if (lp == null) return { ...base, state: 'off', why: row ? `On the list with no price in its ${COL_LABEL[pick.col].replace(/^.*?, /, '')} column` : `Not on the ${COL_LABEL[pick.col][0].toLowerCase() + COL_LABEL[pick.col].slice(1)}` /* only the first letter: Sindh, Punjab keep their capital (D-229) */ };
   const po = poPackPrice(l.net, l.size, pick.col, ctx.fedPct, l.fedMode);
   const diffPct = (po - lp) / lp * 100;
   const state = Math.abs(diffPct) <= TOL_PCT + 1e-9 ? 'at' : diffPct > 0 ? 'above' : 'below';

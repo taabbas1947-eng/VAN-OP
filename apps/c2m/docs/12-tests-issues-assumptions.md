@@ -1265,3 +1265,21 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 
 ## 3 Dec 2026: D-226, review fixes
 - 2 independent reviews of 4dd7218..92072ee: 19 findings, 18 fixed, 1 left by design (a list issued without the rrp column still compared on it). page-227 (10) for the pages review; page-222 (+3: no box for the COO, Enrich listed amber, 0 is off, freight on the client page); routes-224 strengthened; page-225 uses server sizes. Note for test writers: packIdx and clLines are kept once per data load; change ST before the first draw, as the app reloads data on every change.
+
+## 3 Dec 2026: D-227, live review of Approvals
+- page-227b (21): the COO has no certificate job, the CFO has it with due 5 Dec, Due then Overdue 2 working days on Tue 8 Dec; read notices 31 = more than 30 and 30 shown, exactly 30 = 30, the server's LIMIT 31; the urgent notice without No approval needed, read and unread; the pack named; costNoticeTail 1 pack / 4 packs; verLine's 4 cases. 17 of 21 fail on the code before (the 4 that pass check what did not change). routes-10a: the costNoticeTail lines follow the new wording.
+- Note for test writers: the page's body also holds the script's own text in jsdom, so a "does not show" check must read main, not body.
+- Open: V-Borate 17% 1 kg has no packing bill on live since 1 Dec, 14:21 (D-227, data for the CFO).
+
+## 3 Dec 2026: D-228, live review of Costs
+- page-228 (17): freight not counted with no Dealer or Farmer product, counted with one; Open recent cost changes, no Monday on the page, "put in by C2M" twice and "approved by Tahir"; the go-live text; meChange for a labour rate, a product moved, a packing price, a bill (items changed, unchanged with 1.0000 against 1), other kinds null, used by Month end; certificate buttons for the CFO only, the server's refusal; docs. On the code before: 1 passed (a Dealer product counts freight, as before), 5 failed, then the run stopped at meChange, which did not exist.
+- page-10c: its 2 checks that Freight is named under needs attention now check it is not (the fixture has no Dealer or Farmer product): the behaviour changed on purpose (D-228).
+- Open (data, for the CFO): November's 176,000 kg not charged labour and FOH (1 to 16 Nov had no Low or High rate); Fruitlish 3 L packing bill; 5 packs on "to itemise" figures; 4 packs with no bill (Chelated Zinc 2 and 25 kg, V-Borate 17% 1 kg, V-NPK 20:20:20 20 kg); Amino Acid N 50%.
+
+## 3 Dec 2026: D-229, live review of Reports
+- page-229 (19): lcJudge bfr and the unchanged states; vanMargin rows (Vital Urea amber before freight, Humi Grow not judged, Nitro Sulfur red on dealer and farmer punjab); the answer's count and lists, "before freight" in the cell; Cost history uses audWhy; the region not repeated; "Not on the dealer list, Sindh"; repSig for costs, prices and margin changes with their data; Price history's <br>; the docs.
+- Assumption: a list's freight is never negative, so GP before freight is the most a pack can make on it. Not confirmed with Tahir if a list could ever carry a freight credit.
+
+## 3 Dec 2026: D-230, live review of Setup
+- page-230 (20): From O2S lists the unplaced sales and the mapping; the Who filter's full names and the daily pull; the server's names, kinds, actions and items for cost changes, packages and list rows; from X to Y; Clients' distributor line; the list join; Monthly checks' month and materials; the developer note moved; the docs.
+- Open (parked, Tahir 3 Dec: next round, through code): the misspelt printed and client names, Naya Sawera Pesticides' region and price setting, Mhammad Mamoon (platform), Muhammad Irfan's list and sign-off, public holidays, November's checks and old rates. Detail in D-230.

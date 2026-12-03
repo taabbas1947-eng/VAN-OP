@@ -339,15 +339,16 @@ module.exports = function mountC2mRoutes(app, deps) {
    *  notice says how many packs moved and that their cost becomes the approved cost when the window closes; it never says "no pack moved"
    *  unless that was counted. Outside the window it reads as before. */
   function costNoticeTail(re, info) {
+    const pk = n => `${n} ${n === 1 ? 'pack' : 'packs'}`; // D-227: no (s)
     if (glOn() && !dryStore.getStore()) {
       const pct = info && info.pct != null && isFinite(info.pct) ? ` (${info.pct}%)` : '', closeDay = dWords(addDay(GL.until, 1));
       const mv = info && Number.isFinite(info.moved) ? info.moved : null;
-      const first = re ? ` ${re} pack(s) with no approved cost wait in a re-approval item for the CFO.` : '';
+      const first = re ? ` ${pk(re)} with no approved cost ${re === 1 ? 'waits' : 'wait'} in a re-approval item for the CFO.` : '';
       if (mv == null) return `Go-live window: no re-approval now. Packs moved are not counted on this notice; see "Costs that become approved" on Approvals.${first}`;
       if (!mv) return `No pack moved more than the re-approval %${pct}.${first}`;
-      return `Go-live window: ${mv} pack(s) moved more than the re-approval %${pct}. No re-approval now: on ${closeDay} the cost that day becomes the approved cost.${first}`;
+      return `Go-live window: ${pk(mv)} moved more than the re-approval %${pct}. No re-approval now: on ${closeDay} the cost that day becomes the approved cost.${first}`;
     }
-    return re ? `${re} pack(s) moved more than the re-approval % and wait in a re-approval item for the CFO.` : 'No pack moved more than the re-approval %.';
+    return re ? `${pk(re)} moved more than the re-approval % and ${re === 1 ? 'waits' : 'wait'} in a re-approval item for the CFO.` : 'No pack moved more than the re-approval %.';
   }
   const addDay = (d, n) => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   /** The person who proposed never approves (ruling 19; cost review 18 Oct 2026, D-63). */
@@ -571,7 +572,7 @@ module.exports = function mountC2mRoutes(app, deps) {
        so none is cut and Mark as read marks only what was shown; read as soon as the read mark is in. */
     const eNoticesMargin = has('see.margin') ? (() => { const pr = eReadUpto.then(([ns]) => { let up = 0; try { up = Number(JSON.parse((ns && ns[0] && ns[0].new_value) || '{}').upto) || 0; } catch (_) {}
       const W = `FROM c2m_notice WHERE for_role IN (${noticeKeys.map(() => '?').join(',')}) AND at >= DATE_SUB(?, INTERVAL 30 DAY)`;
-      return Promise.all([q(`SELECT * ${W} AND id > ? ORDER BY id DESC LIMIT 5000`, [...noticeKeys, now(), up]), q(`SELECT * ${W} AND id <= ? ORDER BY id DESC LIMIT 30`, [...noticeKeys, now(), up])]).then(([[a], [b]]) => [a.concat(b)]); }); pr.catch(() => {}); return pr; })() : null;
+      return Promise.all([q(`SELECT * ${W} AND id > ? ORDER BY id DESC LIMIT 5000`, [...noticeKeys, now(), up]), q(`SELECT * ${W} AND id <= ? ORDER BY id DESC LIMIT 31`, [...noticeKeys, now(), up])]).then(([[a], [b]]) => [a.concat(b)]); }); pr.catch(() => {}); return pr; })() : null;
     T('apply_due');
     // Speed: the reads below do not depend on each other, so all are sent together (one wait, not one after another).
     // They start after applyDueRevisions so they see what it applied. A read nobody uses is harmless; its error is ignored. A list-only role (it returns early) prefetches nothing and reads as before.
@@ -1355,10 +1356,10 @@ module.exports = function mountC2mRoutes(app, deps) {
     },
     async packing_bill(b) {
       const D = await engine.loadAll(q); const mv = movedPacks(D, b); // packs taken from another bill: a move, so it waits (push 2d)
-      if (!b.id) return { target: 'new:' + String(b.name || '').trim().slice(0, 160).toLowerCase().slice(0, 75), label: `Packing bill · ${String(b.name || '').trim()}${mv.length ? `, with ${mv.length} pack(s) moved to it` : ''}`, first: !mv.length };
+      if (!b.id) return { target: 'new:' + String(b.name || '').trim().slice(0, 160).toLowerCase().slice(0, 75), label: `Packing bill · ${String(b.name || '').trim()}${mv.length ? `, with ${mv.length} ${mv.length === 1 ? 'pack' : 'packs'} moved to it` : ''}`, first: !mv.length };
       const bill = D.packing.billById.get(Number(b.id)); if (!bill) throw bad('This packing bill is no longer in C2M. Press Refresh; if it is still missing, it was deleted.');
       const used = D.packs.some(p => Number(p.packing_bill_id) === bill.id); const changed = linesKey(b.lines) !== linesKey(bill.lines);
-      return { target: String(bill.id), label: `Packing bill · ${String(b.name || bill.name).trim()}${mv.length ? `, with ${mv.length} pack(s) moved to it` : ''}`, nowV: null, newV: null, first: !mv.length && (!used || !changed) };
+      return { target: String(bill.id), label: `Packing bill · ${String(b.name || bill.name).trim()}${mv.length ? `, with ${mv.length} ${mv.length === 1 ? 'pack' : 'packs'} moved to it` : ''}`, nowV: null, newV: null, first: !mv.length && (!used || !changed) };
     },
     async packing_assign(b) {
       const D = await engine.loadAll(q); const k = D.packs.find(x => Number(x.id) === Number(b.packId)); if (!k) throw bad('This pack is no longer in C2M. Press Refresh; if it is still missing, it was deleted.');
@@ -1453,7 +1454,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [[cur]] = await q('SELECT status FROM c2m_cost_pending WHERE id=? FOR UPDATE', [row.id]); if (!cur || cur.status !== 'waiting') throw moved();
       await fn(req, fake);
       const re = box.answer && box.answer.reapproval ? Number(box.answer.reapproval) : 0;
-      await q("UPDATE c2m_cost_pending SET status='applied', waiting_key=NULL, decided_by=?, decided_at=?, result_text=? WHERE id=?", [by, now(), `Went in. ${re ? re + ' pack(s) wait for re-approval.' : 'No pack moved more than the re-approval %.'}`, row.id]);
+      await q("UPDATE c2m_cost_pending SET status='applied', waiting_key=NULL, decided_by=?, decided_at=?, result_text=? WHERE id=?", [by, now(), `Went in. ${re ? (re === 1 ? '1 pack waits' : re + ' packs wait') + ' for re-approval.' : 'No pack moved more than the re-approval %.'}`, row.id]);
     });
     return box.answer || {};
   }
@@ -1468,7 +1469,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         catch (e) { if (e && e.status === 409) continue; bad1++; // approved or dropped a moment before: not a failure (review 2b, finding 9)
  await q("UPDATE c2m_cost_pending SET status='failed', waiting_key=NULL, decided_by='monday', decided_at=?, result_text=? WHERE id=? AND status='waiting'", [now(), String(e.message || e).slice(0, 400), r.id]).catch(() => {}); }
       }
-      if (n || bad1) { const t = `${NO_WAIT ? 'Waiting cost changes' : 'Monday costs'}: ${n} change(s) went in${bad1 ? `, ${bad1} could not (see Costs, Next week's costs)` : ''}.`; await notice('coo', t, 'C2M'); if (bad1) await notice('cfo', t, 'C2M'); }
+      if (n || bad1) { const t = `${NO_WAIT ? 'Waiting cost changes' : 'Monday costs'}: ${n} ${n === 1 ? 'change' : 'changes'} went in${bad1 ? `, ${bad1} could not (see Costs, Recent cost changes)` : ''}.`; await notice('coo', t, 'C2M'); if (bad1) await notice('cfo', t, 'C2M'); }
     } finally { applyBusy = false; if (n || bad1) writeVer++; } // push 10e (C-32)
     return n;
   }
@@ -1596,8 +1597,8 @@ module.exports = function mountC2mRoutes(app, deps) {
       if (addIds.length) { await q(`UPDATE c2m_client_pack SET packing_bill_id=? WHERE id IN (${qs(addIds)})`, [billId, ...addIds]); for (const k of addIds) await audit(req.c2m.user, 'client_pack', k, 'packing_bill', fromBill.get(k) ?? null, billId, `Ticked on bill "${nm}"`); }
       /* 1 re-approval item for the bill and its packs; a pack's first bill sends no re-approval (ruled 5 Nov) unless the pack has no
          approved cost yet, when its first approved cost waits for the CFO as before (D-41). */
-      if (id || addIds.length) re = await reapprovalFor(`Packing bill "${nm}" ${id ? 'changed' : 'made'}${addIds.length ? `, ${addIds.length} pack(s) put on it` : ''}, ${today()}`, (p, D2) => Number(p.packing_bill_id) === billId && !(firstSet.has(Number(p.id)) && engine.latestApproved(D2, p.id)));
-      if (id || addIds.length) await costNotice(req.c2m.user, `Packing bill "${nm}" ${id ? 'changed' : 'made'} by the ${req.c2m.label}${addIds.length ? `, ${addIds.length} pack(s) put on it` : ''}`, re);
+      if (id || addIds.length) re = await reapprovalFor(`Packing bill "${nm}" ${id ? 'changed' : 'made'}${addIds.length ? `, ${addIds.length} ${addIds.length === 1 ? 'pack' : 'packs'} put on it` : ''}, ${today()}`, (p, D2) => Number(p.packing_bill_id) === billId && !(firstSet.has(Number(p.id)) && engine.latestApproved(D2, p.id)));
+      if (id || addIds.length) await costNotice(req.c2m.user, `Packing bill "${nm}" ${id ? 'changed' : 'made'} by the ${req.c2m.label}${addIds.length ? `, ${addIds.length} ${addIds.length === 1 ? 'pack' : 'packs'} put on it` : ''}`, re);
     });
     res.json({ id: billId, reapproval: re });
   };
@@ -1615,7 +1616,8 @@ module.exports = function mountC2mRoutes(app, deps) {
       await audit(req.c2m.user, 'client_pack', p.id, 'packing_bill', p.packing_bill_id, billId || null, null);
       const firstBill = p.packing_bill_id == null; // its first bill: no re-approval unless it has no approved cost yet (ruled 5 Nov)
       re = await reapprovalFor(`Packing bill ${firstBill ? 'given to' : 'changed on'} a pack, ${today()}`, (x, D2) => x.id === p.id && !(firstBill && engine.latestApproved(D2, x.id)));
-      await costNotice(req.c2m.user, `Packing bill of pack ${p.id} ${firstBill ? 'given' : 'changed'} by the ${req.c2m.label}`, re);
+      const [[pn]] = await q('SELECT c.brand, c.sold_per, k.pack_size FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id WHERE k.id=?', [p.id]); const pkName = pn ? `the ${pn.brand} ${Number(pn.pack_size)} ${pn.sold_per} pack` : `pack ${p.id}`; // D-227: the pack by name, not its number
+      await costNotice(req.c2m.user, `Packing bill of ${pkName} ${firstBill ? 'given' : 'changed'} by the ${req.c2m.label}`, re);
     });
     res.json({ ok: true, reapproval: re });
   };
@@ -2153,7 +2155,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       for (const [r, v] of direct) { await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), r.k]); await notice('coo', `Setting changed: ${r.label} ${r.v} to ${v}`, req.c2m.user); await audit(req.c2m.user, 'setting', r.k, 'change', r.v, v, null); if (r.k === 'fed_pct') await refedLists(req.c2m.user); }
       if (Object.keys(pend).length) {
         const why = String((req.body || {}).why || '').trim().slice(0, 200); /* a list's target or freight carries why, for Tahir (D-153) */
-        const summary = (rows.filter(r => pend[r.k] != null).map(r => `${r.label} ${String(r.v).trim() === '' ? 'not set' : r.v} to ${pend[r.k]}`).join('; ') + (why ? `. Why: ${why}` : '')).slice(0, 400); /* the column holds 400 (review 3b, finding 6) */
+        const summary = (rows.filter(r => pend[r.k] != null).map(r => `${r.label} from ${String(r.v).trim() === '' ? 'not set' : r.v} to ${pend[r.k]}`).join('; ') + (why ? `. Why: ${why}` : '')).slice(0, 400); /* the column holds 400 (review 3b, finding 6) */
         if (Object.keys(pend).some(isListSet) && !why) throw bad('Write why the list target or freight changes: the COO reads it before he approves.');
         /* D-206 (A5 of the review of 1 Dec 2026, Tahir: "Refuse the second"): 1 waiting request per setting; the open requests are locked, so 2 saves at once cannot both pass */
         const [openR] = await q("SELECT id, changes_json FROM c2m_setting_request WHERE status='open' FOR UPDATE");
@@ -2749,6 +2751,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const { month, kind, data } = req.body || {};
     if (kind === 'rate_check' && (!mayDo(req, 'actuals.ratecheck') || (!req.c2m.admin && mayDo(req, 'rate.save')))) throw Object.assign(new Error(mayDo(req, 'rate.save') ? 'The rate check is done by a second person, not by the person who entered the rates.' : 'Your role cannot do this in C2M.'), { status: 403 });
     if (kind === 'tie_books' && !mayDo(req, 'actuals.tiebooks')) throw Object.assign(new Error('Your role cannot do this in C2M.'), { status: 403 });
+    if (kind === 'lf_cert' && req.c2m.admin) throw Object.assign(new Error('The labour and FOH certificate is the CFO\'s to give.'), { status: 403 }); // D-228 (Tahir, 3 Dec 2026: "CFO only")
     if (kind === 'lf_cert' && !mayDo(req, 'labour.manage')) throw Object.assign(new Error('Your role cannot do this in C2M.'), { status: 403 }); // monthly labour and FOH certificate (R15, D-150)
     if (!['rate_check', 'tie_books', 'lf_cert'].includes(kind) || !/^\d{4}-\d{2}$/.test(String(month))) throw bad('Pick the month and the check.');
     await refuseLocked(month); /* R9: a locked month's checks do not change */
@@ -3880,8 +3883,8 @@ module.exports = function mountC2mRoutes(app, deps) {
      Read only. Each entry gets the name of what changed (product, pack, client, material, packing item, setting) in place of its number. */
   const AUDIT_KIND = {
     recipes: ['recipe', 'grade_nutrients', 'material', 'material_type', 'nutrient', 'declared_grade', 'density'],
-    costs: ['recipe:cost_approved', 'client_pack:cost_approved', 'client_product:cost_approved', 'reapproval', 'rate', 'packing_bill', 'packing_item', 'packing_rate', 'conversion_rule', 'freight', 'monthly_actual', 'monthly_check', 'first_cost_sweep', 'import_item', 'client_pack:packing_bill'],
-    prices: ['price', 'list_revision', 'list_price', 'list_master', 'price_doc', 'target', 'target_request'],
+    costs: ['recipe:cost_approved', 'client_pack:cost_approved', 'client_product:cost_approved', 'reapproval', 'cost_pending', 'rate', 'packing_bill', 'packing_item', 'packing_rate', 'conversion_rule', 'freight', 'monthly_actual', 'monthly_check', 'first_cost_sweep', 'import_item', 'client_pack:packing_bill'],
+    prices: ['price', 'list_revision', 'list_bundle', 'list_price', 'list_master', 'price_doc', 'target', 'target_request'], /* D-230: packages and cost changes were filed under Settings */
     products: ['client_product', 'client_pack', 'customer', 'product_family', 'product_variant', 'product_name'],
     settings: ['setting', 'setting_request', 'role', 'sync', 'grant', 'holiday'],
   };
@@ -3896,11 +3899,13 @@ module.exports = function mountC2mRoutes(app, deps) {
     mine.forEach(x => { parts.push('(entity=? AND action=?)'); P.push(...x.split(':')); });
     if (kind === 'settings') { const all = Object.values(AUDIT_KIND).flat().filter(x => !x.includes(':')); parts.push(`entity NOT IN (${all.map(() => '?').join(',')})`); P.push(...all); } // anything not filed elsewhere
     return { sql: '(' + parts.join(' OR ') + ')', P }; };
-  const AUD_THING = { product_name: 'Product name', client_product: 'Product', client_pack: 'Pack', customer: 'Client', price: 'Price', recipe: 'Recipe', reapproval: 'Re-approval', rate: 'Material rate', packing_bill: 'Packing bill', packing_item: 'Packing item', packing_rate: 'Packing rate', product_family: 'Product', product_variant: 'Variant', setting: 'Setting', setting_request: 'Setting change', sync: 'O2S data', target: 'Target GP', target_request: 'Target GP change', first_cost_sweep: 'Packs with no approved cost', saved_report: 'Saved report', list_revision: 'List revision', list_price: 'List row', list_master: 'Price lists', price_doc: 'Price list PDF', material: 'Material', grade_nutrients: 'Nutrients', density: 'Density', nutrient: 'Nutrient list', declared_grade: 'Declared grade', material_type: 'Material class', conversion_rule: 'Labour and FOH rate', freight: 'Freight', monthly_actual: 'Monthly actuals', monthly_check: 'Monthly check', grant: 'List access', role: 'Role', import_item: 'Sheet item', signoff: 'Role page', notices_read: 'Notices' };
-  const AUD_DID = { open: 'opened', close: 'closed', add: 'added', create: 'created', save: 'saved', edit: 'changed', update: 'changed', change: 'changed', remove: 'removed', delete: 'deleted', propose: 'proposed', approve: 'approved', sent_back: 'sent back', withdrawn: 'withdrawn', 'taken back': 'taken back', cancelled: 'cancelled', ended: 'ended', replaced: 'replaced', 'end restored': 'end date restored', request: 'requested', refuse: 'refused', dismiss: 'dismissed', pull: 'pulled', run: 'put on Approvals', cost_approved: 'cost approved', endorsed: 'endorsed', reviewed: 'reviewed', sent: 'sent on', new: 'new version started', lines: 'lines changed', packing_bill: 'packing bill changed', add_variant: 'variant added', follow: 'set to follow a product', type: 'product type changed', variant: 'variant tagged', group: 'group changed', name: 'name changed', print_name: 'printed name changed', class: 'class set', retire: 'taken out of use', copy: 'copied', grant: 'given', link: 'linked', rename: 'renamed', left_list: 'left the list', applied: 'in force', carried: 'carried into the master', done: 'done', reprocessed: 'reprocessed flag changed', 'in use': 'back in use', 'out of use': 'out of use', in_use: 'back in use', out_of_use: 'out of use', 'all clients': 'all clients given', 'no clients': 'no clients', 'FED changed': 'FED changed', 'cost moved since shown': 'cost moved since shown', 'left: not costed': 'left: not costed', 'left: within threshold': 'left: within the threshold', spelling: 'O2S spelling kept', spec: 'description changed', o2s_names: 'O2S spellings changed', not_c2m_pack: 'marked not a C2M pack', unlink: 'unlinked', imported: 'imported', accept: 'accepted', reject: 'rejected', signed: 'read and signed', read: 'marked as read' };
+  const AUD_THING = { product_name: 'Product name', client_product: 'Product', client_pack: 'Pack', customer: 'Client', price: 'Price', recipe: 'Recipe', reapproval: 'Re-approval', rate: 'Material rate', packing_bill: 'Packing bill', packing_item: 'Packing item', packing_rate: 'Packing rate', product_family: 'Product', product_variant: 'Variant', setting: 'Setting', setting_request: 'Setting change', sync: 'O2S data', target: 'Target GP', target_request: 'Target GP change', first_cost_sweep: 'Packs with no approved cost', saved_report: 'Saved report', list_revision: 'List revision', list_price: 'List row', list_master: 'Price lists', price_doc: 'Price list PDF', material: 'Material', grade_nutrients: 'Nutrients', density: 'Density', nutrient: 'Nutrient list', declared_grade: 'Declared grade', material_type: 'Material class', conversion_rule: 'Labour and FOH rate', freight: 'Freight', monthly_actual: 'Monthly actuals', monthly_check: 'Monthly check', grant: 'List access', role: 'Role', import_item: 'Sheet item', signoff: 'Role page', notices_read: 'Notices', cost_pending: 'Cost change', list_bundle: 'Price list package' };
+  const AUD_DID = { open: 'opened', close: 'closed', add: 'added', create: 'created', save: 'saved', edit: 'changed', update: 'changed', change: 'changed', remove: 'removed', delete: 'deleted', propose: 'proposed', approve: 'approved', sent_back: 'sent back', withdrawn: 'withdrawn', 'taken back': 'taken back', cancelled: 'cancelled', ended: 'ended', replaced: 'replaced', 'end restored': 'end date restored', request: 'requested', refuse: 'refused', dismiss: 'dismissed', pull: 'pulled', run: 'put on Approvals', cost_approved: 'cost approved', endorsed: 'endorsed', reviewed: 'reviewed', sent: 'sent on', new: 'new version started', lines: 'lines changed', packing_bill: 'packing bill changed', add_variant: 'variant added', follow: 'set to follow a product', type: 'product type changed', variant: 'variant tagged', group: 'group changed', name: 'name changed', print_name: 'printed name changed', class: 'class set', retire: 'taken out of use', copy: 'copied', grant: 'given', link: 'linked', rename: 'renamed', left_list: 'left the list', applied: 'in force', carried: 'carried into the master', done: 'done', reprocessed: 'reprocessed flag changed', 'in use': 'back in use', 'out of use': 'out of use', in_use: 'back in use', out_of_use: 'out of use', 'all clients': 'all clients given', 'no clients': 'no clients', 'FED changed': 'FED changed', 'cost moved since shown': 'cost moved since shown', 'left: not costed': 'left: not costed', 'left: within threshold': 'left: within the threshold', spelling: 'O2S spelling kept', spec: 'description changed', o2s_names: 'O2S spellings changed', not_c2m_pack: 'marked not a C2M pack', unlink: 'unlinked', imported: 'imported', accept: 'accepted', reject: 'rejected', signed: 'read and signed', read: 'marked as read', approve_urgent: 'approved at once', hold: 'saved', drop: 'dropped', urgent: 'sent as urgent', printed_mrp: 'set to 1 printed MRP per pack', one_price: 'set to 1 price in Sindh' } /* D-230 */;
   const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const isoWords = t => String(t == null ? '' : t).replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g, (m, y, mo, d) => `${+d} ${MON3[+mo - 1]} ${y}`);
-  const audWhy = t => isoWords(String(t || '').replace(/\s*\((?:D-\d+[^)]*|ruling[^)]*|review[^)]*|R\d+[^)]*)\)/gi, '').replace(/\s*\bD-\d+\b,?/g, '').replace(/\s{2,}/g, ' ').trim());
+  const LISTK = { dist: 'Distributor list', dealer: 'Dealer list', farmer: 'Farmer list' };
+  const audWhy = t => isoWords(String(t || '').replace(/\s*\((?:D-\d+[^)]*|ruling[^)]*|review[^)]*|R\d+[^)]*)\)/gi, '').replace(/\s*\bD-\d+\b,?/g, '').replace(/\s{2,}/g, ' ').trim())
+    .replace(/^:\s*/, '').replace(/^(dist|dealer|farmer)\b(?: list)?/, (m, k) => LISTK[k]).replace(/^./, c => c.toUpperCase()); /* D-230: no leading colon or code word */
   const AUDIT_CAP = 5000;
   /* ---------- Reports (push 5a, R28, R30, R51, D-157): read only, for the roles that see margin (Reports is theirs) ---------- */
   /** Cost history (R51, pack cost only): every approved cost of every pack, with its parts and the same pack's cost before it. */
@@ -4062,6 +4067,9 @@ module.exports = function mountC2mRoutes(app, deps) {
     const docs = await pick('price_doc', 'SELECT id, ref FROM c2m_price_doc WHERE id IN (?)');
     const sreqs = await pick('setting_request', 'SELECT id, summary FROM c2m_setting_request WHERE id IN (?)');
     const reaps = await pick('reapproval', 'SELECT id, cause FROM c2m_reapproval WHERE id IN (?)');
+    const cpend = await pick('cost_pending', 'SELECT id, label FROM c2m_cost_pending WHERE id IN (?)'); // D-230: each record names its item
+    const lrows = await pick('list_price', 'SELECT id, list_name, data_json FROM c2m_list_price WHERE id IN (?)');
+    const bund = new Map(); { const L = ids('list_bundle'); if (L.length) (await soft(`SELECT bundle_id, list_name FROM c2m_list_revision WHERE bundle_id IN (${L.map(() => '?').join(',')})`, L)).forEach(x => { const k = Number(x.bundle_id); bund.set(k, [...new Set((bund.get(k) || []).concat(x.list_name))]); }); }
     const [people] = await q("SELECT a.username, a.name FROM user_module_roles r JOIN auth_users a ON a.username=r.username WHERE r.module='c2m'").catch(() => [[]]);
     const nameOf = new Map(people.map(x => [String(x.username).toLowerCase(), x.name]));
     const LISTW = { dist: 'Distributor list', dealer: 'Dealer list', farmer: 'Farmer list', mrp: 'MRP printing list' };
@@ -4082,7 +4090,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         case 'target_request': { const x = treq.get(n); return x ? cpName(x.client_product_id) : null; }
         case 'list_revision': { const x = revs.get(n); return x ? LISTW[x.list_name] || x.list_name : null; }
         case 'price_doc': { const x = docs.get(n); return x ? x.ref : null; }
-        case 'setting_request': { const x = sreqs.get(n); return x ? x.summary : null; }
+        case 'setting_request': { const x = sreqs.get(n); return x ? String(x.summary).replace(/(^|; )([^;]*?) (not set|-?[\d.,]+) to (-?[\d.,]+)/g, (m, a, l, f, t) => / from$/.test(l) ? m : `${a}${l} from ${f} to ${t}`) : null; } // D-230: older summaries read "X not set to 35"
         case 'reapproval': { const x = reaps.get(n); return x ? isoWords(x.cause) : null; }
         case 'setting': { const r = (D.settings.rows || []).find(x => x.k === id); return r && r.label ? r.label : id; }
         case 'grant': return nameOf.get(String(id || '').toLowerCase()) || id;
@@ -4091,12 +4099,15 @@ module.exports = function mountC2mRoutes(app, deps) {
         case 'monthly_check': case 'monthly_actual': { const m = /^(\d{4})-(\d{2})(?::(.*))?$/.exec(String(id || '')); return m ? `${MON3[+m[2] - 1]} ${m[1]}${m[3] ? ', ' + m[3].replace(/_/g, ' ') : ''}` : id; }
         case 'freight': return id ? String(id).split('|').filter(Boolean).join(', ') : null;
         case 'list_master': return 'All price lists';
-        case 'list_price': return LISTW[id] || (id === 'all' ? 'Every list' : id);
+        case 'list_price': { const x = lrows.get(n); if (x) { let d = {}; try { d = JSON.parse(x.data_json); } catch (_) {} const nm = d.listName || d.p || ''; return (LISTW[x.list_name] || x.list_name) + (nm ? ': ' + nm : ''); } return LISTW[id] || (id === 'all' ? 'Every list' : /^\d+$/.test(String(id)) ? 'A list row no longer there' : id); }
+        case 'cost_pending': { const x = cpend.get(n); return x ? x.label : null; }
+        case 'list_bundle': { const L = bund.get(n); return L && L.length ? L.map(l => LISTW[l] || l).join(', ') : null; }
         default: return id && !/^\d+$/.test(String(id)) ? String(id).replace(/_/g, ' ') : null; } };
-    let out = rows.map(a => { const byName = a.by_user === 'c2m' ? 'C2M' : /^migration/.test(a.by_user) ? 'Data correction' : nameOf.get(String(a.by_user || '').toLowerCase()) || a.by_user;
+    const BYN = u => u === 'c2m' ? 'C2M' : u === 'c2m-auto' ? 'C2M, daily O2S pull' : u === 'import' ? 'Import from the cost sheets' : /^migration/.test(u) ? 'Data correction by IT, ' + u : null; // D-230: 1 label each
+    let out = rows.map(a => { const byName = BYN(a.by_user) || nameOf.get(String(a.by_user || '').toLowerCase()) || a.by_user;
       return { at: a.at, by: a.by_user, byName, entity: a.entity, action: a.action, kind: auditKindOf(a), item: itemOf(a), id: a.entity_id, what: `${AUD_THING[a.entity] || String(a.entity).replace(/_/g, ' ')} ${AUD_DID[a.action] || String(a.action).replace(/_/g, ' ')}`, why: audWhy(a.why) }; });
     if (text) { const t = text.toLowerCase(); out = out.filter(a => [a.item, a.why, a.byName, a.what].some(x => String(x || '').toLowerCase().includes(t))); } // the words on screen (review r4, finding 14)
-    const [byU] = await q('SELECT DISTINCT by_user FROM c2m_audit'); const people2 = byU.map(x => ({ u: x.by_user, n: x.by_user === 'c2m' ? 'C2M' : /^migration/.test(x.by_user) ? 'Data correction by IT' : nameOf.get(String(x.by_user || '').toLowerCase()) || x.by_user })).sort((a, b) => String(a.n).localeCompare(String(b.n)));
+    const [byU] = await q('SELECT DISTINCT by_user FROM c2m_audit'); const people2 = byU.map(x => ({ u: x.by_user, n: BYN(x.by_user) || nameOf.get(String(x.by_user || '').toLowerCase()) || x.by_user })).sort((a, b) => String(a.n).localeCompare(String(b.n)));
     res.json({ rows: out.slice(0, 300), total: out.length, capped, cap: AUDIT_CAP, people: people2 });
   }));
 

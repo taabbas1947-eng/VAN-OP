@@ -310,3 +310,12 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 | F-27 | Margin ladder (D-222, 3 Dec 2026), over trucks with a cost: C = company GP target; for each sale s = qty x price, g = its GP, t = its target (F-23; none set: C). GP at company target = sum(s) x C; targets agreed below it = sum(s x (C - t)); below own target = sum(s x t - g); GP made = sum(g) = GP at company target - agreed - below own, exactly. By product: the same sums over its sales. Approvals: a product whose agreed part in the last closed month is above the amount set (mix_alert_rs). | Rs, % to 1 place | Syngenta: s 55.9M at t 18.8%, GP -3.8%; s 47.2M at t 19.5%, GP 26.0%; C 21.5%: 22.17M - 2.45M - 9.57M = 10.15M | D-222 | page-222 |
 | B-24 | A white label client price has at most 2 decimals (paisa), e.g. 207.87 per kg (D-224, 3 Dec 2026; was whole rupees from 22 Oct 2026). VAN brand list prices and the printed MRP stay whole rupees (D-203, D-207). | Rs per kg or L, 2 places | 207.87 accepted; 207.875 refused, 207.88 suggested | D-224 | routes-224 |
 | F-28 | Price per pack on the client price table (D-225): price per kg or L x pack size (a ml or g pack in L or kg), Rs without FED, 2 places. | Rs, 2 places | 176.71 x 25 kg = 4,417.75; 212.30 x 0.5 L = 106.15 | D-225 | page-225 |
+
+## 3 Dec 2026 (D-227)
+- No formula changed. Rule: Certify labour and FOH is the CFO's job (the COO does not get it); due by the 5th for the month before; after the 5th it is overdue, counted in working days (Monday to Saturday, holidays out), as the rate check.
+
+## 3 Dec 2026 (D-228)
+- No formula changed. Rule: a Costs card is "needs attention" when it is Problem or To do, or Not set up while something uses it (freight: a Dealer or Farmer product). The labour and FOH certificate is given by the CFO only; the server refuses it from the administrator.
+
+## 3 Dec 2026 (D-229)
+- No formula changed. Rule (Tahir, "Yes, with A"): on a VAN brand list with a target and no freight, a price is amber, "below target before freight", when (price ex FED − cost before freight) ÷ price ex FED × 100 < target − 0.05. Freight can only lower GP, so the pack will stay below after freight. Above that it stays "freight not set", not judged. Below cost is red at once, as before.

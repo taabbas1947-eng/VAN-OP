@@ -1401,3 +1401,15 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03j: fixes from an independent review (D-226)
 - A client with no product never shows another client's prices; Add as client shows its form on the list; the fix reason is visible in State; sticky headers and phone cards fixed; margin ladder details.
+
+## 2026-12-03k: Approvals, checked on live (D-227)
+- Certify labour and FOH: CFO only, with Due and Overdue. Read notices says "more than 30" when it is. A notice asking for a decision no longer says No approval needed. Packing notices name the pack. No more "(s)". The product heading names the approved recipe version, then the one in progress. Not pushed. No migration.
+
+## 2026-12-03l: Costs, checked on live (D-228)
+- Freight is not "needs attention" while no product uses it. Next week's costs is Recent cost changes, with no Monday in it. The go-live text has no Monday wait. Month end's change list names the rate, product, item or bill, with Rs and dates. The labour and FOH certificate is the CFO's alone (page and server). Not pushed. No migration.
+
+## 2026-12-03m: Reports, checked on live (D-229)
+- VAN brand list margin and List prices mark a price below its target before freight while the freight is not set. A pack below cost on several lists names them all. Cost history's Why in words; the PO report's client line and list name; the "new" mark of 3 history reports comes back; Price history's note on its own line.
+
+## 2026-12-03n: Setup, checked on live (D-230)
+- From O2S lists the sales C2M could not place and the field mapping. The change record names cost changes, price list packages, list rows and people in plain words, and files them right. Clients' distributor and dealer lines, Products and variants' list names and Monthly checks' months read right.

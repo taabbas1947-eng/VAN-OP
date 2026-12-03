@@ -29,7 +29,7 @@ setTimeout(() => {
     E("vpF = 'wait'"); d = V(); ok(d.querySelectorAll('tbody tr.go').length === 1, 'recipe waiting 1'); E("vpF = 'all'");
     // Costs
     E('scr = "costs"; cpart = null'); const c = doc.createElement('div'); c.innerHTML = E('vCosts()'); const ct = c.textContent.replace(/\s+/g, ' ');
-    ok(/need attention: .*Month end/.test(ct) && /Freight cost/.test(ct.match(/need attention: [^.]*\./)[0]), 'answer names them: ' + ct.match(/\d of \d need attention: [^.]*\./));
+    ok(/need attention: .*Month end/.test(ct) && !/Freight cost/.test(ct.match(/need attention: [^.]*\./)[0]), 'answer names them; D-228: not freight while no Dealer or Farmer product uses it: ' + ct.match(/\d of \d need attention: [^.]*\./));
     const boxes = [...c.querySelectorAll('.cb2 .cbox')]; ok(boxes.length === 6 && boxes.every(b => b.dataset.cbox && b.querySelector('.cf button[data-cpart="' + b.dataset.cbox + '"]')), 'D-192: every card has its own Open button');
     ok(boxes.every(b => b.tagName === 'DIV') && boxes.filter(b => !/s-ok/.test(b.className)).every(b => b.querySelector('.cbl .cgo[data-cpart]')), 'D-192: a card is not 1 button; a card with something to settle has a link for it');
     const order = boxes.map(b => b.dataset.cbox); ok(order.indexOf('month') < order.indexOf('materials') && order.indexOf('freight') < order.indexOf('materials'), 'attention first: ' + order.join(','));
@@ -49,7 +49,7 @@ setTimeout(() => {
     ok(/Waiting/.test(fr2.textContent) && /s-wait/.test(fr2.className) && /Last change 17 Nov/.test(fr2.textContent) && !/Freight cost/.test((c2.textContent.match(/need attention: [^.]*\./) || [''])[0]), 'freight later-dated waits: ' + fr2.textContent.replace(/\s+/g, ' '));
     E("ST.freight = [{ segment: 'A', region: 'Lahore', valid_from: '2026-11-24', rs_per_kg: 3 }]");
     const c3 = doc.createElement('div'); c3.innerHTML = E('vCosts()'); const fr3 = c3.querySelector('[data-cbox="freight"]');
-    ok(/Not set up/.test(fr3.textContent) && /starts later/.test(fr3.textContent) && /Freight cost/.test((c3.textContent.match(/need attention: [^.]*\./) || [''])[0]), 'no rate today is Not set up even with a later one: ' + fr3.textContent.replace(/\s+/g, ' '));
+    ok(/Not set up/.test(fr3.textContent) && /starts later/.test(fr3.textContent) && !/Freight cost/.test((c3.textContent.match(/need attention: [^.]*\./) || [''])[0]), 'no rate today is Not set up even with a later one (D-228: not counted while no product uses freight): ' + fr3.textContent.replace(/\s+/g, ' '));
     E("ST.freight = []; ST.pending = [{ id: 1, status: 'waiting', kind: 'rate' }]");
     const c4 = doc.createElement('div'); c4.innerHTML = E('vCosts()'); const ma4 = c4.querySelector('[data-cbox="materials"]');
     ok(/To do/.test(ma4.textContent) && /save it again or drop it/.test(ma4.textContent), 'in the window a Monday wait is To do: ' + ma4.textContent.replace(/\s+/g, ' '));

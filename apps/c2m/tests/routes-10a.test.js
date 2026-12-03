@@ -51,11 +51,11 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const src = require('fs').readFileSync(ROUTES, 'utf8'); const m = src.match(/function costNoticeTail\(re, info\) \{[\s\S]*?\r?\n  \}\r?\n/); ok(!!m, 'costNoticeTail found');
   const mk = (on) => new Function('glOn', 'dryStore', 'GL', 'dWords', 'addDay', m[0] + '; return costNoticeTail;')(() => on, { getStore: () => null }, { until: '2026-11-30' }, d => d, (d, n) => '2026-12-01');
   const inW = mk(true), outW = mk(false);
-  ok(/3 pack\(s\) moved more than the re-approval % \(3%\)/.test(inW(0, { moved: 3, first: 0, pct: 3 })) && /2026-12-01/.test(inW(0, { moved: 3, pct: 3 })), 'window, moved 3: ' + inW(0, { moved: 3, pct: 3 }));
+  ok(/3 packs moved more than the re-approval % \(3%\)/.test(inW(0, { moved: 3, first: 0, pct: 3 })) && /2026-12-01/.test(inW(0, { moved: 3, pct: 3 })), 'window, moved 3: ' + inW(0, { moved: 3, pct: 3 }));
   ok(/^No pack moved more than the re-approval % \(3%\)\.$/.test(inW(0, { moved: 0, pct: 3 })), 'window, counted 0: ' + inW(0, { moved: 0, pct: 3 }));
   ok(/not counted on this notice/.test(inW(0, undefined)) && !/^No pack moved/.test(inW(0, undefined)), 'window, not counted never says none: ' + inW(0, undefined));
-  ok(/2 pack\(s\) with no approved cost/.test(inW(2, { moved: 1, pct: 3 })), 'window, first costs said: ' + inW(2, { moved: 1, pct: 3 }));
-  ok(outW(4, { moved: 4 }) === '4 pack(s) moved more than the re-approval % and wait in a re-approval item for the CFO.' && outW(0) === 'No pack moved more than the re-approval %.', 'outside window unchanged');
+  ok(/2 packs with no approved cost wait/.test(inW(2, { moved: 1, pct: 3 })), 'window, first costs said: ' + inW(2, { moved: 1, pct: 3 }));
+  ok(outW(4, { moved: 4 }) === '4 packs moved more than the re-approval % and wait in a re-approval item for the CFO.' && outW(0) === 'No pack moved more than the re-approval %.', 'outside window unchanged (D-227: packs, not pack(s))');
   srv.close(); await pool.end();
   console.log(`routes-10a: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

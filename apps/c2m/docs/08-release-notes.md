@@ -1386,3 +1386,9 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03e: recommended retail price on the Distributor and Dealer lists (D-220)
 - Lists 1 and 2 print the farmer price of the region (Punjab; Sindh cash) as the recommended retail price, in place of the printed MRP; the printed MRP stays optional in the builder.
+
+## 2026-12-03f: Products, 1 table (D-221)
+- Every product in 1 table, VAN brand and white label alike, rows to fix first; Group by client optional; a row opens the product page.
+
+## 2026-12-03g: Margin, where the gap comes from (D-222)
+- The margin ladder on Margin and on each client page: GP at the company target, less the agreed targets, less the products below their own target, = the GP made; What pulls GP down. An amount the CFO sends and the COO approves raises an Approvals line for a low target at high volume.

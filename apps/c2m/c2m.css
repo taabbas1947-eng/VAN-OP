@@ -748,3 +748,11 @@ main .vgrid td{vertical-align:top}.vgrid th:first-child,.vgrid td:first-child{mi
 .rlf{display:grid;grid-template-columns:auto auto;gap:1px 12px;font-size:12px;color:var(--muted)}.rlf b{color:var(--ink);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.rlf b.over{color:var(--over)}.rlf b.late{color:var(--late)}.rlf b.ok{color:var(--ok)}.rlf i{font-style:normal;font-size:12px;color:var(--muted)}
 .rlnote{font-size:12px;margin:8px 0 0}
 @media (max-width:640px){.rlane{grid-template-columns:1fr}.rlc{min-width:0;flex:1 1 140px;min-height:44px}}
+
+/* D-221: Products, 1 flat table */
+.pgbar{display:flex;justify-content:flex-end;margin:6px 0}table.prt tr.pgh th{background:var(--soft,#eef1f5);text-align:left;font-size:12px;padding:6px 12px}table.prt td .sub2{display:block}
+
+/* D-222: the margin ladder */
+.ladbox{margin:0 0 12px}.lad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.lad .v{text-align:right;font-variant-numeric:tabular-nums}
+.lad.tot{font-weight:600}.lad.ind{padding-left:18px;font-size:12px;color:var(--muted)}.lad.amb .v{color:var(--late)}.lad.red .v{color:var(--over)}.lad.ok .v{color:var(--ok)}
+.ladalert{margin:12px 0 0;align-items:flex-end}.ladalert label{flex:1 1 320px}

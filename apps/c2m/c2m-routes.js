@@ -513,9 +513,10 @@ module.exports = function mountC2mRoutes(app, deps) {
   /* Push 3b (R3, R34, D-153): each VAN price list has a target GP % (lt_) and a freight Rs per kg (lf_), held as company settings.
      The rows are made when first approved, so no migration is needed. Yawar sends, Tahir approves, as every setting. */
   const LIST_SET = { dist: 'Distributor', dealer: 'Dealer, Sindh', farmer_pb: 'Farmer, Punjab', farmer_sn: 'Farmer, Sindh cash', farmer_snc: 'Farmer, Sindh credit' };
+  const MIX_ROW = { k: 'mix_alert_rs', v: '', label: 'Approvals: an agreed target that costs more than, Rs a month (margin ladder)', needs_approval: 1 }; // D-222: empty until the COO approves an amount
   const LIST_ROWS = Object.entries(LIST_SET).flatMap(([k, n]) => [{ k: 'lt_' + k, v: '', label: `${n} list, target GP %`, needs_approval: 1 }, { k: 'lf_' + k, v: '', label: `${n} list, freight Rs per kg`, needs_approval: 1 }]);
   const isListSet = k => /^l[tf]_(dist|dealer|farmer_pb|farmer_sn|farmer_snc)$/.test(k);
-  const MARGIN_SETTINGS = ['budget_gp', 'ambition_gp', 'wl_budget_gp', 'red_gap_pts', 'red_share_pct', 'reapprove_pct', 'rate_warn_pct', 'forward_months', 'conv_budget_month', 'fed_pct'];
+  const MARGIN_SETTINGS = ['mix_alert_rs', 'budget_gp', 'ambition_gp', 'wl_budget_gp', 'red_gap_pts', 'red_share_pct', 'reapprove_pct', 'rate_warn_pct', 'forward_months', 'conv_budget_month', 'fed_pct'];
   const isViewerRole = R => !!(R && R.can.has('see.granted_lists') && !R.can.has('see.products'));
   const meOf = (acc, user) => ({ user, role: acc.role, label: acc.label, admin: acc.admin, actions: acc.actions, nav: acc.nav, more: acc.more || [] });
   app.get('/api/c2m/me', (req, res) => res.json({ ...meOf(req.c2m, req.c2m.user), name: req.c2m.name }));
@@ -2144,7 +2145,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (Object.keys(ch).some(k => /^pl_seq_/.test(k))) throw bad('Price list numbers are given by C2M, not set in Company settings.');
     if (Object.keys(ch).some(k => /^pub_/.test(k))) throw bad('The public price link is changed on Price lists (Make a new link), not in Company settings.'); // review of D-215 (3) // push 10e (review P-5) // review m1
     const [rows] = await q('SELECT k, v, label, needs_approval FROM c2m_setting'); rows.forEach(r => { if (r.k === 'budget_gp') { r.needs_approval = 1; r.label = 'Company GP target, %'; } if (isListSet(r.k)) r.needs_approval = 1; });
-    for (const L of LIST_ROWS) if (!rows.some(r => r.k === L.k)) rows.push({ ...L }); /* a list's target and freight: not set until first approved (D-153) */
+    for (const L of LIST_ROWS.concat([MIX_ROW])) if (!rows.some(r => r.k === L.k)) rows.push({ ...L }); /* a list's target and freight: not set until first approved (D-153); D-222 the ladder's amount */
     for (const [k, v] of Object.entries(ch)) if (/^lt_/.test(k) && isListSet(k) && String(v).trim() !== '' && !(strictNum(v) > 0 && strictNum(v) < 100)) throw bad('A list target is a % above 0 and below 100.'); // D-75: waits for Tahir, under the name Setup shows (no SQL needed)
     const pend = {}, direct = [];
     for (const r of rows) if (ch[r.k] != null && String(ch[r.k]) !== String(r.v)) { if (String(ch[r.k]).trim() === '' || !(strictNum(ch[r.k]) >= 0)) throw bad(`${r.label}: type a number (digits only). An empty box is not saved, since it would count as 0 (audit 4 Nov 2026, fault A3).`); if (r.k === 'fed_pct' && !(Number(ch[r.k]) > 0 && Number(ch[r.k]) < 100)) throw bad(`${r.label}: type a % above 0 and below 100.`); if (r.k === 'forward_months' && !(Number.isInteger(strictNum(ch[r.k])) && strictNum(ch[r.k]) >= 1 && strictNum(ch[r.k]) <= 24)) throw bad(`${r.label}: type whole months, from 1 to 24.`); /* D-206 (F5) */ if (/_gp$/.test(r.k) && !(strictNum(ch[r.k]) < 100)) throw bad(`${r.label}: type a % below 100.`); /* C2, 24 Nov 2026: a GP target of 100% or more has no price that meets it */ (r.needs_approval ? (pend[r.k] = String(ch[r.k])) : direct.push([r, String(ch[r.k])])); }
@@ -2170,7 +2171,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const [u] = await q("UPDATE c2m_setting_request SET status=?, decided_by=?, decided_at=? WHERE id=? AND status='open'", [req.params.act === 'approve' ? 'approved' : 'refused', req.c2m.user, now(), r.id]); if (!u.affectedRows) throw moved();
       if (req.params.act === 'approve') for (const [k, v] of Object.entries(JSON.parse(r.changes_json))) {
         const [[old]] = await q('SELECT v FROM c2m_setting WHERE k=?', [k]);
-        if (!old && isListSet(k)) await q('INSERT INTO c2m_setting (k, v, label, needs_approval, updated_by, updated_at) VALUES (?,?,?,1,?,?) ON DUPLICATE KEY UPDATE v=VALUES(v), updated_by=VALUES(updated_by), updated_at=VALUES(updated_at)', [k, v, LIST_ROWS.find(r => r.k === k).label, req.c2m.user, now()]); /* first figure of a list (D-153) */
+        if (!old && (isListSet(k) || k === MIX_ROW.k)) await q('INSERT INTO c2m_setting (k, v, label, needs_approval, updated_by, updated_at) VALUES (?,?,?,1,?,?) ON DUPLICATE KEY UPDATE v=VALUES(v), updated_by=VALUES(updated_by), updated_at=VALUES(updated_at)', [k, v, LIST_ROWS.concat([MIX_ROW]).find(r => r.k === k).label, req.c2m.user, now()]); /* first figure of a list (D-153) */
         else await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), k]);
         await audit(req.c2m.user, 'setting', k, 'change', old ? old.v : null, v, 'Approved request ' + r.id);
         if (k === 'fed_pct') await refedLists(req.c2m.user);

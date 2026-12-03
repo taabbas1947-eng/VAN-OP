@@ -16,13 +16,13 @@ setTimeout(() => {
     let sw = [...main().querySelectorAll('.psw [data-pkind]')];
     ok(sw.map(b => b.dataset.pkind).join() === 'all,van,wl' && sw[0].getAttribute('aria-selected') === 'true', 'the switch has All, VAN Brands, White label, and opens on All');
     ok(sw.map(b => parseInt(b.querySelector('small').textContent, 10)).join() === [nA, nV, nA - nV].join(), 'each side says its count: ' + sw.map(b => b.textContent).join(' | '));
-    ok(main().querySelector('.ptools') && main().querySelector('.cr'), 'All is the list by client');
+    ok(main().querySelector('.ptools') && main().querySelector('table.prt') && !main().querySelector('.cr'), 'D-221: All is 1 flat table, no client folders');
     // VAN Brands: the pack table that was under Clients
     click(sw[1]);
     ok(E('prodKind') === 'van' && E('scr') === 'products', 'pressing VAN Brands stays in Products');
-    ok(main().querySelector('.vpbs') && main().querySelector('table.vpt') && main().querySelector('h1').textContent.trim() === 'Products', 'VAN Brands shows the 4 boxes and the pack table under the heading Products');
+    ok(main().querySelector('table.prt') && !main().querySelector('table.vpt') && main().querySelector('h1').textContent.trim() === 'Products', 'D-221: VAN Brands is the same table under the heading Products');
     ok(main().querySelector('.psw [data-pkind="van"]').getAttribute('aria-selected') === 'true' && !main().querySelector('[data-ncp-tab="vprod"]'), 'the switch is drawn there, not the old 2 tabs');
-    const row = main().querySelector('table.vpt tr.go[data-openprod]'); ok(!!row, 'a pack row opens its product');
+    const row = main().querySelector('table.prt tr.go[data-openprod]'); ok(!!row, 'a product row opens its product');
     // White label: the list by client, without our own products
     click(main().querySelector('.psw [data-pkind="wl"]'));
     ok(E('prodKind') === 'wl' && !/VAN brand/.test([...main().querySelectorAll('.crh b')].map(b => b.textContent).join('|')), 'White label leaves the VAN brand group out: ' + [...main().querySelectorAll('.crh b')].map(b => b.textContent).join('|'));
@@ -31,14 +31,14 @@ setTimeout(() => {
     E("scr = 'clients'; cl = { kind: 'van', brand: null, last: 'van' }; ncp.tab = 'vprod'; renderPage()");
     ok(E('ncp.tab') === 'vlists' && !main().querySelector('[data-ncp-tab="vprod"]') && !main().querySelector('.vpbs'), 'Clients, VAN Brands no longer has a Products tab');
     const lk = main().querySelector('.vpl [data-pkind="van"]'); ok(!!lk, 'it links to Products, VAN Brands');
-    click(lk); ok(E('scr') === 'products' && E('prodKind') === 'van' && main().querySelector('.vpbs'), 'the link opens Products on VAN Brands');
+    click(lk); ok(E('scr') === 'products' && E('prodKind') === 'van' && main().querySelector('table.prt'), 'the link opens Products on VAN Brands');
     // Find anything and the Guide
     ok(E("GOTO.vprod.t('')") === 'Products › VAN Brands', 'Find anything names the new place: ' + E("GOTO.vprod.t('')"));
     E("scr = 'approvals'; GOTO.vtab.go('vprod')"); ok(E('scr') === 'products' && E('prodKind') === 'van', 'an old address of the tab opens the new place');
     E("scr = 'approvals'; GOTO.vtab.go('vlists')"); ok(E('scr') === 'clients' && E('ncp.tab') === 'vlists', 'Price lists still opens under Clients');
     // review of push 3: a form asked for on VAN Brands draws; typing is not carried across; the address keeps the side
     E("scr = 'products'; openProd = null; prodKind = 'van'; newRec = { cp: null, kind: 'default' }; renderPage()"); ok(E('prodKind') === 'all' && !main().querySelector('.vpbs') && main().querySelector('.ptools'), 'a new recipe asked for on VAN Brands opens the list by client, where its form is'); E('newRec = null');
-    E("prodKind = 'all'; prodQ = 'zzz'; renderPage()"); click(main().querySelector('.psw [data-pkind="wl"]')); ok(E('prodQ') === '' && main().querySelector('.cr'), 'what was typed in Find is not carried to the other side');
+    E("prodKind = 'all'; prodQ = 'zzz'; renderPage()"); click(main().querySelector('.psw [data-pkind="wl"]')); ok(E('prodQ') === '' && main().querySelector('table.prt'), 'what was typed in Find is not carried to the other side');
     E("prodKind = 'van'"); ok(E('navHash(navSnap())') === '#vprod:', 'the address of Products on VAN Brands: ' + E('navHash(navSnap())')); E("prodKind = 'all'"); ok(E('navHash(navSnap())') === '#scr:products', 'and of All');
     // Back keeps the side
     E("scr = 'products'; openProd = null; prodKind = 'wl'"); const a = E('JSON.stringify(navBase(navSnap()))'); E("prodKind = 'van'"); ok(a !== E('JSON.stringify(navBase(navSnap()))'), 'each side of the switch is its own step for Back');

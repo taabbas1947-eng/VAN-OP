@@ -837,3 +837,7 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - 3 Dec 2026 (D-219): recLanes(p, vers, sel) in place of the version chips in vProduct's recipe tab. Lanes by v.rname (default p.defaultName or the approved version's name, first). Card cost: approved default k.cost.total; other approved p.others[].packs[].total for the pack; else k.cost.total - k.cost.materials + v.materials (number), est. Age: wdays from the version's last step. Card press: data-recver, as before.
 
 - 3 Dec 2026 (D-220): groupLists sets rrp on each dist row from the farmer row of the same pack (pb) and on each dealer row (sn), with FED as entered, numbers above 0 only. FIELDS dist and dealer: ['rrp', 'Recommended retail price, with FED', 1] then ['mrp', 'MRP printed on the pack', 0]. DOC_SIG includes rrp.
+
+- 3 Dec 2026 (D-221): vProducts draws prodFixBar and prodTable(list, td, ro) in place of the client folders (byC, .cr) and no longer returns vVanProducts for prodKind van. prodMark(p, td, ro): pStuck, then the To do pill (red or amber). prodGrp toggles group rows (data-pgrp).
+
+- 3 Dec 2026 (D-222): mixLadder(rows, cost) and ladderBox(rows, cost, o) in c2m.js; vMargin2 shows ladderBox(costed, nmCost, {showCust}) above Needs attention; clPage's Margin tab shows it for this FY (r.cost). mixJobs(): last closed month, products with agreed part > SET('mix_alert_rs'); Approvals job for price.approve and see.margin. Server: MIX_ROW (mix_alert_rs, needs approval) added like LIST_ROWS in POST /settings and inserted on approval; MARGIN_SETTINGS includes it.

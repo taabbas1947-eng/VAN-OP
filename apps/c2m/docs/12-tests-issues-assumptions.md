@@ -1247,3 +1247,11 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 3 Dec 2026: D-220, recommended retail price
 - routes-220 (12): state rows carry 5,800 (Punjab) and 5,900 (Sindh cash, not credit 6,100); default fields rrp not mrp; issued Distributor and Dealer PDFs print Rs 5,800 / Rs 5,900 with their notes; a farmer price change makes both older than today; an older document with mrp still prints it; the public trade page shows the column, no credit price. page-207, page-211 updated to the new default.
 - Known effect: every Distributor and Dealer PDF issued before 3 Dec shows as older than today's prices until issued again (it lacks the new column); Approvals will ask for new PDFs.
+
+## 3 Dec 2026: D-221, Products table
+- page-221 (16): 1 table, every product a row, the columns, a VAN brand row in the same table, a not costed product red with its reason, rows to fix first, Recipe shows the Default and the one in progress, the bar, Group by client and back, Find, Not costed filter, the VAN Brands side, a row opens the product, no GP without prices, clean. Fails on the code before. page-prod (5 checks) updated from the folders and the VAN pack table to the table.
+- Seen rendered with the fixture.
+
+## 3 Dec 2026: D-222, the margin ladder
+- page-222 (14): the sums (to Rs 1,000) and the identity; by product; the client page ladder lines as drawn; What pulls GP down (Naya red; Enrich not, above its target overall); the amount box; no amount, no line; 500,000 names both; the Approvals line text; 2,000,000 names none; Margin shows it with clients; clean. routes-222 (10): empty until set; a KAM refused; not a number refused; the CFO sends, it waits; not in force; the request text; the CFO cannot approve; the COO approves; in force; the page receives it.
+- Seen rendered: Syngenta's Margin tab.

@@ -1225,3 +1225,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - page-10d +3: the 2 links on Price lists (Copy link, Make a new link with a confirm), View on an issued list; the first button of a current list is View.
 - Seen in the browser on a scratch server against c2m_test: the farmer page (Punjab, Sindh), the trade page, phone width.
 - Not confirmed: the company website's use of /api/public/c2m-prices (question for Tahir).
+
+## 3 Dec 2026: D-216, independent reviews
+- 2 independent reviews (no context from the building session): a809085..f124b03, 5 defects; 67e9443..a809085 (D-208), 6 defects; all fixed. page-216 (8) covers the D-208 ones (2 pass on the code before: the CSS rule and nothing else); routes-215 +5 (Sindh in the older feed, non-hex code 404 on page and JSON, pub_ refused in settings, the code unchanged, the PDF named for Sindh); page-214 checks the segment.
+- Open, Not confirmed: Products' "Recipe in progress" filter and a newer recipe version stuck at a step (question for the live check).

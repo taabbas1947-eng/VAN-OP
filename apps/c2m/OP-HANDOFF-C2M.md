@@ -2081,3 +2081,14 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Not confirmed: whether the company website reads /api/public/c2m-prices for distributor or dealer prices (it now gets farmer prices only).
 - Next: Tahir pushes; on live, open Price lists, copy both links, open each; replace the old link on the website and WhatsApp with /c2m/prices/farmers; send the trade link to distributors and dealers only.
 - Pushed by Tahir as f124b03 (2 Dec 2026), all 14 files.
+
+---
+
+## 3 Dec 2026: D-216, fixes from 2 independent reviews. MODULE: C2M. Not pushed.
+- Tahir: "Yes, review first" (before the live page-by-page review). 2 reviewers with no context of the build: a809085..f124b03 (D-209 to D-215) found 5; 67e9443..a809085 (D-208) found 6. All 11 checked against the code by this session, all real, all fixed. Detail: docs 06 D-216.
+- Today's set: older public feed had no Sindh farmer prices; search Add as client always Distributor; pub_trade_code settable in Company settings; non-hex code gave 503 and page routes not rate limited; public PDF listed packs with no price, same file name for Punjab and Sindh, empty number in footer.
+- D-208 set: Show only these hid nothing on phones; Products judged per client table; History and Detail rows lost under the filter; a row vanished while typing; row id not escaped in the jump; Approvals MRP count included rows not linked to a pack.
+- Files: c2m.js, c2m.css, c2m-routes.js, c2m-pricelist.js; tests page-216 (new, 8), routes-215 (31), page-214; docs 06, 08, 12; What's changed 2026-12-03a.
+- Full suite 1299 pass, 0 fail (every file ran); page checks again after the last edit 847 pass, 0 fail.
+- Open, Not confirmed: Products "Recipe in progress" filter may miss a product whose approved recipe has a newer version stuck.
+- Next: Tahir pushes; then the live page-by-page review, starting at Approvals, in Tahir's Chrome (look only; no Approve, Send or Save unless he says so).

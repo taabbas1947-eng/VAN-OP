@@ -35,7 +35,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   ok(has(F, '2,850') && has(F, '2,900') && !has(F, '3,111') && !has(F, '4,950') && !has(F, '5,250'), 'farmers: Punjab 2,850 and Sindh 2,900; no credit price, no distributor or dealer price: ' + JSON.stringify((F.lists || []).map(l => l.rows)));
   ok((F.lists || []).every(l => l.date && l.eff && Array.isArray(l.notes) && l.cols.length === l.rows[0].length), 'farmers: each list has its dates, columns and notes');
   // the older feed: farmer prices only
-  R = await pub('/api/public/c2m-prices'); ok(R.s === 200 && R.j && R.j.punjab && R.j.punjab.farmer && !R.j.punjab.dist && !R.j.sindh.dist && !R.j.sindh.dealer && !has(R.j, '3,111') && !has(R.j, '4,950'), 'the older feed has farmer prices only: ' + JSON.stringify(R.j).slice(0, 200));
+  R = await pub('/api/public/c2m-prices'); ok(R.s === 200 && (R.j.sindh.farmer.rows || []).some(r => r.price === 'Rs 2,900') && (R.j.punjab.farmer.rows || []).some(r => r.price === 'Rs 2,850'), 'review (1): the older feed has Sindh cash 2,900 and Punjab 2,850: ' + JSON.stringify(R.j));
+  ok(R.s === 200 && R.j && R.j.punjab && R.j.punjab.farmer && !R.j.punjab.dist && !R.j.sindh.dist && !R.j.sindh.dealer && !has(R.j, '3,111') && !has(R.j, '4,950'), 'the older feed has farmer prices only: ' + JSON.stringify(R.j).slice(0, 200));
   // the trade link: secret
   R = await pub('/api/public/c2m-prices/trade/0123456789abcdef0123456789abcdef'); ok(R.s === 404, 'trade: no code made yet, a guess is refused');
   const st = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; const code = st.pubTrade;
@@ -44,10 +45,14 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   { const v = (await call('ali', 'GET', '/api/c2m/state')).j || {}; ok(v.pubTrade === undefined, 'a KAM never receives the code'); }
   R = await pub('/c2m/prices/trade/' + code); ok(R.s === 200 && /<html/i.test(R.t || ''), 'the trade page opens with the code');
   R = await pub('/c2m/prices/trade/' + code.replace(/.$/, c => c === '0' ? '1' : '0')); ok(R.s === 404, 'a wrong code: not found');
+  R = await pub('/c2m/prices/trade/' + encodeURIComponent('\u00e9'.repeat(32))); ok(R.s === 404, 'review (4): 32 non-hex characters: not found, not 503: ' + R.s);
+  R = await pub('/api/public/c2m-prices/trade/' + encodeURIComponent('\u00e9'.repeat(32))); ok(R.s === 404, 'review (4): the JSON too: ' + R.s);
+  R = await call('tahir', 'POST', '/api/c2m/settings', { changes: { pub_trade_code: '5' } }); ok(R.s === 400 && /Make a new link/.test((R.j || {}).error || ''), 'review (3): the code is never set in Company settings: ' + JSON.stringify(R.j));
+  R = await call('tahir', 'POST', '/api/c2m/settings', { pub_trade_code: '5' }); ok(R.s >= 400 || (await pdq("SELECT v FROM c2m_setting WHERE k='pub_trade_code'"))[0][0].v === code, 'review (3): the code is unchanged');
   R = await pub('/api/public/c2m-prices/trade/' + code); const T = R.j || {};
   ok(R.s === 200 && (T.lists || []).map(l => l.aud).join() === 'dist,dealer' && has(T, '4,950') && has(T, '5,250') && !has(T, '2,850') && !has(T, '3,111'), 'trade: the distributor and dealer lists only: ' + JSON.stringify(T).slice(0, 300));
   // PDFs: inline to view, attachment to download, no number; a list not on the link is refused
-  R = await call('', 'GET', '/api/public/c2m-prices/farmers/pdf/farmer_sn', null, true); ok(R.s === 200 && /pdf/.test(R.ct) && /^inline/.test(R.cd) && /Farmer-Price-List/.test(R.cd), 'farmer PDF opens to view: ' + R.cd);
+  R = await call('', 'GET', '/api/public/c2m-prices/farmers/pdf/farmer_sn', null, true); ok(R.s === 200 && /pdf/.test(R.ct) && /^inline/.test(R.cd) && /Farmer-Price-List-Sindh/.test(R.cd), 'farmer PDF opens to view, its own name (review 5): ' + R.cd);
   R = await call('', 'GET', '/api/public/c2m-prices/farmers/pdf/farmer_pb?download=1', null, true); ok(R.s === 200 && /^attachment/.test(R.cd), 'farmer PDF downloads: ' + R.cd);
   R = await pub('/api/public/c2m-prices/farmers/pdf/farmer_snc'); ok(R.s === 404, 'no credit PDF');
   R = await pub('/api/public/c2m-prices/farmers/pdf/dist'); ok(R.s === 404, 'no distributor PDF on the farmer link');

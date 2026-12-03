@@ -460,7 +460,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (pubCache.body && Date.now() - pubCache.at < 60000) return pubCache.body;
     await applyDueRevisions();
     const [lp] = await q('SELECT list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id');
-    const L = groupLists(lp, ['pb'], await listMaster());
+    const L = groupLists(lp, ['pb', 'sn'], await listMaster()); // review of D-215 (1): Sindh cash too; credit (snc) never
     const rowsOf = (aud, data, keep) => PL.rows(aud, data).filter(keep);
     const farmer = rowsOf('farmer_pb', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
     const farmerSn = rowsOf('farmer_sn', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
@@ -484,7 +484,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     await q("INSERT IGNORE INTO c2m_setting (k, v, label, needs_approval, updated_by, updated_at) VALUES ('pub_trade_code', ?, 'Secret code of the public dealer and distributor price link (D-215)', 0, 'system', ?)", [require('crypto').randomBytes(16).toString('hex'), now()]);
     return tradeCode(false);
   }
-  const codeOk = async c => { const k = await tradeCode(false); if (!k || typeof c !== 'string' || c.length !== k.length) return false; return require('crypto').timingSafeEqual(Buffer.from(c), Buffer.from(k)); };
+  const codeOk = async c => { const k = await tradeCode(false); if (!k || typeof c !== 'string' || !/^[0-9a-f]{32}$/.test(c)) return false; /* review of D-215 (4): only 32 hex characters are compared, so the byte lengths match */ return require('crypto').timingSafeEqual(Buffer.from(c), Buffer.from(k)); };
   const pubDocs = new Map(); // aud -> { at, data }: kept 60 seconds, as the older feed
   async function pubDoc(aud) {
     const c = pubDocs.get(aud); if (c && Date.now() - c.at < 60000) return c.data;
@@ -499,8 +499,8 @@ module.exports = function mountC2mRoutes(app, deps) {
   const pubPage = (req, res) => { res.set('Cache-Control', 'no-cache'); res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'c2m-prices.html')); };
   const pubPdf = (aud, res, download) => pubDoc(aud).then(data => PL.pdf(res, aud, data, PL.fieldsFor(aud).filter(f => f[2]).map(f => f[0]), {}, { pub: true, inline: !download }));
   app.get('/c2m/prices', (req, res) => res.redirect(302, '/c2m/prices/farmers'));
-  app.get('/c2m/prices/farmers', pubPage);
-  app.get('/c2m/prices/trade/:code', (req, res) => codeOk(req.params.code).then(ok => ok ? pubPage(req, res) : res.status(404).type('html').send('<!doctype html><meta charset="utf-8"><title>Link not found</title><p style="font:16px system-ui;margin:40px">This price link is not in use. Ask VAN for the current link.</p>'), () => res.status(503).end()));
+  app.get('/c2m/prices/farmers', pubLimit, pubPage);
+  app.get('/c2m/prices/trade/:code', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok ? pubPage(req, res) : res.status(404).type('html').send('<!doctype html><meta charset="utf-8"><title>Link not found</title><p style="font:16px system-ui;margin:40px">This price link is not in use. Ask VAN for the current link.</p>'), () => res.status(503).end()));
   app.get('/api/public/c2m-prices/farmers', pubLimit, (req, res) => Promise.all(PUB.farmers.map(pubList)).then(lists => { res.set('Cache-Control', 'no-store'); res.json({ kind: 'farmers', lists }); }, pubFail(res)));
   app.get('/api/public/c2m-prices/farmers/pdf/:aud', pubLimit, (req, res) => PUB.farmers.includes(req.params.aud) ? pubPdf(req.params.aud, res, req.query.download === '1').catch(pubFail(res)) : res.status(404).json({ error: 'No such list.' }));
   app.get('/api/public/c2m-prices/trade/:code', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok ? Promise.all(PUB.trade.map(pubList)).then(lists => { res.set('Cache-Control', 'no-store'); res.json({ kind: 'trade', lists }); }) : res.status(404).json({ error: 'This price link is not in use. Ask VAN for the current link.' })).catch(pubFail(res)));
@@ -2137,7 +2137,8 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.post('/api/c2m/settings', can('settings.edit'), wrap(async (req, res) => {
     const ch = (req.body || {}).changes || {};
     if (Object.keys(ch).some(k => /^golive_/.test(k))) throw bad('The go-live window is set by Tahir on Costs, not in Company settings.');
-    if (Object.keys(ch).some(k => /^pl_seq_/.test(k))) throw bad('Price list numbers are given by C2M, not set in Company settings.'); // push 10e (review P-5) // review m1
+    if (Object.keys(ch).some(k => /^pl_seq_/.test(k))) throw bad('Price list numbers are given by C2M, not set in Company settings.');
+    if (Object.keys(ch).some(k => /^pub_/.test(k))) throw bad('The public price link is changed on Price lists (Make a new link), not in Company settings.'); // review of D-215 (3) // push 10e (review P-5) // review m1
     const [rows] = await q('SELECT k, v, label, needs_approval FROM c2m_setting'); rows.forEach(r => { if (r.k === 'budget_gp') { r.needs_approval = 1; r.label = 'Company GP target, %'; } if (isListSet(r.k)) r.needs_approval = 1; });
     for (const L of LIST_ROWS) if (!rows.some(r => r.k === L.k)) rows.push({ ...L }); /* a list's target and freight: not set until first approved (D-153) */
     for (const [k, v] of Object.entries(ch)) if (/^lt_/.test(k) && isListSet(k) && String(v).trim() !== '' && !(strictNum(v) > 0 && strictNum(v) < 100)) throw bad('A list target is a % above 0 and below 100.'); // D-75: waits for Tahir, under the name Setup shows (no SQL needed)

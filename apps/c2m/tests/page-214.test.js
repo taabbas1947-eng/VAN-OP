@@ -19,12 +19,12 @@ setTimeout(() => {
     const F = q => JSON.parse(E(`JSON.stringify(finderItems(${JSON.stringify(q)}).map(x => [x.t || x.name || x[0], x.s || x.where || x[1], x.go || x[2]]))`));
     const u = F('ubaid'); ok(u.some(x => /cedit:Ubaid Agro Traders/.test(JSON.stringify(x)) && /Edit client/.test(JSON.stringify(x))), 'search: a client gives Edit client: ' + JSON.stringify(u));
     const n = F('naya'); const canAdd = E('p3Ready()'); ok(canAdd === true, 'adding a client is possible here');
-    ok(canAdd ? n.some(x => /cadd:Naya Sawera Pesticides/.test(JSON.stringify(x))) : !n.some(x => /cadd:/.test(JSON.stringify(x))), 'search: an O2S buyer with no client gives Add as client (when adding is possible): ' + JSON.stringify(n));
+    ok(canAdd ? n.some(x => /cadd:dealer\|Naya Sawera Pesticides/.test(JSON.stringify(x))) : !n.some(x => /cadd:/.test(JSON.stringify(x))), 'search: an O2S buyer with no client gives Add as client (when adding is possible): ' + JSON.stringify(n));
     ok(!F('farmer').some(x => /cadd:/.test(JSON.stringify(x))), 'search: a farmer list line is never offered as a client');
     ok(!F('ubaid').some(x => /cadd:/.test(JSON.stringify(x))), 'search: a client already in C2M is not offered again');
     E("finderGo('cedit:Ubaid Agro Traders')"); ok(E('scr') === 'setup' && E('nsu') === 'clients' && E('custEdit') === 7 && E("LFQ.clients") === 'Ubaid Agro Traders', 'Edit client opens Setup, Clients, filtered, with its edit box open');
     E('custEdit = null');
-    if (canAdd) { E("finderGo('cadd:Naya Sawera Pesticides')"); ok(E('p3 && p3.client && p3.client.name') === 'Naya Sawera Pesticides' && E('p3.client.kind') === 'VAN brand', 'Add as client opens the form with the name filled in'); E('p3 = null'); }
+    if (canAdd) { E("finderGo('cadd:dealer|Naya Sawera Pesticides')"); ok(E('p3 && p3.client && p3.client.name') === 'Naya Sawera Pesticides' && E('p3.client.kind') === 'VAN brand' && E('p3.client.seg') === 'Dealer' && E('LFQ.clients') === 'Naya Sawera Pesticides', 'Add as client opens the form with the name filled in, as a Dealer (review 2)'); E('p3 = null'); }
     // the row button
     const src = fs.readFileSync(require('path').join(__dirname, '..', 'c2m.js'), 'utf8');
     ok(/data-p3cadd="\$\{esc\(x\.c\)\}" data-p3ccat="\$\{esc\(x\.cat\)\}"[^>]*>Add as client<\/button>/.test(src) && /!cu && \['dist', 'dealer', 'other', 'wl'\]\.includes\(x\.cat\)/.test(src), 'Clients row: Add as client on a buyer with no C2M client');

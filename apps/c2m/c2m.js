@@ -246,7 +246,8 @@ function jobs0() {
     if (CAN('list.revise') && !ADM()) (ST.listRevisions || []).filter(r => r.status === 'sent_back' && r.bundle_id == null).forEach(r => J.push({ t: `List revision sent back: ${LISTNAME[r.list_name]}`, d: 'COO: ' + (r.back_reason || ''), btn: 'Revise and resend', pan: { k: 'lrev', id: r.id }, kind: 'do', pri: 2, since: r.decided_at }));
     if (CAN('price.propose') && !ADM()) (ST.proposals || []).filter(p => p.status === 'sent_back').forEach(p => J.push({ t: `Price sent back: ${packName(p.packId)}`, d: 'COO: ' + (p.backReason || ''), btn: 'Revise and resend', pan: { k: 'prop', id: p.id }, kind: 'do', pri: 2, since: p.decidedAt }));
     if (CAN('see.price') && (ST.mrpMissing || []).length) J.push({ t: `${pl(ST.mrpMissing.length, 'VAN brand pack has', 'VAN brand packs have')} no printed MRP`, d: `${ST.mrpMissing.slice(0, 3).map(x => x.name).join('; ')}${ST.mrpMissing.length > 3 ? `; and ${ST.mrpMissing.length - 3} more` : ''}: on the Dealer or Distributor list but with no farmer price and no printed MRP. Show the packs opens the master price table at them, marked red, with the Printed MRP cell ready to type in.`, btn: 'Show the packs', go: () => { goPlace('prices'); ncp.tab = 'van'; fixJump('vgrid', ST.mrpMissing[0].packId); }, kind: 'red', pri: 6 }); /* D-208: opens the grid at the packs, marked red; a pack with no MRP is a fault, so red */
-    if (CAN('see.price') && (ST.mrpIssues || []).length) J.push({ t: `${pl(ST.mrpIssues.length, 'VAN brand list price is', 'VAN brand list prices are')} above the printed MRP`, d: mrpTxt(ST.mrpIssues, 3) + ' A pack cannot be sold above the MRP printed on it: lower the price, or raise the Printed MRP (the last column). Show the prices opens the master price table at them, marked red. A send that leaves a price above it is refused (D-207).', btn: 'Show the prices', go: () => { goPlace('prices'); ncp.tab = 'van'; fixJump('vgrid', ST.mrpIssues[0].packId); }, kind: 'red', pri: 3 }); /* D-208 */
+    if (CAN('see.price') && (ST.mrpIssues || []).length) { const unl = ST.mrpIssues.filter(x => x.packId == null).length, lk = ST.mrpIssues.find(x => x.packId != null); /* review of D-208 (6): the table marks packs; a row not linked to a pack is named apart */
+      J.push({ t: `${pl(ST.mrpIssues.length, 'VAN brand list price is', 'VAN brand list prices are')} above the printed MRP`, d: mrpTxt(ST.mrpIssues, 3) + ' A pack cannot be sold above the MRP printed on it: lower the price, or raise the Printed MRP (the last column). Show the prices opens the master price table at them, marked red. A send that leaves a price above it is refused (D-207).' + (unl ? ` ${pl(unl, 'of them is on a list row', 'of them are on list rows')} not linked to a pack, so not marked in the table: link ${unl === 1 ? 'it' : 'them'} first (Setup, Products and variants).` : ''), btn: 'Show the prices', go: () => { goPlace('prices'); ncp.tab = 'van'; fixJump('vgrid', lk ? lk.packId : null); }, kind: 'red', pri: 3 }); } /* D-208 */
     if (ST.m019 && !ADM() && (CAN('list.revise') || CAN('price.propose'))) { const I = reviewItems(), L = I.filter(x => x.st === 'todo'), M = revMonthC(), gap = L.some(x => x.month === ST.today.slice(0, 7));
       if (L.length && (gap || Number(ST.today.slice(8, 10)) >= 15)) J.push({ t: `Monthly price review for ${monName(M + '-01')}: ${L.length} of ${I.length} left`, d: `${L.slice(0, 4).map(x => x.name).join('; ')}${L.length > 4 ? `; and ${L.length - 4} more` : ''}. For each: No change, or send its new prices as 1 package.${gap ? ' A VAN list has no list for this month yet: review it first.' : ''}`, btn: 'Open the review', pan: { k: 'review' }, kind: gap ? 'red' : 'do', due: M > ST.today.slice(0, 7) ? ST.today.slice(0, 8) + '25' : null, pri: 2, topic: 'Prices and targets' }); } // D-200
     if (CAN('pricedoc.all') && !ADM() && ST.docsState) { /* D-198 (K1, Tahir 1 Dec 2026): a KAM downloads the latest issued PDF, so a PDF older than today's prices, or ended, is a job */
@@ -1761,7 +1762,7 @@ document.addEventListener('click', async e => {
   else if ('ncpSend' in d) { ncpRead(); await ncpSend(); return; }
   else if (d.apk && !need([['apks-' + d.apk, 'Type the pack size.']])) return;
   else if (d.apk) { const id = +d.apk; await act(`/api/c2m/products/${id}/packs`, { size: val('apks-' + id), billId: val('apkb-' + id) || null }, j => j.firstCost ? 'Pack added. Its first cost waits on Approvals.' : 'Pack added.'); return; }
-  else if ('gomrp' in d) { goPlace('prices'); ncp.tab = 'van'; window.scrollTo(0, 0); fixJump('vgrid', (ST.mrpIssues || [])[0] && ST.mrpIssues[0].packId); } // D-208: opens at the row
+  else if ('gomrp' in d) { goPlace('prices'); ncp.tab = 'van'; window.scrollTo(0, 0); fixJump('vgrid', ((ST.mrpIssues || []).find(x => x.packId != null) || {}).packId); } // D-208: opens at the row
   else if (d.fixonly) FIXONLY[d.fixonly] = !FIXONLY[d.fixonly]; // D-208: show only the rows to fix, or every row
   else if (d.fixgo) fixGoto = { key: d.fixgo, rowId: null };
   else if (d.gotgt) { goPlace('prices'); ncp.tab = 'wl'; ncp.cl = d.gotgt; openProd = null; window.scrollTo(0, 0); }
@@ -2082,6 +2083,11 @@ const CHANGELOG = [
  { t: 'A list revision waiting for the COO can now be taken back by the person who sent it: Take back, under List revisions. A price or a list revision the COO sent back can be dropped with Drop it when it is no longer wanted.', for: ['price.propose', 'list.revise'], guide: 'Correct a mistake' },
  { t: 'A new price within 0.05 points of its target no longer asks for a below-target reason: it already showed as on target.', for: ['price.propose'], guide: 'Change a client price or a target GP' },
  { t: 'A GP target of 100% or more is refused in Settings. Edit this product refuses a packing bill that is out of use, as Costs, Packing cost does.', for: ['settings.edit', 'client.add'], guide: null }] },
+  { ver: '2026-12-03a', date: '2026-12-03', title: 'Fixes from an independent review', items: [
+ { t: 'Show only these now works on a phone, across every client table in Products, keeps the History and Detail lines under a marked row, and never hides a row while you type in it.', for: ['see.products', 'see.price'], guide: null },
+ { t: 'Approvals, prices above the MRP: a list row not linked to a pack is named apart, since the table cannot mark it.', for: ['see.price'], guide: null },
+ { t: 'Search, Add as client: fills in Dealer or Distributor from the buyer, as the row button does.', for: ['client.add'], guide: 'Add a client' },
+ { t: 'Public price pages: the farmer feed has the Sindh cash prices again; the PDF lists only packs with a price and is named for Punjab or Sindh.', for: ['pricedoc.all'], guide: 'Share the public price pages' }] },
   { ver: '2026-12-02m', date: '2026-12-02', title: 'Public price pages: farmers, and a secret link for distributors and dealers', items: [
  { t: 'Two public price pages replace the one link. Farmers: Farmer Punjab and Farmer Sindh, open to anyone; the old link opens it. Distributors and dealers: the Distributor list and the Dealer list Sindh, on a secret link only the CFO and the COO see on Price lists (Copy link; Make a new link stops the old one). No credit price is ever public. Each page shows the approved prices in force today in the price list layout, with View PDF, Download PDF and Print.', for: ['pricedoc.all'], guide: 'Share the public price pages' },
  { t: 'Price lists: View beside Download PDF opens the PDF in a new browser tab.', for: ['pricedoc.all'], guide: 'Download a price list' }] },
@@ -2329,20 +2335,31 @@ const LFQ = {};
    check), data-fixrow="id", and its reason under its name (fixWhy); the cell to fill or correct gets class need (input) or cneed (td).
    fixBar(key, …) above the table counts them, goes to the first and can show only those. A job on Approvals that names a fault opens
    its table with fixJump(key, rowId): only the rows to fix shown, the first in view and flashed, its empty cell ready to type in. */
-const FIXONLY = {}; let fixGoto = null;
+const FIXONLY = {}, FIXKEEP = {}; let fixGoto = null; // FIXKEEP: rows typed in while Show only these is on (review of D-208, 4)
+document.addEventListener('input', e => { const tr = e.target && e.target.closest ? e.target.closest('table[data-fixt] tr[data-fixrow]') : null; if (!tr) return; const k = tr.closest('table[data-fixt]').dataset.fixt; if (FIXONLY[k]) (FIXKEEP[k] = FIXKEEP[k] || new Set()).add(String(tr.dataset.fixrow)); }, true);
 const fixWhy = (txt, amber) => `<span class="fixwhy${amber ? ' amber' : ''}">${esc(txt)}</span>`;
 function fixBar(key, red, amber, what, one, many) { one = one || 'row'; many = many || 'rows';
   if (!red && !amber) return '';
   const only = !!FIXONLY[key];
   return `<div class="fixbar${red ? '' : ' amber'}" role="status" data-fixbar="${esc(key)}"><span class="fxt"><b>${red ? `${pl(red, one + ' needs', many + ' need')} a fix` : ''}${red && amber ? ', ' : ''}${amber ? `${pl(amber, one, many)} to check` : ''}</b>${what ? ` (${esc(what)})` : ''}. ${red ? 'Marked red' : 'Marked amber'} below${red && amber ? ', to check in amber' : ''}${only ? '; only these are shown' : ''}.</span><span class="fxb"><button class="btn" data-fixgo="${esc(key)}">Go to the first</button><button class="btn ghost" data-fixonly="${esc(key)}" aria-pressed="${only}">${only ? 'Show every row' : 'Show only these'}</button></span></div>`; }
-function fixJump(key, rowId) { FIXONLY[key] = true; LFQ[key] = ''; fixGoto = { key, rowId: rowId != null ? String(rowId) : null }; }
+function fixJump(key, rowId) { FIXONLY[key] = true; FIXKEEP[key] = new Set(); LFQ[key] = ''; fixGoto = { key, rowId: rowId != null ? String(rowId) : null }; }
 /** After each redraw: hides the rows with nothing to fix when "Show only these" is on, and brings the row asked for into view. */
 function fixApply() {
-  document.querySelectorAll('table[data-fixt]').forEach(tb => { const only = !!FIXONLY[tb.dataset.fixt], any = !!tb.querySelector('tbody > tr.fix-red, tbody > tr.fix-amber'); const mk = r => !!r && (!!r.querySelector('th') || r.classList.contains('fix-red') || r.classList.contains('fix-amber') || (r.classList.contains('pkdet') && mk(r.previousElementSibling))); /* a Detail row moves with its row */ tb.querySelectorAll('tbody > tr').forEach(r => r.classList.toggle('fixhide', only && any && !mk(r))); });
+  /* Review of D-208: (2) "any" is judged over every table of a key (Products draws 1 table per client); (3) only a table's own rows, never
+     those of a table nested in a row, and a row with no data-fixrow (History, Detail, packing bill lines) goes with the row above it;
+     (4) a row typed in since the filter was set stays, so it never vanishes under the cursor. */
+  const own = tb => [...tb.tBodies].flatMap(b => [...b.rows]);
+  const anyK = {}; document.querySelectorAll('table[data-fixt]').forEach(tb => { if (own(tb).some(r => r.classList.contains('fix-red') || r.classList.contains('fix-amber'))) anyK[tb.dataset.fixt] = true; });
+  document.querySelectorAll('table[data-fixt]').forEach(tb => { const k = tb.dataset.fixt, only = !!FIXONLY[k] && !!anyK[k], keep = FIXKEEP[k] || new Set(); let prev = true;
+    own(tb).forEach(r => { let show;
+      if (r.querySelector(':scope > th')) show = true;
+      else if (r.dataset.fixrow == null) show = prev; /* a row that belongs to the row above it */
+      else { show = r.classList.contains('fix-red') || r.classList.contains('fix-amber') || keep.has(String(r.dataset.fixrow)); prev = show; }
+      r.classList.toggle('fixhide', only && !show); }); });
   if (!fixGoto) return; const g = fixGoto; fixGoto = null;
   const TB = [...document.querySelectorAll(`table[data-fixt="${g.key}"]`)]; if (!TB.length) return; /* Products: 1 table per client */
   const vis = s => TB.flatMap(tb => [...tb.querySelectorAll(s)]).find(r => !r.classList.contains('lfh') && !r.classList.contains('fixhide'));
-  const r = (g.rowId != null && vis(`tbody > tr[data-fixrow="${g.rowId}"]`)) || vis('tbody > tr.fix-red') || vis('tbody > tr.fix-amber'); if (!r) return;
+  const r = (g.rowId != null && vis(`tbody > tr[data-fixrow="${window.CSS && CSS.escape ? CSS.escape(String(g.rowId)) : String(g.rowId).replace(/["\\]/g, '\\$&')}"]`)) /* review of D-208 (5): a name with " or \\ */ || vis('tbody > tr.fix-red') || vis('tbody > tr.fix-amber'); if (!r) return;
   if (r.scrollIntoView) r.scrollIntoView({ block: 'center' }); r.classList.remove('fixflash'); void r.offsetWidth; r.classList.add('fixflash');
   const inp = r.querySelector('input.need:not([disabled])'); if (inp) { inp.focus({ preventScroll: true }); if (inp.select) inp.select(); } }
 function findBox(key, ph) { const id = 'lf-' + key; return `<div class="find lf"><label for="${id}" class="ans" style="margin:0">Find</label><input id="${id}" type="search" data-lf="${key}" value="${esc(LFQ[key] || '')}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off"><span class="ans lfc" data-lfc="${key}" aria-live="polite" style="margin:0"></span></div>`; }
@@ -2498,7 +2515,7 @@ const GOTO = {
   /* D-214 (Tahir, 2 Dec 2026: "when I search, the bar doesn't show the Edit button"): a client found by search opens with its edit box
      open; a buyer O2S sends that is not a C2M client opens the Add client form with its name filled in. */
   cedit: { can: () => navHas('setup') && CAN('customer.edit'), t: v => pth('setup') + ' › Clients › ' + v + ' › Edit', go: v => { scr = 'setup'; nsu = 'clients'; lfSet('clients', v); const c = (ST.customers || []).find(x => x.name === v); custEdit = c ? c.id : null; custEditCat = null; } },
-  cadd: { can: () => navHas('setup') && CAN('client.add') && p3Ready(), t: v => pth('setup') + ' › Clients › Add ' + v, go: v => { scr = 'setup'; nsu = 'clients'; lfSet('clients', v); p3 = { client: { name: v, o2s: '', kind: 'VAN brand', seg: 'Distributor' }, prod: null, vform: null, tag: null }; } },
+  cadd: { can: () => navHas('setup') && CAN('client.add') && p3Ready(), t: v => pth('setup') + ' › Clients › Add ' + v.replace(/^[a-z]*\|/, ''), go: v => { const m = /^([a-z]*)\|(.*)$/.exec(v) || [0, '', v], cat = m[1], nmv = m[2], wl = cat === 'wl'; scr = 'setup'; nsu = 'clients'; lfSet('clients', nmv); p3 = { client: { name: nmv, o2s: '', kind: wl ? 'White label' : 'VAN brand', seg: wl ? 'White label' : cat === 'dealer' ? 'Dealer' : 'Distributor' }, prod: null, vform: null, tag: null }; } }, // review of D-214 (2): the buyer's category, as the row button
   sclient: { can: () => navHas('setup'), t: v => pth('setup') + ' › Clients' + (v ? ' › ' + v : ''), go: v => { scr = 'setup'; nsu = 'clients'; lfSet('clients', v); } },
   vprod: { can: () => navHas('products') || navHas('clients'), t: v => (navHas('products') ? pth('products') + ' › VAN Brands' : 'Clients › VAN Brands › Products') + (v ? ' › ' + v : ''), go: v => { if (navHas('products')) { goPlace('products'); openProd = null; prodKind = 'van'; } else { clVan(); ncp.tab = 'vprod'; } lfSet('vprod', v); } },
   vlist: { can: () => navHas('clients'), t: v => 'Clients › VAN Brands › List prices' + (LKEYS[v] ? ' › ' + LKEYS[v] : ''), go: v => { clVan(); ncp.tab = 'vlists'; lst = { open: LKEYS[v] ? v : null, t: '', f: '', why: '', form: false }; } },
@@ -2563,8 +2580,9 @@ function finderItems(q) {
       add(c.name, wl ? 'Client, White Label' : /distributor/i.test(seg) ? 'Client, on the Distributor list' : /^dealer/i.test(seg) ? 'Client, on the Dealer list, Sindh' : 'Client, in Setup', go);
       if (CAN('customer.edit') && navHas('setup')) add(c.name, 'Edit client: name, O2S names, price setting', `cedit:${c.name}`); // D-214
       if (IX.sold.has(c.name)) add(c.name, 'Client margin', `cust:${c.name}`); });
-    new Set((ST.sales || []).filter(r => ['dist', 'dealer', 'other', 'wl'].includes(r.cat)).map(r => r.cust)).forEach(c => { if (!c || seenC.has(c) || !hit(c) || custs.some(x => String(x.o2sNames || '').split('|').some(n => n.trim().toLowerCase() === String(c).trim().toLowerCase()))) return;
-      if (CAN('client.add') && navHas('setup') && p3Ready()) add(c, 'Not a C2M client yet: add as client', `cadd:${c}`); }); // D-214: an O2S buyer with no C2M client
+    const catOf = new Map(); (ST.sales || []).forEach(r => { if (['dist', 'dealer', 'other', 'wl'].includes(r.cat) && !catOf.has(r.cust)) catOf.set(r.cust, r.cat); });
+    [...catOf.keys()].forEach(c => { if (!c || seenC.has(c) || !hit(c) || custs.some(x => String(x.o2sNames || '').split('|').some(n => n.trim().toLowerCase() === String(c).trim().toLowerCase()))) return;
+      if (CAN('client.add') && navHas('setup') && p3Ready()) add(c, 'Not a C2M client yet: add as client', `cadd:${catOf.get(c)}|${c}`); }); // D-214: an O2S buyer with no C2M client
     if (navHas('margin')) IX.sold.forEach(c => { if (!seenC.has(c) && hit(c)) add(c, 'Client margin', `cust:${c}`); });
     /* Brands and products: a white label brand opens its brand page; a VAN brand product opens on Clients, VAN Brands */
     (ST.products || []).forEach(p => { if (!hit(`${p.brand} ${p.customer} ${p.spec || ''}`)) return; const van = p.channel === 'VAN brand';

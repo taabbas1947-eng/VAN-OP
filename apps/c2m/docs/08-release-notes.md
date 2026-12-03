@@ -1371,3 +1371,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-02m: public price pages for farmers and for distributors and dealers; View (D-215)
 - Farmers: /c2m/prices/farmers (Punjab, Sindh); the old link opens it. Distributors and dealers: a secret link on Price lists, with Copy link and Make a new link. No credit price. Each page: the approved prices in force today in the price list layout, View PDF, Download PDF, Print.
 - Price lists: View opens a PDF in a new tab.
+
+## 2026-12-03a: fixes from an independent review (D-216)
+- Show only these: works on phones, across Products' client tables, keeps History and Detail lines, never hides the row being typed in. Approvals: an MRP fault on a row not linked to a pack is named apart. Search, Add as client: Dealer or Distributor as the buyer. Public pages: Sindh farmer prices in the older feed; PDFs list only packs with a price, named Punjab or Sindh.

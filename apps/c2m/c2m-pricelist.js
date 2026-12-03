@@ -85,7 +85,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   const PDFDocument = require('pdfkit');
   const doc = new PDFDocument({ size: 'A4', layout: picked.length > 6 ? 'landscape' : 'portrait', margin: 36, bufferPages: true });
   res.setHeader('Content-Type', 'application/pdf');
-  const fname = opt.pub ? `VAN ${title(aud, data).t} ${data.date}` : String(data.ref);
+  const fname = opt.pub ? `VAN ${title(aud, data).t} ${title(aud, data).to} ${data.date}` : String(data.ref); // review of D-215 (5): Punjab and Sindh files differ
   res.setHeader('Content-Disposition', `${opt.inline ? 'inline' : 'attachment'}; filename="${fname.replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf"`);
   doc.pipe(res);
   const W = doc.page.width - 72, NAVY = '#14327e', INK = '#14233a', MUTED = '#4a5a70', RED = '#e5262a';
@@ -113,7 +113,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   doc.fillColor(MUTED).font('Helvetica').fontSize(8.5).text(t.sub, 46, by + 21 + h1, { width: cw2 }).text(basis[1], 36 + W / 2, by + 21 + h1, { width: cw2 });
   doc.y = by + bh;
   const F = fieldsFor(aud).filter(f => picked.includes(f[0]));
-  const R = rows(aud, data, reasons); if (!F.some(f => f[0] === 'pack')) R.forEach(r => { if (r._full) r.product = r._full; }); // an older document, or one without Pack size, keeps the pack in the name
+  const R = rows(aud, data, reasons).filter(r => !opt.pub || (r.cur !== '' && r.cur != null)); // review of D-215 (5): the public copy, as its page, lists only packs with a price if (!F.some(f => f[0] === 'pack')) R.forEach(r => { if (r._full) r.product = r._full; }); // an older document, or one without Pack size, keeps the pack in the name
   const cols = [['sr', 'Sr']].concat(F.map(f => [f[0], f[1]]));
   const widths = cols.map(([k, l]) => k === 'sr' ? 0.5 : (k === 'product' || k === 'spec' || k === 'reason') ? 2 : String(l || '').split(/\s+/).some(w => w.length > 10) ? 1.45 : 1); // a long word such as Recommended is not broken (review D-122)
   const tw = widths.reduce((a, b) => a + b, 0); const cw = widths.map(w => w / tw * W);
@@ -157,7 +157,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
     const fy = doc.page.height - 50;
     doc.moveTo(36, fy).lineTo(36 + W, fy).lineWidth(1.5).strokeColor('#e5262a').stroke();
     doc.fillColor(MUTED).font('Helvetica').fontSize(7).text(FOOTER, 36, fy + 6, { width: W, align: 'center', lineBreak: true });
-    doc.text(`${data.ref} · Page ${i - range.start + 1} of ${range.count}`, 36, doc.page.height - 24, { width: W, align: 'right' });
+    doc.text(`${data.ref ? data.ref + ' · ' : ''}Page ${i - range.start + 1} of ${range.count}`, 36, doc.page.height - 24, { width: W, align: 'right' });
     doc.page.margins.bottom = bottom;
   }
   doc.end();

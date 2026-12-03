@@ -16,8 +16,8 @@ const AUDIENCES = {
 };
 const FIELDS = {
   wl: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Current price, Rs per kg or L', 1], ['ppack', 'Price per pack, Rs ex FED', 1], ['prev', 'Previous price', 1], ['chg', '% change', 1], ['reason', 'Reason for change', 1], ['eff', 'Effective date', 1]],
-  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['mrp', 'MRP printed on the pack', 1]] /* D-211 (Tahir, 2 Dec 2026): no Payment terms column on any list; an older PDF reprints without it */,
-  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['mrp', 'MRP printed on the pack', 1]], // D-202: 1 price; the extra discount and FRP are gone
+  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['rrp', 'Recommended retail price, with FED', 1], ['mrp', 'MRP printed on the pack', 0]] /* D-220: the farmer price, Punjab */ /* D-211 (Tahir, 2 Dec 2026): no Payment terms column on any list; an older PDF reprints without it */,
+  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['rrp', 'Recommended retail price, with FED', 1], ['mrp', 'MRP printed on the pack', 0]] /* D-220: the farmer price, Sindh cash */, // D-202: 1 price; the extra discount and FRP are gone
   farmer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Sale price, Rs', 1]],
   mrp: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['mrp', 'MRP, Rs', 1], ['basis', 'Based on', 0]],
 };
@@ -45,9 +45,9 @@ function rows(aud, data, reasons = {}) {
   if (aud === 'dist') return data.list.map((d, i) => {
     const ch = d.prev ? (d.now - d.prev) / d.prev * 100 : null; const k = 'd:' + d.p + '|' + (d.pack || ''), k0 = 'd' + i; if (reasons[k] == null && reasons[k0] != null) reasons = { ...reasons, [k]: reasons[k0] }; /* keyed by product and pack (1.0.3: the list re-sorts A to Z); documents issued before keep their reasons by position */ const noPrice = d.now == null; // null = no previous price: "new", never "0.0%" (defect 12)
     return { product: d.p, spec: d.d, pack: d.pack, cur: rs(d.now), fed: rs(d.fed), prev: rs(d.prev), chg: noPrice ? '' : ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
-      reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch };
+      reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), rrp: rs(d.rrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch };
   });
-  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp) }; });
+  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp), rrp: rs(d.rrp) }; });
   if (aud === 'mrp') return mrpRows(data.list);
   const col = aud === 'farmer_sn' ? 'sn' : aud === 'farmer_snc' ? 'snc' : 'pb';
   return data.list.map(f => { const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, cur: f[col] != null ? rs(f[col]) : '' }; });
@@ -67,8 +67,8 @@ const fedTxt = data => `${lib.fedPct(data && data.fedPct)}%`;
 function notes(aud, data) {
   const n = [];
   if (aud === 'wl') { n.push(`Prices are ex-factory and exclude FED (${fedTxt(data)}).`); if (data.rule === 'time') n.push('POs received before the effective date are supplied at the price on the PO.'); n.push('Prices apply to the packing arrangement agreed for each product.'); if (!data.till) n.push('Valid until replaced by a later list.'); }
-  if (aud === 'dist') n.push(`Price with FED includes FED at ${fedTxt(data)}. MRP is the maximum retail price printed on the pack, with FED.`);
-  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); n.push('MRP is the maximum retail price printed on the pack, with FED.'); }
+  if (aud === 'dist') n.push(`Price with FED includes FED at ${fedTxt(data)}. Recommended retail price: the farmer price, Punjab, with FED.`); // D-220
+  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); n.push('Recommended retail price: the farmer price, Sindh, with FED.'); } // D-220
   if (aud === 'mrp') { n.push(`MRP includes FED (${fedTxt(data)}). It is the printed MRP set in the master price table; no list price of the pack is above it.`); n.push('Print this MRP on packs filled from the effective date. It changes only with a new MRP printing list.'); }
   if (aud.startsWith('farmer') || aud === 'web') n.push(`Prices include FED (${fedTxt(data)}) and may change; check the latest list.`);
   if (data.note) n.push(data.note);
@@ -118,7 +118,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   const widths = cols.map(([k, l]) => k === 'sr' ? 0.5 : (k === 'product' || k === 'spec' || k === 'reason') ? 2 : String(l || '').split(/\s+/).some(w => w.length > 10) ? 1.45 : 1); // a long word such as Recommended is not broken (review D-122)
   const tw = widths.reduce((a, b) => a + b, 0); const cw = widths.map(w => w / tw * W);
   let y = doc.y + 10;
-  const numeric = k => ['cur', 'ppack', 'prev', 'fed', 'mrp', 'netfed', 'frp', 'chg', 'disc'].includes(k);
+  const numeric = k => ['cur', 'ppack', 'prev', 'fed', 'mrp', 'rrp', 'netfed', 'frp', 'chg', 'disc'].includes(k);
   // The heading band is as tall as its longest heading, so wrapped headings stay on the navy band (handover review)
   const hh = Math.max(18, ...cols.map(([, l], i) => doc.font('Helvetica-Bold').fontSize(8).heightOfString(l, { width: cw[i] - 6 }) + 10));
   function header() {

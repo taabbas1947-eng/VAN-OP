@@ -493,7 +493,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   async function pubList(aud) {
     const data = await pubDoc(aud), F = PL.fieldsFor(aud).filter(f => f[2]), t = PL.title(aud, data);
     const rows = PL.rows(aud, data).filter(r => r.cur !== '' && r.cur != null).map(r => F.map(f => r[f[0]] == null ? '' : String(r[f[0]])));
-    return { aud, title: t.t, to: t.to, sub: t.sub, basis: PL.BASIS(data)[aud.startsWith('farmer') ? 'farmer' : aud], date: data.date, eff: data.eff, till: data.till || null, cols: F.map(f => f[1]), num: F.map(f => ['cur', 'fed', 'netfed', 'mrp'].includes(f[0])), rows, notes: PL.notes(aud, data) };
+    return { aud, title: t.t, to: t.to, sub: t.sub, basis: PL.BASIS(data)[aud.startsWith('farmer') ? 'farmer' : aud], date: data.date, eff: data.eff, till: data.till || null, cols: F.map(f => f[1]), num: F.map(f => ['cur', 'fed', 'netfed', 'mrp', 'rrp'].includes(f[0])), rows, notes: PL.notes(aud, data) };
   }
   const pubFail = res => () => res.status(503).json({ error: 'Prices cannot be shown just now. Try again in a minute.' });
   const pubPage = (req, res) => { res.set('Cache-Control', 'no-cache'); res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'c2m-prices.html')); };
@@ -863,7 +863,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   function docAllowed(acc, f) { return acc.can.has('guide.all') || /^07-|^11-/.test(f) || (acc.can.has('see.products') && /^01-/.test(f)); }
   function listOf(aud) { return aud === 'dist' ? 'dist' : aud === 'dealer' ? 'dealer' : aud === 'wl' ? 'wl' : 'farmer'; }
   /* Only price fields ever leave the server: the import pack carries cost and margin on some rows (review M1, 16 Oct). */
-  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc', 'pmrp'];
+  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'rrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc', 'pmrp'];
   const safeRow = (d, farmerCols) => Object.fromEntries(Object.entries(d).filter(([k]) => LIST_SAFE.includes(k) && (!farmerCols || !['pb', 'sn', 'snc'].includes(k) || farmerCols.includes(k))));
   /** The 3 VAN brand lists as they print. M (the master packs, once the lists are carried into the master, D-87): each row under its
    * master pack's official name and pack, in master order, products A to Z, packs small to large. Rows left at the carry-over
@@ -875,6 +875,10 @@ module.exports = function mountC2mRoutes(app, deps) {
       const o = safeRow(d, r.list_name === 'farmer' ? farmerCols : null); if (withPack && d.packId != null) o.packId = Number(d.packId); by[r.list_name].push({ d: o, m, i: by[r.list_name].length, pid: d.packId != null ? Number(d.packId) : null, raw: d }); g.issued = r.issued; g.till = r.valid_till; g.dates[r.list_name] = { issued: r.issued, till: r.valid_till }; });
     { const pm = new Map(by.farmer.filter(x => x.pid != null).map(x => [x.pid, lib.printMrp(x.raw)])); /* D-207: lists 1 and 2 show and print the pack's printed MRP (the farmer row's), never a Recommended MRP of their own */
       for (const l of ['dist', 'dealer']) for (const x of by[l]) { const mm = x.pid != null ? pm.get(x.pid) : null; if (mm) x.d.mrp = mm.mrp; else delete x.d.mrp; }
+      /* D-220 (Tahir, 3 Dec 2026, "A, farmer price"): lists 1 and 2 print a recommended retail price, the pack's farmer price for the region:
+         the Distributor list Farmer Punjab, the Dealer list Sindh Farmer Sindh cash; with FED, as the farmer lists; never the credit price. */
+      { const fr = new Map(by.farmer.filter(x => x.pid != null).map(x => [x.pid, x.raw])); const num = v => v != null && v !== '' && isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null;
+        for (const [l, col] of [['dist', 'pb'], ['dealer', 'sn']]) for (const x of by[l]) { const f = x.pid != null ? fr.get(x.pid) : null; const v = f ? num(f[col]) : null; if (v != null) x.d.rrp = v; else delete x.d.rrp; } }
       for (const x of by.farmer) { const mm = lib.printMrp(x.raw); if (mm) x.d.pmrp = mm.mrp; } }
     for (const l of MASTER_LISTS) { const a = by[l]; if (M) a.sort((x, y) => (x.m ? 0 : 1) - (y.m ? 0 : 1) || (x.m && y.m ? lib.masterCmp(x.m, y.m) : 0) || x.i - y.i); g[l] = a.map(x => x.d); }
     return g;
@@ -3785,7 +3789,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   /* D-198 (K1, Tahir 1 Dec 2026): the latest issued document of each list and white label client, and whether it still matches today.
      behind: today's rows (prices, names, FED) differ from what the document printed, so a KAM who downloads it gets old prices;
      ended: its Till date has passed. An older document with no snapshot rebuilds from today's prices, so it is never behind. */
-  const DOC_SIG = ['product', 'pack', 'cur', 'ppack', 'fed', 'disc', 'netfed', 'frp', 'mrp'];
+  const DOC_SIG = ['product', 'pack', 'cur', 'ppack', 'fed', 'disc', 'netfed', 'frp', 'mrp', 'rrp']; // D-220: a farmer price change makes lists 1 and 2 older too
   const docSig = (aud, data) => { try { return PL.rows(aud, data, {}).map(r => DOC_SIG.map(k => r[k] == null ? '' : String(r[k])).join('|')).sort().join('\n'); } catch (_) { return null; } };
   /* Review of D-198 (finding 1): kept until the next save or the next day; only the head of each document is read to find the latest ones,
      then only their snapshots; the list rows, FED and the master are read once for all of them. */

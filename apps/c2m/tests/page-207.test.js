@@ -35,7 +35,7 @@ setTimeout(async () => {
       ok(sent && sent.b && JSON.stringify(sent.b.lists.farmer) === JSON.stringify([{ id: 3, wasPack: 5001, values: { snc: 1520, pmrp: 1550 } }]), 'the MRP goes in the same send, on the farmer row: ' + JSON.stringify(sent && sent.b && sent.b.lists));
       E('api = window.__api0'); }
     // 3. Lists 1 and 2 print the MRP printed on the pack
-    ok(E("JSON.stringify(FIELDS.dist.find(f => f[0] === 'mrp'))") === JSON.stringify(['mrp', 'MRP printed on the pack', 1]) && E("FIELDS.dealer.find(f => f[0] === 'mrp')[1]") === 'MRP printed on the pack', 'the PDFs of lists 1 and 2 head the column "MRP printed on the pack"');
+    ok(E("JSON.stringify(FIELDS.dist.find(f => f[0] === 'mrp'))") === JSON.stringify(['mrp', 'MRP printed on the pack', 0]) && E("FIELDS.dealer.find(f => f[0] === 'mrp')[1]") === 'MRP printed on the pack' && E("FIELDS.dealer.find(f => f[0] === 'mrp')[2]") === 0, 'D-220: lists 1 and 2 keep the printed MRP as a field, off unless picked (a document issued before reprints as issued)');
     ok(E("printMrp({ snc: 1490, pmrp: 1600 }).mrp") === 1600 && E("printMrp({ snc: 1490 }).mrp") === 1500, 'the page reads the typed MRP first, as the server');
     // 4. Guide and What's changed
     const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/\*\*Printed MRP\*\* cell, the last column/.test(G) && /cannot be sent: lower it or raise the MRP/.test(G), 'Guide: give a pack its MRP in the table; a price above it cannot be sent');

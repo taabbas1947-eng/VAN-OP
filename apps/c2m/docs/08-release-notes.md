@@ -1383,3 +1383,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03d: recipe lanes (D-219)
 - Product page, Recipe: 1 lane per recipe, the Default first; each version a card with its state, and the price, recipe cost and margin.
+
+## 2026-12-03e: recommended retail price on the Distributor and Dealer lists (D-220)
+- Lists 1 and 2 print the farmer price of the region (Punjab; Sindh cash) as the recommended retail price, in place of the printed MRP; the printed MRP stays optional in the builder.

@@ -1243,3 +1243,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - page-219 (12): 2 lanes, Default first; Main v1 old, v2 approved, v3 at its step with working days; the other recipe its own v1; the Default's cost and 40.3%; another approved recipe's server cost and 38.2%; a version in progress est. 312.70 and 43.1%; the one in progress open and outlined; pressing a card; no chip row; clean; no prices: cost only; no costs: states only. Fails on the code before.
 - Assumption (not confirmed on live): v.materials is the version's materials cost per kg at today's rates (as the recipe table's Total shows); a version whose materials are not a number shows no cost.
 - Seen rendered: Pulsate with 2 lanes.
+
+## 3 Dec 2026: D-220, recommended retail price
+- routes-220 (12): state rows carry 5,800 (Punjab) and 5,900 (Sindh cash, not credit 6,100); default fields rrp not mrp; issued Distributor and Dealer PDFs print Rs 5,800 / Rs 5,900 with their notes; a farmer price change makes both older than today; an older document with mrp still prints it; the public trade page shows the column, no credit price. page-207, page-211 updated to the new default.
+- Known effect: every Distributor and Dealer PDF issued before 3 Dec shows as older than today's prices until issued again (it lacks the new column); Approvals will ask for new PDFs.

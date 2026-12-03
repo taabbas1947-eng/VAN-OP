@@ -2260,3 +2260,42 @@ Start the next chat by reading this entry. It replaces the RESUME HERE of 2 Dec 
 - Seen: Yawar gave V-Borate 17% 1 kg and both Chelated Zinc packs a packing bill on 3 Dec, 18:18 to 18:28; their new costs not checked.
 - Next: Tahir pushes D-227 to D-230 together (GitHub Desktop), then Ctrl+Shift+R; the parked round; E.1 as drawn options.
 - Tests: full suite 1512 pass, 0 fail (local XAMPP MySQL, c2m_test) = 1492 + 20 (page-230).
+
+---
+
+## RESUME HERE (3 Dec 2026, end of the live review session): state, the parked round, what is next (MODULE: C2M)
+Start the next chat by reading this entry. It replaces the RESUME HERE of 3 Dec 2026 (end of session, above). Its sections B and F still hold; C, D and E are updated below. Detail of each change: docs 06 (D-227 to D-230) and the entries "3 Dec 2026 (2)" to "(5)" above.
+
+### A. Where things stand
+- NOT PUSHED: D-227 (Approvals), D-228 (Costs), D-229 (Reports), D-230 (Setup) sit in the working tree on main, on top of df7f53c. Tahir pushes them together with GitHub Desktop, then Ctrl+Shift+R on live. git status shows: c2m.js, c2m-routes.js, c2m-pricecheck.js, docs 03, 06, 07, 08, 09, 12, the handoff, tests page-10c and routes-10a changed; new tests page-227b, page-228, page-229, page-230; docs/13-handoff-landing-page-speed.md renamed to apps/c2m/HANDOFF-landing-page-speed.md. No migration.
+- What's changed entries 2026-12-03k, l, m, n.
+- Tests: full suite 1512 pass, 0 fail (local XAMPP MySQL, c2m_test). Run it in the background: run.js stops a file at 5 minutes and the machine can be slow. Start mysqld --standalone first if XAMPP is not running.
+- The page-by-page live review (old E.2) is DONE: Approvals, Costs, Reports, Setup (Clients, Products, Price lists and Margin were done in the redesign).
+
+### B. Parked for the next round: correct through code (Tahir, 3 Dec 2026: "park it for next round to correct through code")
+Each is a data fault found in the Setup review. Plan the fix as code (a checked data correction or a guard), show Tahir what changes, then build.
+1. Printed names on price lists: "Maxin Agri Privaye Limited" (Maxim Agri), "Ferilizer|Kissan Fertlizers" (2 names joined by "|"; C2M should also refuse "|" in a printed name), "Uinited Distributor Pakistan Ltd" (UDPL).
+2. Client names: "Kissan Fertlizers", "Shahzad Cheeema".
+3. Naya Sawera Pesticides: dealer with no region and no price setting.
+4. "Mhammad Mamoon" in People and access (a PLATFORM table: needs MODULE: PLATFORM or the administrator; C2M's KAM lists says Muhammad Mamoon is not in C2M because of it).
+5. Muhammad Irfan: Distributor list not ticked (Tahir's ruling of 11 Nov gives it); role page not signed.
+6. Public holidays: the list is empty; 25 Dec (Quaid-e-Azam Day) is coming.
+7. November: tie to the books and rate check not done; 13 of the 15 largest material rates still dated 13 Oct.
+8. 3 sales lines C2M cannot place (Rs 7,482,680 with no cost): LCI Ferti Huma 8 kg, Rudolf Life Sciences V-Germinator Pro 5, Maxim Agri Max Humic 8 kg (now listed on Setup, Record and checks, From O2S).
+
+### C. To check on live after the push (Tahir, a few minutes)
+1. Reports, VAN brand list margin: the 13 Distributor packs amber "below target before freight"; Nitro Sulfur names the dealer and farmer punjab lists.
+2. Setup, Record and checks, From O2S: the 3 unplaced sales and the field mapping.
+3. Setup, Change record: cost changes and price list packages named; Who filter full names.
+4. Costs: "Recent cost changes"; the labour and FOH certificate buttons for the CFO only.
+
+### D. Waiting on Yawar (on live)
+1. The Distributor list's freight: the 13 amber packs stay amber until it is set and may fall further after it.
+2. V-Borate 17% 1 kg and both Chelated Zinc packs got packing bills on 3 Dec, 18:18 to 18:28: check their new costs (not checked).
+3. Data from the Costs review (entry "3 Dec 2026 (3)"): November labour and FOH, 176,000 of 353,750 kg not charged (no rate 1 to 16 Nov); Fruitlish 3 L bill possible double count; 5 packs on "to itemise" figures; V-NPK 20:20:20 20 kg with no bill; Amino Acid entered as N 50%; Max Sulfur 1 kg packing 0.00; Maxim Agri at 2.4% GP for 1 to 3 Dec.
+4. Nov 2026 month end: certify labour and FOH (due 5 Dec), actuals, tie to the books; then the rate check, check and lock.
+
+### E. Next to build (each as drawn options first)
+1. The parked round (B above).
+2. E.1: the Recipes table (Production Manager, QC Head, Plant Manager), then the packing items and bills tables (2 buttons stacked in each row), into the new style.
+3. Open questions from the earlier RESUME HERE (K2: ended lists; the Margin red count and clients accepted below target).

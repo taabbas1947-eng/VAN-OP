@@ -20,7 +20,7 @@ setTimeout(() => {
     ok(!/\$\{/.test(main().innerHTML), 'no template text leaks into the page');
     ok(main().querySelectorAll('h1').length === 1 && !main().querySelector('.wl2 .wlh h1'), 'one heading: the product page\'s own');
     // the Clients product links open the same page
-    E("scr = 'clients'; cl = { kind: 'wl', brand: null, last: 'wl' }; renderPage()");
+    E("scr = 'clients'; cl = { kind: 'wl', brand: null, last: 'wl', page: ST.products[0].customer, ctab: 'prices' }; renderPage()"); /* D-218: the client's page */
     const lnk = main().querySelector('[data-clbrand]');
     ok(!!lnk && /product page/.test(lnk.getAttribute('title') || ''), 'Clients: the product name opens the product page');
     if (lnk) { const id = +lnk.dataset.clbrand; lnk.click(); ok(E('scr') === 'products' && E('openProd') === id && E('ptab') === 'overview', 'Clients link lands on the product page, Overview'); }

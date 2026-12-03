@@ -17,7 +17,7 @@ setTimeout(async () => {
     E("scr = 'clients'; cl = { kind: 'van', brand: null }; ncp.tab = 'vlists'; renderPage()");
     ok(/List prices of the VAN brands/.test(main().textContent) && !/Price lists of the VAN brands/.test(main().textContent), 'B12: the VAN Brands line says List prices');
     ok(E("nTabs.toString().length > 0") && /\['vlists', 'List prices'\]/.test(E('vanTabs.toString()')), 'B12: the tab for a role with no Products place is List prices');
-    const g = E('JSON.stringify(GUIDE_JOBS())'); ok(/\*\*VAN Brands\*\*, \*\*List prices\*\*/.test(g) && !/\*\*VAN Brands\*\*, \*\*Price lists\*\*/.test(g), 'B12: the Guide says Clients, VAN Brands, List prices');
+    const g = E('JSON.stringify(GUIDE_JOBS())'); ok(/\*\*VAN brand prices\*\*, \*\*List prices\*\*/.test(g) && !/\*\*VAN Brands\*\*, \*\*Price lists\*\*/.test(g) && !/\*\*Clients\*\*, \*\*VAN Brands\*\*/.test(g), 'B12: the Guide says Clients, VAN brand prices, List prices (D-218: the tab was renamed)');
     ok(E("NAV.pricelists || NAV.lists") && /Price list/.test(E("NAV.lists || ''")), 'B12: the top bar keeps Price lists');
     const md = fs.readFileSync(path.join(__dirname, '..', 'docs', '07-guide.md'), 'utf8'); ok(!/\*\*VAN Brands\*\*, \*\*Price lists\*\*/.test(md.split('\n').slice(0, 120).join('\n')), 'B12: docs 07 job table says List prices too');
     // B11

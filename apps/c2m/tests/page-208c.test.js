@@ -16,7 +16,7 @@ setTimeout(async () => {
       const C = t => ({ total: t, materials: t - 10, packing: 3, conversion: 5, freight: 2 });
       ST.products.push({ id: 920, brand: 'Zeta Grow', customer: 'Maxim Agri', customerId: 6, grp: 'White label', channel: 'White label', soldPer: 'kg', target: 25, recipeState: 'approved', active: true,
         packs: [{ id: 6101, size: 25, cost: C(100), price: null }, { id: 6102, size: 10, cost: C(100), price: 90 }, { id: 6103, size: 5, cost: null, costGaps: ['no packing bill'], price: null }, { id: 6104, size: 1, cost: C(100), price: 200 }, { id: 6105, size: 50, cost: C(100), price: null }] });
-      ST.me = __CFO; _pi = null; ncp.np = {}; ncp.nt = {}; ncp.ntOpen = {}; ncp.tab = 'wl'; ncp.cl = 'Maxim Agri'; scr = 'clients'; cl = { kind: 'wl', brand: null, last: 'wl' }; 0`);
+      ST.me = __CFO; _pi = null; ncp.np = {}; ncp.nt = {}; ncp.ntOpen = {}; ncp.tab = 'wl'; ncp.cl = 'Maxim Agri'; scr = 'clients'; cl = { kind: 'wl', brand: null, last: 'wl', page: 'Maxim Agri', ctab: 'prices' }; 0`);
     const row = (h, id) => h.querySelector(`table[data-fixt="wlc"] tr[data-fixrow="${id}"]`);
     // 1. The client price table
     let h = frag(E('vPrices2()'));
@@ -34,6 +34,7 @@ setTimeout(async () => {
     const J = E("JSON.stringify(jobs().filter(j => /costed with no price/.test(j.t)).map(j => ({ kind: j.kind, btn: j.btn, t: j.t })))"); ok(/"kind":"red"/.test(J) && /Show the packs/.test(J), 'the line is red, Show the packs: ' + J);
     E("scr = 'approvals'; ncp.cl = 'BKK'; jobs().find(j => /costed with no price/.test(j.t)).go(); 0");
     ok(E('ncp.cl') === 'Maxim Agri' && E('ncp.tab') === 'wl' && E('FIXONLY.wlc') === true && E('fixGoto && fixGoto.rowId') === '6101', 'it goes to the client, only the packs to fix');
+    E('renderPage()'); ok(E('scr') === 'clients' && E('cl.page') === 'Maxim Agri' && E('cl.ctab') === 'prices', 'D-218: it opens the client page, Packs and prices');
     E('render(); 0'); const live = w.document.querySelector('table[data-fixt="wlc"]');
     ok(live && live.querySelector('tr[data-fixrow="6104"]').classList.contains('fixhide') && !live.querySelector('tr[data-fixrow="6101"]').classList.contains('fixhide'), 'only the packs to fix show');
     ok(live.querySelector('tr[data-fixrow="6101"]').classList.contains('fixflash') && w.document.activeElement && w.document.activeElement.id === 'ncp-6101', 'the first pack flashes, its New price box ready: ' + (w.document.activeElement && w.document.activeElement.id));

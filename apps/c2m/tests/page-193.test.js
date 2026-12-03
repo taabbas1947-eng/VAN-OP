@@ -11,7 +11,7 @@ setTimeout(() => {
     /* the CFO: proposes prices; sees margin */
     E("ST = window.__STF; ST.me.role = 'cfo'; ST.me.admin = false; ST.me.actions = ST.me.actions.filter(a => a !== 'price.approve').concat(['price.propose', 'lists.link']); ST.me.nav = ['approvals', 'clients', 'margin', 'costs', 'pricelists', 'products', 'reports']; ST.me.more = ['setup', 'guide']; _pi = null");
     ok(E("CAN('price.propose') && !CAN('price.approve')"), 'the invented person proposes prices and does not approve them');
-    E("scr = 'clients'; cl = { kind: 'wl', brand: null }; ncp.tab = 'wl'; ncp.np = {}; renderPage()");
+    E("scr = 'clients'; cl = { kind: 'wl', brand: null, page: ncpClients()[0].c, ctab: 'prices' }; ncp.tab = 'wl'; ncp.np = {}; renderPage()"); /* D-218: the client's page */
     const cl = E('ncp.cl'); const R = E(`ncpRows(${JSON.stringify(cl)}).filter(r => r.c != null && r.pr > 0 && !r.wait && r.t > 0)`); ok(R.length > 0, 'a costed, priced pack on the client: ' + cl);
     const heads = [...main().querySelectorAll('table thead th')].map(t => t.textContent.trim()); ok(heads.includes('New price, Rs') && heads.includes('After the change'), 'the columns of the picture: ' + heads.join(' | '));
     const r = R[0], up = Math.ceil(r.tp + 10), dn = Math.floor(r.c * 1.02);

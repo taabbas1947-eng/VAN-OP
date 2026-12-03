@@ -1233,3 +1233,8 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 ## 3 Dec 2026: D-217, 1 product page
 - page-217 (11): a product opens on Overview, 4 tabs; the 4 figures; cost and price by pack; no template text leaks; 1 heading; the Clients link opens the product page on Overview; an old brand link and a step back to an old brand page open the product; a VAN brand product shows cost only; a role without prices opens on Recipe with no Overview. Against the code before: 8 of 11 fail.
 - Seen rendered (jsdom with the shared fixture, served locally): Overview with its figures and cost and price by pack.
+
+## 3 Dec 2026: D-218, client list and client page
+- page-218 (26): the list, 2 tabs, 6 filters, who is on it (no farmer list), a buyer not a client amber with Add and no page, red with its reason, red before amber, the Dealers filter; a client page: the row opens it, 6 tabs, 4 figures and Edit client, Packs and prices without a 2nd heading or picker, each tab draws clean, Products and recipes opens a product on Recipe, Margin by month and product, Price list buttons; a dealer page; search, an old way in, the crumbs and the top bar; VAN brand prices tab. Against the code before: all 8 checks that run fail.
+- page-193, page-208c (+1: the Approvals jump opens the client page), page-217 now open a client page.
+- Seen rendered with the shared fixture: the list, a client page, Products and recipes.

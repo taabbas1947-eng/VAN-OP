@@ -563,3 +563,11 @@ The full record with every option and discussion is "E:\Cost and Pricing\Costing
 - Layout (option A): the reason moves from under the name into a Status column (a coloured pill, the rest in small text): Clients list and Products table; the client price table keeps the reason for screen readers and shows it through the State column and the outlined box; brand and pack on 1 line, "since" under the price.
 - Clients list: 4 figures (sales and GP FY, to fix, to check); "VAN brand (all channels)" (the owner of the VAN brand products) no longer listed; a client with group Both listed as white label; a GP with no list target says "no list target"; no sales this year last, greyed.
 - Tests: page-223 (13); page-196 and page-ds follow the font change.
+
+## D-224, 3 Dec 2026: white label prices may have decimals (Tahir, 3 Dec 2026: "White label product prices can be in decimals, i.e. like Naya S Urea price is 207.87/kg")
+- Replaces the ruling of 22 Oct 2026 (a client price is a whole rupee) for white label client prices: up to 2 decimals (paisa); 3 or more are refused with the next paisa suggested. The VAN brand price lists stay whole rupees (D-203), and so does the printed MRP.
+- Where: the server (proposeOne, every proposal and package) and the client price table's send check. Tests: routes-224 (3).
+- Asked at the same time: the per-pack price shows on the client's price list PDF ("Price per pack, Rs ex FED") but not on the screen's price table; 2 options drawn (A: under the per-kg price and under a typed new price; B: its own column), waiting for Tahir's choice.
+
+## D-225, 3 Dec 2026: the per-pack price on the client price table (Tahir, 3 Dec 2026: "Option A is fine")
+- Under each price per kg or L on a client's price table: "Rs X a pack" (the price x the pack size; ml and g counted as L and kg; without FED, as the price list PDF's "Price per pack, Rs ex FED"). Under a new price being typed, the same for the new price, updating as it is typed. Option B (its own column) was not chosen. Tests: page-225 (4).

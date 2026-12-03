@@ -1395,3 +1395,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03h: a finer, calmer look (D-223)
 - 1 sans-serif typeface, 2 weights, hairline tables, compact rows, a thin coloured edge and a Status column instead of full red or amber rows; Clients gets 4 figures and fixes for 4 list faults.
+
+## 2026-12-03i: white label prices with paisa (D-224)
+- A white label client price may have 2 decimals, e.g. 207.87 per kg; VAN brand lists stay whole rupees.

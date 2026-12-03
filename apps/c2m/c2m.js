@@ -1058,12 +1058,12 @@ function wlClient(o) {
   const FXR = rows.map(fx); const fxN = { red: FXR.filter(f => f && f[0] === 'red').length, amber: FXR.filter(f => f && f[0] === 'amber').length, np: rows.filter((r, i) => FXR[i] && /^No price/.test(FXR[i][1])).length, bc: rows.filter((r, i) => FXR[i] && /below cost/.test(FXR[i][1])).length };
   const body = rows.map((r, i) => { const f = FXR[i]; return `<tr class="wl-${tone(r)}${f ? ' fix-' + f[0] : ''}" data-fixrow="${r.k.id}">
     <td data-l="Brand and pack"><button class="wlb wl1" data-clbrand="${r.p.id}" title="Open the product page"><b>${esc(r.p.brand)}</b> <span class="mute">${esc(szTxt(r.k))}</span></button>${f ? `<span class="sr-only">${esc(f[1])}</span>` : ''}${notes(r) ? `<div class="wlnotes">${notes(r)}</div>` : ''}</td>
-    <td class="r" data-l="Price now">${r.pr > 0 ? `${n2(r.pr)}${r.k.priceFrom ? `<small class="sub2">since ${esc(fmtShort(r.k.priceFrom))}</small>` : ''}` : '<span class="mute">none</span>'}</td>
+    <td class="r" data-l="Price now">${r.pr > 0 ? `${n2(r.pr)}${perPack(r.pr, r.k)}${r.k.priceFrom ? `<small class="sub2">since ${esc(fmtShort(r.k.priceFrom))}</small>` : ''}` : '<span class="mute">none</span>'}</td>
     <td class="r" data-l="Cost today">${r.c != null ? n2(r.c) : '<span class="mute">–</span>'}</td>
     <td class="r wlgp" data-l="GP %"><div class="wlgpv"><b class="${tone(r)}">${r.gp == null ? '–' : p1(r.gp)}</b>${tgtCell(r)}</div></td>
     <td class="r" data-l="Price for target">${r.t > 0 && r.tp != null ? n2(r.tp) : '–'}</td>
     <td data-l="State"><span class="wltag ${tone(r)}">${stTxt(r)}</span>${accRow(r)}</td>
-    ${yw ? `<td class="r" data-l="New price">${r.c != null && !r.wait ? `<input class="np wlin ${r.np ? 'on' : ''}${f && f[0] === 'red' && !r.np ? ' need' : ''}" id="ncp-${r.k.id}" data-ncp-np="${r.k.id}" inputmode="decimal" aria-label="New price for ${esc(r.p.brand)} ${esc(szTxt(r.k))}" value="${esc(ncp.np[r.k.id] ?? '')}" placeholder="${f && f[0] === 'red' && /^No price/.test(f[1]) ? 'needed' : 'Rs'}">` : ''}</td><td data-l="After the change" class="wlaft">${aftCell(r)}</td>` : ''}
+    ${yw ? `<td class="r" data-l="New price">${r.c != null && !r.wait ? `<input class="np wlin ${r.np ? 'on' : ''}${f && f[0] === 'red' && !r.np ? ' need' : ''}" id="ncp-${r.k.id}" data-ncp-np="${r.k.id}" inputmode="decimal" aria-label="New price for ${esc(r.p.brand)} ${esc(szTxt(r.k))}" value="${esc(ncp.np[r.k.id] ?? '')}" placeholder="${f && f[0] === 'red' && /^No price/.test(f[1]) ? 'needed' : 'Rs'}">${r.np ? perPack(r.np, r.k) : ''}` : ''}</td><td data-l="After the change" class="wlaft">${aftCell(r)}</td>` : ''}
     ${FM ? `<td class="r" data-l="Expected, ${FM} months">${r.x ? n0(r.x.kg3) + ' ' + r.p.soldPer : '<span class="mute">–</span>'}</td>` : ''}</tr>`; }).join('');
   return `<div class="wl2">${clInPage ? '' : `
   <div class="wlh"><div style="min-width:0"><h1 class="topic">Clients: ${esc(ncp.cl)}</h1><p class="answer" style="margin:2px 0 0">${!rows.length ? 'No packs yet.' : below ? `${below} of ${pl(rows.length, 'pack', 'packs')} below target${nopr ? `; ${nopr} with no price yet` : ''}.` : nopr ? `${pl(nopr, 'pack', 'packs')} with no price yet; the rest on or above target.` : `All ${pl(rows.length, 'pack', 'packs')} on or above target.`}</p></div><span class="sp"></span><div class="wlpick"><label for="wlcl" class="l">Client</label><select id="wlcl" data-ncp-clsel>${cs.map(x => `<option value="${esc(x.c)}"${x.c === ncp.cl ? ' selected' : ''}>${esc(x.c)}${x.rs ? ' · Rs ' + (x.rs / 1e6).toFixed(2) + 'M FY' : ''}</option>`).join('')}</select></div><button class="btn ghost" data-ncp-tab="lists">Make price list</button></div>${takeAFH()}
@@ -1296,7 +1296,7 @@ async function ncpSend0() {
   { const bt = tch.find(r => r.nt !== 'company' && !/^\d{1,2}(\.\d)?$/.test(String(r.nt))); if (bt) return toast(`${bt.p.brand}: type the target as a number above 0 and below 100, with at most 1 decimal.`, true); }
   if (rows.some(r => r.nx) && !ncp.cx) return toast('Tick the box under the prices first: a price you are changing has an approved price waiting for a later date, and sending cancels it.', true);
   if (rows.length) { // every price check first, so nothing is sent when a price is not ready (review r12)
-    const pa = rows.find(r => Math.abs(Number(r.np) - Math.round(Number(r.np))) > 1e-9); if (pa) return toast(`A client price is a whole rupee: ${pa.p.brand} ${szTxt(pa.k)} has ${pa.np}. Type ${Math.ceil(Number(pa.np))} or another whole number.`);
+    const pa = rows.find(r => r.np != null && r.np !== '' && Math.abs(Number(r.np) * 100 - Math.round(Number(r.np) * 100)) > 1e-6); if (pa) return toast(`A client price has at most 2 decimals (paisa): ${pa.p.brand} ${szTxt(pa.k)} has ${pa.np}. Type ${(Math.ceil(Number(pa.np) * 100) / 100).toFixed(2)}.`); /* D-224: decimals allowed, 2 places */
     if (!String(ncp.reason || '').trim()) return needOne('ncpr', 'Write the reason the client will read first.');
     if (rows.some(r => belowT(r.ngp, r.t)) && !String(ncp.below || '').trim()) return needOne('ncpb', 'Write why the price is below target first.'); }
   if (rows.length && !cycGate('ncp')) return; /* the Monday check before anything is sent (review 3a, finding 2) */
@@ -1304,7 +1304,7 @@ async function ncpSend0() {
   for (const r of tch) { try { await api('/api/c2m/targets/request', { clientProductId: r.p.id, toGp: r.nt === 'company' ? 'company' : r.nt, reason: ncp.tWhy }); tOk.push(r.p.brand); r.p.packs.forEach(k => NAVTYPED.delete('nct-' + k.id)); delete ncp.nt[r.p.id]; } catch (e) { tBad.push(`${r.p.brand}: ${e.message}`); } }
   if (tOk.length) ncp.tWhy = '';
   if (!rows.length) { if (tOk.length && !tBad.length) NAVTYPED.clear(); toast(tOk.length ? `Sent to the COO: ${pl(tOk.length, 'target', 'targets')}.${tBad.length ? ' Not sent: ' + tBad.join(' ') : ''}` : 'Not sent: ' + tBad.join(' '), !!tBad.length); await load(); return; }
-  { const pa = rows.find(r => Math.abs(Number(r.np) - Math.round(Number(r.np))) > 1e-9); if (pa) return toast(`A client price is a whole rupee: ${pa.p.brand} ${szTxt(pa.k)} has ${pa.np}. Type ${Math.ceil(Number(pa.np))} or another whole number.`); } // Tahir, 22 Oct 2026
+  { const pa = rows.find(r => r.np != null && r.np !== '' && Math.abs(Number(r.np) * 100 - Math.round(Number(r.np) * 100)) > 1e-6); if (pa) return toast(`A client price has at most 2 decimals (paisa): ${pa.p.brand} ${szTxt(pa.k)} has ${pa.np}. Type ${(Math.ceil(Number(pa.np) * 100) / 100).toFixed(2)}.`); /* D-224: decimals allowed, 2 places */ } // Tahir, 22 Oct 2026
   if (!String(ncp.reason || '').trim()) return needOne('ncpr', 'Write the reason the client will read first.');
   if (rows.some(r => belowT(r.ngp, r.t)) && !String(ncp.below || '').trim()) return needOne('ncpb', 'Write why the price is below target first.');
   if (!cycGate('ncp')) return; const cyc = cycBody('ncp'); const from1 = cyc.validFrom || ST.today; /* R33 */
@@ -2230,6 +2230,9 @@ const CHANGELOG = [
  { t: 'A list revision waiting for the COO can now be taken back by the person who sent it: Take back, under List revisions. A price or a list revision the COO sent back can be dropped with Drop it when it is no longer wanted.', for: ['price.propose', 'list.revise'], guide: 'Correct a mistake' },
  { t: 'A new price within 0.05 points of its target no longer asks for a below-target reason: it already showed as on target.', for: ['price.propose'], guide: 'Change a client price or a target GP' },
  { t: 'A GP target of 100% or more is refused in Settings. Edit this product refuses a packing bill that is out of use, as Costs, Packing cost does.', for: ['settings.edit', 'client.add'], guide: null }] },
+  { ver: '2026-12-03i', date: '2026-12-03', title: 'White label prices with paisa', items: [
+ { t: 'A white label client price may have decimals, up to 2 places: 207.87 per kg is accepted. The VAN brand lists stay in whole rupees.', for: ['price.propose', 'price.approve'], guide: null },
+ { t: 'The client price table shows each price per pack too, in small text under the price per kg or L, and under a new price as you type it (Rs, without FED).', for: ['see.price'], guide: null }] },
   { ver: '2026-12-03h', date: '2026-12-03', title: 'A finer, calmer look', items: [
  { t: 'C2M has 1 sans-serif typeface and 2 weights, finer table headers, hairline borders and compact rows. A row that needs something keeps a thin coloured edge instead of a full red or amber background, and the reason sits in a Status column instead of under the name.', for: ['see.products', 'see.price', 'see.granted_lists'], guide: null },
  { t: 'Clients: 4 figures above the list; a client with no sales this year comes last, greyed; a GP with no list target says so; the owner of the VAN brand products is no longer listed as a client.', for: ['see.price'], guide: null }] },
@@ -2931,6 +2934,8 @@ const belowT = (gp, t) => t != null && gp != null && gp < t - 0.05;
 const inCh = r => r.np != null && r.np !== r.pr && r.c != null && !r.wait; // a typed price the send bar sends (review of D-193, M1: the pill and the send bar use the same rows)
 const r1 = x => Math.round(x * 10) / 10;
 /** 26 Nov 2026 (Tahir): an empty After the change cell shows a muted dash, so the column reads as a column. */
+/** D-225 (Tahir, 3 Dec 2026, option A): a white label price per pack, Rs, ex FED: the price per kg or L x the pack size (ml and g in L and kg). */
+const perPack = (pr, k) => { const z = Number(k && k.size); if (!(pr > 0) || !(z > 0)) return ''; const q = /^(ml|g)$/i.test(String(k.unit || '')) ? z / 1000 : z; return `<small class="sub2">Rs ${(Math.round(pr * q * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} a pack</small>`; };
 const aftCell = r => ngpAfter(r) || '<span class="wldash" title="No new price typed">\u2014</span>';
 function ngpAfter(r) { if (r.ngp == null || !inCh(r)) return '';
   const d = r.gp != null && r.pr > 0 ? r1(r.ngp) - r1(r.gp) : null, dz = d != null && Math.abs(d) < 0.05, ds = d == null ? '' : Math.abs(d).toFixed(1);

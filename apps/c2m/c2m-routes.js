@@ -2016,7 +2016,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   async function proposeOne(req, body) {
     const { packId, price, reason, belowReason, replaceId, validTo } = body || {};
     const v = strictNum(price); if (!(v > 0)) throw bad('Type a price above 0, digits only.');
-    if (Math.abs(v - Math.round(v)) > 1e-9) throw bad(`A client price is a whole rupee. Type ${Math.ceil(v)} (the next whole rupee) or another whole number.`); // Tahir, 22 Oct 2026
+    if (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6) throw bad(`A client price has at most 2 decimals (paisa), e.g. 207.87. Type ${(Math.ceil(v * 100) / 100).toFixed(2)}.`); // D-224 (Tahir, 3 Dec 2026): white label prices may have decimals, e.g. 207.87 per kg; was whole rupees (22 Oct 2026). VAN brand lists stay whole rupees (D-203)
     const P = await packInfo(packId);
     if (engine.isVanBrand(P.cp)) throw bad('A VAN brand pack is priced per channel through the VAN brand list revisions (Prices, VAN brand lists), not here.'); // D-44
     const from0 = today(); // D-200

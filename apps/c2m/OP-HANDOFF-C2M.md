@@ -2162,3 +2162,9 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Tests: page-223 (13, new); page-196 and page-ds follow the font change. Full suite 1414 pass, 0 fail. Seen rendered at 1280 px.
 - Not yet restyled beyond the shared block: other tables still show their reason under the name (materials, recipes, packs not costed, the master price grid); the shared style calms them, the Status column can follow table by table.
 - Next: Tahir pushes and reloads (Ctrl+Shift+R).
+- D-223 pushed by Tahir as 303a713 (3 Dec 2026), live.
+
+## 3 Dec 2026: D-224, white label prices with decimals. MODULE: C2M. Not pushed.
+- Tahir: white label prices can be in decimals (Naya S Urea 207.87/kg). The 22 Oct whole-rupee rule for client prices is lifted: up to 2 decimals, server (proposeOne) and the price table's send check; VAN lists and the printed MRP stay whole rupees. routes-224 (3). docs 06, 08, 09 (B-24), 12; What's changed 2026-12-03i.
+- Asked too: is the per-pack price shown? Yes on the client price list PDF (Price per pack, Rs ex FED), not on the screen price table. Options drawn: A under the per-kg price (and under a typed new price), B its own column. Waiting for his choice.
+- D-225 (Tahir chose option A): the per-pack price under each price per kg or L on the client price table, and under a typed new price. c2m.js perPack; page-225 (4); docs 06, 09 (F-28), 12. Not pushed (with D-224).

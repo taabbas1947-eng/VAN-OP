@@ -2176,3 +2176,49 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Others: Add as client form on the list; region escaped; sticky headers and the master grid's pinned column opaque again; phone cards keep their padding; the fix reason visible in State (was hidden); open POs under every O2S name; a renamed client stays open; "Recipe stuck" pill; no price line on recipe cards for roles without prices; client list computed once per data load; no sort while grouped; ladder: COO has no send box, Approvals-named products listed amber, 0 is off, freight on the client page; client 'Both' with a farmer segment kept.
 - c2m.js, c2m.css; What's changed 2026-12-03j; docs 06, 08, 12; Guide job "Find what needs fixing in a table". Tests page-227 (new, 10; 0 of 10 pass before), page-222 +3, page-219, page-223, page-225, routes-224 updated. Full suite 1434 pass, 0 fail.
 - Next: Tahir pushes and reloads.
+- D-226 pushed by Tahir as f924386 (3 Dec 2026); live serves it (c2m.e87d1dfa7a09.js, checked).
+
+---
+
+## RESUME HERE (3 Dec 2026, end of session): state, what is due, every open question (MODULE: C2M)
+Start the next chat by reading this entry. It replaces the RESUME HERE of 2 Dec 2026 (end of the D-208 session); its sections C and D still hold where not answered below. Detail of each change: docs 06 (D-209 to D-226), docs 12, and the dated entries above.
+
+### A. Where things stand
+- Everything is pushed and live: main = origin/main = f924386, nothing waiting locally. Live fingerprint c2m.e87d1dfa7a09.js matches local. After each deploy Tahir presses Ctrl+Shift+R once (an open tab keeps the code it loaded).
+- Built 2 to 3 Dec 2026 (all pushed): D-209 only CFO or COO issue a price list; D-210 MRP list checked against today; D-211 no Payment terms column; D-212 Approvals sales box says white label, plus all channels; D-213/214 pull issues say where to fix, Add as client, Edit client from search; D-215 2 public price pages (farmers /c2m/prices/farmers, trade on a secret link), View on Price lists; D-216 review fixes; the redesign in 5 steps: D-217 1 product page (Overview first), D-218 Clients list and client pages (6 tabs), D-219 recipe lanes (price, recipe cost, margin per card), D-221 Products 1 flat table, D-222 the margin ladder (Where the gap comes from, What pulls GP down, Approvals amount mix_alert_rs); D-220 lists 1 and 2 print the farmer price of the region as recommended retail price; D-223 the fine style (device sans-serif, 2 weights, hairlines, Status column, no full-colour rows); D-224 white label prices to 2 decimals; D-225 per-pack price under each price; D-226 fixes from 2 reviews (19 found, 18 fixed).
+- Tests: full suite 1434 pass, 0 fail (local XAMPP MySQL, c2m_test). The local MySQL stops when Claude's session ends: start it from XAMPP (or Claude starts mysqld --standalone) before the route checks.
+- Local MySQL was repaired on 2 Dec (mysql.db replaced from XAMPP's backup; vanplatform granted again on van_platform). The local van_platform has no c2m_ tables: C2M data lives only on the live server.
+
+### B. Standing rules learnt this session
+- Every design or layout change is shown to Tahir first as 2 or 3 drawn options (inline or artifact), with a recommendation; build only the one he picks (also in Claude's memory). Bug and wording fixes need no options.
+- Drawings must match what the app will look like: since D-223 the app's own style is close to the drawings; when in doubt, restyle the real page and show it (as done on 3 Dec) rather than drawing.
+- After a big build, run an independent review (2 reviewers, no build context) before calling it done; on 3 Dec they found 11 and then 19 real faults.
+- A test that pins old behaviour is updated only when the behaviour changed on purpose; every new test is run against the code before the change and must fail there.
+
+### C. To check on live (Tahir, a few minutes each)
+1. Ctrl+Shift+R, then Clients: the list with 4 figures and a Status column; Syngenta and Rudolf red; Naya Sawera amber with Add as client.
+2. Add Naya Sawera Pesticides (Dealer, pick region), then Setup, Pull O2S now: the "Customer not matched" line goes.
+3. Price lists: issue new Distributor and Dealer PDFs (Approvals asks: older PDFs lack the recommended retail price column); check the column shows the farmer price (Punjab on list 1, Sindh cash on list 2).
+4. Public links: farmer link on the website and WhatsApp in place of /c2m/prices; trade link to distributors and dealers only. Not confirmed: whether the website reads /api/public/c2m-prices for distributor or dealer prices (it now gets farmer prices only).
+5. Pulsate (Rudolf), Recipe: the Increased Citric Acid card's cost against Main's Rs 328.35 (not confirmed on live data).
+6. Syngenta's open POs Rs 193.65M on 4 POs looked high: check the open quantity in O2S.
+
+### D. Waiting on Yawar (on live)
+1. December price review: Nitro Sulfur 25 kg below cost on 4 lists; VL-Potash 1 L needs farmer prices with its printed MRP (D-207: no MRP alone); Naya S Urea new price (207.87 now accepted).
+2. The ladder's Approvals amount (Rs a month): he sends it under Margin, Where the gap comes from; Tahir approves.
+3. List targets for lists 2 to 5 (only list 1 has 35%): why Excel Chemical and Arain Traders show "no list target".
+4. Nov 2026 month end: certify labour and FOH (due 5 Dec), actuals, tie to books; then Tahir's rate check, check and lock.
+5. January white label review opens on the 15th.
+6. Not costed: Ferti Climate, Ferti Magic (LCI), Numeric Ultra (UDPL) no recipe (Majid); Chelated Zinc, V-NPK 20:20:20 (VAN brand) no recipe and no packing bill.
+
+### E. Next to build or review (each as drawn options first)
+1. The remaining tables into the new style: materials, recipes, packs not costed, the master price grid still show reasons under the name; give each a Status column, 1 table at a time.
+2. Continue the page-by-page live review with Tahir: Approvals, Costs, Reports, Setup (Clients, Products, Price lists and Margin were done in the redesign).
+3. Small open questions for Tahir: when a list has ended, KAMs are told "ask the CFO": should C2M do more (K2)? Should the Margin red count leave out clients accepted below target (built so, D-199)?
+4. Known and left by design (D-226): a list 1 or 2 PDF issued with the rrp column unticked is still compared on it.
+
+### F. How to work here
+- Read CLAUDE.md first; MODULE: C2M; files under apps/c2m only; never push (Tahir pushes with GitHub Desktop); a migration is local first, production by Tahir.
+- Every change updates in the same change: What's changed (CHANGELOG in c2m.js, newest first; a test pinning "newest" is loosened to "before <next ver>"), the in-app Guide jobs, docs 03, 06 (decision with date and Tahir's words), 07, 08, 09 (formulas and rules), 12 (tests), and this handoff.
+- Python edits via a script file in the scratchpad (assert each target occurs once); heredoc scripts with backslashes or apostrophes in JS strings have broken before.
+- Visual check without the live server: render the screen with the test fixture in jsdom, write it with c2m.css to the scratchpad, serve it with python -m http.server on 127.0.0.1, open it in the browser pane; stop the server after. Live checks in Tahir's Chrome are look-only unless he says otherwise.

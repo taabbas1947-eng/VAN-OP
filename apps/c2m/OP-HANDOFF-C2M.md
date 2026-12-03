@@ -2154,3 +2154,11 @@ Next: repair local MySQL, run the route checks, then ready to push (not pushed).
 - Tahir: "nothing changes, all pages are old". Live serves the pushed files (fingerprints c2m.js 65885eaa8fc8, c2m.css cba5d96d425e match local); an open tab keeps the code it loaded until reloaded. Checked in Tahir's Chrome: Products is the new table; Margin shows Where the gap comes from on live data (company target 23.2%; Tervalis low target Rs 75,250; Max Sulfur, Maxim Agri, Rs 288,882 below its target).
 - Real fault found: Clients opened on VAN brand prices because the browser remembered that side, so the client list was not seen. Fixed in c2m.js (vClients: always the list). page-218 covers it (fails before). Page checks 927 pass, 0 fail. docs 06, 12.
 - Next: Tahir pushes; reload C2M (Ctrl+Shift+R) once after each deploy.
+- Clients-landing correction pushed by Tahir as 088641f (3 Dec 2026); checked live in his Chrome: the list (22 clients), Syngenta's page.
+
+## 3 Dec 2026: D-223, the fine style everywhere (all sans-serif) and a Status column. MODULE: C2M. Not pushed.
+- Tahir: the live pages did not match the drawings (fineness, text clarity, font, table softness). Shown the real Clients page restyled 3 ways (today, B serif titles kept, C all sans-serif) in the browser pane; he chose C.
+- c2m.css: 1 block at the end (device sans-serif for text and titles, 2 weights, titles 22 px, sentence-case 12 px headers, hairlines, compact rows, a 3 px edge instead of full-colour rows, soft figure boxes, thinner fix bar). c2m.html: Fraunces no longer downloaded. c2m.js: Status column on the Clients list and Products (reason out from under the name), 4 figures on Clients, the client price table and Products and recipes on 1 line per row; 4 list fixes (VAN brand owner row hidden, Both as white label, "no list target", no sales last and greyed). What's changed 2026-12-03h; docs 06 (D-223), 08, 12.
+- Tests: page-223 (13, new); page-196 and page-ds follow the font change. Full suite 1414 pass, 0 fail. Seen rendered at 1280 px.
+- Not yet restyled beyond the shared block: other tables still show their reason under the name (materials, recipes, packs not costed, the master price grid); the shared style calms them, the Status column can follow table by table.
+- Next: Tahir pushes and reloads (Ctrl+Shift+R).

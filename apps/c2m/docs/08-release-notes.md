@@ -1392,3 +1392,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03g: Margin, where the gap comes from (D-222)
 - The margin ladder on Margin and on each client page: GP at the company target, less the agreed targets, less the products below their own target, = the GP made; What pulls GP down. An amount the CFO sends and the COO approves raises an Approvals line for a low target at high volume.
+
+## 2026-12-03h: a finer, calmer look (D-223)
+- 1 sans-serif typeface, 2 weights, hairline tables, compact rows, a thin coloured edge and a Status column instead of full red or amber rows; Clients gets 4 figures and fixes for 4 list faults.

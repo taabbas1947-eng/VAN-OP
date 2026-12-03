@@ -7,7 +7,7 @@ const dom = new JSDOM(fs.readFileSync(PAGE, 'utf8'), { runScripts: 'dangerously'
 const w = dom.window;
 setTimeout(() => {
   try {
-    ok(/family=Fraunces/.test(shell) && /family=Public\+Sans:wght@400;500;600;700/.test(shell) && !/family=Inter/.test(shell) && !/IBM\+Plex/.test(shell), 'D-196: the page loads the website fonts, Fraunces and Public Sans, not Inter');
+    ok(!/family=Fraunces/.test(shell) && /family=Public\+Sans:wght@400;500/.test(shell) && !/family=Inter/.test(shell) && !/IBM\+Plex/.test(shell), 'D-223: no serif download; 2 weights only (the device sans-serif first)');
     { const last = css.slice(css.lastIndexOf('The VAN look, D-196')); ok(/--sans:"Public Sans"/.test(last) && /--mono:var\(--sans\)/.test(last) && /--serif:"Fraunces"/.test(last) && !/IBM Plex/.test(css), 'D-196: text and figures in Public Sans, titles in Fraunces'); }
     ok(/body\{font-variant-numeric:tabular-nums/.test(css), 'figures line up everywhere (tabular numbers on the page)');
     const root = (css.match(/:root\{--bg:[^}]*\}/) || [''])[0];

@@ -1256,3 +1256,7 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - page-222 (14): the sums (to Rs 1,000) and the identity; by product; the client page ladder lines as drawn; What pulls GP down (Naya red; Enrich not, above its target overall); the amount box; no amount, no line; 500,000 names both; the Approvals line text; 2,000,000 names none; Margin shows it with clients; clean. routes-222 (10): empty until set; a KAM refused; not a number refused; the CFO sends, it waits; not in force; the request text; the CFO cannot approve; the COO approves; in force; the page receives it.
 - Seen rendered: Syngenta's Margin tab.
 - 3 Dec 2026: page-218's first checks now open Clients with the VAN side remembered (it failed on the code before the correction). Page checks 927 pass, 0 fail.
+
+## 3 Dec 2026: D-223, fine style and Status column
+- page-223 (13): the style block (sans-serif tokens, sentence-case headers, no full-colour rows, 2 weights), the Status column and 4 figures on Clients, the reason not under the name, the owner row hidden, Both as white label, "no list target", no sales last and greyed, Products' reason in State, the price table on 1 line. page-196 and page-ds now pin no Fraunces download and sans titles.
+- Seen rendered at 1280 px: Clients list, a client page (price table, Products and recipes).

@@ -13,7 +13,7 @@ setTimeout(async () => {
     const last = css.slice(css.indexOf('The VAN look, D-196'));
     ok(last.length > 1000, 'the D-196 block is in c2m.css');
     for (const [k, v] of [['bg', '#F7F4EE'], ['ink', '#171A16'], ['amber', '#C88A2E'], ['ok', '#2D5A3C'], ['blue', '#171A16']]) ok(new RegExp(`--${k}:${v}`).test(last), `token --${k} is the website's ${v}`);
-    ok(/family=Fraunces/.test(shell) && /Public\+Sans/.test(shell) && !/family=Inter/.test(shell), 'the page loads Fraunces and Public Sans, not Inter');
+    ok(!/family=Fraunces/.test(shell) && !/family=Inter/.test(shell) && /--serif:var\(--sans\)/.test(css) && /main h1,main h1\.topic\{font-family:var\(--sans\)!important;font-weight:500!important;font-size:22px/.test(css), 'D-223: 1 sans-serif typeface, titles 22 px; no Fraunces, no Inter');
     ok(/main h1,main h1\.topic\{font-family:var\(--serif\);font-weight:400;font-size:30px/.test(last), 'page titles: Fraunces, 30 px');
     const sizes = [...new Set([...last.matchAll(/font-size:(\d+(?:\.\d+)?)px/g)].map(m => Number(m[1])))].sort((a, b) => a - b);
     ok(sizes.every(s => [12, 14, 16, 22, 30].includes(s)), 'the block uses only the 5 type sizes: ' + sizes.join(', '));

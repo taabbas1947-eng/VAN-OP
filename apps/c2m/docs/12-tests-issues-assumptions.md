@@ -1262,3 +1262,6 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Seen rendered at 1280 px: Clients list, a client page (price table, Products and recipes).
 - 3 Dec 2026, D-224: routes-224 (3): 207.875 refused with 207.88 suggested; 207.87 not refused for its decimals; stored as 207.87.
 - 3 Dec 2026, D-225: page-225 (4): 25 kg pack Rs 4,417.75; 500 ml pack Rs 106.15; no line under an empty box; a typed 207.87 shows Rs 5,196.75 a pack.
+
+## 3 Dec 2026: D-226, review fixes
+- 2 independent reviews of 4dd7218..92072ee: 19 findings, 18 fixed, 1 left by design (a list issued without the rrp column still compared on it). page-227 (10) for the pages review; page-222 (+3: no box for the COO, Enrich listed amber, 0 is off, freight on the client page); routes-224 strengthened; page-225 uses server sizes. Note for test writers: packIdx and clLines are kept once per data load; change ST before the first draw, as the app reloads data on every change.

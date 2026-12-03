@@ -33,7 +33,7 @@ setTimeout(() => {
     ok(!/\$\{|undefined|NaN/.test(main().querySelector('.rlanes').innerHTML), 'clean');
     // a role without prices: cost only; without costs: no figures
     E("ST.me.actions = ['see.cost', 'see.products', 'recipe.start']; ptab = 'recipe'; renderPage()"); let t = main().querySelector('.rlanes').textContent;
-    ok(/Recipe cost/.test(t) && !/Margin/.test(t) && /on the lists/.test(t), 'no prices: cost, no margin');
+    ok(/Recipe cost/.test(t) && !/Margin/.test(t) && !/Price/.test(t), 'no prices: cost only, no price line, no margin (review 10)');
     E("ST.me.actions = ['see.products', 'recipe.start']; ptab = 'recipe'; renderPage()"); t = main().querySelector('.rlanes').textContent;
     ok(!/Recipe cost|Margin|Price/.test(t) && /v2 approved/.test(t), 'no costs: states only');
   } catch (e) { fail++; console.log('FAIL crashed: ' + e.message); }

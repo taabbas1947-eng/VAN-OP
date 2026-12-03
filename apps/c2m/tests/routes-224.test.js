@@ -24,8 +24,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   let R = await call('yawar', 'POST', '/api/c2m/prices/propose', { packId: pk, price: '207.875', reason: 'Raw material cost change', belowReason: 'x' });
   ok(R.s === 400 && /at most 2 decimals/.test((R.j || {}).error || '') && /207\.88/.test(R.j.error), 'more than 2 decimals: refused, the next paisa suggested: ' + JSON.stringify(R.j));
   R = await call('yawar', 'POST', '/api/c2m/prices/propose', { packId: pk, price: '207.87', reason: 'Raw material cost change', belowReason: 'Agreed with the client' });
-  ok(!(R.s === 400 && /decimal|whole rupee/.test((R.j || {}).error || '')), '207.87 is not refused for its decimals: ' + R.s + ' ' + JSON.stringify(R.j));
-  { const [rows] = await pdq("SELECT price FROM c2m_price WHERE client_pack_id=? ORDER BY id DESC LIMIT 1", [pk]); ok(R.s !== 200 || Math.abs(Number(rows[0].price) - 207.87) < 0.001, 'stored as 207.87: ' + (rows[0] && rows[0].price)); }
+  /* review of D-224 (6): this pack has no cost, so the proposal stops at the cost check, which runs after the decimals check: the refusal must be about cost, never about decimals */
+  ok(R.s === 400 && /not costed/.test((R.j || {}).error || '') && !/decimal|whole rupee/.test(R.j.error), '207.87 passes the decimals check (stopped later, at cost): ' + JSON.stringify(R.j));
+  R = await call('yawar', 'POST', '/api/c2m/prices/propose', { packId: pk, price: '208', reason: 'Raw material cost change', belowReason: 'x' });
+  ok(R.s === 400 && /not costed/.test((R.j || {}).error || ''), 'a whole rupee stops at the same place: the check order is as read');
   srv.close(); await pool.end();
   console.log(`routes-224: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

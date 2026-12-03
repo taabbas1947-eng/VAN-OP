@@ -766,11 +766,12 @@ body{font-family:var(--sans);font-weight:400}
 main h1,main h1.topic{font-family:var(--sans)!important;font-weight:500!important;font-size:22px!important;letter-spacing:0!important;line-height:1.25}
 main h2,main h3,.ocard h3{font-family:var(--sans)!important;font-weight:500!important;letter-spacing:0}
 b,strong{font-weight:500}
-main th{font:500 12px/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;background:transparent!important;border-bottom:1px solid var(--hair)!important;padding:8px 12px!important}
-main td{border-bottom:1px solid var(--hair2)!important;padding:8px 12px!important;line-height:1.4}
+main th{font:500 12px/1.3 var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;background:var(--surface)!important;border-bottom:1px solid var(--hair)!important}
+@media (min-width:601px){main th{padding:8px 12px!important}} /* review (4, 5): an opaque header for sticky heads; the phone cards keep their own padding */
+@media (min-width:601px){main td{border-bottom:1px solid var(--hair2)!important;padding:8px 12px!important;line-height:1.4}}
 main td b{font-weight:500!important}
 main td .sub2,main td small{font-size:12px;color:var(--muted);font-weight:400}
-tr.fix-red>td,tr.fix-amber>td,.wt tr.fix-red>td,.wt tr.fix-amber>td{background:transparent!important}
+tr.fix-red>td,tr.fix-amber>td,.wt tr.fix-red>td,.wt tr.fix-amber>td{background:var(--surface)!important} /* review (4): opaque, so a pinned first column stays readable */
 tr.fix-red>td:first-child,.wt tr.fix-red>td:first-child{box-shadow:inset 3px 0 0 var(--over)!important}
 tr.fix-amber>td:first-child,.wt tr.fix-amber>td:first-child{box-shadow:inset 3px 0 0 var(--late)!important}
 .fixwhy{font-weight:400!important;font-size:12px!important;margin-top:2px}
@@ -787,3 +788,4 @@ tr.fix-amber>td:first-child,.wt tr.fix-amber>td:first-child{box-shadow:inset 3px
 tr.dim td{color:var(--muted)}tr.dim td b{font-weight:400!important}
 .wlb.wl1{display:inline;padding:0;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.wlb.wl1:hover b{text-decoration:underline}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+table.prt tr.pgh th{background:#f2f0eb!important;color:var(--ink)!important} /* review (12) */

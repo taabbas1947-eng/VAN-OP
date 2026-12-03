@@ -1398,3 +1398,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03i: white label prices with paisa (D-224)
 - A white label client price may have 2 decimals, e.g. 207.87 per kg; VAN brand lists stay whole rupees.
+
+## 2026-12-03j: fixes from an independent review (D-226)
+- A client with no product never shows another client's prices; Add as client shows its form on the list; the fix reason is visible in State; sticky headers and phone cards fixed; margin ladder details.

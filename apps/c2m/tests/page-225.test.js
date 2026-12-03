@@ -12,7 +12,7 @@ setTimeout(() => {
       settings: [{ k: 'budget_gp', v: '21.5' }, { k: 'forward_months', v: '3' }], golive: { on: false }, holidays: [],
       customers: [{ id: 5, name: 'Syngenta Pakistan', grp: 'White label', priceRule: 'time', o2sNames: 'Syngenta Pakistan' }],
       products: [{ id: 1, brand: 'Naya S Urea', customer: 'Syngenta Pakistan', customerId: 5, grp: 'White label', channel: 'White label', soldPer: 'kg', target: 18.8, packs: [pk(11, 25, 'kg', 176.71, 183.44)], active: true },
-                 { id: 2, brand: 'Enrich', customer: 'Syngenta Pakistan', customerId: 5, grp: 'White label', channel: 'White label', soldPer: 'L', target: 19.5, packs: [pk(21, 500, 'ml', 212.30, 157.10)], active: true }],
+                 { id: 2, brand: 'Enrich', customer: 'Syngenta Pakistan', customerId: 5, grp: 'White label', channel: 'White label', soldPer: 'L', target: 19.5, packs: [pk(21, 0.5, undefined, 212.30, 157.10)], active: true }],
       sales: [], recipes: [], pending: [], reapprovals: [], proposals: [], listRevisions: [], settingRequests: [], targetRequests: [], checks: [], actuals: [], imports: [], notices: [], open: [], listItems: [], rates: [], materials: [], packingItems: [], packingBills: [], rules: [], freight: [], wlLists: {} };
     E("ST = window.__ST; FIX = null; scr = 'clients'; cl = { kind: 'wl', page: 'Syngenta Pakistan', ctab: 'prices' }; ncp.np = {}; renderPage()");
     const row = id => doc.querySelector(`tr[data-fixrow="${id}"]`);

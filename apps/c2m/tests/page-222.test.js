@@ -30,14 +30,21 @@ setTimeout(() => {
     ok(box() && /Where the gap comes from/.test(t), 'the client page shows the ladder');
     ok(/GP at the company target, 21\.5%\s*Rs 22\.17M/.test(t) && /Less: targets agreed below the company target\s*− Rs 2\.45M/.test(t) && /GP at the agreed targets, 19\.1%\s*Rs 19\.71M/.test(t) && /Less: products below their own target\s*− Rs 12\.63M/.test(t) && /Plus: products above their own target\s*Rs 3\.07M/.test(t) && /GP made, 9\.8%\s*Rs 10\.15M/.test(t), 'the ladder lines, as drawn: ' + t.slice(0, 600));
     const pr = [...box().querySelectorAll('tbody tr')]; ok(pr.length === 1 && /Naya S Urea/.test(pr[0].textContent) && pr[0].classList.contains('fix-red'), 'What pulls GP down: Naya S Urea, red (below its own target); Enrich does not pull down');
-    ok(box().querySelector('#mixa') && box().querySelector('[data-mixa]'), 'the amount can be sent to the COO');
+    ok(!box().querySelector('#mixa'), 'review (1): the COO approves the amount, so he has no box to send it');
+    E("ST.me = { ...ST.me, admin: false, role: 'cfo', actions: ST.me.actions.filter(a => a !== 'price.approve') }; renderPage()"); ok(doc.querySelector('.ladbox #mixa') && doc.querySelector('.ladbox [data-mixa]'), 'the CFO can send the amount to the COO');
+    E("ST.me = { ...ST.me, admin: true, role: 'coo', actions: ST.me.actions.concat(['price.approve']) }; renderPage()");
     // the Approvals line, with an amount set
     ok(E('mixJobs().length') === 0, 'no amount set: no Approvals line');
     E("ST.settings.push({ k: 'mix_alert_rs', v: '500000' })");
     ok(E("mixJobs().map(x => x.name).join()") === 'Naya S Urea,Enrich', 'amount 500,000: Naya 1.51M and Enrich 0.94M a month name themselves');
     const J = E("JSON.stringify(jobs0().filter(j => /agreed target/.test(j.t)).map(j => j.t + ' || ' + j.d))"); ok(/2 agreed targets cost more than Rs 500,000 a month/.test(J) && /Naya S Urea \(Syngenta Pakistan\), Rs 1\.51M against the company target of 21\.5%, at 18\.8%/.test(J), 'the Approvals line names the products: ' + J.slice(0, 300));
-    E("cl.ctab = 'margin'; renderPage()"); const en = [...doc.querySelectorAll('.ladbox tbody tr')]; ok(en.length === 1, 'Enrich still does not pull GP down overall (above its own target by more)');
+    E("cl.ctab = 'margin'; renderPage()"); const en = [...doc.querySelectorAll('.ladbox tbody tr')]; const er = en.find(r => /Enrich/.test(r.textContent));
+    ok(en.length === 2 && er && er.classList.contains('fix-amber') && /its target costs Rs 944,000 a month/.test(er.textContent), 'review (2): a product Approvals names is in the table too, amber, though above its own target: ' + en.map(r => r.textContent.replace(/\s+/g, ' ').slice(0, 80)).join(' | '));
+    E("ST.settings.find(s => s.k === 'mix_alert_rs').v = '0'; renderPage()"); ok(!doc.querySelector('.ladbox tr.fix-amber') && E('mixJobs().length') === 0, 'review (4): 0 is off: no amber mark, no Approvals line');
+    E("ST.settings.find(s => s.k === 'mix_alert_rs').v = '500000'");
     E("ST.settings.find(s => s.k === 'mix_alert_rs').v = '2000000'"); ok(E('mixJobs().length') === 0, 'amount 2,000,000: none');
+    // review (3): the client page counts a sale's list freight, as Margin does
+    E("ST.sales[0].lfr = 4; renderPage()"); { const t2 = doc.querySelector('.ladbox').textContent.replace(/\s+/g, ' '); ok(/GP made, 7\.7%\s*Rs 7\.91M/.test(t2), 'freight Rs 4 a kg on 559,000 kg takes Rs 2.24M off the GP made: ' + (t2.match(/GP made[^R]*Rs [\d.]+M/) || [])[0]); } E('delete ST.sales[0].lfr');
     // on Margin
     E("scr = 'margin'; nm.init = true; nm.per = '2026-11'; nm.grp = 'all'; nm.drill = null; renderPage()"); ok(doc.querySelector('.ladbox') && /Syngenta Pakistan/.test(doc.querySelector('.ladbox').textContent), 'Margin shows the ladder with each product\'s client');
     ok(!/\$\{|undefined|NaN/.test(doc.querySelector('.ladbox').innerHTML), 'clean');

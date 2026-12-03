@@ -5,7 +5,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const css = fs.readFileSync(path.join(__dirname, '..', 'c2m.css'), 'utf8'), last = css.slice(css.indexOf('D-223 (Tahir, 3 Dec 2026'));
 ok(/--sans:system-ui/.test(last) && /--serif:var\(--sans\)/.test(last), '1 sans-serif typeface, the device\'s own; titles use it too');
 ok(/main th\{font:500 12px\/1\.3 var\(--sans\)!important;text-transform:none!important;letter-spacing:0!important/.test(last), 'table headers: 12 px, sentence case, no letter spacing');
-ok(/tr\.fix-red>td,tr\.fix-amber>td[^{]*\{background:transparent!important\}/.test(last) && /box-shadow:inset 3px 0 0 var\(--over\)/.test(last), 'no full-colour rows: a thin coloured edge');
+ok(/tr\.fix-red>td,tr\.fix-amber>td[^{]*\{background:var\(--surface\)!important\}/.test(last) && /box-shadow:inset 3px 0 0 var\(--over\)/.test(last), 'no full-colour rows: a thin coloured edge');
 ok(![...last.matchAll(/font-weight:(\d+)/g)].some(m => !['400', '500'].includes(m[1])), '2 weights only in the block');
 const html = fs.readFileSync(process.argv[2] || PAGE, 'utf8');
 const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://x.test/c2m', beforeParse(w) { w.localStorage.setItem('van_token', 't'); w.fetch = () => new Promise(() => {}); w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} }); } });
@@ -35,7 +35,7 @@ setTimeout(() => {
     const pr = [...main().querySelectorAll('table.prt tbody tr.fix-red')][0]; ok(pr && pr.querySelector('td.stc .pill') && !pr.querySelector('td[data-l="Product"] .fixwhy'), 'Products: the reason in State, the product on 1 line');
     // the client price table: 1 line per pack, the reason kept for screen readers
     E("scr = 'clients'; cl = { kind: 'wl', page: 'BKK', ctab: 'prices' }; renderPage()");
-    const r0 = main().querySelector('table[data-fixt="wlc"] tbody tr.fix-red'); ok(r0 && r0.querySelector('.wlb.wl1') && !r0.querySelector('.fixwhy') && /No price/.test(r0.querySelector('.sr-only').textContent), 'price table: brand and pack on 1 line; the reason in State and the needed box');
+    const r0 = main().querySelector('table[data-fixt="wlc"] tbody tr.fix-red'); ok(r0 && r0.querySelector('.wlb.wl1') && !r0.querySelector('.fixwhy') && /No price: type one in New price/.test(r0.querySelector('td.stc small').textContent), 'price table: brand and pack on 1 line; the reason and what to do in State, visible (review 6)');
   } catch (e) { fail++; console.log('FAIL crashed: ' + e.message); }
   console.log(`page-223: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 300);

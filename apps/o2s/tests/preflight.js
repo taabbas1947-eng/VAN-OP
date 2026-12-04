@@ -227,6 +227,8 @@ const MARKERS = [
   ['if(it.dcf) return w;',                 1, 'DC fix Today card shows its own text (2026-12-04c)'],
   ['function pfxApply(',                   1, 'Fix production (2026-12-04d, D-396)'],
   ['function pfxLotButton(',               1, 'Fix button on each lot (2026-12-04d, D-396)'],
+  ['function baseLBS04eV1(',               1, 'Base change Max Amino, Tornado-, Tornado 500 ML (2026-12-04e, D-397)'],
+  ['alsoBasesV1(s); baseLBS04eV1(s);',     1, 'Base change runs on load (2026-12-04e, D-397)'],
   ['if(it.pfx) return w;',                 1, 'Production fix Today card shows its own text (2026-12-04d)'],
 ];
 

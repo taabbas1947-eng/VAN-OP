@@ -21855,6 +21855,68 @@
      "p": "Independent review, 4 Dec 2026: 1 important and 3 minor findings, all fixed. (1) A move between 2 batches of the same PO line took the Kg off the line and counted them as free stock; the target side is now worked out after the source gives its Kg back, so the line stays full and no free stock appears. (2) Coming down, this shift's free-stock log row is reduced first, not another shift's. (3) A lot cannot move onto a pool, a by-product or a reconciled batch. (4) A new lot number is 1 past the highest -L number on the batch, for a moved lot and for every shift logged (submitShiftLog), so a moved or removed lot never leaves a number to repeat."
     }
    ]
+  },
+  {
+   "id": "D-397",
+   "title": "Max Amino, Tornado- and Tornado 500 ML: Liquid Bio Stimulant becomes the main base, Amino Acid the 2nd base; their open lines on Amino Acid move (2026-12-04e)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-047",
+    "R-023"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 2 Nov 2026: All in next build (Majid: new batches of these products are made on the Liquid Bio Stimulant base)",
+    "Tahir, 4 Dec 2026: Base change first; Yes, build it",
+    "Live data read 4 Dec 2026 (read only): the 3 products on base Amino Acid, also packed from Liquid Bio Stimulant; AM26002 settled (626.5 disposed, reconciled); open lines Maxim Old POs Max Amino 300 (close short asked by Saad, refused by Fahim 26 Sep: Fulfill the order), 22867 Max Amino 500, 22868 Max Amino 500, nothing made",
+    "o2s.html: baseLBS04eV1, BASE04E_BRANDS, run on load after alsoBasesV1; flag masters._baseLBS04e",
+    "Independent review, 4 Dec 2026: the 3 lines are marked raw material full (rmReady 29 Jul, 14 Sep 2026) from a check on the Amino Acid recipe; checked on live, read only"
+   ],
+   "blocks": [
+    {
+     "p": "On the first load of build 2026-12-04e, O2S makes Liquid Bio Stimulant the main base of Max Amino, Tornado- and Tornado 500 ML and puts Amino Acid as their 2nd base (Also packed from). Both bases still show on the Pack sheet."
+    },
+    {
+     "p": "An order line of those products still on Amino Acid moves to Liquid Bio Stimulant only if it is open (not closed short, not fully on trucks), nothing is made or packed for it and no live batch is made for it. Others keep Amino Acid and are named in the action log. A close short that was asked and refused does not close the line, so Maxim Old POs (300) moves. Each moved line has a row in Checks and corrections (AMEND, reason coo_ruling) and in the audit; each product has an audit row; 1 action-log row. Fixed ids, so 2 devices loading at once write 1 row each. Runs once (flag set only when all 3 products are found)."
+    },
+    {
+     "p": "A moved line's raw material check was made on the Amino Acid recipe (live: all 3 lines full). It goes back to pending (rmStatus pending, rmReady cleared, rmRecheckAt set), so Supply Chain sees RM Check on Today and checks again on the Liquid Bio Stimulant recipe; Produce waits for it. The correction row records the old check. A line with an open purchase request, or on a cancelled or closed order, is not moved. A batch made for several POs links a line by lid, lineId, or PO and product. A product already on Liquid Bio Stimulant gets Amino Acid as its 2nd base."
+    },
+    {
+     "table": {
+      "head": [
+       "Line",
+       "Before",
+       "After"
+      ],
+      "rows": [
+       [
+        "Maxim Old POs, Max Amino 300",
+        "Amino Acid",
+        "Liquid Bio Stimulant"
+       ],
+       [
+        "22867, Max Amino 500",
+        "Amino Acid",
+        "Liquid Bio Stimulant"
+       ],
+       [
+        "22868, Max Amino 500",
+        "Amino Acid",
+        "Liquid Bio Stimulant"
+       ],
+       [
+        "Closed short or delivered lines (250700003 Tornado 500 ML, COBO-2611-9374 Tornado- 80, older Tornado lines)",
+        "Amino Acid",
+        "Amino Acid (history kept)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Not changed: the generic name printed on the certificate (not ruled). Not confirmed: whether Production should count both bases together, and Rule 1 or Rule 2 for sharing 2 bases; questions for Tahir."
+    }
+   ]
   }
  ]
 }

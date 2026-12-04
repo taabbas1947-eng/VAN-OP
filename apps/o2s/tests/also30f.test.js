@@ -99,7 +99,7 @@ const prods = () => [{ brand: 'Tornado', base: 'Amino Acid' }, { brand: 'Tornado
   ok('flag and 1 audit row with a fixed id', !!s.masters._compost30f && s.audit.length === 1 && s.audit[0].id === 'AU-compost30f');
   s.masters.labTemplates.Compost[0].name = 'changed by the lab'; delete s.masters._compost30f; b.compostTests30fV1(s);
   ok('a Compost list of its own is never overwritten', s.masters.labTemplates.Compost[0].name === 'changed by the lab' && /already has/.test(s.masters._compost30f.skipped[0]) && s.audit.length === 1);
-  ok('it runs in the load chain after alsoBasesV1', /alsoBasesV1\(s\); compostTests30fV1\(s\);/.test(html)); }
+  ok('it runs in the load chain after alsoBasesV1', /alsoBasesV1\(s\); (baseLBS04eV1\(s\); )?compostTests30fV1\(s\);/.test(html)); }
 /* BS26001 shift row (Majid) */
 { const G = grab('bs26001Shift30fV1'); const vm2 = require('vm');
   const mk = () => ({ shiftEntries: [{ id: 'SE3828-gcy6', batchId: 'B3826-rjou', batchNo: 'BS26001', date: '2026-09-26', shift: 'Morning', kg: 500 }, { id: 'SE4010-n28n', batchId: 'B4008-lohw', batchNo: 'LBS26001', date: '2026-09-28', kg: 500 }],

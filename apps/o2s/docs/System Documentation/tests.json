@@ -146,6 +146,12 @@
         "2026-12-04d: fix production on VP26020 as on live (made 240, PO 200, certified lot): made more 240 to 300 gives made 300, PO line 200, free stock 60, ready to pack 60, the certificate follows (also as on live: 200 certified under a lot of 240); coming down takes the free stock first; not below packed; a small fix made directly by the Production Manager; a small ask by Production checked by the Production Manager; a big ask goes to the Plant Manager only; refuse and the asker's job; a change after the ask stops the approval; wrong batch moves the lot, a certified lot cannot move; wrong shift and date; 8 refusals; escaped Today text; the seed; wiring and phone alerts; review: 2 batches of one PO line, this shift's free-stock row first, no move onto a pool or a reconciled batch, lot numbers never repeat",
         "D-396",
         "94 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "base04e.test.js",
+        "2026-12-04e: the base change as on live 4 Dec: the 3 products go to Liquid Bio Stimulant with Amino Acid as 2nd base; the 3 open Max Amino lines move (Maxim Old POs, whose close short was refused, too); closed short and delivered lines and other products stay; 1 correction and audit row per line, fixed ids; 1 action-log row; runs once; a line with output or a batch stays and is named; a missing product leaves no flag; a product moved by hand or on another base is left; a moved line's raw material check goes back to RM Check with the old check recorded, a closed line keeps its check; a cancelled order, an open purchase request and a multi batch linked by lineId or by PO and product leave the line; a missing product still rebuilds the product lists; a product on Liquid Bio Stimulant by hand gets Amino Acid as 2nd base; wiring",
+        "D-397",
+        "28 passed, 0 failed (4 Dec 2026)"
        ]
       ]
      }

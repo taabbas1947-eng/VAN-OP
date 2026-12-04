@@ -173,5 +173,10 @@ ok('My job: a New on 4 Dec (12-04d) note on fixing production for every role it 
 ok('How the app works: Fixing production, small and big, free stock, read and sign (12-04d)', /<h2>Fixing production<\/h2>/.test(grab('guideHow')) && /up to 100 Kg\/L on one shift, before the lab has the lot/.test(grab('guideHow')) && /<b>free stock<\/b> of the batch/.test(grab('guideHow')) && /Must read and sign/.test(grab('guideHow')));
 ok('The Rules: Fixing production, the Plant Manager only for big ones, not the COO (12-04d)', /<h3>Fixing production<\/h3>/.test(grab('guideRules')) && /approved by <b>the Plant Manager only<\/b>, never the person who asked, and not the COO/.test(grab('guideRules')));
 ok('The Rules: How much a batch may make points to Fixing production (12-04d)', /Only an approved production fix can go past these limits/.test(grab('guideRules')));
+ok('My job: a New on 4 Dec (12-04e) note on the base change for every role it touches', ['Production','Production Manager','Plant Manager','Supply Chain','QCM','COO'].every(r => new RegExp("var _n04e=\\{[\\s\\S]*'" + r + "':").test(grab('guideMyJob'))));
+ok('My job: the 12-04e note names all 3 open Max Amino lines, Maxim Old POs too', /Maxim Old POs, 22867, 22868/.test(grab('guideMyJob')));
+ok('My job: Supply Chain is told to check the 3 Max Amino lines again on the Liquid Bio Stimulant recipe (12-04e)', /back on Today as <b>RM Check<\/b>: their earlier check was on the Amino Acid recipe/.test(grab('guideMyJob')));
+ok('The Rules: Max Amino, Tornado- and Tornado 500 ML are on Liquid Bio Stimulant, Amino Acid 2nd (12-04e)', /Max Amino, Tornado- and Tornado 500 ML are on Liquid Bio Stimulant, with Amino Acid as their 2nd base/.test(grab('guideRules')));
+ok('The changelog has the 12-04e entry and the build matches', /ver:'2026-12-04e'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04e');
 ok('The changelog has the 12-04d entry and the build matches', /ver:'2026-12-04d'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04d');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

@@ -8198,3 +8198,21 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
 - MODULE: O2S. Tahir pushed 12-04d (commit 31cefd8). Live /o2s serves 2026-12-04d (an open tab had kept 12-04c until reloaded). Read-only checks, logged in as the COO: the seed ran once (ask: production, production-manager; direct: production-manager; approve: plant-manager; the COO none); the 3 rights are live; every new function present; System documentation has D-396, PF-29, DF-12-PR, LG-53, SC-52, AC-19 and R-060; the Guide's My job (7 roles), How and Rules show the 12-04d text; Today builds (99 jobs, no production fix yet); no console errors, no failed requests; /, /o2s, /c2m, /api/health 200, /pd and /drop redirect to /.
 - Dry run on live VP26020 (a copy, nothing saved): no problems; big (certified, 60 above the PO, past 115% of plan), so it goes to the Plant Manager; after: made 300, shift entry 300, free stock 60, certificate PQ0814 covers 300, ready to pack 60. The Fix sheet opens with the Production Manager's rights and says Send to the Plant Manager. Live data unchanged (made 240, prodFixes 0).
 - Files: this file only. NEXT: Majid fixes VP26020 once he knows where the 60 Kg are; Shoaib prints DC 5310 again.
+
+## 4 Dec 2026 (38): 12-04e, base change of Max Amino, Tornado-, Tornado 500 ML (D-397)
+
+- MODULE: O2S. Tahir, 4 Dec: "Base change first", then "Yes, build it" (his ruling of 2 Nov: "All in next build").
+- On load, `baseLBS04eV1` runs once, after `alsoBasesV1`. It makes Liquid Bio Stimulant the main base of the 3 products, with Amino Acid as their 2nd base (Also packed from), then rebuilds the product lists.
+- Order lines of those products move from Amino Acid only when all of these hold: the line is open; its order is not cancelled or closed; nothing is made or packed for it; no live PO or multi batch is linked (by lid, lineId, or PO + product); no purchase request is open.
+- On a moved line, the raw material check goes back to pending (rmReady cleared, rmRecheckAt set). That check was made on the Amino Acid recipe; all 3 live lines were 'full'. Supply Chain gets RM Check on Today, and Produce waits for it.
+- Each moved line gets a correction (AMEND, coo_ruling, base and old check recorded) and an audit row; each product an audit row; 1 action-log row. Ids are fixed. The flag `masters._baseLBS04e` is set only when all 3 products are found. A product already on LBS by hand gets Amino Acid as its 2nd base.
+- Correction to what I told Tahir earlier: **3 lines move, not 2.** Maxim Old POs Max Amino 300 is open. Saad asked to close it short; Fahim refused on 26 Sep ("Fulfill the order"), with no approvedAt. With 22867 500 and 22868 500, that makes 3. Closed and delivered lines (250700003, COBO-2611-9374, older Tornado lines) keep Amino Acid.
+- Dry run on a copy of live (read only, 4 Dec): 3 products changed, 3 lines moved and sent back to RM Check, nothing left out, nothing missing; live untouched.
+- Independent review: 1 important finding, the raw material check above, which was confirmed on live. 3 minor: dead orders; multi batches linked by lineId or by PO + product; a missing product skipping the rebuild, and a product moved by hand not getting its 2nd base. All 4 fixed and pinned.
+- Files:
+  - o2s.html: the function and load chain; BUILD_ID and SYSDOC_VER 2026-12-04e; Guide My job notes for 6 roles, and a rule line under "A brand that can be packed from more than one base"; changelog 12-04e; SYSDOC rebuilt.
+  - System Documentation: D-397 and the tests.json row.
+  - Tests: base04e.test.js (new, 28); guide (5 pins); preflight (2 markers). The load-chain pins in accessmoved, also30f, names27b, names27c and names27d now allow the new step.
+- Tests: 17,258 passed, 0 failed (17,225 + 33). Ready to push (not pushed).
+- After the push: Supply Chain does RM Check on the 3 Max Amino lines against the Liquid Bio Stimulant recipe.
+- Not changed, not ruled: the generic name on the certificate (Himayat). Still open: Production counting both bases; Rule 1 or Rule 2 for 2 bases; Majid on VP26020's 60 Kg; Shoaib on DC 5310.

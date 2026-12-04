@@ -1,8 +1,8 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04b",
+ "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
  "items": [
@@ -128,6 +128,18 @@
         "2026-11-30l: the warehouse's Trucks and Reports after Today, marked on, a screen it cannot open left out, no shortcuts for 6 other roles, nothing else moves; a review after the 2 hours refused before anything is written; Guide, build, changelog, D-392, D-393",
         "D-392, D-393",
         "20 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "fix5310a.test.js",
+        "2026-12-04a: fixDC5310V1 on the live records' own ids and figures (4 Dec): the 40 Kg Vital Potash run names VP26020 with its bag dates, VP26021 2,960 and VP26020 240 made and packed (each equal to its runs), DC 5310 rows and the 21 Nov QA pass updated, no new DC; the 500 Kg Green Phosphate run comes from NPR26006 (bag number NP26010 kept), COBO-2608-4613 3,100 packed (100 ready), NP26010 16,400; register written once with fixed ids; a second load changes nothing; a part-kept save is finished the same; 10 changed-record cases leave their part alone and the other part applies; called after fixDC5305V1; build, changelog, D-394",
+        "D-394",
+        "47 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "dcfix04b.test.js",
+        "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring",
+        "D-395",
+        "105 passed, 0 failed (4 Dec 2026)"
        ]
       ]
      }

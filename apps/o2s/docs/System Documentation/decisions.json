@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04b",
+ "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -21679,6 +21679,94 @@
     },
     {
      "p": "Independent review, 30 Nov 2026: nothing blocking; no truck is stranded (after 2 hours the Release card goes to the Plant Manager and approveRelease allows it); the COO is refused too, which fits the ruling. Fix applied: the time check comes after the sent-back check, so a sent-back truck still says it is waiting for the warehouse."
+    }
+   ]
+  },
+  {
+   "id": "D-394",
+   "title": "DC 5310: Vital Potash batch and Green Phosphate repack, a one-off COO correction in place (2026-12-04a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-007",
+    "R-008",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Shoaib Sabir, email of 30 Nov 2026, 7:15 PM, to Tahir (cc Fahim Asghar, Saad Jamal): 1) 500 Kg Green Phosphate repacked from NPR26006 into VANNP26010, still ready in O2S on COBO-2608-4613, wanted on the Sindh transfer; 2) DC 5310 Vital Potash carried VP26021 2,960 Kg and VP26020 40 Kg; asked to cancel DC 5310 and make a new one. Attached: ERP transfer MAT-STE-2026-02087 lines, DC 5310 (21 Nov), the O2S truck screen",
+    "Live data read 4 Dec 2026 (COO, read only): nothing had changed since 21 Nov; PK6880-r0kx 40 Kg keyed VP26021; VP26021 3,000 made and packed, VP26020 200 made, packed and shipped on VG-FM-2610-1371; PK2086-y43i NPR26006 850 Kg, 250 shipped, 600 ready on COBO-2608-4613; PK6886-r3w7 500 Kg on DC 5310 keyed from bulk NP26010 (16,900 packed)",
+    "Tahir, 4 Dec 2026, panel: option A for both items: correct DC 5310 in place, no new DC",
+    "o2s.html fixDC5310V1, called in ensureState after fixDC5305V1"
+   ],
+   "blocks": [
+    {
+     "p": "Vital Potash: run PK6880-r0kx (40 Kg) now names VP26020 (batch id, batch number, number on the bag, mfg 2026-11-02 and expiry 2028-11-02 as VP26020's bags); VP26021 made, packed, yield and lot 3,000 to 2,960 Kg (variance 40), VP26020 200 to 240 Kg (variance -40); the DC 5310 row and the QA pass of 21 Nov name VP26020. The shift entries and production log stay as keyed (VP26020 200, VP26021 3,000). Not confirmed: the made figures 2,960 and 240 follow the ruling; Abdul Majid to confirm them."
+    },
+    {
+     "p": "Green Phosphate: run PK6886-r3w7 (500 Kg on DC 5310) now comes from NPR26006 (repackedFrom, movedFrom PK2086-y43i, poMoves FIX5310); the number on the bag stays NP26010 (ERP VANNP26010), so the printed DC still says NP26010 6,750 Kg and lists NPR26006 500 as an internal batch. PK2086-y43i 850 to 350 Kg (100 ready); COBO-2608-4613 Green Phosphate packed and produced 3,600 to 3,100; NP26010 packed set to its runs (16,900 to 16,400). DC 5310 keeps its number; both rows marked revised. Register: CRfix5310a, CRfix5310b, AUfix5310a/b, ALfix5310a/b."
+    },
+    {
+     "p": "Every figure is written as a fixed value and every guard accepts the value before or after, so a save clash that kept part is finished on the next load and a second load changes nothing (the lesson of D-390's 30 Nov correction). Each item is guarded and applied on its own. Test: fix5310a.test.js."
+    }
+   ]
+  },
+  {
+   "id": "D-395",
+   "title": "Fix a delivered DC: Warehouse or Supply Chain asks, the Plant Manager approves; every role it touches reads and signs (2026-12-04b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059",
+    "R-003",
+    "R-008",
+    "R-009",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 4 Dec 2026, after DC 5305 (D-390) and DC 5310 (D-394) each needed an email, a ruling and a build: build the capability to solve such data mistakes inside the system, editing records with a few holding the right, say managers",
+    "Design page 'O2S fix a delivered DC: ask, then approve' (claude.ai artifact, 4 Dec 2026), option A: a manager asks, a second manager approves",
+    "Tahir, 4 Dec 2026, panel: Q1 Warehouse and Supply Chain ask; Q2 the Plant Manager approves, only (not the COO, never the asker); Q3 when the right batch has no Kg left, raise its made figure and lower the wrong batch's by the same Kg, with a note; Q4 all 3 kinds in the first build",
+    "Tahir, 4 Dec 2026, while it was built: every edit and fix goes to each relevant user as a must read and sign notice on the page",
+    "o2s.html: DCF_KINDS, dcfProblems, dcfSig, dcfApply, openDcFix, approveDcFix, refuseDcFix, dcfActionItems, dcfNoticeCard, dcfNoticeSign, seedDcFixRightsV1; rights dc.fix_request, dc.fix_approve",
+    "Tahir, 4 Dec 2026, panel: who signs: every fix the dispatch team and the Plant Manager; wrong batch, repacked and left off also Production and QA Inspector"
+   ],
+   "blocks": [
+    {
+     "p": "Only for a truck that has left (every row of the DC has a gate pass and is past planned and loading). A truck at the plant is still fixed on Shipments. The Fix button is beside the DC in Reports, Documents."
+    },
+    {
+     "table": {
+      "head": [
+       "Kind",
+       "What O2S changes on approval"
+      ],
+      "rows": [
+       [
+        "Wrong batch on the bags",
+        "The Kg (the whole packing run, or a part split off it) names the right batch, with that batch's bag dates; the DC row and the QA inspection records name it; the wrong batch's packed goes down and the right batch's up. If the right batch then has more packed than made, its made figure goes up by the shortfall and the wrong batch's down by as much as it has spare, with a note on both (Q3); shift and production entries stay as keyed. Only to a batch of the same product with an approved COA."
+       ],
+       [
+        "Repacked from other stock",
+        "The Kg on the DC now come from the stock they were repacked from: that run gives up the Kg (movedOut), its order line has that much less packed (and produced), the DC's run names the source batch inside (repackedFrom, movedFrom) and keeps the number on the bag; the batch it was keyed from has less packed."
+       ],
+       [
+        "Left off the DC",
+        "The Kg are added to the DC: to the existing row of that product, or as a new row on the same truck (gate pass, dates and stage copied). Only stock cleared by QA, only up to what the line ordered; stock from another PO of the same product moves with its record. The line's dispatched (and delivered, if the truck was delivered) go up; a close short on it is reopened with the reason."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Every check runs again at approval on the records as they are then, after srvUpToDate; a change to the DC, the stock or the order lines since the ask (dcfSig) means refuse and ask again. The approval sheet shows every figure before and after, worked out on a copy (dcfPreview). The register row is CR + the fix id, so a fix is made once; audit AU, action log AL, notice FN carry the same id. Nothing is deleted; the DC keeps its number and is marked revised; Print DC again goes to the Warehouse (also Supply Chain and the Supply Chain Officer)."
+    },
+    {
+     "p": "Must read and sign (Tahir, 4 Dec 2026, panel): every fix goes to Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; a wrong batch, repacked or left-off fix also to Production Manager, Production and QA Inspector. Not the COO, the QCM or Finance (they see every fix in Checks and corrections). The asker and the approver are not asked to sign. It shows at the top of Today until the person types their name as it shows and signs (noticeSigns)."
+    },
+    {
+     "p": "Consequence of Q2: the COO covers the Plant Manager's jobs while he is away but does not hold dc.fix_approve, so a fix waits for his return; an Approve DC fix waiting 3 days is told to the COO. Test: dcfix04b.test.js (the DC 5310 records give the same figures as the hand fix of D-394)."
+    },
+    {
+     "p": "Independent review, 4 Dec 2026, 6 findings, 5 fixed before release: (1) the asker's sheet showed no changes (the draft had no id or asker): fixed; (2) Today job text not escaped: the DC fix jobs escape theirs, the older builders are S-21 in the security register; (3) made figures ignored disposed Kg and could rise by more than the fix: fixed, disposed counts as used, the rise is capped at the fix's Kg; (4) inspections moved the Kg once in each record: now the Kg in all, passed records first, withdrawn ones left alone; (5) held stock, stock not cleared by QA (repack) and runs moved by a stock move (lotMoveLock) are refused; (6) the truck_planned stage is treated as not left. Not changed: a refusal message for the right names the COO among who may grant it (the shared message for every right)."
     }
    ]
   }

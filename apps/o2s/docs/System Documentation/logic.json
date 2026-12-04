@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04b",
+ "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -3950,6 +3950,59 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "LG-52",
+   "title": "Fix a delivered DC: the checks and what changes (2026-12-04b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-059",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn dcfProblems, dcfSig, dcfApply, dcfPreview",
+    "D-395"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Check",
+       "Refused when"
+      ],
+      "rows": [
+       [
+        "The truck",
+        "any row of the DC has no gate pass or is planned or loading"
+       ],
+       [
+        "Kg",
+        "not above 0, or above that part of the DC (batch, repack), or above the stock's free Kg (repack) or cleared-not-shipped Kg (left off)"
+       ],
+       [
+        "Batch",
+        "not the same product, the same batch, or no approved COA"
+       ],
+       [
+        "Repack source",
+        "not the same brand, or its PO line would have less packed than dispatched"
+       ],
+       [
+        "Left off",
+        "the PO is not on this truck, or dispatched would pass ordered"
+       ],
+       [
+        "At approval",
+        "any of the above, or dcfSig differs from the ask (the DC rows, the runs, the order lines changed)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Made figures (batch kind): shortfall = packed - made of the right batch after the move; made, yield and last lot go up by it; the wrong batch gives back up to its made - packed; variance = planned - made on a closed batch."
     }
    ]
   }

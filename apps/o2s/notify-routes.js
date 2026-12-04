@@ -22,6 +22,7 @@ const JOB_ROLES = {
   'Stuck at packing': ['Supply Chain'], 'Pack from base': ['Production'], 'Open Production': ['Production'],
   'Pack QC': ['QA Inspector'], 'Add reason': ['Plant Manager'], 'Ship': ['Supply Chain'], 'Approve customer': ['CFO'],
   'Customer sent back': null, 'Approve move': ['Plant Manager'], 'Move refused': null, 'Check after move': ['Supply Chain'],
+  'Approve DC fix': ['Plant Manager'], 'DC fix refused': null, 'Print DC again': ['Warehouse', 'Supply Chain', 'Supply Chain Officer'],   /* 2026-12-04b (D-395) */
   'Duplicate number': ['Supply Chain'], 'Pack': ['Production'], 'Name a cover': ['Plant Manager'], 'Rework lot': ['Production'],
   'Assign sample': ['QCM'], 'Lab test': null, 'Lab late': ['Plant Manager'], 'Lab QC': ['Lab Rep'], 'Correct COA': ['Lab Rep'],
   'Review': ['AQCM', 'Plant Manager'], 'Approve': ['QCM'], 'Print price': ['Finance', 'Finance Desk Officer'],   /* 2026-11-04a (D-367) */ 'Load': ['Warehouse'],
@@ -68,7 +69,8 @@ const ESC_TO = {
   'Print price': 'COO', 'Load': 'Supply Chain', 'Gate Pass': 'Supply Chain', 'Review truck': 'Plant Manager', 'Release': 'COO',
   'Approve DC': 'COO', 'Truck came back': 'COO', 'Confirm delivery': 'Plant Manager', 'Approve move': 'COO', 'Approve close short': 'COO',
   'Pack': 'Production Manager', 'Pack from base': 'Plant Manager', 'Stuck at packing': 'COO', 'Check after move': 'Plant Manager',
-  'Duplicate number': 'Plant Manager', 'Lab test': 'QCM'
+  'Duplicate number': 'Plant Manager', 'Lab test': 'QCM',
+  'Approve DC fix': 'COO', 'Print DC again': 'Plant Manager'   /* 2026-12-04b (D-395) */
 };
 const O2S_ROLES = ['COO', 'KAM', 'Supply Chain', 'Supply Chain Officer', 'Production', 'Production Manager', 'Plant Manager',
   'Warehouse', 'QA Inspector', 'Lab Rep', 'AQCM', 'QCM', 'CFO', 'Finance', 'Finance Desk Officer'];

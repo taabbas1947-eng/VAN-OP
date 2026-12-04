@@ -169,16 +169,18 @@ const asRole = r => { B.state.role = r; };
     /* Customers went live the night of 23 Sep, ruled: they move from the KAM to
        Finance and the CFO, and the undefined-only seed could not carry that. */
     const CUST_LIVE = ['customer.create','customer.amend'];
-    eq('exactly the eleven Production codes, the eight Supply Chain ones and the two customer ones are live',
-       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE).sort().join(','));
+    /* 2026-12-04b (D-395): fixing a delivered DC went live on Tahir's ruling of 4 Dec, so the ticks decide and the COO holds neither */
+    const DCF_LIVE = ['dc.fix_request','dc.fix_approve'];
+    eq('exactly the eleven Production codes, the eight Supply Chain ones, the two customer ones and the two DC fix ones are live',
+       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE).sort().join(','));
     ok('...and every one of them is true, not merely present',
-       PROD_LIVE.concat(SC_LIVE, CUST_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
+       PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
     /* order.acknowledge is filed under Commercial but is Supply Chain work -
        Saad acknowledges the order. It is the one Commercial-filed code that went
        live, and it went live on a ruling, not by accident. */
     eq('...and the Commercial-filed codes that went live are exactly the ruled ones',
        B.RIGHTS.filter(r => r.dept === 'commercial' && B.RIGHTS_LIVE[r.code] === true).map(r => r.code).sort().join(','),
-       'customer.amend,customer.create,order.acknowledge');
+       'customer.amend,customer.create,dc.fix_request,order.acknowledge');
 
     /* THE THING THAT FELL OUT OF IT, and the reason this change was worth making
        beyond the split itself. Seven rights carried legacy:{kind:'canEdit'}, which
@@ -277,6 +279,9 @@ const asRole = r => { B.state.role = r; };
        "Supply Chain asks, the Plant Manager approves". Nothing could do it before. */
     'stock.move_request': { handler: 'submitMoveStock', since: '7 Oct 2026', why: 'Asking to move packed stock to another PO of the same customer, product and price.' },
     'stock.move_approve': { handler: 'approveMove',     since: '7 Oct 2026', why: 'Approving that move; the asker may not approve his own request.' },
+    /* 2026-12-04b (D-395) - fixing a delivered DC. Tahir, 4 Dec: Warehouse and Supply Chain ask, the Plant Manager approves. Nothing could do it before. */
+    'dc.fix_request': { handler: 'submitDcFix',  since: '4 Dec 2026', why: 'Asking to fix a DC whose truck has left.' },
+    'dc.fix_approve': { handler: 'approveDcFix', since: '4 Dec 2026', why: 'Approving that fix; the asker may not approve, nor the COO.' },
   };
   /* CLOSED GAPS — the third shape, neither of the two above. NOT a conversion:
      there is no old answer to freeze, because the old answer was "anyone, no
@@ -443,7 +448,14 @@ const asRole = r => { B.state.role = r; };
 
 /* 2d. The COO can never be locked out. */
 ROLES.concat(['Somebody New']).forEach(() => {});
-B.RIGHTS.forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
+/* 2026-12-04b (D-395): Tahir, 4 Dec: the COO does not ask for or approve a fix to a delivered DC. seedDcFixRightsV1 ticks both off for the
+   COO; this harness's state has not run that seed, so the 2 codes are left out here and pinned on a seeded copy below. Not a lock-out:
+   the rights are ticks, and the COO can tick them back on the access screen. */
+const DCF_CODES = ['dc.fix_request', 'dc.fix_approve'];
+B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
+{ const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedDcFixRightsV1'), sb); sb.seedDcFixRightsV1(m);
+  const cooId = (m.masters.roles || []).filter(r => r && r.name === 'COO').map(r => r.id)[0];
+  ok('the seed ticks both DC fix rights off for the COO (D-395)', !!cooId && DCF_CODES.every(c => m.masters.roleRights[cooId][c] === false && m.masters.roleRightsSet[cooId][c] === true)); }
 
 /* 2e. A role nobody has heard of gets nothing (except where the old rule really
    did say "anyone" — and that is recorded, not invented). */
@@ -1166,7 +1178,7 @@ B.RIGHTS.forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.c
     ok('the seed writes no grant row for the COO: his row is exactly the one cooUnlockV1 wrote',
        JSON.stringify(b.state.masters.roleRights['coo']) === JSON.stringify(STATE.masters.roleRights['coo']),
        JSON.stringify(b.state.masters.roleRights['coo']));
-    ok('...and that row ticks every right (D-357)', B.RIGHTS.map(r => r.code).every(c => STATE.masters.roleRights['coo'][c] === true));
+    ok('...and that row ticks every right (D-357), except the DC fix rights Tahir kept from the COO (D-395, 4 Dec)', B.RIGHTS.map(r => r.code).filter(c => c !== 'dc.fix_request' && c !== 'dc.fix_approve').every(c => STATE.masters.roleRights['coo'][c] === true));
   }
   /* review 3 Nov: the first check above cannot see a seed that GRANTS to the COO (true over true changes nothing), so the
      original check is kept as well, on the raw test data where the COO step has not run: there the seed must create no row */
@@ -1852,6 +1864,8 @@ B.RIGHTS.forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.c
     'sample.check':         { kind: 'hard',    scr: undefined },
     'stock.move_request':   { kind: 'hard',    scr: undefined },
     'stock.move_approve':   { kind: 'hard',    scr: undefined },
+    'dc.fix_request':       { kind: 'hard',    scr: undefined },
+    'dc.fix_approve':       { kind: 'hard',    scr: undefined },
   };
   eq('every right in the catalogue is pinned here', B.RIGHTS.filter(r => !WANT[r.code]).length, 0);
   eq('and nothing pinned here has been dropped',

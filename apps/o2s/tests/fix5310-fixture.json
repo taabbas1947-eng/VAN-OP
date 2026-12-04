@@ -1,0 +1,37 @@
+{
+ "_note": "Built 4 Dec 2026 from the live records' own ids and figures (read only, signed in as the COO). Fields the correction does not read are left out.",
+ "orders": [
+  {"id": "O43_2015-f9fe", "po": "COBO-2608-4613", "client": "VITAL AGRI NUTRIENTS (PVT) LTD", "lines": [
+   {"id": "O43_2015-f9feL1", "brand": "Green Phosphate", "ordered": 15000, "packed": 3600, "produced": 3600, "dispatched": 3000, "delivered": 3000}
+  ]},
+  {"id": "O84_6061-fvpn", "po": "COBO-2611-9374", "client": "VITAL AGRI NUTRIENTS (PVT) LTD", "lines": [
+   {"id": "O84_6061-fvpnL0", "brand": "Green Phosphate", "ordered": 10000, "packed": 6750, "produced": 6750, "dispatched": 6750, "delivered": 6750},
+   {"id": "O84_6061-fvpnL10", "brand": "Vital Potash", "ordered": 3000, "packed": 3000, "produced": 3000, "dispatched": 3000, "delivered": 3000, "qcPass": "2026-11-21"}
+  ]}
+ ],
+ "batches": [
+  {"id": "B6788-1epc", "batchNo": "VP26021", "kind": "po", "po": "COBO-2611-9374", "lineId": "O84_6061-fvpnL10", "base": "Vital Potash", "plannedKg": 3000, "producedKg": 3000, "packedKg": 3000, "status": "closed", "actualYield": 3000, "varianceKg": 0, "varianceReason": "", "varianceNote": "", "closedBy": "Abdul Majid", "closedDate": "2026-11-23", "lots": [{"id": "LOT6791-28bt", "lotNo": "VP26021-L1", "qty": 3000, "coa": {"status": "approved"}}]},
+  {"id": "B6102-pxk3", "batchNo": "VP26020", "kind": "po", "po": "VG-FM-2610-1371", "lineId": "O78_5559-djhnL1", "base": "Vital Potash", "plannedKg": 200, "producedKg": 200, "packedKg": 200, "status": "closed", "actualYield": 200, "varianceKg": 0, "varianceReason": "", "varianceNote": "", "closedBy": "Abdul Majid", "closedDate": "2026-11-24", "lots": [{"id": "LOT6108-lv98", "lotNo": "VP26020-L1", "qty": 200, "coa": {"status": "approved"}}]},
+  {"id": "B2078-9snb", "batchNo": "NPR26006", "kind": "bulk", "base": "NP 6.32", "plannedKg": 850, "producedKg": 850, "packedKg": 850, "status": "closed", "actualYield": 850, "varianceKg": 0, "closedBy": "Abdul Majid", "closedDate": "2026-08-25", "lots": [{"id": "LOTnpr", "lotNo": "NPR26006-L1", "qty": 850}]},
+  {"id": "B6252-27l6", "batchNo": "NP26010", "kind": "bulk", "base": "NP 6.32", "plannedKg": 24000, "producedKg": 24000, "packedKg": 16900, "status": "open", "lots": [{"id": "LOTnp10", "lotNo": "NP26010-L1", "qty": 24000}]}
+ ],
+ "packingLog": [
+  {"id": "PK6859-cw57", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL10", "brand": "Vital Potash", "base": "Vital Potash", "kg": 2960, "shipKg": 2960, "insKg": 2960, "baseBatchId": "B6788-1epc", "baseBatchNo": "VP26021", "brandBatchNo": "VP26021", "date": "2026-11-19"},
+  {"id": "PK6880-r0kx", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL10", "brand": "Vital Potash", "base": "Vital Potash", "kg": 40, "shipKg": 40, "insKg": 40, "baseBatchId": "B6788-1epc", "baseBatchNo": "VP26021", "brandBatchNo": "VP26021", "mfgDate": "2026-11-19", "expDate": "2028-11-19", "packs": 2, "packSize": 20, "bagMfg": "2026-11", "bagExp": "2028-11", "printedPrice": 15500, "date": "2026-11-21"},
+  {"id": "PK6165-ocu3", "po": "VG-FM-2610-1371", "lid": "O78_5559-djhnL1", "brand": "Vital Potash", "base": "Vital Potash", "kg": 200, "shipKg": 200, "insKg": 200, "baseBatchId": "B6102-pxk3", "baseBatchNo": "VP26020", "brandBatchNo": "VP26020", "mfgDate": "2026-11-02", "expDate": "2028-11-02", "bagMfg": "2026-11", "bagExp": "2028-11", "date": "2026-11-02"},
+  {"id": "PK2081-9bkk", "po": "COBO-2608-4613", "lid": "O43_2015-f9feL1", "brand": "Green Phosphate", "base": "NP 6.32", "kg": 2750, "shipKg": 2750, "insKg": 2750, "baseBatchId": "Bnp06", "baseBatchNo": "NP26006", "brandBatchNo": "NP26006", "date": "2026-08-22"},
+  {"id": "PK2086-y43i", "po": "COBO-2608-4613", "lid": "O43_2015-f9feL1", "brand": "Green Phosphate", "base": "NP 6.32", "kg": 850, "shipKg": 250, "insKg": 850, "baseBatchId": "B2078-9snb", "baseBatchNo": "NPR26006", "brandBatchNo": "NPR26006", "mfgDate": "2026-08-21", "date": "2026-08-22"},
+  {"id": "PK6651-mb8v", "po": "22867", "lid": "O58_2931-gxvsL0", "brand": "Enroot", "base": "NP 6.32", "kg": 10150, "shipKg": 10150, "insKg": 10150, "baseBatchId": "B6252-27l6", "baseBatchNo": "NP26010", "brandBatchNo": "NP26010", "date": "2026-11-15"},
+  {"id": "PK6882-l5m8", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL0", "brand": "Green Phosphate", "base": "NP 6.32", "kg": 6250, "shipKg": 6250, "insKg": 6250, "baseBatchId": "B6252-27l6", "baseBatchNo": "NP26010", "brandBatchNo": "NP26010", "date": "2026-11-20"},
+  {"id": "PK6886-r3w7", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL0", "brand": "Green Phosphate", "base": "NP 6.32", "kg": 500, "shipKg": 500, "insKg": 500, "baseBatchId": "B6252-27l6", "baseBatchNo": "NP26010", "brandBatchNo": "NP26010", "mfgDate": "2026-11-02", "expDate": "2028-11-02", "packs": 10, "packSize": 50, "bagMfg": "2026-11", "bagExp": "2028-11", "date": "2026-11-21"}
+ ],
+ "shipments": [
+  {"id": "SHmwq8pk1f5o4rxn", "dispId": "DSPmwq8pk1dpw1uyb", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL10", "brand": "Vital Potash", "kg": 3000, "dc": "5310", "gatePass": "GP-0233", "so": "MAT-STE-2026-02087", "delivered": "2026-11-23", "stage": "in_transit", "dcStatus": "approved", "batches": [{"lotId": "PK6859-cw57", "batch": "VP26021", "brand": "VP26021", "kg": 2960}, {"lotId": "PK6880-r0kx", "batch": "VP26021", "brand": "VP26021", "kg": 40}]},
+  {"id": "SHmwq8pk1etaeaoq", "dispId": "DSPmwq8pk1dpw1uyb", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL0", "brand": "Green Phosphate", "kg": 6750, "dc": "5310", "gatePass": "GP-0233", "so": "MAT-STE-2026-02087", "delivered": "2026-11-23", "stage": "in_transit", "dcStatus": "approved", "batches": [{"lotId": "PK6882-l5m8", "batch": "NP26010", "brand": "NP26010", "kg": 6250}, {"lotId": "PK6886-r3w7", "batch": "NP26010", "brand": "NP26010", "kg": 500}]}
+ ],
+ "inspections": [
+  {"id": "INSmwq86grckkj07x", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL10", "kg": 40, "pass": true, "batches": [{"lotId": "PK6880-r0kx", "batch": "VP26021", "brand": "VP26021", "kg": 40}]},
+  {"id": "INSmwq81m49r8ll92", "po": "COBO-2611-9374", "lid": "O84_6061-fvpnL0", "kg": 6750, "pass": true, "batches": [{"lotId": "PK6882-l5m8", "batch": "NP26010", "brand": "NP26010", "kg": 6250}, {"lotId": "PK6886-r3w7", "batch": "NP26010", "brand": "NP26010", "kg": 500}]}
+ ],
+ "audit": [], "actionLog": [], "corrections": [], "poMoves": []
+}

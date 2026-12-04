@@ -1,8 +1,8 @@
 {
  "tab": "access",
  "title": "Access and roles matrix",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04b",
+ "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Who may open each screen, who may do each job, which sign-offs are fixed by role, and what no role may ever do. The code's defaults are shown; where the live setting can differ, the item says so.",
  "items": [
@@ -1469,6 +1469,53 @@
        [
         "Everyone else",
         "Not offered; the More links do not show"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "AC-18",
+   "title": "Fix a delivered DC: who asks, who approves (2026-12-04b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-059",
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "RIGHTS dc.fix_request, dc.fix_approve (delegable: false; live, so the ticks decide)",
+    "fn seedDcFixRightsV1",
+    "D-395"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "Warehouse, Supply Chain, Supply Chain Officer",
+        "Ask to fix a delivered DC (dc.fix_request); cancel their own ask"
+       ],
+       [
+        "Plant Manager",
+        "Approve or refuse (dc.fix_approve); never a fix they asked for"
+       ],
+       [
+        "COO",
+        "Neither, by Tahir's ruling of 4 Dec 2026 (seeded as ticks off); gets an Approve DC fix that waits 3 days"
+       ],
+       [
+        "Warehouse, Supply Chain, Supply Chain Officer, Plant Manager; plus Production Manager, Production, QA Inspector",
+        "Read and sign the fix’s notice on Today (not the asker or the approver)"
+       ],
+       [
+        "Everyone else",
+        "No Fix button"
        ]
       ]
      }

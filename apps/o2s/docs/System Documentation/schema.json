@@ -1,8 +1,8 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-10-16a",
- "date": "2026-10-16",
+ "ver": "2026-12-04b",
+ "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
  "items": [
@@ -6758,6 +6758,116 @@
     },
     {
      "p": "Waiting for client writes the line's waitMarks row (as Supply Chain's mark does) on each ticked line that still has something to pack, so lineWaitClient reads it everywhere it did before. A fully packed line gets no mark; the reason alone holds its Ship job. Changing the reason writes an end row on the marks it wrote."
+    }
+   ]
+  },
+  {
+   "id": "SC-51",
+   "title": "dcFixes, fixNotices, noticeSigns: fixes to a delivered DC and their read and sign (new in 12-04b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-059",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn submitDcFix, dcfApply, dcfNoticeSign",
+    "D-395"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "dcFixes[]",
+        "list",
+        "no",
+        "absent",
+        "1 entry per ask to fix a delivered DC.",
+        "submitDcFix"
+       ],
+       [
+        ".id, .kind, .dispId, .dc",
+        "text",
+        "yes",
+        "",
+        "DCF id; batch, repack or missing; the truck and its DC number.",
+        "submitDcFix"
+       ],
+       [
+        ".rowId, .lotId, .toBatchId, .bagNo, .srcLotId, .toPo, .toLid, .kg",
+        "text, number",
+        "by kind",
+        "",
+        "What is wrong and what is right.",
+        "submitDcFix"
+       ],
+       [
+        ".reasonCode, .reason, .proof, .by, .at, .sig",
+        "text, object",
+        "yes",
+        "",
+        "Why, who asked, when, and what the decision rests on.",
+        "submitDcFix"
+       ],
+       [
+        ".status",
+        "text",
+        "yes",
+        "asked",
+        "asked, done, refused or cancelled.",
+        "approveDcFix, refuseDcFix, cancelDcFix"
+       ],
+       [
+        ".approvedBy/.approvedAt, .refusedBy/.refusedAt/.refusedWhy, .refusalSeenAt, .reprint",
+        "object, text",
+        "no",
+        "",
+        "The decision; reprint is open, printed or skipped (with why).",
+        "approveDcFix, refuseDcFix, dcfReprintDone"
+       ],
+       [
+        "fixNotices[]",
+        "list",
+        "no",
+        "absent",
+        "1 notice per approved fix (id FN + the fix id): title, changes before and after, cascade, why, roles, askedBy, approvedBy.",
+        "dcfApply"
+       ],
+       [
+        "noticeSigns[]",
+        "list",
+        "no",
+        "absent",
+        "1 entry per person who read and signed a notice: notice, user, name, role, typed, at, build.",
+        "dcfNoticeSign"
+       ],
+       [
+        "packingLog[] .fixNote, .splitFrom",
+        "text, object",
+        "no",
+        "",
+        "What a fix changed on a run; a run split off by a fix.",
+        "dcfApply"
+       ],
+       [
+        "batches[] .varianceNote",
+        "text",
+        "no",
+        "",
+        "Notes added when a fix moves a made figure.",
+        "dcfApply"
+       ]
+      ]
+     }
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -2345,6 +2345,24 @@
         "Plant Manager"
        ],
        [
+        "Approve production fix",
+        "Plant Manager",
+        "3 days",
+        "COO"
+       ],
+       [
+        "Check production fix",
+        "Production Manager",
+        "3 days",
+        "Plant Manager"
+       ],
+       [
+        "Production fix refused",
+        "the asker",
+        "-",
+        "-"
+       ],
+       [
         "Approve close short",
         "Plant Manager",
         "3 days",
@@ -2948,6 +2966,125 @@
     },
     {
      "note": "Only for a truck that has left. The DC keeps its number and says revised. Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026); while the Plant Manager is away a fix waits."
+    }
+   ]
+  },
+  {
+   "id": "PF-29",
+   "title": "Fix production (2026-12-04d)",
+   "owner": "Production Manager (small); Plant Manager (big)",
+   "rules": [
+    "R-060",
+    "R-003",
+    "R-033",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pfxProblems",
+    "fn pfxBig",
+    "fn pfxSig",
+    "fn pfxApply",
+    "fn openPfx",
+    "fn submitPfx",
+    "fn approvePfx",
+    "fn refusePfx",
+    "fn cancelPfx",
+    "fn pfxActionItems",
+    "fn pfxLotButton",
+    "fn seedProdFixRightsV1",
+    "tests/pfx04d.test.js",
+    "D-396"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Production / Production Manager",
+       "Production Manager",
+       "Plant Manager",
+       "Roles touched"
+      ],
+      "steps": [
+       {
+        "role": "Production / Production Manager",
+        "text": "Production, open the batch, Fix beside the shift's lot. Pick what is wrong (wrong Kg, made more than O2S took, wrong batch, wrong shift, in-charge or date), the right value, and write what happened. The sheet shows every figure before and after and who decides.",
+        "kind": "start",
+        "rule": "R-060"
+       },
+       {
+        "role": "Production / Production Manager",
+        "text": "Every check passes (made not below packed or disposed, PO line not below packed, same product, a lot the lab has does not move batch, the date has passed) and no fix already waits on this lot? yes: on; no: refused with the reason.",
+        "kind": "decision",
+        "rule": "R-060"
+       },
+       {
+        "role": "Production / Production Manager",
+        "text": "Small (up to 100 Kg/L, the lab does not have the lot, nothing above the PO or past 115% of plan)? asked by the Production Manager: corrected at once; asked by Production: Check production fix for the Production Manager. Big: Approve production fix for the Plant Manager.",
+        "kind": "decision",
+        "rule": "R-003"
+       },
+       {
+        "role": "Production Manager",
+        "text": "Check production fix: approve (not his own ask; the records are read again first) or refuse with a reason. After 3 days the Plant Manager gets it.",
+        "kind": "task",
+        "rule": "R-011"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Approve production fix: approve (not his own ask; the records must not have changed since the ask) or refuse with a reason. After 3 days the COO is told.",
+        "kind": "decision",
+        "rule": "R-003"
+       },
+       {
+        "role": "Production / Production Manager",
+        "text": "Production fix refused job to the person who asked: read why.",
+        "kind": "sendback",
+        "rule": "R-011"
+       },
+       {
+        "role": "Roles touched",
+        "text": "Must read and sign card on Today: Production, Production Manager, Plant Manager and QA Inspector; plus the QCM when a certified lot changed; plus the Warehouse when free stock appeared (not the asker or the approver).",
+        "kind": "task",
+        "rule": "R-036"
+       },
+       {
+        "role": "Production / Production Manager",
+        "text": "Fix done: lot, shift entry, log row, made and the PO line corrected together; Kg above the PO are free stock of the batch, packable for any PO of the same product. Every fix is in Reports, Checks and corrections (FIX PRODUCTION).",
+        "kind": "end"
+       }
+      ]
+     }
+    },
+    {
+     "states": {
+      "name": "Production fix",
+      "rows": [
+       [
+        "(small, Production Manager)",
+        "saved",
+        "done (direct)"
+       ],
+       [
+        "asked",
+        "Production Manager or Plant Manager approves",
+        "done"
+       ],
+       [
+        "asked",
+        "refused with reason",
+        "refused"
+       ],
+       [
+        "asked",
+        "person who asked cancels",
+        "cancelled"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026). A batch made for several POs is not fixed here yet."
     }
    ]
   }

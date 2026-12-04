@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-04b",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -21770,6 +21770,89 @@
     },
     {
      "p": "2026-12-04c, after the push of 12-04b: the Today cards of the 3 DC fix jobs showed only the product and PO (the card names a job on an order line by its product; stock moves were excepted by it.mv). _tdWhat now shows a DC fix's own text (it.dcf), escaped once in dcfActionItems. The Guide names who signs; the System documentation parts (PF-28, DF-12-DC, PF-20, LG-10, LG-12, SC-02, SC-33, FO-26, FO-99, DD-11, AC-04, AC-05) now carry the DC fix."
+    }
+   ]
+  },
+  {
+   "id": "D-396",
+   "title": "Fix production: small fixes direct by the Production Manager, big ones approved by the Plant Manager; output above the PO becomes free stock (2026-12-04d)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-060",
+    "R-003",
+    "R-008",
+    "R-009",
+    "R-033",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Majid (Production Manager), 4 Dec 2026: VP26020 made 300 Kg; the PO ordered 200, so O2S did not allow more than 200 to be logged",
+    "Tahir, 4 Dec 2026: next, the production correction tool, starting with a design page",
+    "Design page 'Correct a production mistake inside O2S: 3 options' (claude.ai artifact, 4 Dec 2026): Tahir chose Option B",
+    "Tahir, 4 Dec 2026, panel: a direct fix up to 100 Kg on one entry and only before the lab certifies; Production may also ask (a small ask is approved by the Production Manager, bigger by the Plant Manager); after certification only with Fahim's (Plant Manager) approval, the QCM is told and signs; output above the PO becomes free stock of that batch with the Plant Manager's approval; signers as proposed",
+    "Tahir, 4 Dec 2026: Yes, build it",
+    "o2s.html: PFX_KINDS, pfxProblems, pfxBig, pfxSig, pfxApply, openPfx, submitPfx, approvePfx, refusePfx, pfxActionItems, pfxLotButton, seedProdFixRightsV1; rights production.fix_request, production.fix_direct, production.fix_approve"
+   ],
+   "blocks": [
+    {
+     "p": "The unit is 1 lot (1 shift's output) of a batch made for 1 PO, or of a bulk batch. The Fix button is on each lot in the batch's lot list. A batch made for several POs is refused in this build (Not confirmed: whether Tahir wants it; question for Tahir)."
+    },
+    {
+     "table": {
+      "head": [
+       "Kind",
+       "What O2S changes"
+      ],
+      "rows": [
+       [
+        "Wrong Kg on a shift",
+        "The lot's Kg, its shift entry (to the new Kg), the batch's made, yield and, if closed, variance; on a PO batch the PO line's made figure (up to what it ordered) and its log row; coming down, free stock above the PO goes first"
+       ],
+       [
+        "Made more than O2S took",
+        "As above, upward only, and where the extra is now must be written. Kg the PO has no room for become free stock of the batch (aboveOrderKg) with their own production-log row without a PO"
+       ],
+       [
+        "Logged on the wrong batch",
+        "The lot moves to a batch of the same product, with a new lot number and where it came from; made on both batches; the PO lines; the shift entry and the log row follow. Refused for a lot the lab has"
+       ],
+       [
+        "Wrong shift, in-charge or date",
+        "The lot, its shift entry and its log row"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Size",
+       "Who decides"
+      ],
+      "rows": [
+       [
+        "Small: up to 100 Kg/L on one shift, the lab does not have the lot, nothing above the PO or past 115% of plan",
+        "The Production Manager makes it at once (production.fix_direct); a small fix asked by Production is checked by the Production Manager (or the Plant Manager)"
+       ],
+       [
+        "Big: anything else",
+        "The Plant Manager only (production.fix_approve), never the asker, not the COO"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A certified lot keeps its certificate: certified Kg and the printed quantity follow the lot, and the change is written on the certificate (qtyFixes); the QCM reads and signs. Everyone who must read and sign: Production, Production Manager, Plant Manager and QA Inspector; plus the QCM when a certified lot changed; plus the Warehouse when free stock appeared (not the asker or the approver)."
+    },
+    {
+     "p": "Review 4 Dec 2026: a lot can hold more Kg than its PO line was credited with (the DC fix of D-395 adds to the lot only, as VP26020's 40 Kg). Moving such a lot off a PO batch takes the line's made figure down only to 0, never below."
+    },
+    {
+     "p": "Live check, 4 Dec 2026 (read only): VP26020's certificate carries certifiedKg 200 and prints 200 Kg under a lot of 240, because the DC fix added 40 Kg to the lot only. So a certified lot that goes up is covered in full (certified Kg = the new Kg, the printed quantity follows), and one that comes down is covered at most to its Kg. Without this the 60 Kg would not have been packable. Seed role ids on live match (production, production-manager, plant-manager)."
+    },
+    {
+     "p": "Independent review, 4 Dec 2026: 1 important and 3 minor findings, all fixed. (1) A move between 2 batches of the same PO line took the Kg off the line and counted them as free stock; the target side is now worked out after the source gives its Kg back, so the line stays full and no free stock appears. (2) Coming down, this shift's free-stock log row is reduced first, not another shift's. (3) A lot cannot move onto a pool, a by-product or a reconciled batch. (4) A new lot number is 1 past the highest -L number on the batch, for a moved lot and for every shift logged (submitShiftLog), so a moved or removed lot never leaves a number to repeat."
     }
    ]
   }

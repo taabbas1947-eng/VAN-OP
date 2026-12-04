@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -230,6 +230,14 @@
         "Who read and signed each notice",
         "dcfNoticeSign",
         "SC-51"
+       ],
+       [
+        "prodFixes",
+        "list",
+        "new 4 Dec",
+        "Fixes to a shift's output",
+        "Production or the Production Manager asks; the Production Manager or the Plant Manager decides",
+        "SC-52"
        ],
        [
         "customers",
@@ -5173,6 +5181,12 @@
         "notice",
         "fixNotices.id",
         "many-to-one"
+       ],
+       [
+        "prodFixes",
+        "batchId, toBatchId; lotId",
+        "batches.id; batches[].lots[].id",
+        "many-to-one each"
        ]
       ]
      }
@@ -6907,6 +6921,132 @@
         "",
         "Notes added when a fix moves a made figure.",
         "dcfApply"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-52",
+   "title": "prodFixes, and the fields a production fix writes (new in 12-04d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-060",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn submitPfx, pfxApply",
+    "D-396"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "prodFixes[]",
+        "list",
+        "no",
+        "absent",
+        "1 entry per fix to a shift's output.",
+        "submitPfx"
+       ],
+       [
+        ".id, .kind, .batchId, .lotId, .batchNo, .lotNo",
+        "text",
+        "yes",
+        "",
+        "PFX id; qty, more, batch or meta; the lot.",
+        "submitPfx"
+       ],
+       [
+        ".newKg, .where, .toBatchId, .shift, .incharge, .date",
+        "number, text",
+        "by kind",
+        "",
+        "The right value.",
+        "submitPfx"
+       ],
+       [
+        ".reasonCode, .reason, .proof, .by, .at, .sig",
+        "text, object",
+        "yes",
+        "",
+        "Why, who asked, when, and what the decision rests on.",
+        "submitPfx"
+       ],
+       [
+        ".route, .big",
+        "text, list",
+        "yes",
+        "",
+        "pm (small) or plant (big); why it is big.",
+        "submitPfx"
+       ],
+       [
+        ".status, .direct",
+        "text, yes/no",
+        "yes",
+        "asked",
+        "asked, done, refused or cancelled; direct when the Production Manager made a small fix himself.",
+        "submitPfx, approvePfx, refusePfx, cancelPfx"
+       ],
+       [
+        ".approvedBy/.approvedAt, .refusedBy/.refusedAt/.refusedWhy, .refusalSeenAt, .cancelledAt",
+        "object, text",
+        "no",
+        "",
+        "The decision.",
+        "approvePfx, refusePfx, cancelPfx, notePfxRefusal"
+       ],
+       [
+        "batches[] .aboveOrderKg",
+        "number",
+        "no",
+        "0",
+        "Kg made above the PO: free stock of the batch.",
+        "pfxApply"
+       ],
+       [
+        "batches[].lots[] .movedFrom",
+        "object",
+        "no",
+        "",
+        "Where a lot moved from: batchId, batchNo, lotNo, fix, at.",
+        "pfxApply"
+       ],
+       [
+        "batches[].lots[].coa .qtyFixes",
+        "list",
+        "no",
+        "",
+        "Each fix that changed a certified lot's Kg: fix, from, to, at, by.",
+        "pfxApply"
+       ],
+       [
+        "shiftEntries[] .fixedBy",
+        "text",
+        "no",
+        "",
+        "The fix that changed this entry.",
+        "pfxApply"
+       ],
+       [
+        "productionLog[] .aboveOrder, .fix",
+        "yes/no, text",
+        "no",
+        "",
+        "A row for Kg above the PO (no PO); the fix that wrote or changed the row.",
+        "pfxApply"
        ]
       ]
      }

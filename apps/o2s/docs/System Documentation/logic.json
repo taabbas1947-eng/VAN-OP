@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1096,6 +1096,27 @@
         "3 d, Plant Manager"
        ],
        [
+        "Approve production fix",
+        "Plant Manager (not the asker)",
+        "big production fix asked",
+        "-",
+        "3 d, COO"
+       ],
+       [
+        "Check production fix",
+        "Production Manager (not the asker)",
+        "small production fix asked by Production",
+        "-",
+        "3 d, Plant Manager"
+       ],
+       [
+        "Production fix refused",
+        "the asker",
+        "production fix refused, not read",
+        "-",
+        "none"
+       ],
+       [
         "Check after move",
         "Supply Chain",
         "move done, raw material check not done",
@@ -1589,6 +1610,18 @@
         "3",
         "Plant Manager",
         "D-395"
+       ],
+       [
+        "Approve production fix",
+        "3",
+        "COO",
+        "D-396 (Tahir, 4 Dec 2026)"
+       ],
+       [
+        "Check production fix",
+        "3",
+        "Plant Manager",
+        "D-396"
        ],
        [
         "Approve close short",
@@ -4036,6 +4069,86 @@
     },
     {
      "p": "Made figures (batch kind): shortfall = packed - made of the right batch after the move; made, yield and last lot go up by it; the wrong batch gives back up to its made - packed; variance = planned - made on a closed batch."
+    }
+   ]
+  },
+  {
+   "id": "LG-53",
+   "title": "Fix production: the checks, small or big, and what changes (2026-12-04d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-060",
+    "R-009",
+    "R-033"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pfxProblems, pfxBig, pfxSig, pfxPlanUp, pfxPlanDown, pfxApply, pfxPreview",
+    "D-396"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Check",
+       "Refused when"
+      ],
+      "rows": [
+       [
+        "The batch",
+        "not found, voided, or made for several POs"
+       ],
+       [
+        "Kg",
+        "not above 0 (use Remove), the same as the record, or (made more) less than the record or no where"
+       ],
+       [
+        "Coming down",
+        "made would go below packed + disposed, or below what the lab certified on the other lots, or the PO line's made below its packed"
+       ],
+       [
+        "Wrong batch",
+        "the lab has the lot, another product, the same batch, or a batch for several POs"
+       ],
+       [
+        "Shift, in-charge, date",
+        "nothing changed, or a date not yet passed"
+       ],
+       [
+        "At approval",
+        "any of the above, or pfxSig differs from the ask, or a small ask has become big"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Big when",
+       "Limit"
+      ],
+      "rows": [
+       [
+        "Kg changed (or moved)",
+        "more than 100 Kg/L (PFX_SMALL_KG)"
+       ],
+       [
+        "The lab has the lot",
+        "COA past draft"
+       ],
+       [
+        "Above the PO",
+        "Kg the PO line has no room for (ordered - produced)"
+       ],
+       [
+        "Plan",
+        "made past 115% of plan (batchCeilingKg)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Going up on a PO batch: the line takes min(Kg, ordered - produced); the rest is aboveOrderKg. Coming down: off aboveOrderKg first, then the line, never below 0. Made, yield and last-close variance (planned - made) follow."
     }
    ]
   }

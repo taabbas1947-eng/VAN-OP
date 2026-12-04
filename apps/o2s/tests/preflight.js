@@ -225,6 +225,9 @@ const MARKERS = [
   ['function dcfApply(',                   1, 'Fix a delivered DC (2026-12-04b, D-395)'],
   ['function dcfNoticeCard(',              1, 'Must read and sign a DC fix (2026-12-04b, D-395)'],
   ['if(it.dcf) return w;',                 1, 'DC fix Today card shows its own text (2026-12-04c)'],
+  ['function pfxApply(',                   1, 'Fix production (2026-12-04d, D-396)'],
+  ['function pfxLotButton(',               1, 'Fix button on each lot (2026-12-04d, D-396)'],
+  ['if(it.pfx) return w;',                 1, 'Production fix Today card shows its own text (2026-12-04d)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

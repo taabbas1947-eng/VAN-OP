@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -1538,6 +1538,88 @@
    ]
   },
   {
+   "id": "DF-12-PR",
+   "title": "Level 1: fix production",
+   "owner": "Plant Manager; Production Manager",
+   "rules": [
+    "R-060",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pfxProblems",
+    "fn pfxBig",
+    "fn pfxSig",
+    "fn pfxApply",
+    "fn openPfx",
+    "fn submitPfx",
+    "fn approvePfx",
+    "fn refusePfx",
+    "fn cancelPfx",
+    "fn pfxActionItems",
+    "fn pfxLotButton",
+    "fn seedProdFixRightsV1",
+    "tests/pfx04d.test.js",
+    "D-396"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Production / Production Manager (ask)",
+        "fix: id, kind, batchId, lotId, batchNo, lotNo, newKg, toBatchId, shift, incharge, date, where, reasonCode, reason, proof, by, at, sig, route, big; status asked (or done at once when small and by the Production Manager)",
+        "prodFixes; actionLog",
+        "submitPfx"
+       ],
+       [
+        "Approver (Kg kinds)",
+        "lot qty; shift entry kg, fixedBy; batch producedKg, actualYield, varianceKg, varianceNote, aboveOrderKg; PO line produced, prodComplete; log row kg; a new log row aboveOrder (PL + id + a) without a PO; certificate certifiedKg, quantity, qtyFixes",
+        "batches; shiftEntries; orders[].lines[]; productionLog",
+        "pfxApply"
+       ],
+       [
+        "Approver (batch kind)",
+        "the lot moves (new lotNo, movedFrom); made on both batches; PO lines; shift entry batchId, batchNo; log row batchNo, base, po, brand, kg",
+        "batches; shiftEntries; orders[].lines[]; productionLog",
+        "pfxApply"
+       ],
+       [
+        "Approver (shift, in-charge, date)",
+        "lot, shift entry and log row: shift, incharge, date",
+        "batches; shiftEntries; productionLog",
+        "pfxApply"
+       ],
+       [
+        "Approver",
+        "register, audit, action row; notice to read and sign",
+        "corrections (CR+id, op FIX PRODUCTION); audit (AU+id); actionLog (AL+id); fixNotices (FN+id)",
+        "pfxApply"
+       ],
+       [
+        "Approver; asker",
+        "status done with approvedBy, or refused with refusedBy and refusedWhy, or cancelled; refusalSeenAt",
+        "prodFixes; actionLog",
+        "approvePfx; refusePfx; cancelPfx; notePfxRefusal"
+       ],
+       [
+        "Each role touched",
+        "notice, user, name, role, typed name, at, build",
+        "noticeSigns; actionLog",
+        "dcfNoticeSign"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "DF-13",
    "title": "Level 1: FOC samples",
    "owner": "COO",
@@ -1958,7 +2040,7 @@
       ],
       "rows": [
        [
-        "orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments, prs, poMoves, dcFixes, samples, customers, dcRejects, batchFixReqs, masters",
+        "orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments, prs, poMoves, dcFixes, prodFixes, samples, customers, dcRejects, batchFixReqs, masters",
         "the state of every record",
         "Today jobs (built on every draw, never stored)",
         "actionItems"

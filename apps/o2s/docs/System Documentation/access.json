@@ -1,7 +1,7 @@
 {
  "tab": "access",
  "title": "Access and roles matrix",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Who may open each screen, who may do each job, which sign-offs are fixed by role, and what no role may ever do. The code's defaults are shown; where the live setting can differ, the item says so.",
@@ -603,6 +603,30 @@
         "no"
        ],
        [
+        "production.fix_request",
+        "Ask to fix a shift's output",
+        "Production",
+        "yes",
+        "Production, Production Manager (not the COO)",
+        "no"
+       ],
+       [
+        "production.fix_direct",
+        "Make a small production fix directly",
+        "Production",
+        "yes",
+        "Production Manager (not the COO)",
+        "no"
+       ],
+       [
+        "production.fix_approve",
+        "Approve a big production fix",
+        "Leadership",
+        "yes",
+        "Plant Manager (not the COO)",
+        "no"
+       ],
+       [
         "sample.request",
         "Ask for a free sample",
         "Commercial",
@@ -749,6 +773,12 @@
         "Approve a fix to a delivered DC",
         "approveDcFix",
         "Plant Manager only (dc.fix_approve); not the COO",
+        "Not the one who asked"
+       ],
+       [
+        "Approve a production fix",
+        "approvePfx",
+        "Small: Production Manager (production.fix_direct) or Plant Manager; big: Plant Manager only (production.fix_approve); not the COO",
         "Not the one who asked"
        ],
        [
@@ -1534,6 +1564,57 @@
        [
         "Warehouse, Supply Chain, Supply Chain Officer, Plant Manager; plus Production Manager, Production, QA Inspector",
         "Read and sign the fix’s notice on Today (not the asker or the approver)"
+       ],
+       [
+        "Everyone else",
+        "No Fix button"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "AC-19",
+   "title": "Fix production: who asks, who decides (2026-12-04d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-060",
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "RIGHTS production.fix_request, production.fix_direct, production.fix_approve (delegable: false; live, so the ticks decide)",
+    "fn seedProdFixRightsV1",
+    "D-396"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "Production",
+        "Ask (production.fix_request); cancel their own ask"
+       ],
+       [
+        "Production Manager",
+        "Ask; make a small fix at once; approve or refuse Production's small asks (production.fix_direct); never his own ask"
+       ],
+       [
+        "Plant Manager",
+        "Approve or refuse big fixes, and small ones (production.fix_approve); never his own ask"
+       ],
+       [
+        "COO",
+        "None, by Tahir's ruling of 4 Dec 2026 (seeded as ticks off); gets an Approve production fix that waits 3 days"
+       ],
+       [
+        "Roles touched",
+        "Read and sign: Production, Production Manager, Plant Manager and QA Inspector; plus the QCM when a certified lot changed; plus the Warehouse when free stock appeared (not the asker or the approver)"
        ],
        [
         "Everyone else",

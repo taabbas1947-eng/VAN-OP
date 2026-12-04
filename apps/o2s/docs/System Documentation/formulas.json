@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
@@ -1269,6 +1269,16 @@
        ],
        [
         "Print DC again",
+        "3",
+        "Plant Manager"
+       ],
+       [
+        "Approve production fix",
+        "3",
+        "COO"
+       ],
+       [
+        "Check production fix",
         "3",
         "Plant Manager"
        ],
@@ -3029,6 +3039,33 @@
         "acEscalation TH",
         "R-030",
         "D-395"
+       ],
+       [
+        "F-026",
+        "Escalation: Approve production fix",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-396"
+       ],
+       [
+        "F-026",
+        "Escalation: Check production fix",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-396"
+       ],
+       [
+        "-",
+        "A small production fix",
+        "100",
+        "Kg/L on one shift",
+        "PFX_SMALL_KG",
+        "R-060",
+        "D-396"
        ],
        [
         "F-026",

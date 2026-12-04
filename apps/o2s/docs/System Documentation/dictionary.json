@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-04c",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -1192,6 +1192,34 @@
        [
         "corrections.op: FIX DC",
         "A fix to a delivered DC (register row CR + the fix id)."
+       ],
+       [
+        "prodFixes.kind: qty",
+        "Wrong Kg on a shift."
+       ],
+       [
+        "prodFixes.kind: more",
+        "Made more than O2S took."
+       ],
+       [
+        "prodFixes.kind: batch",
+        "Logged on the wrong batch."
+       ],
+       [
+        "prodFixes.kind: meta",
+        "Wrong shift, in-charge or date."
+       ],
+       [
+        "prodFixes.route: pm / plant",
+        "A small fix (the Production Manager decides) / a big one (the Plant Manager)."
+       ],
+       [
+        "prodFixes.status: asked / done / refused / cancelled",
+        "Waiting; made (direct: by the Production Manager himself); refused with a reason; cancelled by the asker."
+       ],
+       [
+        "corrections.op: FIX PRODUCTION",
+        "A fix to a shift's output (register row CR + the fix id)."
        ]
       ]
      }

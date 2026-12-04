@@ -171,10 +171,12 @@ const asRole = r => { B.state.role = r; };
     const CUST_LIVE = ['customer.create','customer.amend'];
     /* 2026-12-04b (D-395): fixing a delivered DC went live on Tahir's ruling of 4 Dec, so the ticks decide and the COO holds neither */
     const DCF_LIVE = ['dc.fix_request','dc.fix_approve'];
-    eq('exactly the eleven Production codes, the eight Supply Chain ones, the two customer ones and the two DC fix ones are live',
-       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE).sort().join(','));
+    /* 2026-12-04d (D-396): fixing production went live on Tahir's rulings of 4 Dec; the ticks decide and the COO holds none */
+    const PFX_LIVE = ['production.fix_request','production.fix_direct','production.fix_approve'];
+    eq('exactly the eleven Production codes, the eight Supply Chain ones, the two customer ones, the two DC fix ones and the three production fix ones are live',
+       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE).sort().join(','));
     ok('...and every one of them is true, not merely present',
-       PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
+       PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
     /* order.acknowledge is filed under Commercial but is Supply Chain work -
        Saad acknowledges the order. It is the one Commercial-filed code that went
        live, and it went live on a ruling, not by accident. */
@@ -282,6 +284,11 @@ const asRole = r => { B.state.role = r; };
     /* 2026-12-04b (D-395) - fixing a delivered DC. Tahir, 4 Dec: Warehouse and Supply Chain ask, the Plant Manager approves. Nothing could do it before. */
     'dc.fix_request': { handler: 'submitDcFix',  since: '4 Dec 2026', why: 'Asking to fix a DC whose truck has left.' },
     'dc.fix_approve': { handler: 'approveDcFix', since: '4 Dec 2026', why: 'Approving that fix; the asker may not approve, nor the COO.' },
+    /* 2026-12-04d (D-396) - fixing production. Tahir, 4 Dec: Production and the Production Manager ask, the Production Manager makes small fixes,
+       the Plant Manager approves big ones. Nothing could correct a certified shift, or output above the PO, before. */
+    'production.fix_request': { handler: 'submitPfx',  since: '4 Dec 2026', why: 'Asking to fix a shift\u2019s output.' },
+    'production.fix_direct':  { handler: 'submitPfx',  since: '4 Dec 2026', why: 'A small fix made directly, and checking Production\u2019s small asks.' },
+    'production.fix_approve': { handler: 'approvePfx', since: '4 Dec 2026', why: 'Approving a big fix; the asker may not approve, nor the COO.' },
   };
   /* CLOSED GAPS — the third shape, neither of the two above. NOT a conversion:
      there is no old answer to freeze, because the old answer was "anyone, no
@@ -452,10 +459,14 @@ ROLES.concat(['Somebody New']).forEach(() => {});
    COO; this harness's state has not run that seed, so the 2 codes are left out here and pinned on a seeded copy below. Not a lock-out:
    the rights are ticks, and the COO can tick them back on the access screen. */
 const DCF_CODES = ['dc.fix_request', 'dc.fix_approve'];
-B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
+const PFX_CODES = ['production.fix_request', 'production.fix_direct', 'production.fix_approve'];   /* 2026-12-04d (D-396): the same, for fixing production */
+B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
 { const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedDcFixRightsV1'), sb); sb.seedDcFixRightsV1(m);
   const cooId = (m.masters.roles || []).filter(r => r && r.name === 'COO').map(r => r.id)[0];
   ok('the seed ticks both DC fix rights off for the COO (D-395)', !!cooId && DCF_CODES.every(c => m.masters.roleRights[cooId][c] === false && m.masters.roleRightsSet[cooId][c] === true)); }
+{ const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedProdFixRightsV1'), sb); sb.seedProdFixRightsV1(m);
+  const cooId = (m.masters.roles || []).filter(r => r && r.name === 'COO').map(r => r.id)[0];
+  ok('the seed ticks the 3 production fix rights off for the COO (D-396)', !!cooId && PFX_CODES.every(c => m.masters.roleRights[cooId][c] === false && m.masters.roleRightsSet[cooId][c] === true)); }
 
 /* 2e. A role nobody has heard of gets nothing (except where the old rule really
    did say "anyone" — and that is recorded, not invented). */
@@ -1178,7 +1189,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO 
     ok('the seed writes no grant row for the COO: his row is exactly the one cooUnlockV1 wrote',
        JSON.stringify(b.state.masters.roleRights['coo']) === JSON.stringify(STATE.masters.roleRights['coo']),
        JSON.stringify(b.state.masters.roleRights['coo']));
-    ok('...and that row ticks every right (D-357), except the DC fix rights Tahir kept from the COO (D-395, 4 Dec)', B.RIGHTS.map(r => r.code).filter(c => c !== 'dc.fix_request' && c !== 'dc.fix_approve').every(c => STATE.masters.roleRights['coo'][c] === true));
+    ok('...and that row ticks every right (D-357), except the DC fix rights Tahir kept from the COO (D-395, 4 Dec)', B.RIGHTS.map(r => r.code).filter(c => c !== 'dc.fix_request' && c !== 'dc.fix_approve' && !/^production\.fix_/.test(c)).every(c => STATE.masters.roleRights['coo'][c] === true));
   }
   /* review 3 Nov: the first check above cannot see a seed that GRANTS to the COO (true over true changes nothing), so the
      original check is kept as well, on the raw test data where the COO step has not run: there the seed must create no row */
@@ -1866,6 +1877,9 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO 
     'stock.move_approve':   { kind: 'hard',    scr: undefined },
     'dc.fix_request':       { kind: 'hard',    scr: undefined },
     'dc.fix_approve':       { kind: 'hard',    scr: undefined },
+    'production.fix_request':{ kind: 'hard',   scr: undefined },
+    'production.fix_direct': { kind: 'hard',   scr: undefined },
+    'production.fix_approve':{ kind: 'hard',   scr: undefined },
   };
   eq('every right in the catalogue is pinned here', B.RIGHTS.filter(r => !WANT[r.code]).length, 0);
   eq('and nothing pinned here has been dropped',
@@ -1973,7 +1987,8 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO 
 /* ================= 31. Production ================= */
 {
   const b = mk('COO');
-  const PR = b.RIGHTS.filter(r => r.dept === 'production');
+  /* 2026-12-04d (D-396): the 3 production fix rights are new capabilities of 4 Dec, pinned in NEW_RIGHTS and dcfix/pfx tests, not conversions */
+  const PR = b.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code));
   eq('eleven Production rights', PR.length, 11);
   /* TEN are conversions of the old hardRole(['Production']) gate. ONE —
      production.void, added 26 Aug — is a new capability with no old answer, and
@@ -2482,13 +2497,13 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO 
    TWELVE and there are TEN. Nothing pinned it, so the number was free to drift
    and be quoted back as fact. It is now tied to the catalogue itself. */
 {
-  const DEPT_N = B.RIGHTS.filter(r => r.dept === 'production').length;
+  const DEPT_N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code)).length;   /* 2026-12-04d: the fix rights apart, as in 31 */
   eq('eleven Production rights in the department', DEPT_N, 11);
   /* The sentence is about what the PRODUCTION ROLE holds, not what the department
      contains — and since 26 Aug those are different numbers, because
      production.void went to the head instead. Tying the prose to the department
      total would have made the true sentence fail. */
-  const N = B.RIGHTS.filter(r => r.dept === 'production'
+  const N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code)
               && B.whoMayRight(r.code).indexOf('Production') >= 0).length;
   eq('...of which the Production role holds ten', N, 10);
   const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine',

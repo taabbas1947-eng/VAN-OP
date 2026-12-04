@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-04b",
+ "ver": "2026-12-04d",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -140,6 +140,12 @@
         "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring",
         "D-395",
         "106 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "pfx04d.test.js",
+        "2026-12-04d: fix production on VP26020 as on live (made 240, PO 200, certified lot): made more 240 to 300 gives made 300, PO line 200, free stock 60, ready to pack 60, the certificate follows (also as on live: 200 certified under a lot of 240); coming down takes the free stock first; not below packed; a small fix made directly by the Production Manager; a small ask by Production checked by the Production Manager; a big ask goes to the Plant Manager only; refuse and the asker's job; a change after the ask stops the approval; wrong batch moves the lot, a certified lot cannot move; wrong shift and date; 8 refusals; escaped Today text; the seed; wiring and phone alerts; review: 2 batches of one PO line, this shift's free-stock row first, no move onto a pool or a reconciled batch, lot numbers never repeat",
+        "D-396",
+        "94 passed, 0 failed (4 Dec 2026)"
        ]
       ]
      }

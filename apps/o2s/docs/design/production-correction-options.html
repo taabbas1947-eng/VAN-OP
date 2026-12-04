@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O2S correct a production mistake: 3 options</title>
+<style>
+/* VOICE: plain working design note for the COO, same family as "O2S fix a delivered DC"
+   IDEA: the O2S sheets drawn as they would look, on kraft-edged cards
+   PICTURE: VP26020 (Majid, 4 Dec: made 300 Kg, O2S took 200) drawn through each option
+   COLOUR and TYPE: O2S paper, ink, kraft edge, one blue accent; IBM Plex Sans
+   LAYOUT: one column, numbered sections, options side by side on a laptop */
+:root{color-scheme:light;--ink:#1B1F1A;--ink2:#49514A;--line:#C8CCC3;--paper:#E6E8E2;--card:#F9F9F6;--kraft:#8C6532;--acc:#2E5F86;--new:#DAECDE;--amb:#F4E3C3;--red:#9B2C2C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:18px;margin:34px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:6px 0 10px}.lead{color:var(--ink2);max-width:760px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px}
+.card b{font-weight:600}
+.card.rec{border:2px solid #25703F}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--kraft);margin-bottom:4px}
+.was{color:var(--ink2)}
+.sheet{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--kraft);border-radius:6px;overflow:hidden;font-size:14px}
+.sh{padding:10px 14px;border-bottom:1px solid var(--line)}
+.sh b{font-size:16px;display:block}.sh span{color:var(--ink2);font-size:13px}
+.sb{padding:10px 14px}
+.fld{margin:8px 0}.fld label{display:block;font-size:12px;color:var(--ink2);margin-bottom:3px}
+.in{border:1px solid var(--line);border-radius:4px;background:#fff;padding:6px 8px;min-height:32px}
+.radio{display:flex;gap:6px;flex-wrap:wrap}.radio span{border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:#fff;font-size:13px}
+.radio span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sf{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:1px solid var(--ink2);border-radius:4px;padding:6px 12px;font-size:13px;background:#fff}
+.btn.go{background:#25703F;border-color:#25703F;color:#fff}.btn.no{color:var(--red);border-color:var(--red)}
+.warn{background:var(--amb);border-radius:4px;padding:6px 8px;font-size:13px;margin-top:8px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#EEF0EA;font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.sheet table{font-size:13px;background:#fff}
+.lanes{display:grid;grid-template-columns:150px minmax(0,1fr);border:1px solid var(--line);background:var(--card);font-size:13px;margin-top:8px}
+.lanes div{border-bottom:1px solid var(--line);padding:7px 9px}
+.lanes .lane{background:#EEF0EA;font-weight:600;border-right:1px solid var(--line)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-top:12px;font-size:14px}
+.q{background:var(--new);border:1px solid #25703F;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px}
+.q b{display:block}
+.pro{color:#25703F}.con{color:var(--red)}
+ul{margin:6px 0 8px;padding-left:20px}li{margin:2px 0}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:100px minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Correct a production mistake inside O2S: 3 options</h1>
+<p class="lead">You asked on 4 Dec 2026 for a way to correct production mistakes, after the tool for fixing a delivered DC. O2S already has some production fixes. They are spread over 3 screens, most are for one person only, and they cannot handle the mistake Majid reported today. This page shows what exists, what is missing, and 3 ways to close the gap. Nothing is built before your ruling.</p>
+
+<h2>1. The case that started it: VP26020</h2>
+<div class="two">
+<div class="card"><span class="tag">What Majid says (4 Dec)</span><br>VP26020 (Vital Potash) <b>made 300 Kg</b>. It was made for PO VG-FM-2610-1371, which ordered 200 Kg, so <b>O2S would not take more than 200 Kg</b>. Of the other 100 Kg, 40 Kg went on DC 5310.</div>
+<div class="card"><span class="tag">What O2S shows now (live, 4 Dec)</span><br>Planned 200 · made <b>240</b> (after the DC 5310 fix) · packed 240 (200 on VG-FM-2610-1371, 40 on DC 5310) · closed.<br><b>60 Kg are not in O2S at all.</b><br><span class="was">Not confirmed: whether the 60 Kg are packed bags or bulk, and where they are. Question for Majid.</span></div>
+</div>
+<p>The rule behind it: a batch made for a PO can never log more than the PO ordered (the Guide's rule "How much a batch may make"). That protects against typing mistakes, but when the plant really makes more, the extra has no place in O2S. The bags exist and nobody can record them.</p>
+
+<h2>2. The mistakes, and what O2S can do today</h2>
+<table class="stack">
+<thead><tr><th>Mistake</th><th>Example</th><th>Today</th><th>Who</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td><b>Wrong Kg on a shift entry</b></td><td>A typing slip; a shift logged twice</td><td>Remove the shift's output, then log it again</td><td>Plant Manager, Production Manager, COO</td><td>Refused once the lab has certified the lot. Then only the produced total can be corrected, and the shift entry stays wrong.</td></tr>
+<tr><td><b>Logged on the wrong batch</b></td><td>Output keyed on a batch next to the right one</td><td>Remove and log again on the right batch</td><td>Plant Manager, Production Manager, COO</td><td>Same limit: after certification, only a one-off build can fix it.</td></tr>
+<tr><td><b>Wrong shift, in-charge or date</b></td><td>Morning keyed as Evening</td><td>Nothing</td><td>Nobody</td><td>Cannot be corrected; the shift reports stay wrong.</td></tr>
+<tr><td><b>Real output above the limit</b></td><td>VP26020: 300 made, PO 200</td><td>Nothing (a PO batch can never pass its PO); above 115% of plan the Plant Manager raises the plan first</td><td>Nobody</td><td>Real bags with no record. They surface later as a DC mistake (DC 5310).</td></tr>
+<tr><td><b>Made figure wrong at close</b></td><td>Variance from a wrong total</td><td>Correct a record → Produced</td><td>Plant Manager, COO</td><td>One person, no notice to anyone.</td></tr>
+<tr><td><b>Packing run wrong</b></td><td>Wrong dates or batch number on a run; a stray run</td><td>Correct a record (packing area); batch number fix (COO approves)</td><td>COO, Plant Manager, Production Manager</td><td>Covered, except the run's Kg and PO.</td></tr>
+</tbody>
+</table>
+<p>In short: the fixes are scattered over the batch card, Correct a record (Back Office) and Batch trace. 3 of the 6 mistakes have no fix once the lab has certified, or none at all. Nobody is told when a production figure changes.</p>
+
+<h2>3. Three options</h2>
+<div class="three">
+<div class="card rec"><span class="tag">Option A · Ask, then approve (recommended)</span><br>The same pattern as fixing a delivered DC. A <b>Fix</b> button on the shift entry and the batch. The Production Manager asks, the Plant Manager (Fahim) approves, never the person who asked. Every check runs again at approval. Every role touched reads and signs.<br><span class="pro">+ 2 people on every quantity change (rule R-003)</span><br><span class="pro">+ one way to fix, the same as the DC fix</span><br><span class="con">− waits for Fahim; waits while he is away</span></div>
+<div class="card"><span class="tag">Option B · Small fixes direct, big ones approved</span><br>The Production Manager corrects directly when the change is small and the lab has not certified (for example up to 50 Kg on one entry). Anything larger, after certification, or above the limit goes to Fahim as in A. Everything is in the register and read and signed.<br><span class="pro">+ fast for typing slips</span><br><span class="con">− 1 person decides small quantity changes</span><br><span class="con">− a limit to set and keep</span></div>
+<div class="card"><span class="tag">Option C · Extend Correct a record</span><br>Add <b>shift entry</b> to Correct a record in the Back Office: the Production Manager and Plant Manager edit Kg, batch, shift, in-charge and date with a reason. No approval step. A notice could be added.<br><span class="pro">+ least new screen</span><br><span class="con">− 1 person; hidden in the Back Office</span><br><span class="con">− does not solve output above the limit</span></div>
+</div>
+
+<h2>4. Option A drawn, with VP26020</h2>
+<div class="two">
+<div class="sheet">
+<div class="sh"><b>Fix production: VP26020</b><span>Vital Potash · VG-FM-2610-1371 · planned 200 · made 240 · closed</span></div>
+<div class="sb">
+<div class="fld"><label>What is wrong</label><div class="radio"><span>Wrong Kg on a shift</span><span>Wrong batch</span><span>Wrong shift, in-charge or date</span><span class="on">Made more than O2S took</span></div></div>
+<div class="fld"><label>Really made (Kg/L)</label><div class="in">300</div></div>
+<div class="fld"><label>Where the extra is now</label><div class="in">60 Kg in 3 bags of 20 Kg, warehouse rack 4 (example; Majid to say)</div></div>
+<div class="fld"><label>What happened (the Plant Manager reads this)</label><div class="in">O2S stopped at the PO's 200 Kg; 300 Kg were made.</div></div>
+<div class="fld"><label>Proof</label><div class="in">Shift sheet 2 Nov, ERP number</div></div>
+<div class="warn">Over the PO: the extra 60 Kg become free stock of VP26020, packable for any PO of Vital Potash (question 4).</div>
+</div>
+<div class="sf"><span class="btn">Cancel</span><span class="btn go">Send to the Plant Manager</span></div>
+</div>
+<div class="sheet">
+<div class="sh"><b>Approve production fix: VP26020</b><span>Asked by Abdul Majid (Production Manager), 4 Dec</span></div>
+<div class="sb">
+<table><thead><tr><th>Record</th><th>Now</th><th>After</th></tr></thead><tbody>
+<tr><td>VP26020 made</td><td class="n">240</td><td class="n"><b>300</b></td></tr>
+<tr><td>VP26020 lot L1</td><td class="n">240</td><td class="n"><b>300</b></td></tr>
+<tr><td>VP26020 packed</td><td class="n">240</td><td class="n">240</td></tr>
+<tr><td>Free stock of VP26020</td><td class="n">0</td><td class="n"><b>60</b></td></tr>
+<tr><td>VG-FM-2610-1371 produced</td><td class="n">200</td><td class="n">200 (unchanged)</td></tr>
+</tbody></table>
+<div class="warn">Lot VP26020-L1 has an approved COA. The 60 Kg are the same lot, so the certificate covers them; the QCM is told (question 3).</div>
+</div>
+<div class="sf"><span class="btn no">Refuse</span><span class="btn go">Approve and correct</span></div>
+</div>
+</div>
+<div class="lanes" role="table" aria-label="Who does what in option A">
+<div class="lane">Asks</div><div>Production Manager (question 2): the Fix button on a shift entry, or on the batch for output above the limit.</div>
+<div class="lane">Approves</div><div>Plant Manager (Fahim) only; never the person who asked. Today: <b>Approve production fix</b>, 3 days, then the COO is told.</div>
+<div class="lane">Applies</div><div>O2S corrects the shift entry, the lot, the batch's made figure and the PO line together; nothing is deleted; the correction register says who asked, who approved and why.</div>
+<div class="lane">Reads and signs</div><div>The roles touched (question 5), as with the DC fix.</div>
+</div>
+
+<h2>5. What every option keeps</h2>
+<ul>
+<li>Nothing is deleted. The old figure stays in the correction register with the reason (R-008).</li>
+<li>A number moves only with its record: Kg moved off one batch go onto another, never typed into a total (R-009).</li>
+<li>A certified lot keeps its certificate. A fix that changes certified Kg tells the QCM.</li>
+<li>Shipped Kg are never touched here. A DC mistake goes through Fix a delivered DC.</li>
+<li>The 115% plan limit and the PO limit stay for normal logging. Only an approved fix can go past them.</li>
+</ul>
+
+<h2>6. Later: every product made as bulk first</h2>
+<div class="note"><b>Your direction, 4 Dec 2026 (for the future, not this build).</b> Link every item to a bulk production batch: the plant records what it really made into a bulk batch, then packs from it for each PO. A PO then never limits what can be recorded as made; it only limits what is packed for it. VP26020 would not have happened: the 300 Kg would be on record, 200 packed for the PO and 100 left in bulk. This would change how PO batches work (today a batch made for a PO cannot log past the PO), so it needs its own design page. The correction tool on this page is still needed for mistakes in what was keyed.</div>
+<h2>7. Your rulings, 4 Dec 2026</h2>
+<table class="stack"><thead><tr><th>Question</th><th>Ruling</th></tr></thead><tbody>
+<tr><td>Q1 Option</td><td><b>B</b>: small fixes direct, big ones approved by the Plant Manager (Fahim).</td></tr>
+<tr><td>Limit for a direct fix</td><td><b>Up to 100 Kg</b> on one entry, and only before the lab has certified the lot.</td></tr>
+<tr><td>Q2 Who</td><td>The <b>Production Manager</b> corrects up to the limit himself. <b>Production</b> may also ask: a small fix asked by Production is approved by the Production Manager; anything bigger goes to Fahim.</td></tr>
+<tr><td>Q3 After the lab certified</td><td><b>Yes, with Fahim’s approval</b>, never direct. The certificate stays; the QCM is told and signs.</td></tr>
+<tr><td>Q4 Output above the PO</td><td>With Fahim’s approval, the extra becomes <b>free stock of that batch</b>, packable for any PO of the same product.</td></tr>
+<tr><td>Q5 Who reads and signs</td><td>As proposed: Production, Production Manager, Plant Manager, QA Inspector; plus the QCM when a certified lot changes; plus the Warehouse when free stock appears. Built in 2026-12-04d (D-396).</td></tr>
+</tbody></table>
+<h2>8. The questions as asked</h2>
+<div class="q"><b>Q1. Which option?</b>A (ask, then approve), B (small fixes direct) or C (extend Correct a record). Recommended: A.</div>
+<div class="q"><b>Q2. Who asks?</b>Proposed: the Production Manager only. Or also Production (the floor that keyed it)?</div>
+<div class="q"><b>Q3. After the lab has certified a lot?</b>Proposed: allowed, with the QCM told and asked to sign; the certificate stays. Or not allowed after certification?</div>
+<div class="q"><b>Q4. Output above the PO, like VP26020?</b>Proposed: with the Plant Manager's approval, the extra becomes free stock of that batch, packable for any PO of the same product. Or keep it blocked, and the extra is logged as a new batch?</div>
+<div class="q"><b>Q5. Who reads and signs?</b>Proposed: Production, Production Manager, Plant Manager, QA Inspector; plus the QCM when a certified lot changes; plus the Warehouse when free stock appears.</div>
+<div class="note"><b>For Majid, before VP26020 is corrected:</b> where are the other 60 Kg now: packed bags (how many, what size, what is printed on them) or bulk? Were they made on the same day and shift as the 200 Kg?</div>
+</main>
+</body>
+</html>

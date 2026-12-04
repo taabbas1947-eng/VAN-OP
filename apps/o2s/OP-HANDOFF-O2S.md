@@ -8216,3 +8216,36 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
 - Tests: 17,258 passed, 0 failed (17,225 + 33). Ready to push (not pushed).
 - After the push: Supply Chain does RM Check on the 3 Max Amino lines against the Liquid Bio Stimulant recipe.
 - Not changed, not ruled: the generic name on the certificate (Himayat). Still open: Production counting both bases; Rule 1 or Rule 2 for 2 bases; Majid on VP26020's 60 Kg; Shoaib on DC 5310.
+
+## 4 Dec 2026 (39): correction to (38) and Tahir's ruling on 2 bases (docs only)
+
+- Correction to (38), "Still open: Rule 1 or Rule 2 for 2 bases": that was wrong. Tahir ruled Rule 2 on 2 Nov at 16:09 (see the 2 Nov entry). Orders that can use only 1 base take their share first. Orders that can use 2 bases then share what is left, oldest PO first, main base first. When a 2-base order is still short, its Produce card asks for its main base and adds 1 line naming the other base. In chat on 4 Dec, Claude first described Rule 1 and Rule 2 wrongly, then corrected it.
+- Tahir, 4 Dec: "Yes, both". The count uses the 2 Nov Rule 2. The Pack sheet takes the older batch first, from whichever base it is on.
+- Today on live (read only): Amino Acid has no stock left; Liquid Bio Stimulant has 920 (BS26002 420, LBS26001 500). The 3 Maxim lines share it oldest PO first: Maxim Old POs 300 covered, 22867 500 covered, 22868 120 covered and 380 short.
+- Next: build Production counting both bases (the agreed group, first item).
+
+## 4 Dec 2026 (40): 12-04f, Production counts both bases (D-398)
+
+- MODULE: O2S. Tahir, 4 Dec: "Yes, both". The count uses the 2 Nov Rule 2; the Pack sheet lists the oldest batch first, from either base. Design: the 2 Nov page "Max Amino Two Bases" (5 places on screen).
+- `lineBases(l)` gives the line's own base, then its product's Also packed from. `_plAlloc()` counts all bases at once (memo in `_plM`):
+  - Step 1: lines that can use only 1 base, oldest PO first (lines waiting for the client last); ready base first, then base with the lab.
+  - Step 2: 2-base lines in the same order: ready stock of the main base, then of the other; then lab stock, main base first.
+  - A line asked to close short takes no share. `plBaseShare` keeps its name and returns this count. With no 2-base product the result is the same as before. Checked on live: the 31 lines of 1-base products give identical shares.
+- What changes on screen:
+  - Today, Pack from base: shows both bases, oldest batch first, each batch with its base.
+  - Today, Open Production: appears only when both bases together cannot cover the line. It asks for the line's own base and adds "X can also be used for Y".
+  - Pack sheet: when opened from Pack from base, or when a 2-base PO line is picked on a base sheet, it lists both bases, oldest first, each with its base. The older-batch note covers both bases.
+  - Run sheet: bulk stock of both bases. Correct a record: lab-approved batches of both bases.
+  - The stuck decision and the stall clock look at both bases.
+- Dry run on live (read only, 4 Dec, build 04e running): Maxim Old POs 300 and 22867 500 are covered from Liquid Bio Stimulant; 22868 gets 120. 22868's Produce card for 380 appears only after Supply Chain's RM Check, because Produce waits for it.
+- Independent review found 2 important and 2 minor problems, all fixed and pinned:
+  - On Plant, a 2nd-base batch counts a line only for what the count takes from it, so a line is not flagged stuck twice.
+  - Correct a record now writes the base of the batch picked on the packing row.
+  - A brand change on the Pack sheet clears the 2-base list, and Pack refuses a base batch the line may not be packed from.
+  - The card totals count each line once.
+- Files:
+  - o2s.html: the count, the cards, the Pack and Run sheets, Correct a record and doPack; Guide My job notes for 4 roles and the rule "A brand that can be packed from more than one base" (the old sentence "counts only the brand's own base" is gone); changelog 12-04f; BUILD_ID and SYSDOC_VER 2026-12-04f; SYSDOC rebuilt.
+  - System Documentation: D-398 and the tests.json row.
+  - Tests: both04f.test.js (new, 36); guide (3 pins); preflight (2 markers); audit15f, audit15g, audit17b and stuckbatches given the new helpers; 2 audit15g text pins and the base04e build pin updated.
+- Tests: 17,297 passed, 0 failed. Ready to push (not pushed).
+- Not changed: What to make (counts what is still to make per line); the raw material check uses the line's own base (panel, 2 Nov). Himayat on the base name on the COA is still open.

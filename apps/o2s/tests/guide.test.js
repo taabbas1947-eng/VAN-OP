@@ -177,6 +177,9 @@ ok('My job: a New on 4 Dec (12-04e) note on the base change for every role it to
 ok('My job: the 12-04e note names all 3 open Max Amino lines, Maxim Old POs too', /Maxim Old POs, 22867, 22868/.test(grab('guideMyJob')));
 ok('My job: Supply Chain is told to check the 3 Max Amino lines again on the Liquid Bio Stimulant recipe (12-04e)', /back on Today as <b>RM Check<\/b>: their earlier check was on the Amino Acid recipe/.test(grab('guideMyJob')));
 ok('The Rules: Max Amino, Tornado- and Tornado 500 ML are on Liquid Bio Stimulant, Amino Acid 2nd (12-04e)', /Max Amino, Tornado- and Tornado 500 ML are on Liquid Bio Stimulant, with Amino Acid as their 2nd base/.test(grab('guideRules')));
+ok('My job: a New on 4 Dec (12-04f) note on counting both bases for every role it touches', ['Production','Production Manager','Plant Manager','COO'].every(r => new RegExp("var _n04f=\\{[\\s\\S]*'" + r + "':").test(grab('guideMyJob'))));
+ok('The Rules: a brand packed from 2 bases is counted against both (12-04f)', /Production counts both bases \(Tahir, 2 Nov and 4 Dec 2026\)/.test(grab('guideRules')) && !/still counts only the brand/.test(grab('guideRules')));
+ok('The changelog has the 12-04f entry and the build matches', /ver:'2026-12-04f'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04f');
 ok('The changelog has the 12-04e entry and the build matches', /ver:'2026-12-04e'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04e');
 ok('The changelog has the 12-04d entry and the build matches', /ver:'2026-12-04d'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04d');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

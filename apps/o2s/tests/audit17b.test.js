@@ -16,7 +16,7 @@ const html = H.html;
 const TODAY = '2026-10-12';
 
 const consts = (html.match(/var PL_STUCK_NO_OUTPUT_DAYS=[^;]+;/) || [''])[0];
-const FNS = ['calDays','lineShortClosed','_plPackedOf','plBatchMove','_plDay','plBatchFacts','_plLineOf','plLineWantsBase','plOpenLines','plOpenDemandKg','lineShortRequested','batchClearedKg','plBaseLabKg','plShareKey','plBaseShare','_plFirstOk','_plM','plBaseReady','_plBaseReady0','plClientPOs','lineWaitMark','lineWaitClient','lineWaitOver','plLinePack','packLineOwes','_plCarrier','plBatchClass','_plRow','plStuckBatches','plHeldBatches','_plOpenBtn',
+const FNS = ['calDays','lineShortClosed','_plPackedOf','plBatchMove','_plDay','plBatchFacts','_plLineOf','plLineWantsBase','plOpenLines','plOpenDemandKg','lineShortRequested','batchClearedKg','plBaseLabKg','plShareKey','plBaseShare','lineBases','_plLineOrder','_plAlloc','_plReadyOrder','plBasesReady','plLineReady','plLineLabKg','plLineTotals','_plFirstOk','_plM','plBaseReady','_plBaseReady0','plClientPOs','lineWaitMark','lineWaitClient','lineWaitOver','plLinePack','packLineOwes','_plCarrier','plBatchClass','_plRow','plStuckBatches','plHeldBatches','_plOpenBtn',
   'npMay','npAddDays','batchNpLast','batchNpMark','npShort','npLong','npClients','npLinkHTML','openNpMark','_npRow','saveNpMark','endNpMark','plNpBatches','itemWaiting','batchLinesWaiting',
   'npTimes','packBasePickable','openPackBase','packBaseList','packPickBase','packBaseField','packPickPO','packQtyReset','packSizeOf','openPackFromBase',
   'tdReadyMay','tdReadyBatches','tdReadyLoose','tdReadyCount','tdReadyHTML','tdReadyCard','_tdEsc'];

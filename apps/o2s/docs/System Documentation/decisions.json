@@ -21917,6 +21917,97 @@
      "p": "Not changed: the generic name printed on the certificate (not ruled). Not confirmed: whether Production should count both bases together, and Rule 1 or Rule 2 for sharing 2 bases; questions for Tahir."
     }
    ]
+  },
+  {
+   "id": "D-398",
+   "title": "Production counts both bases: 1-base lines take their share first, 2-base lines share the rest oldest PO first, main base first; the Pack sheet lists the oldest batch first from either base (2026-12-04f)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-047",
+    "R-023"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Design page 'Max Amino Two Bases' (claude.ai artifact, 30 Oct and 2 Nov 2026): Rule 1 and Rule 2, examples A and B, 5 places on screen",
+    "Tahir, 2 Nov 2026 16:09: Rule 2 agreed; panel 2 Nov: a short 2-base line's Produce card asks for its main base and adds 1 line naming the other",
+    "Tahir, 4 Dec 2026: Rule 2 (the Pack sheet takes the older batch first, from whichever base); then 'Yes, both' (the 2 Nov Rule 2 for the count, and the older batch first on the Pack sheet)",
+    "o2s.html: lineBases, _plAlloc, plBaseShare, plBasesReady, plLineReady, plLineLabKg, plLineTotals, _plReadyOrder; plOpenLines, plLineBaseItems, tdCardHTML, renderStuckDecision, openPackFromBase, openPackBase, packBaseList, packPickBase, packBaseField, packPickPO, runBulkFor, renderRun, dfBatchSelect"
+   ],
+   "blocks": [
+    {
+     "p": "A line's bases are its own base, then the 2nd bases of its product (Also packed from). Ready base (cleared, not made for a PO) and base with the lab are counted for every base at once. Step 1: lines that can use only 1 base, oldest PO first (a line waiting for the client last), ready then lab. Step 2: lines that can use 2 bases, in the same order: ready of the main base, then of the other; then lab, main base first. A line asked to close short takes no share. With no 2-base product, the count is the same as before."
+    },
+    {
+     "table": {
+      "head": [
+       "Place",
+       "What changes"
+      ],
+      "rows": [
+       [
+        "Today, Pack from base",
+        "Ready stock of both bases, the batches oldest first, each with its base"
+       ],
+       [
+        "Today, Open Production",
+        "Only when both bases together cannot cover the line; it asks for the line's own base and adds 1 line naming the other"
+       ],
+       [
+        "Pack sheet",
+        "Opened from Pack from base, or after picking a 2-base PO line on a base sheet: lists both bases, oldest batch first, each with its base; either may be picked; the older-batch note covers both"
+       ],
+       [
+        "Run sheet",
+        "Bulk of both bases, oldest first, the other base named"
+       ],
+       [
+        "Correct a record",
+        "Add the packing record offers the lab-approved batches of both bases"
+       ],
+       [
+        "Plant, stuck and held batches",
+        "A batch of the 2nd base sees the 2-base lines waiting, so it is not 'held, no order waiting'"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Line, live 4 Dec",
+       "To pack",
+       "Covered (Liquid Bio Stimulant 920, Amino Acid 0)",
+       "Short"
+      ],
+      "rows": [
+       [
+        "Maxim Old POs, Max Amino",
+        "300",
+        "300",
+        "0"
+       ],
+       [
+        "22867, Max Amino",
+        "500",
+        "500",
+        "0"
+       ],
+       [
+        "22868, Max Amino",
+        "500",
+        "120",
+        "380"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Independent review, 4 Dec 2026, fixed in the same build: (1) on Plant, a batch of a line's 2nd base counts the line only for what the count takes from that base, so 1 line is not flagged stuck on 2 batches and a 2nd-base batch with nothing taken stays held; (2) Correct a record writes the base of the batch picked on the packing row; (3) changing the brand on the Pack sheet clears the 2-base list and a batch of the other base, and Pack refuses a base batch the line may not be packed from; (4) base totals on the cards count each line once and a 2nd base only for what it gives; the stall clock of a 2-base line looks at output on both bases."
+    },
+    {
+     "p": "Not changed: What to make counts lines by what is still to make (not by base); the raw material check uses the line's own base (panel, 2 Nov)."
+    }
+   ]
   }
  ]
 }

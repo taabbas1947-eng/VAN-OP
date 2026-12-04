@@ -152,6 +152,12 @@
         "2026-12-04e: the base change as on live 4 Dec: the 3 products go to Liquid Bio Stimulant with Amino Acid as 2nd base; the 3 open Max Amino lines move (Maxim Old POs, whose close short was refused, too); closed short and delivered lines and other products stay; 1 correction and audit row per line, fixed ids; 1 action-log row; runs once; a line with output or a batch stays and is named; a missing product leaves no flag; a product moved by hand or on another base is left; a moved line's raw material check goes back to RM Check with the old check recorded, a closed line keeps its check; a cancelled order, an open purchase request and a multi batch linked by lineId or by PO and product leave the line; a missing product still rebuilds the product lists; a product on Liquid Bio Stimulant by hand gets Amino Acid as 2nd base; wiring",
         "D-397",
         "28 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "both04f.test.js",
+        "2026-12-04f: the 2-base count as on live 4 Dec (Maxim Old POs 300 and 22867 500 covered, 22868 120 covered and a run for 380); the 2 Nov examples A (a 1-base Tornado order first, Max Amino 427 Amino Acid and 873 Liquid Bio Stimulant) and B (a 1-base order of 600 first, 22868 273 short); lab stock after ready; close short asked takes no share; 1 base as before; Run sheet and Pack sheet list both bases oldest first, a 1-base sheet still refuses another base; a 2nd-base batch sees the lines; review: a 2nd-base batch counts a line only for what it gives, totals count a line once, the stall clock sees both bases, Correct a record writes the batch's base, a brand change clears the 2-base list, Pack refuses a base the line may not use; wiring, Guide, changelog",
+        "D-398",
+        "36 passed, 0 failed (4 Dec 2026)"
        ]
       ]
      }

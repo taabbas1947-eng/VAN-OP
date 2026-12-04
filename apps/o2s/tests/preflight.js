@@ -229,6 +229,8 @@ const MARKERS = [
   ['function pfxLotButton(',               1, 'Fix button on each lot (2026-12-04d, D-396)'],
   ['function baseLBS04eV1(',               1, 'Base change Max Amino, Tornado-, Tornado 500 ML (2026-12-04e, D-397)'],
   ['alsoBasesV1(s); baseLBS04eV1(s);',     1, 'Base change runs on load (2026-12-04e, D-397)'],
+  ['function _plAlloc(',                   1, 'Production counts both bases, Rule 2 (2026-12-04f, D-398)'],
+  ['function lineBases(',                  1, 'The bases a line may be packed from (2026-12-04f, D-398)'],
   ['if(it.pfx) return w;',                 1, 'Production fix Today card shows its own text (2026-12-04d)'],
 ];
 

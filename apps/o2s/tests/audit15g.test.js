@@ -15,7 +15,7 @@ const html = H.html;
 const TODAY = '2026-10-15';
 
 const consts = (html.match(/var PL_STUCK_NO_OUTPUT_DAYS=[^;]+;/) || [''])[0];
-const PL_SRC = consts + '\n' + ['calDays','lineShortClosed','_plPackedOf','plBatchMove','_plDay','plBatchFacts','_plLineOf','plLineWantsBase','plOpenLines','plOpenDemandKg','lineShortRequested','batchClearedKg','plBaseLabKg','plShareKey','plBaseShare','_plFirstOk','batchNpLast','batchNpMark','npLong','npShort','npAddDays','_plM','plBaseReady','_plBaseReady0','plClientPOs','lineWaitMark','lineWaitClient','lineWaitOver','plLinePack','packLineOwes','_plCarrier','plBatchClass'].map(n => H.grab(n)).join('\n') + '\nvar _plMemo=null; function poReturnOpen(){ return false; }';
+const PL_SRC = consts + '\n' + ['calDays','lineShortClosed','_plPackedOf','plBatchMove','_plDay','plBatchFacts','_plLineOf','plLineWantsBase','plOpenLines','plOpenDemandKg','lineShortRequested','batchClearedKg','plBaseLabKg','plShareKey','plBaseShare','lineBases','_plLineOrder','_plAlloc','_plReadyOrder','plBasesReady','plLineReady','plLineLabKg','plLineTotals','_plFirstOk','batchNpLast','batchNpMark','npLong','npShort','npAddDays','_plM','plBaseReady','_plBaseReady0','plClientPOs','lineWaitMark','lineWaitClient','lineWaitOver','plLinePack','packLineOwes','_plCarrier','plBatchClass'].map(n => H.grab(n)).join('\n') + '\nvar _plMemo=null; function poReturnOpen(){ return false; }';
 function plBox(state) {
   const s = { console, Date, Math, JSON, Object, Array, String,
     fmt: n => Math.round(n).toLocaleString('en-US'),
@@ -168,7 +168,7 @@ const WM = (until, extra) => Object.assign({ id: 'WC' + until, kind: 'wait', unt
   const o = ord('22867', 'Maxim', [line('L1', 'Enroot', { packed: 2000 })]);
   const s = { console, Date, Math, JSON, String, TODAY: new Date(TODAY + 'T00:00:00'), evToday: () => TODAY,
     $: id => el[id], fmt: n => Math.round(n).toLocaleString('en-US'), unitOf: () => 'Kg', shortClient: c => c, _pe: x => String(x), _av: x => String(x), _plDay: d => d,
-    plBaseReady: () => ({ kg: 3000, first: '2026-08-01', batches: [] }), plLineWantsBase: () => true, plLineOwnReady: () => null, lineWaitClient: l => (l.waitMarks || [])[0] || null, plLinePack: () => ({ last: '2026-10-01', lastPo: '22868', days: 14 }), closeModal() {} };
+    plBaseReady: () => ({ kg: 3000, first: '2026-08-01', batches: [] }), plLineReady: () => ({ kg: 3000, first: '2026-08-01', batches: [] }), plLineWantsBase: () => true, plLineOwnReady: () => null, lineWaitClient: l => (l.waitMarks || [])[0] || null, plLinePack: () => ({ last: '2026-10-01', lastPo: '22868', days: 14 }), closeModal() {} };
   s.state = { orders: [o] }; vm.createContext(s); vm.runInContext(SRC + '\nvar wcForm=null;', s);
   s.openStuckDecision('O22867', 'L1');
   const h = el.modal.innerHTML;
@@ -402,8 +402,8 @@ const WM = (until, extra) => Object.assign({ id: 'WC' + until, kind: 'wait', unt
   ok('the dashboard shows Saad\u2019s reason for a waiting late line', /Waiting for client until '\+_plDay\(w\.until\)/.test(H.grab('dashOpsMetrics')));
   ok('Tahir: no delay-reason job while the line waits for the client', /lineWaitClient\(l\)\) return null;/.test(H.grab('pmDelayLabel')));
   ok('the Stuck tile shows the waiting count beside the oldest age', /L\.k==='stuck'&&plWaitLines\(\)\.length/.test(H.grab('screenPlant')));
-  ok('the run card says why it is there (the base totals)', /this run is what the base cannot cover/.test(H.grab('tdCardHTML')));
-  ok('Pack from base says when the base is shared', /the same base is shared by '/.test(H.grab('tdCardHTML')));
+  ok('the run card says why it is there (the base totals)', /this run is what the base'\+\(_bt\.bases\.length>1\?'s':''\)\+' cannot cover/.test(H.grab('tdCardHTML')));
+  ok('Pack from base says when the base is shared', /the same base'\+\(_bt\.bases\.length>1\?'s are':' is'\)\+' shared by '/.test(H.grab('tdCardHTML')));
   ok('Saad’s card says what is ready to pack, not only what is on the order', /ready to pack \('\+fmt\(Math\.round\(one\.pfbRem\|\|0\)\)\+' still on the order\)/.test(H.grab('tdCardHTML')));
   ok('the end toast says what really happens', /shows as stuck again now, and Supply Chain gets the job from today/.test(H.grab('endWaitClient')));
 }

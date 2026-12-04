@@ -60,5 +60,5 @@ const ln = (s, id) => s.orders.flatMap(o => o.lines).find(l => l.id === id);
 /* wiring */
 ok('wiring: runs on load after alsoBasesV1', /alsoBasesV1\(s\); baseLBS04eV1\(s\);/.test(html));
 ok('wiring: Guide note and rule', /var _n04e=\{/.test(html) && /Max Amino, Tornado- and Tornado 500 ML are on Liquid Bio Stimulant, with Amino Acid as their 2nd base/.test(html));
-ok('wiring: changelog and build', /ver:'2026-12-04e'/.test(html) && /var BUILD_ID='2026-12-04e'/.test(html));
+ok('wiring: changelog and build', /ver:'2026-12-04e'/.test(html) && (((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04e'));
 report('Base change Max Amino, Tornado-, Tornado 500 ML (2026-12-04e, D-397)');

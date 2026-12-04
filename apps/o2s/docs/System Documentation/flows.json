@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-10-16a",
- "date": "2026-10-16",
+ "ver": "2026-12-04c",
+ "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -2327,6 +2327,24 @@
         "COO"
        ],
        [
+        "Approve DC fix",
+        "Plant Manager",
+        "3 days",
+        "COO"
+       ],
+       [
+        "DC fix refused",
+        "the asker",
+        "-",
+        "-"
+       ],
+       [
+        "Print DC again",
+        "Warehouse (also Supply Chain, Supply Chain Officer)",
+        "3 days",
+        "Plant Manager"
+       ],
+       [
         "Approve close short",
         "Plant Manager",
         "3 days",
@@ -2809,6 +2827,127 @@
     },
     {
      "note": "A line with a request already waiting for the Plant Manager cannot be closed this way until he decides it."
+    }
+   ]
+  },
+  {
+   "id": "PF-28",
+   "title": "Fix a delivered DC (2026-12-04b)",
+   "owner": "Plant Manager (approves); Warehouse and Supply Chain (ask)",
+   "rules": [
+    "R-059",
+    "R-003",
+    "R-011",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openDcFix",
+    "fn submitDcFix",
+    "fn dcfProblems",
+    "fn dcfSig",
+    "fn openDcfReview",
+    "fn approveDcFix",
+    "fn dcfApply",
+    "fn refuseDcFix",
+    "fn cancelDcFix",
+    "fn dcfReprintOpen",
+    "fn dcfReprintDone",
+    "fn dcfActionItems",
+    "fn dcfNoticeCard",
+    "fn dcfNoticeSign",
+    "fn acEscalation (Approve DC fix 3 d COO; Print DC again 3 d Plant Manager)",
+    "fn guideRules (Fixing a delivered DC)",
+    "tests/dcfix04b.test.js",
+    "D-395"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Warehouse / Supply Chain",
+       "Plant Manager",
+       "Roles touched"
+      ],
+      "steps": [
+       {
+        "role": "Warehouse / Supply Chain",
+        "text": "Reports, Documents, Fix beside a DC whose truck has left. Pick what is wrong (wrong batch on the bags, repacked from other stock, left off the DC), the part of the DC, the Kg, and write what happened. The sheet shows every figure before and after.",
+        "kind": "start",
+        "rule": "R-059"
+       },
+       {
+        "role": "Warehouse / Supply Chain",
+        "text": "Every check passes (truck left, same product, approved COA, stock cleared by QA and not held, not a run moved by a stock move, Kg within the DC, the stock and the order), and no fix already waits on this DC? yes: saved, waits for the Plant Manager; no: refused with the reason.",
+        "kind": "decision",
+        "rule": "R-059"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Approve DC fix job opens the sheet: what happened, the proof, every figure before and after.",
+        "kind": "task",
+        "rule": "R-011"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Approve? yes (not the person who asked; the records are read again first and must not have changed since the ask): the DC, runs, batches, inspections and order lines are corrected together; no: refuse with a reason.",
+        "kind": "decision",
+        "rule": "R-003"
+       },
+       {
+        "role": "Warehouse / Supply Chain",
+        "text": "DC fix refused job to the person who asked: read why.",
+        "kind": "sendback",
+        "rule": "R-011"
+       },
+       {
+        "role": "Warehouse / Supply Chain",
+        "text": "Print DC again job: print the revised DC, file it with the old one, tap Printed and filed (or Not needed, with why).",
+        "kind": "task"
+       },
+       {
+        "role": "Roles touched",
+        "text": "Must read and sign card on Today: Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; for every kind also Production Manager, Production and QA Inspector (not the asker or the approver). Type your name as it shows, sign.",
+        "kind": "task",
+        "rule": "R-036"
+       },
+       {
+        "role": "Warehouse / Supply Chain",
+        "text": "Fix done. Every fix is in Reports, Checks and corrections (FIX DC).",
+        "kind": "end"
+       }
+      ]
+     }
+    },
+    {
+     "states": {
+      "name": "DC fix",
+      "rows": [
+       [
+        "asked",
+        "Plant Manager approves",
+        "done"
+       ],
+       [
+        "asked",
+        "Plant Manager refuses with reason",
+        "refused"
+       ],
+       [
+        "asked",
+        "person who asked cancels",
+        "cancelled"
+       ],
+       [
+        "done",
+        "warehouse prints or marks not needed",
+        "reprint printed / skipped"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "Only for a truck that has left. The DC keeps its number and says revised. Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026); while the Plant Manager is away a fix waits."
     }
    ]
   }

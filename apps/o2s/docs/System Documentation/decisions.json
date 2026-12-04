@@ -21767,6 +21767,9 @@
     },
     {
      "p": "Independent review, 4 Dec 2026, 6 findings, 5 fixed before release: (1) the asker's sheet showed no changes (the draft had no id or asker): fixed; (2) Today job text not escaped: the DC fix jobs escape theirs, the older builders are S-21 in the security register; (3) made figures ignored disposed Kg and could rise by more than the fix: fixed, disposed counts as used, the rise is capped at the fix's Kg; (4) inspections moved the Kg once in each record: now the Kg in all, passed records first, withdrawn ones left alone; (5) held stock, stock not cleared by QA (repack) and runs moved by a stock move (lotMoveLock) are refused; (6) the truck_planned stage is treated as not left. Not changed: a refusal message for the right names the COO among who may grant it (the shared message for every right)."
+    },
+    {
+     "p": "2026-12-04c, after the push of 12-04b: the Today cards of the 3 DC fix jobs showed only the product and PO (the card names a job on an order line by its product; stock moves were excepted by it.mv). _tdWhat now shows a DC fix's own text (it.dcf), escaped once in dcfActionItems. The Guide names who signs; the System documentation parts (PF-28, DF-12-DC, PF-20, LG-10, LG-12, SC-02, SC-33, FO-26, FO-99, DD-11, AC-04, AC-05) now carry the DC fix."
     }
    ]
   }

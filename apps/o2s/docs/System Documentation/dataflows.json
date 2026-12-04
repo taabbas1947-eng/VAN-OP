@@ -1,8 +1,8 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-10-16a",
- "date": "2026-10-16",
+ "ver": "2026-12-04c",
+ "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
  "items": [
@@ -1456,6 +1456,88 @@
    ]
   },
   {
+   "id": "DF-12-DC",
+   "title": "Level 1: fix a delivered DC",
+   "owner": "Plant Manager",
+   "rules": [
+    "R-059",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn submitDcFix",
+    "fn approveDcFix",
+    "fn dcfApply",
+    "fn refuseDcFix",
+    "fn cancelDcFix",
+    "fn dcfReprintDone",
+    "fn dcfNoticeSign",
+    "D-395"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Warehouse / Supply Chain (ask)",
+        "fix: id, kind, dispId, dc, rowId, lotId, toBatchId, bagNo, srcLotId, toPo, toLid, kg, reasonCode, reason, proof, by, at, sig; status asked",
+        "dcFixes; actionLog",
+        "submitDcFix"
+       ],
+       [
+        "Plant Manager (approve)",
+        "batch kind: run baseBatchId, baseBatchNo, brandBatchNo, dates, fixNote (split run when part); batches packedKg, and producedKg, actualYield, lot qty, varianceKg, varianceNote when the right batch is short",
+        "packingLog; batches",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "repack kind: source run kg, insKg, movedOut; the DC run baseBatchId, repackedFrom, movedFrom; source line packed, produced; old batch packedKg",
+        "packingLog; orders[].lines[]; batches",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "left-off kind: run shipKg (a moved run when from another PO); line packed, produced, dispatched, delivered, dates; shortClose reopened; DC row kg and batches, or a new row on the truck",
+        "packingLog; orders[].lines[]; shipments",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "DC row batches and dcRevised; inspection batches; register, audit, action row; notice",
+        "shipments; inspections; corrections (CR+id); audit (AU+id); actionLog (AL+id); fixNotices (FN+id)",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager",
+        "status done with approvedBy and reprint open, or refused with refusedBy and refusedWhy",
+        "dcFixes; actionLog",
+        "approveDcFix; refuseDcFix"
+       ],
+       [
+        "Asker; Warehouse",
+        "status cancelled; reprint printed or skipped with why",
+        "dcFixes; actionLog",
+        "cancelDcFix; dcfReprintDone"
+       ],
+       [
+        "Each role touched",
+        "notice, user, name, role, typed name, at, build",
+        "noticeSigns; actionLog",
+        "dcfNoticeSign"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "DF-13",
    "title": "Level 1: FOC samples",
    "owner": "COO",
@@ -1876,7 +1958,7 @@
       ],
       "rows": [
        [
-        "orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments, prs, poMoves, samples, customers, dcRejects, batchFixReqs, masters",
+        "orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments, prs, poMoves, dcFixes, samples, customers, dcRejects, batchFixReqs, masters",
         "the state of every record",
         "Today jobs (built on every draw, never stored)",
         "actionItems"

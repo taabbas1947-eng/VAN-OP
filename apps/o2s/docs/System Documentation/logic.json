@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-04b",
+ "ver": "2026-12-04c",
  "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1075,6 +1075,27 @@
         "none"
        ],
        [
+        "Approve DC fix",
+        "Plant Manager (not the asker)",
+        "DC fix asked",
+        "-",
+        "3 d, COO"
+       ],
+       [
+        "DC fix refused",
+        "the asker",
+        "DC fix refused, not read",
+        "-",
+        "none"
+       ],
+       [
+        "Print DC again",
+        "Warehouse, also Supply Chain and Supply Chain Officer",
+        "DC fix approved, reprint open",
+        "-",
+        "3 d, Plant Manager"
+       ],
+       [
         "Check after move",
         "Supply Chain",
         "move done, raw material check not done",
@@ -1556,6 +1577,18 @@
         "3",
         "COO",
         "D-372 (Tahir, 19 Nov 2026)"
+       ],
+       [
+        "Approve DC fix",
+        "3",
+        "COO",
+        "D-395 (Tahir, 4 Dec 2026)"
+       ],
+       [
+        "Print DC again",
+        "3",
+        "Plant Manager",
+        "D-395"
        ],
        [
         "Approve close short",

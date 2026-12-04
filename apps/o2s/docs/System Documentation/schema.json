@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-04b",
+ "ver": "2026-12-04c",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -206,6 +206,30 @@
         "Packed stock moved between POs",
         "Supply Chain asks; Plant Manager approves",
         "SC-18"
+       ],
+       [
+        "dcFixes",
+        "list",
+        "new 4 Dec",
+        "Fixes asked to a delivered DC",
+        "Warehouse or Supply Chain asks; Plant Manager approves",
+        "SC-51"
+       ],
+       [
+        "fixNotices",
+        "list",
+        "new 4 Dec",
+        "Must read and sign notices of approved DC fixes",
+        "dcfApply",
+        "SC-51"
+       ],
+       [
+        "noticeSigns",
+        "list",
+        "new 4 Dec",
+        "Who read and signed each notice",
+        "dcfNoticeSign",
+        "SC-51"
        ],
        [
         "customers",
@@ -5131,6 +5155,24 @@
         "po, batchNo (text)",
         "orders.po, batches.batchNo",
         "many-to-one, by text"
+       ],
+       [
+        "dcFixes",
+        "dispId; rowId; lotId, srcLotId; toBatchId; toPo + toLid",
+        "shipments.dispId; shipments.id; packingLog.id; batches.id; orders.po + lines[].id",
+        "many-to-one each"
+       ],
+       [
+        "fixNotices",
+        "fix",
+        "dcFixes.id",
+        "one-to-one"
+       ],
+       [
+        "noticeSigns",
+        "notice",
+        "fixNotices.id",
+        "many-to-one"
        ]
       ]
      }

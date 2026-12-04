@@ -139,7 +139,7 @@
         "dcfix04b.test.js",
         "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring",
         "D-395",
-        "105 passed, 0 failed (4 Dec 2026)"
+        "106 passed, 0 failed (4 Dec 2026)"
        ]
       ]
      }

@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04c",
+ "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -1156,6 +1156,42 @@
        [
         "rmPR.closed",
         "true when the material for the line is all received, or the request was dropped."
+       ],
+       [
+        "dcFixes.kind: batch",
+        "Wrong batch on the bags."
+       ],
+       [
+        "dcFixes.kind: repack",
+        "Repacked from other stock."
+       ],
+       [
+        "dcFixes.kind: missing",
+        "Bags went on the truck but were left off the DC."
+       ],
+       [
+        "dcFixes.status: asked",
+        "Warehouse or Supply Chain asked; waits for the Plant Manager."
+       ],
+       [
+        "dcFixes.status: done",
+        "Approved and applied; the DC says revised."
+       ],
+       [
+        "dcFixes.status: refused",
+        "Refused with a reason; the asker is told."
+       ],
+       [
+        "dcFixes.status: cancelled",
+        "Cancelled by the person who asked."
+       ],
+       [
+        "dcFixes.reprint.status: open / printed / skipped",
+        "The revised DC waits to be printed; printed and filed; not needed, with why."
+       ],
+       [
+        "corrections.op: FIX DC",
+        "A fix to a delivered DC (register row CR + the fix id)."
        ]
       ]
      }

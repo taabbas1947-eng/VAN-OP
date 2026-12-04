@@ -1,8 +1,8 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-11-17a",
- "date": "2026-11-17",
+ "ver": "2026-12-04c",
+ "date": "2026-12-04",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
  "items": [
@@ -1261,6 +1261,16 @@
         "Approve move",
         "3",
         "COO"
+       ],
+       [
+        "Approve DC fix",
+        "3",
+        "COO"
+       ],
+       [
+        "Print DC again",
+        "3",
+        "Plant Manager"
        ],
        [
         "Approve close short",
@@ -3001,6 +3011,24 @@
         "acEscalation TH",
         "R-030",
         "D-372"
+       ],
+       [
+        "F-026",
+        "Escalation: Approve DC fix",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-395"
+       ],
+       [
+        "F-026",
+        "Escalation: Print DC again",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-395"
        ],
        [
         "F-026",

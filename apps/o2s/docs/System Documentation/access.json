@@ -1,7 +1,7 @@
 {
  "tab": "access",
  "title": "Access and roles matrix",
- "ver": "2026-12-04b",
+ "ver": "2026-12-04c",
  "date": "2026-12-04",
  "owner": "COO (Tahir)",
  "intro": "Who may open each screen, who may do each job, which sign-offs are fixed by role, and what no role may ever do. The code's defaults are shown; where the live setting can differ, the item says so.",
@@ -587,6 +587,22 @@
         "no (COO only)"
        ],
        [
+        "dc.fix_request",
+        "Ask to fix a delivered DC",
+        "Commercial",
+        "yes",
+        "Warehouse, Supply Chain, Supply Chain Officer (not the COO)",
+        "no"
+       ],
+       [
+        "dc.fix_approve",
+        "Approve a fix to a delivered DC",
+        "Leadership",
+        "yes",
+        "Plant Manager (not the COO)",
+        "no"
+       ],
+       [
         "sample.request",
         "Ask for a free sample",
         "Commercial",
@@ -727,6 +743,12 @@
         "Approve a stock move",
         "approveMove",
         "Plant Manager (stock.move_approve)",
+        "Not the one who asked"
+       ],
+       [
+        "Approve a fix to a delivered DC",
+        "approveDcFix",
+        "Plant Manager only (dc.fix_approve); not the COO",
         "Not the one who asked"
        ],
        [

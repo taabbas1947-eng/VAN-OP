@@ -123,7 +123,11 @@ bad('review: a run partly moved out is refused', qRepack, s => { pk(s, 'PK6886-r
   ok('review: and the preview changes nothing', bt(s, 'VP26020').producedKg === 200 && !(s.corrections || []).length);
   s.dcFixes = [{ id: 'DCFX', kind: 'batch', dc: '<b>1</b>', kg: 1, brand: '<i>x</i>', status: 'refused', by: { name: '<s>a</s>', user: 'u', role: 'Warehouse' }, refusedBy: { name: 'PM' }, refusedWhy: '<img src=x onerror=alert(1)>', refusedAt: AT }];
   const w = ctx.dcfActionItems().map(i => i.what).join(' ');
-  ok('review: Today job text is escaped', !/<img|<b>|<i>/.test(w) && /&#60;img/.test(w), w); }
+  ok('review: Today job text is escaped', !/<img|<b>|<i>/.test(w) && /&#60;img/.test(w), w);
+  /* 12-04c: the Today card shows the fix's own text (it carries an order line, which would otherwise name only the product), escaped once */
+  const tb = {}; vm.createContext(tb); vm.runInContext(H.grab('_tdEsc') + '\n' + H.grab('_tdWhat'), tb);
+  const it = ctx.dcfActionItems()[0]; it.o = { po: 'P1' }; it.l = { brand: 'Vital Potash' };
+  eq('12-04c: the Today card shows the fix text, not the product line', tb._tdWhat(it), it.what); }
 /* the signature: a change after the ask */
 { const s = fresh(); const g = ctx.dcfSig(s, qBatch()); row(s, 'SHmwq8pk1f5o4rxn').batches[0].kg = 2950; ok('sig: a change to the DC row changes it', ctx.dcfSig(s, qBatch()) !== g);
   const s2 = fresh(); const g2 = ctx.dcfSig(s2, qBatch()); bt(s2, 'NP26010').producedKg = 1; eq('sig: an unrelated batch does not', ctx.dcfSig(s2, qBatch()), g2); }

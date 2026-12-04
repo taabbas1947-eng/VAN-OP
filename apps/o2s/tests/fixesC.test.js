@@ -32,7 +32,7 @@ ok('C16: the Review truck job names who may not do it (loaded / passed it out)',
 /* C19 */
 const esc = grab('acEscalation');
 ok('C19: a waiting move and a close-short request go to the COO after 3 days (F19, 19 Nov); a Pack job to the Production Manager', /'Approve move':\[3,'COO'\],'Approve close short':\[3,'COO'\],'Pack':\[3,'Production Manager'\]/.test(esc));
-ok('C19: the Plant Manager\'s Guide lists both decisions', /'Plant Manager':\['Release','Approve DC','Release sample','Approve move','Approve close short','Grant lab sample'\]/ /* 2026-11-27h: the Plant Manager grants lab grade samples */.test(H.html) && /var SIGN_JOBS=TD_SIGN_JOBS;/.test(grab('tdRoleJobs')));
+ok('C19: the Plant Manager\'s Guide lists both decisions', /'Plant Manager':\['Release','Approve DC','Release sample','Approve move','Approve DC fix','Approve close short','Grant lab sample'\]/ /* 2026-11-27h: the Plant Manager grants lab grade samples */.test(H.html) && /var SIGN_JOBS=TD_SIGN_JOBS;/.test(grab('tdRoleJobs')));
 ok('C19: a move card shows its own text (POs and Kg)', /if\(it\.mv\) return _tdEsc\(w\);/.test(grab('_tdWhat')));
 ok('C19: the approval sheet warns about an open purchase request and the RM Check', /has a purchase request open for its raw material/.test(grab('renderMoveApprove')) && /Its RM Check stays as it is/.test(grab('renderMoveApprove')));
 ok('C19 audit: a move does not reset the source line\'s RM Check (an open PR would block it; part-made lines would be re-checked on the whole order)', !/lA\.rmStatus='pending'/.test(grab('pmvApply')));

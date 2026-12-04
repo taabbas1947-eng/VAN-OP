@@ -224,6 +224,7 @@ const MARKERS = [
   ['function fixDC5310V1(',                1, 'DC 5310 correction (2026-12-04a, D-394)'],
   ['function dcfApply(',                   1, 'Fix a delivered DC (2026-12-04b, D-395)'],
   ['function dcfNoticeCard(',              1, 'Must read and sign a DC fix (2026-12-04b, D-395)'],
+  ['if(it.dcf) return w;',                 1, 'DC fix Today card shows its own text (2026-12-04c)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

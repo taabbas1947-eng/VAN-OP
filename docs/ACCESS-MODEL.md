@@ -195,6 +195,7 @@ Tables: migration `P003_login_email_and_reset.sql`.
 | E8 | A person can reset their own password on the platform, and a forgotten password is set again through the "Forgot password?" link (Tahir, 5 Dec 2026). The System Administrator's "Set new password" on People and access stays: "lets keep it as backend should have a option to reset password for anything" (Tahir, 5 Dec 2026). |
 | E9 | Everyone chooses a new password once: "yes, force them to set a new password" (Tahir, 5 Dec 2026). From 10 Dec 2026, and everyone is signed out once on that day. See "Everyone chooses a new password once" below. |
 | E10 | A password a System Administrator sets, and the first password of a new login, only lets the person in: at their next sign-in they must choose their own (Tahir, 5 Dec 2026). |
+| E11 | E4's last date stays 10 Dec 2026, whenever the sending mailbox goes live: "Keep 10 Dec" (Tahir, 5 Dec 2026). `EMAIL_LAST_DATE` is not set on Render. If the mailbox answers on or after 11 Dec, a login with no confirmed email is stopped at the launcher at once (with the default `EMAIL_GATE=launcher`; the apps' own addresses stay open until `enforce`). |
 
 ### Data (migration P003)
 

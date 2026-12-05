@@ -1678,3 +1678,10 @@ is needed. Tahir pushes main from GitHub Desktop when ready; Render deploys main
 - Until then, anyone who forgets their new password after 10 Dec 2026 needs a System Administrator ("Set new password"). That password only lets them in; they then choose their own.
 - Files changed: `CLAUDE.md` (§3.0, the P003 line), `docs/ARCHITECTURE.md` and `README.md` (P004 added to the list of migrations, which stopped at P003), and this file. Nothing under `apps/`. No code and no migration changed.
 - Next: the sending mailbox on Render (Tahir or Ahmer), then the timing of `EMAIL_GATE=enforce`. The role page still waits for Ahmer's final "VAN Systems Access Design" artifact.
+
+## 5 Dec 2026 (seventh entry) — Last date to confirm the company email stays 10 Dec (MODULE: PLATFORM) — NOT PUSHED
+- Tahir's ruling, 5 Dec 2026: "Keep 10 Dec". Recorded as E11 in `docs/ACCESS-MODEL.md`. `EMAIL_LAST_DATE` is not set on Render, so the default `2026-12-10` applies.
+- What it means: the lock on the launcher begins only once the sending mailbox works. If Ahmer sets the mailbox on or after 11 Dec, every login with no confirmed email is stopped at the launcher at once. The apps' own addresses stay open until `EMAIL_GATE=enforce` is set.
+- Ahmer's list for email (nothing in the code changes): (1) on Render, set `MAIL_TRANSPORT` (a van.com.pk mailbox, SMTP port 465 or 587; Render blocks port 25 on every plan) and `MAIL_FROM`. (2) In the Render log, see "Platform email: the sending mailbox answered. Email is on." (3) Test on himself: add his email on Your page, open the link, check that it is not in spam. (4) Every login has its own van.com.pk or vgreen.com.pk mailbox; People and access shows who has none.
+- Files changed: `docs/ACCESS-MODEL.md` (E11) and this file. Nothing under `apps/`. No code.
+- Next: the sending mailbox on Render (Ahmer), ideally before 10 Dec; later, the timing of `EMAIL_GATE=enforce`.

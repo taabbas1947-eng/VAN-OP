@@ -8249,3 +8249,88 @@ Tahir pushed build 2026-11-27c (commit 64282f8 on main, working tree clean, in s
   - Tests: both04f.test.js (new, 36); guide (3 pins); preflight (2 markers); audit15f, audit15g, audit17b and stuckbatches given the new helpers; 2 audit15g text pins and the base04e build pin updated.
 - Tests: 17,297 passed, 0 failed. Ready to push (not pushed).
 - Not changed: What to make (counts what is still to make per line); the raw material check uses the line's own base (panel, 2 Nov). Himayat on the base name on the COA is still open.
+
+## 4 Dec 2026 (41): 12-04f pushed and live. FULL PENDING LIST for the next session. RESUME HERE · MODULE: O2S
+
+Tahir, 4 Dec: "write handoff with all pending issues and development task for next time, everything".
+
+### Where things stand (end of 4 Dec 2026)
+
+- Live: build **2026-12-04f** (commit 8d232d2 "major update", pushed by Tahir; 475893b before it carried 12-04e). Checked live 4 Dec, read only: no console errors; /, /o2s, /c2m, /api/health 200; /pd and /drop redirect; Guide 12-04f notes present; 86 Today jobs.
+- Built and live today: 12-04a DC 5310 hand fix (D-394); 12-04b/c Fix a delivered DC (D-395); 12-04d Fix production (D-396); 12-04e base change Max Amino, Tornado-, Tornado 500 ML to Liquid Bio Stimulant (D-397); 12-04f Production counts both bases (D-398).
+- 12-04e is saved on the server (masters._baseLBS04e present; Max Amino base Liquid Bio Stimulant). Saad did the RM Check on the 3 Max Amino lines on 4 Dec (all full, on the Liquid Bio Stimulant recipe).
+- Live count, 4 Dec: Liquid Bio Stimulant ready 920 (LBS26001 500, BS26002 420), Amino Acid 0. Maxim Old POs 300 and 22867 500 covered; 22868 120 covered, **Produce 380** card on Production's Today. All 3 lines also show Stuck at packing (nothing packed since September; true).
+- Tests at the last run: 17,297 passed, 0 failed. Working tree clean after Tahir's push, except this entry.
+- Pending list source: Claude Doc "O2S Pending List, 30 Nov 2026" (https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP). Below it is brought up to date to 4 Dec; that doc was not edited.
+
+### A. Waiting on people (no build needed)
+
+1. **Majid (Production Manager): where are VP26020's 60 Kg?** VP26020 made 300; O2S has 240 (200 on VG-FM-2610-1371, 40 on DC 5310). Once he says (bags or bulk, and where): Production Manager opens VP26020, lot VP26020-L1, **Fix**, "Made more than O2S took", 300, writes where; it goes to Fahim (certified, above the PO). Result: made 300, PO line 200, free stock 60, ready to pack 60. Dry run done 4 Dec (entry 37).
+2. **Shoaib: print DC 5310 again** (revised, same number; 12-04a). Not confirmed done.
+3. **Production: pack Maxim Old POs (300) and 22867 (500)** from LBS26001 then BS26002; **make 380 of Liquid Bio Stimulant** for 22868.
+4. **Himayat (lab): base name on the COA** for Max Amino / Tornado packed from Liquid Bio Stimulant or Amino Acid. The product generic name printed on the certificate was NOT changed in 12-04e (not ruled).
+5. Majid, older: VU26196 25 Nov 2 identical 3,500 Kg entries 29 s apart (double entry or 2 runs?); V Germinator Pro RUDP1026 batch "VG 26002" vs "VG  26002" and product "V Germinator Pro" vs "V-Germinator Pro" (asked 26 Nov); BS26001's returned 500 Kg row SE3828-gcy6 (30 Oct); VAN6JW001 should be VAN6JE001 (1,632 Kg, DC 5224 and 5229; correction to raise, Tahir approves).
+6. Majid, F17: 8 points on Start shift / Close shift (waiting since 21 Nov), incl. whether each packing in-charge is always on the same line.
+7. Real people to use and confirm built features (none confirmed): FOC lab grade samples end to end (27h; Fahim and QCM); Review truck time left and refusal after 2 hours (30k/30l) on a real truck; Warehouse Morning view and left-to-ship downloads (17a; Shoaib, Zain); Production and packing record (18a; Majid); Daily comments on Morning view (30a; Fahim, Majid); small remainder close (30d: a new PO, a reopen card, a late pack); Near expiry (19a; first job about Feb 2027); Lab and report views by role (13 Oct: Lab Rep Today, a real failed lot, KAM/Lab Rep/QA Inspector logins on Reports); Print Back bar on Tahir's phone; monthly client sales targets entered in Sales & Budget (Tahir).
+8. New tools of 4 Dec, not yet used by real people: Fix a delivered DC (Warehouse/Supply Chain ask, Fahim approves, Must read and sign); Fix production (VP26020 will be the first).
+
+### B. Questions for Tahir (rulings needed)
+
+1. Fix production: batches made for several POs are refused in 12-04d. Does he want them? (D-396, Not confirmed.)
+2. Fix a delivered DC and Fix production: while Fahim is away, fixes wait (the COO holds no fix_approve right, by ruling). Is that acceptable, or a stand-in?
+3. Refuse a batch with no approved COA on a COA-with-DC customer's truck, and refuse bags that match no cleared run: 27 Oct answer "refuse" but the panel text changed the same day; final ruling Not confirmed.
+4. Top bar shortcuts: which role next (Warehouse done in 30l; 1 role at a time).
+5. Phase E, 4 asks: Today in 2 columns; Today urgency order; Morning view in 2 columns; money in the plant pulse (conflicts with phase B "no money").
+6. Audit batch 2 inputs: F18 whether KAMs use O2S; F10 whether raw material lots get a number at receipt; F9 who decides on returns and where returned stock goes; F5 how the packer picks the lot when a batch has several; F2, F3, F4 approval only.
+7. Audit batch 3: F13 ruling on FO-43 lead time, capacity per line, who plans; F1 ruling on D-016 (server-side actions, the real cure for save clashes); F8 approval.
+8. Live data decisions: 2,857 Kg/L packed stock on lines closed short or packed beyond the order (largest 1,000 Kg Max Sulfur, Maxim PO 21301) still counted as ready in "Packed, waiting to ship"; DC 11 (PO 00453) counted with no gate pass; 22 old lab-template keys matching no product; duplicate "Vital Agri Centers" customer row (0 POs); "Tornado-" with a hyphen vs "Tornado" on older orders; DC 5305 bag price (Tahir chose not to ask); HG26026 / PO 0254 Ali Raza's 4,000 Kg claim (27 Aug).
+9. Brand owner beside the name (Option 2, shared names only: Tornado- VAN, Tornado 500 ML UDPL): what "Vital Agri" as owner means for the 7 client products; the "Tornado-" dash. Ruled Option 2 on 2 Nov; these 2 points were still to confirm.
+
+### C. Development tasks: ruled, ready to build (in Tahir's 2 Nov order)
+
+1. **The rest of the agreed group** (2 Nov; "Production counts both bases" is now done in 12-04f):
+   a. **"Open ..." button names**: every Open button says what it opens.
+   b. **"Printed" only after a real print**: the Printed mark appears only when a print actually happened.
+   c. **Brand owner beside the name, Option 2**: only where 2 active products share a name (Tornado- VAN, Tornado 500 ML UDPL). Draw the Tornado 500 ML picture first (2 Nov ruling).
+2. **30g: product ids and row-by-row merge in a save clash**, audit rows the same (ruled 2 Nov). Today a clash takes the whole product list from one side.
+3. **Reopen a closed-short line asks for a new committed date** (ruled 30 Oct); design page still to draw.
+4. **Split a line in whole bags, refuse a part bag** (ruled 27 Oct): only when a split at loading exists (none today).
+5. **Top bar for the next role** once Tahir picks it.
+
+### D. Development tasks: designed or asked, waiting
+
+1. **F17 Start shift / Close shift** (design v3 agreed 20 Nov; waits for Majid's 8 points; no code until the flow is agreed).
+2. **Labour utilisation** (ruled 18 to 19 Nov: phase 1 headcount x task x hours per shift; phase 2 named workers from HRMS; cost later in C2M). After F17 and the audit batches. Design page published.
+3. **Bulk-first production** (Tahir, 4 Dec, future direction): every item recorded into a bulk batch as really made, packed per PO from it; the PO limits packing, not recording. Needs its own design page with 2 to 3 options (memory rule: options first). Section 6 of the production correction design page has the seed.
+4. Audit batch 2 (medium, in order): F18 KAM page; F10 supplier lot; F9 return flow; F2 totals from records; F3 customers and POs by id (local DB first); F5 packing run records its lot; F4 shift entry the only record of production.
+5. Audit batch 3 (large): F13 production plan; F1 server-side actions; F8 split the app into parts.
+
+### E. Weak points left as they are (from reviews; each a small fix or a ruling)
+
+Corrections (3 Nov): invoice price correction does not redo the per-pack invoice price; CFO/COO can type the PO Customer as free text; Correct the PO stays open on delivered and closed-short orders; no Correct button for a shipment; with corrections OFF, "Record the packing against a batch" on a line's Fix sheet still writes; a form open when corrections go OFF can still save (accepted).
+Access and KAM (2 Nov): VGreen POs belong to no KAM; 2 KAMs named BKK both see BKK complaints; white-label names in the FOC product list; some sign-offs have a single signer.
+Trucks, QA, complaints (Oct): QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck vs pallet batch; truck came back names only the first PO on a multi-PO truck; complaints hold fields single (2 people same second), Warehouse can clear a QA hold, no real complaint yet; provisional release: Defer allowed, release sheet does not show HA pending, divert and stock move drop the provisional tag; many buttons called Print that do not print; 4 parts taken out of 07i (incl. auto repair of 2 moves at once).
+Reports (17 Nov): Excel button writes CSV as .xls; CSV formula characters not neutralised; Bags left summable in Custom summary; oldest packed counts runs on a planned truck.
+Older (Sep): delivery has no refused/short/damaged outcome; gate pass and DC numbers not numbered on the server; the COO can run a whole truck alone; rework/hold/correct use browser prompts, COA deviation note may be empty; old screens not in the new skin (Customers, Lists, Correct a record, Reconcile, Production frame, pop-ups); bench sheet on a phone; late reason not on the order journey.
+New on 4 Dec: Plant may show a 2-base line on the batches of both bases when the count takes from both (by design in 12-04f; watch it); What to make still counts per line, not per base (2 Nov design did not list it).
+
+### F. Parked by Tahir (build only if he asks)
+
+Client PO attachment on New order; PO confirmation document for the customer; public sample tracker /sample/{ref}; approver names on old lab reports; board write-up of the reviews; small old faults (apostrophe quoting in onclick, dead CSS, header words not reachable by keyboard).
+
+### G. Tests and records
+
+dcreject28a speed check fails only when 6 files run at once; accessmoved.test.js sets no exit code; a guard test for rights or screens added after D-357; System Documentation API-02 and API-11 still say the role comes from the token (Not confirmed whether TS-01/TS-06 were fixed by the 27 Nov rebuild); docs/FAULT-REGISTER.md and docs/OPEN-ITEMS.md stale (the handoff is the live source); dead code (old rpTrace table, rep-lot code labSetRep/labExtendRep/labRepWaiting, Dashboard code with no menu).
+Method notes for the next session: build_sysdoc.py turns o2s.html to CRLF on Windows, put it back to LF before testing; Python heredocs eat one backslash level in regex pins, write them with the Edit tool or chr(92); tests that build their own function lists (audit15f, audit15g, audit17b, stuckbatches, packs, packshift) need any new helper added or a typeof guard; the full-suite runner counts "N passed, M failed" wherever it appears and lists crashes.
+
+### H. Closed since the 1 Dec list
+
+Base change (12-04e); Production counts both bases (12-04f); Rule 1 or Rule 2 (Rule 2, 2 Nov; see entry 39); AM26002 settled (626.5 disposed, reconciled; Amino Acid has no stock); Tornado- 80 on COBO-2611-9374 delivered; the manager correction tools for a delivered DC (12-04b/c) and for production (12-04d); DC 5310 corrected in place (12-04a).
+
+### I. Other modules
+
+C2M reads a reopened O2S line as closed (1 line in apps/c2m/c2m-o2s.js): a C2M session, Not confirmed whether done. Security: docs/SECURITY-REGISTER.md (S-21 added 4 Dec for older unescaped Today text); not O2S work (CLAUDE.md 2A).
+
+### NEXT
+
+Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design page first for c), unless Tahir picks otherwise. Rules unchanged: design options and his rulings first, safe-edit sequence, tests, Guide, System Documentation, independent review, never push.

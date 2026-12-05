@@ -1685,3 +1685,44 @@ is needed. Tahir pushes main from GitHub Desktop when ready; Render deploys main
 - Ahmer's list for email (nothing in the code changes): (1) on Render, set `MAIL_TRANSPORT` (a van.com.pk mailbox, SMTP port 465 or 587; Render blocks port 25 on every plan) and `MAIL_FROM`. (2) In the Render log, see "Platform email: the sending mailbox answered. Email is on." (3) Test on himself: add his email on Your page, open the link, check that it is not in spam. (4) Every login has its own van.com.pk or vgreen.com.pk mailbox; People and access shows who has none.
 - Files changed: `docs/ACCESS-MODEL.md` (E11) and this file. Nothing under `apps/`. No code.
 - Next: the sending mailbox on Render (Ahmer), ideally before 10 Dec; later, the timing of `EMAIL_GATE=enforce`.
+
+## 6 Dec 2026 — Session close: where things stand, the artifacts, and the next session's agenda (MODULE: PLATFORM) — NOT PUSHED (this entry only)
+
+**Where things stand (checked 6 Dec 2026)**
+- Branch `main`, in step with `origin/main` at `c588814` ("migrations"). Everything from 5 Dec is pushed except this entry.
+- Production, as Tahir reported: P001, P002, P003 and P004 are all run. P004 takes effect on 10 Dec 2026 (everyone chooses a new password once). Email stays switched off until the sending mailbox works (see the seventh entry of 5 Dec, Ahmer's 4-step list).
+- Last date to confirm the company email: 10 Dec 2026, kept by Tahir (ruling E11, `docs/ACCESS-MODEL.md`).
+- Local: XAMPP MySQL (`van_platform`). The throwaway copy `van_p003_test` was dropped on 5 Dec. Local `van_platform` is an old copy with none of the P001 tables (entry of 5 Dec, first): tests run on a throwaway copy only.
+
+**The artifacts (read the live one, never a local copy)**
+- **"VAN Systems Access Design"**: https://claude.ai/artifact/1kksMRWTayjpmxRCx16MdD (slug `061c044d-c668-4b7d-8c0c-494eed5972ec`). Live version on 6 Dec: `1796495701-914a`. It is **public** (anyone with the link), so it never carries passwords, tokens, contacts, or a list of security gaps with file and line.
+  - What it is: the design of users, roles and access for every app on the platform (options A to C, scope, duties, the gaps found in O2S and C2M), written on 5 Dec from the IAM study (entry "Study for a central identity and access service", 5 Dec).
+  - Ahmer (CTO) is refining it. **Rule (Tahir, 5 Dec):** no role page, no `docs/IAM-DESIGN.md` and no access database work until Tahir says Ahmer has finalised it. Then read the live page and all its comment threads first, and build from what it says.
+  - Changed on 5 Dec: its C2M line under "To confirm" now gives the result of the full C2M audit check (every C2M action that changes business data writes an audit row in the same save; 156 audit calls; 3 small exceptions: marking notices as seen, the public price link's code when C2M first creates it, a Company settings change waiting for the COO). Still open there: whether those 3 should also write an audit row. The check was a code read only. No C2M file was changed.
+  - Tahir's 7 comment threads, all on "To confirm" (each has 1 reply). For the next session to take up:
+    1. Scope levels: Tahir: "company, plant, head office, department level, warehouse, and authority and approval level". Open: is head office its own level, and is the approval level kept apart from scope?
+    2. Read the company ERP for a deeper understanding ("everyone in VAN will use this system"); his sentence was cut off after "also read the". Needs ERP access (exports or a read-only user). ERP analysis stays out of git (folder `ERP/` at the root).
+    3. HRMS becomes the source of people: policy centre, attendance, payroll computation, HR data. Read the Dropbox HR folder and today's HR system (needs access).
+    4. A second person to approve an access change: best practice, kept simple now, possible later by how sensitive the role is.
+    5. Option C (an identity product): Tahir asked "what it means?". Explain it in plain words.
+    6. How many O2S roles exist today: "check now". Needs Tahir to read People and access, or his OK for a read-only look at production.
+    7. "Do the full check" on C2M's audit: done, see above. The thread has not been answered or resolved.
+- Other artifacts of the same days (O2S design options, VGreen and so on) belong to other work and are not listed here.
+
+**Next session (Tahir, 6 Dec 2026): what we will discuss**
+1. **Database.** The access tables for every app (users, roles, rights, assignments with scope and dates), local first, in `migrations/` as P005 and on. Starting point: the 4 points from the IAM study, still not ruled: (1) the platform stores every app's roles, rights and assignments in one set of tables; (2) a person may hold several roles, with rules against bad pairs; (3) an assignment carries scope and dates; (4) every new app checks on the server from day 1, and O2S moves later as its own piece. Then write `docs/IAM-DESIGN.md`.
+2. **Security.** Tahir named it, so this is platform work (CLAUDE.md §2A, point 5). Starting point: `docs/SECURITY-REGISTER.md` (S-01 to S-27). The open items that touch access most: S-01, S-05 and S-18 (O2S decides rights in the browser), S-26 (close when "New password due" reads 0), S-27 (2 O2S routes set a password without the rule). Also still open: when to set `EMAIL_GATE=enforce`.
+3. **Building and managing Claude API agents on the platform.** Nothing exists yet: no Anthropic package in `package.json` and no Claude API code in the repo (checked 6 Dec). Questions to settle before any build, with drawn options first (design options before build):
+   - What the agents are for, and which app's data each may read or change.
+   - How they run. Options as Anthropic names them: (a) the Claude API (Messages API) with tools, the loop run by our Node server on Render; (b) Claude Managed Agents (beta): Anthropic runs the loop and a sandbox, our server starts sessions; (c) the Claude Agent SDK, run on our own server.
+   - An agent as a user of the platform: its own login or service identity, its own role and scope, every action it takes in the access log, and a person who approves what it may do. This is the "keys for outside systems" gap from the IAM study.
+   - Where the API key lives (a Render setting only, never in git or chat), which model, the monthly cost limit, and who can switch an agent off.
+4. **Users and roles.** The role page and the redesign of People and access (several roles per person, duties, scope, conflict rules). Waits for Ahmer's final artifact (rule above).
+
+**Still open, for Tahir or Ahmer**
+- The sending mailbox on Render (`MAIL_TRANSPORT`, `MAIL_FROM`), ideally before 10 Dec.
+- Access to the ERP, the Dropbox HR folder and the HRMS, for threads 2 and 3.
+- The O2S role count (thread 6).
+- Whether C2M's 3 exceptions should write an audit row (a C2M decision; record it in `apps/c2m/OP-HANDOFF-C2M.md` when taken).
+
+- Files changed: this file only.

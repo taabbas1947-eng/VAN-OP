@@ -232,6 +232,8 @@ const MARKERS = [
   ['function _plAlloc(',                   1, 'Production counts both bases, Rule 2 (2026-12-04f, D-398)'],
   ['function lineBases(',                  1, 'The bases a line may be packed from (2026-12-04f, D-398)'],
   ['if(it.pfx) return w;',                 1, 'Production fix Today card shows its own text (2026-12-04d)'],
+  ['async function authStopFrom(',         1, 'The platform stops a login: O2S says why (2026-12-05a, D-399)'],
+  ['function pwRuleLocal(',                1, 'The password rule on Change my password (2026-12-05a, D-399)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

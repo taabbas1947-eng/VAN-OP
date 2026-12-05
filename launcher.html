@@ -484,6 +484,21 @@
       <button id="fg_btn" class="lgbtn" type="submit">Send me the link</button>
       <button type="button" class="lglink" onclick="__lgMode('login')">← Back to sign in</button>
     </form>
+    <!-- Everyone chooses a new password once, from 10 Dec 2026, and after a System Administrator set one (Tahir, 5 Dec
+         2026). Sign-in answered "choose a new password first": this card takes it and signs the person in. -->
+    <form id="pcForm" class="logincard" style="display:none" onsubmit="return __renew(event)">
+      <div class="loginbrand"><img src="/assets/van-logo.png" alt="VAN — Vital Agri Nutrients (Pvt) Ltd"></div>
+      <p class="loginhint">Choose a new password</p>
+      <p id="pc_who" class="lgtext"></p>
+      <label class="lglabel" for="pc_new">New password</label>
+      <input id="pc_new" class="inp" type="password" autocomplete="new-password" placeholder="8 or more characters">
+      <label class="lglabel" for="pc_rep">The same again</label>
+      <input id="pc_rep" class="inp" type="password" autocomplete="new-password">
+      <p class="lgtext pwrule"></p>
+      <div id="pc_err" class="lgerr" role="alert"></div>
+      <button id="pc_btn" class="lgbtn" type="submit">Save it and sign in</button>
+      <button type="button" class="lglink" onclick="__renewBack()">← Back to sign in</button>
+    </form>
     <!-- The confirm link from the email opens this. Opening it only asks; the button confirms (so a mail scanner
          that opens links confirms nothing). -->
     <form id="cfForm" class="logincard" style="display:none" onsubmit="return __confirmMail(event)">
@@ -531,6 +546,7 @@
         <p class="sub">Choose a system to open — one sign-in covers every VAN module.</p>
         <!-- Company email (Tahir, 5 Dec 2026): shown until the person has added and confirmed theirs. -->
         <div id="mailask" class="mailask" role="status" hidden></div>
+        <div id="pwask" class="mailask" role="status" hidden></div>
       </div>
       <p class="why"><span>Someone who has not joined us yet will one day learn from what you do here:</span> <span>who we hired, what we risked, why we decided. Leave them something worth finding.</span></p>
       <div id="nomods">No core systems are assigned to your account yet. <b>Ask your System Administrator</b> to grant you access. Live and upcoming modules are still shown below.</div>
@@ -690,6 +706,14 @@
       }
 
       function renderApp(me) {
+        // 5 Dec 2026: this login must choose a new password. An earlier sign-in no longer opens the apps, so it is
+        // dropped here and the person signs in again: the sign-in card then asks for the new password.
+        if (me.passwordState && me.passwordState.forced) {
+          setTok(''); _me = null; __lgMode('login'); view('login');
+          lgNote(me.passwordState.why === 'admin' ? 'A System Administrator set a new password for this login. Sign in with it, then choose your own.' : 'Every login now chooses a new password once. Sign in, and you will be asked for it.');
+          $('lg_user').value = me.username || ''; try { $('lg_pass').focus(); } catch (e) { }
+          return;
+        }
         _isCOO = !!me.platformAdmin; window._meUser = String(me.username || '').toLowerCase();   // System Administrator only (Tahir, 21 Oct 2026: COO is an ordinary role)
         _adminModules = me.adminModules || [];
         var list = me.modules || [];
@@ -726,7 +750,7 @@
           + (canAdmin ? '<button class="out" type="button" onclick="__manage()">People &amp; access</button>' : '')
           + '<button class="out" type="button" onclick="__signout()">Sign out</button>';
         buildWheel();
-        _me = me; renderMailAsk(); renderMy();
+        _me = me; renderMailAsk(); renderPwAsk(); renderMy();
         view('app');
       }
 
@@ -839,6 +863,16 @@
           : '<b>Add your company email by ' + esc(fmtDay(a.lastDate)) + '.</b> After that date the apps will not open for a login without one.';
         el.innerHTML = '<span>' + txt + '</span>' + btn; el.hidden = false;
       }
+      // The note beside the greeting, before the day: choose a new password now and you are not stopped at sign-in.
+      function renderPwAsk() {
+        var el = $('pwask'), p = _me && _me.passwordState; if (!el) return;
+        if (!p || !p.needed || p.forced) { el.hidden = true; el.innerHTML = ''; return; }
+        el.className = 'mailask';
+        el.innerHTML = '<span><b>Choose a new password before ' + esc(fmtDay(p.from)) + '.</b> From that day every login is signed out once and must choose a new one that meets the new rule. Do it now and you will not be stopped.</span>'
+          + '<button type="button" onclick="__pwGo()">Change my password ↓</button>';
+        el.hidden = false;
+      }
+      window.__pwGo = function () { __myGo('me'); var f = $('my_pwcur'); if (f) { try { f.focus({preventScroll: true}); } catch (e) { } if (f.scrollIntoView) f.scrollIntoView({block: 'center'}); } };
       async function refreshMe() { try { var m = await me(tok()); _me = m; return m; } catch (e) { return null; } }
       window.__myEmail = async function () {
         var em = ($('my_email').value || '').trim(), pw = $('my_emailpw').value || '', err = $('my_emailerr'), btn = $('my_emailbtn');
@@ -865,6 +899,7 @@
         if (!res.ok) { err.textContent = errText(res, 'Not changed'); return; }
         $('my_pwcur').value = ''; $('my_pwnew').value = ''; $('my_pwrep').value = '';
         toast('Password changed. Use the new one next time you sign in.');
+        if (_me && _me.passwordState) { _me.passwordState.needed = false; renderPwAsk(); }
       };
 
       /* ---- The wheel (Tahir, 5 Dec 2026): 1 part of the ring for each tile ----
@@ -955,7 +990,7 @@
       var _link = (function () { try { var q = new URLSearchParams(location.search), c = q.get('confirm'), r = q.get('reset'); if (c || r) history.replaceState(null, '', location.pathname); return {confirm: c, reset: r}; } catch (e) { return {}; } })();
       function lgNote(text, bad) { var n = $('lg_note'); if (n) { n.textContent = text || ''; n.className = 'lgnote' + (bad ? ' bad' : ''); } }
       window.__lgMode = function (m) {
-        $('lgForm').style.display = m === 'login' ? 'flex' : 'none'; $('fgForm').style.display = m === 'forgot' ? 'flex' : 'none'; $('rsForm').style.display = m === 'reset' ? 'flex' : 'none'; $('cfForm').style.display = m === 'confirm' ? 'flex' : 'none';
+        $('lgForm').style.display = m === 'login' ? 'flex' : 'none'; $('fgForm').style.display = m === 'forgot' ? 'flex' : 'none'; $('rsForm').style.display = m === 'reset' ? 'flex' : 'none'; $('cfForm').style.display = m === 'confirm' ? 'flex' : 'none'; $('pcForm').style.display = m === 'renew' ? 'flex' : 'none';
         if (m === 'forgot') { $('fg_err').textContent = ''; $('fg_ok').textContent = ''; $('fg_btn').style.display = ''; $('fg_login').value = ($('lg_user').value || '').trim(); try { $('fg_login').focus(); } catch (e) { } }
         if (m === 'login') focusUser();
       };
@@ -1041,7 +1076,11 @@
         $('lg_btn').disabled = true;
         try {
           var r = await fetch('/api/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username: u, password: p})});
-          if (!r.ok) {var ej = {}; try { ej = await r.json(); } catch (e) { } err.textContent = ej.error || 'Incorrect username or password.'; $('lg_btn').disabled = false; return false;}
+          if (!r.ok) {
+            var ej = {}; try { ej = await r.json(); } catch (e) { }
+            if (ej.code === 'PASSWORD_CHANGE_NEEDED') { $('lg_btn').disabled = false; openRenew(u, p); return false; }
+            err.textContent = ej.error || 'Incorrect username or password.'; $('lg_btn').disabled = false; return false;
+          }
           var j = await r.json(); setTok(j.token); lgNote(''); _bootNote = null;
           try {renderApp(await me(j.token));}
           catch (e) {renderApp({name: (j.user && j.user.name), username: (j.user && j.user.username), o2sRole: (j.user && j.user.role), modules: [{module: 'o2s', role: (j.user && j.user.role)}]});}
@@ -1049,7 +1088,40 @@
         $('lg_btn').disabled = false;
         return false;
       };
-      window.__signout = function () {if (window.__paReset) __paReset(); setTok(''); _me = null; _myOpen = {}; _myNote = null; _bootNote = null; _mailEdit = false; if ($('myRows')) $('myRows').innerHTML = ''; lgNote(''); __lgMode('login'); view('login'); $('lg_user').value = ''; $('lg_pass').value = ''; focusUser();};
+      /* Everyone chooses a new password once (Tahir, 5 Dec 2026). Sign-in said "choose a new password first": the
+         username and the password just typed are held in memory only, for this one card, and dropped after it. */
+      var _renew = null;
+      function openRenew(u, p) {
+        _renew = {u: u, p: p}; lgNote(''); $('lg_pass').value = ''; __lgMode('renew');
+        $('pc_who').textContent = 'For the login “' + u + '”. Your password was right. Before the apps open, choose a new one that only you know and that you do not use anywhere else.';
+        $('pc_new').value = ''; $('pc_rep').value = ''; $('pc_err').textContent = ''; $('pc_btn').disabled = false;
+        try { $('pc_new').focus(); } catch (e) { }
+      }
+      window.__renewBack = function () { _renew = null; $('pc_new').value = ''; $('pc_rep').value = ''; __lgMode('login'); };
+      window.__renew = async function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var nw = $('pc_new').value || '', rp = $('pc_rep').value || '', err = $('pc_err');
+        err.textContent = '';
+        if (!_renew) { __renewBack(); return false; }
+        var weak = pwWeak(nw); if (weak) { err.textContent = weak; return false; }
+        if (nw !== rp) { err.textContent = 'The 2 passwords are not the same.'; return false; }
+        if (nw === _renew.p) { err.textContent = 'The new password must be different from the one you use now.'; return false; }
+        $('pc_btn').disabled = true;
+        var r = null, j = {};
+        try { r = await fetch('/api/password/renew', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username: _renew.u, current: _renew.p, password: nw})}); try { j = await r.json(); } catch (e) { } } catch (e) { r = null; }
+        if (!r) { $('pc_btn').disabled = false; err.textContent = 'Cannot reach the server. Try again.'; return false; }
+        if (!r.ok) {
+          $('pc_btn').disabled = false;
+          if (r.status === 409 || r.status === 401 || r.status === 429 || r.status === 403) { __renewBack(); lgNote(j.error || 'Sign in again.', r.status !== 409); return false; }
+          err.textContent = j.error || 'Not saved (the server answered ' + r.status + ').'; return false;
+        }
+        _renew = null; $('pc_new').value = ''; $('pc_rep').value = ''; __lgMode('login');
+        setTok(j.token); lgNote(''); _bootNote = null;
+        try {renderApp(await me(j.token));} catch (e) {renderApp({name: (j.user && j.user.name), username: (j.user && j.user.username), o2sRole: (j.user && j.user.role), modules: [{module: 'o2s', role: (j.user && j.user.role)}]});}
+        toast('New password saved. You are signed in.');
+        return false;
+      };
+      window.__signout = function () {_renew = null; if (window.__paReset) __paReset(); setTok(''); _me = null; _myOpen = {}; _myNote = null; _bootNote = null; _mailEdit = false; if ($('myRows')) $('myRows').innerHTML = ''; lgNote(''); __lgMode('login'); view('login'); $('lg_user').value = ''; $('lg_pass').value = ''; focusUser();};
 
       /* ---- People and access, piece B (Tahir, 21 Oct 2026): person-first, Save + confirm, live apps only ----
          The server checks every call (accessAdmin / admin); this screen only offers what the person may do.
@@ -1105,7 +1177,7 @@
             return {key: m.key, label: m.key === 'platform' ? 'System' : m.name, roles: m.roles || []};
           });
           cols.sort(function (a, b) { return (a.key === 'platform') - (b.key === 'platform'); });
-          _adm = {users: data.users || [], cols: cols, allMods: cat, isCOO: isCOO, caps: caps, platform: data.platform || {people: false, log: false, switchOff: false}, mail: data.loginEmail || null};
+          _adm = {users: data.users || [], cols: cols, allMods: cat, isCOO: isCOO, caps: caps, platform: data.platform || {people: false, log: false, switchOff: false}, mail: data.loginEmail || null, pwc: data.passwordChange || null};
           _byUser = {}; _adm.users.forEach(function (u) { _byUser[u.username] = u; });
           $('adminLead').textContent = 'Everyone with a login, and their access to each app. Pick a person to change their access, details or login. Every change is recorded.';
           $('pp_add').style.display = isCOO ? 'block' : 'none';
@@ -1136,9 +1208,13 @@
         // 5 Dec 2026: who has not confirmed a company email yet (only once the email tables are on this database).
         var mailOn = !!(_adm.mail && _adm.mail.tables), noMail = mailOn ? on.filter(function (u) { return !u.loginEmail; }) : [];
         if (_filt === 'mail' && !mailOn) _filt = 'all';
+        // 5 Dec 2026: who still has to choose their own password (only once migration P004 is on this database).
+        var pwOn = !!_adm.pwc, pwDue = pwOn ? on.filter(function (u) { return !!u.passwordDue; }) : [];
+        if (_filt === 'pw' && !pwOn) _filt = 'all';
         $('pp_chips').innerHTML = chip('all', 'Active', on.length) + chip('none', 'No access', noAcc.length) + (off.length ? chip('off', 'Switched off', off.length) : '')
-          + (mailOn ? chip('mail', 'Email not confirmed', noMail.length).replace('class="pa-chip', 'class="pa-chip' + (noMail.length ? ' warn' : '')) : '');
-        var base = _filt === 'off' ? off : _filt === 'none' ? noAcc : _filt === 'mail' ? noMail : on;
+          + (mailOn ? chip('mail', 'Email not confirmed', noMail.length).replace('class="pa-chip', 'class="pa-chip' + (noMail.length ? ' warn' : '')) : '')
+          + (pwOn ? chip('pw', 'New password due', pwDue.length).replace('class="pa-chip', 'class="pa-chip' + (pwDue.length ? ' warn' : '')) : '');
+        var base = _filt === 'off' ? off : _filt === 'none' ? noAcc : _filt === 'mail' ? noMail : _filt === 'pw' ? pwDue : on;
         var list = base.filter(function (u) {
           if (!q) return true;
           return [u.name, u.username, u.title, u.department, u.company, summary(u)].some(function (x) { return x && String(x).toLowerCase().indexOf(q) >= 0; });
@@ -1147,7 +1223,7 @@
           var meta = [u.title].filter(Boolean).join(' · ');
           return '<button type="button" class="pa-item' + (u.username === _sel ? ' on' : '') + (u.active === false ? ' off' : '') + '" onclick="__psel(' + jsArg(u.username) + ')">'
             + '<b>' + esc(u.name || u.username) + '</b><small>' + esc(meta ? meta + ' · ' : '') + esc(summary(u)) + '</small></button>';
-        }).join('') || '<p class="pa-muted">' + (q ? 'Nobody matches “' + esc(q) + '”.' : _filt === 'none' ? 'Everyone has access to at least one app.' : _filt === 'off' ? 'Nobody is switched off.' : _filt === 'mail' ? 'Everyone has confirmed a company email.' : 'No people yet.') + '</p>';
+        }).join('') || '<p class="pa-muted">' + (q ? 'Nobody matches “' + esc(q) + '”.' : _filt === 'none' ? 'Everyone has access to at least one app.' : _filt === 'off' ? 'Nobody is switched off.' : _filt === 'mail' ? 'Everyone has confirmed a company email.' : _filt === 'pw' ? 'Everyone has chosen their own password.' : 'No people yet.') + '</p>';
       }
       window.__afilter = function () { renderList(); };
       window.__pfilt = function (k) { _filt = k; renderList(); };
@@ -1243,6 +1319,8 @@
               + (u.loginEmailPending ? (u.loginEmail ? ' Changing to ' : '') + '<b>' + esc(u.loginEmailPending) + '</b>, waiting for ' + esc(who) + ' to open the link.' : '')
               + (!u.loginEmail && !u.loginEmailPending ? 'none yet. ' + esc(who) + ' adds it on Your page (on the launcher, under the ring)' + (_adm.mail.lastDate ? '; last date ' + esc(fmtDay(_adm.mail.lastDate)) : '') + '.' : '')
               + (u.loginEmail || u.loginEmailPending ? ' <button type="button" class="pa-btn" style="padding:3px 10px;font-size:12.5px;margin-left:4px" onclick="__pmailrm()">Remove</button>' : '') + '</p><div id="pd_mailerr" class="pa-err" role="alert"></div>' : '')
+            + (_adm.pwc && u.passwordDue ? '<p class="pa-note">Password: ' + (u.passwordDue === 'admin' ? 'set by a System Administrator. ' + esc(who) + ' must choose their own at their next sign-in.' : esc(who) + ' has not chosen a new password under the password rule yet' + (_adm.pwc.started ? ', and is asked for it at sign-in.' : '; from ' + esc(fmtDay(_adm.pwc.from)) + ' it is asked for at sign-in.')) + '</p>' : '')
+            + '<p class="pa-note">A password you set here only lets ' + esc(who) + ' in: at their next sign-in they must choose their own.</p>'
             + '<div class="pa-bar" style="justify-content:flex-start"><label class="sr-only" for="pd_pw">New password</label><input id="pd_pw" class="pa-in" style="max-width:260px" type="password" placeholder="New password, 8 or more" title="' + esc(PW_HINT) + '" autocomplete="new-password">'
             + '<button type="button" class="pa-btn" onclick="__ppw()">Set new password</button></div><div id="pd_pwerr" class="pa-err" role="alert"></div>';
           if (p.switchOff && u.username !== window._meUser) {
@@ -1295,7 +1373,7 @@
           + '<div class="pa-sec"><div class="pa-form">' + f('name', 'Full name') + f('user', 'Login name', 'small letters, e.g. first.last')
           + f('pass', 'First password', '8 or more characters', 'password') + (ppl ? f('title', 'Title') + f('department', 'Department')
           + f('company', 'Company') + f('whatsapp', 'WhatsApp', '03001234567') + f('email', 'Email', 'name@van.com.pk', 'email') : '') + '</div>'
-          + '<p class="pa-note" style="margin-top:8px">Login name: small letters, numbers, dot, dash or underscore.<br>First password: ' + esc(PW_HINT) + '</p>'
+          + '<p class="pa-note" style="margin-top:8px">Login name: small letters, numbers, dot, dash or underscore.<br>First password: ' + esc(PW_HINT) + ' It only lets the person in: at their first sign-in they must choose their own.</p>'
           + '<div class="pa-bar"><button type="button" class="pa-btn" onclick="__psel(null)">Cancel</button><button type="button" class="pa-btn pri" onclick="__pcreate()">Create login</button></div>'
           + '<div id="np_err" class="pa-err" role="alert"></div></div>';
       }
@@ -1386,6 +1464,7 @@
           }
           case 'account.reset_request': return 'Password reset link asked for' + forWho;
           case 'account.password_reset_email': return 'New password set through the email link' + forWho;
+          case 'account.password_renew': return 'Chose a new password at sign-in' + forWho;
           case 'account.switch_off': return (withSubject ? subj + ' switched off' : 'Switched off');
           case 'account.switch_on': return (withSubject ? subj + ' switched back on' : 'Switched back on');
           case 'role.grant': return m === 'platform' ? (withSubject ? subj + ' made System Administrator' : 'Made System Administrator') : (withSubject ? subj + ' given ' : 'Given ') + 'the ' + modName(m) + ' role ' + roleName(m, to);

@@ -45,7 +45,7 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
   const accounts = (await q('SELECT username FROM auth_users ORDER BY username')).map(r => r.username);
   for (const u of accounts) { const s = crypto.randomBytes(16).toString('hex'); await q('UPDATE auth_users SET pass_hash=?, active=1 WHERE username=?', [s + ':' + crypto.scryptSync(PW, s, 64).toString('hex'), u]); }
 
-  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
+  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off', PW_CHANGE: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
   let bootLog = ''; srv.stdout.on('data', d => bootLog += d); srv.stderr.on('data', d => bootLog += d);
   for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} }
 
@@ -107,7 +107,7 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
   });
   await test('the switch-off survives a server restart', async () => {
     srv.kill(); await new Promise(r => setTimeout(r, 600));
-    srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
+    srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off', PW_CHANGE: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
     srv.stdout.on('data', d => bootLog += d);
     for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} }
     assert.strictEqual((await login('zain')).status, 403);
@@ -254,9 +254,9 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
     }
   });
   await test("O2S's own Users & Access still works, gets a person, and is logged as O2S", async () => {
-    const r = await call('POST', '/api/users', T, { name: 'Gate Test', username: 'gate.test', password: 'abcdef1', role: 'KAM' });
+    const r = await call('POST', '/api/users', T, { name: 'Gate Test', username: 'gate.test', password: 'first-light-7', role: 'KAM' });   // 5 Dec 2026: O2S's 2 people addresses ask the password rule too
     assert.strictEqual(r.status, 200);
-    assert.strictEqual((await login('gate.test', 'abcdef1')).status, 200);
+    assert.strictEqual((await login('gate.test', 'first-light-7')).status, 200);
     await call('GET', '/api/platform/users', T);
     assert.strictEqual(Number((await q("SELECT COUNT(*) n FROM platform_people pp JOIN auth_users a ON a.id=pp.account_id WHERE a.username='gate.test'"))[0].n), 1);
     const rows = await logRows('gate.test');

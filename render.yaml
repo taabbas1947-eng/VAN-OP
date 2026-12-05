@@ -44,4 +44,6 @@ services:
       # EMAIL_LAST_DATE (2026-12-10), EMAIL_GATE (launcher; off | launcher | enforce). See docs/ACCESS-MODEL.md.
       # The password rule (5 Dec 2026, platform-password.js) asks the public leaked-passwords list
       # (api.pwnedpasswords.com; only 5 characters of a hash go out). PW_BREACH_CHECK=off stops that one check.
+      # Everyone chooses a new password once (platform-pwstate.js, needs migration P004): PW_CHANGE_FROM is the day
+      # (default 2026-12-10, Pakistan time; a time may follow, 2026-12-10T06:00). PW_CHANGE=off forces nobody.
       # Never set MAIL_DEV_LOG here: it prints sign-in links to the log (local testing only).

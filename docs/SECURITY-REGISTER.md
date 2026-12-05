@@ -304,10 +304,14 @@ Update 2026-12-05 (same day): the length part is closed by the password rule (Ta
 
 The password rule of 5 Dec 2026 judges a password only when it is set. The server holds only a scrambled form of each existing password, so every password chosen before that date stays as it is, however short or common, until its owner next changes it. The seeding routine's starting password (S-02) is among the ones the rule now refuses for new use. What it allows: an old weak password keeps working. Suggested handling: have every login choose a new password once (for example at the next sign-in, where the server sees the typed password and can judge it), on a date Tahir sets.
 
+Update 2026-12-05 (same day): Tahir ruled it. Built in `platform-pwstate.js`: from 10 Dec 2026 every login is signed out once and must choose a new password at sign-in. It takes effect on the live server only once migration P004 is run there. Close this item when the People and access chip "New password due" reads 0.
+
 ### S-27 · Two older O2S routes set a password without the password rule · MODULE: O2S
 **Severity: low · Confirmed from the code · Raised 2026-12-05**
 
 `POST /api/users` and `PUT /api/users/:username` (`server.js`, O2S's routes, System Administrator only) still write any password they are given, with no rule. The O2S screen has not called them since access moved to the launcher (its buttons stop at `accessMoved()`), so today they are reached only by a direct call from a System Administrator's sign-in. What it allows: a System Administrator's token can set a weak password past the rule. Suggested handling: put the same rule in those 2 routes, or remove their password part, as an O2S piece.
+
+**Update 2026-12-05 (O2S build 2026-12-05a, not pushed at the time of writing): handled.** Both routes now ask the platform's password rule before anything is written (400 with the rule's sentence) and mark the login as set by an administrator, so the person must choose their own password at the next sign-in. Pinned by `tests/password-rule.test.js` and `apps/o2s/tests/signin1205a.test.js`. For the security department to confirm and close.
 
 ### S-25 · Counts per network address may treat every caller as one · MODULE: PLATFORM
 **Severity: low · Read from the code, not confirmed on the live server · Raised 2026-12-05**
@@ -340,3 +344,4 @@ _None yet._
 | 2026-12-04 | S-21 raised by the independent review of O2S 2026-12-04b: Today job text is not escaped (older builders such as stock-move refusals). |
 | 2026-12-05 | S-22 to S-25 raised from PLATFORM while building company email and password reset by email: tokens outlive a password change; the first email is proven by the password alone; no count on wrong current passwords; per-address counts behind Render. |
 | 2026-12-05 | The password rule built (Tahir's ruling): the length part of S-24 closed. S-26 and S-27 raised: passwords set before the rule are not judged; 2 older O2S routes set a password without it. A second reading of the new email code the same day found 6 defects, all corrected before any push (listed in `docs/ACCESS-MODEL.md`, "Review of 5 Dec 2026"). |
+| 2026-12-05 | S-27 handled in O2S build 2026-12-05a: the 2 older O2S routes ask the password rule and mark the login as set by an administrator. Left open for the security department to confirm. |

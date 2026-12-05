@@ -158,6 +158,12 @@
         "2026-12-04f: the 2-base count as on live 4 Dec (Maxim Old POs 300 and 22867 500 covered, 22868 120 covered and a run for 380); the 2 Nov examples A (a 1-base Tornado order first, Max Amino 427 Amino Acid and 873 Liquid Bio Stimulant) and B (a 1-base order of 600 first, 22868 273 short); lab stock after ready; close short asked takes no share; 1 base as before; Run sheet and Pack sheet list both bases oldest first, a 1-base sheet still refuses another base; a 2nd-base batch sees the lines; review: a 2nd-base batch counts a line only for what it gives, totals count a line once, the stall clock sees both bases, Correct a record writes the batch's base, a brand change clears the 2-base list, Pack refuses a base the line may not use; wiring, Guide, changelog",
         "D-398",
         "36 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "signin1205a.test.js",
+        "2026-12-05a: the password rule on Change my password (8 or more characters, 2 of the 3 kinds, a phrase with spaces passes, the 6-character check is gone, the sheet states the rule); the stop note: a 401 or a 403 with code PASSWORD_CHANGE_NEEDED or EMAIL_NOT_CONFIRMED sets the note with the server's sentence and keeps the browser's sign-in, any other answer signs out as before; the note is shown escaped with the link to the front page; a real sign-in or sign-out clears it; all 5 refused-call places ask it; sign-in handles the code; the 2 people addresses on the server ask the rule and mark the login; the Guide, R-061, change log and build",
+        "D-399",
+        "103 passed, 0 failed (5 Dec 2026)"
        ]
       ]
      }

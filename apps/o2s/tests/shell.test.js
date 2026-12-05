@@ -284,7 +284,7 @@ ok('the 23s changelog entry comes after 23r', /ver:'2026-09-23r'[\s\S]*ver:'2026
 const lg = grab('renderLogin');
 ok('the sign-in page is paper, kraft rule, one blue button - no green', /#E6E8E2/.test(lg) && /#8C6532/.test(lg) && /#2E5F86/.test(lg) && !/#1f6b3a|#17552e|#0b4f63|linear-gradient/.test(lg));
 ok('the sign-in page still calls doLogin and keeps the two inputs', /id="lg_user"/.test(lg) && /id="lg_pass"/.test(lg) && /onclick="doLogin\(\)"/.test(lg));
-ok('sign-in says where accounts and passwords are handled', /Back Office/.test(lg) && /People/.test(lg));
+ok('sign-in says where accounts and passwords are handled', /VAN Systems front page/.test(lg) && /Forgot password\?/.test(lg) && /System Administrator/.test(lg));   /* 2026-12-05a: the front page and the System Administrator, no longer Back Office, People */
 ok('a browser that remembered All actions or the Dashboard lands on Today', /if\(state\.screen==='approvals'\|\|state\.screen==='dash'\) state\.screen='today'; render\(\);/.test(grab('renderApp')));
 
 /* 24g: the Back Office as an office - the exceptions first, then the desks */
@@ -526,7 +526,7 @@ ok('a browser that remembered All actions or the Dashboard lands on Today', /if\
   ok('the name menu offers Change my password beside Sign out', /onclick="openMyPassword\(\)">Change my password<\/button><button class="qs-btn sm" onclick="logout(Ask)?\(\)">Sign out/.test(html));   /* 21a: the button asks first while a change is unsaved (logoutAsk) */
   const f = grab('openMyPassword'), sv = (() => { const i = html.indexOf('\nasync function saveMyPassword('); return i < 0 ? '' : H.matchBlock(i + 1, 'saveMyPassword'); })();
   ok('the sheet asks current, new, new again', /id="mp_cur"/.test(f) && /id="mp_new"/.test(f) && /id="mp_again"/.test(f) && /type="password"/.test(f) && /onclick="saveMyPassword\(\)"/.test(f));
-  ok('it refuses a short or mismatched new password before calling the server', /nw\.length<6/.test(sv) && /nw!==ag/.test(sv));
+  ok('it refuses a short or mismatched new password before calling the server', /pwRuleLocal\(nw\)/.test(sv) && !/nw\.length<6/.test(sv) && /nw!==ag/.test(sv));   /* 2026-12-05a: the platform's password rule replaced the 6-character check */
   ok('it posts current + new to /api/me/password with the session token, and never writes state', /fetch\('\/api\/me\/password'/.test(sv) && /authHdr\(\)/.test(sv) && /JSON\.stringify\(\{current:cur,password:nw\}\)/.test(sv) && !/save\(\)/.test(sv));
   ok('the server’s reason is shown, the success is said plainly', /toast\(\(j&&j\.error\)\|\|'Could not change the password\.'\)/.test(sv) && /Password changed\./.test(sv));
   ok('the Guide says so', /Change my password/.test(grab('guideMyJob')));

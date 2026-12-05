@@ -182,4 +182,8 @@ ok('The Rules: a brand packed from 2 bases is counted against both (12-04f)', /P
 ok('The changelog has the 12-04f entry and the build matches', /ver:'2026-12-04f'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04f');
 ok('The changelog has the 12-04e entry and the build matches', /ver:'2026-12-04e'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04e');
 ok('The changelog has the 12-04d entry and the build matches', /ver:'2026-12-04d'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04d');
+ok('My job: a New on 5 Dec (12-05a) note on the new password, for every role', /<b>New on 5 Dec \(2026-12-05a\)\.<\/b> From <b>10 Dec 2026<\/b> every login chooses a <b>new password<\/b> once, on the VAN Systems front page/.test(grab('guideMyJob')));
+ok('My job: a forgotten password is set again on the front page, not by the COO (12-05a)', /choose <b>Forgot password\?<\/b>, or ask your System Administrator/.test(grab('guideMyJob')) && !/the COO resets it from People/.test(grab('guideMyJob')));
+ok('The Rules: Your password and signing in (12-05a)', /<h3>Your password and signing in<\/h3>/.test(grab('guideRules')) && /8 or more characters, with at least 2 of these 3: letters, numbers, special characters/.test(grab('guideRules')) && /From 10 Dec 2026 every login is signed out once and chooses a new password/.test(grab('guideRules')));
+ok('The changelog has the 12-05a entry and the build matches', /ver:'2026-12-05a'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-05a');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

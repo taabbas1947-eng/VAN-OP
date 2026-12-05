@@ -22008,6 +22008,71 @@
      "p": "Not changed: What to make counts lines by what is still to make (not by base); the raw material check uses the line's own base (panel, 2 Nov)."
     }
    ]
+  },
+  {
+   "id": "D-399",
+   "title": "Passwords and signing in: the platform's password rule in O2S, everyone chooses a new password once from 10 Dec 2026, and O2S's sign-in page says why the platform stopped a login (2026-12-05a)",
+   "owner": "Tahir (ruling); PLATFORM module owns the rule and the sign-in",
+   "rules": [
+    "R-061",
+    "R-050"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 5 Dec 2026: the password rule (8 or more characters or a phrase of several words; at least 2 of letters, numbers, special characters; commonly guessed and leaked passwords refused)",
+    "Tahir, 5 Dec 2026: 'yes, force them to set a new password'; from 10 Dec 2026; everyone signed out once; a password a System Administrator sets must be replaced by the person's own; the System Administrator's Set new password stays",
+    "Tahir, earlier ruling: a company email on every login, last date to confirm 10 Dec 2026; a forgotten password is set again by the emailed link",
+    "docs/ACCESS-MODEL.md, rulings E7 to E10 (the platform's record)",
+    "server.js auth, app.post('/api/login'), app.post('/api/users'), app.put('/api/users/:username'), app.post('/api/me/password'); platform-password.js; platform-pwstate.js",
+    "o2s.html STOP_CODES, authStopFrom, stopSession, stopNoteHTML, setSession, bootState, save, the sync poll, loadUsers, renderLogin, doLogin, PW_RULE_TEXT, pwRuleLocal, openMyPassword, saveMyPassword, guideMyJob, guideRules"
+   ],
+   "blocks": [
+    {
+     "p": "The platform owns passwords and sign-in. O2S only tells the person the rule, shows the server's sentence, and points to the VAN Systems front page. Nothing in O2S data changes."
+    },
+    {
+     "table": {
+      "head": [
+       "Place",
+       "What changes"
+      ],
+      "rows": [
+       [
+        "Change my password (your name, top right)",
+        "The sheet states the rule. O2S checks 8 or more characters and at least 2 of letters, numbers, special characters before it sends; the server also refuses commonly guessed passwords, the person's own name and leaked passwords, in its own sentence. The note about a forgotten password now points to the front page (Forgot password?) or the System Administrator."
+       ],
+       [
+        "O2S sign-in page",
+        "When sign-in is refused with code PASSWORD_CHANGE_NEEDED, the page shows the server's sentence and a link to the front page. The line under the form says where a forgotten password is set again. The same holds when sign-in succeeds and the first read of the data is refused with one of the 2 codes. Any other refusal shows the server's sentence as text."
+       ],
+       [
+        "An open O2S tab",
+        "When the server refuses a call with 401 and code PASSWORD_CHANGE_NEEDED or EMAIL_NOT_CONFIRMED, O2S goes to its sign-in page and shows the server's sentence with the link to the front page. The sign-in kept in the browser is left for the front page to use. A sheet left open is put away, with what was typed in it, so it never sits over the sign-in page. Any other 401 signs out as before."
+       ],
+       [
+        "POST /api/users and PUT /api/users/:username",
+        "A password sent to either address must meet the rule (400 with the rule's sentence), and the login is marked as set by an administrator. O2S's own screens send no password to them."
+       ],
+       [
+        "Guide",
+        "My job: the password note and a New on 5 Dec note for every role. The rules: Your password and signing in (R-061)."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "From 10 Dec 2026, 00:00 Pakistan time, a login that has not chosen a new password is stopped once: the open tab goes to the sign-in page with the reason. The person opens the front page, signs in, chooses a new password, and O2S opens as usual. A person who chose a new password earlier is not stopped, but only a choice made after the platform's table for it is in the database counts: from then the front page asks each person to choose."
+    },
+    {
+     "p": "Unsaved work: a save refused this way is not saved. The save notice says so and points to the sign-in page; the step is done again after signing in. A sheet or a full-screen document left open is put away."
+    },
+    {
+     "note": "The date and the switch are platform settings (PW_CHANGE_FROM, PW_CHANGE). The rule is not applied until the platform's table for it is in the production database; until then sign-in works as before."
+    },
+    {
+     "note": "Independent review, 5 Dec 2026, fixed in the same build: a stop on the first read after sign-in now shows the reason and keeps the browser's sign-in; the save notice agrees with the sign-in page; a full-screen document is put away too; a rename through PUT /api/users/:username tells the platform at once; the Guide no longer promises that a password changed before the front page asks will count."
+    }
+   ]
   }
  ]
 }

@@ -16,6 +16,7 @@ which app, the standing rules, and where things stand today (§3.0).
 | `launcher.html` | The front door at `/`: sign-in (with Forgot password), a part of the ring per app, **Your page** (each person's roles, details, company email and password), and **People and access** (every person, their details, their role in each app, who holds what). |
 | `platform-email.js` | Company email on every login and password reset by email (5 Dec 2026). Rules and settings: `docs/ACCESS-MODEL.md`. |
 | `platform-password.js` | The one password rule (5 Dec 2026): 8 or more characters, 2 of 3 kinds, commonly guessed and leaked passwords refused. Asked wherever the platform sets a password. |
+| `platform-pwstate.js` | Everyone chooses a new password once, from 10 Dec 2026; a password set by a System Administrator only lets the person in (5 Dec 2026, migration P004). |
 | `apps/o2s/` | **O2S — Order to Ship.** `o2s.html` is the whole app. Live and in daily use. Tests in `apps/o2s/tests/`; manuals, specs and parked work in `apps/o2s/docs/`. |
 | `apps/c2m/` | **C2M — Cost to Margin.** `c2m.html`, `c2m-routes.js` (every `/c2m` and `/api/c2m/*` route), engine, lib, O2S copy, price-list PDFs, `migrations/`, `docs/`. Live in stages since 17 Oct 2026. |
 | `apps/nigehbaan/` | **Nigehbaan** (compliance and risk): plan and demo; not built yet. |

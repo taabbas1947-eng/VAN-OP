@@ -49,7 +49,7 @@ function lastLink(to, kind, from) {
 }
 async function boot(extra) {
   if (srv) { srv.kill(); await sleep(700); }
-  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'email-test', MAIL_TRANSPORT: '', PUBLIC_URL: 'http://launcher.test', EMAIL_GATE: '', EMAIL_LAST_DATE: '2099-12-31', MAIL_DEV_LOG: '1', PW_BREACH_CHECK: 'off' }, extra || {}), stdio: ['ignore', 'pipe', 'pipe'] });
+  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'email-test', MAIL_TRANSPORT: '', PUBLIC_URL: 'http://launcher.test', EMAIL_GATE: '', EMAIL_LAST_DATE: '2099-12-31', MAIL_DEV_LOG: '1', PW_BREACH_CHECK: 'off', PW_CHANGE: 'off' }, extra || {}), stdio: ['ignore', 'pipe', 'pipe'] });
   srv.stdout.on('data', d => out += d); srv.stderr.on('data', d => out += d);
   for (let i = 0; i < 80; i++) { await sleep(250); try { if ((await fetch(BASE + '/api/health')).ok) return; } catch (e) {} }
   throw new Error('server did not start:\n' + out.slice(-800));

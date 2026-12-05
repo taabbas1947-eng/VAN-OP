@@ -98,15 +98,19 @@ const who = { username: 'jawad.naseer', name: 'Jawad Naseer' };
     assert.ok(/pwRule\.check\(password, \{ username, name \}\)/.test(route(server, "app.post('/api/platform/users'")), 'a new login');
     assert.ok(/pwRule\.check\(pw, \{ username, name: acc\.name \}\)/.test(route(server, "app.post('/api/platform/people/:username/password'")), 'a System Administrator setting one');
     assert.ok(/pwRule\.check\(pw, \{ username: t\.username/.test(email), 'the reset by emailed link');
+    assert.ok(read('platform-pwstate.js').includes('pwRule.check(nw, { username: u, name: usr.name })'), 'the forced change at sign-in');
+    // 5 Dec 2026 (O2S build 2026-12-05a): O2S's 2 older people addresses ask the rule too, and mark the login as set by an administrator.
+    assert.ok(route(server, "app.post('/api/users'").includes('pwRule.check(String(b.password), { username, name: b.name })') && route(server, "app.post('/api/users'").includes('pwState.setByAdmin(username)'), "O2S's add a person");
+    assert.ok(route(server, "app.put('/api/users/:username'").includes('pwRule.check(String(b.password), { username: newU, name: b.name || ex.name })') && route(server, "app.put('/api/users/:username'").includes('pwState.setByAdmin(newU)'), "O2S's change a person");
     for (const [name, src] of [['server.js', server], ['platform-email.js', email], ['launcher.html', launcher]]) {
       assert.ok(!/length\s*<\s*6\b/.test(src), name + ' still tests for 6 characters');
       assert.ok(!/(at least 6|6 or more) characters|6 or more"/.test(src), name + ' still says 6 characters');
     }
   });
-  await test('the launcher tells the person the rule before they type, in all 4 password forms', async () => {
+  await test('the launcher tells the person the rule before they type, in all 5 password forms', async () => {
     const launcher = read('launcher.html');
     assert.ok(launcher.includes("var PW_HINT = '8 or more characters, with at least 2 of these 3: letters, numbers, special characters."));
-    assert.strictEqual((launcher.match(/pwWeak\(/g) || []).length, 5, '1 definition and 4 forms: Your page, the reset link, a new login, a new password for someone');
+    assert.strictEqual((launcher.match(/pwWeak\(/g) || []).length, 6, '1 definition and 5 forms: Your page, the reset link, the forced change on the sign-in card, a new login, a new password for someone');
     assert.ok(/esc\(PW_HINT\)/.test(launcher) && /class="lgtext pwrule"/.test(launcher));
     assert.strictEqual(P.RULE_TEXT.slice(0, 60), launcher.match(/var PW_HINT = '([^']+)'/)[1].slice(0, 60), 'the launcher and the server say the same rule');
   });

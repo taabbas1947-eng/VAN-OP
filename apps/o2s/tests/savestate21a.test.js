@@ -32,7 +32,8 @@ function box(script, opt) {
     el,
     setTimeout: (f, ms) => { const id = timers.length + 1; timers.push({ id, at: now + ms, f, done: false }); return id; },
     clearTimeout: (id) => { const t = timers.find(x => x.id === id); if (t) t.done = true; },
-    toast: (m) => s.toasts.push(m), $: () => null, authed: () => true, render: () => {}, renderApp: () => {}, setSession: () => { s._token = ''; },
+    toast: (m) => s.toasts.push(m), $: () => null, authed: () => true, render: () => {}, renderApp: () => {}, setSession: () => { s._token = ''; s.signedOut = true; },
+    authStopFrom: async () => !!opt.stop, stopSession: () => { s._token = ''; s.stopped = true; },   /* 2026-12-05a: the platform stopped the login for a reason it names */
     authHdr: () => ({}), dataOnly: (x) => ({ orders: x.orders || [], shipments: x.shipments || [] }), ensureState: (x) => x, merge3: (b, l, srv) => l,
     _srvCopy: (d) => d, mergeDupNumbers: () => [], logAction: () => {}, pushAfterSave: () => {}, tdAfterSave: null, tdLastTaken: null,
     _token: 'T', _buildStale: !!opt.stale, _rev: 10, _baseSnapshot: null, _saveTimer: null, _savePending: false, _saveRetries: 0, _dupSaid: {},
@@ -158,6 +159,14 @@ function box(script, opt) {
     const s = box([{ status: 401 }]);
     s.save(); await s.advance(500);
     ok('9. signed out: the chip says it was not saved', /bad/.test(s.chip().cls) && /signed out/.test(s.chip().text), s.chip().text);
+    ok('9. signed out: an ordinary refusal signs out as before', s.signedOut === true && !s.stopped);
+  }
+  /* 2026-12-05a (D-399): the platform stopped the login (a new password is due, or the email is not confirmed) */
+  {
+    const s = box([{ status: 401 }], { stop: true });
+    s.save(); await s.advance(500);
+    ok('9b. stopped by the platform: the chip still says it was not saved', /bad/.test(s.chip().cls) && /signed out/.test(s.chip().text) && /what the sign-in page says/.test(s.chip().text), s.chip().text);
+    ok('9b. stopped by the platform: this page\'s session ends, the browser\'s sign-in is not cleared', s.stopped === true && !s.signedOut);
   }
 
   /* ---------- 10. Try now sends at once ---------- */

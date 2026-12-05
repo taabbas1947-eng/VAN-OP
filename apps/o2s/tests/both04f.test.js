@@ -102,6 +102,6 @@ ok('a short 2-base card asks for its main base and names the other', /Make <b>'\
 ok('Correct a record offers the batches of both bases', /lineBases\(l\)/.test(grab('dfBatchSelect')) && /dfBatchSelect\(_pfl&&_pfl\.base,_pfl\)/.test(html));
 ok('the stuck decision counts both bases', /rd=plLineReady\(l\)/.test(grab('renderStuckDecision')));
 ok('Guide: How much base is ready, 2 bases (12-04f)', /var _n04f=\{/.test(grab('guideMyJob')) && /can use only 1 base take their share of the ready base first/.test(grab('guideRules')));
-ok('changelog and build', /ver:'2026-12-04f'/.test(html) && /var BUILD_ID='2026-12-04f'/.test(html));
+ok('changelog and build', /ver:'2026-12-04f'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-04f');   /* 5 Dec: 04f or any later build */
 console.log('\nBoth bases counted (2026-12-04f, D-398): ' + pass + ' passed, ' + fail + ' failed'); fails.forEach(f => console.log('  FAIL  ' + f));
 process.exitCode = fail ? 1 : 0;

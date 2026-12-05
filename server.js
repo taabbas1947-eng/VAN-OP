@@ -244,6 +244,7 @@ async function migrateAuth() {
    before. A token already issued to a switched-off person stops working at once. */
 const switchedOff = new Set();
 let emailSvc = null;   // company email and password reset by email (platform-email.js), set where it is mounted below
+let pwState = null;    // everyone chooses a new password once; an administrator-set one is only a way in (platform-pwstate.js)
 const SWITCHED_OFF_MSG = 'This account has been switched off. Ask your System Administrator.';
 function auth(req, res, next) {
   const p = readToken((req.headers.authorization || '').replace(/^Bearer /, ''));
@@ -252,6 +253,9 @@ function auth(req, res, next) {
   // PLATFORM 5 Dec 2026: only when EMAIL_GATE=enforce, after the last date, a login with no confirmed company email is
   // refused by the apps (platform-email.js). The person's own page and People and access stay open. Off by default.
   if (emailSvc && emailSvc.blocks(p.u, req.originalUrl || req.url)) return res.status(401).json({ error: emailSvc.BLOCK_MSG, code: 'EMAIL_NOT_CONFIRMED' });
+  // PLATFORM 5 Dec 2026 (Tahir: everyone chooses a new password once, and is signed out once on that day): a login that
+  // must choose is not answered by the apps until it has (platform-pwstate.js). Needs migration P004; off without it.
+  if (pwState && pwState.blocks(p.u, req.originalUrl || req.url)) return res.status(401).json({ error: pwState.BLOCK_MSG, code: 'PASSWORD_CHANGE_NEEDED' });
   req.user = p;
   reqCtx.run({ actor: p.u, path: req.originalUrl || req.url || '' }, next);
 }
@@ -302,6 +306,9 @@ app.post('/api/login', async (req, res) => {
     // PLATFORM 27 Sept: only a login switched off on People and access is refused here.
     if (switchedOff.has(u)) return res.status(403).json({ error: SWITCHED_OFF_MSG });
     loginFails.delete(u);
+    // PLATFORM 5 Dec 2026: the password is right, but this login must choose a new one first. No token is given; the
+    // launcher's sign-in card then asks for the new password (POST /api/password/renew). O2S's sign-in shows the sentence.
+    if (pwState && await pwState.needs(u)) return res.status(403).json({ error: pwState.LOGIN_MSG, code: 'PASSWORD_CHANGE_NEEDED' });
     res.json({ token: makeToken(usr), user: { name: usr.name, username: usr.username, role: usr.role } });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
@@ -323,6 +330,7 @@ app.post('/api/me/password', auth, async (req, res) => {
     // The leaked-passwords list is asked only once the current password has proved who is asking.
     if ((await pwRule.breached(nw)) === true) return res.status(400).json({ error: pwRule.MSG.breach });
     await store.putUser({ username: usr.username, name: usr.name, role: usr.role, pass_hash: hashPw(nw) });
+    if (pwState) await pwState.chose(u);   // the person chose their own password under the rule
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
@@ -330,7 +338,12 @@ app.post('/api/me/password', auth, async (req, res) => {
 /* PLATFORM, 5 Dec 2026 (Tahir): a company email on every login, confirmed by the person, and password reset by email.
    All of it lives in platform-email.js (tables from migration P003). A broken file is logged and skipped, so it can
    never stop sign-in, the launcher, O2S or C2M. */
-try { emailSvc = require('./platform-email')(app, { pdq, auth, admin, store, hashPw, verifyPw, logAccess, loginFails, switchedOff, port: PORT }); }
+/* PLATFORM, 5 Dec 2026 (Tahir): everyone chooses a new password once, from 10 Dec 2026, and a password set by a System
+   Administrator must be replaced by the person's own. All of it lives in platform-pwstate.js (table from migration P004).
+   A broken file is logged and skipped, so it can never stop sign-in or the apps. */
+try { pwState = require('./platform-pwstate')(app, { pdq, store, hashPw, verifyPw, logAccess, loginFails, switchedOff, pwRule, makeToken, loginBlockedFor, noteLoginFail }); }
+catch (e) { pwState = null; console.error('Password state not mounted:', e && e.message); }
+try { emailSvc = require('./platform-email')(app, { pdq, auth, admin, store, hashPw, verifyPw, logAccess, loginFails, switchedOff, port: PORT, pwChosen: u => (pwState ? pwState.chose(u) : null) }); }
 catch (e) { emailSvc = null; console.error('Platform email not mounted:', e && e.message); }
 
 /* ---------- PLATFORM, 25 Sept 2026: ONE WRITER FOR ROLES (Tahir's ruling R1) ----------
@@ -536,7 +549,10 @@ app.get('/api/me', auth, async (req, res) => {
     try { const c = modules.find(m => m.module === 'c2m'); if (c && C2M_INSTALLED) { const [l] = await pdq('SELECT label FROM c2m_role WHERE BINARY role_key = ? LIMIT 1', [c.role]); c.roleName = l[0] ? l[0].label : ((C2M_ROLES[c.role] || {}).label || c.role); } } catch (e) {}
     let account = null;
     try { if (emailSvc) account = await emailSvc.status(req.user.u); } catch (e) { console.error('/api/me account:', e && e.message); }
-    res.json({ username: req.user.u, name: req.user.n, title, o2sRole: o2s ? o2s.role : null, platformAdmin: isCOO, modules, adminModules, account });
+    // PLATFORM 5 Dec 2026: has this login chosen its own password under the rule yet (additive; null when not switched on).
+    let passwordState = null;
+    try { if (pwState) { const ps = await pwState.state(req.user.u); if (ps.on) passwordState = { from: ps.from, started: ps.started, needed: ps.needed, forced: ps.forced, why: ps.why }; } } catch (e) { console.error('/api/me passwordState:', e && e.message); }
+    res.json({ username: req.user.u, name: req.user.n, title, o2sRole: o2s ? o2s.role : null, platformAdmin: isCOO, modules, adminModules, account, passwordState });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
 
@@ -607,8 +623,14 @@ app.get('/api/platform/users', auth, accessAdmin, async (req, res) => {
     // PLATFORM 5 Dec 2026: each login's company email and whether the person has confirmed it (System Administrator only).
     let mail = null; try { if (emailSvc && seeContacts) mail = await emailSvc.byUsername(); } catch (e) { console.error('users email:', e && e.message); }
     let mailInfo = null; try { if (emailSvc) { const st = await emailSvc.status(req.user.u); mailInfo = { tables: st.tables, mail: st.mail, lastDate: st.lastDate, gate: st.gate, domains: st.domains }; } } catch (e) {}
+    // PLATFORM 5 Dec 2026: which logins still have to choose their own password ('rule' = not yet chosen under the
+    // password rule, 'admin' = set by an administrator). System Administrator only; absent until migration P004.
+    let due = null; try { if (pwState && seeContacts) due = await pwState.dueMap(); } catch (e) { console.error('users password state:', e && e.message); }
+    let pwInfo = null; try { if (pwState && due) { const ps = await pwState.state(req.user.u); pwInfo = { from: ps.from, started: ps.started }; } } catch (e) {}
     res.json({
+      passwordChange: pwInfo,
       users: users.map(u => Object.assign({ username: u.username, name: u.name, modules: byUser[u.username] || {} },
+        due ? { passwordDue: due[u.username] || null } : {},
         { active: t.active ? Number(u.active) !== 0 : true },
         t.people ? { personId: u.person_id || null, title: u.title || null, department: u.department || null, company: u.company || null } : {},
         (t.people && seeContacts) ? { whatsapp: u.whatsapp || null, email: u.email || null } : {},
@@ -670,6 +692,7 @@ app.post('/api/platform/users', auth, admin, async (req, res) => {
     if (weak) return res.status(400).json({ error: weak });
     // role and pd_role stay NULL — the account exists but has no module access until granted in Manage access.
     await pdq('INSERT INTO auth_users (username, name, pass_hash, active) VALUES (?,?,?,1)', [username, name, hashPw(password)]);
+    if (pwState) await pwState.setByAdmin(username);   // a first password is only a way in: the person chooses their own
     // PLATFORM 27 Sept: the person behind the login, and the log entry.
     try { await ensurePeople(); } catch (e) { console.error('ensurePeople:', e.message); }
     await logAccess({ action: 'account.create', subject: username, after: { name } });
@@ -736,6 +759,7 @@ app.post('/api/platform/people/:username/password', auth, admin, async (req, res
     const weak = await pwRule.check(pw, { username, name: acc.name });
     if (weak) return res.status(400).json({ error: weak });
     await pdq('UPDATE auth_users SET pass_hash=? WHERE username=?', [hashPw(pw), username]);
+    if (pwState) await pwState.setByAdmin(username);   // the person must choose their own at their next sign-in
     loginFails.delete(username);
     await logAccess({ action: 'account.password_reset', subject: username });   // never the password itself
     res.json({ ok: true });
@@ -825,7 +849,11 @@ app.post('/api/users', auth, admin, async (req, res) => {
     if (!b.name || !username || !b.password) return res.status(400).json({ error: 'name, username, password required' });
     if (await store.getUser(username)) return res.status(409).json({ error: 'username exists' });
     const role = b.role || 'KAM';
+    // O2S 5 Dec 2026 (S-27): the platform's one password rule, and a password set for someone is only a way in.
+    const weak = await pwRule.check(String(b.password), { username, name: b.name });
+    if (weak) return res.status(400).json({ error: weak });
     await store.putUser({ username, name: b.name, role, pass_hash: hashPw(b.password) });
+    if (pwState) await pwState.setByAdmin(username);
     await setModuleRole(username, 'o2s', role);   // PLATFORM 25 Sept: the one writer (R1)
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: String(e) }); }
@@ -836,8 +864,12 @@ app.put('/api/users/:username', auth, admin, async (req, res) => {
     const b = req.body || {}; const newU = String(b.username || oldU).trim().toLowerCase();
     if (newU !== oldU && await store.getUser(newU)) return res.status(409).json({ error: 'username exists' });
     if (ex.role === 'COO' && (b.role && b.role !== 'COO')) { const all = await store.listUsers(); if (all.filter(x => x.role === 'COO').length <= 1) return res.status(400).json({ error: 'need at least one COO' }); }
+    // O2S 5 Dec 2026 (S-27): a password set here meets the platform's one password rule, and is only a way in.
+    if (b.password) { const weak = await pwRule.check(String(b.password), { username: newU, name: b.name || ex.name }); if (weak) return res.status(400).json({ error: weak }); }
     const rec = { username: newU, name: b.name || ex.name, role: b.role || ex.role, pass_hash: b.password ? hashPw(b.password) : ex.pass_hash };
     if (newU !== oldU) await store.renameUser(oldU, rec); else await store.putUser(rec);
+    if (b.password && pwState) await pwState.setByAdmin(newU);
+    if (newU !== oldU && pwState && pwState.reload) await pwState.reload();   // a renamed login is known by its new name at once
     // PLATFORM 25 Sept (R1): a rename carries the person's platform rows with them; a role
     // change goes through the one writer. Rows an old username left behind are removed
     // first, so the primary key (username, module) cannot collide.

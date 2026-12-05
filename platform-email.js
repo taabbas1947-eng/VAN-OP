@@ -34,7 +34,7 @@ const crypto = require('crypto');
 const pwRule = require('./platform-password');
 
 module.exports = function mountPlatformEmail(app, deps) {
-  const { pdq, auth, admin, store, hashPw, verifyPw, logAccess, loginFails, switchedOff, port } = deps;
+  const { pdq, auth, admin, store, hashPw, verifyPw, logAccess, loginFails, switchedOff, port, pwChosen } = deps;
   const env = process.env;
   const DOMAINS = String(env.EMAIL_DOMAINS || 'van.com.pk,vgreen.com.pk').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
   const LAST_DATE = /^\d{4}-\d{2}-\d{2}$/.test(String(env.EMAIL_LAST_DATE || '')) ? env.EMAIL_LAST_DATE : '2026-12-10';
@@ -288,6 +288,7 @@ module.exports = function mountPlatformEmail(app, deps) {
     await pdq('UPDATE auth_users SET pass_hash = ? WHERE id = ?', [hashPw(pw), t.account_id]);
     await pdq("UPDATE platform_email_token SET used_at = NOW() WHERE account_id = ? AND purpose = 'reset' AND used_at IS NULL", [t.account_id]);
     if (loginFails) loginFails.delete(String(t.username).toLowerCase());
+    if (pwChosen) await pwChosen(t.username);   // the person chose their own password under the rule (platform-pwstate.js)
     await logAccess({ actor: t.username, action: 'account.password_reset_email', subject: t.username, via: 'email-link' });   // never the password itself
     res.json({ ok: true, username: t.username });
   }));

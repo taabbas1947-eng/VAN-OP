@@ -54,7 +54,7 @@ test('People and access keeps every control it had (the paper look changed colou
 test('the server mounts the email module safely and keeps /api/me additive', () => {
   assert.ok(/try \{ emailSvc = require\('\.\/platform-email'\)/.test(srv), 'mounted inside try');
   assert.ok(srv.includes("emailSvc && emailSvc.blocks("), 'the lock is asked of the module');
-  assert.ok(srv.includes('modules, adminModules, account }'), '/api/me still carries everything it did, plus account');
+  assert.ok(srv.includes('modules, adminModules, account, passwordState }'), '/api/me still carries everything it did, plus account and passwordState');
   assert.ok(/GATE = \[.*\]\.includes\(.*\) \? .* : 'launcher'/.test(mod), 'the server-side lock is off unless EMAIL_GATE=enforce');
 });
 

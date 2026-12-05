@@ -192,7 +192,9 @@ Tables: migration `P003_login_email_and_reset.sql`.
 | E5 | A person who forgot their password asks for a link ("Forgot password?" on the sign-in card). It goes to the confirmed mailbox and lets them set a new password. |
 | E6 | Every user has their own page on the platform ("Your page"): each system, the role they hold in it and what that role is for, then their details, company email and password. |
 | E7 | The password rule (Tahir, 5 Dec 2026): "Password length first: require at least 8 to 15+ characters (or a multi-word passphrase). Block commonly guessed passwords and credentials known from data breaches. Should be a combination of words or digits or special number, any 2 of them." Built as: 8 or more characters; at least 2 of letters, numbers, special characters; commonly guessed and leaked passwords refused. See "The password rule" below. |
-| E8 | A person can reset their own password on the platform, and a forgotten password is set again "through forget password link only" (Tahir, 5 Dec 2026). Built: the link (E5). Not confirmed: whether the System Administrator's "Set new password" on People and access is to be removed, and from which date. Until the sending mailbox is set on the live server it is the only way back in for a person who forgot. Question for Tahir. |
+| E8 | A person can reset their own password on the platform, and a forgotten password is set again through the "Forgot password?" link (Tahir, 5 Dec 2026). The System Administrator's "Set new password" on People and access stays: "lets keep it as backend should have a option to reset password for anything" (Tahir, 5 Dec 2026). |
+| E9 | Everyone chooses a new password once: "yes, force them to set a new password" (Tahir, 5 Dec 2026). From 10 Dec 2026, and everyone is signed out once on that day. See "Everyone chooses a new password once" below. |
+| E10 | A password a System Administrator sets, and the first password of a new login, only lets the person in: at their next sign-in they must choose their own (Tahir, 5 Dec 2026). |
 
 ### Data (migration P003)
 
@@ -321,6 +323,7 @@ Where it is asked (every place the platform sets a password):
 | A person sets a new password from the emailed link | `POST /api/password/reset` |
 | A System Administrator creates a login | `POST /api/platform/users` |
 | A System Administrator sets a new password for someone | `POST /api/platform/people/:username/password` |
+| A person made to choose a new password at sign-in | `POST /api/password/renew` |
 
 The launcher shows the rule beside each of the 4 password fields and checks
 rules 1 and 2 before sending. The server is the judge of all 4.
@@ -338,14 +341,87 @@ nothing else changes.
 
 The rule judges NEW passwords only. The server holds only a scrambled form
 of each existing password, so a password set before 5 Dec 2026 is not judged
-until it is next changed. Not confirmed: whether everyone should be made to
-choose a new password once. Question for Tahir.
+until it is next changed. Tahir ruled the same day that everyone chooses a
+new password once (E9): see "Everyone chooses a new password once".
 
-Not covered (an O2S piece, `MODULE: O2S`): the 2 older O2S routes
-`POST /api/users` and `PUT /api/users/:username` still accept any
-password. The O2S screen has not called them since access moved to the
-launcher. O2S's own "Change my password" box still says "at least 6
-characters"; the server now answers with the new rule.
+Covered the same day by the O2S piece (O2S build 2026-12-05a, D-399 in
+O2S's System Documentation): the 2 older O2S routes `POST /api/users`
+and `PUT /api/users/:username` now ask the rule and mark the login as
+set by an administrator; O2S's own "Change my password" box states the
+rule; and O2S's sign-in page shows the server's sentence, with a link to
+the front page, when a login is stopped (code `PASSWORD_CHANGE_NEEDED` or
+`EMAIL_NOT_CONFIRMED`).
+
+### Everyone chooses a new password once (E9, E10)
+
+Owner: Tahir (COO). Code: `platform-pwstate.js` (mounted by 1 guarded line
+in `server.js`), `launcher.html`. Table: migration `P004_password_state.sql`.
+Date: 5 Dec 2026.
+
+Why: a password set before the password rule (E7) cannot be judged, because
+the server holds only its scrambled form. So each login chooses a new one
+that the rule sees.
+
+| Table | Field | Holds |
+|---|---|---|
+| `platform_password_state` | `account_id` (key) | The login, `auth_users.id`. At most 1 row per login. No row = has not chosen yet. |
+| | `chosen_at` | When the person last chose their own password under the rule: on Your page, on the sign-in card, or through the emailed link. |
+| | `set_by_admin_at` | When a System Administrator last set this login's password, or created the login. Not empty = the person must choose their own now. |
+
+Rule: a login must choose a new password when (a) a System Administrator
+set its password and the person has not chosen since, at any date; or (b)
+it has never chosen and the day has come (`PW_CHANGE_FROM`, default
+10 Dec 2026, from 00:00 Pakistan time).
+
+Process:
+
+1. Before the day, the launcher shows each person who has not chosen a note
+   beside the greeting: "Choose a new password before 10 Dec 2026", with a
+   button to the password box on Your page. A person who changes their
+   password there has chosen and is not stopped on the day.
+2. On the day, every login that has not chosen is signed out once: the
+   apps stop answering its earlier sign-in (HTTP 401, code
+   `PASSWORD_CHANGE_NEEDED`), so O2S and C2M return to their sign-in.
+3. At sign-in (`POST /api/login`) the password is checked as always. If it
+   is right and the login must choose, the answer is HTTP 403, code
+   `PASSWORD_CHANGE_NEEDED`, with the sentence "You must choose a new
+   password before you can sign in. Open the VAN Systems front page, sign in
+   there and choose it. …" and no sign-in is given. O2S's own sign-in page
+   shows that sentence as it is.
+4. On the launcher's sign-in card the person then sees "Choose a new
+   password": the new password twice. `POST /api/password/renew` (username,
+   the password just typed, the new one). The new password must pass the
+   password rule and differ from the old one. On success the person is
+   signed in at once and the apps open.
+5. `chosen_at` is written. The login is not asked again.
+
+Settings (environment):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `PW_CHANGE_FROM` | `2026-12-10` | The day, Pakistan time, from 00:00. A time may follow: `2026-12-10T06:00`. |
+| `PW_CHANGE` | on | `off`: nobody is made to choose. The table is still kept up to date. |
+
+Nothing is forced when the table is not there (P004 not run), when
+`PW_CHANGE=off`, or when the state cannot be read. A fault here cannot stop
+sign-in or the apps.
+
+Routes:
+
+| Route | Who | Does |
+|---|---|---|
+| `POST /api/password/renew` | a login that must choose | Checks the password just typed (wrong tries are counted with sign-in's own count: 10 in 15 minutes), sets the new one, signs the person in. Answers 409 for a login that does not need it. |
+| `GET /api/me` | signed in | Gains `passwordState` (`from`, `started`, `needed`, `forced`, `why`); empty until P004 is run. Stays open for a login that must choose, so the launcher can say why. |
+| `GET /api/platform/users` | System Administrator | Each row gains `passwordDue` (`rule`, `admin` or empty); the answer gains `passwordChange` (the day, and whether it has come). |
+
+People and access shows a chip "New password due" with a count, and on each
+person whether they still have to choose. Logged action:
+`account.password_renew` (never the password).
+
+Known limits. The System Administrators are made to choose like everyone
+else. A person who forgets the new password uses "Forgot password?" (once
+their company email is confirmed) or asks a System Administrator, whose
+password then only lets them in (E10).
 
 ### Your page (launcher)
 
@@ -382,8 +458,10 @@ mailbox rule (E3) gives each login 1 owner.
 
 `tests/email-reset.test.js` (21 checks; throwaway database only, with P001
 and P003 applied), `tests/launcher-mypage.test.js` (11 checks; reads the
-files, no database) and `tests/password-rule.test.js` (14 checks; no
-database, no network: the leaked list is played by a stand-in).
+files, no database), `tests/password-rule.test.js` (14 checks; no
+database, no network: the leaked list is played by a stand-in) and
+`tests/password-force.test.js` (14 checks; throwaway database only, with
+P001, P003 and P004 applied).
 
 ### Review of 5 Dec 2026 (same day, before any push)
 

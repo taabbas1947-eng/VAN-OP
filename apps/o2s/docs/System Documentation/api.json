@@ -203,7 +203,8 @@
    "status": "confirmed",
    "src": [
     "server.js app.post('/api/login')",
-    "o2s.html doLogin"
+    "o2s.html doLogin",
+    "o2s.html STOP_CODES, authStopFrom, stopSession, stopNoteHTML (2026-12-05a)"
    ],
    "blocks": [
     {
@@ -227,7 +228,7 @@
        ],
        [
         "Errors",
-        "401 'Incorrect username or password'; 429 'Too many failed sign-ins for this account. Try again in about N minutes, or ask your System Administrator to reset the password.'; 403 switched-off message; 500."
+        "401 'Incorrect username or password'; 429 'Too many failed sign-ins for this account. Try again in about N minutes, or ask your System Administrator to reset the password.'; 403 switched-off message; 403 with code PASSWORD_CHANGE_NEEDED and the server's sentence when the login must choose a new password first (from 10 Dec 2026, or after a System Administrator set its password); 500."
        ],
        [
         "What O2S does next",
@@ -238,6 +239,9 @@
     },
     {
      "p": "Example, made from the code (not a real call): POST /api/login body {\"username\":\"<login>\",\"password\":\"...\"} reply 200 {\"token\":\"<payload>.<signature>\",\"user\":{\"name\":\"<full name>\",\"username\":\"<login>\",\"role\":\"Supply Chain\"}}"
+    },
+    {
+     "note": "5 Dec 2026 (2026-12-05a, D-399): on the 403 with code PASSWORD_CHANGE_NEEDED O2S's sign-in page shows the server's sentence and a link to the VAN Systems front page, where the new password is chosen (the front page calls POST /api/password/renew; O2S never does). No token is given until then."
     }
    ]
   },
@@ -469,12 +473,12 @@
        [
         "Errors",
         "401; 500",
-        "400 'name, username, password required'; 409 'username exists'; 401; 403; 500"
+        "400 'name, username, password required'; 400 with the password rule's sentence when the password does not meet it; 409 'username exists'; 401; 403; 500"
        ],
        [
         "O2S use",
         "People list; the one-time move of Ismaeel's login to the role Finance",
-        "Back Office, People, Add person"
+        "None since the move to People and access: O2S's People screens no longer add a login or send a password (accessMoved)."
        ]
       ]
      }
@@ -484,6 +488,9 @@
     },
     {
      "note": "No password length is checked on this address (the own-password address asks for at least 6). Any signed-in login can read the list of logins and roles."
+    },
+    {
+     "note": "5 Dec 2026 (2026-12-05a, D-399): a password sent to POST /api/users must meet the platform's password rule, and the login is marked as set by an administrator, so the person chooses their own at the next sign-in."
     }
    ]
   },
@@ -521,7 +528,7 @@
        ],
        [
         "Errors",
-        "404 'not found'; 409 'username exists'; 400 'need at least one COO' (the last COO cannot be moved off COO); 401; 403; 500."
+        "404 'not found'; 409 'username exists'; 400 with the password rule's sentence when a password is sent and does not meet it; 400 'need at least one COO' (the last COO cannot be moved off COO); 401; 403; 500."
        ],
        [
         "O2S use",
@@ -535,6 +542,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): sign-out rule taken from ppSave (if mode is role, or the login changed)."
+    },
+    {
+     "note": "5 Dec 2026 (2026-12-05a, D-399): a password sent here must meet the platform's password rule, and the login is then marked as set by an administrator: the person chooses their own at the next sign-in. O2S's own screens no longer send a password to this address (accessMoved); passwords are set on the VAN Systems front page, People and access."
     }
    ]
   },
@@ -615,17 +625,20 @@
        ],
        [
         "Errors",
-        "400 'The new password must be at least 6 characters.'; 400 'The new password is the same as the current one.'; 401 'The current password is not right.'; 401 no token; 500."
+        "400 with the password rule's sentence (fewer than 8 characters; fewer than 2 of letters, numbers, special characters; a commonly guessed password; built from the person's own name; found in a list of leaked passwords); 400 'The new password is the same as the current one.'; 401 'The current password is not right.'; 401 no token; 500."
        ],
        [
         "O2S use",
-        "Tap your name, Change my password. O2S also checks 6 characters and that the 2 new boxes match before it sends."
+        "Tap your name, Change my password. The sheet states the rule. O2S checks 8 characters, 2 of the 3 kinds (pwRuleLocal) and that the 2 new boxes match before it sends; the server is the judge and its sentence is shown."
        ]
       ]
      }
     },
     {
      "p": "Example, made from the code (not a real call): POST /api/me/password body {\"current\":\"...\",\"password\":\"...\"} reply 200 {\"ok\":true}"
+    },
+    {
+     "note": "5 Dec 2026 (2026-12-05a, D-399): the 6-character rule is replaced by the platform's password rule. A password changed here counts as chosen by the person once the platform's table for it is in the database; from then that login is not stopped on 10 Dec 2026."
     }
    ]
   },

@@ -22,7 +22,10 @@ identity, one sign-in, and one access model.
 | Compliance & Risk | **CRMS** | Planned | Regulatory compliance, risk registers, controls |
 
 Everyone lands on the **launcher** (`/`), which shows every subsystem as a tile
-and unlocks the ones the signed-in person is allowed to enter.
+and unlocks the ones the signed-in person is allowed to enter. Since 5 Dec 2026
+the tiles are drawn as parts of a ring ("The wheel", in the look of van.com.pk);
+the tiles stay in the page as the source of each link and lock
+(`OP-HANDOFF-PLATFORM.md`, entry of 5 Dec 2026).
 
 ---
 

@@ -26,8 +26,9 @@ and unlocks the ones the signed-in person is allowed to enter. Since 5 Dec 2026
 the tiles are drawn as parts of a ring ("The wheel", in the look of van.com.pk);
 the tiles stay in the page as the source of each link and lock
 (`OP-HANDOFF-PLATFORM.md`, entry of 5 Dec 2026). Under the ring is **Your page**
-(5 Dec 2026): each person's role in each system, their details, their company
-email and their password. The sign-in card has **Forgot password?**; see
+(5 Dec 2026): a self-service page with the person's details and roles, a card
+for their company email and a card for their password, each saying where it
+stands. The sign-in card has **Forgot password?**; see
 `docs/ACCESS-MODEL.md`, section "Company email on every login".
 
 ---

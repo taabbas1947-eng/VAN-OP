@@ -159,10 +159,11 @@ module.exports = function mountPlatformEmail(app, deps) {
   /* ---- what the launcher shows a person about their own email (part of /api/me) ---- */
   async function status(username) {
     const tables = await tablesReady(), mail = mailReady();
-    const out = { tables, mail, ready: tables && mail, domains: DOMAINS, lastDate: LAST_DATE, gate: GATE, past: pastLastDate(), email: null, confirmedAt: null, pendingEmail: null, locked: false };
+    const out = { tables, mail, ready: tables && mail, domains: DOMAINS, lastDate: LAST_DATE, gate: GATE, past: pastLastDate(), email: null, confirmedAt: null, confirmedDay: null, pendingEmail: null, locked: false };
     if (!tables) return out;
-    const [r] = await pdq('SELECT e.email, e.confirmed_at, e.pending_email FROM platform_login_email e JOIN auth_users a ON a.id = e.account_id WHERE a.username = ?', [String(username || '').toLowerCase()]);
-    if (r[0]) { out.email = r[0].email || null; out.confirmedAt = r[0].confirmed_at || null; out.pendingEmail = r[0].pending_email || null; }
+    // confirmedDay: the day in Pakistan time (YYYY-MM-DD), for Your page; confirmedAt stays as it was.
+    const [r] = await pdq("SELECT e.email, e.confirmed_at, DATE_FORMAT(COALESCE(CONVERT_TZ(e.confirmed_at, @@session.time_zone, '+05:00'), e.confirmed_at), '%Y-%m-%d') AS confirmed_day, e.pending_email FROM platform_login_email e JOIN auth_users a ON a.id = e.account_id WHERE a.username = ?", [String(username || '').toLowerCase()]);
+    if (r[0]) { out.email = r[0].email || null; out.confirmedAt = r[0].confirmed_at || null; out.confirmedDay = (r[0].email && r[0].confirmed_day) || null; out.pendingEmail = r[0].pending_email || null; }
     out.locked = GATE !== 'off' && out.ready && pastLastDate() && !out.email;
     return out;
   }

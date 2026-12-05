@@ -275,31 +275,31 @@
     #appView .my-eyebrow{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#2f5d3f;margin:0 0 10px}
     #appView .my h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
     #appView .my-sub{font-size:16px;line-height:1.55;color:#4b5148;margin:0 0 28px;max-width:40em}
-    #appView .my-rows{border-top:1px solid #d9d2c3}
-    #appView .my-row{border-bottom:1px solid #d9d2c3;scroll-margin-top:84px}
-    #appView .my-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;width:100%;font:inherit;text-align:left;background:none;border:none;padding:18px 8px;cursor:pointer;color:var(--ink);transition:background .16s}
-    #appView .my-head:hover{background:#f0ebe0}
-    #appView .my-head:focus-visible{outline:2px solid #2f5d3f;outline-offset:-2px}
-    #appView .my-code{flex:none;min-width:104px;font-family:var(--serif);font-size:1.4rem;line-height:1.1}
-    #appView .my-name{flex:1;min-width:0;font-size:15px;color:#4b5148}
+    #appView .my-who{display:flex;align-items:flex-start;gap:14px 20px;flex-wrap:wrap;background:#fffdf9;border:1px solid #d9d2c3;border-radius:18px;padding:22px 24px}
+    #appView .my-av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 17px var(--sans);letter-spacing:.04em}
+    #appView .my-whotx{flex:1;min-width:15em}
+    #appView .my-nm{font-family:var(--serif);font-size:1.55rem;line-height:1.15;margin:0 0 4px;color:var(--ink)}
+    #appView .my-facts{font-size:14.5px;color:#4b5148;margin:0 0 12px}
+    #appView .my-facts b{font-weight:600;color:var(--ink)}
+    #appView .my-roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:14.5px;color:#4b5148}
+    #appView .my-role{font-size:13.5px;border:1px solid #cfc7b6;border-radius:999px;padding:4px 12px;color:#2c302a;background:#f7f4ee;white-space:nowrap}
+    #appView .my-role b{font-weight:600;color:var(--ink);margin-right:6px}
+    #appView .my-role.adm{background:#e0ebdb;border-color:#e0ebdb;color:#1f4a2e;font-weight:600}
+    #appView .my-whodo{display:flex;flex-wrap:wrap;gap:8px}
+    #appView .my-whodo .my-btn{margin:0}
+    #appView .my-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+    #appView .my-card{background:#fffdf9;border:1px solid #d9d2c3;border-radius:18px;padding:22px 24px;scroll-margin-top:84px}
+    #appView .my-cardhd{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px}
+    #appView .my-card h3{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#2f5d3f;margin:0}
+    #appView .my-main{font-family:var(--serif);font-size:1.3rem;line-height:1.2;margin:0 0 6px;color:var(--ink);overflow-wrap:anywhere}
+    #appView .my-card p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#2c302a}
+    #appView .my-card .my-main{font-size:1.3rem;line-height:1.2;color:var(--ink)}
     #appView .my-pill{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 12px;border:1px solid transparent;white-space:nowrap}
     #appView .my-pill.ok{background:#e0ebdb;color:#1f4a2e}
     #appView .my-pill.no{background:#ece6da;color:#4b5148}
-    #appView .my-pill.soon{border:1px dashed #a8a393;color:#4b5148}
-    #appView .my-pill.ext{border-color:#cfc7b6;color:#4b5148}
     #appView .my-pill.warn{background:#f6e3b4;color:#5a3d06}
-    #appView .my-chev{flex:none;width:9px;height:9px;border-right:2px solid #4b5148;border-bottom:2px solid #4b5148;transform:rotate(45deg);transition:transform .2s;margin:0 6px 5px 2px}
-    #appView .my-row.opened .my-chev{transform:rotate(225deg);margin-bottom:-3px}
-    #appView .my-body{padding:2px 8px 24px 128px;font-size:15px;line-height:1.6;color:#2c302a;animation:lpIn .25s ease both}
-    #appView .my-body[hidden]{display:none}
-    #appView .my-body p{margin:0 0 10px;max-width:42em}
-    #appView .my-dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px;margin:6px 0 4px;max-width:46em}
-    #appView .my-dl dt{color:#5c6157;font-size:13.5px;padding-top:2px}
-    #appView .my-dl dd{margin:0}
-    #appView .my-dl dd small{color:#5c6157;font-size:13px;margin-left:6px}
-    #appView .my-block{border-top:1px dashed #cfc7b6;margin-top:18px;padding-top:16px}
-    #appView .my-block h3{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#2f5d3f;margin:0 0 8px}
-    #appView .my-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 12px;max-width:680px;margin-top:10px}
+    #appView .my-open{border-top:1px dashed #cfc7b6;margin-top:16px;padding-top:6px;animation:lpIn .25s ease both}
+    #appView .my-form{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px;margin-top:10px}
     #appView .my-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#4b5148}
     #appView .my-inp{font:inherit;font-size:15px;font-weight:400;padding:10px 12px;border:1px solid #cfc7b6;border-radius:10px;background:#fff;color:var(--ink)}
     #appView .my-inp:focus{outline:2px solid #2f5d3f;outline-offset:1px;border-color:#2f5d3f}
@@ -310,14 +310,14 @@
     #appView .my-btn:focus-visible{outline:2px solid #2f5d3f;outline-offset:2px}
     #appView .my-btn[disabled]{opacity:.5;cursor:default}
     #appView .my-err{color:#a32d2d;font-size:13.5px;min-height:1.1em;margin-top:8px}
-    #appView .my-ok{color:#1f4a2e;background:#e0ebdb;border-radius:10px;padding:9px 12px;font-size:14px;margin:0 0 10px;max-width:42em}
-    #appView .my-fine{font-size:13.5px;color:#5c6157}
+    #appView .my-card p.my-ok{color:#1f4a2e;background:#e0ebdb;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.45;margin:0 0 12px}
+    #appView .my-fine,#appView .my-card p.my-fine{font-size:13.5px;color:#5c6157;margin:0}
+    #appView .my-card p.my-fine{margin-top:10px}
     @media (max-width:640px){
-      #appView .my{scroll-margin-top:130px}#appView .my-row{scroll-margin-top:156px}
-      #appView .my-code{min-width:0}#appView .my-name{order:3;flex-basis:100%}#appView .my-chev{margin-left:auto}
-      #appView .my-body{padding-left:8px}#appView .my-dl{grid-template-columns:1fr;gap:2px}#appView .my-dl dd{margin-bottom:8px}
+      #appView .my{scroll-margin-top:130px}#appView .my-card{scroll-margin-top:156px;padding:20px 18px}
+      #appView .my-who{padding:20px 18px}#appView .my-cards{grid-template-columns:1fr}
     }
-    @media (prefers-reduced-motion:reduce){#appView .mycue b,#appView .my-body{animation:none}}
+    @media (prefers-reduced-motion:reduce){#appView .mycue b,#appView .my-open{animation:none}}
     @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
     /* sign-in: the same look (5 Dec 2026) */
@@ -620,14 +620,15 @@
 
     <a class="mycue" href="#mypage">Your page <b aria-hidden="true">↓</b></a>
 
-    <!-- Your page (Tahir, 5 Dec 2026; option A "scroll on"): the person's own page, under the ring. 1 row for each
-         system (their role and what it lets them do) and 1 for their details, company email and password. -->
+    <!-- Your page (Tahir, 5 Dec 2026; redrawn the same day as "status cards"): the person's own self-service page,
+         under the ring. No list of systems (the ring is that list): who they are and the roles they hold, then
+         1 card for their company email and 1 for their password, each saying where it stands today. -->
     <section id="mypage" class="my" aria-labelledby="myH">
       <div class="my-in">
         <p class="my-eyebrow">Your page</p>
-        <h2 id="myH">Your work at VAN</h2>
+        <h2 id="myH">Your account</h2>
         <p class="my-sub" id="mySub"></p>
-        <div id="myRows" class="my-rows"></div>
+        <div id="myBox"></div>
       </div>
     </section>
 
@@ -754,102 +755,119 @@
         view('app');
       }
 
-      /* ---- Your page (Tahir, 5 Dec 2026; option A "scroll on") ----
-         The person's own page, under the ring: what each system is, the role they hold in it and what that role is for,
-         then their details, company email and password. Everything comes from /api/me and the tiles above; a row opens
-         and closes in place, so nothing typed in a form is lost. What a role may do in detail is each app's to say:
-         O2S says it in its Guide; the full list will come from the central access service when that is built. */
-      var _me = null, _myOpen = {}, _myNote = null, _bootNote = null, _mailEdit = false;
+      /* ---- Your page (Tahir, 5 Dec 2026; redrawn the same day as option A "status cards") ----
+         The person's own self-service page, under the ring. It does not list the systems again: the ring above is that
+         list. 1 card says who the person is and which roles they hold (only the systems they hold a role in), 1 card is
+         their company email and 1 is their password. Each of those 2 says where it stands in a tag that is always in
+         view, so nobody has to open anything to learn whether their email is already confirmed or their new password
+         already chosen. A card's form opens inside it when its button is pressed. Everything comes from /api/me. */
+      var _me = null, _myNote = null, _pwNote = null, _bootNote = null, _mailEdit = false, _pwEdit = false;
       var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       function fmtDay(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? Number(m[3]) + ' ' + MON[Number(m[2]) - 1] + ' ' + m[1] : String(v || ''); }
-      var MY_DO = {
-        o2s: 'O2S lists your jobs step by step. Open O2S, then Guide, then “My job”. “Everyone’s roles” in the same Guide shows who does what.',
-        c2m: 'C2M opens only the screens and the figures your role may see. What each C2M role may do is set by the System Administrator.'
-      };
-      function comingText(t) { var st = t.querySelector('.stamp'); if (!st) return 'Coming'; var rest = st.textContent.replace(/^\s*COMING\s*/i, '').trim().toLowerCase().replace(/\b[a-z]{3}\b/, function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }); return 'Coming ' + rest; }
-      function myRow(key, code, name, pill, pillCls, body) {
-        var open = !!_myOpen[key];
-        return '<div class="my-row' + (open ? ' opened' : '') + '" id="my_' + key + '">'
-          + '<button type="button" class="my-head" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="myb_' + key + '" onclick="__myToggle(\'' + key + '\')">'
-          + '<span class="my-code">' + esc(code) + '</span><span class="my-name">' + esc(name) + '</span>'
-          + (pill ? '<span class="my-pill ' + pillCls + '">' + esc(pill) + '</span>' : '') + '<span class="my-chev" aria-hidden="true"></span></button>'
-          + '<div class="my-body" id="myb_' + key + '"' + (open ? '' : ' hidden') + '>' + body + '</div></div>';
+      function myTag(text, cls) { return text ? '<span class="my-pill ' + cls + '">' + esc(text) + '</span>' : ''; }
+      // The short name the ring gives a system (O2S, C2M); null when the ring has no part for it (a system that was
+      // removed, such as PD, can still have old role rows: those are not shown).
+      function myCode(mod) {
+        var ts = document.querySelectorAll('#appView .grid .tile');
+        for (var i = 0; i < ts.length; i++) if (ts[i].getAttribute('data-module') === mod) { var c = ts[i].querySelector('.code'); if (c) return c.textContent.replace(/\s*\(.*\)\s*$/, '').trim(); }
+        return null;
       }
-      function myAccount(me) {
-        var a = me.account, nm = me.name || me.username || '';
-        var h = '<dl class="my-dl"><dt>Name</dt><dd>' + esc(nm) + '</dd><dt>Username</dt><dd>' + esc(me.username || '') + '<small>what you type to sign in</small></dd>'
-          + (me.title ? '<dt>Title</dt><dd>' + esc(me.title) + '</dd>' : '') + '</dl>'
-          + '<p class="my-fine">A wrong name or title? Ask your System Administrator to correct it.</p>';
-        // Company email
-        h += '<div class="my-block"><h3>Company email</h3>';
-        if (_myNote) h += '<p class="my-ok" role="status">' + esc(_myNote) + '</p>';
+      // Who you are: name, username, title, and 1 line of the roles you hold. A system you hold no role in is not listed.
+      function myWho(me) {
+        var nm = me.name || me.username || '';
+        var roles = (me.modules || []).filter(function (m) { return m.module !== 'platform' && myCode(m.module); });
+        return '<div class="my-who"><div class="my-av" aria-hidden="true">' + esc(initials(nm)) + '</div><div class="my-whotx">'
+          + '<p class="my-nm">' + esc(nm) + '</p>'
+          + '<p class="my-facts">Username <b>' + esc(me.username || '') + '</b>' + (me.title ? ' · ' + esc(me.title) : '') + '</p>'
+          + '<p class="my-roles"><span>Your roles</span>'
+          + roles.map(function (m) { return '<span class="my-role"><b>' + esc(myCode(m.module)) + '</b>' + esc(m.roleName || m.role) + '</span>'; }).join('')
+          + (me.platformAdmin ? '<span class="my-role adm">System Administrator</span>' : '')
+          + (roles.length || me.platformAdmin ? '' : '<span>None yet. Ask your System Administrator.</span>') + '</p>'
+          + '<p class="my-fine">A wrong name, title or role? Only a System Administrator changes them.</p></div>'
+          + '<div class="my-whodo">' + (me.platformAdmin ? '<button type="button" class="my-btn ghost" onclick="__manage()">People and access</button>' : '')
+          + '<button type="button" class="my-btn ghost" onclick="__signout()">Sign out</button></div></div>';
+      }
+      // Company email: the tag says where it stands (Confirmed, One step left, Not added yet, Needed now, Not open yet).
+      function myMail(me) {
+        var a = me.account, tag, cls = 'warn', h = '', btn = '', ghost = false;
+        var on = function (x) { var d = x.confirmedDay || x.confirmedAt; return d ? ' on ' + esc(fmtDay(d)) : ''; };
         if (!a || !a.ready) {
-          h += '<p>Not switched on yet. There is nothing for you to do today. When it opens, this is where you add your own company mailbox, so you can set a new password yourself if you forget it.</p>';
+          tag = 'Not open yet'; cls = 'no';
+          if (a && a.email) { tag = 'Confirmed'; cls = 'ok'; h = '<p class="my-main">' + esc(a.email) + '</p><p>Confirmed' + on(a) + '. Nothing more to do. Email is not switched on today, so the address cannot be changed here yet.</p>'; }
+          else if (a && a.pendingEmail) h = '<p class="my-main">' + esc(a.pendingEmail) + '</p><p>On record for your login, not confirmed yet. Email is not switched on today, so the link cannot be sent again yet.</p>';
+          else h = '<p>Nothing for you to do today. When it opens, you add your own company mailbox here, so you can set a new password yourself if you forget it.</p>';
+        } else if (a.pendingEmail) {
+          tag = 'One step left'; btn = 'Send the link again';
+          h = '<p class="my-main">' + esc(a.pendingEmail) + '</p><p>We sent a link to this mailbox. Open the mailbox and open the link: it works once, for 24 hours.'
+            + (a.email ? ' Until then your confirmed address stays <b>' + esc(a.email) + '</b>.' : a.locked ? ' <b>The apps stay closed for this login until you do.</b>' : '') + '</p>';
+        } else if (a.email) {
+          tag = 'Confirmed'; cls = 'ok'; btn = 'Change my email'; ghost = true;
+          h = '<p class="my-main">' + esc(a.email) + '</p><p>Confirmed' + on(a) + '. Nothing more to do. A forgotten password is reset through this mailbox.</p>';
         } else {
+          tag = a.locked ? 'Needed now' : 'Not added yet'; btn = 'Add my email';
+          h = '<p>No company email is on record for your login. '
+            + (a.locked ? '<b>The apps stay closed for this login until you add and confirm one.</b>'
+              : a.past ? 'Add yours, so you can set a new password yourself if you forget it.'
+              : '<b>Last date: ' + esc(fmtDay(a.lastDate)) + '.</b> After that date the apps will not open for a login without a confirmed company email.') + '</p>';
+        }
+        var out = '<div class="my-card" id="my_mail"><div class="my-cardhd"><h3>Company email</h3>' + myTag(tag, cls) + '</div>'
+          + (_myNote ? '<p class="my-ok" role="status">' + esc(_myNote) + '</p>' : '') + h;
+        if (btn && !_mailEdit) out += '<button type="button" class="my-btn' + (ghost ? ' ghost' : '') + '" onclick="__myMailEdit()">' + btn + '</button>';
+        if (btn && _mailEdit) {
           var doms = (a.domains || []).map(function (d) { return '@' + d; }).join(' or ');
-          if (a.email) h += '<p><b>' + esc(a.email) + '</b> · confirmed' + (a.confirmedAt ? ' on ' + esc(fmtDay(a.confirmedAt)) : '') + '. A forgotten password is reset through this mailbox.</p>';
-          if (a.pendingEmail) h += '<p><b>One step left.</b> We sent a link to <b>' + esc(a.pendingEmail) + '</b>. Open that mailbox and open the link: it works once, for 24 hours. No email? Check the address and send it again below.</p>';
-          if (!a.email && !a.pendingEmail) h += '<p>Add your own company mailbox (an address ending in ' + esc(doms) + '). We send a link to it; when you open the link, the mailbox is confirmed. '
-            + (a.locked ? '<b>The apps stay closed for this login until you do.</b>' : a.past ? 'After that you can set a new password yourself if you forget it.' : '<b>Last date: ' + esc(fmtDay(a.lastDate)) + '.</b> After that date the apps will not open for a login without a confirmed company email.') + '</p>';
-          if (a.email && !a.pendingEmail && !_mailEdit) h += '<button type="button" class="my-btn ghost" onclick="__myMailEdit()">Change my email</button>';
-          else h += '<div class="my-form"><label>Your company email<input id="my_email" class="my-inp" type="email" autocomplete="email" placeholder="name' + esc(((a.domains || [])[0]) ? '@' + a.domains[0] : '') + '" value="' + esc(a.pendingEmail || '') + '"></label>'
+          out += '<div class="my-open"><div class="my-form"><label>Your company email<input id="my_email" class="my-inp" type="email" autocomplete="email" placeholder="name' + esc(((a.domains || [])[0]) ? '@' + a.domains[0] : '') + '" value="' + esc(a.pendingEmail || '') + '"></label>'
             + '<label>Your current password<input id="my_emailpw" class="my-inp" type="password" autocomplete="current-password"></label></div>'
             + '<button type="button" class="my-btn" id="my_emailbtn" onclick="__myEmail()">' + (a.pendingEmail ? 'Send the link again' : 'Send the confirm link') + '</button>'
-            + '<div id="my_emailerr" class="my-err" role="alert"></div>';
+            + '<button type="button" class="my-btn ghost" onclick="__myMailShut()">Cancel</button>'
+            + '<div id="my_emailerr" class="my-err" role="alert"></div>'
+            + '<p class="my-fine">Your own company mailbox' + (doms ? ', an address ending in ' + esc(doms) : '') + '. We send a link to it; when you open the link, the mailbox is confirmed.</p></div>';
         }
-        h += '</div>';
-        // Password
-        h += '<div class="my-block"><h3>Password</h3><p>Change your password here. You need the one you use now.</p>'
-          + '<div class="my-form"><label>Current password<input id="my_pwcur" class="my-inp" type="password" autocomplete="current-password"></label>'
+        return out + '</div>';
+      }
+      // Password: the tag says whether a new one is still due, or the day the person chose the one they use now.
+      function myPw(me) {
+        var p = me.passwordState, tag = '', cls = 'ok', line, btn = 'Change my password', ghost = true;
+        if (p && p.needed) {
+          cls = 'warn'; ghost = false; btn = 'Choose a new password';
+          tag = p.forced ? 'New password needed' : 'Due before ' + fmtDay(p.from);
+          line = p.why === 'admin' ? 'A System Administrator set the password you use now. Choose your own.'
+            : 'From ' + esc(fmtDay(p.from)) + ' every login is signed out once and must choose a new password. Choose yours now and you will not be stopped.';
+        } else if (p && p.chosenAt) {
+          tag = 'Chosen on ' + fmtDay(p.chosenAt);
+          line = 'You chose this password yourself and it meets the rule. Nothing more to do. You can change it at any time.';
+        } else line = 'Change your password here. You need the one you use now.';
+        var out = '<div class="my-card" id="my_pw"><div class="my-cardhd"><h3>Password</h3>' + myTag(tag, cls) + '</div>'
+          + (_pwNote ? '<p class="my-ok" role="status">' + esc(_pwNote) + '</p>' : '') + '<p>' + line + '</p>';
+        if (!_pwEdit) return out + '<button type="button" class="my-btn' + (ghost ? ' ghost' : '') + '" onclick="__myPwEdit()">' + btn + '</button></div>';
+        return out + '<div class="my-open"><div class="my-form"><label>Current password<input id="my_pwcur" class="my-inp" type="password" autocomplete="current-password"></label>'
           + '<label>New password<input id="my_pwnew" class="my-inp" type="password" autocomplete="new-password" placeholder="8 or more characters"></label>'
           + '<label>New password again<input id="my_pwrep" class="my-inp" type="password" autocomplete="new-password"></label></div>'
           + '<p class="my-fine">' + esc(PW_HINT) + '</p>'
           + '<button type="button" class="my-btn" id="my_pwbtn" onclick="__myPw()">Change my password</button>'
+          + '<button type="button" class="my-btn ghost" onclick="__myPwShut()">Cancel</button>'
           + '<div id="my_pwerr" class="my-err" role="alert"></div>'
-          + '<p class="my-fine" style="margin-top:10px">Forgot it? On the sign-in page choose “Forgot password?”. The link goes to your confirmed company email.</p></div>'
-          + '<div class="my-block"><button type="button" class="my-btn ghost" style="margin-top:0" onclick="__signout()">Sign out</button></div>';
-        return h;
+          + '<p class="my-fine">Forgot it? On the sign-in page choose “Forgot password?”. The link goes to your confirmed company email.</p></div></div>';
       }
+      var MY_KEEP = ['my_email', 'my_emailpw', 'my_pwcur', 'my_pwnew', 'my_pwrep'];
       function renderMy() {
-        var me = _me, box = $('myRows'); if (!me || !box) return;
-        var mods = {}, names = {}; (me.modules || []).forEach(function (m) { mods[m.module] = m.role; names[m.module] = m.roleName || m.role; });
+        var me = _me, box = $('myBox'); if (!me || !box) return;
         var first = String(me.name || me.username || '').trim().split(/\s+/)[0] || '';
-        var held = Object.keys(mods).filter(function (k) { return k !== 'platform'; }).length;
-        $('mySub').textContent = (first ? first + ', this' : 'This') + ' page is yours. It shows each VAN system, the role you hold in it and what that role is for, then your own details, company email and password. '
-          + (held ? 'Press a row to open it.' : 'You hold no role in any system yet: ask your System Administrator.');
-        var mailLocked = !!(me.account && me.account.locked), h = '';
-        wheelTiles().forEach(function (t, i) {
-          var mod = t.getAttribute('data-module'), key = mod || ('x' + i), st = wheelState(t);
-          var code = ((t.querySelector('.code') || {}).textContent || '').replace(/\s*\(.*\)\s*$/, ''), nm = (t.querySelector('.nm') || {}).textContent || '', tag = (t.querySelector('.tag') || {}).textContent || '';
-          var body = '<p>' + esc(tag) + '</p>', pill, cls;
-          if (st === 'soon') { pill = comingText(t); cls = 'soon'; body += '<p class="my-fine">Not open yet. There is nothing for you to do here today.</p>'; }
-          else if (!mod) { pill = 'Own sign-in'; cls = 'ext'; body += '<p class="my-fine">' + esc(code) + ' has its own username and password, separate from this sign-in.</p><a class="my-btn" href="' + esc(t.getAttribute('href') || '#') + '" target="_blank" rel="noopener">Open ' + esc(code) + ' →</a>'; }
-          else if (mods[mod]) {
-            pill = names[mod]; cls = 'ok';
-            body += '<dl class="my-dl"><dt>Your role</dt><dd><b>' + esc(names[mod]) + '</b></dd><dt>What it lets you do</dt><dd>' + esc(MY_DO[mod] || ('Your role decides what you see and do in ' + code + '.')) + '</dd></dl>'
-              + (mailLocked ? '<p class="my-fine"><b>Closed until you confirm your company email.</b> See “Your details and sign-in” below.</p>' : '<a class="my-btn" href="' + esc(t.getAttribute('data-href') || '#') + '">Open ' + esc(code) + ' →</a>')
-              + '<p class="my-fine" style="margin-top:12px">Is this role wrong for your work? Ask your System Administrator: only they change roles.</p>';
-          } else { pill = 'No access'; cls = 'no'; body += '<p class="my-fine">You hold no role in ' + esc(code) + ', so it stays closed for you. If your work needs it, ask your System Administrator.</p>'; }
-          h += myRow(key, code, nm, pill, cls, body);
-        });
-        if (me.platformAdmin) h += myRow('platform', 'Access', 'People and access', 'System Administrator', 'ok',
-          '<p>You are a System Administrator. You add people, switch a login off and on, give each person their role in each system, set what each role may do, and see every change under Activity.</p>'
-          + '<button type="button" class="my-btn" onclick="__manage()">Open People and access →</button>');
-        var a = me.account, apill = a && a.ready ? (a.email ? 'Email confirmed' : 'Email not confirmed') : '', acls = a && a.ready && !a.email ? 'warn' : 'ok';
-        h += myRow('me', 'You', 'Your details and sign-in · email, password', apill, acls, myAccount(me));
-        var kept = {}; ['my_pwcur', 'my_pwnew', 'my_pwrep'].forEach(function (id) { var el = $(id); if (el && el.value) kept[id] = el.value; });
-        box.innerHTML = h;
+        $('mySub').textContent = (first ? first + ', this' : 'This') + ' is your own page. Check your details, your company email and your password here. Each card says where it stands today.';
+        // A redraw must not lose what the person has typed in a form that stays open.
+        var kept = {}; MY_KEEP.forEach(function (id) { var el = $(id); if (el && el.value) kept[id] = el.value; });
+        box.innerHTML = myWho(me) + '<div class="my-cards">' + myMail(me) + myPw(me) + '</div>';
         Object.keys(kept).forEach(function (id) { var el = $(id); if (el) el.value = kept[id]; });
       }
-      window.__myToggle = function (key, force) {
-        var row = $('my_' + key), body = $('myb_' + key); if (!row || !body) return;
-        var open = force === undefined ? !_myOpen[key] : !!force; _myOpen[key] = open;
-        row.classList.toggle('opened', open); if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
-        var hd = row.querySelector('.my-head'); if (hd) hd.setAttribute('aria-expanded', open ? 'true' : 'false');
-      };
-      // Open 1 row and bring it into view (the email note's button, and after a link from an email).
-      window.__myGo = function (key) { __myToggle(key, true); var row = $('my_' + key); if (row && row.scrollIntoView) row.scrollIntoView({block: 'start'}); var f = $('my_email'); if (key === 'me' && f) { try { f.focus({preventScroll: true}); } catch (e) { } } };
+      function myShow(cardId, fieldId) {
+        var c = $(cardId); if (c && c.scrollIntoView) c.scrollIntoView({block: 'center'});
+        var f = $(fieldId); if (f) { try { f.focus({preventScroll: true}); } catch (e) { } }
+      }
+      // Bring the email card into view with its form open (the email note's button beside the greeting).
+      window.__myGo = function () { var a = _me && _me.account; if (a && a.ready && !_mailEdit) { _mailEdit = true; renderMy(); } myShow('my_mail', 'my_email'); };
       window.__myMailEdit = function () { _mailEdit = true; _myNote = null; renderMy(); var f = $('my_email'); if (f) f.focus(); };
+      window.__myMailShut = function () { var f = $('my_email'), g = $('my_emailpw'); if (f) f.value = ''; if (g) g.value = ''; _mailEdit = false; renderMy(); };
+      window.__myPwEdit = function () { _pwEdit = true; _pwNote = null; renderMy(); var f = $('my_pwcur'); if (f) f.focus(); };
+      window.__myPwShut = function () { ['my_pwcur', 'my_pwnew', 'my_pwrep'].forEach(function (id) { var el = $(id); if (el) el.value = ''; }); _pwEdit = false; renderMy(); };
       // The note beside the greeting: shown until the person's company email is confirmed (and once, right after it is).
       function renderMailAsk() {
         var el = $('mailask'), a = _me && _me.account; if (!el) return;
@@ -872,7 +890,7 @@
           + '<button type="button" onclick="__pwGo()">Change my password ↓</button>';
         el.hidden = false;
       }
-      window.__pwGo = function () { __myGo('me'); var f = $('my_pwcur'); if (f) { try { f.focus({preventScroll: true}); } catch (e) { } if (f.scrollIntoView) f.scrollIntoView({block: 'center'}); } };
+      window.__pwGo = function () { if (!_pwEdit) { _pwEdit = true; _pwNote = null; renderMy(); } myShow('my_pw', 'my_pwcur'); };
       async function refreshMe() { try { var m = await me(tok()); _me = m; return m; } catch (e) { return null; } }
       window.__myEmail = async function () {
         var em = ($('my_email').value || '').trim(), pw = $('my_emailpw').value || '', err = $('my_emailerr'), btn = $('my_emailbtn');
@@ -885,7 +903,8 @@
         if (!res.ok) { err.textContent = errText(res, 'Not sent'); return; }
         _mailEdit = false; _bootNote = null;
         _myNote = res.j.already ? 'That address is already confirmed for your login.' : 'A link is on its way to ' + (res.j.sentTo || em) + '. Open that mailbox and open the link within 24 hours to finish.';
-        var fresh = await refreshMe(); if (fresh) { renderApp(fresh); _myOpen.me = true; renderMy(); } else toast(_myNote);
+        $('my_email').value = ''; $('my_emailpw').value = '';
+        var fresh = await refreshMe(); if (fresh) renderApp(fresh); else { renderMy(); toast(_myNote); }
       };
       window.__myPw = async function () {
         var cur = $('my_pwcur').value || '', nw = $('my_pwnew').value || '', rp = $('my_pwrep').value || '', err = $('my_pwerr'), btn = $('my_pwbtn');
@@ -898,8 +917,10 @@
         btn.disabled = false;
         if (!res.ok) { err.textContent = errText(res, 'Not changed'); return; }
         $('my_pwcur').value = ''; $('my_pwnew').value = ''; $('my_pwrep').value = '';
-        toast('Password changed. Use the new one next time you sign in.');
-        if (_me && _me.passwordState) { _me.passwordState.needed = false; renderPwAsk(); }
+        _pwEdit = false; _pwNote = 'Password changed. Use the new one next time you sign in.'; toast(_pwNote);
+        // Read the person's page again, so the card shows the day just recorded; if that fails, at least stop asking.
+        var fresh = await refreshMe(); if (!fresh && _me && _me.passwordState) _me.passwordState.needed = false;
+        renderPwAsk(); renderMy();
       };
 
       /* ---- The wheel (Tahir, 5 Dec 2026): 1 part of the ring for each tile ----
@@ -1121,7 +1142,7 @@
         toast('New password saved. You are signed in.');
         return false;
       };
-      window.__signout = function () {_renew = null; if (window.__paReset) __paReset(); setTok(''); _me = null; _myOpen = {}; _myNote = null; _bootNote = null; _mailEdit = false; if ($('myRows')) $('myRows').innerHTML = ''; lgNote(''); __lgMode('login'); view('login'); $('lg_user').value = ''; $('lg_pass').value = ''; focusUser();};
+      window.__signout = function () {_renew = null; if (window.__paReset) __paReset(); setTok(''); _me = null; _myNote = null; _pwNote = null; _bootNote = null; _mailEdit = false; _pwEdit = false; if ($('myBox')) $('myBox').innerHTML = ''; lgNote(''); __lgMode('login'); view('login'); $('lg_user').value = ''; $('lg_pass').value = ''; focusUser();};
 
       /* ---- People and access, piece B (Tahir, 21 Oct 2026): person-first, Save + confirm, live apps only ----
          The server checks every call (accessAdmin / admin); this screen only offers what the person may do.

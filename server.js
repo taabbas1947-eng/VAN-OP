@@ -551,7 +551,7 @@ app.get('/api/me', auth, async (req, res) => {
     try { if (emailSvc) account = await emailSvc.status(req.user.u); } catch (e) { console.error('/api/me account:', e && e.message); }
     // PLATFORM 5 Dec 2026: has this login chosen its own password under the rule yet (additive; null when not switched on).
     let passwordState = null;
-    try { if (pwState) { const ps = await pwState.state(req.user.u); if (ps.on) passwordState = { from: ps.from, started: ps.started, needed: ps.needed, forced: ps.forced, why: ps.why }; } } catch (e) { console.error('/api/me passwordState:', e && e.message); }
+    try { if (pwState) { const ps = await pwState.state(req.user.u); if (ps.on) passwordState = { from: ps.from, started: ps.started, needed: ps.needed, forced: ps.forced, why: ps.why, chosenAt: ps.chosenAt }; } } catch (e) { console.error('/api/me passwordState:', e && e.message); }
     res.json({ username: req.user.u, name: req.user.n, title, o2sRole: o2s ? o2s.role : null, platformAdmin: isCOO, modules, adminModules, account, passwordState });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });

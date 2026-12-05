@@ -13,7 +13,7 @@ which app, the standing rules, and where things stand today (§3.0).
 | Path | What it is |
 |---|---|
 | `server.js` | The Node/Express server. Sign-in, `/api/me`, People and access (`/api/platform/*`), O2S's routes, and it mounts the apps (O2S alerts, C2M). |
-| `launcher.html` | The front door at `/`: sign-in (with Forgot password), a part of the ring per app, **Your page** (each person's roles, details, company email and password), and **People and access** (every person, their details, their role in each app, who holds what). |
+| `launcher.html` | The front door at `/`: sign-in (with Forgot password), a part of the ring per app, **Your page** (self-service: each person's details and roles, and where their company email and password stand), and **People and access** (every person, their details, their role in each app, who holds what). |
 | `platform-email.js` | Company email on every login and password reset by email (5 Dec 2026). Rules and settings: `docs/ACCESS-MODEL.md`. |
 | `platform-password.js` | The one password rule (5 Dec 2026): 8 or more characters, 2 of 3 kinds, commonly guessed and leaked passwords refused. Asked wherever the platform sets a password. |
 | `platform-pwstate.js` | Everyone chooses a new password once, from 10 Dec 2026; a password set by a System Administrator only lets the person in (5 Dec 2026, migration P004). |

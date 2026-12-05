@@ -66,7 +66,7 @@ const stateOf = async u => (await q('SELECT s.chosen_at, s.set_by_admin_at FROM 
   await test('before the day: everyone signs in as before, the apps answer, and each person is told they still have to choose', async () => {
     for (const u of accounts) { const l = await login(u); assert.strictEqual(l.status, 200, u + ' got ' + l.status); tok[u] = l.body.token; }
     const me = await call('GET', '/api/me', tok[A]);
-    assert.deepStrictEqual(me.body.passwordState, { from: '2099-12-31', started: false, needed: true, forced: false, why: 'rule' });
+    assert.deepStrictEqual(me.body.passwordState, { from: '2099-12-31', started: false, needed: true, forced: false, why: 'rule', chosenAt: null });
     assert.strictEqual((await call('GET', '/api/state', tok[A])).status, 200);
     assert.strictEqual((await renew(A, PW, 'river stone 42')).status, 409, 'the sign-in card\'s change works only for a login that is being made to choose');
   });
@@ -75,7 +75,9 @@ const stateOf = async u => (await q('SELECT s.chosen_at, s.set_by_admin_at FROM 
     assert.strictEqual((await stateOf(A)).chosen_at, null);
     assert.strictEqual((await call('POST', '/api/me/password', tok[A], { current: PW, password: 'early bird 77' })).status, 200);
     assert.ok((await stateOf(A)).chosen_at);
-    assert.strictEqual((await call('GET', '/api/me', tok[A])).body.passwordState.needed, false);
+    const after = (await call('GET', '/api/me', tok[A])).body.passwordState;
+    assert.strictEqual(after.needed, false);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(String(after.chosenAt)), 'Your page is told the day the password was chosen, got ' + after.chosenAt);
   });
 
   // ---- the day has come ----

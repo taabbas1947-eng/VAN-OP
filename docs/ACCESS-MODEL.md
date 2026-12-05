@@ -190,7 +190,7 @@ Tables: migration `P003_login_email_and_reset.sql`.
 | E3 | No shared login. 1 login has 1 mailbox and 1 mailbox belongs to 1 login. |
 | E4 | Last date to confirm: 10 Dec 2026 (Pakistan time). After it, a login with no confirmed company email cannot open the apps. |
 | E5 | A person who forgot their password asks for a link ("Forgot password?" on the sign-in card). It goes to the confirmed mailbox and lets them set a new password. |
-| E6 | Every user has their own page on the platform ("Your page"): each system, the role they hold in it and what that role is for, then their details, company email and password. |
+| E6 | Every user has their own page on the platform ("Your page"). Redrawn the same day (Tahir, 5 Dec 2026: "it should be a clear simple page, like a self service"; it must not repeat the list of apps, must not show an app that does not exist yet, and must show whether the email is already registered): who the person is and the roles they hold, 1 card for their company email and 1 for their password, each saying where it stands. See "Your page (launcher)" below. |
 | E7 | The password rule (Tahir, 5 Dec 2026): "Password length first: require at least 8 to 15+ characters (or a multi-word passphrase). Block commonly guessed passwords and credentials known from data breaches. Should be a combination of words or digits or special number, any 2 of them." Built as: 8 or more characters; at least 2 of letters, numbers, special characters; commonly guessed and leaked passwords refused. See "The password rule" below. |
 | E8 | A person can reset their own password on the platform, and a forgotten password is set again through the "Forgot password?" link (Tahir, 5 Dec 2026). The System Administrator's "Set new password" on People and access stays: "lets keep it as backend should have a option to reset password for anything" (Tahir, 5 Dec 2026). |
 | E9 | Everyone chooses a new password once: "yes, force them to set a new password" (Tahir, 5 Dec 2026). From 10 Dec 2026, and everyone is signed out once on that day. See "Everyone chooses a new password once" below. |
@@ -219,8 +219,8 @@ email. Question for Tahir.
 
 1. The person signs in. If their login has no confirmed email, a note beside
    the greeting asks for it, with the last date.
-2. On Your page, "Your details and sign-in", they type the address and their
-   current password. `POST /api/me/email`.
+2. On Your page, on the "Company email" card, they press "Add my email" and
+   type the address and their current password. `POST /api/me/email`.
 3. The server checks: signed in; a company domain; a plain address (a
    `name+tag@` form of a mailbox is refused, so 1 mailbox has 1 address);
    the current password; no other login has that address confirmed. It
@@ -294,7 +294,7 @@ Question for Tahir.
 | `POST /api/password/reset/check` | holder of the link | Is the link still good, and for which login. |
 | `POST /api/password/reset` | holder of the link | Sets the new password. |
 | `DELETE /api/platform/people/:username/email` | System Administrator | Takes a login's email away (a wrong mailbox, or one handed to another person). |
-| `GET /api/me` | signed in | Gains `account` (my email, waiting address, last date, locked) and, for C2M, `roleName`. Nothing removed. |
+| `GET /api/me` | signed in | Gains `account` (my email, waiting address, last date, locked) and, for C2M, `roleName`. Nothing removed. Since the redraw of Your page (5 Dec 2026) `account` also carries `confirmedDay`: the day the email was confirmed, in Pakistan time, as `YYYY-MM-DD`. |
 | `GET /api/platform/users` | System Administrator | Each row gains `loginEmail`, `loginEmailPending`, `loginEmailConfirmedAt`; the answer gains `loginEmail` (last date, lock). |
 
 Counts that stop abuse: 6 tries an hour per login to add an email (a
@@ -411,7 +411,7 @@ Routes:
 | Route | Who | Does |
 |---|---|---|
 | `POST /api/password/renew` | a login that must choose | Checks the password just typed (wrong tries are counted with sign-in's own count: 10 in 15 minutes), sets the new one, signs the person in. Answers 409 for a login that does not need it. |
-| `GET /api/me` | signed in | Gains `passwordState` (`from`, `started`, `needed`, `forced`, `why`); empty until P004 is run. Stays open for a login that must choose, so the launcher can say why. |
+| `GET /api/me` | signed in | Gains `passwordState` (`from`, `started`, `needed`, `forced`, `why`, `chosenAt`); empty until P004 is run. `chosenAt` is the day the person last chose their own password, in Pakistan time, as `YYYY-MM-DD`, else empty: Your page shows it. Stays open for a login that must choose, so the launcher can say why. |
 | `GET /api/platform/users` | System Administrator | Each row gains `passwordDue` (`rule`, `admin` or empty); the answer gains `passwordChange` (the day, and whether it has come). |
 
 People and access shows a chip "New password due" with a count, and on each
@@ -425,15 +425,44 @@ password then only lets them in (E10).
 
 ### Your page (launcher)
 
-Under the ring on the landing view, on paper. 1 row for each system: what it
-is, the person's role, what the role is for, and the way in. 1 row for a
-System Administrator (People and access). 1 row "Your details and sign-in":
-name, username, title, company email, password, sign out. Drawn from
-`/api/me` and the launcher's own tiles.
+Under the ring on the landing view, on paper. A self-service page (Tahir,
+5 Dec 2026, option A "status cards", chosen from 3 drawn options). It does
+not list the systems again: the ring is that list. Owner: PLATFORM. Drawn
+from `/api/me`.
+
+| Part | Shows |
+|---|---|
+| Who you are | Name, username, title, and 1 line "Your roles": only the systems the person holds a role in, by the ring's short name (O2S, C2M). A system that is not open yet, a system the person has no role in, and an old role in a removed system (PD) are not shown. A System Administrator sees "System Administrator" and a button to People and access. Sign out. |
+| Company email card | A tag that is always in view, then the address, 1 sentence and 1 button. The form opens inside the card when the button is pressed. |
+| Password card | A tag that is always in view, 1 sentence and 1 button. The form opens inside the card when the button is pressed. |
+
+Company email tag, by what `/api/me` `account` says:
+
+| Tag | When | Button |
+|---|---|---|
+| Confirmed | an address is confirmed (with the day, `confirmedDay`) | Change my email (none while email is switched off) |
+| One step left | a link was sent and not opened yet | Send the link again |
+| Not added yet | no address, and the last date has not locked the login | Add my email |
+| Needed now | no address and the login is locked (E4) | Add my email |
+| Not open yet | email is not switched on (`ready` false) and no address is confirmed; an address waiting on record is still shown | none |
+
+Password tag, by what `/api/me` `passwordState` says:
+
+| Tag | When | Button |
+|---|---|---|
+| Due before 10 Dec 2026 | `needed`, before the day (the date is `from`) | Choose a new password |
+| New password needed | `needed` and `forced` (the launcher sends such a login to the sign-in card first) | Choose a new password |
+| Chosen on (day) | the person chose their own (`chosenAt`) | Change my password |
+| no tag | `passwordState` is empty (P004 not run, or switched off) | Change my password |
+
+The 2 notes beside the greeting ("Add my email", "Change my password")
+open the matching card's form and bring it into view. A redraw keeps what
+the person has typed in a form that stays open.
 
 Not built: the full list of what a role may do. Each app keeps that itself
 today (O2S in its own data, C2M in `c2m_role`) and answers only a System
-Administrator. Your page points an O2S user to O2S's Guide, "My job". The
+Administrator. Since the redraw of 5 Dec 2026 Your page names the role
+only; O2S says what each role does in its own Guide, "My job". The
 full list comes with the central access service (study of 5 Dec 2026, waiting
 for the CTO's comments).
 
@@ -457,8 +486,8 @@ mailbox rule (E3) gives each login 1 owner.
 ### Tests
 
 `tests/email-reset.test.js` (21 checks; throwaway database only, with P001
-and P003 applied), `tests/launcher-mypage.test.js` (11 checks; reads the
-files, no database), `tests/password-rule.test.js` (14 checks; no
+and P003 applied), `tests/launcher-mypage.test.js` (14 checks; reads the
+files and runs Your page's drawing on made-up people, no database), `tests/password-rule.test.js` (14 checks; no
 database, no network: the leaked list is played by a stand-in) and
 `tests/password-force.test.js` (14 checks; throwaway database only, with
 P001, P003 and P004 applied).

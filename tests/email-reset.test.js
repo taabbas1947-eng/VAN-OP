@@ -126,6 +126,7 @@ async function boot(extra) {
     assert.strictEqual((await call('POST', '/api/email/confirm', null, { token: zainLink.token })).status, 410, 'a link works once');
     const me = await call('GET', '/api/me', tok.zain);
     assert.strictEqual(me.body.account.email, 'zain@van.com.pk'); assert.strictEqual(me.body.account.pendingEmail, null); assert.ok(me.body.account.confirmedAt);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(String(me.body.account.confirmedDay)), 'Your page is told the day the email was confirmed, got ' + me.body.account.confirmedDay);
     const acts = (await logRows('zain')).filter(x => /^email\./.test(x.action));
     assert.deepStrictEqual(acts.map(x => x.action), ['email.add', 'email.add', 'email.confirm']);
     assert.strictEqual(acts[2].actor, 'zain'); assert.strictEqual(acts[2].via, 'email-link');

@@ -79,17 +79,20 @@ module.exports = function mountPasswordState(app, deps) {
     return started() && !chosen.has(u);
   }
 
-  /* Read fresh from the database (sign-in asks this). { needed, forced, why }:
+  /* Read fresh from the database (sign-in asks this). { needed, forced, why, chosenAt }:
        needed = this login has not chosen its own password yet;
-       forced = it is stopped now (set by an administrator, or the day has come). */
+       forced = it is stopped now (set by an administrator, or the day has come);
+       chosenAt = the day (Pakistan time, YYYY-MM-DD) the person last chose their own password, else null.
+                  Your page shows it, so a person can see that they have already done it. */
   async function state(username) {
-    const out = { on: false, from: FROM, started: started(), needed: false, forced: false, why: null };
+    const out = { on: false, from: FROM, started: started(), needed: false, forced: false, why: null, chosenAt: null };
     if (!(await on())) return out;
     out.on = true;
-    const [r] = await pdq('SELECT s.chosen_at, s.set_by_admin_at FROM auth_users a LEFT JOIN platform_password_state s ON s.account_id = a.id WHERE a.username = ?', [low(username)]);
+    const [r] = await pdq("SELECT s.chosen_at, s.set_by_admin_at, DATE_FORMAT(COALESCE(CONVERT_TZ(s.chosen_at, @@session.time_zone, '+05:00'), s.chosen_at), '%Y-%m-%d') AS chosen_day FROM auth_users a LEFT JOIN platform_password_state s ON s.account_id = a.id WHERE a.username = ?", [low(username)]);
     if (!r[0]) return out;
     if (r[0].set_by_admin_at) { out.needed = out.forced = true; out.why = 'admin'; }
     else if (!r[0].chosen_at) { out.needed = true; out.forced = out.started; out.why = 'rule'; }
+    else out.chosenAt = r[0].chosen_day || null;
     return out;
   }
   async function needs(username) {

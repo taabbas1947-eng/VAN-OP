@@ -253,7 +253,7 @@ and a live one, it ships the live one and writes the remainder down.
   `apps/pd/tests/` (408 passing at the last run, 10 Sept), PLATFORM
   `tests/people-access.test.js` (19 of 19 on 27 Sept; runs only on a
   throwaway database copy), `tests/email-reset.test.js` (21 of 21 on 5 Dec;
-  throwaway copy only), `tests/launcher-mypage.test.js` (11 of 11; no database)
+  throwaway copy only), `tests/launcher-mypage.test.js` (14 of 14; no database)
   `tests/password-rule.test.js` (14 of 14; no database, no network) and
   `tests/password-force.test.js` (14 of 14 on 5 Dec; throwaway copy only).
 - **Security findings** go to `docs/SECURITY-REGISTER.md`

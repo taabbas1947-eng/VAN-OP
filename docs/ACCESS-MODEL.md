@@ -174,3 +174,225 @@ scope on grants, the org chart.
 **Tests:** `tests/people-access.test.js` (19 checks) runs only
 against a throwaway copy (`PLATFORM_TEST_DB=throwaway`; it refuses
 `van_platform` and production by name).
+
+## Company email on every login, password reset by email, and Your page (built 5 December 2026, not pushed)
+
+Owner: Tahir (COO). Code: `platform-email.js` (mounted by 1 guarded line in
+`server.js`), `platform-password.js` (the password rule), `launcher.html`.
+Tables: migration `P003_login_email_and_reset.sql`.
+
+### Rulings (Tahir, 5 Dec 2026)
+
+| No. | Ruling |
+|---|---|
+| E1 | Every login is linked to the person's own company mailbox: an address ending in `@van.com.pk` or `@vgreen.com.pk`. Everyone gets a company mailbox. |
+| E2 | The person adds the address themself, with their current password, and confirms it by opening a link sent to that mailbox. The System Administrator cannot type an email in for someone; they can only take one away. |
+| E3 | No shared login. 1 login has 1 mailbox and 1 mailbox belongs to 1 login. |
+| E4 | Last date to confirm: 10 Dec 2026 (Pakistan time). After it, a login with no confirmed company email cannot open the apps. |
+| E5 | A person who forgot their password asks for a link ("Forgot password?" on the sign-in card). It goes to the confirmed mailbox and lets them set a new password. |
+| E6 | Every user has their own page on the platform ("Your page"): each system, the role they hold in it and what that role is for, then their details, company email and password. |
+| E7 | The password rule (Tahir, 5 Dec 2026): "Password length first: require at least 8 to 15+ characters (or a multi-word passphrase). Block commonly guessed passwords and credentials known from data breaches. Should be a combination of words or digits or special number, any 2 of them." Built as: 8 or more characters; at least 2 of letters, numbers, special characters; commonly guessed and leaked passwords refused. See "The password rule" below. |
+| E8 | A person can reset their own password on the platform, and a forgotten password is set again "through forget password link only" (Tahir, 5 Dec 2026). Built: the link (E5). Not confirmed: whether the System Administrator's "Set new password" on People and access is to be removed, and from which date. Until the sending mailbox is set on the live server it is the only way back in for a person who forgot. Question for Tahir. |
+
+### Data (migration P003)
+
+| Table | Field | Holds |
+|---|---|---|
+| `platform_login_email` | `account_id` (key) | The login, `auth_users.id`. At most 1 row per login. |
+| | `email` (unique) | The CONFIRMED address. Empty until the link is opened. The unique key is what refuses a second login on the same mailbox (E3). |
+| | `confirmed_at` | When the person opened the link. |
+| | `pending_email`, `pending_at` | An address waiting for its link. It replaces `email` only when confirmed. |
+| `platform_email_token` | `account_id`, `purpose` | 1 row per link sent; purpose is `confirm` or `reset`. |
+| | `email` | The mailbox the link was sent to. |
+| | `token_hash` (unique) | SHA-256 of the link's token. The token itself is never stored. |
+| | `expires_at`, `used_at` | A link works once. Confirm: 24 hours. Reset: 30 minutes. A newer link of the same kind ends the older one. `expires_at` is written and compared in UTC, so the database's own clock zone cannot move it. |
+
+`platform_people.email` is a different thing: a contact address the System
+Administrator types (label "Contact email"), used by `contactsFor` and
+`holdersOf` for alerts. It is not used for sign-in or reset.
+Not confirmed: whether a confirmed sign-in email should also fill the contact
+email. Question for Tahir.
+
+### Process: adding and confirming an email
+
+1. The person signs in. If their login has no confirmed email, a note beside
+   the greeting asks for it, with the last date.
+2. On Your page, "Your details and sign-in", they type the address and their
+   current password. `POST /api/me/email`.
+3. The server checks: signed in; a company domain; a plain address (a
+   `name+tag@` form of a mailbox is refused, so 1 mailbox has 1 address);
+   the current password; no other login has that address confirmed. It
+   stores the address as waiting, and sends 1 link to that mailbox. If the
+   email cannot be sent, nothing is left waiting.
+4. The person opens the link. It opens the launcher at `/?confirm=<token>`;
+   the launcher takes the token out of the address bar, asks the server
+   which mailbox and login the link is for (`POST /api/email/confirm/check`)
+   and shows a card: "Link the mailbox … to the login …?" with the button
+   "Yes, confirm this email". Opening the link confirms nothing.
+5. The person presses the button. `POST /api/email/confirm`. The link is
+   used up first, so 2 presses at the same moment confirm once. If 2 logins
+   were waiting on the same address, only the first to confirm gets it; the
+   other is refused.
+
+### Process: forgot password
+
+1. Sign-in card, "Forgot password?". The person types their username or
+   their company email. `POST /api/password/forgot`.
+2. The answer is the same whether or not the login exists or has an email.
+   A link goes only to a switched-on login's confirmed mailbox.
+3. The link opens `/?reset=<token>`. The launcher signs out whoever was
+   signed in on that browser, checks the link (`POST /api/password/reset/check`)
+   and shows the login's name.
+4. The person types the new password twice. `POST /api/password/reset`.
+   The password must pass the password rule (E7); a refused password does
+   not use the link up. The link is used up before the password is written,
+   so it can never set 2.
+5. They sign in with the new password.
+
+A signed-in person who knows their password changes it on Your page
+(`POST /api/me/password`, since 24 Sept 2026).
+
+### The last date and the lock
+
+| Setting (environment) | Default | Meaning |
+|---|---|---|
+| `MAIL_TRANSPORT` | not set | The sending mailbox, as an SMTP address. It counts only once it has answered a test sign-in (tried at start and every 10 minutes). Until then nobody is asked for an email and nobody is locked: a wrong password or host here switches nothing on. |
+| `MAIL_FROM` | `VAN Systems <no-reply@van.com.pk>` | The sender shown. |
+| `PUBLIC_URL` | Render's own address | The site's address used in links. Never taken from the caller's request. |
+| `EMAIL_DOMAINS` | `van.com.pk,vgreen.com.pk` | Allowed mailbox domains (E1). |
+| `EMAIL_LAST_DATE` | `2026-12-10` | Last date to confirm (E4), Pakistan time. |
+| `EMAIL_GATE` | `launcher` | `off`: nobody is locked. `launcher`: after the last date the launcher will not open an app for an unconfirmed login. `enforce`: the server also refuses that login's app calls (HTTP 401, code `EMAIL_NOT_CONFIRMED`). |
+| `MAIL_DEV_LOG` | not set | Local testing only: `1` prints each link to the server console instead of sending it. Never on the live server. |
+| `PW_BREACH_CHECK` | on | `off` stops the server asking the public list of leaked passwords (E7, rule 4). The other 3 password rules stay. |
+
+Rule: a login is locked only when ALL of these hold: the 2 tables exist, a
+sending mailbox is set and has answered, the last date has passed, `EMAIL_GATE` is not
+`off`, and the login has no confirmed email. So a missing migration or a
+missing mailbox can never lock anyone out. If the list of confirmed logins
+cannot be read, nobody is locked.
+
+The person's own page (`/api/me`, `/api/me/*`), sign-in and People and
+access (`/api/platform/*`) always stay open, so a locked person can add and
+confirm, and a System Administrator can always work.
+
+Not confirmed: when to switch `EMAIL_GATE` to `enforce`. With `launcher`
+(the default) a person who types `/o2s` straight into the browser still
+gets in. With `enforce`, O2S signs that person out without saying why,
+because O2S's own page does not show the message yet (an O2S change).
+Question for Tahir.
+
+### Routes
+
+| Route | Who | Does |
+|---|---|---|
+| `POST /api/me/email` | signed in | Add or change my company email (needs my current password); sends the confirm link. |
+| `POST /api/email/confirm/check` | holder of the link | Is the link still good, and for which mailbox and login. Confirms nothing. |
+| `POST /api/email/confirm` | holder of the link | Confirms the address (the button on the card). |
+| `POST /api/password/forgot` | anyone | Sends a reset link to the login's confirmed mailbox. Same answer always. |
+| `POST /api/password/reset/check` | holder of the link | Is the link still good, and for which login. |
+| `POST /api/password/reset` | holder of the link | Sets the new password. |
+| `DELETE /api/platform/people/:username/email` | System Administrator | Takes a login's email away (a wrong mailbox, or one handed to another person). |
+| `GET /api/me` | signed in | Gains `account` (my email, waiting address, last date, locked) and, for C2M, `roleName`. Nothing removed. |
+| `GET /api/platform/users` | System Administrator | Each row gains `loginEmail`, `loginEmailPending`, `loginEmailConfirmedAt`; the answer gains `loginEmail` (last date, lock). |
+
+Counts that stop abuse: 6 tries an hour per login to add an email (a
+mistyped address is not counted); 3 reset links an hour per login. A link's own protection is its 256-bit random token.
+
+**Logged actions** (all in `platform_access_log`, never a password or a
+token): `email.add`, `email.confirm`, `email.remove`,
+`account.reset_request`, `account.password_reset_email`.
+
+### The password rule (E7)
+
+Owner: Tahir (COO). Code: `platform-password.js`. Date: 5 Dec 2026.
+
+| No. | Rule | Sentence the person sees |
+|---|---|---|
+| 1 | 8 or more characters. Longer is better: a phrase of several words is the best password. | "The password needs 8 or more characters. A phrase of several words is best." |
+| 2 | At least 2 of these 3 kinds: letters, numbers, special characters. A space counts as a special character, so a phrase of several words passes. | "The password needs at least 2 of these 3: letters, numbers, special characters (a space counts)." |
+| 3 | Not a commonly guessed password: the well-known ones ("Password1", "Welcome@123", "pakistan786"), also with capitals, numbers, signs and the usual swaps ("P@ssw0rd"); keyboard and number runs ("qwerty123", "a1b2c3d4"); VAN's own words and app codes ("van@2026", "O2S@2026!"); the person's own name, username or mailbox name. | "That password is one of the commonly guessed ones…" or "A password built from your own name, username or the company name is easy to guess…" |
+| 4 | Not a password known from a data breach. | "That password is in a list of passwords leaked in data breaches…" |
+
+Where it is asked (every place the platform sets a password):
+
+| Place | Route |
+|---|---|
+| A person changes their own password (Your page; O2S's "Change my password" uses the same route) | `POST /api/me/password` |
+| A person sets a new password from the emailed link | `POST /api/password/reset` |
+| A System Administrator creates a login | `POST /api/platform/users` |
+| A System Administrator sets a new password for someone | `POST /api/platform/people/:username/password` |
+
+The launcher shows the rule beside each of the 4 password fields and checks
+rules 1 and 2 before sending. The server is the judge of all 4.
+
+Rule 4 uses an outside service: the public "Pwned Passwords" list
+(`api.pwnedpasswords.com`). The server sends the first 5 characters of the
+SHA-1 of the password and compares the answer itself. The password never
+leaves the server, and nothing about who is asking is sent. If the list does
+not answer in 3 seconds the check is skipped and the other 3 rules decide,
+so setting a password never depends on that service. Switch:
+`PW_BREACH_CHECK=off`. Checked on 5 Dec 2026 from the development
+computer: the list answered in about 1 second. Not confirmed: that the live
+server (Render) can reach it; if it cannot, rule 4 is skipped there and
+nothing else changes.
+
+The rule judges NEW passwords only. The server holds only a scrambled form
+of each existing password, so a password set before 5 Dec 2026 is not judged
+until it is next changed. Not confirmed: whether everyone should be made to
+choose a new password once. Question for Tahir.
+
+Not covered (an O2S piece, `MODULE: O2S`): the 2 older O2S routes
+`POST /api/users` and `PUT /api/users/:username` still accept any
+password. The O2S screen has not called them since access moved to the
+launcher. O2S's own "Change my password" box still says "at least 6
+characters"; the server now answers with the new rule.
+
+### Your page (launcher)
+
+Under the ring on the landing view, on paper. 1 row for each system: what it
+is, the person's role, what the role is for, and the way in. 1 row for a
+System Administrator (People and access). 1 row "Your details and sign-in":
+name, username, title, company email, password, sign out. Drawn from
+`/api/me` and the launcher's own tiles.
+
+Not built: the full list of what a role may do. Each app keeps that itself
+today (O2S in its own data, C2M in `c2m_role`) and answers only a System
+Administrator. Your page points an O2S user to O2S's Guide, "My job". The
+full list comes with the central access service (study of 5 Dec 2026, waiting
+for the CTO's comments).
+
+### People and access
+
+Look only (option 1, "paper desk", Tahir, 5 Dec 2026): paper, ink, green,
+Fraunces and Public Sans. Every control is as it was. Added: a chip
+"Email not confirmed" with a count, the person's sign-in email under Login
+with a Remove button, and the 5 new actions in History and Activity.
+
+### Shared logins: check of 5 Dec 2026
+
+Live People and access, read on 5 Dec 2026: 23 logins, all switched on. Each
+carries 1 person's name, and none matches the pattern O2S calls shared
+(`kam`, `coo`, `cfo`, `qcm`, `aqcm`, `lab`, `prod`, `qa`, `sc`, `pm`,
+`finance`, with or without a number). 0 of 23 had an email on file.
+Not confirmed: whether any of the 23 is used by more than 1 person in
+practice. The system keeps no record that could show it. From 10 Dec 2026 the
+mailbox rule (E3) gives each login 1 owner.
+
+### Tests
+
+`tests/email-reset.test.js` (21 checks; throwaway database only, with P001
+and P003 applied), `tests/launcher-mypage.test.js` (11 checks; reads the
+files, no database) and `tests/password-rule.test.js` (14 checks; no
+database, no network: the leaked list is played by a stand-in).
+
+### Review of 5 Dec 2026 (same day, before any push)
+
+A second reading of the new code found these, all corrected the same day:
+the confirm link could be confirmed twice at the same moment and lose the
+address (now the link is used up first); a sending mailbox that was set but
+could not send would have locked people after the last date (now it must
+answer first); opening the confirm link confirmed without a click (now a
+button); a `name+tag@` address could link 1 mailbox to 2 logins (now
+refused); a note from a link could show to the next person signing in on the
+same browser (now cleared); what a person had typed into the password fields
+was lost when Your page was redrawn (now kept).

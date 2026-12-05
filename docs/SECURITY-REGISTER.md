@@ -282,6 +282,38 @@ R-051 (a KAM sees only his own clients) is applied in the browser: `kamRun` narr
 
 O2S's Today renderer (`o2s.html`, the `title=it.what` lines in the Today list and the escalation tables) writes each job's `what` text into HTML as is. Several job builders put typed text into it, for example the move-stock refusal (`pmvActionItems`, the Plant Manager's typed reason, the asker's name). What it allows: a person who can type a refusal reason or a name can make script run in another user's browser when that job shows on their Today. Found by the independent review of O2S 2026-12-04b; the new DC fix jobs of that build escape their text, the older builders do not. Suggested handling: escape in the renderer, or in every builder.
 
+### S-22 · A sign-in keeps working after the password is changed or reset · MODULE: PLATFORM
+**Severity: medium · Confirmed from the code · Raised 2026-12-05**
+
+The sign-in token (`makeToken` / `readToken` in `server.js`) carries the username, role, name and a 30-day expiry, and nothing tied to the password. Changing a password (`POST /api/me/password`), a System Administrator's reset, and the new reset by email (`POST /api/password/reset`, `platform-email.js`) rewrite the password only. What it allows: someone who holds a copy of a person's token stays signed in for up to 30 days after that person sets a new password. Switching the login off does stop every token at once. Suggested handling: a number per login inside the token, raised at every password change and checked in `auth()`.
+
+### S-23 · The first company email on a login is proven by the password alone · MODULE: PLATFORM
+**Severity: medium · Confirmed from the code · Raised 2026-12-05**
+
+By ruling (5 Dec 2026) each person adds their own company email with their current password and confirms it from a link (`POST /api/me/email`). A person who knows another login's password (see S-02) can link a company mailbox they control to that login, and from then on reset its password by email. What limits it: only `van.com.pk` and `vgreen.com.pk` addresses are accepted; 1 mailbox serves 1 login, so it costs them their own; every add and confirm is in the access log and shows in People and access. Suggested handling: after the last date, the System Administrator reads the "Company email confirmed" lines in Activity once against the staff list; or the mail administrator supplies the list of mailboxes and the platform accepts only the address that matches the person.
+
+### S-24 · Wrong tries of the current password are not counted when changing a password · MODULE: PLATFORM
+**Severity: low · Confirmed from the code · Raised 2026-12-05**
+
+`POST /api/me/password` (`server.js`, since 24 Sept 2026) checks the current password with no count of wrong tries. The sign-in page counts 10 per 15 minutes and adding an email counts 6 an hour. The shortest password accepted everywhere, including the new reset, is 6 characters with no other rule. What it allows: someone holding a person's token can keep guessing that person's password. Suggested handling: the same count as sign-in, and a longer minimum.
+
+Update 2026-12-05 (same day): the length part is closed by the password rule (Tahir's ruling; `platform-password.js`: 8 or more characters, 2 of 3 kinds, commonly guessed and leaked passwords refused). The missing count of wrong current passwords stays open.
+
+### S-26 · Passwords set before the password rule are not judged · MODULE: PLATFORM
+**Severity: medium · Confirmed from the code · Raised 2026-12-05**
+
+The password rule of 5 Dec 2026 judges a password only when it is set. The server holds only a scrambled form of each existing password, so every password chosen before that date stays as it is, however short or common, until its owner next changes it. The seeding routine's starting password (S-02) is among the ones the rule now refuses for new use. What it allows: an old weak password keeps working. Suggested handling: have every login choose a new password once (for example at the next sign-in, where the server sees the typed password and can judge it), on a date Tahir sets.
+
+### S-27 · Two older O2S routes set a password without the password rule · MODULE: O2S
+**Severity: low · Confirmed from the code · Raised 2026-12-05**
+
+`POST /api/users` and `PUT /api/users/:username` (`server.js`, O2S's routes, System Administrator only) still write any password they are given, with no rule. The O2S screen has not called them since access moved to the launcher (its buttons stop at `accessMoved()`), so today they are reached only by a direct call from a System Administrator's sign-in. What it allows: a System Administrator's token can set a weak password past the rule. Suggested handling: put the same rule in those 2 routes, or remove their password part, as an O2S piece.
+
+### S-25 · Counts per network address may treat every caller as one · MODULE: PLATFORM
+**Severity: low · Read from the code, not confirmed on the live server · Raised 2026-12-05**
+
+`server.js` does not set Express's `trust proxy`, so behind Render `req.ip` may be Render's own address for every caller. `platform-email.js` therefore keeps its per-address counts wide (60 forgot-password requests and 200 link checks per 15 minutes) and relies on the per-login counts and the 256-bit link tokens. What it allows: nothing by itself; a flood of forgot-password requests could use up the shared count and make real requests wait 15 minutes. Suggested handling: confirm what `req.ip` shows on Render, then set `trust proxy` to match.
+
 ## Closed items
 
 _None yet._
@@ -306,3 +338,5 @@ _None yet._
 
 | 2026-12-01 | S-19 and S-20 raised by the review of the C2M KAM path: list dates of ungranted lists in the KAM state; a KAM can issue the first numbered list. |
 | 2026-12-04 | S-21 raised by the independent review of O2S 2026-12-04b: Today job text is not escaped (older builders such as stock-move refusals). |
+| 2026-12-05 | S-22 to S-25 raised from PLATFORM while building company email and password reset by email: tokens outlive a password change; the first email is proven by the password alone; no count on wrong current passwords; per-address counts behind Render. |
+| 2026-12-05 | The password rule built (Tahir's ruling): the length part of S-24 closed. S-26 and S-27 raised: passwords set before the rule are not judged; 2 older O2S routes set a password without it. A second reading of the new email code the same day found 6 defects, all corrected before any push (listed in `docs/ACCESS-MODEL.md`, "Review of 5 Dec 2026"). |

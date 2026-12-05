@@ -88,7 +88,7 @@ it does not quietly touch both and call it one task.
 |---|---|---|
 | **O2S** (Order to Ship) | **everything under `apps/o2s/`** — `o2s.html` (the app, ~18,900 lines), `tests/` · the O2S routes in `server.js` (`/api/state`, `/api/rev`, `/api/users`) · the public lab report check for van.com.pk, `public-routes.js` (no sign-in, read-only; mounted by 1 line in `server.js`) · O2S alerts on laptop and phone, `notify-routes.js`, `sw.js`, `manifest.json`, its icons and `migrations/` (mounted by 1 guarded line in `server.js`, 16 Oct 2026) · `data/state.json` (local-file mode only) | `/o2s` (and any path not claimed by another app); `/api/public/batch/*` |
 | **PD** (Product Development) | **REMOVED 17 Oct 2026** (Tahir): `apps/pd/` deleted (git history keeps it), its routes, roles, Render disk and `pd_*` tables removed (`migrations/P002_remove_pd.sql`). The collaborator's **C2L** (Concept to Launch) replaces it; the launcher tile is C2L. `/pd`, `/pd/*` and `/drop` redirect to the launcher. | (none) |
-| **PLATFORM** (the repo itself — the base every app runs on) | **everything at the repo root that is not inside an app's folder**: `server.js` (sign-in, `/api/login`, `/api/me`, `/api/platform/*`, mounting the apps) · `launcher.html` · `migrations/` (P001, RECONCILE) · `docs/` (design, access model, architecture, restructure plan, the security register) · `tests/` · `OP-HANDOFF.md`, `OP-HANDOFF-PLATFORM.md` · `package.json`, `render.yaml`, `assets/`, `.claude/` · tables `auth_users`, `user_module_roles`, `platform_people`, `platform_access_log` | `/` |
+| **PLATFORM** (the repo itself — the base every app runs on) | **everything at the repo root that is not inside an app's folder**: `server.js` (sign-in, `/api/login`, `/api/me`, `/api/platform/*`, mounting the apps) · `platform-email.js` (company email on every login, password reset by email: `/api/me/email`, `/api/email/confirm`, `/api/password/*`; 5 Dec 2026) · `platform-password.js` (the one password rule, asked wherever the platform sets a password; 5 Dec 2026) · `launcher.html` (sign-in, the ring, Your page, People and access) · `migrations/` (P001, P002, P003, RECONCILE) · `docs/` (design, access model, architecture, restructure plan, the security register) · `tests/` · `OP-HANDOFF.md`, `OP-HANDOFF-PLATFORM.md` · `package.json`, `render.yaml`, `assets/`, `.claude/` · tables `auth_users`, `user_module_roles`, `platform_people`, `platform_access_log`, `platform_login_email`, `platform_email_token` | `/` |
 | **C2M** (Cost to Margin) | **everything under `apps/c2m/`** (being integrated, 17 Oct 2026: platform part ready, app files arrive in step 3) — `c2m.html`, `c2m-routes.js` (every `/c2m` and `/api/c2m/*` route, mounted from `server.js` by 1 guarded line), `c2m-engine.js`, `c2m-lib.js`, `c2m-o2s.js` (reads O2S `app_state`, read-only: the exception in `docs/RESTRUCTURE-PLAN.md` §3.5), `c2m-pricelist.js`, `migrations/`, `docs/` · tables `c2m_*` · owns cost, recipes and price (§2) | `/c2m` (launcher tile closed until it opens) |
 | **HRMS** | **not in this repo.** A separate Django app with its own login at `van-hrms-31hl.onrender.com`; the launcher card only links to it | its own address |
 | **QMS, CRMS** | not built | "Coming soon" cards |
@@ -240,15 +240,21 @@ and a live one, it ships the live one and writes the remainder down.
   28 Sept, production 16 Oct 2026 (by Tahir in phpMyAdmin). Design:
   `docs/PLATFORM-DESIGN.md`. What exists: `docs/ACCESS-MODEL.md`.
   State and next steps: `OP-HANDOFF-PLATFORM.md`, entry of 28 Sept.
+  5 Dec 2026: company email on every login, password reset by email, Your page
+  and the paper look of People and access are built (migration P003, local
+  done; production by Tahir). Rules: `docs/ACCESS-MODEL.md`, last section.
+  State: `OP-HANDOFF-PLATFORM.md`, last entry of 5 Dec.
 - **Nigehbaan** (compliance app, separate folder `E:\VAN Compliance System`,
   read-only to this repo's sessions) will join as a module inside this
   server. Its open questions are in `OP-HANDOFF-PLATFORM.md`.
 - **Tests:** O2S `apps/o2s/tests/` (Guide pinned by `guide.test.js`), PD
   `apps/pd/tests/` (408 passing at the last run, 10 Sept), PLATFORM
   `tests/people-access.test.js` (19 of 19 on 27 Sept; runs only on a
-  throwaway database copy).
+  throwaway database copy), `tests/email-reset.test.js` (21 of 21 on 5 Dec;
+  throwaway copy only), `tests/launcher-mypage.test.js` (11 of 11; no database)
+  and `tests/password-rule.test.js` (14 of 14; no database, no network).
 - **Security findings** go to `docs/SECURITY-REGISTER.md`
-  (S-01 to S-06), per §2A.
+  (S-01 to S-27 on 5 Dec 2026), per §2A.
 
 ---
 

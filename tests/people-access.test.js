@@ -45,7 +45,7 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
   const accounts = (await q('SELECT username FROM auth_users ORDER BY username')).map(r => r.username);
   for (const u of accounts) { const s = crypto.randomBytes(16).toString('hex'); await q('UPDATE auth_users SET pass_hash=?, active=1 WHERE username=?', [s + ':' + crypto.scryptSync(PW, s, 64).toString('hex'), u]); }
 
-  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test' }), stdio: ['ignore', 'pipe', 'pipe'] });
+  srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
   let bootLog = ''; srv.stdout.on('data', d => bootLog += d); srv.stderr.on('data', d => bootLog += d);
   for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} }
 
@@ -107,7 +107,7 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
   });
   await test('the switch-off survives a server restart', async () => {
     srv.kill(); await new Promise(r => setTimeout(r, 600));
-    srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test' }), stdio: ['ignore', 'pipe', 'pipe'] });
+    srv = spawn('node', ['server.js'], { cwd: ROOT, env: Object.assign({}, process.env, { PORT: String(PORT), SESSION_SECRET: 'gate1-test', PW_BREACH_CHECK: 'off' }), stdio: ['ignore', 'pipe', 'pipe'] });
     srv.stdout.on('data', d => bootLog += d);
     for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} }
     assert.strictEqual((await login('zain')).status, 403);
@@ -220,10 +220,12 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
   });
   await test('new password: the old one stops, the new one works, the log never holds it', async () => {
     // 24 Oct 2026: the test makes its own login (live data has no 'lab' login).
-    assert.strictEqual((await call('POST', '/api/platform/users', T, { username: 'pw.test', name: 'Password Test', password: PW })).status, 200);
+    assert.strictEqual((await call('POST', '/api/platform/users', T, { username: 'pw.test', name: 'Password Test', password: 'test1234' })).status, 400, 'the password rule of 5 Dec 2026 refuses a commonly guessed first password');
+    assert.strictEqual((await call('POST', '/api/platform/users', T, { username: 'pw.test', name: 'Password Test', password: 'first-light-7' })).status, 200);
+    assert.strictEqual((await login('pw.test', 'first-light-7')).status, 200);
     assert.strictEqual((await call('POST', '/api/platform/people/pw.test/password', T, { password: '123' })).status, 400);
     assert.strictEqual((await call('POST', '/api/platform/people/pw.test/password', T, { password: 'fresh-pass-1' })).status, 200);
-    assert.strictEqual((await login('pw.test')).status, 401);
+    assert.strictEqual((await login('pw.test', 'first-light-7')).status, 401);
     assert.strictEqual((await login('pw.test', 'fresh-pass-1')).status, 200);
     const rows = await logRows('pw.test');
     assert.ok(rows.some(x => x.action === 'account.password_reset'));
@@ -284,8 +286,8 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
     assert.deepStrictEqual(missing.map(key), []);
     assert.strictEqual(after.filter(a => !b.has(key(a))).length, 0, 'no grant added or changed');
   });
-  await test('every account signs in at the end (lab with its new password)', async () => {
-    for (const u of accounts) { const l = await login(u, u === 'lab' ? 'fresh-pass-1' : PW); assert.strictEqual(l.status, 200, u + ' got ' + l.status); }
+  await test('every account signs in at the end', async () => {   // 5 Dec 2026: the new password is set on the test's own login pw.test (since 24 Oct), so lab keeps the test password
+    for (const u of accounts) { const l = await login(u); assert.strictEqual(l.status, 200, u + ' got ' + l.status); }
   });
 
   srv.kill(); await db.end();

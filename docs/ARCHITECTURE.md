@@ -25,7 +25,10 @@ Everyone lands on the **launcher** (`/`), which shows every subsystem as a tile
 and unlocks the ones the signed-in person is allowed to enter. Since 5 Dec 2026
 the tiles are drawn as parts of a ring ("The wheel", in the look of van.com.pk);
 the tiles stay in the page as the source of each link and lock
-(`OP-HANDOFF-PLATFORM.md`, entry of 5 Dec 2026).
+(`OP-HANDOFF-PLATFORM.md`, entry of 5 Dec 2026). Under the ring is **Your page**
+(5 Dec 2026): each person's role in each system, their details, their company
+email and their password. The sign-in card has **Forgot password?**; see
+`docs/ACCESS-MODEL.md`, section "Company email on every login".
 
 ---
 
@@ -40,8 +43,11 @@ the full detail.
 VAN-OP/                   THE PLATFORM
 ├─ server.js              Sign-in, sessions, /api/me, /api/platform/*, the shared
 │                         data store, and the mount points for each app
-├─ launcher.html          Front door (the platform launcher)
-├─ migrations/            Platform tables (P001, the 25 Sept role reconcile)
+├─ platform-email.js      Company email on every login, and password reset by email
+├─ platform-password.js   The one password rule, asked wherever the platform sets a password
+│                         (5 Dec 2026; mounted by 1 guarded line in server.js)
+├─ launcher.html          Front door (the platform launcher), Your page, People and access
+├─ migrations/            Platform tables (P001, P003, the 25 Sept role reconcile)
 ├─ tests/                 Platform tests (throwaway database only)
 ├─ docs/                  Platform documents, incl. this file and the security register
 ├─ assets/                Shared brand assets (van-logo.png, van-emblem.png, favicon.png)
@@ -88,6 +94,7 @@ A subsystem = **a front-end page + an API namespace + its own tables + a role se
 | Route | Serves |
 |-------|--------|
 | `/assets/*` | Shared brand assets (static, cacheable) |
+| `/api/me/email`, `/api/email/confirm`, `/api/password/*` | Company email and password reset by email, `platform-email.js` (5 Dec 2026). The links in the emails open `/?confirm=…` and `/?reset=…` on the launcher |
 | `/`, `/launcher` | `launcher.html` (front door) |
 | `/drop`, `/pd`, `/pd/*` | redirect to the launcher (PD removed 17 Oct 2026; C2L replaces it) |
 | `/c2m`, `/api/c2m/*` | C2M (Cost to Margin), `apps/c2m/c2m-routes.js`. Mounted by 1 guarded line in `server.js` only when that file exists, before the `/api` 404 and the O2S catch-all; handed `{ pdq, pool, auth, path, fs, crypto }` (the pool for its transactions). Without a database pool it answers 503 itself (17 Oct 2026) |

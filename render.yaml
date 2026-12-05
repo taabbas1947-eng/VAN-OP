@@ -29,8 +29,19 @@ services:
         sync: false
       - key: VAPID_SUBJECT
         sync: false
-      # --- notifications: uncomment once the mail transport is chosen ---
+      # Company email on every login, and password reset by email (5 Dec 2026, platform-email.js).
+      # MAIL_TRANSPORT is the sending mailbox as an SMTP address, set by hand in the Render dashboard, for example
+      #   smtps://no-reply%40van.com.pk:THE-PASSWORD@mail.van.com.pk:465   (write @ in the user name as %40)
+      # MAIL_FROM is the sender shown, for example: VAN Systems <no-reply@van.com.pk>
+      # Until MAIL_TRANSPORT is set AND that mailbox has answered a test sign-in (the server tries at start and
+      # every 10 minutes, and says so in its log), nobody is asked for an email and nobody is locked.
+      # Uncomment these 2 once the sending mailbox is chosen (or add them by hand in the Render dashboard):
       # - key: MAIL_TRANSPORT
       #   sync: false
       # - key: MAIL_FROM
       #   sync: false
+      # Optional, with their defaults: PUBLIC_URL (Render's own address), EMAIL_DOMAINS (van.com.pk,vgreen.com.pk),
+      # EMAIL_LAST_DATE (2026-12-10), EMAIL_GATE (launcher; off | launcher | enforce). See docs/ACCESS-MODEL.md.
+      # The password rule (5 Dec 2026, platform-password.js) asks the public leaked-passwords list
+      # (api.pwnedpasswords.com; only 5 characters of a hash go out). PW_BREACH_CHECK=off stops that one check.
+      # Never set MAIL_DEV_LOG here: it prints sign-in links to the log (local testing only).

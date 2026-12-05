@@ -306,6 +306,8 @@ The password rule of 5 Dec 2026 judges a password only when it is set. The serve
 
 Update 2026-12-05 (same day): Tahir ruled it. Built in `platform-pwstate.js`: from 10 Dec 2026 every login is signed out once and must choose a new password at sign-in. It takes effect on the live server only once migration P004 is run there. Close this item when the People and access chip "New password due" reads 0.
 
+Update 2026-12-05 (later the same day): Tahir reports P004 run on production. Every login now sees the note to choose a new password; from 10 Dec 2026 a login that has not chosen is stopped. The item stays open until the chip reads 0.
+
 ### S-27 · Two older O2S routes set a password without the password rule · MODULE: O2S
 **Severity: low · Confirmed from the code · Raised 2026-12-05**
 

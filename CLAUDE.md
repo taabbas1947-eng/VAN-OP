@@ -242,9 +242,10 @@ and a live one, it ships the live one and writes the remainder down.
   State and next steps: `OP-HANDOFF-PLATFORM.md`, entry of 28 Sept.
   5 Dec 2026: company email on every login, password reset by email, Your page
   and the paper look of People and access are built (migration P003, local
-  done; production by Tahir). Rules: `docs/ACCESS-MODEL.md`, last section.
+  done; production done by 5 Dec 2026, reported by Tahir). Rules: `docs/ACCESS-MODEL.md`, last section.
   The same day: the password rule, and everyone chooses a new password once
-  from 10 Dec 2026 (migration P004, local done; production by Tahir).
+  from 10 Dec 2026 (migration P004: local done; production done 5 Dec 2026,
+  reported by Tahir).
   State: `OP-HANDOFF-PLATFORM.md`, last 2 entries of 5 Dec.
 - **Nigehbaan** (compliance app, separate folder `E:\VAN Compliance System`,
   read-only to this repo's sessions) will join as a module inside this

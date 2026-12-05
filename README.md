@@ -21,7 +21,7 @@ which app, the standing rules, and where things stand today (§3.0).
 | `apps/c2m/` | **C2M — Cost to Margin.** `c2m.html`, `c2m-routes.js` (every `/c2m` and `/api/c2m/*` route), engine, lib, O2S copy, price-list PDFs, `migrations/`, `docs/`. Live in stages since 17 Oct 2026. |
 | `apps/nigehbaan/` | **Nigehbaan** (compliance and risk): plan and demo; not built yet. |
 | (PD) | **PD — Product Development was removed on 17 Oct 2026**; the collaborator's C2L replaces it. Its files are in git history. |
-| `migrations/` | The platform's database changes: P001 (people and the access log), P002 (PD removed), P003 (login email and one-time links), the 25 Sept role reconcile. |
+| `migrations/` | The platform's database changes: P001 (people and the access log), P002 (PD removed), P003 (login email and one-time links), P004 (who has chosen their own password), the 25 Sept role reconcile. |
 | `docs/` | The platform's documents: design, access model, architecture, restructure plan, and the **security register**. |
 | `tests/` | The platform's tests. Run only against a throwaway database copy. |
 | `OP-HANDOFF.md` | The index of the session logs. The platform's log is `OP-HANDOFF-PLATFORM.md`; each app keeps its own in its folder (`apps/o2s/OP-HANDOFF-O2S.md`, `apps/c2m/OP-HANDOFF-C2M.md`, `apps/nigehbaan/OP-HANDOFF-NIGEHBAAN.md`). Start at the last "RESUME HERE" entry. |

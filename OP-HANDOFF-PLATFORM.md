@@ -1661,3 +1661,20 @@ is needed. Tahir pushes main from GitHub Desktop when ready; Render deploys main
 - Seen in the browser on the throwaway server (`van_p003_test`): Not added yet → form → One step left → the emailed link → Confirmed on 5 Dec 2026; Due before 10 Dec 2026 → form → Chosen on 5 Dec 2026; email switched off (Not open yet, and Confirmed for an address already confirmed); an ordinary user and a System Administrator; phone width with no sideways scroll.
 - Production today: P003 and the sending mailbox decide what the email card says. Until both are there it reads "Not open yet: nothing for you to do today". Until P004 is there the password card has no tag.
 - Next: unchanged from the third entry (P003 and P004 on production by Tahir or Ahmer; the sending mailbox on Render; the role page waits for Ahmer's final "VAN Systems Access Design" artifact).
+
+## 5 Dec 2026 (fifth entry) — Migration P004 is on production (MODULE: PLATFORM) — NOT PUSHED
+- Tahir reports that he has run `migrations/P004_password_state.PRODUCTION.sql` on production. I did not check production myself: that needs a sign-in or a database look, and I did neither.
+- No restart is needed. The live server looks for the table every 30 seconds and reloads who has chosen every 60 seconds (`platform-pwstate.js`).
+- What happens from now on: before 10 Dec 2026 nobody is stopped. Every login sees the note "choose a new password", and Your page's password card shows its tag. From 10 Dec 2026, 00:00 Pakistan time, a login that has not chosen is signed out of every app and must choose at sign-in. This includes the 2 System Administrators.
+- How to see it is working: in People and access, the System Administrator sees the chip "New password due", with the number still to choose. When it reads 0, close S-26 in `docs/SECURITY-REGISTER.md`.
+- Not confirmed: whether P003 is on production. Ahmer was asked to run it (see the correction in the second entry). P004 does not need P003, but until P003 is there and the sending mailbox is set, a person who forgets the new password needs a System Administrator.
+- Correction to the fourth entry: its heading says NOT PUSHED, but that work was pushed the same day (commit `a03711b`, "platform").
+- Files changed: `CLAUDE.md` (§3.0, the P004 line), `docs/SECURITY-REGISTER.md` (S-26, 1 dated update line), and this file. Nothing under `apps/`. No code and no migration changed.
+- Next: P003 on production, if it is not there yet; the sending mailbox on Render (`MAIL_TRANSPORT`, `MAIL_FROM`). The role page still waits for Ahmer's final "VAN Systems Access Design" artifact.
+
+## 5 Dec 2026 (sixth entry) — Migration P003 is on production too (MODULE: PLATFORM) — NOT PUSHED
+- Tahir reports that P003 (`migrations/P003_login_email_and_reset.PRODUCTION.sql`) is on production. This answers the "Not confirmed" point in the fifth entry. I did not check production myself.
+- What changes on the live site: nothing visible yet. Company email and reset by email open only when the tables are there AND the sending mailbox works (`platform-email.js`, `ready`). Until `MAIL_TRANSPORT` and `MAIL_FROM` are set on Render and the mailbox answers a test, Your page's email card reads "Not open yet: nothing for you to do today". Nobody is asked for an email and nobody is locked.
+- Until then, anyone who forgets their new password after 10 Dec 2026 needs a System Administrator ("Set new password"). That password only lets them in; they then choose their own.
+- Files changed: `CLAUDE.md` (§3.0, the P003 line), `docs/ARCHITECTURE.md` and `README.md` (P004 added to the list of migrations, which stopped at P003), and this file. Nothing under `apps/`. No code and no migration changed.
+- Next: the sending mailbox on Render (Tahir or Ahmer), then the timing of `EMAIL_GATE=enforce`. The role page still waits for Ahmer's final "VAN Systems Access Design" artifact.

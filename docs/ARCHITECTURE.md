@@ -49,7 +49,7 @@ VAN-OP/                   THE PLATFORM
 ├─ platform-pwstate.js    Everyone chooses a new password once; an administrator-set one is only a way in
 │                         (5 Dec 2026; mounted by 1 guarded line in server.js)
 ├─ launcher.html          Front door (the platform launcher), Your page, People and access
-├─ migrations/            Platform tables (P001, P003, the 25 Sept role reconcile)
+├─ migrations/            Platform tables (P001, P003, P004, the 25 Sept role reconcile)
 ├─ tests/                 Platform tests (throwaway database only)
 ├─ docs/                  Platform documents, incl. this file and the security register
 ├─ assets/                Shared brand assets (van-logo.png, van-emblem.png, favicon.png)

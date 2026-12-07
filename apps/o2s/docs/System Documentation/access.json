@@ -1624,6 +1624,39 @@
      }
     }
    ]
+  },
+  {
+   "id": "AC-20",
+   "title": "Preview as (2026-12-07a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-062"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-400",
+    "POST /api/o2s/preview"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "System Administrator",
+        "Open O2S as any person or any O2S role, read only, for 30 minutes, from People and access. Each preview is 1 line in the access log."
+       ],
+       [
+        "Every other login",
+        "No preview. The server refuses (403)."
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

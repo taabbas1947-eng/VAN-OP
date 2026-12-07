@@ -43,6 +43,31 @@ const stepTxt = st => /^(Approved|Earlier|Closed)/.test(STEP[st] || '') ? STEP[s
 const STEP_ROLE = { draft: 'production', review: 'qc', endorse: 'plant', cost: 'cfo' };
 /* Access: what this person may do comes from the ticks on their role, not from the role's name. */
 let PV = null, PVBACK = null; const KM = { sel: null, copy: false }; /* KAM lists: PV is the manager whose screen Tahir or Yawar is looking at (read only) */
+/* Preview as (Tahir, 7 Dec 2026, D-233): the System Administrator opens C2M as any person (/c2m?preview=username) or any role
+   (/c2m?previewRole=key), from People and access. This tab only (sessionStorage), read only, ends by itself after 30 minutes.
+   Every request of the tab carries the preview, so the server answers as that person or role and refuses every save. */
+const PVX_MS = 30 * 60 * 1000; let PVX_ENDED = false;
+const PVX = (() => { try {
+  const q = new URLSearchParams(location.search), u = (q.get('preview') || '').trim().toLowerCase(), r = (q.get('previewRole') || '').trim();
+  if (q.has('pvEnded')) PVX_ENDED = true;
+  if (u || r) sessionStorage.setItem('c2m.preview', JSON.stringify({ u: u || null, r: u ? null : r, at: Date.now() }));
+  if (u || r || q.has('pvEnded')) { ['preview', 'previewRole', 'pvEnded'].forEach(k => q.delete(k)); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+  const v = JSON.parse(sessionStorage.getItem('c2m.preview') || 'null');
+  if (!v || !(v.u || v.r)) return null;
+  if (!(Date.now() - Number(v.at) < PVX_MS)) { sessionStorage.removeItem('c2m.preview'); PVX_ENDED = true; return null; }
+  return { u: v.u || null, r: v.r || null, at: Number(v.at) };
+} catch (_) { return null; } })();
+/** Any preview showing: this tab's Preview as, or a KAM's screen. Nothing is saved and nothing is marked seen. */
+const PRE = () => !!(PV || PVX);
+function pvxEnd(ended) { try { sessionStorage.removeItem('c2m.preview'); } catch (_) {} location.replace('/c2m' + (ended ? '?pvEnded=1' : '')); }
+if (PVX) setTimeout(() => pvxEnd(true), Math.max(0, PVX.at + PVX_MS - Date.now()));
+document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('[data-pvx-end]'); if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); pvxEnd(false); }, true);
+/* review 7 Dec: a preview belongs to 1 visit (going back to the launcher from the tab ends it); after 30 minutes the administrator's
+   own page says so until he presses OK; a red frame and a badge stay in view while he scrolls */
+document.addEventListener('click', e => { if (!PVX || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.target && e.target.closest && e.target.closest('a[href="/"]'); if (a && a.target !== '_blank') { try { sessionStorage.removeItem('c2m.preview'); } catch (_) {} } }, true); // only a plain click that leaves this tab
+document.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('[data-pvx-ok]'); if (!t) return; e.preventDefault(); PVX_ENDED = false; render(); }, true);
+if (PVX) { try { document.documentElement.classList.add('pvx-on'); } catch (_) {} }
+const PV_READONLY = /\/pricedocs\/preview$|\/lists\/master\/preview$/; // these 2 only draw a draft; they save nothing (c2m-routes readOnlyPost)
 const CAN = a => !!(ST && ST.me && Array.isArray(ST.me.actions) && ST.me.actions.includes(a));
 const ADM = () => !!(ST && ST.me && ST.me.admin);
 const VIEWER = () => !CAN('see.products') && CAN('see.granted_lists');
@@ -94,9 +119,9 @@ function openPanel(p, t) { pan = p; panFocus = true; propose = null; rev = null;
 function toast(t, err) { const e = $('toast'); e.setAttribute('role', err ? 'alert' : 'status'); e.setAttribute('aria-live', err ? 'assertive' : 'polite'); e.textContent = t; e.hidden = false; e.classList.toggle('err', !!err); /* push 10e (C-15, C-26): an error shows over every box and is read out at once */ clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, err ? 9000 : 4000); }
 /* On VAN Systems the platform keeps the sign-in token in localStorage (van_token) and checks a Bearer header.
  * Locally the harness cookie is used instead; both are sent. */
-function authH() { let t = null; try { t = localStorage.getItem('van_token'); } catch (_) {} return t ? { Authorization: 'Bearer ' + t } : {}; }
+function authH() { let t = null; try { t = localStorage.getItem('van_token'); } catch (_) {} const h = t ? { Authorization: 'Bearer ' + t } : {}; if (PVX) { if (PVX.u) h['X-C2M-Preview-User'] = PVX.u; else h['X-C2M-Preview-Role'] = PVX.r; } return h; } // D-233: a preview tab says so on every request
 async function api(path, body) {
-  if (PV && body !== undefined) throw new Error('This is a preview. Nothing is saved.');
+  if (PRE() && body !== undefined && !(PVX && PV_READONLY.test(path))) throw new Error('This is a preview. Nothing is saved.'); // the KAM screen (PV) sends no preview header, so it keeps refusing them
   let r; try { r = await fetch(path, body === undefined ? { headers: authH() } : { method: 'POST', headers: { 'Content-Type': 'application/json', ...authH() }, body: JSON.stringify(body) }); }
   catch (_) { throw new Error(body === undefined ? 'C2M could not reach the server. Check the internet connection and try again.' : 'C2M could not reach the server. Nothing was saved. Check the internet connection and try again.'); } // not the browser's Failed to fetch (push 2a)
   const j = await r.json().catch(() => ({}));
@@ -2274,6 +2299,8 @@ const CHANGELOG = [
  { t: 'A list revision waiting for the COO can now be taken back by the person who sent it: Take back, under List revisions. A price or a list revision the COO sent back can be dropped with Drop it when it is no longer wanted.', for: ['price.propose', 'list.revise'], guide: 'Correct a mistake' },
  { t: 'A new price within 0.05 points of its target no longer asks for a below-target reason: it already showed as on target.', for: ['price.propose'], guide: 'Change a client price or a target GP' },
  { t: 'A GP target of 100% or more is refused in Settings. Edit this product refuses a packing bill that is out of use, as Costs, Packing cost does.', for: ['settings.edit', 'client.add'], guide: null }] },
+  { ver: '2026-12-07c', date: '2026-12-07', title: 'Preview as: see a person\'s page as they see it', items: [
+ { t: 'The System Administrator can open C2M as any person or any role, from People and access (Preview as), and see their page as they see it: their jobs, their places, their rights. The one-time pages a person sees at sign-in (the role page to sign, What changed) are not shown. It opens in its own tab under a red band, is read only, and ends by itself after 30 minutes. Each preview is written in the access log, in that person\'s history.', for: ['admin'], guide: null }] },
   { ver: '2026-12-07b', date: '2026-12-07', title: 'Today now lists what your job still needs', items: [
  { t: 'New job on Today: products with no declared grade, what each label promises. Until a product has its declared grade, C2M cannot check its recipes against the label.', for: ['grade.declare'], guide: 'Enter a product\'s declared grade', critical: true },
  { t: 'New job on Today: materials with no dated certificate. Type each certificate number and its date on the material card.', for: ['nutrient.edit'], guide: 'Enter a material\'s nutrients', critical: true },
@@ -2468,7 +2495,7 @@ const ROLE_PAGES = {
     jobs: null, done: 'Your first place says nothing needs you.', notDo: 'The places not listed here are not part of your role.', readNote: 'Each person in such a role sees their own places and jobs on this page.' } };
 const RP_FLOW = ['Production Manager writes', 'QC Head checks', 'Plant Manager endorses', 'CFO approves cost'];
 /** Which role page is this person's: null for the COO (does not sign) and while looking at a manager's screen. */
-function rolePageKey() { if (!ST || !ST.me || ST.me.admin || PV) return null; const r = ST.me.role; if (['production', 'qc', 'plant', 'cfo', 'viewer'].includes(r)) return r; return (ST.me.nav || []).includes('lists') && !(ST.me.nav || []).some(n => ['products', 'recipes', 'costs', 'margin'].includes(n)) ? 'viewer' : 'custom'; }
+function rolePageKey() { if (!ST || !ST.me || ST.me.admin || PRE()) return null; const r = ST.me.role; if (['production', 'qc', 'plant', 'cfo', 'viewer'].includes(r)) return r; return (ST.me.nav || []).includes('lists') && !(ST.me.nav || []).some(n => ['products', 'recipes', 'costs', 'margin'].includes(n)) ? 'viewer' : 'custom'; }
 const rpId = k => `${k}:${ROLE_PAGES[k].ver}`;
 /** The page itself. mode: sign (fills the screen, ends with the tick and Sign) or read (from the Guide, or the COO reading a role's page). */
 function rolePageHtml(k, mode, who) {
@@ -2539,7 +2566,7 @@ const wnMine = () => CLX().filter(c => wnLines(c).length);
 /** D-232 (Tahir, 7 Dec 2026): only a line marked critical (a new job, a changed step in a job, or something C2M now refuses) shows at login; every line stays in the Guide, What changed. */
 const wnCrit = c => wnLines(c).filter(it => it.critical && (!ADM() || it.critAdmin)); // the administrator holds every action, so he sees a critical line only when the job reaches him too (critAdmin)
 function checkWhatsNew() {
-  const CL = CLX(); if (_wnShown || _rpShown || !ST || !ST.me || PV || !CL.length) return; // push 7e: the role page comes first
+  const CL = CLX(); if (_wnShown || _rpShown || !ST || !ST.me || PRE() || !CL.length) return; // push 7e: the role page comes first
   let seen = ''; try { seen = localStorage.getItem(wnKey()) || ''; } catch (_) {}
   const late = wnHeld(); // entries held back earlier (they waited for migration 014) and now shown, though older than the last one seen
   const latest = CL[CL.length - 1].ver; if (seen === latest && !CL.some(c => late.includes(c.ver))) return;
@@ -2718,7 +2745,7 @@ function renderPage0() {
   <nav aria-label="Screens">${navHtml}</nav>${hasMore ? `<button class="more${(M.more || []).length ? ' desk' : ''}" data-more aria-label="More places" aria-expanded="${moreOpen}"${(M.more || []).includes(scr) || (!p4.includes(scr) && M.nav.includes(scr)) ? ' aria-current="true"' : ''}>${ICON.more}More</button>` : ''}
   <button class="findbtn" data-finder title="Find anything (Ctrl K)" aria-label="Find anything">${ICON.search}<span>Find anything</span><kbd>Ctrl K</kbd></button>
   <div class="foot"><span class="pp"><b>${esc(String(M.name || M.user).trim().split(/\s+/)[0])}</b><span class="who2">${esc(M.label)}</span></span>${(M.more || []).includes('setup') ? `<button class="ib" data-scr="setup" aria-current="${scr === 'setup'}" title="Setup" aria-label="Setup">${ICON.gear}</button>` : ''}${(M.more || []).includes('guide') ? `<button class="ib" data-scr="guide" aria-current="${scr === 'guide'}" title="Guide" aria-label="Guide">${ICON.guide}</button>` : ''}<a href="/" class="launch" title="Back to the VAN Systems launcher" aria-label="Back to the VAN Systems launcher"><span class="lw">Back to launcher</span><span class="ls">Launcher</span><svg class="li" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a><a href="/" data-signout>Sign out</a></div></aside>`;
-  paint(app, hdrHtml, (ST.preview ? vPvBar() : '') + mainHtml, over, (pan ? vPanel() : '') + (moreOpen ? vMore(p4) : '') + (finder ? vFinder() : '')); // push 10l (C-23)
+  paint(app, hdrHtml, (PVX ? vPvxBar() : PVX_ENDED ? vPvxEndedBar() : '') + (ST.preview ? vPvBar() : '') + mainHtml, over, (pan ? vPanel() : '') + (moreOpen ? vMore(p4) : '') + (finder ? vFinder() : '')); // push 10l (C-23)
   if (finder) { const f = $('fq'); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } return; }
   if (moreOpen) { const sh = document.querySelector('.sheet'), mb = document.querySelector('[data-more]'); /* D-113: on a wide screen More opens as a menu under its own button, not as a sheet at the foot of the page */
     if (sh) { sh.classList.remove('pop'); sh.removeAttribute('style'); } if (sh && mb && innerWidth > 760) { const r = mb.getBoundingClientRect(); sh.classList.add('pop'); sh.style.left = Math.max(8, Math.min(r.left, innerWidth - 280)) + 'px'; if (r.bottom + 330 > innerHeight && r.top > 330) { sh.style.top = 'auto'; sh.style.bottom = (innerHeight - r.top + 6) + 'px'; } else sh.style.top = (r.bottom + 6) + 'px'; }
@@ -4397,7 +4424,7 @@ function rtClick(t, d) {
   if (d.rtq) { s.q = d.rtq; [s.from, s.till] = rtRange(d.rtq); return false; }
   if ('rtcols' in d) { s.colsOpen = !s.colsOpen; return false; }
   if (d.rtcol != null) { let hide = s.hide || def.cols.filter(c => c.off).map(c => c.k); hide = t.checked ? hide.filter(x => x !== d.rtcol) : hide.concat(d.rtcol);
-    if (hide.length >= def.cols.length) { toast('Keep at least 1 column.', true); return false; } s.hide = hide; try { localStorage.setItem('c2m.rtcols.' + k, JSON.stringify(hide)); } catch (_) {} return false; }
+    if (hide.length >= def.cols.length) { toast('Keep at least 1 column.', true); return false; } s.hide = hide; if (!PRE()) { try { localStorage.setItem('c2m.rtcols.' + k, JSON.stringify(hide)); } catch (_) {} } return false; }
   if (d.rttick != null) { if (t.checked) s.ticks.add(d.rttick); else s.ticks.delete(d.rttick); return false; }
   if ('rtall' in d) { if (t.checked) def.rows.forEach(r => s.ticks.add(r._id)); else s.ticks.clear(); return false; }
   if (d.rtdl) { rtDownload(k, d.rtdl); return true; }
@@ -4460,7 +4487,7 @@ const REPORTS = [
   { k: 'ageing', g: 'Control', t: 'Approvals ageing', q: 'What waits, with whom, for how long?' }, { k: 'quality', g: 'Control', t: 'Margin data quality', q: 'How much of the GP shown can we trust?' }, { k: 'books', g: 'Control', t: 'Tie to the books', q: 'Do C2M sales and COGS agree with the ERP?' }]; // push 5a (D-157): Conversion recovery left "Coming later": Costs, Month end answers it
 let rep = null, repQ = '', brMonth = null, brGrp = 'wl', poF = 'all', lcF = 'flag';
 const seenGet = k => { try { return localStorage.getItem('c2m.seen.' + k); } catch (_) { return null; } };
-const seenSet = (k, v) => { try { localStorage.setItem('c2m.seen.' + k, v); } catch (_) {} };
+const seenSet = (k, v) => { if (PRE()) return; try { localStorage.setItem('c2m.seen.' + k, v); } catch (_) {} }; // D-233: a preview marks nothing seen
 /** What makes a built report "new since you last looked" (R1): a new closed month, or new PO lines. Kept in this browser only. */
 const repSig = k => k === 'bridge' ? (bridge().b || '') : k === 'pocheck' ? String((ST.poLines || []).length) + '|' + ((ST.poLines || []).map(x => x.received || '').sort().pop() || '') : k === 'listcheck' ? ((ST.listCheck && ST.listCheck.lines) || []).map(x => x.po + ':' + x.state).join(',') : k === 'vanmargin' ? (ST.listItems || []).map(x => x.id + ':' + [x.data.now, x.data.nsv, x.data.disc, x.data.pb, x.data.sn, x.data.snc, x.data.packId].map(v => v ?? '').join('/')).join(',')
   /* D-229: the 3 history reports had no sign, so their "new" mark showed once and never came back */
@@ -5515,6 +5542,14 @@ const PL_RULED = { 'muhammad irfan': ['dealer', 'dist', 'farmer_sn', 'farmer_snc
 const PL_RULED_NAME = { 'shahid saleem': 'Shahid Saleem', 'muhammad mamoon': 'Muhammad Mamoon', 'umer shehzad': 'Umer Shehzad', 'abkar ali': 'Abkar Ali', 'bilal khan': 'Bilal Khan', 'fahim asghar': 'Fahim Asghar', 'muhammad ismail': 'Muhammad Ismail', 'muhammad irfan': 'Muhammad Irfan' };
 /** The bar over a manager's screen while Tahir or Yawar looks at it (KAM lists). Nothing pressed there is saved. */
 function vPvBar() { return `<div class="pvbar" role="status"><b>You are looking at ${esc(ST.preview.name)}'s screen.</b><span class="ans">Read only: nothing pressed here is saved.</span><span class="sp"></span><button class="btn" data-kam-exit>${PVBACK && PVBACK.scr === 'pricelists' ? 'Back to Who can see them' : 'Back to KAM lists'}</button></div>`; }
+/** D-233: the red band over every page of a Preview as tab. */
+function vPvxBar() {
+  const P = ST.previewAs || {}, end = new Date(PVX.at + PVX_MS), hm = String(end.getHours()).padStart(2, '0') + ':' + String(end.getMinutes()).padStart(2, '0');
+  const who = P.roleOnly ? `Viewing as the role ${esc(P.label || PVX.r)} ${P.holders ? `(held by ${P.holders} ${P.holders === 1 ? 'person' : 'people'})` : '(nobody holds it)'}` : `Viewing as ${esc(P.name || PVX.u)}${P.label ? ` (${esc(P.label)})` : ''}`;
+  return `<div class="pvx" role="status"><b>${who} in C2M</b><span>Read only: nothing can be saved</span><span>Ends ${hm}</span>${P.roleOnly ? '<span>A role shows nothing given to a person by name, such as the price lists given to a KAM.</span>' : ''}<span class="sp"></span><button class="btn" type="button" data-pvx-end>End preview</button></div>`;
+}
+/** D-233 review: the administrator's own page after a preview ended, until he presses OK. */
+function vPvxEndedBar() { return `<div class="pvx ended" role="status"><b>The preview ended after 30 minutes.</b><span>This is your own C2M page: what you press here is saved.</span><span class="sp"></span><button class="btn" type="button" data-pvx-ok>OK</button></div>`; }
 /** forms: the Today panel (enter and mark done); without: the Setup record. */
 /* ---------- Costs › Month end (push 4, R8 to R10, R15, R23, R43 to R45, D-154): actuals, charged on kg made, tie, COO check, lock ---------- */
 let meM = null; const meSeen = {};
@@ -5815,7 +5850,7 @@ document.addEventListener('click', async e => {
   // 2-step approvals: the first tap asks, the second acts (UX review)
   // The armed step is green with "Tap again to confirm", not red: approving is not a danger (UX review S16)
   if (d.confirm && !d.armed) { const was = t.textContent; d.armed = '1'; t.textContent = 'Tap again to confirm: ' + d.confirm.replace(/^Confirm: /, ''); t.classList.add('armed'); t.setAttribute('aria-live', 'assertive'); setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = was; t.classList.remove('armed'); } }, 6000); return; }
-  if ('signout' in d) { e.preventDefault(); try { localStorage.removeItem('van_token'); } catch (_) {} location.href = '/'; return; }
+  if ('signout' in d) { e.preventDefault(); if (PVX) { pvxEnd(false); return; } try { localStorage.removeItem('van_token'); } catch (_) {} location.href = '/'; return; } // D-233: in a preview tab, Sign out ends the preview and never signs the administrator out
   if ('panclose' in d) { if (t.classList.contains('scrim') && pan && pan.k === 'propose' && propose && $('ppv') && (String(val('ppn') || '').trim() || Number(val('ppv')) !== propose.v0)) { toast('Send it or press Cancel: a click beside the panel does not drop a typed price.'); return; } closePanel(); }
   else if ('finder' in d) { finder = { q: '', i: 0 }; moreOpen = false; }
   else if ('findclose' in d) { finder = null; render(); refocus('[data-finder]'); return; }
@@ -6098,7 +6133,7 @@ document.addEventListener('change', async e => {
 /* First load (audit 3 Nov 2026, D-145): after 20 s a line says it is still loading; a failure shows the reason, Retry and the way back. */
 function firstLoad() {
   const slow = setTimeout(() => { const el = document.querySelector('#app .loading'); if (el && !ST) el.innerHTML = 'Loading C2M…<br><span class="ans">C2M is taking longer than usual. It is still loading; you can wait here.</span>'; }, 20000);
-  load().then(() => clearTimeout(slow), e => { clearTimeout(slow); $('app').innerHTML = `<main><h1>C2M could not load.</h1><p class="ans">${esc(e.message)}</p><p><button class="btn" id="c2m-retry" type="button">Retry</button> <a class="btn ghost" href="/">Back to launcher</a></p></main>`; const b = $('c2m-retry'); if (b) b.onclick = () => { $('app').innerHTML = '<div class="loading">Loading C2M…</div>'; firstLoad(); }; });
+  load().then(() => { clearTimeout(slow); if (PVX && ST && ST.previewAs) document.title = 'Preview: ' + ST.previewAs.name + ' · C2M'; }, e => { clearTimeout(slow); $('app').innerHTML = `<main><h1>C2M could not load.</h1><p class="ans">${esc(e.message)}</p><p><button class="btn" id="c2m-retry" type="button">Retry</button> ${PVX ? '<button class="btn" type="button" data-pvx-end>End preview</button>' : '<a class="btn ghost" href="/">Back to launcher</a>'}</p></main>`; const b = $('c2m-retry'); if (b) b.onclick = () => { $('app').innerHTML = '<div class="loading">Loading C2M…</div>'; firstLoad(); }; });
 }
 firstLoad();
 

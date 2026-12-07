@@ -186,4 +186,6 @@ ok('My job: a New on 5 Dec (12-05a) note on the new password, for every role', /
 ok('My job: a forgotten password is set again on the front page, not by the COO (12-05a)', /choose <b>Forgot password\?<\/b>, or ask your System Administrator/.test(grab('guideMyJob')) && !/the COO resets it from People/.test(grab('guideMyJob')));
 ok('The Rules: Your password and signing in (12-05a)', /<h3>Your password and signing in<\/h3>/.test(grab('guideRules')) && /8 or more characters, with at least 2 of these 3: letters, numbers, special characters/.test(grab('guideRules')) && /From 10 Dec 2026 every login is signed out once and chooses a new password/.test(grab('guideRules')));
 ok('The changelog has the 12-05a entry and the build matches', /ver:'2026-12-05a'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-05a');
+ok('The Rules: Preview as (12-07a, D-400)', /<h3>Preview as<\/h3>/.test(grab('guideRules')) && /It is read only: nothing can be saved from it, and it ends by itself after 30 minutes\. Each preview is written in the access log\./.test(grab('guideRules')));
+ok('The changelog has the 12-07a entry and the build matches', /ver:'2026-12-07a'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-07a');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

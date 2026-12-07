@@ -149,10 +149,42 @@ module.exports = function mountC2mRoutes(app, deps) {
     } catch (e) { if (!/c2m_role|doesn't exist|ER_NO_SUCH_TABLE/i.test(String(e && (e.code || e.message)))) throw e; }
     return new Map(AC.BUILTIN.map(k => [k, AC.shape(k, AC.SEED[k])]));
   }
+  /* Preview as (Tahir, 7 Dec 2026, D-233): the System Administrator sees any person's or any role's C2M exactly as they see it.
+     The page sends the person (X-C2M-Preview-User) or the role (X-C2M-Preview-Role) on every request of a preview tab; C2M then
+     answers every read with that person's or role's rights, and refuses every save that carries a preview. The sign-in stays the
+     administrator's own: nothing is ever saved in the previewed person's name. 1 line per preview in the platform access log
+     (the person's history in People and access), at most once each 30 minutes for the same administrator and person or role. */
+  const PV_MSG = 'This is a preview. Nothing is saved.', PV_LOG_MS = 30 * 60 * 1000, pvLogged = new Map();
+  function pvLog(by, subject, after) {
+    const k = by + '|' + subject, t = pvLogged.get(k) || 0; if (Date.now() - t < PV_LOG_MS) return;
+    const mark = () => { pvLogged.set(k, Date.now()); if (pvLogged.size > 500) pvLogged.delete(pvLogged.keys().next().value); }; // marked once written (review 2)
+    try { if (SV.logAccess) Promise.resolve(SV.logAccess({ actor: by, action: 'preview', subject, module: 'c2m', after, via: 'preview' })).then(mark, () => {}); } catch (e) {}
+  }
+  async function previewAuth(req, res, RM) {
+    const pvU = String(req.get('X-C2M-Preview-User') || '').trim().toLowerCase(), pvR = String(req.get('X-C2M-Preview-Role') || '').trim();
+    if (!pvU && !pvR) return false;
+    if (req.method !== 'GET' && !readOnlyPost(req)) { res.status(403).json({ error: PV_MSG }); return true; } // the 2 draft previews save nothing (review 7 Dec)
+    if (!(SV.isSystemAdmin && await SV.isSystemAdmin(req.user.u))) { res.status(403).json({ error: 'Only a System Administrator can preview another person or role.' }); return true; }
+    let T, user, name, holders = null;
+    if (pvU) {
+      const [[p]] = await q("SELECT a.name, r.role FROM user_module_roles r LEFT JOIN auth_users a ON a.username=r.username WHERE r.username=? AND r.module='c2m'", [pvU]);
+      T = p ? RM.get(p.role) : null; if (!T) { res.status(404).json({ error: 'That person has no C2M role, so there is no C2M page to preview.' }); return true; }
+      user = pvU; name = p.name || pvU;
+    } else {
+      T = RM.get(pvR); if (!T) { res.status(404).json({ error: 'C2M has no role with that key.' }); return true; }
+      const [[h]] = await q("SELECT COUNT(*) n FROM user_module_roles WHERE module='c2m' AND role=?", [T.key]); holders = Number(h.n) || 0;
+      user = '~role:' + T.key; name = T.label; // a name no account can have, so nothing anyone owns shows as the role's own
+    }
+    req.c2m = { role: T.key, user, name, label: T.label, admin: T.admin, actions: T.actions, can: T.can, nav: T.nav, more: T.more, roles: RM,
+      preview: { by: req.user.u, user: pvU || null, roleOnly: !pvU, role: T.key, label: T.label, name, holders } };
+    pvLog(req.user.u, pvU || ('role:' + T.key), pvU ? { as: name, role: T.label } : { role: T.label, holders });
+    return true;
+  }
   async function c2mAuth(req, res, next) {
     try {
+      const RM0 = await loadRoles(); if (await previewAuth(req, res, RM0)) { if (!res.headersSent) next(); return; }
       const [[r]] = await q("SELECT role FROM user_module_roles WHERE username=? AND module='c2m'", [req.user.u]);
-      const RM = await loadRoles(); const R = r ? RM.get(r.role) : null;
+      const RM = RM0; const R = r ? RM.get(r.role) : null;
       if (!R) return res.status(403).json({ error: 'You do not have a C2M role. Ask your System Administrator to give you one in People and access.' });
       req.c2m = { role: R.key, user: req.user.u, name: req.user.n || req.user.name || req.user.u, label: R.label, admin: R.admin, actions: R.actions, can: R.can, nav: R.nav, more: R.more, roles: RM }; // RM: the roles read once for this request (speed, D-145)
       next();
@@ -917,15 +949,15 @@ module.exports = function mountC2mRoutes(app, deps) {
     }
     /* Speed (11 Nov 2026): the answer is kept 30 seconds for the same person and thrown away at once when anyone saves anything in C2M,
        so a second open or a tab switch does not rebuild 565 KB. A save that starts while a build is running makes that build's answer unusable (version check). */
-    const ckey = user + '|' + as + '|' + acc.role, hit = stateCache.get(ckey);
+    const ckey = user + '|' + as + '|' + acc.role + (req.c2m.preview ? '|pv' : ''), hit = stateCache.get(ckey);
     /* push 10l: the answer carries no time of its own (X-C2M-Built says when it was built), so the same data gives the same answer and
        the browser, asking with its ETag, gets 304 and nothing to download (a refresh with nothing new costs no transfer) */
-    res.set('Cache-Control', 'private, no-cache'); res.set('Vary', 'Authorization'); // review 10l p-1
+    res.set('Cache-Control', 'private, no-cache'); res.set('Vary', 'Authorization, X-C2M-Preview-User, X-C2M-Preview-Role'); // review 10l p-1
     if (hit && hit.ver === writeVer && Date.now() - hit.at < STATE_TTL) { res.set('Server-Timing', 'cache;dur=0'); res.set('X-C2M-Built', String(hit.built)); res.type('json').send(hit.body); return; }
     const ver = writeVer, t0 = Date.now();
-    if (!as && (mayDo(req, 'reapproval.decide') || req.c2m.admin)) await sweepOnce(user).catch(e => console.error('[c2m] first-cost sweep', e.message));
+    if (!as && !req.c2m.preview && (mayDo(req, 'reapproval.decide') || req.c2m.admin)) await sweepOnce(user).catch(e => console.error('[c2m] first-cost sweep', e.message));
     const t1 = Date.now();
-    const tm = []; const RS = { h: 0, n: 0 }; const out = await rcStore.run(RS, () => build(acc, user, tm)); if (acc.admin || acc.can.has('see.cost')) tm.push(`rc;desc="${RS.h} of ${RS.n} kept";dur=0`); out.me.name = acc.name; res.set('X-C2M-Built', String(t0)); /* push 10l: was out.builtAt (push 10g, review m-2): the server's clock, for "Updated hh:mm" */ if (as) out.preview = { user: as, name: acc.name };
+    const tm = []; const RS = { h: 0, n: 0 }; const out = await rcStore.run(RS, () => build(acc, user, tm)); if (acc.admin || acc.can.has('see.cost')) tm.push(`rc;desc="${RS.h} of ${RS.n} kept";dur=0`); out.me.name = acc.name; res.set('X-C2M-Built', String(t0)); /* push 10l: was out.builtAt (push 10g, review m-2): the server's clock, for "Updated hh:mm" */ if (req.c2m.preview) out.previewAs = req.c2m.preview; /* D-233 */ if (as) out.preview = { user: as, name: acc.name };
     const tj = Date.now(); const body = JSON.stringify(out); tm.push('json;dur=' + (Date.now() - tj)); stateCache.set(ckey, { ver, at: Date.now(), body, built: t0 }); if (stateCache.size > 60) stateCache.delete(stateCache.keys().next().value);
     res.set('Server-Timing', `sweep;dur=${t1 - t0}, build;dur=${Date.now() - t1}, ` + tm.join(', ')); res.type('json').send(body);
   }));

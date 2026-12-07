@@ -22073,6 +22073,52 @@
      "note": "Independent review, 5 Dec 2026, fixed in the same build: a stop on the first read after sign-in now shows the reason and keeps the browser's sign-in; the save notice agrees with the sign-in page; a full-screen document is put away too; a rename through PUT /api/users/:username tells the platform at once; the Guide no longer promises that a password changed before the front page asks will count."
     }
    ]
+  },
+  {
+   "id": "D-400",
+   "title": "Preview as: the System Administrator opens O2S as any person or any O2S role, read only, for 30 minutes (2026-12-07a)",
+   "owner": "Tahir (ruling); PLATFORM owns the button in People and access",
+   "rules": [
+    "R-062"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 7 Dec 2026: 'you need to find a solution to see other people screens as you cant blindly read code and dont look screen'",
+    "Tahir, 7 Dec 2026, by multiple choice: read only; System Administrator only; C2M and O2S in the first build; 30 minutes; log only (the person gets no message); the button on each person's row in People and access; a role nobody holds can be previewed; option 2, inside each app (the sign-in stays the administrator's own)",
+    "Tahir, 7 Dec 2026: a neutral line for all in What's new",
+    "C2M's D-233 (the same feature in C2M)",
+    "tests/preview1207a.test.js",
+    "Independent review, 7 Dec 2026 (code, data safety, workflow and screens): nothing saved in anyone's name; fixed the same day: a preview that could not start, or that ended, turned into the administrator's own writable O2S with only a short message; a false 'Nothing is saved' at the start of role previews; signing in inside a preview tab was refused; a stopped save's message was covered by the action's own; the band scrolled away; an administrator without an O2S role could not preview"
+   ],
+   "blocks": [
+    {
+     "p": "O2S already holds the whole order book in every signed-in tab and draws each screen by role. So a preview tab draws the person's or the role's screens with the administrator's own sign-in: no pass is made in the person's name, and nothing can be saved in it."
+    },
+    {
+     "list": [
+      "Start: /o2s?preview=<username> or /o2s?previewRole=<O2S role name>, opened from People and access. The preview is kept in that tab only and taken out of the address.",
+      "The server (POST /api/o2s/preview) checks the System Administrator, names the person and their O2S role (or counts who holds the role) and writes 1 line in the access log, at most once in 30 minutes for the same administrator and person or role.",
+      "In the tab: a red band (who, the role, read only, the end time, End preview); every save stopped (save, saveNow and any request that is not a read: the order book, phone alerts, people); a stopped save says 'This is a preview. Nothing is saved.' and draws the order book as the server holds it again; Sign out ends the preview and never signs the administrator out; What's new and the read and sign brief are not opened.",
+      "After 30 minutes the tab returns to the administrator's own O2S and says so. A role O2S does not have is not started."
+     ]
+    },
+    {
+     "list": [
+      "A preview that cannot start stays read only and says why, with 'Open your own O2S'; it never turns into the administrator's own O2S.",
+      "After 30 minutes the administrator's own page shows a band: 'The preview ended after 30 minutes. This is your own O2S page: what you press here is saved.'",
+      "A red frame round the whole window and a badge at the bottom right stay in view while scrolling.",
+      "A stopped save keeps its message: the action's own 'done' message does not cover it.",
+      "A role preview says that a role shows nothing given to a person by name, such as a KAM's clients.",
+      "Signing in again inside a preview tab is let through and the preview starts. Going back to the launcher from the tab ends the preview for that tab. Alerts cannot be switched on, and no complaint draft or read and sign progress is kept, in a preview. The preview starts before the administrator's own O2S role is asked.",
+      "Known, not changed: the log line is written at most once in 30 minutes for the same administrator and person or role; a write that fails is only in the server's log. A brief to read and sign, which a person sees at sign-in, is not opened in a preview."
+     ]
+    },
+    {
+     "list": [
+      "Review round 2, 7 Dec 2026 (all 3 reviewers: push, but know this). Changed: the corner badge was dropped (it covered buttons on a phone and the corner of sheets); the red frame stays, 5 px. A preview that did not start keeps its place in the tab, so a reload tries again and never opens writable; its band says the screens below are the administrator's own, read only. The one-time KAM welcome page does not open in a preview, and a tip dismissed in a preview is not kept. Only a plain click on a launcher link ends the preview (a Ctrl+click opens a new tab and keeps it). A stopped save holds other messages for 0.8 seconds. The log line is marked only after it is written. Activity in People and access shows role previews (a role has no history of its own); person previews show in the person's history."
+     ]
+    }
+   ]
   }
  ]
 }

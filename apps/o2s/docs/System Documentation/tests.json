@@ -164,6 +164,12 @@
         "2026-12-05a: the password rule on Change my password (8 or more characters, 2 of the 3 kinds, a phrase with spaces passes, the 6-character check is gone, the sheet states the rule); the stop note: a 401 or a 403 with code PASSWORD_CHANGE_NEEDED or EMAIL_NOT_CONFIRMED sets the note with the server's sentence and keeps the browser's sign-in, any other answer signs out as before; the note is shown escaped with the link to the front page; a real sign-in or sign-out clears it; all 5 refused-call places ask it; sign-in handles the code; the 2 people addresses on the server ask the rule and mark the login; the Guide, R-061, change log and build",
         "D-399",
         "103 passed, 0 failed (5 Dec 2026)"
+       ],
+       [
+        "preview1207a.test.js",
+        "2026-12-07a: Preview as. The address starts it in this tab and is cleaned; 30 minutes; every request that is not a read stopped (the order book, phone alerts, people), reads and the start pass; the server names the person and the role, the screens become theirs, the red band; a refused preview leaves the administrator's own screens and says why; a role is checked against O2S's roles; over after 30 minutes, a reload inside stays, a normal tab unchanged; End preview and the 30 minutes; a stopped save says so and draws the server's order book; the guards in save, saveNow, logout, logoutAsk, What's new, read and sign; the boot, the band; the server route: only a System Administrator, a person, the log once in 30 minutes, no O2S role, a role with its holders, nothing named; review fixes: a refused start stays read only with its band and no timer, the ended band, the frame and badge, a role's note, sign-in let through, the launcher link ends it, a stopped save's message kept, personFirst, pushTurnOn, rsKeep, cmpInvKeep, the boot order; round 2: no badge, the tab keeps a failed preview, the KAM welcome page and tips, Ctrl+click",
+        "D-400",
+        "65 passed, 0 failed (7 Dec 2026)"
        ]
       ]
      }

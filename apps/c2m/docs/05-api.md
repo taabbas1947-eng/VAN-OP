@@ -510,3 +510,7 @@ No route added or removed.
 - POST /api/c2m/names/product/:id/group (lists.link: Tahir, Yawar). Body { group: 'N'|'P'|'K'|'NPK'|'SEC'|'MICRO'|'SOIL'|''|null, ord: 1 to 999 | '' | null, was: { group, ord } }. 400 before migration 021, for an unknown group, or a place that is not a whole number 1 to 999; 409 when was differs from the product now; { ok, changed: 0|1 }. Change record: entity product_name, action list_group, old and new value in words ("Potash, place 4"). Clears the public pages' 60-second copies.
 - GET /api/c2m/state: m021, listGroups ([[key, label]] in print order); VAN brand products carry listGroup and listOrd; every VAN list row (dist, dealer, farmer) carries g ('' = not grouped yet) after 021, the KAM's granted lists too.
 - GET /api/public/c2m-prices/farmers and /trade/<code>: each list has groups, 1 label per row (null before 021). GET /api/public/c2m-prices: each farmer row has group.
+
+## 7 Dec 2026 (D-233)
+- Every /api/c2m request may carry X-C2M-Preview-User: <username> or X-C2M-Preview-Role: <role key> (Preview as). Only a System Administrator: 403 "Only a System Administrator can preview another person or role." for anyone else. A non-GET request with either header: 403 "This is a preview. Nothing is saved." A person with no C2M role: 404; an unknown role: 404. Otherwise the request is answered with that person's or role's rights.
+- GET /api/c2m/state in a preview: previewAs { by, user (null for a role), roleOnly, role, label, name, holders (a role: how many hold it; a person: null) }.

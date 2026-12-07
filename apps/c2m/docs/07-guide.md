@@ -278,3 +278,6 @@ New job "Set a product's group on the price lists" (lists.link; shown once migra
 
 ## 7 Dec 2026 (change list 2026-12-07b, D-232)
 No job's steps changed. The QC Head's Today now names the products with no declared grade and the materials with no dated certificate; his jobs "Enter a product's declared grade" and "Enter a material's nutrients" are where they are done. What changed at login shows only lines marked critical; the Guide's What changed keeps every line.
+
+## 7 Dec 2026 (change list 2026-12-07c, D-233)
+No job's steps changed for anyone in C2M. The System Administrator's new step, Preview as, starts in People and access (the platform Guide). In C2M the preview tab shows a red band with End preview; nothing can be saved in it.

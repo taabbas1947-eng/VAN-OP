@@ -1419,3 +1419,7 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-07b: Your Today list asks for what your job still needs (D-232)
 - The QC Head's Today lists the products with no declared grade and the materials with no dated certificate. A draft of another recipe names the recipe and what it changes. What changed at login shows only the changes to your jobs; every update stays in the Guide.
+
+## 2026-12-07c: Preview as (D-233)
+- The System Administrator can open C2M as any person or any role from People and access (Preview as): their page as they see it, in its own tab under a red band, read only, for 30 minutes. Each preview is written in the access log.
+- c2m-routes.js: previewAuth in c2mAuth (X-C2M-Preview-User, X-C2M-Preview-Role; GET only; System Administrator only; pvLog); the state's previewAs; no first-cost sweep in a preview; the kept answer's key marks a preview. c2m.js: PVX, PRE(), pvxEnd, authH sends the preview, vPvxBar, Sign out in a preview, the 30 minutes. c2m.css: .pvx.

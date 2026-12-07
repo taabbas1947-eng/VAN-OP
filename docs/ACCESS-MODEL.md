@@ -504,3 +504,51 @@ button); a `name+tag@` address could link 1 mailbox to 2 logins (now
 refused); a note from a link could show to the next person signing in on the
 same browser (now cleared); what a person had typed into the password fields
 was lost when Your page was redrawn (now kept).
+
+## Preview as (built 7 December 2026, not pushed)
+
+Tahir, 7 Dec 2026: "you need to find a solution to see other people screens as
+you cant blindly read code and dont look screen". His rulings, by multiple
+choice: read only; the System Administrator only; C2M and O2S first; 30
+minutes; log only (the person is not told); the button on each person's row in
+People and access; a role nobody holds can be previewed too; built inside each
+app, so the sign-in stays the administrator's own and nothing is ever done in
+the person's name.
+
+- **Where it starts.** People and access, a person: a "Preview as" section
+  with a button for each app the person holds a role in (O2S, C2M). Roles by
+  app, a saved role that is not archived: "Preview <app> as this role". Each
+  opens the app in a new tab: `/o2s?preview=<username>`,
+  `/c2m?previewRole=<role key>` and so on.
+- **Who.** Only a System Administrator (`isPlatformAdmin`). Each app checks
+  it again on its own server side: C2M on every request of the preview tab
+  (headers `X-C2M-Preview-User` or `X-C2M-Preview-Role`, GET only, every save
+  refused); O2S at the start (`POST /api/o2s/preview`).
+- **What the tab does.** A red band names the person or the role, says read
+  only and gives the end time. Every save is stopped. Sign out ends the
+  preview and never signs the administrator out. Nothing is marked seen.
+  After 30 minutes the tab returns to the administrator's own page.
+- **The record.** 1 line in `platform_access_log` per preview: action
+  `preview`, module `c2m` or `o2s`, via `preview`, subject the username (so it
+  shows in that person's history) or `role:<key>`; at most once in 30 minutes
+  for the same administrator and person or role. The history reads "C2M page
+  previewed (QC Head), read only".
+- **Not changed.** The sign-in check (`auth`), `/api/login`, `/api/me`. No
+  migration: the log table exists since P001.
+- **Tests.** `tests/preview-as.test.js` (10 checks; no database);
+  C2M `routes-233` and `page-233`; O2S `preview1207a`.
+- **After the review of 7 December 2026** (code, data safety, workflow and
+  screens; nothing saved in anyone's name). Fixed the same day: an O2S preview
+  that cannot start stays read only and says why (it never turns into the
+  administrator's own O2S); after 30 minutes both apps say "The preview ended
+  ... what you press here is saved" until OK; a red frame and a badge stay in
+  view; a role preview says it shows nothing given to a person by name; signing
+  in inside an O2S preview tab works; going back to the launcher ends the
+  preview for the tab; the administrator has no Preview button on his own row;
+  a switched-off person and unsaved role changes are named; Activity no longer
+  lists previews (they stay in the person's history); "exactly as they see it"
+  became "as they see it", with the one-time sign-in pages named as not shown.
+- **Known.** A log line at most once in 30 minutes per administrator and
+  person or role, kept in the server's memory; a failed write shows only in
+  the server's log.
+- **Review round 2** (same day, all 3 reviewers: push, but know this). The corner badge was dropped (it covered buttons); the red frame stays. Activity shows role previews, because a role has no history of its own; person previews stay in the person's history only. An O2S preview that did not start keeps its place in the tab, so a reload tries again.

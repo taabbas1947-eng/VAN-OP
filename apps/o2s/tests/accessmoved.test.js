@@ -51,7 +51,7 @@ for (const w of WRITERS) {
 
 /* 4. the role comes from the server when O2S opens */
 { const src = grab('roleFromServer');
-  ok('bootState asks the server for the role before the first paint', /restoreSession\(\);\s*\r?\n\s*if\(!\(await roleFromServer\(\)\)\) return;/.test(grab('bootState')));
+  ok('bootState asks the server for the role before the first paint', /restoreSession\(\);\s*\r?\n\s*(if\(\(typeof PVX!=='undefined'&&PVX\)\) await pvxApply\(\);[^\n]*\n\s*if\(!\(\(typeof PVX!=='undefined'&&PVX\)&&PVX_INFO\) && !\(await roleFromServer\(\)\)\) return;|if\(!\(await roleFromServer\(\)\)\) return;)/.test(grab('bootState')));   /* 2026-12-07a: a started Preview as uses the previewed role instead (D-400); otherwise unchanged */
   const run = async (meRole, startRole) => {
     const shown = { auth: '', shell: '' }, s3 = { _token: 'x', authHdr: () => ({}), state: { role: startRole, currentUser: { role: startRole }, screen: 'admin' }, login: null,
       fetch: async () => ({ ok: true, json: async () => ({ o2sRole: meRole }) }),

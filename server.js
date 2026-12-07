@@ -805,7 +805,9 @@ app.get('/api/platform/people/:username/history', auth, admin, async (req, res) 
 app.get('/api/platform/activity', auth, admin, async (req, res) => {
   try {
     if (!pdq || !(await platformTables()).log) return res.json({ rows: [], log: false });
-    const [rows] = await pdq('SELECT log_id, at, actor, action, subject, module, before_val, after_val, via FROM platform_access_log ORDER BY log_id DESC LIMIT 300');
+    // 7 Dec 2026: Activity lists access changes; a Preview as of a person is not a change, so it shows only in that person's own history.
+    // A preview of a role has no person's history, so it stays here.
+    const [rows] = await pdq("SELECT log_id, at, actor, action, subject, module, before_val, after_val, via FROM platform_access_log WHERE NOT (action = 'preview' AND subject NOT LIKE 'role:%') ORDER BY log_id DESC LIMIT 300");
     res.json({ rows, log: true });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
@@ -843,6 +845,33 @@ app.post('/api/state', auth, async (req, res) => {
 });
 
 app.get('/api/users', auth, async (req, res) => { try { res.json(await store.listUsers()); } catch (e) { res.status(500).json({ error: String(e) }); } });
+/* O2S, Preview as (Tahir, 7 Dec 2026; platform D-233, O2S D-400): the System Administrator opens O2S as any person or any O2S
+   role, read only, in 1 tab. O2S already holds the whole order book in that tab and draws each screen by role, so this route only
+   checks who may preview, names the person and their O2S role, and writes 1 line in the access log (at most once in 30 minutes
+   for the same administrator and person or role). It saves nothing else. */
+const o2sPvLogged = new Map();
+app.post('/api/o2s/preview', auth, async (req, res) => {
+  try {
+    if (!pdq) return res.status(503).json({ error: 'Preview needs the database.' });
+    if (!(await isPlatformAdmin(req.user.u))) return res.status(403).json({ error: 'Only a System Administrator can preview another person or role.' });
+    const b = req.body || {}, u = String(b.user || '').trim().toLowerCase(), role = String(b.role || '').trim().slice(0, 64);
+    let out;
+    if (u) {
+      const [rows] = await pdq("SELECT a.username, a.name, r.role FROM user_module_roles r JOIN auth_users a ON a.username = r.username WHERE r.username = ? AND r.module = 'o2s'", [u]);
+      if (!rows[0] || !rows[0].role) return res.status(404).json({ error: 'That person has no O2S role, so there is no O2S page to preview.' });
+      out = { user: rows[0].username, name: rows[0].name || rows[0].username, role: rows[0].role, roleOnly: false, holders: null };
+    } else if (role) {
+      const [[h]] = await pdq("SELECT COUNT(*) n FROM user_module_roles WHERE module = 'o2s' AND role = ?", [role]);
+      out = { user: null, name: role, role, roleOnly: true, holders: Number(h.n) || 0 };
+    } else return res.status(400).json({ error: 'Name a person or a role to preview.' });
+    const subject = out.user || ('role:' + out.role), k = req.user.u + '|' + subject, t = o2sPvLogged.get(k) || 0;
+    if (Date.now() - t >= 30 * 60 * 1000) {
+      await logAccess({ actor: req.user.u, action: 'preview', subject, module: 'o2s', after: out.roleOnly ? { role: out.role, holders: out.holders } : { as: out.name, role: out.role }, via: 'preview' });
+      o2sPvLogged.set(k, Date.now()); if (o2sPvLogged.size > 500) o2sPvLogged.delete(o2sPvLogged.keys().next().value);
+    }
+    res.json(out);
+  } catch (e) { res.status(500).json({ error: String(e) }); }
+});
 app.post('/api/users', auth, admin, async (req, res) => {
   try {
     const b = req.body || {}; const username = String(b.username || '').trim().toLowerCase();

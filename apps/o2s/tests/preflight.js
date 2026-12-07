@@ -234,6 +234,8 @@ const MARKERS = [
   ['if(it.pfx) return w;',                 1, 'Production fix Today card shows its own text (2026-12-04d)'],
   ['async function authStopFrom(',         1, 'The platform stops a login: O2S says why (2026-12-05a, D-399)'],
   ['function pwRuleLocal(',                1, 'The password rule on Change my password (2026-12-05a, D-399)'],
+  ['async function pvxApply(',             1, 'Preview as: the person\'s or the role\'s screens, read only (2026-12-07, D-400)'],
+  ['function pvxNoSave(',                  1, 'Preview as: every save stopped, the order book drawn again (2026-12-07, D-400)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

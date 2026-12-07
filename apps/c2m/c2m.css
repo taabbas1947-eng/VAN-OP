@@ -62,7 +62,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .kam .chips{margin:0}.kam .chips button{min-height:34px;padding:5px 12px}
 .kam-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .kam-f{margin-top:14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.pvx{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;background:#b3261e;color:#fff;padding:10px 14px;border-radius:3px;margin:0 0 12px}.pvx b{font-weight:700}.pvx .sp{flex:1 1 auto}.pvx .btn{background:#fff;color:#b3261e;border-color:#fff} /* D-233: Preview as, read only */
+.pvx.ended{background:#1f3b57}.pvx.ended .btn{color:#1f3b57}html.pvx-on body::after{content:'';position:fixed;inset:0;border:5px solid #b3261e;pointer-events:none;z-index:2147483000} /* D-233 review: the red frame stays in view (the badge was dropped: it covered buttons) */
 .pvbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--blue);background:var(--surface);padding:10px 12px;border-radius:3px;margin:0 0 12px}.pvbar .sp{flex:1 1 auto}
+@media (max-width:760px){.pvx .btn{min-height:44px}}
 @media (max-width:760px){.kam{grid-template-columns:minmax(0,1fr)}.kam-l{border-right:0;border-bottom:1px solid var(--line)}.kam-i{min-height:44px}.kam-b .btn{min-height:44px}.kam .chips{flex-wrap:wrap;overflow:visible}.pvbar .btn{min-height:44px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chips button{font:inherit;font-size:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:3px;padding:3px 9px;cursor:pointer}

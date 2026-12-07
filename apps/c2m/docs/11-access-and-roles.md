@@ -356,3 +356,6 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 
 ## 11.41 7 Dec 2026: a product's group on the price lists (D-231)
 - POST /api/c2m/names/product/:id/group needs lists.link (Tahir, Yawar; the administrator). Production, QC Head, Plant Manager and KAMs get 403. No new action. Every role that receives a VAN list receives its rows' group (g), the KAM too: a group is not a price.
+
+## 11.42 7 Dec 2026: Preview as (D-233)
+- Only a System Administrator previews, any person or any role, read only. No C2M action gives it, and no C2M role can be given it. A preview never saves and never signs in as the person: every request stays the administrator's own sign-in, answered with the person's rights. Each preview is 1 line in the platform access log, in the person's history.

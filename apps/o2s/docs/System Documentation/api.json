@@ -923,6 +923,37 @@
      "note": "Every alert address answers {ok:false} on an error instead of stopping the server (Express 4 does not catch errors in async routes)."
     }
    ]
+  },
+  {
+   "id": "API-18",
+   "title": "Preview as (2026-12-07a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-062"
+   ],
+   "status": "confirmed",
+   "src": [
+    "server.js, POST /api/o2s/preview",
+    "tests/preview1207a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Address",
+       "Who",
+       "What it does"
+      ],
+      "rows": [
+       [
+        "POST /api/o2s/preview { user } or { role }",
+        "a System Administrator (others: 403)",
+        "A person: answers { user, name, role, roleOnly: false, holders: null }; a person with no O2S role: 404. A role: answers { user: null, name, role, roleOnly: true, holders } (how many hold it). Nothing named: 400. Writes 1 line in the access log (action preview, module o2s, subject the username or role:<name>), at most once in 30 minutes for the same administrator and person or role. Saves nothing else."
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

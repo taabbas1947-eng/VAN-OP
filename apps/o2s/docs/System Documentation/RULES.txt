@@ -59,3 +59,4 @@ R-058	The sheet tells you the limit
 R-059	Fixing a delivered DC
 R-060	Fixing production
 R-061	Your password and signing in
+R-062	Preview as

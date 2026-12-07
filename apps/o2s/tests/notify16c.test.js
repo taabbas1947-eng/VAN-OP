@@ -110,7 +110,7 @@ function box(over) {
 { const sv = H.grab('saveNow');
   ok('5a the base before the save is kept', /const _pushBase=_baseSnapshot;/.test(sv) && sv.indexOf('const _pushBase') < sv.indexOf("await fetch('/api/state'"));
   ok('5b alerts only after the server took the save, never on a conflict', /if\(!_older\) _baseSnapshot=JSON\.parse\(_bodyStr\); try\{ if\(!_older\) pushAfterSave\(_pushBase,_bodyStr\); \}catch\(e\)\{\} \}/.test(sv) && sv.indexOf('pushAfterSave') > sv.indexOf('if(r.ok)'));
-  ok('5c sign-out stops this device first', /function logout\(\)\{ try\{ pushSignOut\(\); \}catch\(e\)\{\}/.test(html));
+  ok('5c sign-out stops this device first', /function logout\(\)\{ (if\(\(typeof PVX!=='undefined'&&PVX\)\)\{ pvxEnd\(false\); return; \} )?try\{ pushSignOut\(\); \}catch\(e\)\{\}/.test(html));   /* 2026-12-07a: a Preview as tab ends the preview first and never signs out (D-400) */
   const ra = H.grab('renderApp');
   ok('5d checked again for each person who signs in; the earlier steps unchanged', /PUSH\.user!==_pu/.test(ra) && /checkWhatsNew\(\); \} try\{ if\(state\.role==='COO' && typeof migrateAccountsV1==='function'\) migrateAccountsV1\(\); \}catch\(e\)\{\}/.test(ra));
   ok('5e the card on Today', /h\+=tdStarts\(\);\n  h\+=pushCard\(\);/.test(H.grab('screenToday')));

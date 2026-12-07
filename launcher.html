@@ -1166,6 +1166,9 @@
 
       var _adm = null, _atab = 'people', _sel = null, _filt = 'all', _draft = null, _confirm = null, _loginAsk = null, _byUser = {};
       var APP_HINT = {o2s: 'Order to Ship', c2m: 'Cost to Margin', platform: 'People and access'};
+/* Preview as (Tahir, 7 Dec 2026; C2M D-233, O2S D-400): the apps whose page the System Administrator can open as a person or a
+   role, read only, for 30 minutes, in a new tab. Each app checks the administrator again and writes the access log itself. */
+var PREVIEW_APPS = {o2s: '/o2s', c2m: '/c2m'};
       var MODNAME = {platform: 'System Administrator'};
       function modName(k) { if (MODNAME[k]) return MODNAME[k]; var c = (_adm && _adm.allMods || []).filter(function (m) { return m.key === k; })[0]; return c ? c.name : String(k || '').toUpperCase(); }
       function roleObj(mod, key) { var c = (_adm && _adm.allMods || []).filter(function (m) { return m.key === mod; })[0]; return c && (c.roles || []).filter(function (r) { return r.key === key; })[0]; }
@@ -1324,6 +1327,16 @@
             + '<button type="button" class="pa-btn pri" onclick="__psave(false)"' + (dirty && !off ? '' : ' disabled') + '>Save access</button></div>';
         }
         h += '<div id="pa_accerr" class="pa-err" role="alert"></div></div>';
+        // Preview as (Tahir, 7 Dec 2026): see this person's page as they see it, read only, 30 minutes, in a new tab; the person is not told
+        if (isCOO) {
+          var pvApps = u.username === window._meUser ? [] : _adm.cols.filter(function (c) { return PREVIEW_APPS[c.key] && (u.modules || {})[c.key]; });
+          h += '<div class="pa-sec"><h2>Preview as</h2><p class="pa-note">' + (u.username === window._meUser ? 'This is you. Open the apps as yourself.'
+            : pvApps.length
+            ? 'See ' + esc(who) + '\'s page as ' + esc(who) + ' sees it: the same jobs, places and rights. It opens in a new tab under a red band, is read only and ends by itself after 30 minutes. Each preview is written in the access log; ' + esc(who) + ' is not told. The one-time pages a person sees at sign-in (a brief to read and sign, a role page to sign, What changed) are not shown.'
+              + (off ? ' This login is switched off: ' + esc(who) + ' cannot sign in now.' : '') + (dirty ? ' It shows the roles as saved, not the changes above.' : '')
+            : esc(who) + ' has no O2S or C2M role, so there is no page to preview.') + '</p>'
+            + (pvApps.length ? '<div class="pa-bar" style="justify-content:flex-start">' + pvApps.map(function (c) { return '<a class="pa-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + PREVIEW_APPS[c.key] + '?preview=' + encodeURIComponent(u.username) + '">Preview ' + esc(c.label) + ' as ' + esc(who) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+        }
         if (isCOO && !p0.people) h += '<div class="pa-sec"><p class="pa-note">Details, switch off and history need the platform migration (P001) on this database. Ask whoever runs the database.</p></div>';
         if (isCOO) {
           var p = _adm.platform, f = function (id, label, val, ph, type) { return '<label>' + label + '<input id="pd_' + id + '" class="pa-in" value="' + esc(val || '') + '" placeholder="' + esc(ph || '') + '"' + (type ? ' type="' + type + '"' : '') + ' autocomplete="off"></label>'; };
@@ -1476,6 +1489,12 @@
           case 'account.create': return 'Login created' + forWho;
           case 'person.update': return 'Details changed' + forWho + (to ? ': ' + to : '');
           case 'account.password_reset': return 'New password set' + forWho;
+          // Preview as (7 Dec 2026): the System Administrator saw the page as the person, or as a role, read only
+          case 'preview': {
+            var pv = {}; try { pv = JSON.parse(x.after_val) || {}; } catch (e) {}
+            if (String(x.subject || '').indexOf('role:') === 0) return modName(m) + ' previewed as the role ' + (pv.role || String(x.subject).slice(5)) + ', read only';
+            return modName(m) + ' page previewed' + forWho + (pv.role ? ' (' + pv.role + ')' : '') + ', read only';
+          }
           // Company email and reset by email (5 Dec 2026)
           case 'email.add': case 'email.confirm': case 'email.remove': {
             var ej = function (v) { try { return JSON.parse(v) || {}; } catch (e) { return {}; } }, ea = ej(x.after_val), eb = ej(x.before_val);
@@ -1650,6 +1669,9 @@
         var h = '<p class="pa-name">' + esc(isNew ? 'Add a role to ' + app.name : r.label) + '</p>'
           + '<p class="pa-sub">' + esc(app.name) + (r && r.builtin ? ' · built in' : '') + (r && r.archived ? ' · archived' : '') + (locked ? ' · locked' : '') + '</p>'
           + (locked ? '<p class="pa-note" style="margin-top:8px">' + esc(d.cat.lockedNote || 'This role cannot be changed here.') + '</p>' : '');
+        // Preview as (Tahir, 7 Dec 2026): the role's page as anyone holding it would see it, even when nobody holds it yet
+        if (!isNew && r && !r.archived && PREVIEW_APPS[_rapp]) h += '<div class="pa-bar" style="justify-content:flex-start;margin-top:8px"><a class="pa-btn" style="text-decoration:none" target="_blank" rel="noopener" href="' + PREVIEW_APPS[_rapp] + '?previewRole=' + encodeURIComponent(r.key) + '">Preview ' + esc(app.name) + ' as this role</a>'
+          + '<span class="pa-muted">' + (hs.length ? 'Held by ' + hs.length + (hs.length === 1 ? ' person' : ' people') : 'Nobody holds it yet') + '. Read only, 30 minutes, in a new tab. A role shows nothing given to a person by name (a KAM\'s clients, price lists given to a person).' + (dirty ? ' It shows the role as saved, not your changes here.' : '') + '</span></div>';
         h += '<div class="pa-sec"><div class="pa-form"><label>Name<input id="rl_label" class="pa-in" value="' + esc(dr.label) + '"' + (canRename ? '' : ' disabled') + ' autocomplete="off" oninput="__rfield(\'label\',this.value)"></label>';
         if ((d.cat.departments || []).length) h += '<label>Department<select id="rl_dept" class="pa-sel"' + (isNew || (d.cat.leads && !locked && !(r && r.archived)) ? '' : ' disabled') + ' onchange="__rfield(\'department\',this.value)"><option value="">Choose…</option>'
           + d.cat.departments.map(function (x) { return '<option value="' + esc(x.key) + '"' + (x.key === dr.department ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></label>';

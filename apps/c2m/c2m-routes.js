@@ -4525,7 +4525,8 @@ module.exports = function mountC2mRoutes(app, deps) {
     });
     res.json({ ok: true, packs: n });
   }));
-  const personNm = req => String(req.c2m.name || req.c2m.user).trim().split(/\s+/)[0];
+  const NM_PRE = /^(m|md|mohd|m[uo]?h?am+[ae]d|abdul|abdur|abdus|ghulam|syed|sayed|sayyed|syyed|mian|mirza|malik|rana|raja|rao|sardar|khawaja|khwaja|ch|chaudhry|hafiz|sheikh|shaikh)\.?$/i; // D-234: as the page's shortNm
+  const personNm = req => { const w = String(req.c2m.name || req.c2m.user).trim().split(/\s+/).filter(Boolean); let i = 0; while (i < w.length - 1 && NM_PRE.test(w[i])) i++; return w.slice(0, i + 1).join(' '); };
 
   /* ---------- System documentation (mandatory, ruled 15 Oct) ---------- */
   app.get('/api/c2m/docs/:file', wrap(async (req, res) => {

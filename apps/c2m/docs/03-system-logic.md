@@ -627,7 +627,7 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - C-14: the first figure of a labour or FOH rate and a product's first move are free while the go-live window is open (server glOn, page GLON), so they follow its last day; no fixed date is left. The texts say the window's last day.
 - C-15 and C-26: an error toast is role alert, aria-live assertive, above every box (z-index 70); a normal one stays status. esc writes ' as &#39;. The Approvals badge has a label ("N waiting"). A row that opens (tr.go) gets a screen reader name from its first cell. From 761 px the page keeps 60 px under the top bar when it scrolls to a place.
 - C-16: Today's dead groupings are removed; the next move is worked out once and passed to the list; the local name is nmi, so it no longer hides the Margin screen's state.
-- C-17: the job "N client prices to change" opens only those packs; the job "N packs costed with no price" opens only those (toChangeBody(only)).
+- C-17: the job "N client prices to change" (since D-234, 7 Dec 2026: "N pack prices to change, on N clients") opens only those packs; the job "N packs costed with no price" opens only those (toChangeBody(only)).
 - C-18: every job carries a key (its words, kind, date, price or panel); a click opens the job with that key. If the list changed meanwhile, the click says so and redraws instead of opening another job.
 - C-19: only the newest load lands; an older, slower reply is dropped.
 - C-20: a price list dated ahead is checked on the rows the PDF will print: POST /api/c2m/pricedocs/preview builds them exactly as the PDF (docData on the From date) and saves nothing. The page says when the rows could not be read, with Try again.
@@ -867,3 +867,11 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - How: the preview tab sends X-C2M-Preview-User or X-C2M-Preview-Role on every request. c2mAuth reads it before the person's own role: not a GET, 403; not a System Administrator, 403; no such person or role, 404; else req.c2m is the person's (or the role's) access with preview { by, user, roleOnly, role, label, name, holders }. Every route then answers as for that person. The sign-in is the administrator's own; no save can carry the preview.
 - The page: PVX from the address (preview, previewRole) or this tab's sessionStorage (c2m.preview { u, r, at }); over after 30 minutes from at. PRE() is any preview (PVX or the KAM screen PV): api refuses a body, seenSet does nothing, rolePageKey is null, checkWhatsNew returns. The band: vPvxBar from ST.previewAs.
 - Review fixes (D-233): PV_READONLY lets the 2 draft previews through api() in a preview, and previewAuth lets readOnlyPost through on the server. vPvxEndedBar after the 30 minutes until OK. html.pvx-on draws a red frame; .pvx-badge stays at the bottom right. A click on a link to the launcher ends the preview for the tab.
+
+## 3.94 Screens checked person by person (D-234, 7 Dec 2026)
+- shortNm(name): the first word, or the first 2 when the first matches NM_PRE (a common first part). personName, the menu foot and rtWho use it; the server's personNm the same rule.
+- sinceDay(at): relDay without "on"; every "since …" line uses it (waiting lines, client price tables).
+- wAgeTxt(from): a wait in working days ("since today" at 0); the lines on Today, the With others ages and the COO's price card use it. ageTxt (calendar days) stays for O2S's last pull.
+- vToday and the Approvals figures: the oldest wait is max wdays(since), in working days.
+- matTable: To do = amber data, or (nutrient.edit, not material.save) certGap and not out of use.
+- recBar(list, stN): fixBar with lead words; mine = myStep(v), the rest named by recStuck(v).who.

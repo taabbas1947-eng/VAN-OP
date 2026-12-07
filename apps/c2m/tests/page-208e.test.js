@@ -29,7 +29,7 @@ setTimeout(async () => {
     ok(tr(7101) && tr(7101).classList.contains('fix-red') && /Stuck \d+ working days with the QC Head/.test(tr(7101).textContent), 'Recipes: the stuck one is red, saying why');
     ok(tr(7102) && !tr(7102).classList.contains('fix-red'), 'the fresh one stays plain');
     ok([...h.querySelectorAll('table[data-fixt="recipes"] tr[data-fixrow]')][0].dataset.fixrow === '7101', 'stuck first');
-    ok(/1 recipe needs a fix/.test((h.querySelector('[data-fixbar="recipes"]') || {}).textContent || ''), 'a bar counts them');
+    ok(/1 recipe stuck with the QC Head: not your step/.test((h.querySelector('[data-fixbar="recipes"]') || {}).textContent || ''), 'a bar counts them, naming whose step (D-234)');
     E('ST.me = __QC; 0'); h = frag(E('vRecipes()')); ok(/Stuck \d+ working days with you/.test(tr(7101).textContent), 'the holder reads "with you"');
     // 3. The recipe page
     E('window.nutBox = () => ""; 0'); /* the nutrient box needs a full analysis; this check is about the red line on top */

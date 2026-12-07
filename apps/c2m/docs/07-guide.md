@@ -281,3 +281,6 @@ No job's steps changed. The QC Head's Today now names the products with no decla
 
 ## 7 Dec 2026 (change list 2026-12-07c, D-233)
 No job's steps changed for anyone in C2M. The System Administrator's new step, Preview as, starts in People and access (the platform Guide). In C2M the preview tab shows a red band with End preview; nothing can be saved in it.
+
+## 7 Dec 2026 (change list 2026-12-07d, D-234)
+No job's steps changed. "Find a recipe that is stuck": the bar says whose step each stuck recipe is ("needs you", or "stuck with the …: not your step"). The QC Head's To do in Inputs, Materials now holds the certificates. What changed in the Guide says that login shows only the lines that change a job.

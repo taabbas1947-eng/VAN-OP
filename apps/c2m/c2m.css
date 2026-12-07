@@ -149,7 +149,7 @@ details.how{margin:0 0 12px;color:var(--muted);font-size:13px;max-width:90ch}det
   .hdr{position:sticky;top:0;bottom:auto;width:auto;height:auto;flex-direction:row;align-items:center;gap:10px;padding:8px 12px;overflow:visible}
   .hdr .brand{padding:0}.hdr .brand i{width:32px;height:23px}.hdr .brand small{display:none}
   .hdr .findbtn{width:auto;margin:0 0 0 auto;padding:6px 8px}.hdr .findbtn span,.hdr .findbtn kbd{display:none}
-  .hdr .foot{margin:0;border:0;padding:0;font-size:12px;display:flex;gap:10px;white-space:nowrap;min-width:0}.hdr .foot b{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+  .hdr .foot{margin:0;border:0;padding:0;font-size:12px;display:flex;gap:10px;white-space:nowrap;min-width:0}.hdr .foot b{display:inline-block;vertical-align:bottom;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* D-234: a 2-word name is cut with … on a phone, never pushing Sign out off the screen */
   .hdr nav button:focus-visible,.hdr .more:focus-visible{outline-color:var(--blue)}.hdr .foot .who2,.hdr .foot .lw,.hdr .foot .li{display:none}.hdr .foot .ls{display:inline}
   .hdr nav{position:fixed;left:0;right:0;bottom:0;z-index:6;flex-direction:row;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:0 0 env(safe-area-inset-bottom);gap:0}
   .hdr nav .g{display:none}

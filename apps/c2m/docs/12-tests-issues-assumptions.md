@@ -1302,3 +1302,9 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Assumption: the 30 minutes are kept by the page (the tab's start time); the server does not time a preview. The administrator already holds every right, so a longer preview shows nothing he could not see.
 - Known: the What changed box and the role page that asks to sign are not shown in a preview: what a person has seen is kept in their own browser, which the preview cannot know.
 - Review fixes (7 Dec 2026): page-233 adds the badge and the frame, a draft preview let through, the role note and the role badge, the ended band and its OK, the launcher link ending the preview (27 in all); routes-233 adds a draft preview let through (24 in all).
+
+## 7 Dec 2026: D-234, screens checked person by person
+- page-234 (22): names (shortNm, personName, the server's personNm); sinceDay; the Recipes bar for another's step, the holder, and both; the oldest wait in working days (7, not 8 calendar days); the QC Head's To do lists a material with no dated certificate, the CFO's does not; the 3 counts name their unit; What changed in the Guide; change list 07d, Guide, docs.
+- Review fixes (page-234, 29 in all): 2 first parts of a name kept; "since on" gone from the client price tables; each waiting line in working days; the COO's To do without the certificates; the Prices head; the administrator's Recipes bar; the phone header.
+- Assumption: a first word in NM_PRE is a common first part of Pakistani names; a person whose name has 1 word shows that word.
+- Known: the spellings in data (Maxin Agri Privaye Limited, Kissan Fertlizers, Mhammad Mamoon) are not code; they are fixed in Setup and People and access.

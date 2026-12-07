@@ -963,3 +963,15 @@ flowchart TD
 1. The CFO opens Clients, VAN Brands, List prices: the master table. He types the new prices of any list by hand; each GP shows beside its price; a check marks a Sindh price not above Punjab, or credit not above cash.
 2. He presses Review and send: every change, its GP and the checks; he writes the reason, picks Monthly review or Mid-month, and sends once.
 3. The COO approves the whole send (the monthly review on the 1st, mid-month the same day; C2M issues the PDFs that day) or sends it back with a note; the CFO changes the prices and sends again.
+
+## 1.56 VAN brand lists by nutrient group (owner: Tahir rules; Tahir or Yawar set the group; D-231, 7 Dec 2026)
+```mermaid
+flowchart LR
+  A[VAN brand product] --> B{Group set?}
+  B -->|yes| C[Its group: N, P, K, NPK, Secondary, Micronutrients, Soil amendment]
+  B -->|no| D[Prints last under Not grouped yet; Approvals lists it]
+  D --> E[Tahir or Yawar: Setup, Products and variants, Edit, Save group]
+  E --> C
+  C --> F[Solids first, then liquids; each by place; packs small to large]
+  F --> G[Lists, PDFs, public pages, master table: a heading row before each group]
+```

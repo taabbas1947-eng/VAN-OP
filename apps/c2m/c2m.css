@@ -126,6 +126,9 @@ input[type=number]{width:120px}textarea{min-height:56px;width:100%}
 .doc-t{margin:14px 0 10px}.doc-t h3{margin:0 0 4px;font-size:19px;color:#14327e}.doc-t div{font-size:13px}
 .doc-tb{border-collapse:collapse;width:100%;font-size:12px;min-width:560px}.doc-tb th{background:#14327e;color:#fff;font-weight:500;padding:6px 8px}
 .doc-tb td{padding:6px 8px;border-bottom:1px solid #d9dee8;color:#14233a;background:#fff}.doc-tb td.r{text-align:right;font-family:var(--mono)}.doc-tb tbody tr:nth-child(even) td{background:#f4f6fa}
+/* D-231: the nutrient group heading row on the VAN brand lists (the PDF draws the same band) and the master price table */
+.doc-tb tr.lgh td,.doc-tb tbody tr.lgh:nth-child(even) td{background:#e3e8f2;color:#14327e;font-weight:600;padding:4px 8px;font-family:inherit}
+.wt tr.lgh>td{background:var(--soft);color:var(--ink);font-weight:600;padding-top:6px;padding-bottom:6px;box-shadow:none}
 .doc-n{font-size:12px;color:#4a5a70;margin:12px 0;padding-left:18px}.doc-s{display:flex;justify-content:flex-end;margin:18px 0 12px;font-size:12px}.doc-s div{border-top:1px solid #14233a;padding-top:4px;min-width:200px}
 .doc-f{border-top:2px solid #e5262a;padding-top:8px;font-size:11px;color:#4a5a70;text-align:center}
 .md{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:14px 18px;max-width:100%;overflow-x:auto}.md pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;margin:0}

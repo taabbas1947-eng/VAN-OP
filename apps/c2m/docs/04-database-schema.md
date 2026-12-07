@@ -877,3 +877,11 @@ Local first (van_platform); production later by hand. Until 019 runs: client pri
 File: apps/c2m/migrations/020_c2m_list_bundle.sql and .PRODUCTION.sql. Safe to run twice.
 - c2m_list_revision.bundle_id (new, INT NULL, KEY ix_lrev_bundle): the id of the first revision of a send, on every revision of it.
 Local first (van_platform); production later by hand. Until 020 runs: 1 revision per list, the List prices cards; the master table, its checks and the review before send work.
+
+## 4.28 Migration 021 (7 Dec 2026, D-231): nutrient groups on the VAN brand lists
+File: apps/c2m/migrations/021_c2m_list_groups.sql and .PRODUCTION.sql. Safe to run twice.
+- c2m_client_product.list_group (new, VARCHAR(8) NULL): N, P, K, NPK, SEC, MICRO or SOIL; NULL = not grouped yet. Used for VAN brand products only.
+- c2m_client_product.list_ord (new, SMALLINT NULL): the product's place in its group, 1 first; NULL goes last.
+- Filled for the 29 VAN brand products (and Green Sulfur (outsourced), out of use) by name, only where list_group is NULL; Vibrant is listed under its old and new name (Humi Grow Plus (Vibrant), renamed 7 Dec 2026).
+- A product set back to not grouped on purpose is filled again if 021 is run again (NULL cannot tell never set from cleared); a group someone set is never overwritten.
+Local first (van_platform); production later by hand. Until 021 runs: the lists keep A to Z with no headings; no group box, no job on Approvals.

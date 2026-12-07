@@ -272,3 +272,6 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 - New job "Settle an O2S name": the red Approvals line, Show the names, red (waiting) and amber (nothing yet) names, the outlined Product box, Keep as O2S spelling.
 
 3 Dec 2026 (D-228): the job "Correct a cost that went in" opens Costs, **Recent cost changes** (was Next week's costs). The row "Update a material, packing, labour or FOH cost" brought in line with the app (it still said Monday is cost day; the app has said since D-201 that a change goes in when it is saved). The job "Certify labour and FOH for the month" is the CFO's alone: the COO sees the certificate, without buttons. The row "Change or drop a cost waiting for Monday" stays in this file as history; the app removed it with D-201.
+
+## 7 Dec 2026 (change list 2026-12-07a, D-231)
+New job "Set a product's group on the price lists" (lists.link; shown once migration 021 has run): Setup, Products and variants, Edit, Group on the price lists and Place in the group, Save group. The lists print by group, each under its heading, solids before liquids; a product with no group prints last and Approvals lists it.

@@ -317,8 +317,22 @@ const rowNameKey = s => lnorm(String(s == null ? '' : s).replace(new RegExp(LSIZ
 const looseKey = s => lnorm(String(s == null ? '' : s).replace(new RegExp(LSIZE.source, 'ig'), ' ').replace(/\([^)]*\)/g, ' ').replace(/\d+(?:\.\d+)*\s*%/g, ' '));
 /** Size and unit a list row is written with: the pack column, else the name (the farmer list writes both in the name). */
 const rowSize = (list, d) => listRowSize(list === 'farmer' ? d.p : (d.pack || d.p));
-/** Master order (D-87): products A to Z by official name, then packs small to large. */
-const masterCmp = (a, b) => String(a.brand).toLowerCase().localeCompare(String(b.brand).toLowerCase()) || Number(a.size) - Number(b.size);
+/** D-231 (Tahir, 7 Dec 2026): the nutrient groups of the VAN brand price lists, in the order they print, as on van.com.pk (Products,
+ *  7 families) with NPK after Potash and Secondary before Micronutrients; "Soil amendment" is Tahir's name for the website's
+ *  "Soil health and biologicals". A VAN brand product with no group prints last, under "Not grouped yet". */
+const LIST_GROUPS = [['N', 'Nitrogen'], ['P', 'Phosphate'], ['K', 'Potash'], ['NPK', 'NPK'], ['SEC', 'Secondary nutrients'], ['MICRO', 'Micronutrients'], ['SOIL', 'Soil amendment']];
+const LIST_GROUP_NONE = 'Not grouped yet';
+const listGroupRank = g => { const i = LIST_GROUPS.findIndex(x => x[0] === g); return i < 0 ? LIST_GROUPS.length : i; };
+const listGroupLabel = g => { const x = LIST_GROUPS.find(y => y[0] === g); return x ? x[1] : LIST_GROUP_NONE; };
+/** Master order (D-87; D-231): by nutrient group (N, P, K, NPK, Secondary, Micronutrients, Soil amendment, then not grouped); in a group
+ *  solids first, then liquids (sold per L); then the product's place in its group (list_ord, as the website orders it; none goes
+ *  last); then A to Z by official name; then packs small to large. With no group on any product (before migration 021) it is the
+ *  order of D-87: A to Z, packs small to large. */
+function masterCmp(a, b) {
+  const grouped = !!(a.group || b.group), liq = x => (x.soldPer === 'L' ? 1 : 0), ord = x => (x.ord == null ? 9999 : Number(x.ord));
+  return (grouped ? listGroupRank(a.group) - listGroupRank(b.group) || liq(a) - liq(b) || ord(a) - ord(b) : 0)
+    || String(a.brand).toLowerCase().localeCompare(String(b.brand).toLowerCase()) || Number(a.size) - Number(b.size);
+}
 /** A new material class (Tahir, 4 Nov 2026, D-144). role 'nutrient' asks % fields; 'none' adds no nutrients and asks none.
  *  Fields are typed separated by commas; each ends with % (added if left out). The same field name in 2 classes adds up in a
  *  recipe's nutrient analysis, so a field typed in other letters (n%) takes the spelling already in use (known). Returns { name, role, fields } or throws a message the person can act on. */
@@ -442,7 +456,7 @@ function gradeCheck(declared, N, rho) {
 function noRs(t) { if (t == null) return t; return String(t).replace(/\s*\(\s*(?:[+-]\s?)?(?:Rs\.?|PKR)\s?:?\s?[\d,]*\d(?:\.\d+)?\s*(?:Mn|M|K|lakh|crore)?\s*\)/gi, '').replace(/(?:[+-]\s?)?\b(?:Rs\.?|PKR)\s?:?\s?[\d,]*\d(?:\.\d+)?(?:\s?(?:Mn|M|K|lakh|crore)\b)?/gi, 'Rs …').replace(/\b\d[\d,]*(?:\.\d+)?\s?(?:Mn|M|K|lakh|crore)?\s?(?:Rs\.?|PKR)(?![A-Za-z])(?!\s?:?\s?…)/gi, 'Rs …').replace(/\s{2,}/g, ' ').trim(); } /* push 7f: a figure written before Rs too. review 7d, M3: Rs., Rs.480, PKR, Mn, a sign; a bracket goes only when it holds nothing but the figure */
 module.exports = {
   noRs, newMaterialClass, fieldLabel, safeLabel, MEASURES, cleanNutrient, nutrientBackfill, gradeCheck, BASES, perUnitPct, toBasis,
-  rowNameKey, looseKey, rowSize, masterCmp, sameRegion,
+  rowNameKey, looseKey, rowSize, masterCmp, sameRegion, LIST_GROUPS, LIST_GROUP_NONE, listGroupRank, listGroupLabel,
   listRowIs, listRowSize, officialRow, officialPack, restoreRow,
   round, rateWarning, materialCost, recipeTotal, packingPerUnit, buyOf, buyNote, sourceText, piecePrice, printMrp, workedMrp, mrpIssues, mrpMissing, pickConversionRule, conversionFor, costBreakdown,
   marginPct, targetPrice, contributionFloor, fedPct, netPoPrice, needsReapproval, reapprovePct, exposure, flag,

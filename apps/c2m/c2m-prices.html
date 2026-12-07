@@ -40,6 +40,7 @@ table{border-collapse:collapse;width:100%;min-width:480px;font-size:13.5px}
 th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:7px 9px}
 td{padding:6px 9px;border-bottom:1px solid var(--line)}
 tr:nth-child(even) td{background:var(--band)}
+tr.g td{background:#e3e8f2;color:var(--navy);font-weight:600;padding:5px 9px}
 td.n,th.n{text-align:right;white-space:nowrap}
 .notes{margin:12px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}
 .foot{margin-top:16px;padding-top:8px;border-top:2px solid var(--red);font-size:11px;color:var(--muted);text-align:center}
@@ -76,7 +77,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     h+='<div class="rule"></div><div class="for"><div><small>FOR</small><b>'+esc(L.to)+'</b><span>'+esc(L.sub)+'</span></div><div><small>PRICES</small><b>'+esc(L.basis[0])+'</b><span>'+esc(L.basis[1])+'</span></div></div>';
     h+='<div class="box"><table><thead><tr>'+L.cols.map(function(c,i){return'<th'+(L.num[i]?' class="n"':'')+'>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
     if(!L.rows.length)h+='<tr><td colspan="'+L.cols.length+'">No prices are listed here yet.</td></tr>';
-    L.rows.forEach(function(r){h+='<tr>'+r.map(function(v,i){return'<td'+(L.num[i]?' class="n"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>'});
+    L.rows.forEach(function(r,j){if(L.groups&&(j===0||L.groups[j]!==L.groups[j-1]))h+='<tr class="g"><td colspan="'+L.cols.length+'">'+esc(L.groups[j])+'</td></tr>';h+='<tr>'+r.map(function(v,i){return'<td'+(L.num[i]?' class="n"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>'});
     h+='</tbody></table></div>'+(L.notes.length?'<ul class="notes">'+L.notes.map(function(n){return'<li>'+esc(n)+'</li>'}).join('')+'</ul>':'');
     return h+'<div class="foot">Vital Agri Nutrients (Private) Limited · Head office: 605 Al-Hafeez Heights, Gulberg III, Lahore · www.van.com.pk</div></div>';
   }

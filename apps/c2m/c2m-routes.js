@@ -463,8 +463,9 @@ module.exports = function mountC2mRoutes(app, deps) {
     const [lp] = await q('SELECT list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id');
     const L = groupLists(lp, ['pb', 'sn'], await listMaster()); // review of D-215 (1): Sindh cash too; credit (snc) never
     const rowsOf = (aud, data, keep) => PL.rows(aud, data).filter(keep);
-    const farmer = rowsOf('farmer_pb', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
-    const farmerSn = rowsOf('farmer_sn', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur }));
+    const gOf = r => (r._g != null ? { group: lib.listGroupLabel(r._g) } : {}); // D-231: each row's nutrient group, after migration 021
+    const farmer = rowsOf('farmer_pb', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur, ...gOf(r) }));
+    const farmerSn = rowsOf('farmer_sn', { list: L.farmer }, r => r.cur !== '').map(r => ({ product: r.product, pack: r.pack, price: r.cur, ...gOf(r) }));
     const d = L.dates || {}, from = k => (d[k] && d[k].issued ? String(d[k].issued).slice(0, 10) : null);
     /* D-215 (Tahir, 2 Dec 2026): this older feed keeps its address but carries farmer prices only (Punjab, and Sindh cash); the
        distributor and dealer prices moved to the secret trade link, and a credit price is never public. */
@@ -493,8 +494,9 @@ module.exports = function mountC2mRoutes(app, deps) {
   }
   async function pubList(aud) {
     const data = await pubDoc(aud), F = PL.fieldsFor(aud).filter(f => f[2]), t = PL.title(aud, data);
-    const rows = PL.rows(aud, data).filter(r => r.cur !== '' && r.cur != null).map(r => F.map(f => r[f[0]] == null ? '' : String(r[f[0]])));
-    return { aud, title: t.t, to: t.to, sub: t.sub, basis: PL.BASIS(data)[aud.startsWith('farmer') ? 'farmer' : aud], date: data.date, eff: data.eff, till: data.till || null, cols: F.map(f => f[1]), num: F.map(f => ['cur', 'fed', 'netfed', 'mrp', 'rrp'].includes(f[0])), rows, notes: PL.notes(aud, data) };
+    const R0 = PL.rows(aud, data).filter(r => r.cur !== '' && r.cur != null), rows = R0.map(r => F.map(f => r[f[0]] == null ? '' : String(r[f[0]])));
+    const groups = R0.some(r => r._g != null) ? R0.map(r => lib.listGroupLabel(r._g)) : null; // D-231: a heading row starts each nutrient group
+    return { aud, title: t.t, to: t.to, sub: t.sub, basis: PL.BASIS(data)[aud.startsWith('farmer') ? 'farmer' : aud], date: data.date, eff: data.eff, till: data.till || null, cols: F.map(f => f[1]), num: F.map(f => ['cur', 'fed', 'netfed', 'mrp', 'rrp'].includes(f[0])), rows, groups, notes: PL.notes(aud, data) };
   }
   const pubFail = res => () => res.status(503).json({ error: 'Prices cannot be shown just now. Try again in a minute.' });
   const pubPage = (req, res) => { res.set('Cache-Control', 'no-cache'); res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'c2m-prices.html')); };
@@ -640,7 +642,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         return out;
       });
       return { id: cp.id, customer: cust.name, customerId: cust.id, typeId: cp.base_product_id, fam: lib.familyColour(cp.base_product_id, D.productTypes), typeName: ((D.productTypes || []).find(t => Number(t.id) === Number(cp.base_product_id)) || {}).name || null, reprocessed: !!Number(cp.reprocessed), grp: cp.channel === 'White label' ? 'White label' : 'VAN brand', channel: cp.channel, brand: cp.brand, spec: cp.spec, o2sNames: role === 'cfo' || role === 'coo' ? String(cp.o2s_brand).split('|').filter(Boolean) : undefined,
-        familyId: (D.ext.get(cp.id) || {}).familyId || null, pvariantId: (D.ext.get(cp.id) || {}).pvariantId || null, followsId: (D.ext.get(cp.id) || {}).followsId || null, followsBrand: (D.ext.get(cp.id) || {}).followsId ? ((D.cpById.get(D.ext.get(cp.id).followsId) || {}).brand || null) : null, form: cp.form, soldPer: cp.sold_per, packingMode: cp.packing_mode, target: seePrice ? (cp.target_gp == null ? null : Number(cp.target_gp)) : undefined,
+        familyId: (D.ext.get(cp.id) || {}).familyId || null, pvariantId: (D.ext.get(cp.id) || {}).pvariantId || null, followsId: (D.ext.get(cp.id) || {}).followsId || null, followsBrand: (D.ext.get(cp.id) || {}).followsId ? ((D.cpById.get(D.ext.get(cp.id).followsId) || {}).brand || null) : null, form: cp.form, soldPer: cp.sold_per, packingMode: cp.packing_mode, listGroup: engine.isVanBrand(cp) && cp.list_group !== undefined ? cp.list_group || null : undefined, listOrd: engine.isVanBrand(cp) && cp.list_ord != null ? Number(cp.list_ord) : undefined, /* D-231: a VAN brand product's group and place on the lists (after migration 021) */ target: seePrice ? (cp.target_gp == null ? null : Number(cp.target_gp)) : undefined,
         budget: seePrice ? (cp.budget_gp == null ? null : Number(cp.budget_gp)) : undefined, budgetKg: seePrice && cp.budget_kg_year != null ? Number(cp.budget_kg_year) : undefined, recipeState: latest ? latest.state : null, approvedVersionId: appr ? appr.id : null, latestVersionId: latest ? latest.id : null, packs,
         defaultName: engine.defaultName(D, cp.id), others: engine.approvedVersions(D, cp.id).filter(v => !appr || v.id !== appr.id).map(v => ({ id: v.id, name: v.rname, version: v.version_no, packs: seeCost ? D.packs.filter(p => p.client_product_id === cp.id).map(p => { const c = engine.packCost(D, p, { version: v }); return { id: p.id, total: c && c.costed ? c.total : null }; }) : undefined })) }; // D-140: the other approved recipes, cost for reading only
     });
@@ -663,6 +665,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const out = { m007: D.m007, outOfUseKeys: [...D.outOfUse], variantsReady: D.variantsReady, families: D.families.map(f => ({ id: f.id, name: f.name, variants: D.pvariants.filter(v => v.family_id === f.id).map(v => ({ id: v.id, name: v.name })) })), me: meOf(acc, user), settings: has('see.settings') ? D.settings.rows.filter(r => !/^golive_|^pl_seq_|^pub_/.test(r.k)) : has('see.margin') ? D.settings.rows.filter(r => MARGIN_SETTINGS.includes(r.k) || isListSet(r.k)).map(r => ({ k: r.k, v: r.v })) : [], fedPct: lib.fedPct(D.settings.values.fed_pct), products, recipes, today: today() };
     out.m014 = D.m014; // push 7a (D-162): the nutrient list and declared grades; false until migration 014
     out.m015 = !!D.m015; // push 7c (D-164): a basis on each value, densities; false until migration 015
+    out.m021 = await m021(); out.listGroups = lib.LIST_GROUPS; // D-231: the nutrient groups of the VAN brand lists, in print order; false until migration 021
     if (D.m015 && (has('see.materials') || has('see.products'))) out.productDensity = Object.fromEntries([...D.density.product].filter(([k]) => D.cpById.has(k)));
     if (D.m014 && nutCopyFailed && (has('nutrient.list') || has('material.save'))) out.nutCopyFailed = nutCopyFailed; // review 7a, M2: shown, never silent
     if (D.m014 && (has('see.materials') || has('see.products'))) { out.nutrientList = D.nutrientList; out.declared = Object.fromEntries([...D.declared].filter(([k]) => D.cpById.has(k))); }
@@ -865,15 +868,17 @@ module.exports = function mountC2mRoutes(app, deps) {
   function docAllowed(acc, f) { return acc.can.has('guide.all') || /^07-|^11-/.test(f) || (acc.can.has('see.products') && /^01-/.test(f)); }
   function listOf(aud) { return aud === 'dist' ? 'dist' : aud === 'dealer' ? 'dealer' : aud === 'wl' ? 'wl' : 'farmer'; }
   /* Only price fields ever leave the server: the import pack carries cost and margin on some rows (review M1, 16 Oct). */
-  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'rrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc', 'pmrp'];
+  const LIST_SAFE = ['p', 'd', 'pack', 'prev', 'now', 'fed', 'mrp', 'rrp', 'terms', 'nsv', 'disc', 'net', 'netfed', 'frp', 'pb', 'sn', 'snc', 'pmrp', 'g']; // g (D-231): the row's nutrient group, '' when its product has none
   const safeRow = (d, farmerCols) => Object.fromEntries(Object.entries(d).filter(([k]) => LIST_SAFE.includes(k) && (!farmerCols || !['pb', 'sn', 'snc'].includes(k) || farmerCols.includes(k))));
   /** The 3 VAN brand lists as they print. M (the master packs, once the lists are carried into the master, D-87): each row under its
    * master pack's official name and pack, in master order, products A to Z, packs small to large. Rows left at the carry-over
    * (<list>_old) are never printed. */
   function groupLists(lp, farmerCols, M, withPack) { // withPack: the server's own documents keep each row's pack (the issued distributor list sets prev by pack, D-87); a KAM never receives it
     const g = { dist: [], dealer: [], farmer: [], issued: null, till: null, dates: {} }; const by = { dist: [], dealer: [], farmer: [] };
+    const grouped = !!M && [...M.values()].some(x => x.group !== undefined); // D-231: migration 021 has run
     lp.forEach(r => { if (!by[r.list_name]) return; let d = JSON.parse(r.data_json); const m = M && d.packId != null ? M.get(Number(d.packId)) : null;
       if (m) { d = lib.officialRow(r.list_name, d, m.brand, m.size, m.soldPer).nd; d.d = String(m.spec || '').trim(); if (d.prevPack != null && Number(d.prevPack) !== Number(d.packId)) d.prev = null; } // the description too: C2M's spec only, the same on all 3 lists (Tahir, 20 Oct 2026); none typed yet prints none (the carry screen names those products)
+      if (grouped) d.g = m && m.group ? m.group : ''; // D-231: after migration 021 every row carries its group; '' = not grouped yet (also a row not on a master pack)
       const o = safeRow(d, r.list_name === 'farmer' ? farmerCols : null); if (withPack && d.packId != null) o.packId = Number(d.packId); by[r.list_name].push({ d: o, m, i: by[r.list_name].length, pid: d.packId != null ? Number(d.packId) : null, raw: d }); g.issued = r.issued; g.till = r.valid_till; g.dates[r.list_name] = { issued: r.issued, till: r.valid_till }; });
     { const pm = new Map(by.farmer.filter(x => x.pid != null).map(x => [x.pid, lib.printMrp(x.raw)])); /* D-207: lists 1 and 2 show and print the pack's printed MRP (the farmer row's), never a Recommended MRP of their own */
       for (const l of ['dist', 'dealer']) for (const x of by[l]) { const mm = x.pid != null ? pm.get(x.pid) : null; if (mm) x.d.mrp = mm.mrp; else delete x.d.mrp; }
@@ -3186,7 +3191,11 @@ module.exports = function mountC2mRoutes(app, deps) {
     return r ? { at: r.at, by: r.by_user } : null;
   }
   /** Every pack with its product's official name, for printing list rows from the master (products out of use included: a row never points to one, D-86). */
-  async function masterPacks() { const [r] = await q('SELECT k.id, k.pack_size, c.brand, c.sold_per, c.spec FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id'); return new Map(r.map(x => [Number(x.id), { brand: x.brand, size: Number(x.pack_size), soldPer: x.sold_per, spec: x.spec }])); }
+  /* D-231 (Tahir, 7 Dec 2026): migration 021 gives each VAN brand product its nutrient group and place on the lists; until it runs,
+     the lists keep the order of D-87 (A to Z, packs small to large) with no group headings. Checked once a minute, as prodReady. */
+  const G21 = { has: null, at: 0 };
+  async function m021() { if (G21.has != null && Date.now() - G21.at < 60000) return G21.has; try { const [c] = await q("SHOW COLUMNS FROM c2m_client_product LIKE 'list_group'"); G21.has = c.length > 0; G21.at = Date.now(); } catch (_) { return false; } return G21.has; }
+  async function masterPacks() { const g = await m021(); const [r] = await q(`SELECT k.id, k.pack_size, c.brand, c.sold_per, c.spec${g ? ', c.list_group, c.list_ord' : ''} FROM c2m_client_pack k JOIN c2m_client_product c ON c.id=k.client_product_id`); return new Map(r.map(x => [Number(x.id), { brand: x.brand, size: Number(x.pack_size), soldPer: x.sold_per, spec: x.spec, group: g ? x.list_group || null : undefined, ord: g && x.list_ord != null ? Number(x.list_ord) : null }])); }
   /** The master packs once the lists are carried into the master, else null (the lists print as before until then). */
   async function listMaster() { return (await masterOn()) ? masterPacks() : null; }
   const nz = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9.]+/g, ' ').replace(/\b0+(\d)/g, '$1').trim();
@@ -3349,6 +3358,32 @@ module.exports = function mountC2mRoutes(app, deps) {
       await audit(req.c2m.user, 'product_name', String(cp.id), 'spec', cp.spec, s || null, `Description on the price lists: ${cp.brand}`);
       return { ok: true, changed: 1 };
     });
+    res.json(out);
+  }));
+  /** D-231 (Tahir, 7 Dec 2026): a VAN brand product's nutrient group on the price lists and its place in the group (1 = first; none
+   *  goes last), set by Tahir or Yawar as the description (lists.link). The lists print by group, solids then liquids, then this place.
+   *  group '' or null takes the product out of every group: it prints last, under "Not grouped yet", and the CFO's Today asks for it.
+   *  was: the group and place the page showed; a change by someone else in between is refused (409). */
+  app.post('/api/c2m/names/product/:id/group', can('lists.link'), wrap(async (req, res) => {
+    if (!(await m021())) throw bad('Nutrient groups need migration 021 first (021_c2m_list_groups.sql). Nothing was saved.');
+    const b = req.body || {}, was = b.was;
+    if (!was || typeof was !== 'object') throw bad('The page did not send the group it showed: reload and try again.');
+    const grp = b.group == null || b.group === '' ? null : String(b.group);
+    if (grp != null && !lib.LIST_GROUPS.some(x => x[0] === grp)) throw bad(`Pick a group: ${lib.LIST_GROUPS.map(x => x[1]).join(', ')}.`);
+    const ordIn = b.ord == null || b.ord === '' ? null : Number(b.ord);
+    if (ordIn != null && !(Number.isInteger(ordIn) && ordIn >= 1 && ordIn <= 999)) throw bad('The place in the group is a whole number from 1 to 999, or blank to go last.');
+    const ord = grp == null ? null : ordIn;
+    const out = await tx(async () => {
+      await lockNames(); const [[cp]] = await q("SELECT id, brand, list_group, list_ord FROM c2m_client_product WHERE id=? AND channel='VAN brand' FOR UPDATE", [Number(req.params.id)]); if (!cp) throw bad('Pick a VAN brand product.');
+      const wasG = was.group == null || was.group === '' ? null : String(was.group), wasO = was.ord == null || was.ord === '' ? null : Number(was.ord);
+      if ((cp.list_group || null) !== wasG || (cp.list_ord == null ? null : Number(cp.list_ord)) !== wasO) throw Object.assign(new Error(`Someone changed the group of ${cp.brand} a moment ago (now: ${lib.listGroupLabel(cp.list_group)}${cp.list_ord != null ? ', place ' + cp.list_ord : ''}). Nothing was saved.`), { status: 409 });
+      if ((cp.list_group || null) === grp && (cp.list_ord == null ? null : Number(cp.list_ord)) === ord) return { ok: true, changed: 0 };
+      await q('UPDATE c2m_client_product SET list_group=?, list_ord=? WHERE id=?', [grp, ord, cp.id]);
+      const txt = (g, o) => g ? `${lib.listGroupLabel(g)}${o != null ? ', place ' + o : ', last'}` : lib.LIST_GROUP_NONE;
+      await audit(req.c2m.user, 'product_name', String(cp.id), 'list_group', txt(cp.list_group, cp.list_ord), txt(grp, ord), `Group on the price lists: ${cp.brand}`);
+      return { ok: true, changed: 1 };
+    });
+    pubCache = { at: 0, body: null }; pubDocs.clear(); // the public pages show the new order at once
     res.json(out);
   }));
   const reviseList = async (req, res) => {
@@ -3794,7 +3829,9 @@ module.exports = function mountC2mRoutes(app, deps) {
      behind: today's rows (prices, names, FED) differ from what the document printed, so a KAM who downloads it gets old prices;
      ended: its Till date has passed. An older document with no snapshot rebuilds from today's prices, so it is never behind. */
   const DOC_SIG = ['product', 'pack', 'cur', 'ppack', 'fed', 'disc', 'netfed', 'frp', 'mrp', 'rrp']; // D-220: a farmer price change makes lists 1 and 2 older too
-  const docSig = (aud, data) => { try { return PL.rows(aud, data, {}).map(r => DOC_SIG.map(k => r[k] == null ? '' : String(r[k])).join('|')).sort().join('\n'); } catch (_) { return null; } };
+  /* D-231 (review): once the rows carry their nutrient group, the printed order counts too, so a PDF issued before the groups (or before a
+     group or place changed) is "older than today" and Approvals asks for a new one; a document with no group on its rows compares as before */
+  const docSig = (aud, data) => { try { const R = PL.rows(aud, data, {}); const ord = R.some(r => r._g != null) ? '\norder ' + R.map(r => `${r._g || ''}:${r.product}|${r.pack}`).join(';') : ''; return R.map(r => DOC_SIG.map(k => r[k] == null ? '' : String(r[k])).join('|')).sort().join('\n') + ord; } catch (_) { return null; } };
   /* Review of D-198 (finding 1): kept until the next save or the next day; only the head of each document is read to find the latest ones,
      then only their snapshots; the list rows, FED and the master are read once for all of them. */
   let DS = { key: null, p: null };
@@ -3900,7 +3937,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (kind === 'settings') { const all = Object.values(AUDIT_KIND).flat().filter(x => !x.includes(':')); parts.push(`entity NOT IN (${all.map(() => '?').join(',')})`); P.push(...all); } // anything not filed elsewhere
     return { sql: '(' + parts.join(' OR ') + ')', P }; };
   const AUD_THING = { product_name: 'Product name', client_product: 'Product', client_pack: 'Pack', customer: 'Client', price: 'Price', recipe: 'Recipe', reapproval: 'Re-approval', rate: 'Material rate', packing_bill: 'Packing bill', packing_item: 'Packing item', packing_rate: 'Packing rate', product_family: 'Product', product_variant: 'Variant', setting: 'Setting', setting_request: 'Setting change', sync: 'O2S data', target: 'Target GP', target_request: 'Target GP change', first_cost_sweep: 'Packs with no approved cost', saved_report: 'Saved report', list_revision: 'List revision', list_price: 'List row', list_master: 'Price lists', price_doc: 'Price list PDF', material: 'Material', grade_nutrients: 'Nutrients', density: 'Density', nutrient: 'Nutrient list', declared_grade: 'Declared grade', material_type: 'Material class', conversion_rule: 'Labour and FOH rate', freight: 'Freight', monthly_actual: 'Monthly actuals', monthly_check: 'Monthly check', grant: 'List access', role: 'Role', import_item: 'Sheet item', signoff: 'Role page', notices_read: 'Notices', cost_pending: 'Cost change', list_bundle: 'Price list package' };
-  const AUD_DID = { open: 'opened', close: 'closed', add: 'added', create: 'created', save: 'saved', edit: 'changed', update: 'changed', change: 'changed', remove: 'removed', delete: 'deleted', propose: 'proposed', approve: 'approved', sent_back: 'sent back', withdrawn: 'withdrawn', 'taken back': 'taken back', cancelled: 'cancelled', ended: 'ended', replaced: 'replaced', 'end restored': 'end date restored', request: 'requested', refuse: 'refused', dismiss: 'dismissed', pull: 'pulled', run: 'put on Approvals', cost_approved: 'cost approved', endorsed: 'endorsed', reviewed: 'reviewed', sent: 'sent on', new: 'new version started', lines: 'lines changed', packing_bill: 'packing bill changed', add_variant: 'variant added', follow: 'set to follow a product', type: 'product type changed', variant: 'variant tagged', group: 'group changed', name: 'name changed', print_name: 'printed name changed', class: 'class set', retire: 'taken out of use', copy: 'copied', grant: 'given', link: 'linked', rename: 'renamed', left_list: 'left the list', applied: 'in force', carried: 'carried into the master', done: 'done', reprocessed: 'reprocessed flag changed', 'in use': 'back in use', 'out of use': 'out of use', in_use: 'back in use', out_of_use: 'out of use', 'all clients': 'all clients given', 'no clients': 'no clients', 'FED changed': 'FED changed', 'cost moved since shown': 'cost moved since shown', 'left: not costed': 'left: not costed', 'left: within threshold': 'left: within the threshold', spelling: 'O2S spelling kept', spec: 'description changed', o2s_names: 'O2S spellings changed', not_c2m_pack: 'marked not a C2M pack', unlink: 'unlinked', imported: 'imported', accept: 'accepted', reject: 'rejected', signed: 'read and signed', read: 'marked as read', approve_urgent: 'approved at once', hold: 'saved', drop: 'dropped', urgent: 'sent as urgent', printed_mrp: 'set to 1 printed MRP per pack', one_price: 'set to 1 price in Sindh' } /* D-230 */;
+  const AUD_DID = { open: 'opened', close: 'closed', add: 'added', create: 'created', save: 'saved', edit: 'changed', update: 'changed', change: 'changed', remove: 'removed', delete: 'deleted', propose: 'proposed', approve: 'approved', sent_back: 'sent back', withdrawn: 'withdrawn', 'taken back': 'taken back', cancelled: 'cancelled', ended: 'ended', replaced: 'replaced', 'end restored': 'end date restored', request: 'requested', refuse: 'refused', dismiss: 'dismissed', pull: 'pulled', run: 'put on Approvals', cost_approved: 'cost approved', endorsed: 'endorsed', reviewed: 'reviewed', sent: 'sent on', new: 'new version started', lines: 'lines changed', packing_bill: 'packing bill changed', add_variant: 'variant added', follow: 'set to follow a product', type: 'product type changed', variant: 'variant tagged', group: 'group changed', name: 'name changed', print_name: 'printed name changed', class: 'class set', retire: 'taken out of use', copy: 'copied', grant: 'given', link: 'linked', rename: 'renamed', left_list: 'left the list', applied: 'in force', carried: 'carried into the master', done: 'done', reprocessed: 'reprocessed flag changed', 'in use': 'back in use', 'out of use': 'out of use', in_use: 'back in use', out_of_use: 'out of use', 'all clients': 'all clients given', 'no clients': 'no clients', 'FED changed': 'FED changed', 'cost moved since shown': 'cost moved since shown', 'left: not costed': 'left: not costed', 'left: within threshold': 'left: within the threshold', spelling: 'O2S spelling kept', spec: 'description changed', list_group: 'group on the lists changed', o2s_names: 'O2S spellings changed', not_c2m_pack: 'marked not a C2M pack', unlink: 'unlinked', imported: 'imported', accept: 'accepted', reject: 'rejected', signed: 'read and signed', read: 'marked as read', approve_urgent: 'approved at once', hold: 'saved', drop: 'dropped', urgent: 'sent as urgent', printed_mrp: 'set to 1 printed MRP per pack', one_price: 'set to 1 price in Sindh' } /* D-230 */;
   const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const isoWords = t => String(t == null ? '' : t).replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g, (m, y, mo, d) => `${+d} ${MON3[+mo - 1]} ${y}`);
   const LISTK = { dist: 'Distributor list', dealer: 'Dealer list', farmer: 'Farmer list' };

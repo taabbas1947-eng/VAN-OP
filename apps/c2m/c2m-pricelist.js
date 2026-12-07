@@ -23,7 +23,7 @@ const FIELDS = {
 };
 const fieldsFor = a => FIELDS[a.startsWith('farmer') || a === 'web' ? 'farmer' : a];
 /** The printed MRP rows (D-122): every farmer row with a price, its MRP rounded up to the next Rs 50. */
-const mrpRows = list => (list || []).map(f => { const m = lib.printMrp(f); if (!m) return null; const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, mrp: rs(m.mrp), basis: m.basis }; }).filter(Boolean);
+const mrpRows = list => (list || []).map(f => { const m = lib.printMrp(f); if (!m) return null; const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, mrp: rs(m.mrp), basis: m.basis, _g: f.g }; }).filter(Boolean);
 const rs = v => v == null || isNaN(v) ? '' : 'Rs ' + Math.round(v).toLocaleString('en-US');
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -45,12 +45,12 @@ function rows(aud, data, reasons = {}) {
   if (aud === 'dist') return data.list.map((d, i) => {
     const ch = d.prev ? (d.now - d.prev) / d.prev * 100 : null; const k = 'd:' + d.p + '|' + (d.pack || ''), k0 = 'd' + i; if (reasons[k] == null && reasons[k0] != null) reasons = { ...reasons, [k]: reasons[k0] }; /* keyed by product and pack (1.0.3: the list re-sorts A to Z); documents issued before keep their reasons by position */ const noPrice = d.now == null; // null = no previous price: "new", never "0.0%" (defect 12)
     return { product: d.p, spec: d.d, pack: d.pack, cur: rs(d.now), fed: rs(d.fed), prev: rs(d.prev), chg: noPrice ? '' : ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
-      reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), rrp: rs(d.rrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch };
+      reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), rrp: rs(d.rrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch, _g: d.g };
   });
-  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp), rrp: rs(d.rrp) }; });
+  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp), rrp: rs(d.rrp), _g: d.g }; });
   if (aud === 'mrp') return mrpRows(data.list);
   const col = aud === 'farmer_sn' ? 'sn' : aud === 'farmer_snc' ? 'snc' : 'pb';
-  return data.list.map(f => { const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, cur: f[col] != null ? rs(f[col]) : '' }; });
+  return data.list.map(f => { const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, cur: f[col] != null ? rs(f[col]) : '', _g: f.g }; });
 }
 
 function title(aud, data) {
@@ -127,10 +127,15 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
     y += hh;
   }
   header();
+  /* D-231 (Tahir, 7 Dec 2026, option 2): on a VAN brand list each nutrient group starts with a thin heading row (Nitrogen, Phosphate, ...);
+     a document issued before migration 021 has no groups and prints as it was issued */
+  const grp = R.some(r => r._g != null); let lastG; const GH = 15;
   R.forEach((r, ri) => {
     const vals = cols.map(([k]) => k === 'sr' ? String(ri + 1) : String(r[k] == null ? '' : r[k]));
     const h = Math.max(...vals.map((v, i) => doc.font('Helvetica').fontSize(8).heightOfString(v, { width: cw[i] - (cols[i][0] === 'product' && r._fam ? 15 : 6) }))) + 8;
-    if (y + h > doc.page.height - 70) { doc.addPage(); y = 40; header(); }
+    const head = grp && (ri === 0 || (r._g || '') !== (lastG || '')); lastG = r._g;
+    let cont = false; if (y + h + (head ? GH : 0) > doc.page.height - 70) { doc.addPage(); y = 40; header(); cont = grp && !head; } // a heading never sits alone at a page foot
+    if (head || cont) { doc.rect(36, y, W, GH).fill('#e3e8f2'); doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(8).text(lib.listGroupLabel(r._g) + (cont ? ' (continued)' : ''), 39, y + 4, { width: W - 6 }); y += GH; } // a group that runs onto a new page repeats its heading
     if (ri % 2) doc.rect(36, y, W, h).fill('#f4f6fa');
     let x = 36; vals.forEach((v, i) => { const sq = cols[i][0] === 'product' && r._fam; if (sq) doc.rect(x + 3, y + 5, 6, 6).fill(r._fam);
       doc.fillColor(INK).font('Helvetica').fontSize(8).text(v, x + (sq ? 12 : 3), y + 4, { width: cw[i] - (sq ? 15 : 6), align: numeric(cols[i][0]) ? 'right' : 'left' }); x += cw[i]; });

@@ -353,3 +353,6 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 - 2 Dec 2026 (D-209, Tahir): only pricedoc.all (the CFO and the COO) issues a price list, its first PDF included. A Price list viewer (pricedoc.granted) no longer issues the first document of a list never issued (reverses that part of the 20 Nov 2026 entry above); POST /api/c2m/pricedocs answers him 403. He still downloads the latest issued document of a granted list.
 
 - 2 Dec 2026 (D-215): public, no sign-in: /c2m/prices/farmers and its JSON and PDFs (Farmer Punjab, Farmer Sindh cash). With the secret code only: /c2m/prices/trade/<code> and its JSON and PDFs (Distributor, Dealer Sindh). Only pricedoc.all (CFO, COO) receives the code and may make a new one (POST /api/c2m/pubprices/newcode). No credit price is public. The older feed /api/public/c2m-prices now carries farmer prices only.
+
+## 11.41 7 Dec 2026: a product's group on the price lists (D-231)
+- POST /api/c2m/names/product/:id/group needs lists.link (Tahir, Yawar; the administrator). Production, QC Head, Plant Manager and KAMs get 403. No new action. Every role that receives a VAN list receives its rows' group (g), the KAM too: a group is not a price.

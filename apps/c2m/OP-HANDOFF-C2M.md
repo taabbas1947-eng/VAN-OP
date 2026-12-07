@@ -2299,3 +2299,21 @@ Each is a data fault found in the Setup review. Plan the fix as code (a checked 
 1. The parked round (B above).
 2. E.1: the Recipes table (Production Manager, QC Head, Plant Manager), then the packing items and bills tables (2 buttons stacked in each row), into the new style.
 3. Open questions from the earlier RESUME HERE (K2: ended lists; the Margin red count and clients accepted below target).
+
+
+## 7 Dec 2026: D-231, VAN brand price lists by nutrient group; live data fixes (MODULE: C2M). Not pushed.
+- Tahir asked for an audit of C2M (pending data per role, names against O2S), then rulings one by one. Read-only audit on live as the COO (state and O2S state, GET only).
+- Live data changed today at Tahir's request (screens or the same save the screen sends, each in the record):
+  - C2M: V-Compost description "Compost, N 5%, Mn 1%" to "OM > 25%, N 5%, Mn 1%" (10:57, tahir). Vibrant renamed "Humi Grow Plus (Vibrant)" (check before saving: 0 trucks or open lines move; 7 list rows renamed; "Vibrant" kept as an O2S spelling).
+  - O2S (Back Office, Products, Edit, Save the product, as tahir): Vital Potash composition NPK 10-0-44 to NPK 11-0-44; V-Compost "Organic Matter OM > 25%" to "OM > 25%, N 5%, Mn 1%". O2S still names the product "Vibrant": Tahir ruled the O2S rename comes after this build, as an O2S code change (brand alias as BRAND_AKA), never through the product screen (the Tornado- split of 30 Oct). Vibrant in O2S: 14 order lines (4 open, 1,280 L left), 12 packing rows, 31 shipment rows, lab templates.
+- Built D-231 (Tahir, 7 Dec 2026; groups from van.com.pk; NPK after K; solids then liquids; the 3 placements; option 2, heading rows): migration 021 (list_group, list_ord; 29 products by name); lib.masterCmp by group; rows carry g; heading rows on the preview, PDF (repeated "(continued)"), public pages and master price table; Setup group box (Save group, lists.link, 409, change record); job on Approvals for a product with no group; issued PDFs in the old order are "older than today's prices or product order"; What's changed 2026-12-07a and a Guide job, both shown once 021 has run.
+- Files: c2m-lib.js, c2m-routes.js, c2m-pricelist.js, c2m-prices.html, c2m.js, c2m.css; migrations/021_c2m_list_groups.sql and .PRODUCTION.sql (new); tests/page-231.test.js (33) and routes-231.test.js (26) (new; both fail on the code before); docs 01 to 12 (D-231 entries).
+- Reviews: 2 independent (code; data and design), nothing blocking; fixes in D-231's entry in docs 06.
+- Tests: full suite 1571 pass, 0 fail (1512 + 33 + 26). Run this session on a local MariaDB 10.6 in Claude's shell (not XAMPP), database c2m_test.
+- Migration 021: local XAMPP not run by this session (its van_platform has no c2m_ tables); production by Tahir, later, by hand (021_c2m_list_groups.PRODUCTION.sql). Until it runs on production, the lists stay A to Z as today.
+- After the push and 021 on production: Ctrl+Shift+R; Approvals asks for new PDFs of the issued lists (their order is old); V-Borate 17% and every product show a group in Setup, Products and variants.
+
+### RESUME HERE (7 Dec 2026, end of session, MODULE: C2M)
+- NOT PUSHED: D-231 (files above). Tahir pushes with GitHub Desktop, then runs 021 on production when he chooses.
+- Next, as Tahir ruled: the O2S rename of Vibrant to Humi Grow Plus (Vibrant): MODULE: O2S, a code change with the old name kept as an alias, local tests, independent review, then his push.
+- Open from today's audit, for Tahir to take one by one: declared grade missing on 79 of 81 products (QC Head; no Today job); product densities (0 of 27 liquids); October close dropped off Today (rate check, COO check, lock); November actuals, tie to books and rate check; public holidays empty; freight not set; 33 products with no product type; 4 materials with a placeholder certificate (Amino Acid at N 50% likely wrong); 3 unplaced sales Rs 7,482,680 (Rudolf "V-Germinator Pro" hyphen against C2M "V Germinator Pro"; LCI "Ferti Huma" and Maxim "Max Humic": which product); pack differences with O2S (V-Compost 20 against 25 kg; V-NPK 20:20:20 20 against 1 kg; others listed in the chat); 8 website names that differ from C2M (Crop Star/Crop Force and others); Irfan's Distributor list and 5 people of the 11 Nov ruling with no C2M role.

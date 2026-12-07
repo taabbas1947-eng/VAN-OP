@@ -319,3 +319,6 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 
 ## 3 Dec 2026 (D-229)
 - No formula changed. Rule (Tahir, "Yes, with A"): on a VAN brand list with a target and no freight, a price is amber, "below target before freight", when (price ex FED − cost before freight) ÷ price ex FED × 100 < target − 0.05. Freight can only lower GP, so the pack will stay below after freight. Above that it stays "freight not set", not judged. Below cost is red at once, as before.
+
+## 7 Dec 2026 (D-231)
+- No formula changed. Rule R-231 (Tahir): a VAN brand list prints by group N, P, K, NPK, Secondary nutrients, Micronutrients, Soil amendment; in a group the solids, then the liquids; each part by the product's place (website order; a product not on the website at the end of its part); then A to Z; packs small to large. A product with no group prints last under "Not grouped yet".

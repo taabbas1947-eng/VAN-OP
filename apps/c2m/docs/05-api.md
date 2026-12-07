@@ -505,3 +505,8 @@ No route added or removed.
 ## 2 Dec 2026 (D-207)
 - POST /api/c2m/lists/revise-all and POST /api/c2m/lists/revise: farmer items take pmrp (printed MRP, whole rupee); dist and dealer no longer take mrp. 400 "A price cannot be above the MRP printed on the pack" naming up to 6 prices when the send leaves a price of a pack it touches above its printed MRP; nothing is saved.
 - GET /api/c2m/state: lists.dist and lists.dealer rows carry mrp = the pack's printed MRP; lists.farmer rows carry pmrp. mrpIssues no longer names a Recommended MRP and names Farmer, Sindh credit.
+
+## 7 Dec 2026 (D-231)
+- POST /api/c2m/names/product/:id/group (lists.link: Tahir, Yawar). Body { group: 'N'|'P'|'K'|'NPK'|'SEC'|'MICRO'|'SOIL'|''|null, ord: 1 to 999 | '' | null, was: { group, ord } }. 400 before migration 021, for an unknown group, or a place that is not a whole number 1 to 999; 409 when was differs from the product now; { ok, changed: 0|1 }. Change record: entity product_name, action list_group, old and new value in words ("Potash, place 4"). Clears the public pages' 60-second copies.
+- GET /api/c2m/state: m021, listGroups ([[key, label]] in print order); VAN brand products carry listGroup and listOrd; every VAN list row (dist, dealer, farmer) carries g ('' = not grouped yet) after 021, the KAM's granted lists too.
+- GET /api/public/c2m-prices/farmers and /trade/<code>: each list has groups, 1 label per row (null before 021). GET /api/public/c2m-prices: each farmer row has group.

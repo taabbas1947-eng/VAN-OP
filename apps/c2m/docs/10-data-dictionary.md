@@ -459,3 +459,11 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | The 5 lists | 1 Distributor and dealer (store dist, now); 2 Distributor and dealer, Sindh (dealer, nsv); 3 Farmer, Punjab (farmer, pb); 4 Farmer, Sindh (sn); 5 Farmer, Sindh credit (snc) | c2m_list_price |
 | Send (bundle) | The revisions of 1 send of the master table | c2m_list_revision.bundle_id |
 | Check | A price that is not above the price it should be above (list 2 over 1, 4 over 3, 5 over 4); never blocks | page (mxChecks) |
+
+## 10.34 7 Dec 2026 (D-231)
+| Term | Meaning | Where |
+|---|---|---|
+| Group on the price lists | A VAN brand product's nutrient family, as on van.com.pk: N Nitrogen, P Phosphate, K Potash, NPK, SEC Secondary nutrients, MICRO Micronutrients, SOIL Soil amendment | c2m_client_product.list_group |
+| Place in the group | 1 first; blank last; solids and liquids each in this order | c2m_client_product.list_ord |
+| Not grouped yet | A product with no group: printed last, listed on Approvals | page, PDF |
+| Heading row | The group's name on its own row before its first product | page, PDF, public pages |

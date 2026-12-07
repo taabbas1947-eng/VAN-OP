@@ -1413,3 +1413,6 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 
 ## 2026-12-03n: Setup, checked on live (D-230)
 - From O2S lists the sales C2M could not place and the field mapping. The change record names cost changes, price list packages, list rows and people in plain words, and files them right. Clients' distributor and dealer lines, Products and variants' list names and Monthly checks' months read right.
+
+## 2026-12-07a: VAN brand price lists by nutrient group (D-231)
+- The distributor, dealer and farmer lists, their PDFs, the MRP printing list, the public price pages and the master price table print by nutrient group (Nitrogen, Phosphate, Potash, NPK, Secondary nutrients, Micronutrients, Soil amendment), each under its heading; solids before liquids in a group. Each VAN brand product has a group and a place, set in Setup, Products and variants. Needs migration 021.

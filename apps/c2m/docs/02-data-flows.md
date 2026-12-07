@@ -356,3 +356,7 @@ Built 10 Nov 2026, not pushed. Migration 015.
 - Holidays: the COO, Company settings → POST /api/c2m/holidays → c2m_holiday (+ c2m_audit entity holiday) → state holidays for every role → wdays on Approvals (stuck) skips them.
 - Numbers: Create PDF → POST /api/c2m/pricedocs → in 1 transaction: lock c2m_setting pl_seq_<year>, next = 1 + the larger of it and the highest issued number, write it, insert c2m_price_doc (UNIQUE ref) → state nextDocRef shows the counter's next.
 - Preview: a document dated ahead → POST /api/c2m/pricedocs/preview {audience, client, eff and till as Create PDF sends} → docData on the From date → rows (nothing saved, no number, not counted as a save) → the page shows them in step 4 and lists their changed rows in step 2 for reasons.
+
+## 2.41 Groups on the VAN brand lists (owner: Tahir; D-231, 7 Dec 2026)
+- Who writes: Tahir or Yawar, c2m_client_product.list_group and list_ord (POST /api/c2m/names/product/:id/group); migration 021 filled them once.
+- Who reads: masterPacks (group, ord) → groupLists (order, row g) → the state's lists (every role that receives them), the PDFs (rows _g), the public pages (groups). Products carry listGroup and listOrd to the roles that see products.

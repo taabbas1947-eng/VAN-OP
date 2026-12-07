@@ -275,3 +275,6 @@ Every Guide step that began "Open More, Products", "Open More, Reports" or "Open
 
 ## 7 Dec 2026 (change list 2026-12-07a, D-231)
 New job "Set a product's group on the price lists" (lists.link; shown once migration 021 has run): Setup, Products and variants, Edit, Group on the price lists and Place in the group, Save group. The lists print by group, each under its heading, solids before liquids; a product with no group prints last and Approvals lists it.
+
+## 7 Dec 2026 (change list 2026-12-07b, D-232)
+No job's steps changed. The QC Head's Today now names the products with no declared grade and the materials with no dated certificate; his jobs "Enter a product's declared grade" and "Enter a material's nutrients" are where they are done. What changed at login shows only lines marked critical; the Guide's What changed keeps every line.

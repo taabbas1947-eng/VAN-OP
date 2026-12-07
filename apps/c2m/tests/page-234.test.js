@@ -65,7 +65,7 @@ setTimeout(() => {
     // 8. What's changed, Guide, docs
     ok(E("(CHANGELOG.find(c => c.ver === '2026-12-07d') || { items: [] }).items.length") === 5 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-07d')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-07c')") + 1, "(8) What's changed: 2026-12-07d, after 07c");
     ok(!E("CHANGELOG.find(c => c.ver === '2026-12-07d').items.some(it => it.critical)"), '(8) nothing here is shown at login: no job changes');
-    ok(/In \*\*Recipes\*\* the bar also says whose step each is/.test(E('JSON.stringify(GUIDE_JOBS())')), '(8) Guide: Find a recipe that is stuck, the Recipes bar only');
+    ok(/In \*\*Recipes\*\* and \*\*Products\*\* the bar also names a recipe stuck at another person/.test(E('JSON.stringify(GUIDE_JOBS())')), '(8) Guide: Find a recipe that is stuck, the Recipes and Products bars');
     ok(/\.hdr \.foot b\{display:inline-block;[^}]*white-space:nowrap/.test(fs.readFileSync(path.join(__dirname, '..', 'c2m.css'), 'utf8')), '(8) a 2-word name is cut on a phone, Sign out stays in view (review)');
     ok(/D-234/.test(fs.readFileSync(path.join(__dirname, '..', 'docs', '06-decisions.md'), 'utf8')), '(8) docs 06 records D-234');
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }

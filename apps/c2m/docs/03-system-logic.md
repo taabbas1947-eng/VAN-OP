@@ -875,3 +875,10 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - vToday and the Approvals figures: the oldest wait is max wdays(since), in working days.
 - matTable: To do = amber data, or (nutrient.edit, not material.save) certGap and not out of use.
 - recBar(list, stN): fixBar with lead words; mine = myStep(v), the rest named by recStuck(v).who.
+
+## 3.95 The open points closed (D-235, 7 Dec 2026)
+- PL_RULED: Muhammad Ismail 5 lists; Shahid Saleem, Abkar Ali, Bilal Khan dropped.
+- jobs: the PDF block (Issue a new PDF, lists ended) runs for every pricedoc.all holder, the administrator too; Renew (le) not for the administrator.
+- certN and the QC Head's certificate job leave out materials out of use (isOutOf grade), as noCert and To do.
+- prodFixBar: reds whose stuck recipe is not mine (pStuck(p).mine false) are named by who; the rest counted as a fix.
+- vLists (Price list viewer): the tabs sorted lists first (Distributor, Dealer, Farmer Punjab, Farmer Sindh, Farmer Sindh credit, Website), then clients; sel = the picked tab, else the first with an issued PDF not ended (VPLX), else the first.

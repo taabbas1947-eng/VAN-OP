@@ -1427,3 +1427,8 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-07d: Screens checked person by person (D-234)
 - Recipes says whose step a stuck recipe is; the QC Head's To do holds the certificates; the oldest wait is in working days; counts say what they count; names people can tell apart (Abdul Majid, Muhammad Irfan); "since 5 Dec 2026"; the Guide's What changed says what login shows.
 - c2m.js: shortNm, NM_PRE, sinceDay, recBar, fixBar(lead), matTable todo, vToday ages, CHANGELOG 2026-12-07d, Guide "Find a recipe that is stuck". c2m-routes.js: personNm. Tests: page-234, page-208e.
+
+## 2026-12-07e: Price lists and recipes, the open points closed (D-235)
+- The COO's Approvals lists Issue a new PDF; the Products bar says whose step a stuck recipe is; a material out of use is not counted for its certificate; a KAM opens on the first list with an issued PDF, lists before clients; the 11 Nov ruling in code: Muhammad Ismail 5 lists, 3 names dropped.
+- Data on live (not code): Irfan's 4th list, Umer's 2 lists, the client Kisan Fertiliser and the printed names of Kisan, Maxim Agri and UDPL, Muhammad Mamoon's name.
+- c2m.js: PL_RULED, jobs (PDF block, certificate job), certN, prodFixBar, vLists, the Guide job, change list 2026-12-07e. Tests: page-235 (new), page-198, page-10d, page-208e, page-234.

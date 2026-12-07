@@ -56,7 +56,7 @@ setTimeout(() => {
     ok(rows.find(r => /Muhammad Ali/.test(r.textContent)).cells[7].textContent.includes('BKK, Kissan Fertlizers'), 'clients listed');
     ok(/sees nothing/.test(rows.find(r => /Zed Khan/.test(r.textContent)).textContent) && !/sees nothing/.test(ir.textContent), 'sees nothing pill');
     const wb = d.querySelector('.plnote').textContent.replace(/\s+/g, ' ');
-    ok(!d.querySelector('.warnbox') && /gives Muhammad Irfan this list, not ticked yet: Distributor\./.test(wb) && /7 more people named that day \(Shahid Saleem, Muhammad Mamoon, Umer Shehzad, Abkar Ali, Bilal Khan, Fahim Asghar, Muhammad Ismail\) are not in C2M yet/.test(wb), 'notes: ' + wb);
+    ok(!d.querySelector('.warnbox') && /gives Muhammad Irfan this list, not ticked yet: Distributor\./.test(wb) && /4 more people named that day \(Muhammad Ismail, Muhammad Mamoon, Umer Shehzad, Fahim Asghar\) are not in C2M yet/.test(wb) && !/Shahid Saleem|Abkar Ali|Bilal Khan/.test(wb), 'notes: ' + wb);
     ok(/missing: the 11 Nov 2026 ruling gives it/.test(irD.querySelector('input').getAttribute('aria-label')) && irD.querySelector('input').id === 'g-irfan-dist', 'missing in the label, id for focus');
     const aliWeb = rows.find(r => /Muhammad Ali/.test(r.textContent)).cells[6]; ok(/with Farmer, Punjab/.test(aliWeb.textContent) && !/with Farmer/.test(ir.cells[6].textContent), 'Website seen through Farmer, Punjab');
     ok([...tb.querySelectorAll('thead th')].every(h => h.dataset.key), 'every column a key cell on the phone');
@@ -78,8 +78,8 @@ setTimeout(() => {
     doc.querySelector('main [data-kam-open="ali"]').click(); ok(!doc.querySelector('main [data-kam-client]'), 'second click closes');
     doc.querySelector('main [data-pltab="lists"]').click(); ok(doc.querySelector('main table.plt') && E('plTab') === 'lists', 'back to Lists');
     // a named person with another role, and a person in the ruling counted only when not in C2M at all
-    E("ST.people.push({ username: 'bk', name: 'Bilal  khan', role: 'qc', roleLabel: 'QC Head', grantee: false })"); E('plTab = "acc"'); d = V(); const wb2 = d.querySelector('.plnote').textContent.replace(/\s+/g, ' ');
-    ok(/holding another C2M role: Bilal khan \(QC Head\)/.test(wb2) && /6 more people named that day/.test(wb2) && !/Bilal Khan,/.test(wb2), 'other role: ' + wb2); E('ST.people.pop(); plTab = "lists"; renderPage()');
+    E("ST.people.push({ username: 'fa', name: 'Fahim  asghar', role: 'plant', roleLabel: 'Plant Manager', grantee: false })"); E('plTab = "acc"'); d = V(); const wb2 = d.querySelector('.plnote').textContent.replace(/\s+/g, ' ');
+    ok(/holding another C2M role: Fahim asghar \(Plant Manager\)/.test(wb2) && /3 more people named that day/.test(wb2) && !/Fahim Asghar\)/.test(wb2), 'other role (D-235: Bilal Khan is out of the ruling; Fahim Asghar in his place): ' + wb2); E('ST.people.pop(); plTab = "lists"; renderPage()');
     // Make a list opens the builder at once (review 10d, B1)
     doc.querySelector('main [data-plmake]').click(); ok(E('scr') !== 'pricelists' && !doc.querySelector('main .pli'), 'Make a list leaves Price lists: ' + E('scr') + ' ' + E('sub'));
     E('scr = "pricelists"; renderPage()');

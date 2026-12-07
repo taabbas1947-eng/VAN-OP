@@ -42,7 +42,7 @@ setTimeout(async () => {
     E("ST.listRevisions = [{ id: 7, list_name: 'dist', status: 'proposed', items: [], valid_from: '2026-11-23' }]"); J = E('JSON.stringify(jobs0().map(j => j.t))');
     ok(!/Renew Distributor/.test(J), 'K1: no Renew job while a revision of the list waits');
     E("ST.listRevisions = []; ST.me.admin = true"); J = E('JSON.stringify(jobs0().map(j => j.t))');
-    ok(!/Issue a new PDF/.test(J), 'K1: the jobs are the CFO\'s, not the administrator\'s'); E('ST.me.admin = false');
+    ok(/Issue a new PDF/.test(J) && !/Renew /.test(J), 'D-235: the administrator issues PDFs too (Issue a new PDF on his Approvals); Renew stays the CFO\'s'); E('ST.me.admin = false');
     // 3. Renew: the button under the grid, the form, the wording
     h = frag(E("ncpVan('')"));
     ok(h.querySelector('[data-revstart="dist"][data-revrenew]') && /Distributor and dealer list ended on 20 Oct 2026/.test(h.textContent), 'Renew: the button under the grid, with the date it ended');

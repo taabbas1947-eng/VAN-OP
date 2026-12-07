@@ -1308,3 +1308,10 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Review fixes (page-234, 29 in all): 2 first parts of a name kept; "since on" gone from the client price tables; each waiting line in working days; the COO's To do without the certificates; the Prices head; the administrator's Recipes bar; the phone header.
 - Assumption: a first word in NM_PRE is a common first part of Pakistani names; a person whose name has 1 word shows that word.
 - Known: the spellings in data (Maxin Agri Privaye Limited, Kissan Fertlizers, Mhammad Mamoon) are not code; they are fixed in Setup and People and access.
+
+## 7 Dec 2026: D-235, the open points closed
+- page-235 (14): the ruling (Ismail 5 lists, 3 names dropped, the rest unchanged); the certificate count leaves out a material out of use (Today, the Inputs head, To do and the chip agree); the Products bar for another's step and for the CFO's own; a KAM's tabs and the first tab (issued, picked, none issued); change list 07e; docs.
+- Changed pins: page-198 (the administrator sees Issue a new PDF, not Renew), page-10d (the names of the ruling), page-208e (the Products bar), page-234 (the Guide line).
+- Review fixes (page-235, 23 in all): the KAM's tab kept through a refresh; a product with a price to fix stays a fix; another version at your own step; a material out of use not counted for its class; the CFO's Materials bar; Ismail's ruling date; See what they see resets the tab; the COO's PDF lines after his approvals.
+- Known: the CFO and the COO pressing Issue within the same 2 minutes would make 2 VAN/PL numbers for 1 list.
+- Open: V-Germinator Pro, VAN brand recipe: Tahir asks Abdul Majid and Himayat Hussain.

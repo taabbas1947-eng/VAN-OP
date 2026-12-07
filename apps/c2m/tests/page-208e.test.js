@@ -38,7 +38,7 @@ setTimeout(async () => {
     E("ST.me = __COO; RSEQ++; prodKind = 'all'; prodF = 'progress'; prodQ = ''; prodC = ''; openProd = null; 0"); h = frag(E('vProducts()'));
     const pr = h.querySelector('table[data-fixt="prods"] tr[data-fixrow="930"]'); ok(pr && pr.classList.contains('fix-red') && /Recipe stuck \d+ working days with the QC Head/.test(pr.textContent), 'Products: the product is red, saying why');
     ok(h.querySelector('table[data-fixt="prods"] tr[data-fixrow="931"]') && !h.querySelector('table[data-fixt="prods"] tr[data-fixrow="931"]').classList.contains('fix-red'), 'the fresh product plain');
-    ok(/1 product needs a fix/.test((h.querySelector('[data-fixbar="prods"]') || {}).textContent || ''), 'Products: a bar counts them');
+    ok(/1 product has its recipe stuck with the QC Head/.test((h.querySelector('[data-fixbar="prods"]') || {}).textContent || '') && !/needs a fix/.test((h.querySelector('[data-fixbar="prods"]') || {}).textContent || ''), 'Products: a bar counts them, naming whose step (D-235)');
     // 5. Approvals: See them in Products
     E("scr = 'approvals'; render(); 0"); const b = w.document.querySelector('[data-stuckgo]');
     const J = E("JSON.stringify(jobs().filter(j => /^Recipe stuck/.test(j.t)).map(j => j.kind))"); ok(J === '["red"]', 'the stuck job is red: ' + J);

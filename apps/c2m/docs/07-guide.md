@@ -284,3 +284,6 @@ No job's steps changed for anyone in C2M. The System Administrator's new step, P
 
 ## 7 Dec 2026 (change list 2026-12-07d, D-234)
 No job's steps changed. "Find a recipe that is stuck": the bar says whose step each stuck recipe is ("needs you", or "stuck with the …: not your step"). The QC Head's To do in Inputs, Materials now holds the certificates. What changed in the Guide says that login shows only the lines that change a job.
+
+## 7 Dec 2026 (change list 2026-12-07e, D-235)
+No job's steps changed. "Find a recipe that is stuck": the Products bar also says whose step. The COO's Approvals lists Issue a new PDF. A KAM's Price lists opens on the first list with an issued PDF.

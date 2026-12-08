@@ -27,7 +27,7 @@ setTimeout(() => {
     const SRC = fs.readFileSync(path.join(__dirname, '..', 'c2m.js'), 'utf8');
     ok(/data-ncp-tab="mrp">Printed MRP<\/button>/.test(SRC) && /if \(ncp\.tab === 'mrp'\) return vMrp\(T\)/.test(SRC) && /VTABS = \[[^\]]*'mrp'/.test(SRC), '(5) List prices opens Printed MRP; the Guide can go there');
     ok(/if \(f === 'pmrp' && !yw\) return `<td class="r"><span class="num" title="Printed MRP \(D-237\)">/.test(SRC) && /'pmrp', 'Printed MRP, a higher one only'/.test(SRC), '(5) D-238: the master price table takes a higher MRP with the prices again (read only for those who cannot send prices)');
-    E(`MRPT[0].mrpNext = 6300; 0`); { const h2 = frag(E("vMrp('')")); ok(/Rs 6,300 waits with prices for the COO/.test(h2.textContent), '(5) D-238: an MRP waiting with prices shows on Printed MRP'); }
+    E(`MRPT[0].mrpNext = 6300; 0`); { const h2 = frag(E("vMrp('')")); ok(/Rs 6,300 with prices not yet in force/.test(h2.textContent), '(5) D-238: an MRP waiting with prices shows on Printed MRP (with the COO, or approved for a later date)'); }
     ok(E("(CHANGELOG.find(c => c.ver === '2026-12-08a') || { items: [] }).items.length") === 2, "(6) What's changed: 2026-12-08a");
     ok(/if \(!\/\^\\d\+\$\/\.test\(v\)\) \{ toast\('Type the new printed MRP in whole rupees, with no decimal point/.test(SRC) && !/data-mrpsave[^\n]*replace\(\/\[\^\\d\]\/g/.test(SRC), '(5) review: a decimal is refused on Save, never stripped');
     ok(/"j":"Set a printed MRP"/.test(E('JSON.stringify(GUIDE_JOBS())')) && !/Give a VAN brand pack a printed MRP/.test(SRC), '(6) Guide: Set a printed MRP replaces the old job');

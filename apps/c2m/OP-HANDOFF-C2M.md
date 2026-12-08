@@ -2397,3 +2397,12 @@ Each is a data fault found in the Setup review. Plan the fix as code (a checked 
 - Fixed (c2m.js, tests/page-237.test.js, docs 12): the New printed MRP box cut its hint; the highest list price rounded up beside a normally rounded Sindh credit price. All page tests pass.
 - Note: the Distributor (VAN/PL/2026/014) and Dealer Sindh (008) PDFs issued 2 to 3 Dec may still print the Recommended retail price until they are issued again (a new issue, or No change, replaces them).
 - Next: Tahir pushes this fix.
+
+## 8 Dec 2026, MODULE: C2M, D-238 a higher MRP goes with its price; "Extended on"; payment terms never sent to a page (NOT PUSHED)
+- Tahir's answers (panel, 8 Dec) to the 3 points left by D-237: MRP waits with its price; FED: keep the ruling; same number: print "Extended on". His words on terms: "remove this from list, not from database but not show on the list".
+- Built: a farmer revision may carry a higher printed MRP (a whole rupee above the one in force; lower or 0 refused, equal dropped); it takes effect with the prices on the COO's approval and never lowers an MRP raised meanwhile; Printed MRP shows "Rs N with prices not yet in force" and refuses a change meanwhile; Withdraw takes back the whole send; an extended PDF prints "Extended on"; terms are left out of every list page and of the master table data (database keeps them). Also the 8 Dec live-check fix of the Printed MRP box and the paisa display.
+- Files: c2m-routes.js, c2m.js, c2m-pricelist.js; tests routes-207, routes-236, routes-237 (48), page-207, page-208, page-237 (15); docs 01, 03, 05, 06 (D-238 and its review), 07, 08, 09 (F-48a), 12.
+- Tests: all 82 C2M files, 1,818 pass, 0 fail. Independent review of D-238: 2 holes found (MRP 0 with prices; withdrawing part of a send) and fixed with tests that reproduce them; smaller points left are listed in 06 (D-238 review line).
+- Crop Force (Tahir, 8 Dec): NPK 12-12-18, 10 kg only; Crop Star 1 kg continues (NPK 15-15-15); Crop Star 20 kg closed and "going off all lists soon". Not in O2S or C2M yet: data entry by the team (steps and messages given to Tahir in chat); O2S edits only with his yes.
+- Correction: the 8 Dec message to Yawar said the Distributor list "shows" TBD terms; no list has printed terms since D-211 (2 Dec). Tahir was told.
+- Next: Tahir pushes; live check Printed MRP (a waiting MRP line), a List revisions Withdraw note, an extended PDF after the next No change.

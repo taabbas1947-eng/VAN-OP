@@ -1332,3 +1332,4 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 
 ## 8 Dec 2026: D-238
 - routes-237 (7): a lower MRP with prices refused; Punjab above the MRP alone refused; with a higher MRP in the same send accepted; not in force before approval; Printed MRP shows it waiting and refuses a change; in force with the price on approval, Set by the CFO. routes-207 back to a higher MRP in the same send. routes-236 (7): snapshot.ext and the "Extended on" line. page-237: the waiting MRP line and change list 2026-12-08a.
+- D-238 review fixes: routes-237 (7b) an MRP of 0 refused; a waiting MRP never lowers one raised meanwhile; Withdraw takes back the whole send; payment terms stay in the database and never reach a page (48 checks).

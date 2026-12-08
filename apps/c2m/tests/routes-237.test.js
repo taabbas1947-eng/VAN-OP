@@ -19,7 +19,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const [k2] = await pdqT('INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 50)', [p1.insertId]); const P2 = k2.insertId;
   const [k3] = await pdqT('INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 10)', [p1.insertId]); const P3 = k3.insertId;
   const row = async (list, product, pack, d) => (await pdqT('INSERT INTO c2m_list_price (list_name, product, pack, data_json, issued, valid_till) VALUES (?,?,?,?,?,NULL)', [list, product, pack, JSON.stringify(d), '2026-10-11']))[0].insertId;
-  await row('dist', 'Vital Urea', '25 kg', { p: 'Vital Urea', pack: '25 kg', now: 4950, prev: 4950, fed: 5197.5, packId: P });
+  const dr = await row('dist', 'Vital Urea', '25 kg', { p: 'Vital Urea', pack: '25 kg', now: 4950, prev: 4950, fed: 5197.5, terms: 'TBD', packId: P });
   await row('dealer', 'Vital Urea', '25 kg', { p: 'Vital Urea', pack: '25 kg', nsv: 5000, disc: 0, net: 5000, netfed: 5250, packId: P });
   const f1 = await row('farmer', 'Vital Urea 25 kg', null, { p: 'Vital Urea 25 kg', pb: 5800, sn: 5900, snc: 6082.5, pmrp: 6100, packId: P });
   const f2 = await row('farmer', 'Vital Urea 50 kg', null, { p: 'Vital Urea 50 kg', pb: 9000, sn: 9100, snc: 9150, pmrp: 9200, packId: P2 });
@@ -82,9 +82,21 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
     R = await post('yawar', `/api/c2m/mrp/${P}`, { mrp: 6400 }); ok(R.s === 400 && /not yet in force/.test(R.j.error), '(7) and cannot be changed on Printed MRP while it waits');
     R = await post('tahir', `/api/c2m/lists/bundle/${bu}/approve`); ok(R.s === 200, '(7) the COO approves the prices');
     { const d = await data(f1); ok(d.pmrp === 6300 && d.pb === 6200 && d.pmrpBy === 'yawar' && !!d.pmrpAt, '(7) the MRP takes effect with the price; Set by names the CFO who typed it: ' + JSON.stringify({ pmrp: d.pmrp, pb: d.pb, by: d.pmrpBy })); }
+    // 7b. Review of D-238: 0 is refused; a revision never lowers the MRP in force; Withdraw takes back the whole send; terms never reach a page
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pmrp: '0' } }] }, reason: 'x', when: 'now' }); ok(R.s === 400 && /whole rupee above 0/.test(R.j.error), '(7b) an MRP of 0 sent with prices is refused: ' + JSON.stringify(R.j));
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '6250', pmrp: '6400' } }] }, reason: 'Up', when: 'now' }); ok(R.s === 200, '(7b) Punjab 6,250 with MRP 6,400 waits: ' + JSON.stringify(R.j)); const b7 = R.j && R.j.bundle;
+    { const d = await data(f1); d.pmrp = 6500; await pdqT('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), f1]); } // the MRP in force moved above 6,400 meanwhile
+    R = await post('tahir', `/api/c2m/lists/bundle/${b7}/approve`); ok(R.s === 200, '(7b) approved');
+    { const d = await data(f1); ok(d.pmrp === 6500 && d.pb === 6250, '(7b) the waiting 6,400 never lowers the 6,500 in force; the price still applies: ' + JSON.stringify({ pmrp: d.pmrp, pb: d.pb })); }
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '6300', pmrp: '6600' } }], dist: [{ id: dr, values: { now: '5100' } }] }, reason: 'Next month', when: 'month' }); ok(R.s === 200 && R.j.lists === 2, '(7b) a send of 2 lists for the 1st: ' + JSON.stringify(R.j)); const b8 = R.j && R.j.bundle;
+    R = await post('tahir', `/api/c2m/lists/bundle/${b8}/approve`); ok(R.s === 200 && R.j.waitsUntil, '(7b) approved, waiting for the 1st: ' + JSON.stringify(R.j));
+    { const [rv] = await pdq('SELECT id, list_name FROM c2m_list_revision WHERE bundle_id=?', [b8]); const fr = rv.find(x => x.list_name === 'farmer');
+      R = await post('tahir', `/api/c2m/lists/revisions/${fr.id}/withdraw`, { why: 'Not now' }); ok(R.s === 200, '(7b) the COO withdraws the farmer part: ' + JSON.stringify(R.j));
+      const [st] = await pdq('SELECT status FROM c2m_list_revision WHERE bundle_id=?', [b8]); ok(st.length === 2 && st.every(x => x.status === 'withdrawn'), '(7b) Withdraw takes back the whole send, so the distributor price never comes in without its MRP: ' + JSON.stringify(st)); }
+    { const S = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; const L = (S.lists || {}).dist || []; const raw = (S.listItems || []).filter(x => x.list === 'dist'); ok(L.length && !L.some(x => 'terms' in x) && !raw.some(x => x.data && 'terms' in x.data) && (await pdq('SELECT data_json FROM c2m_list_price WHERE id=?', [dr]))[0][0].data_json.includes('TBD'), '(7b) payment terms stay in the database and never reach a list page'); }
     // 8. The MRP printing list asks for a new PDF after a change (D-236: its MRP is its price)
     R = await post('tahir', '/api/c2m/pricedocs', { audience: 'mrp' }); ok(R.s === 200, '(8) the MRP printing list is issued: ' + JSON.stringify(R.j)); const md = R.j && R.j.id;
-    R = await post('tahir', `/api/c2m/mrp/${P}`, { mrp: 6350 }); ok(R.s === 200, '(8) a printed MRP changes on Printed MRP: ' + JSON.stringify(R.j));
+    R = await post('tahir', `/api/c2m/mrp/${P}`, { mrp: 6550 }); ok(R.s === 200, '(8) a printed MRP changes on Printed MRP: ' + JSON.stringify(R.j));
     { const D = ((await call('tahir', 'GET', '/api/c2m/pricedocs/latest')).j || {}).docs || []; const m = D.find(x => x.id === md); ok(m && m.behind === true, '(8) the MRP printing list now asks for a new PDF: ' + JSON.stringify(m));
       const dd = D.find(x => x.audience === 'dist'); ok(!dd || dd.behind === false, '(8) no other list is touched'); }
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack)); }

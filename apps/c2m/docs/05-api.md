@@ -528,3 +528,4 @@ No route added or removed.
 ## 8 Dec 2026 (D-238)
 - POST /api/c2m/lists/revise and revise-all, farmer items: values.pmrp above the row's printed MRP waits with the revision; below it, 400 ("a lower printed MRP ... is set on Printed MRP"); equal, ignored.
 - GET /api/c2m/mrp rows add mrpNext (the MRP waiting with prices, or null).
+- POST /api/c2m/lists/revisions/:id/withdraw: withdraws the whole send (every approved revision of its bundle not yet in force), each with its audit line (D-238 review). GET state: list rows and listItems carry no payment terms.

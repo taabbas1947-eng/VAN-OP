@@ -552,3 +552,40 @@ the person's name.
   person or role, kept in the server's memory; a failed write shows only in
   the server's log.
 - **Review round 2** (same day, all 3 reviewers: push, but know this). The corner badge was dropped (it covered buttons); the red frame stays. Activity shows role previews, because a role has no history of its own; person previews stay in the person's history only. An O2S preview that did not start keeps its place in the tab, so a reload tries again.
+
+## Ruling of 8 December 2026: the platform holds the access model (option B, not built)
+
+Owner: Tahir (COO). Design page: "VAN Platform: Access Control and Master Data", tab Access control
+(claude.ai artifact, private to Tahir).
+
+1. **B, the platform holds it** (Tahir, 8 Dec 2026: "B, platform holds it"). The platform will keep every
+   app's rights, roles and assignments in 1 set of tables. Each app lists its rights and asks the platform 1
+   question on the server: may this person do this, here? Business rules inside a record (maker and checker,
+   for example) stay in the app. This replaces point 5 of the ruling of 28 Oct 2026 (docs/ROLES-DESIGN.md
+   §1), that each app keeps its own roles and rights. Until it is built, every rule above stands and the
+   apps' roles services work as they do today.
+2. **VAN builds its own ERP, in its own code; nothing is bought from outside** (Tahir, 8 Dec 2026, in his
+   words: "We have to build our own ERP with our own coding and writting, we migt use best practices to code,
+   documenration flowcharts from the refern ceworld best rpacties and eixsting ERP BUT NOTHING TO BE BOUGH FROM
+   OUTSIDE"). So a bought or outside identity product is not used. If HRMS (its own server) has to share the
+   sign-in, VAN writes a standard sign-in door (OpenID Connect) into the platform.
+
+**Proposed with B, not yet ruled:** roles made of duties and duties made of rights, nothing given to a person
+directly; several roles per person; every grant has a place (company, head office, plant, department,
+warehouse) and dates; approval limits apart from place; conflict rules on duties, across apps; a second
+approver for sensitive roles; a regular review; own logins for agents and outside systems; HRMS as the source
+of people; the service as part of the platform, in today's server.
+
+**Order (stages):** 0 rulings and the recovered 5 Dec design read; 1 platform tables and the 1 check, filled
+from today's data, apps unchanged, a daily comparison to 0 differences (local database first, migration P005
+and on, docs/IAM-DESIGN.md); 2 C2M asks the platform (with the collaborator's agreement); 3 new apps from
+day 1; 4 O2S checks its saves on the server, then asks the platform (an O2S piece); 5 the parts above are
+switched on, each by ruling.
+
+**Ruled 8 Dec 2026 (Tahir: "Yes, wait for Ahmer"):** stage 1 does not start until Ahmer (CTO) has reviewed the
+design page and Tahir says so. (Ahmer's own page of 5 Dec was deleted with its session; its text was recovered
+on 8 Dec and is a tab of the design page; its comments were lost.)
+
+**Not confirmed / open for Tahir:** several roles per person;
+whether head office is its own level; approval limits as amounts per duty; which roles need a second approver
+and who approves; how often access is reviewed; when HRMS becomes the source of people.

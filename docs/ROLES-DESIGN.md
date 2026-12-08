@@ -14,6 +14,9 @@ collaborator's agreement before any work starts._
 5. **Option A:** each app keeps its own roles and rights where they are today and offers a small
    *roles service*; the platform screen talks to that service. The platform does not store any
    app's roles or rights.
+   **Replaced on 8 Dec 2026** (Tahir: "B, platform holds it"): the platform will hold every app's
+   rights, roles and assignments. See `docs/ACCESS-MODEL.md`, section "Ruling of 8 December 2026".
+   Until that is built, the roles services above stay as they are.
 6. **App admin will be dropped** (timing: later, Tahir 27 Oct).
 
 ## 2. Today and after

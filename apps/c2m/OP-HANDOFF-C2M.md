@@ -2461,3 +2461,73 @@ Open for the next session, in this order
 - This is PLATFORM work, not C2M: it needs MODULE: PLATFORM, a map of where each of the 5 lists is kept today (C2M, O2S, C2L, Nigehbaan; only the names part is read so far), and a design shown as options before any build. This entry should be copied into OP-HANDOFF-PLATFORM.md by the platform session; this C2M session did not write there.
 - Asked Tahir, not answered yet: should product and brand names be the first piece on the platform, with recipes, materials and assay after. Until then the working rule with no code stands on the page: C2M first, then O2S letter for letter, rename in C2M only.
 - Nothing built, nothing changed on live, no code file changed this session. Only this handoff file is changed: ready to push (not pushed).
+
+## 8 Dec 2026 (14:34), MODULE: C2M, master data strategy: O2S, C2M and platform code read in depth; 3 options shown, option C in 4 stages recommended (NOT BUILT)
+
+**Asked by Tahir.** "Moving to platform for the master data is a big decision and it might hurt the system working on current C2M or O2S. We need to make sure both systems are operating in sync with no inconsistencies, duplication, especially around product. The recipes in O2S are also shown yet they are outdated. You need to read the O2S and C2M code in depth, so we can have a clear strategy."
+
+**Done, read only. No code, no data and nothing on live was changed.**
+
+- 3 readers mapped the master data in `apps/o2s/o2s.html`, in `apps/c2m/` and in the platform (`server.js`, `docs/`). Their main claims were checked again in the files by this session.
+- The live data of the 2 apps was compared (O2S state rev 23716, 8 Dec 2026).
+- The strategy page is published, private to Tahir: https://claude.ai/artifact/22WgJoqKWBnkAE6XC6UyoF (slug `084f2c06-0709-4a9c-9fef-bcfe43d116c2`, version `1796722431-0e30`). Its source is not in the repo.
+
+**Live comparison, 8 Dec 2026.**
+
+| List | O2S | C2M | Difference |
+|---|---|---|---|
+| Products | 79 (77 active) | 81 | 72 match by name or spelling. 5 only in O2S: V-Ferrous, Naya NPK- Powder, Naya Potash, ProMix Liquid, Liquid Bio Stimulant. 7 only in C2M: Grain Set Foliar, Max Humic Pellets, Max Urea, Germinator Pro P, Bio Dividend, Fusion Phosphate, Fusion Potash Granular |
+| Pack sizes | | | differ for 24 of the 72 |
+| Recipes | 50, 1 per base | 88 versions, 84 approved, 1 per product | of 74 compared: 18 same, 19 differ in material spelling only, 32 really differ, 5 have no O2S recipe. Approximate: base against product, and some O2S recipes do not add up to 1 |
+| Raw materials | 52, each with a cost | 73, dated rates | 46 in both. Cost differs for 35 of 45 compared |
+| Assay | none | 52 of 73 materials checked | O2S has 65 lab templates for finished products only |
+
+**What the code says (each checked).**
+
+1. O2S rebuilds its in-memory product tables from `state.masters.products` at every load (`applyProductsV1`, o2s.html 3675; `applyCustomProducts`, 3703). About 20 places read those tables. A list kept elsewhere has to be copied into O2S.
+2. O2S products have no `id`. `merge3` merges a list record by record only when every element has an id (`_arrId`, 4022); otherwise the later save replaces the whole list (4069).
+3. A rename in the O2S product form replaces the record in place (25094) and rewrites no order or batch. Old names are resolved by `BRAND_ALIAS` (23781) and `BRAND_AKA` (23790), which are written in the code.
+4. C2M's month end reads `masters.products` from the O2S saved state and throws "O2S data has no product master" if it is missing (`c2m-o2s.js` 39, 49).
+5. O2S holds its own recipes: `state.masters.recipes`, with `SEED.baseRecipes` as fallback (`recipeFor`, 24187). They are read by the committed date (`needFor` 4606, `procureDaysFor` 5258: raw stock is archived, so a base with a recipe gets the procurement days and a base without gets 0), by the Executive dashboard "Value of loss, cost" (`baseCost`, 23358: recipe multiplied by `masters.rawMaterials[].cost`), by the RM Chain report (`rmChainBasesUsing`, 26080; the reader also names the RM Position report, not re-checked) and by the Recipes card (24244). C2M never reads them, and O2S reads nothing from C2M.
+6. `ensureMasters` puts back about 13 recipes, the materials list, `masters.costing` (46 rows) and `masters.packingMaterials` (32 rows) at every load if they are missing (3765 to 3790). Nothing reads `masters.costing` or `packingMaterials`.
+7. Every `/api/platform/*` address is for the System Administrator only (`accessAdmin`, server.js 591; routes 601 to 830). The platform holds no product, recipe or material data.
+8. C2M has no route that adds a stand-alone VAN brand product: only `/api/c2m/variants` (c2m-routes.js 1950) or a pack through a price list revision (1865 is white label only). This is the likely reason Crop Star was renamed on 8 Dec instead of Crop Force being added.
+
+**The 3 options on the page (all proposals; Tahir picks 1 before any build).**
+
+- A. Move all 5 lists to platform tables in 1 build. High risk: both running apps change at their centre together.
+- B. C2M is the master and O2S follows. Fast, but the platform is not the source, against Tahir's direction of 8 Dec.
+- C. Recommended by Claude: the platform is the 1 door, in 4 stages.
+  - Stage 0: match the 2 lists by hand, no code. Done when products in 1 app only go from 12 to 0 and products with different pack sizes from 24 to 0.
+  - Stage 1 (O2S work): the O2S Recipes card is marked as old working recipes and closed for editing; the material cost column and the dashboard loss cost leave O2S.
+  - Stage 2 (platform, then C2M, then O2S): 1 product register on the platform gives each product a number; both apps pick from it and neither types a new name; a daily check lists every difference.
+  - Stage 3 (platform, then C2M, then O2S): the platform hands out C2M's approved recipes, material names and assay; O2S's own recipes, material costs and cost sheets are archived and the refill code removed. It waits for "1 master formula per base product" (ruling 7 of 18 Oct 2026, open issue I-34), because O2S works per base.
+  - Later decision: whether to move the recipe and material tables themselves from C2M to the platform.
+
+**Open, for Tahir.**
+
+1. Which option: A, B or C.
+2. Under C: are recipes kept in C2M with their sign-offs and served by the platform, or held in platform tables? The ruling of 17 Oct 2026, "C2M owns cost, recipes and price", stands until he changes it.
+3. Who adds a product in the register (C2M today: CFO and COO settle names; O2S today: COO, CFO and Plant Manager save a product; Abdul Majid's right is still open).
+4. Does anyone use the O2S Recipes card, RM Chain and RM Position reports today? Not known.
+5. Who may see a recipe in O2S once it comes from C2M.
+6. How many days the new way must match the old before the old is closed; dates for each stage. Not set.
+7. The 4 questions of the 13:43 entry (Crop Force and the rest) are still open.
+
+**For other sessions.**
+
+- Stage 1 is O2S work and stage 2a is PLATFORM work. This entry should be copied by an `o2s` session into `apps/o2s/OP-HANDOFF-O2S.md` and by a `platform` session into `OP-HANDOFF-PLATFORM.md`. This C2M session wrote to neither.
+- C2M documentation to correct, not done in this session: `apps/c2m/docs/02-data-flows.md` line 30 says "O2S holds no recipes; C2M is the recipe master". Live O2S holds 50 recipes of its own.
+- 1 note for the security department, to be added to `docs/SECURITY-REGISTER.md` by a platform session: the seed inside `apps/o2s/o2s.html` (line 3488) carries 8 user records with a `password` field. Whether those passwords still work was not checked. No value was copied.
+
+**Files changed.** This file only. **Ready to push (not pushed).**
+
+**Next.** Tahir's choice of option. If C: stage 0 starts with the sheet of every difference between the 2 product lists (read only), for his rulings line by line.
+
+## 8 Dec 2026 (16:20), MODULE: C2M, Tahir chose option C; paused for platform access control first (NOT BUILT)
+
+- Tahir's words (8 Dec 2026): "Beofre we build option 3 which is my take, we need to stegrheted the foudnatrion of platform ... lets first workon the access control model of the all apps".
+- Decision recorded: option C of the 14:34 entry (the platform is the 1 door, in 4 stages) is Tahir's choice. Nothing of it is built. Stage 0 (the sheet of every product difference) has not started.
+- The session moved to MODULE: PLATFORM for the access control model of all apps; see `OP-HANDOFF-PLATFORM.md`, entry of 8 Dec 2026.
+- Still open for C2M: the 7 points of the 14:34 entry; the 4 questions of the 13:43 entry; `docs/02-data-flows.md` line 30 not corrected.
+- Files changed: this file only. Ready to push (not pushed).

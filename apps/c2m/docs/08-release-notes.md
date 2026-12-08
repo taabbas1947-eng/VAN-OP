@@ -1441,3 +1441,8 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 ## 2026-12-07g: Printed MRP, its own table (D-237)
 - List prices, Printed MRP: the worked MRP beside the printed one; the CFO or the COO sets it with no approval, never below a list price; it never follows a price by itself. The master price table shows it read only.
 - c2m-routes.js: mrpLists, mrpFloor, mrpTable, GET and POST /api/c2m/mrp, reviseList refuses pmrp, mrpBlock message. c2m.js: vMrp, MRPT, Printed MRP button, VTABS, read-only grid column, Approvals and Guide words, Guide job "Set a printed MRP", change list 2026-12-07g. Tests: routes-237, page-237.
+
+## 2026-12-08a: A higher MRP goes with its price; extended PDFs say so (D-238)
+- A farmer price that needs a higher printed MRP is sent with it; the MRP takes effect when the COO approves the prices. A lower MRP is set on Printed MRP. A PDF kept by No change prints "Extended on".
+- Live check fix of 8 Dec (same push): Printed MRP's box hint fits, and the highest list price rounds as the other columns.
+- c2m-routes.js (reviseList pmrp rule, mrpBlock message, mrpTable mrpNext, extendDoc ext, applyRevision pmrpBy), c2m-pricelist.js (Extended on), c2m.js (grid column, revise form, texts, vMrp, Guide, change list). Tests: routes-207, routes-236, routes-237, page-207, page-208, page-237.

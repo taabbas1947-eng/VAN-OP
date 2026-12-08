@@ -87,6 +87,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
       const [[x]] = await pdq('SELECT id, valid_till, fields_json FROM c2m_price_doc WHERE id=?', [d2.id]);
       ok(await nDocs('dist') === n0 && String(x.valid_till).slice(0, 10) === te && JSON.parse(x.fields_json).snapshot.till === te, '(7) the same number, now running to the month end: ' + (await nDocs('dist')) + ' ' + String(x.valid_till).slice(0, 10));
       { const [[a]] = await pdq("SELECT COUNT(*) n FROM c2m_audit WHERE entity='price_doc' AND entity_id=? AND action='extend'", [String(d2.id)]); ok(Number(a.n) === 1, '(7) the extension is in the change record'); }
+      { const sn = JSON.parse(x.fields_json).snapshot; const e = (sn.ext || [])[0] || {}; ok((sn.ext || []).length === 1 && e.on === today && e.till === te, '(7) D-238: the snapshot records the extension (on, till, was), so the PDF prints "Extended on": ' + JSON.stringify(sn.ext));
+        ok(/\['Extended on', fmtD\(data\.ext\[data\.ext\.length - 1\]\.on\)\]/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'c2m-pricelist.js'), 'utf8')), '(7) D-238: the PDF prints "Extended on" under Valid till'); }
       const w0 = await nDocs('wl');
       R = await post('yawar', '/api/c2m/reviews', { kind: 'client', ref: 'Rudolf', month: M }); ok(R.s === 200, '(7) No change for Rudolf, whose list has an old price: ' + JSON.stringify(R.j)); await wait(500);
       const n = (await latest()).find(x => x.audience === 'wl' && x.client === 'Rudolf'); ok(await nDocs('wl') === w0 + 1 && n && n.behind === false, '(7) a list with an old price is not kept: a new one is issued: ' + (await nDocs('wl'))); }

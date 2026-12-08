@@ -70,13 +70,21 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
     R = await post('tahir', `/api/c2m/mrp/${P2}`, { mrp: 9300 }); ok(R.s === 400 && /Rs 9,400 or more/.test(R.j.error), '(6) the MRP cannot go below a waiting price: ' + JSON.stringify(R.j));
     // 6b. Review: today's price always counts, even while a cut waits for the COO
     R = await post('tahir', `/api/c2m/lists/bundle/${b6}/approve`); ok(R.s === 200, '(6b) the waiting package is approved');
-    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '5800', sn: '5900', snc: '5000' } }] }, reason: 'Cut', when: 'now' }); ok(R.s === 200, '(6b) a cut of Sindh credit to 5,000 waits for the COO: ' + JSON.stringify(R.j));
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '5800', sn: '5900', snc: '5000' } }] }, reason: 'Cut', when: 'now' }); ok(R.s === 200, '(6b) a cut of Sindh credit to 5,000 waits for the COO: ' + JSON.stringify(R.j)); const bc = R.j && R.j.bundle;
     R = await post('yawar', `/api/c2m/mrp/${P}`, { mrp: 6000 }); ok(R.s === 400 && /Rs 6,083 or more/.test(R.j.error), '(6b) the MRP cannot go below today\'s Sindh credit 6,082.50 while the cut waits: ' + JSON.stringify(R.j));
-    // 7. The price grid no longer takes a printed MRP
-    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pmrp: '6500' } }] }, reason: 'MRP', when: 'now' }); ok(R.s === 400 && /Printed MRP now/.test(R.j.error), '(7) a printed MRP sent with farmer prices is refused: ' + JSON.stringify(R.j));
+    R = await post('tahir', `/api/c2m/lists/bundle/${bc}/approve`); ok(R.s === 200, '(6b) the cut is approved');
+    // 7. D-238 (Tahir, 8 Dec 2026): a higher MRP goes with its price and waits for the COO; a lower one is set on Printed MRP
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pmrp: '6000' } }] }, reason: 'MRP', when: 'now' }); ok(R.s === 400 && /lower printed MRP/.test(R.j.error) && /Printed MRP/.test(R.j.error), '(7) a lower MRP sent with prices is refused: it is set on Printed MRP: ' + JSON.stringify(R.j));
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '6200' } }] }, reason: 'Up', when: 'now' }); ok(R.s === 400 && /raise the printed MRP in the same send/.test(R.j.error), '(7) Punjab 6,200 above the MRP 6,090 alone is refused, pointing to the same send: ' + JSON.stringify(R.j));
+    R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: f1, values: { pb: '6200', pmrp: '6300' } }] }, reason: 'Up', when: 'now' }); ok(R.s === 200, '(7) Punjab 6,200 with MRP 6,300 in the same send is accepted: ' + JSON.stringify(R.j)); const bu = R.j && R.j.bundle;
+    ok((await data(f1)).pmrp === 6090, '(7) the higher MRP is not in force before the COO approves');
+    T = await table(); ok(t1().mrp === 6090 && t1().mrpNext === 6300, '(7) Printed MRP shows 6,300 waiting with the prices: ' + JSON.stringify(t1()));
+    R = await post('yawar', `/api/c2m/mrp/${P}`, { mrp: 6400 }); ok(R.s === 400 && /not yet in force/.test(R.j.error), '(7) and cannot be changed on Printed MRP while it waits');
+    R = await post('tahir', `/api/c2m/lists/bundle/${bu}/approve`); ok(R.s === 200, '(7) the COO approves the prices');
+    { const d = await data(f1); ok(d.pmrp === 6300 && d.pb === 6200 && d.pmrpBy === 'yawar' && !!d.pmrpAt, '(7) the MRP takes effect with the price; Set by names the CFO who typed it: ' + JSON.stringify({ pmrp: d.pmrp, pb: d.pb, by: d.pmrpBy })); }
     // 8. The MRP printing list asks for a new PDF after a change (D-236: its MRP is its price)
     R = await post('tahir', '/api/c2m/pricedocs', { audience: 'mrp' }); ok(R.s === 200, '(8) the MRP printing list is issued: ' + JSON.stringify(R.j)); const md = R.j && R.j.id;
-    R = await post('tahir', `/api/c2m/mrp/${P}`, { mrp: 6150 }); ok(R.s === 200, '(8) a printed MRP changes');
+    R = await post('tahir', `/api/c2m/mrp/${P}`, { mrp: 6350 }); ok(R.s === 200, '(8) a printed MRP changes on Printed MRP: ' + JSON.stringify(R.j));
     { const D = ((await call('tahir', 'GET', '/api/c2m/pricedocs/latest')).j || {}).docs || []; const m = D.find(x => x.id === md); ok(m && m.behind === true, '(8) the MRP printing list now asks for a new PDF: ' + JSON.stringify(m));
       const dd = D.find(x => x.audience === 'dist'); ok(!dd || dd.behind === false, '(8) no other list is touched'); }
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack)); }

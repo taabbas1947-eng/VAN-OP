@@ -100,7 +100,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   // The title sits top right, clear of the company name; a long title wraps and the dates move down (review 18 Oct, finding 3)
   doc.font('Helvetica-Bold').fontSize(13); const coEnd = 116 + doc.widthOfString('Vital Agri Nutrients (Private) Limited'); const ttw = 36 + W - coEnd - 14; doc.font('Helvetica-Bold').fontSize(14); const th = doc.heightOfString(t.t.toUpperCase(), { width: ttw, characterSpacing: 1 });
   doc.fillColor(NAVY).text(t.t.toUpperCase(), 36 + W - ttw, 30, { width: ttw, align: 'right', characterSpacing: 1 });
-  const meta = (opt.pub ? [['Prices in force on', fmtD(data.date)], ['Effective from', fmtD(data.eff)]] : [['Number', data.ref], ['Issued', fmtD(data.date)], ['Effective from', fmtD(data.eff)]]).concat(data.till ? [['Valid till', fmtD(data.till)]] : []);
+  const meta = (opt.pub ? [['Prices in force on', fmtD(data.date)], ['Effective from', fmtD(data.eff)]] : [['Number', data.ref], ['Issued', fmtD(data.date)], ['Effective from', fmtD(data.eff)]]).concat(data.till ? [['Valid till', fmtD(data.till)]] : []).concat(!opt.pub && Array.isArray(data.ext) && data.ext.length ? [['Extended on', fmtD(data.ext[data.ext.length - 1].on)]] : []); // D-238 (Tahir, 8 Dec 2026): a PDF kept by No change says when it was extended, so 2 copies of 1 number are told apart
   let my = 34 + th; meta.forEach(([l, v]) => { doc.fillColor(MUTED).font('Helvetica').fontSize(8.5).text(l, 36 + W - 190, my, { width: 80 }); doc.fillColor(INK).text(v, 36 + W - 110, my, { width: 110, align: 'right' }); my += 12; });
   const ry = Math.max(92, my + 6);
   doc.moveTo(36, ry).lineTo(36 + W, ry).lineWidth(2.5).strokeColor(NAVY).stroke();

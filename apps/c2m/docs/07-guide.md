@@ -293,3 +293,6 @@ No job's steps changed. "Find a recipe that is stuck": the Products bar also say
 
 ## 7 Dec 2026 (change list 2026-12-07g, D-237)
 New job "Set a printed MRP" (CFO, COO; list.revise) replaces "Give a VAN brand pack a printed MRP": List prices, Printed MRP; compare with the worked MRP; type the new MRP at or above the lowest shown; Save; issue a new MRP printing list. "Change VAN brand list prices" and the 2 Approvals lines on the MRP now point to Printed MRP.
+
+## 8 Dec 2026 (change list 2026-12-08a, D-238)
+"Set a printed MRP": a higher MRP needed for a new price is typed with that price in the master price table; it waits for the COO and takes effect with the price. "Change VAN brand list prices": a price above the MRP needs a higher MRP in the last column, in the same send. "Download a price list": an extended PDF prints "Extended on".

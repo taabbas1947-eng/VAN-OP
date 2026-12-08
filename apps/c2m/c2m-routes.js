@@ -2943,7 +2943,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const [rows] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='farmer'"); const out = [];
     for (const r of rows) { const d = JSON.parse(r.data_json); if (d.packId == null) continue; const pid = Number(d.packId), w = lib.workedMrp(d), m = lib.printMrp(d), fl = mrpFloor(G, pid)[0] || null;
       const pend = G.farmer.find(f => f._id === Number(r.id)); const pw = pend ? lib.workedMrp(pend) : null;
-      out.push({ id: Number(r.id), packId: pid, name: `${d.p || ''}${d.pack ? ' ' + d.pack : ''}`, snc: d.snc != null ? Number(d.snc) : null, worked: w ? w.mrp : null, basis: w ? w.basis : null, workedNext: pw && (!w || pw.mrp !== w.mrp) ? pw.mrp : null, mrp: m ? m.mrp : null, floor: fl ? fl.price : null, floorWord: fl ? fl.word : null, by: d.pmrpBy || null, at: d.pmrpAt || null }); }
+      out.push({ id: Number(r.id), packId: pid, name: `${d.p || ''}${d.pack ? ' ' + d.pack : ''}`, snc: d.snc != null ? Number(d.snc) : null, worked: w ? w.mrp : null, basis: w ? w.basis : null, workedNext: pw && (!w || pw.mrp !== w.mrp) ? pw.mrp : null, mrpNext: pend && Number(pend.pmrp) > 0 && m && Number(pend.pmrp) !== m.mrp ? Number(pend.pmrp) : null, mrp: m ? m.mrp : null, floor: fl ? fl.price : null, floorWord: fl ? fl.word : null, by: d.pmrpBy || null, at: d.pmrpAt || null }); }
     return out;
   }
   app.get('/api/c2m/mrp', can('list.revise'), wrap(async (req, res) => res.json({ rows: await mrpTable() })));
@@ -2984,7 +2984,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const d = byId.get(Number(it.id)); if (!d) continue; Object.assign(d, it.to); if (d.packId != null) touched.add(Number(d.packId)); }
     const G = { dist: L.dist.map(d => deriveList('dist', d, fed)), dealer: L.dealer.map(d => deriveList('dealer', d, fed)), farmer: L.farmer.map(d => deriveList('farmer', d, fed)) };
     const bad1 = lib.mrpIssues(G).filter(x => x.packId != null && touched.has(Number(x.packId)));
-    if (bad1.length) { const r = v => lib.fmtInt(Number(v)); throw bad(`A price cannot be above the MRP printed on the pack (D-207): ${bad1.slice(0, 6).map(x => `${x.name}, ${x.word} Rs ${r(x.price)} above its printed MRP Rs ${r(x.mrp)}`).join('; ')}${bad1.length > 6 ? `; and ${bad1.length - 6} more` : ''}. Lower the price, or first raise the printed MRP on Printed MRP (D-237). Nothing was sent.`); }
+    if (bad1.length) { const r = v => lib.fmtInt(Number(v)); throw bad(`A price cannot be above the MRP printed on the pack (D-207): ${bad1.slice(0, 6).map(x => `${x.name}, ${x.word} Rs ${r(x.price)} above its printed MRP Rs ${r(x.mrp)}`).join('; ')}${bad1.length > 6 ? `; and ${bad1.length - 6} more` : ''}. Lower the price, or raise the printed MRP in the same send: it takes effect with the prices when the COO approves them (D-238). Nothing was sent.`); }
   }
   /** D-202 (review): once, the Sindh rows are rewritten to 1 price (net = the price, with FED from it); their old discount and FRP stay as wasDisc and wasFrp. */
   let dealerOnce = false;
@@ -3488,7 +3488,10 @@ module.exports = function mountC2mRoutes(app, deps) {
     const dupN = [...seenP.values()].filter(n => n > 1).length;
     if (D0 && dupN) throw bad(`${dupN} ${dupN === 1 ? 'pack has' : 'packs have'} more than 1 row linked on this list. Correct those links first (More, Reports, VAN brand list margin), so no pack is entered twice.`);
     if (D0 && unlinked) throw bad(`${unlinked} ${unlinked === 1 ? 'row' : 'rows'} of this list ${unlinked === 1 ? 'is' : 'are'} not in the master yet. Carry the price lists into the master first (Clients, VAN Brands, List prices, See all 5 side by side): then every row has its pack and no pack is entered twice.`);
-    if (list === 'farmer' && items.some(it => it && it.id != null && it.values && it.values.pmrp != null && it.values.pmrp !== '')) throw bad('The printed MRP is set on Printed MRP now, by the CFO or the COO, with no approval (D-237). Send the farmer prices without it.'); /* a pack added to the farmer lists may still bring its first MRP with its prices (D-207) */
+    if (list === 'farmer') for (const it of items) { if (!it || it.id == null || !it.values || it.values.pmrp == null || it.values.pmrp === '') continue; /* D-238 (Tahir, 8 Dec 2026): "MRP waits with its price": a higher printed MRP is sent with the prices and takes effect when the COO approves them; a lower one is set on Printed MRP */
+      const [[rw]] = await q("SELECT data_json FROM c2m_list_price WHERE id=? AND list_name='farmer'", [it.id]); const cur = rw ? lib.printMrp(JSON.parse(rw.data_json)) : null; const v = strictNum(it.values.pmrp);
+      if (cur && v > 0 && v < cur.mrp) throw bad(`${JSON.parse(rw.data_json).p || 'A pack'}: a lower printed MRP (Rs ${lib.fmtInt(v)} from Rs ${lib.fmtInt(cur.mrp)}) is set on Printed MRP, not sent with prices (D-238). Only a higher MRP goes with the prices.`);
+      if (cur && v === cur.mrp) delete it.values.pmrp; }
     for (const it of items) {
       if (it && it.id == null && it.packId != null) {
         const pid = Number(it.packId); const pk = D0.packs.find(k => Number(k.id) === pid); const cp = pk ? D0.cpById.get(pk.client_product_id) : null;
@@ -3599,7 +3602,7 @@ module.exports = function mountC2mRoutes(app, deps) {
         const [[row]] = await q('SELECT data_json FROM c2m_list_price WHERE id=? AND list_name=? FOR UPDATE', [it.id, r.list_name]); if (!row) continue; // locked: a link or mark made at the same moment is kept, not overwritten (review 1.0.1, finding 4); a row off the list is never priced (review 1.0.3)
         const d = JSON.parse(row.data_json);
         if (r.list_name !== 'dist') d.prevValues = { ...(d.prevValues || {}), ...Object.fromEntries(Object.keys(it.to).map(f => [f, d[f]])) };
-        Object.assign(d, it.to); if (it.to && it.to.pmrp != null) { d.pmrpBy = r.decided_by || r.proposed_by || null; d.pmrpAt = now(); } // review of D-237: an older revision that carries a printed MRP records who
+        Object.assign(d, it.to); if (it.to && it.to.pmrp != null) { d.pmrpBy = r.proposed_by || r.decided_by || null; d.pmrpAt = now(); } // D-238: an MRP sent with prices records who typed it, from the day it takes effect; the COO's approval is in the revision
         await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(deriveList(r.list_name, d, fed)), it.id]);
       }
       if (relinked) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(ITS), r.id]); // D-206 (F3)
@@ -3792,7 +3795,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (await docBehind(id, aud, client, cx)) return null; /* review: a PDF whose prices are no longer today's is never kept in force; a new one is issued */
     return tx(async () => { const [[d]] = await q('SELECT id, ref, valid_till, fields_json FROM c2m_price_doc WHERE id=? FOR UPDATE', [id]); const m = JSON.parse(d.fields_json); const was = d.valid_till ? String(d.valid_till).slice(0, 10) : null;
       if ((await latestDoc(aud, client)) !== id) return null; /* review: a newer PDF was issued meanwhile; the caller issues for these dates */
-      if (was === till) return d.ref; if (m.snapshot) m.snapshot.till = till;
+      if (was === till) return d.ref; if (m.snapshot) { m.snapshot.till = till; m.snapshot.ext = (Array.isArray(m.snapshot.ext) ? m.snapshot.ext : []).concat({ on: today(), till, was }); } /* D-238: the PDF prints "Extended on" */
       await q('UPDATE c2m_price_doc SET valid_till=?, fields_json=? WHERE id=?', [till, JSON.stringify(m), id]);
       await audit(by, 'price_doc', id, 'extend', { till: was }, { till }, `${d.ref}: No change, the same list runs to ${till || 'no end date'}`); writeVer++; return d.ref; }); }
   /** D-236: true when the document's prices differ from today's (as docsState0 judges "behind"). */

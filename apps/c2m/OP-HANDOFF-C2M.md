@@ -2391,3 +2391,9 @@ Each is a data fault found in the Setup review. Plan the fix as code (a checked 
 - Open for Tahir: (1) an MRP raised for a new price is in force at once, before the COO approves that price, and nobody is told; (2) FED % or a printed MRP change leaves "Price with FED" or a ticked MRP column on a trade PDF as it was (his ruling); (3) No change reprints the same number with a new Till, so a copy sent earlier shows the old Till; (4) the 7 Dec data check (paisa prices, TBD terms, pack coverage, 12 packs on no list); V-Germinator Pro recipe.
 - Not mine in the working tree: OP-HANDOFF-PLATFORM.md (a platform entry written by another session at 20:01).
 - Next: Tahir pushes; live check: Price lists (lists green, History), Printed MRP (rows, worked vs printed), Approvals.
+
+## 8 Dec 2026, MODULE: C2M, live check of D-236 and D-237 (pushed as cdd91bc) and a small screen fix (NOT PUSHED)
+- Live after Tahir's push cdd91bc: the page carries Printed MRP and change list 2026-12-07g; Price lists: 7 issued lists, none with a price changed; Approvals has no "Issue a new PDF" line; Printed MRP: 37 packs, 2 printed above the worked figure (Nitro Sulfur 25 kg 4,250 vs 4,200; VL-Potash 20 L 23,050 vs 23,000), no pack with a list price above its MRP. Nothing was saved on live.
+- Fixed (c2m.js, tests/page-237.test.js, docs 12): the New printed MRP box cut its hint; the highest list price rounded up beside a normally rounded Sindh credit price. All page tests pass.
+- Note: the Distributor (VAN/PL/2026/014) and Dealer Sindh (008) PDFs issued 2 to 3 Dec may still print the Recommended retail price until they are issued again (a new issue, or No change, replaces them).
+- Next: Tahir pushes this fix.

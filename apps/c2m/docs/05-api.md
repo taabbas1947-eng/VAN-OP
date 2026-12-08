@@ -524,3 +524,7 @@ No route added or removed.
 - GET /api/c2m/mrp (list.revise): {rows:[{id, packId, name, snc, worked, basis, workedNext, mrp, floor, floorWord, by, at}]}. 403 anyone else.
 - POST /api/c2m/mrp/:packId {mrp} (list.revise): {ok, packId, name, was, mrp}. 400: not a whole rupee above 0; no farmer row; a waiting farmer package changes its printed MRP; below a list price (names them, "Type Rs N or more"); already that figure. 403 anyone else.
 - POST /api/c2m/lists/revise and revise-all: a farmer item with values.pmrp is refused (400).
+
+## 8 Dec 2026 (D-238)
+- POST /api/c2m/lists/revise and revise-all, farmer items: values.pmrp above the row's printed MRP waits with the revision; below it, 400 ("a lower printed MRP ... is set on Printed MRP"); equal, ignored.
+- GET /api/c2m/mrp rows add mrpNext (the MRP waiting with prices, or null).

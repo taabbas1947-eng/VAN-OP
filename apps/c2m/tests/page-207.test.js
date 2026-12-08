@@ -18,7 +18,7 @@ setTimeout(async () => {
     let h = frag(E("ncpVan('')"));
     const ths = [...h.querySelectorAll('.vgrid thead th')].map(x => x.textContent.replace(/\s+/g, ' ').trim());
     ok(ths.length === 8 && /Printed MRP/.test(ths[7]), 'the Printed MRP is the last column, after the 5 lists: ' + ths.join(' | '));
-    const inp = h.querySelector('[data-ncp-mx="5001|farmer|pmrp"]'); const sp = [...h.querySelectorAll('span[title="Set on Printed MRP (D-237)"]')].find(x => x.textContent === '1,500'); ok(!inp && sp, 'D-237: its cell shows the MRP of today, read only (set on Printed MRP): ' + (sp && sp.textContent));
+    const inp = h.querySelector('[data-ncp-mx="5001|farmer|pmrp"]'); ok(inp && inp.value === '1500', 'D-238: its cell is typed, filled with the MRP of today (a higher one goes with the prices): ' + (inp && inp.value));
     const cells = [...h.querySelectorAll('.vgrid tbody tr')[0].querySelectorAll('td')]; ok(!/GP/.test(cells[7].textContent), 'the MRP has no GP');
     ok(!h.querySelector('[data-revonly="mrp"]') && !/Recommended MRP/.test(h.textContent), 'the Recommended MRP buttons are gone');
     // 2. The control: a price above the MRP cannot be sent
@@ -38,7 +38,7 @@ setTimeout(async () => {
     ok(E("JSON.stringify(FIELDS.dist.find(f => f[0] === 'mrp'))") === JSON.stringify(['mrp', 'MRP printed on the pack', 0]) && E("FIELDS.dealer.find(f => f[0] === 'mrp')[1]") === 'MRP printed on the pack' && E("FIELDS.dealer.find(f => f[0] === 'mrp')[2]") === 0, 'D-220: lists 1 and 2 keep the printed MRP as a field, off unless picked (a document issued before reprints as issued)');
     ok(E("printMrp({ snc: 1490, pmrp: 1600 }).mrp") === 1600 && E("printMrp({ snc: 1490 }).mrp") === 1500, 'the page reads the typed MRP first, as the server');
     // 4. Guide and What's changed
-    const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/"j":"Set a printed MRP"/.test(G) && /cannot be sent: lower it, or first raise the MRP on \*\*Printed MRP\*\*/.test(G), 'Guide: set a printed MRP on Printed MRP (D-237); a price above it cannot be sent');
+    const G = E('JSON.stringify(GUIDE_JOBS())'); ok(/"j":"Set a printed MRP"/.test(G) && /cannot be sent: lower it, or type a higher MRP in the last column in the same send/.test(G) && /waits for the COO and takes effect with the price \(D-238\)/.test(G), 'Guide: a higher MRP goes with the price and waits for the COO (D-238); a lower one on Printed MRP');
     ok(E("(CHANGELOG.find(c => c.ver === '2026-12-02b') || { items: [] }).items.length") === 2 && E("CHANGELOG.findIndex(c => c.ver === '2026-12-02b')") === E("CHANGELOG.findIndex(c => c.ver === '2026-12-02c')") - 1, "What's changed: 2026-12-02b, before 02c");
   } catch (e) { fail++; console.log('FAIL crashed: ' + (e && e.stack || e)); }
   console.log(`page-207: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

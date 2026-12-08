@@ -987,3 +987,14 @@ flowchart LR
   F --> G[MRP printing list: issue a new PDF for packing and the printer]
   A -.->|price moves| H[Printed MRP stays; the table shows the new worked figure]
 ```
+
+## 1.58 A higher MRP with its price (D-238, 8 Dec 2026)
+```mermaid
+flowchart LR
+  A[CFO types a farmer price above the printed MRP] --> B{Higher MRP typed in the same send?}
+  B -->|no| C[Refused: raise the MRP in the same send]
+  B -->|yes| D[Waits for the COO with the prices; Printed MRP shows it waiting]
+  D -->|COO approves| E[Price and MRP in force together]
+  D -->|COO sends back| F[Neither takes effect]
+  G[CFO or COO: any MRP no price needs] --> H[Printed MRP: at once, never below a list price]
+```

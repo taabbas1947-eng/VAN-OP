@@ -27,7 +27,7 @@ setTimeout(async () => {
     ok(h.querySelector('table[data-fixt="vgrid"]'), 'the grid is a fix table');
     const r2 = row(h, 5002); ok(r2 && r2.classList.contains('fix-red') && /No printed MRP: type its farmer prices; the MRP is worked out from them/.test(r2.textContent), 'a pack on list 1 with no printed MRP is red, saying why: ' + (r2 && r2.textContent.slice(0, 120)));
     const m2 = h.querySelector('[data-ncp-mx="5002|farmer|snc"]'); ok(m2 && m2.classList.contains('need') && m2.getAttribute('placeholder') === 'needed' && !!h.querySelector('[data-ncp-mx="5002|farmer|pmrp"]'), 'D-237: its Sindh credit cell is outlined, "needed" (the MRP is worked out from it); a pack not yet on the farmer lists keeps its MRP box for its first MRP');
-    const r3 = row(h, 5003); ok(r3 && r3.classList.contains('fix-red') && /A price above the printed MRP: lower it, or raise the MRP on Printed MRP first/.test(r3.textContent), 'a price above the MRP: red, saying why');
+    const r3 = row(h, 5003); ok(r3 && r3.classList.contains('fix-red') && /A price above the printed MRP: lower it, or raise the MRP in the last column/.test(r3.textContent), 'a price above the MRP: red, saying why');
     ok(h.querySelector('[data-ncp-mx="5003|farmer|snc"]').classList.contains('need') && !h.querySelector('[data-ncp-mx="5003|farmer|pb"]').classList.contains('need'), 'only the price above the MRP is outlined');
     const r4 = row(h, 5004); ok(r4 && r4.classList.contains('fix-amber') && /Check: list 4 not above list 3/.test(r4.textContent), 'a check is amber: ' + (r4 && r4.textContent.slice(0, 120)));
     ok(row(h, 5001) && !row(h, 5001).className, 'a pack with nothing wrong stays plain');

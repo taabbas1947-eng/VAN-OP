@@ -10,7 +10,7 @@ const CATALOGUE = [
     ['price.propose', 'Propose a price'],
     ['price.approve', 'Approve or send back a proposed price'],
     ['price.withdraw', 'Withdraw a waiting price'],
-    ['list.revise', 'Propose a price list revision'],
+    ['list.revise', 'Propose a price list revision; set a printed MRP (no approval, D-237)'],
     ['list.approve', 'Approve or send back a list revision'],
     ['list.withdraw', 'Withdraw a waiting list revision'],
     ['pricedoc.all', 'Create a price list PDF for any list'],

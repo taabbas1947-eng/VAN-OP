@@ -2919,6 +2919,55 @@ module.exports = function mountC2mRoutes(app, deps) {
         await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), r.id]); }
       if (n || w) { await audit('c2m', 'list_master', 'farmer', 'printed_mrp', null, { filled: n, recommendedKept: w }, 'D-207: 1 printed MRP per pack, typed in the master price table; the Recommended MRP kept as a record'); writeVer++; } }); } catch (e) { mrpOnce = false; console.error('[c2m] printed MRP carry-over failed: ' + (e && e.message)); }
   }
+  /** D-237 (Tahir, 7 Dec 2026): the lists as they will stand: today's rows with every revision waiting (proposed, or approved and not yet in force) laid over. */
+  async function mrpLists(fed) { // review of D-237: today's prices always count, as does each waiting revision on its own and all of them together (a later one never hides an earlier one, and a waiting cut never hides today's price)
+    const [rows] = await q("SELECT id, list_name, data_json FROM c2m_list_price WHERE list_name IN ('farmer','dist','dealer')");
+    const [W] = await q("SELECT list_name, items_json FROM c2m_list_revision WHERE status='proposed' OR (status='approved' AND applied=0) ORDER BY id");
+    const build = revs => { const L = { dist: [], dealer: [], farmer: [] }, byId = new Map(); for (const r of rows) { const d = JSON.parse(r.data_json); d._id = Number(r.id); byId.set(Number(r.id), d); L[r.list_name].push(d); }
+      for (const r of revs) for (const it of JSON.parse(r.items_json)) { if (it.id == null && it.added) { L[r.list_name].push({ p: it.product, pack: it.pack, packId: Number(it.packId), ...it.to }); continue; } const d = byId.get(Number(it.id)); if (d) Object.assign(d, it.to); }
+      return { dist: L.dist.map(d => deriveList('dist', d, fed)), dealer: L.dealer.map(d => deriveList('dealer', d, fed)), farmer: L.farmer.map(d => deriveList('farmer', d, fed)) }; };
+    const G = build(W); G.all = [build([]), ...W.map(r => build([r])), G]; return G;
+  }
+  /** D-237: every price of a pack that its printed MRP may not be below: the farmer prices, lists 1 and 2 with FED (as mrpIssues judges them). */
+  function mrpFloor(G0, pid) {
+    const out = []; const add = (word, v) => { if (v == null || v === '' || !(Number(v) > 0)) return; const o = out.find(x => x.word === word); if (o) o.price = Math.max(o.price, Number(v)); else out.push({ word, price: Number(v) }); };
+    for (const G of G0.all || [G0]) { G.farmer.filter(f => Number(f.packId) === pid).forEach(f => { add('Farmer, Punjab', f.pb); add('Farmer, Sindh', f.sn); add('Farmer, Sindh credit', f.snc); });
+    G.dealer.filter(d => Number(d.packId) === pid).forEach(d => { const k = Number(d.net) > 0 && Number(d.netfed) > 0 ? Number(d.netfed) / Number(d.net) : null; add('Distributor and dealer, Sindh, with FED', d.nsv != null && k ? Math.round(Number(d.nsv) * k * 100) / 100 : d.netfed); });
+    G.dist.filter(d => Number(d.packId) === pid).forEach(d => add('Distributor and dealer, with FED', d.fed)); }
+    return out.sort((a, b) => b.price - a.price);
+  }
+  /** D-237: the Printed MRP table. 1 row per VAN pack on the farmer lists: the worked MRP (Sindh credit with FED, up to the next Rs 50,
+   *  D-122), the printed MRP, the highest list price it may not be below, and who set it last. The printed MRP never follows a price by itself. */
+  async function mrpTable() {
+    const G = await mrpLists(await fedNow());
+    const [rows] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='farmer'"); const out = [];
+    for (const r of rows) { const d = JSON.parse(r.data_json); if (d.packId == null) continue; const pid = Number(d.packId), w = lib.workedMrp(d), m = lib.printMrp(d), fl = mrpFloor(G, pid)[0] || null;
+      const pend = G.farmer.find(f => f._id === Number(r.id)); const pw = pend ? lib.workedMrp(pend) : null;
+      out.push({ id: Number(r.id), packId: pid, name: `${d.p || ''}${d.pack ? ' ' + d.pack : ''}`, snc: d.snc != null ? Number(d.snc) : null, worked: w ? w.mrp : null, basis: w ? w.basis : null, workedNext: pw && (!w || pw.mrp !== w.mrp) ? pw.mrp : null, mrp: m ? m.mrp : null, floor: fl ? fl.price : null, floorWord: fl ? fl.word : null, by: d.pmrpBy || null, at: d.pmrpAt || null }); }
+    return out;
+  }
+  app.get('/api/c2m/mrp', can('list.revise'), wrap(async (req, res) => res.json({ rows: await mrpTable() })));
+  /** D-237 (Tahir, 7 Dec 2026): the CFO or the COO sets a pack's printed MRP, with no approval: a whole rupee, never below any list price
+   *  of the pack (today's, or one waiting); recorded with who and when. The MRP printing list then asks for a new PDF. */
+  app.post('/api/c2m/mrp/:packId', can('list.revise'), wrap(async (req, res) => {
+    const pid = Number(req.params.packId), v = strictNum(req.body && req.body.mrp); if (!Number.isInteger(pid) || pid <= 0) throw bad('Pick the pack.');
+    if (!(v > 0) || !Number.isInteger(v)) throw bad('Type the printed MRP in whole rupees, above 0.');
+    const out = await tx(async () => {
+      const [F] = await q("SELECT id, data_json FROM c2m_list_price WHERE list_name='farmer' FOR UPDATE"); const mine = F.filter(r => Number(JSON.parse(r.data_json).packId) === pid);
+      if (!mine.length) throw bad('This pack is on no farmer list, so it has no printed MRP. Put it on the farmer lists with its prices first (its MRP is then worked out).');
+      const [W] = await q("SELECT items_json FROM c2m_list_revision WHERE list_name='farmer' AND (status='proposed' OR (status='approved' AND applied=0))");
+      if (W.some(r => JSON.parse(r.items_json).some(it => it.to && it.to.pmrp != null && (mine.some(m => Number(m.id) === Number(it.id)) || Number(it.packId) === pid)))) throw bad('A farmer price package that is not yet in force changes this pack\'s printed MRP. Wait until it is decided or in force.');
+      const G = await mrpLists(await fedNow(true)); const fl = mrpFloor(G, pid); const top = fl[0];
+      if (top && v < top.price - 0.004) throw bad(`The printed MRP cannot be below a list price of the pack: ${fl.filter(x => x.price > v + 0.004).slice(0, 4).map(x => `${x.word} Rs ${lib.fmtInt(Math.ceil(x.price))}`).join('; ')}. Type Rs ${lib.fmtInt(Math.ceil(top.price - 0.004))} or more.`);
+      const d0 = JSON.parse(mine[0].data_json), was = lib.printMrp(d0); if (was && was.mrp === v && Number(d0.pmrp) > 0) throw bad(`The printed MRP is already Rs ${lib.fmtInt(v)}.`);
+      const who = req.c2m.user, at = now();
+      for (const r of mine) { const d = JSON.parse(r.data_json); d.pmrp = v; d.pmrpBy = who; d.pmrpAt = at; await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), r.id]); }
+      const nm = `${d0.p || ''}${d0.pack ? ' ' + d0.pack : ''}`;
+      await audit(who, 'list_price', String(mine[0].id), 'printed_mrp', { pmrp: was ? was.mrp : null }, { pmrp: v }, `${nm}: printed MRP Rs ${was ? lib.fmtInt(was.mrp) : 'none'} to Rs ${lib.fmtInt(v)} (D-237, no approval)`);
+      writeVer++; return { packId: pid, name: nm, was: was ? was.mrp : null, mrp: v };
+    });
+    res.json({ ok: true, ...out });
+  }));
   /** D-207: no price of a pack touched by these revisions may be above its printed MRP once they are in force (lists 1 and 2 with FED,
    *  lists 3 to 5 as printed). Read inside the send's transaction, after its revisions are written. Throws 400 naming each. */
   async function mrpBlock(revIds) {
@@ -2926,7 +2975,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const [R] = await q(`SELECT list_name, items_json FROM c2m_list_revision WHERE id IN (${qs(revIds)})`, revIds); const fed = await fedNow(true);
     /* review of D-207 (1): revisions approved and waiting for their date are laid over today's rows first, so a send is judged on the lists as they will stand */
     const [W] = await q(`SELECT list_name, items_json FROM c2m_list_revision WHERE status='approved' AND applied=0 AND id NOT IN (${qs(revIds)}) ORDER BY valid_from, id`, revIds);
-    const [rows] = await q("SELECT id, list_name, data_json FROM c2m_list_price WHERE list_name IN ('farmer','dist','dealer')");
+    const [rows] = await q("SELECT id, list_name, data_json FROM c2m_list_price WHERE list_name IN ('farmer','dist','dealer') FOR UPDATE"); // review of D-237: locked, as POST /mrp locks the farmer rows: a printed MRP saved at the same moment is seen, never slipped past
     const L = { dist: [], dealer: [], farmer: [] }, byId = new Map(); for (const r of rows) { const d = JSON.parse(r.data_json); byId.set(Number(r.id), d); L[r.list_name].push(d); }
     for (const r of W) for (const it of JSON.parse(r.items_json)) { if (it.id == null && it.added) { L[r.list_name].push({ p: it.product, pack: it.pack, packId: Number(it.packId), ...it.to }); continue; } const d = byId.get(Number(it.id)); if (d) Object.assign(d, it.to); }
     const touched = new Set();
@@ -2935,7 +2984,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const d = byId.get(Number(it.id)); if (!d) continue; Object.assign(d, it.to); if (d.packId != null) touched.add(Number(d.packId)); }
     const G = { dist: L.dist.map(d => deriveList('dist', d, fed)), dealer: L.dealer.map(d => deriveList('dealer', d, fed)), farmer: L.farmer.map(d => deriveList('farmer', d, fed)) };
     const bad1 = lib.mrpIssues(G).filter(x => x.packId != null && touched.has(Number(x.packId)));
-    if (bad1.length) { const r = v => lib.fmtInt(Number(v)); throw bad(`A price cannot be above the MRP printed on the pack (D-207): ${bad1.slice(0, 6).map(x => `${x.name}, ${x.word} Rs ${r(x.price)} above its printed MRP Rs ${r(x.mrp)}`).join('; ')}${bad1.length > 6 ? `; and ${bad1.length - 6} more` : ''}. Lower the price, or raise the printed MRP in the same send. Nothing was sent.`); }
+    if (bad1.length) { const r = v => lib.fmtInt(Number(v)); throw bad(`A price cannot be above the MRP printed on the pack (D-207): ${bad1.slice(0, 6).map(x => `${x.name}, ${x.word} Rs ${r(x.price)} above its printed MRP Rs ${r(x.mrp)}`).join('; ')}${bad1.length > 6 ? `; and ${bad1.length - 6} more` : ''}. Lower the price, or first raise the printed MRP on Printed MRP (D-237). Nothing was sent.`); }
   }
   /** D-202 (review): once, the Sindh rows are rewritten to 1 price (net = the price, with FED from it); their old discount and FRP stay as wasDisc and wasFrp. */
   let dealerOnce = false;
@@ -3439,6 +3488,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const dupN = [...seenP.values()].filter(n => n > 1).length;
     if (D0 && dupN) throw bad(`${dupN} ${dupN === 1 ? 'pack has' : 'packs have'} more than 1 row linked on this list. Correct those links first (More, Reports, VAN brand list margin), so no pack is entered twice.`);
     if (D0 && unlinked) throw bad(`${unlinked} ${unlinked === 1 ? 'row' : 'rows'} of this list ${unlinked === 1 ? 'is' : 'are'} not in the master yet. Carry the price lists into the master first (Clients, VAN Brands, List prices, See all 5 side by side): then every row has its pack and no pack is entered twice.`);
+    if (list === 'farmer' && items.some(it => it && it.id != null && it.values && it.values.pmrp != null && it.values.pmrp !== '')) throw bad('The printed MRP is set on Printed MRP now, by the CFO or the COO, with no approval (D-237). Send the farmer prices without it.'); /* a pack added to the farmer lists may still bring its first MRP with its prices (D-207) */
     for (const it of items) {
       if (it && it.id == null && it.packId != null) {
         const pid = Number(it.packId); const pk = D0.packs.find(k => Number(k.id) === pid); const cp = pk ? D0.cpById.get(pk.client_product_id) : null;
@@ -3506,7 +3556,7 @@ module.exports = function mountC2mRoutes(app, deps) {
       const waits = from > today() ? from : null;
       if (!waits) await applyRevision(r);
       await audit(req.c2m.user, 'list_revision', r.id, 'approve', null, { list: r.list_name, waitsUntil: waits }, r.reason);
-      { const n = JSON.parse(r.items_json).length; await tellSender(r.proposed_by, async () => `Approved by the COO: ${LISTW[r.list_name] || r.list_name}, ${n ? n + (n === 1 ? ' price' : ' prices') : 'new dates only'}, ${waits ? 'in force from ' + dWords(waits) : 'in force from today'}. C2M issues its PDF that day.`, req.c2m.user); } // D-199
+      { const n = JSON.parse(r.items_json).length; await tellSender(r.proposed_by, async () => `Approved by the COO: ${LISTW[r.list_name] || r.list_name}, ${n ? n + (n === 1 ? ' price' : ' prices') : 'new dates only'}, ${waits ? 'in force from ' + dWords(waits) : 'in force from today'}. ${n ? 'C2M issues a new PDF of each list whose prices changed, that day' : 'Its PDFs keep their numbers with the new dates'} (D-236).`, req.c2m.user); } // D-199
       res.locals.out = { ok: true, waitsUntil: waits };
     });
     res.json(res.locals.out);
@@ -3549,16 +3599,16 @@ module.exports = function mountC2mRoutes(app, deps) {
         const [[row]] = await q('SELECT data_json FROM c2m_list_price WHERE id=? AND list_name=? FOR UPDATE', [it.id, r.list_name]); if (!row) continue; // locked: a link or mark made at the same moment is kept, not overwritten (review 1.0.1, finding 4); a row off the list is never priced (review 1.0.3)
         const d = JSON.parse(row.data_json);
         if (r.list_name !== 'dist') d.prevValues = { ...(d.prevValues || {}), ...Object.fromEntries(Object.keys(it.to).map(f => [f, d[f]])) };
-        Object.assign(d, it.to);
+        Object.assign(d, it.to); if (it.to && it.to.pmrp != null) { d.pmrpBy = r.decided_by || r.proposed_by || null; d.pmrpAt = now(); } // review of D-237: an older revision that carries a printed MRP records who
         await q('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(deriveList(r.list_name, d, fed)), it.id]);
       }
       if (relinked) await q('UPDATE c2m_list_revision SET items_json=? WHERE id=?', [JSON.stringify(ITS), r.id]); // D-206 (F3)
       if (r.valid_till) await q('UPDATE c2m_list_price SET issued=?, valid_till=? WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_till).slice(0, 10), r.list_name]);
       else await q('UPDATE c2m_list_price SET issued=?, valid_till=IF(valid_till IS NOT NULL AND valid_till >= ?, valid_till, NULL) WHERE list_name=?', [String(r.valid_from).slice(0, 10), String(r.valid_from).slice(0, 10), r.list_name]);
-      await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m');
-      if (r.list_name === 'farmer' && JSON.parse(r.items_json).some(it => it.to && it.to.pmrp != null)) { /* review of D-207 (3): lists 1 and 2 print the printed MRP; a list not in the same send is issued again with its own dates */
-        const [same] = r.bundle_id != null ? await q("SELECT list_name FROM c2m_list_revision WHERE bundle_id=? AND status='approved'", [r.bundle_id]) : [[]];
-        for (const l of ['dist', 'dealer'].filter(l => !same.some(x => x.list_name === l))) { const [[dt]] = await q('SELECT issued, valid_till FROM c2m_list_price WHERE list_name=? LIMIT 1', [l]); if (dt) await autoListDocs(l, String(r.valid_from).slice(0, 10), dt.valid_till ? String(dt.valid_till).slice(0, 10) : null, r.decided_by || 'c2m'); } } // D-200: C2M issues the list's PDFs the day it takes effect
+      /* D-236 (Tahir, 7 Dec 2026): "No change" (a revision with no price) keeps the list's number: its issued PDFs get the new Till date; a price change issues new PDFs */
+      if (!JSON.parse(r.items_json || '[]').length) await extendListDocs(r.list_name, r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m', String(r.valid_from).slice(0, 10));
+      else await autoListDocs(r.list_name, String(r.valid_from).slice(0, 10), r.valid_till ? String(r.valid_till).slice(0, 10) : null, r.decided_by || 'c2m');
+      /* D-236 (Tahir, 7 Dec 2026): a farmer revision that changes a printed MRP no longer issues the Distributor and Dealer Sindh lists again (review of D-207 (3) retired): a printed MRP alone never gives a list a new number */
       return true;
   }
   /** Revisions approved ahead of their date take effect on it (checked whenever C2M loads). */
@@ -3726,20 +3776,54 @@ module.exports = function mountC2mRoutes(app, deps) {
   /** C2M issues the documents of a VAN list on the day the list takes effect (renewed or changed). A failure is told, never blocks. */
   async function autoListDocs(list, from, till, by) {
     const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => autoListDocs(list, from, till, by)); return []; } // review of D-200: after the commit, so a PDF can never undo an approval
-    const made = [];
-    for (const aud of LIST_AUDS[list] || []) { try { made.push((await issueDoc(aud, defFields(aud), { eff: from, till }, {}, by, {})).ref); } catch (e) { console.error('[c2m] list PDF not issued: ' + e.message); await notice('cfo', `C2M could not issue the ${PL.AUDIENCES[aud]} PDF (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); } }
+    const made = [], cx = {};
+    for (const aud of LIST_AUDS[list] || []) { try { made.push((await extendDoc(aud, null, till, by, from, cx)) || (await issueDoc(aud, defFields(aud), { eff: from, till }, {}, by, {})).ref); /* D-236 (review): a list whose printed prices did not change keeps its number with the new dates; only a changed one gets a new PDF */ } catch (e) { console.error('[c2m] list PDF not issued: ' + e.message); await notice('cfo', `C2M could not issue the ${PL.AUDIENCES[aud]} PDF (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); } }
     return made;
   }
+  /** D-236: the latest issued document of a list (and white label client), or null. */
+  async function latestDoc(aud, client) { const [H] = await q('SELECT id, LEFT(fields_json, 2000) head FROM c2m_price_doc WHERE audience=? ORDER BY id DESC', [aud]); for (const h of H) { if (aud !== 'wl') return Number(h.id); let c = docClient(h.head); if (c === undefined) { const [[f]] = await q('SELECT fields_json FROM c2m_price_doc WHERE id=?', [h.id]); try { c = JSON.parse(f.fields_json).client || null; } catch (_) { c = null; } } if (c === client) return Number(h.id); } return null; }
+  /** D-236 (Tahir, 7 Dec 2026): "No change" keeps the number: the latest issued document gets the new Till date (its record and its printed
+   *  dates), and the change record keeps the old one. A list never issued gets its first document as before. */
+  async function extendDoc(aud, client, till, by, from, cx) {
+    const id = await latestDoc(aud, client); if (id == null) return null;
+    { const [[h]] = await q('SELECT valid_till, fields_json FROM c2m_price_doc WHERE id=?', [id]); let f0 = []; try { f0 = JSON.parse(h.fields_json).fields || []; } catch (_) {}
+      if ((PL.RETIRED[aud] || []).some(r => f0.includes(r[0]))) return null; /* review of D-236: a PDF that prints a column no longer printed (the Recommended retail price) is replaced, never kept */
+      const w0 = h.valid_till ? String(h.valid_till).slice(0, 10) : null; if (from && w0 && w0 < dayBefore(from)) return null; /* review: a list that ended before the new dates start is not stretched over the gap; a new PDF is issued */ }
+    if (await docBehind(id, aud, client, cx)) return null; /* review: a PDF whose prices are no longer today's is never kept in force; a new one is issued */
+    return tx(async () => { const [[d]] = await q('SELECT id, ref, valid_till, fields_json FROM c2m_price_doc WHERE id=? FOR UPDATE', [id]); const m = JSON.parse(d.fields_json); const was = d.valid_till ? String(d.valid_till).slice(0, 10) : null;
+      if ((await latestDoc(aud, client)) !== id) return null; /* review: a newer PDF was issued meanwhile; the caller issues for these dates */
+      if (was === till) return d.ref; if (m.snapshot) m.snapshot.till = till;
+      await q('UPDATE c2m_price_doc SET valid_till=?, fields_json=? WHERE id=?', [till, JSON.stringify(m), id]);
+      await audit(by, 'price_doc', id, 'extend', { till: was }, { till }, `${d.ref}: No change, the same list runs to ${till || 'no end date'}`); writeVer++; return d.ref; }); }
+  /** D-236: true when the document's prices differ from today's (as docsState0 judges "behind"). */
+  async function docBehind(id, aud, client, cx) {
+    const [[r]] = await q('SELECT fields_json, effective FROM c2m_price_doc WHERE id=?', [id]); let snap = null; try { snap = JSON.parse(r.fields_json).snapshot || null; } catch (_) {} if (!snap) return false;
+    const T = today(), eff = String(r.effective).slice(0, 10);
+    const ctx = cx && cx.ctx ? cx.ctx : { D: await engine.loadAll(q), prices: (await q("SELECT * FROM c2m_price WHERE status='approved'"))[0], fed: await fedNow(), lp: (await q('SELECT id, list_name, data_json, issued, valid_till FROM c2m_list_price ORDER BY id'))[0], M: await listMaster() }; if (cx) cx.ctx = ctx; // review: read once per run, not once per PDF
+    const a = docSig(aud, snap), b = docSig(aud, await docData(aud, { client, eff: eff > T ? eff : undefined }, ctx)); return a != null && b != null && a !== b; }
+  /** D-236 (Tahir, 7 Dec 2026): a client's monthly review "No change" keeps its list's number: the latest PDF runs to the new month end. */
+  async function extendClientDoc(client, eff, till, by) {
+    const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => extendClientDoc(client, eff, till, by)); return null; }
+    try { if (!(await clientHasList(client))) return null; const ref = await extendDoc('wl', client, till || monthEnd(eff), by, eff); if (ref) return ref; } catch (e) { console.error('[c2m] client list dates not extended: ' + e.message); }
+    return autoClientDoc(client, eff, till, by); }
+  async function extendListDocs(list, till, by, from) {
+    const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => extendListDocs(list, till, by, from)); return []; } // after the commit, as autoListDocs
+    const out = [], cx = {}; for (const aud of LIST_AUDS[list] || []) { try { const ref = await extendDoc(aud, null, till, by, from, cx); out.push(ref || (await issueDoc(aud, defFields(aud), { eff: from, till }, {}, by, {})).ref); /* never issued: its first document */ } catch (e) { console.error('[c2m] list dates not extended: ' + e.message); await notice('cfo', `C2M could not extend the ${PL.AUDIENCES[aud]} PDF to its new date (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); } }
+    return out; }
   /** A white label client's list, issued by C2M: from eff, till the end of that month (or later when given). */
   async function autoClientDoc(client, eff, till, by) {
     const c0 = txStore.getStore(); if (c0 && txNotes.has(c0)) { txNotes.get(c0).push(() => autoClientDoc(client, eff, till, by)); return null; } // review of D-200: after the commit
+    try { if (!(await clientHasList(client))) return null; } catch (e) { console.error('[c2m] client list not checked: ' + e.message); return null; } /* D-236 (Tahir, 7 Dec 2026): only a client that uses a price list gets one; its first is made in the builder; a failed check never undoes the approval */
     try { return (await issueDoc('wl', defFields('wl'), { client, eff, till: till || monthEnd(eff) }, {}, by, {})).ref; }
     catch (e) { console.error('[c2m] client PDF not issued: ' + e.message); await notice('cfo', `C2M could not issue the ${client} price list (${e.message.slice(0, 120)}). Issue it on Price lists.`, by).catch(() => {}); return null; }
   }
+  /** D-236: a white label client uses a price list once its first one is issued (Make a list). */
+  const docClient = h => { const m = /"client":(null|"((?:[^"\\]|\\.)*)")/.exec(h || ''); if (!m) return undefined; try { return m[1] === 'null' ? null : JSON.parse(m[1]); } catch (_) { return undefined; } };
+  async function clientHasList(client) { const [H] = await q("SELECT id, LEFT(fields_json, 2000) head FROM c2m_price_doc WHERE audience='wl'"); for (const h of H) { const c = docClient(h.head); if (c === client) return true; if (c === undefined) { const [[f]] = await q('SELECT fields_json FROM c2m_price_doc WHERE id=?', [h.id]); try { if (JSON.parse(f.fields_json).client === client) return true; } catch (_) {} } } return false; }
   /** A review "No change" for a client of a later month: its list is issued on the 1st of that month (run when C2M loads). */
   async function applyDueReviews() {
     let due = []; try { [due] = await q("SELECT * FROM c2m_review WHERE kind='client' AND outcome='nochange' AND issued=0 AND month<=?", [monthOf(today())]); } catch (e) { if (!need019(e).status) throw e; return; }
-    for (const r of due) { const [u] = await q('UPDATE c2m_review SET issued=1 WHERE id=? AND issued=0', [r.id]); if (!u.affectedRows) continue; if (r.month < monthOf(today())) continue; /* review: a month gone by is not issued backwards */ await autoClientDoc(r.ref, today() > firstOf(r.month) ? today() : firstOf(r.month), monthEnd(firstOf(r.month)), 'c2m'); writeVer++; }
+    for (const r of due) { const [u] = await q('UPDATE c2m_review SET issued=1 WHERE id=? AND issued=0', [r.id]); if (!u.affectedRows) continue; if (r.month < monthOf(today())) continue; /* review: a month gone by is not issued backwards */ await extendClientDoc(r.ref, today() > firstOf(r.month) ? today() : firstOf(r.month), monthEnd(firstOf(r.month)), 'c2m'); writeVer++; } // D-236: No change keeps the number
   }
   /** Review of D-200: a review row still holds unless what it named was sent back, taken back, withdrawn or replaced. */
   async function reviewOpen(r, kind) {
@@ -3781,10 +3865,10 @@ module.exports = function mountC2mRoutes(app, deps) {
         const issueNow = M === monthOf(T);
         await q("INSERT INTO c2m_review (kind, ref, month, outcome, by_user, at, issued) VALUES ('client', ?, ?, 'nochange', ?, ?, ?)", [ref, M, req.c2m.user, now(), issueNow ? 1 : 0]);
         await audit(req.c2m.user, 'review', ref, 'no_change', null, { month: M }, 'Monthly review: no change');
-        if (issueNow) out.ref = await autoClientDoc(ref, T, monthEnd(T), req.c2m.user);
-        out.issueOn = issueNow ? T : firstOf(M);
+        if (issueNow) out.ref = await extendClientDoc(ref, T, monthEnd(T), req.c2m.user); // D-236: No change keeps the number
+        out.issueOn = issueNow ? T : firstOf(M); out.hasList = await clientHasList(ref); // D-236: a client with no list gets none
       }
-      await notice('coo', `${personNm(req)} reviewed ${kind === 'list' ? LISTW[ref] : ref} for ${M}: no change. ${kind === 'list' ? 'The list is renewed' : 'Its monthly list is issued'} ${out.renewedFrom && out.renewedFrom > T ? 'on ' + dWords(out.renewedFrom) : out.issueOn && out.issueOn > T ? 'on ' + dWords(out.issueOn) : 'today'}.`, req.c2m.user);
+      await notice('coo', `${personNm(req)} reviewed ${kind === 'list' ? LISTW[ref] : ref} for ${M}: no change. ${kind !== 'list' && !out.hasList ? 'It has no price list, so none is issued.' : `${kind === 'list' ? 'The list is renewed; its PDFs keep their numbers' : 'Its price list keeps its number and runs to the month end'} ${out.renewedFrom && out.renewedFrom > T ? 'on ' + dWords(out.renewedFrom) : out.issueOn && out.issueOn > T ? 'on ' + dWords(out.issueOn) : 'today'}.`}`, req.c2m.user);
     }); } catch (e) { throw need019(e); }
     res.json({ ok: true, ...out });
   };
@@ -3858,12 +3942,19 @@ module.exports = function mountC2mRoutes(app, deps) {
   }));
   /** The latest issued document of every list (and of every white label client): the Price lists tab downloads these, so a download makes no new number (Tahir, 11 Nov 2026). */
   /* D-198 (K1, Tahir 1 Dec 2026): the latest issued document of each list and white label client, and whether it still matches today.
-     behind: today's rows (prices, names, FED) differ from what the document printed, so a KAM who downloads it gets old prices;
+     behind (D-236: prices only, see docSig): today's rows differ from what the document printed, so a KAM who downloads it gets old prices;
      ended: its Till date has passed. An older document with no snapshot rebuilds from today's prices, so it is never behind. */
-  const DOC_SIG = ['product', 'pack', 'cur', 'ppack', 'fed', 'disc', 'netfed', 'frp', 'mrp', 'rrp']; // D-220: a farmer price change makes lists 1 and 2 older too
-  /* D-231 (review): once the rows carry their nutrient group, the printed order counts too, so a PDF issued before the groups (or before a
-     group or place changed) is "older than today" and Approvals asks for a new one; a document with no group on its rows compares as before */
-  const docSig = (aud, data) => { try { const R = PL.rows(aud, data, {}); const ord = R.some(r => r._g != null) ? '\norder ' + R.map(r => `${r._g || ''}:${r.product}|${r.pack}`).join(';') : ''; return R.map(r => DOC_SIG.map(k => r[k] == null ? '' : String(r[k])).join('|')).sort().join('\n') + ord; } catch (_) { return null; } };
+  /* D-236 (Tahir, 7 Dec 2026): "only price change in the list should trigger a new number or when reissued; cost changes or other changes
+     shouldn't change the number or the status of the price list". An issued list is older than today only when a price it prints differs:
+     the price (and the price per pack), and on the trade lists the recommended retail price. A name, the row order, FED, a discount note or
+     the MRP never make a list older; they go into the next issue. The MRP printing list prints only MRPs, so for it the MRP is the price.
+     C2M never issues a list by itself for such a change. Rows compared by their prices alone, so a renamed or moved row is no change. */
+  const DOC_PRICE = ['cur', 'ppack']; // D-236 (Tahir, 7 Dec 2026): no list prints the Recommended retail price now
+  const rowKey = x => x && x.packId != null ? 'p' + Number(x.packId) : ''; // a row's pack, when linked: 2 rows that swap prices are a change; a renamed or moved row is not
+  const docSig = (aud, data) => { try { const src = (aud === 'wl' ? data.wl : data.list) || [];
+      const P = aud === 'mrp' ? src.map(f => { const m = lib.printMrp(f); return m ? rowKey(f) + '=' + String(m.mrp) : null; }).filter(x => x != null)
+        : PL.rows(aud, data, {}).map((r, i) => rowKey(src[i]) + '=' + DOC_PRICE.map(k => r[k] == null ? '' : String(r[k])).join('|'));
+      return P.sort().join('\n'); } catch (_) { return null; } };
   /* Review of D-198 (finding 1): kept until the next save or the next day; only the head of each document is read to find the latest ones,
      then only their snapshots; the list rows, FED and the master are read once for all of them. */
   let DS = { key: null, p: null };
@@ -3893,6 +3984,18 @@ module.exports = function mountC2mRoutes(app, deps) {
     await q("UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k='pub_trade_code'", [code, req.c2m.user, now()]);
     await audit(req.c2m.user, 'setting', 'pub_trade_code', 'new code', old ? old.slice(0, 4) + '…' : null, code.slice(0, 4) + '…', 'New dealer and distributor price link; the old link stopped');
     res.json({ ok: true, code });
+  }));
+  /** D-236 (Tahir, 7 Dec 2026): every version of a list issued in the last 12 months, newest first. A version is in force from its
+   *  effective date until the day before the next version's effective date (or its own Till). */
+  app.get('/api/c2m/pricedocs/history', can('pricedoc.all'), wrap(async (req, res) => {
+    const aud = String(req.query.aud || ''), client = req.query.client ? String(req.query.client) : null; if (!PL.AUDIENCES[aud]) throw bad('Unknown price list.');
+    const from = new Date(Date.parse(today() + 'T00:00:00Z') - 365 * 864e5).toISOString().slice(0, 10);
+    const [rows] = await q('SELECT id, ref, effective, valid_till, created_by, created_at, fields_json FROM c2m_price_doc WHERE audience=? AND (created_at>=? OR valid_till IS NULL OR valid_till>=?) ORDER BY id DESC', [aud, from, from]); // review of D-236: a PDF kept in force by No change for over a year still shows
+    const docs = []; for (const d of rows) { let m = {}; try { m = JSON.parse(d.fields_json) || {}; } catch (_) {} if (aud === 'wl' && (m.client || null) !== client) continue;
+      docs.push({ id: Number(d.id), ref: d.ref, effective: d.effective ? String(d.effective).slice(0, 10) : null, till: d.valid_till ? String(d.valid_till).slice(0, 10) : null, by: d.created_by, at: String(d.created_at).slice(0, 16), reasons: m.reasons && typeof m.reasons === 'object' ? Object.keys(m.reasons).length : 0, note: m.note || '' }); }
+    const T = today(); const dayBefore = d => new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+    docs.forEach((x, i) => { const nx = i ? docs[i - 1] : null; const cap = d => x.till && d > x.till ? x.till : d; /* never past its own Till (review of D-236) */ x.to = nx && nx.effective ? cap(nx.effective <= x.effective ? (nx.at.slice(0, 10) > x.effective ? dayBefore(nx.at.slice(0, 10)) : x.effective) /* a correction from the same date: given out until the day before it was issued */ : dayBefore(nx.effective)) : x.till; x.replaced = !!nx && (!x.till || x.to < x.till); x.state = nx && nx.effective && nx.effective <= x.effective ? 'replaced' /* a later version from the same day or before */ : x.effective > T ? 'later' : (x.to && x.to < T) ? (x.replaced ? 'replaced' : 'ended') : 'now'; });
+    res.json({ docs, from });
   }));
   app.get('/api/c2m/pricedocs/latest', can('pricedoc.all'), wrap(async (req, res) => {
     const [rows] = await q('SELECT id, ref, audience, effective, valid_till, created_by, created_at, fields_json FROM c2m_price_doc ORDER BY id DESC');

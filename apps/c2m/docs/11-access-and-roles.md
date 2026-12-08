@@ -359,3 +359,6 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 
 ## 11.42 7 Dec 2026: Preview as (D-233)
 - Only a System Administrator previews, any person or any role, read only. No C2M action gives it, and no C2M role can be given it. A preview never saves and never signs in as the person: every request stays the administrator's own sign-in, answered with the person's rights. Each preview is 1 line in the platform access log, in the person's history.
+
+## 11.43 7 Dec 2026: the Printed MRP table (D-237)
+- No new action. list.revise (the CFO; the COO holds every action) reads the table and sets a printed MRP, with no approval. A price list viewer and the other roles cannot (403).

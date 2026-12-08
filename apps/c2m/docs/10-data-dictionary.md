@@ -467,3 +467,11 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Place in the group | 1 first; blank last; solids and liquids each in this order | c2m_client_product.list_ord |
 | Not grouped yet | A product with no group: printed last, listed on Approvals | page, PDF |
 | Heading row | The group's name on its own row before its first product | page, PDF, public pages |
+
+## 10.35 7 Dec 2026 (D-237)
+| Term | Meaning | Where |
+|---|---|---|
+| Worked MRP | Farmer, Sindh credit price with FED, up to the next Rs 50 | Printed MRP table |
+| Printed MRP | The MRP printed on the pack; set by the CFO or the COO | c2m_list_price.data_json pmrp (farmer row) |
+| Set by, on | Who set the printed MRP last, and when (Pakistan time) | data_json pmrpBy, pmrpAt (farmer row); not sent to KAMs |
+| Highest list price | The highest list price of the pack, today's or waiting: the printed MRP may not be below it | Printed MRP table |

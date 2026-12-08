@@ -72,7 +72,7 @@ setTimeout(() => {
   // (8) review of D-231: the page orders the not grouped as the server (A to Z); Save group keeps the Edit box and what was typed; the wording
   ok(/lgOn\(\) && \(pa\.listGroup \|\| pb\.listGroup\)/.test(JS), '(8) the not grouped are A to Z on the page too, as on the server');
   ok(/pn\.b = val\('pnb-' \+ id\) \?\? pn\.b/.test(JS) && !/if \(j\) pn\.edit = null; render\(\); return; \}/.test(JS), '(8) Save group keeps the Edit box and the names typed in it');
-  ok(/older than today's \$\{lgOn\(\) \? 'prices or product order' : 'prices'\}/.test(JS) && /A PDF issued before keeps its order: Approvals asks for a new one/.test(JS), '(8) a PDF in the old order is named on Approvals; the save message says so');
-  ok(/'\\norder ' \+ R\.map\(r => `\$\{r\._g \|\| ''\}:\$\{r\.product\}\|\$\{r\.pack\}`\)/.test(RT), '(8) the PDF check counts the printed order once rows carry groups');
+  ok(/A PDF issued before keeps its order until the next issue \(D-236: the order never makes a list older\)/.test(JS) && !/prices or product order/.test(JS), '(8) D-236: the order never makes a list older; the save message says so');
+  ok(!/'\\norder '/.test(RT) && /const DOC_PRICE = \['cur', 'ppack'\];/.test(RT), '(8) D-236: the PDF check compares prices only, never the printed order');
   console.log(`page-231: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 }, 400);

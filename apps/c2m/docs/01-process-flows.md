@@ -955,8 +955,8 @@ flowchart TD
 
 ## 1.54 The monthly price cycle (owner: Tahir rules; Yawar reviews; Tahir approves; D-200, 1 Dec 2026)
 1. From the 15th, Approvals gives the CFO "Monthly price review for <next month>", due by the 25th; a VAN list with no list for this month is asked for at once.
-2. For each VAN list: No change (renewed by itself from the 1st to the month end; C2M issues its PDF that day), or new prices as 1 package from the 1st. The COO approves it (it waits for the 1st) or sends it back with a note.
-3. For each white label client: No change (its list is issued on the 1st), or its new prices as 1 package. The COO approves the whole package (in force that day; C2M issues the client's list) or sends it back with a note.
+2. For each VAN list: No change (renewed by itself from the 1st to the month end; its PDFs keep their numbers with the new dates, D-236), or new prices as 1 package from the 1st. The COO approves it (it waits for the 1st) or sends it back with a note.
+3. For each white label client: No change (a client with a price list keeps its number, running to the month end; a client with none gets none, D-236), or its new prices as 1 package. The COO approves the whole package (in force that day; C2M issues a new list if the client has one) or sends it back with a note.
 4. Mid-month: a VAN list package marked Mid-month, or a client package, takes effect the day the COO approves it.
 
 ## 1.55 The master price table (owner: Tahir rules; Yawar types and sends; Tahir approves; D-202, 1 Dec 2026)
@@ -974,4 +974,16 @@ flowchart LR
   E --> C
   C --> F[Solids first, then liquids; each by place; packs small to large]
   F --> G[Lists, PDFs, public pages, master table: a heading row before each group]
+```
+
+## 1.57 Printed MRP (owner: the CFO or the COO; D-237, 7 Dec 2026)
+```mermaid
+flowchart LR
+  A[Farmer, Sindh credit price with FED] --> B[Worked MRP: up to the next Rs 50]
+  B --> C[Printed MRP table: worked beside printed]
+  C --> D{CFO or COO types a new MRP}
+  D -->|below a list price of the pack| E[Refused: the lowest allowed is named]
+  D -->|at or above| F[Saved at once, no approval: who and when, change record]
+  F --> G[MRP printing list: issue a new PDF for packing and the printer]
+  A -.->|price moves| H[Printed MRP stays; the table shows the new worked figure]
 ```

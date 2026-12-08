@@ -1432,3 +1432,12 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - The COO's Approvals lists Issue a new PDF; the Products bar says whose step a stuck recipe is; a material out of use is not counted for its certificate; a KAM opens on the first list with an issued PDF, lists before clients; the 11 Nov ruling in code: Muhammad Ismail 5 lists, 3 names dropped.
 - Data on live (not code): Irfan's 4th list, Umer's 2 lists, the client Kisan Fertiliser and the printed names of Kisan, Maxim Agri and UDPL, Muhammad Mamoon's name.
 - c2m.js: PL_RULED, jobs (PDF block, certificate job), certN, prodFixBar, vLists, the Guide job, change list 2026-12-07e. Tests: page-235 (new), page-198, page-10d, page-208e, page-234.
+
+## 2026-12-07f: A price list stays in force until a new one is issued (D-236)
+- Only a price change marks an issued list; C2M never issues a list by itself for other changes; History per list for 12 months; white label lists only for clients that use one.
+- No change keeps the number (the PDF's Till date moves; a PDF with an old price is replaced); a printed MRP change no longer issues the Distributor and Dealer Sindh lists again; those 2 lists no longer print the Recommended retail price (older PDFs keep it).
+- c2m-routes.js: docSig on prices only, clientHasList, autoClientDoc, the No change notice, GET /pricedocs/history. c2m.js: Price lists (never issued, the price-change words, History), Approvals job, client page line, D-231 save line, Guide, change list 2026-12-07f. c2m.css: the History list. c2m-pricelist.js: no rrp on dist and dealer, RETIRED and docFields, notes by picked fields. Tests: routes-236, page-236, routes-200, routes-202, routes-207, routes-220, routes-231, page-10d, page-198, page-200, page-211, page-231.
+
+## 2026-12-07g: Printed MRP, its own table (D-237)
+- List prices, Printed MRP: the worked MRP beside the printed one; the CFO or the COO sets it with no approval, never below a list price; it never follows a price by itself. The master price table shows it read only.
+- c2m-routes.js: mrpLists, mrpFloor, mrpTable, GET and POST /api/c2m/mrp, reviseList refuses pmrp, mrpBlock message. c2m.js: vMrp, MRPT, Printed MRP button, VTABS, read-only grid column, Approvals and Guide words, Guide job "Set a printed MRP", change list 2026-12-07g. Tests: routes-237, page-237.

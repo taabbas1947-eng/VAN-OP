@@ -80,7 +80,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const behind = async () => { const r1 = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const d = ((r1.j || {}).docs || []).find(x => x.id === doc); return d ? d.behind : 'missing'; };
   ok(await behind() === false, '(6) just issued: current');
   R = await call('tahir', 'POST', `/api/c2m/names/product/${P['Vital Urea']}/group`, { group: 'N', ord: 3, was: { group: 'N', ord: 1 } }); ok(R.s === 200 && R.j.changed === 1 && await behind() === false, '(6) a new place that moves no row leaves the PDF current');
-  R = await call('tahir', 'POST', `/api/c2m/names/product/${P['Aaa New']}/group`, { group: 'N', ord: 1, was: { group: 'SOIL', ord: null } }); ok(R.s === 200 && await behind() === true, '(6) a product moved to another group makes the issued PDF older than today');
+  R = await call('tahir', 'POST', `/api/c2m/names/product/${P['Aaa New']}/group`, { group: 'N', ord: 1, was: { group: 'SOIL', ord: null } }); ok(R.s === 200 && await behind() === false, '(6) D-236 (Tahir, 7 Dec 2026): a product moved to another group does not make the issued PDF older; the order goes into the next issue');
   srv.close(); await pool.end();
   console.log(`routes-231: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

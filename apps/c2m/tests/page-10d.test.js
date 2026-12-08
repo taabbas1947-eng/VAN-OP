@@ -15,35 +15,35 @@ setTimeout(() => {
     E('ST = window.__ST; scr = "pricelists"; plTab = "lists"; PLX = [{ id: 1, ref: "VAN/PL/2026/001", audience: "dist", client: null, effective: "2026-10-11", till: "2026-10-20" }]');
     const V = () => { const d = doc.createElement('div'); d.innerHTML = E('vPriceLists()'); return d; };
     let d = V(); const t = d.textContent.replace(/\s+/g, ' ');
-    ok(/16 lists\. Only 1 has ever been issued, and it ended on 20 Oct 2026\./.test(t), 'answer line: ' + (t.match(/Price lists(.{0,100})/) || [])[1]);
+    ok(/7 lists\. Only 1 has ever been issued, and it ended on 20 Oct 2026\./.test(t) /* D-236: a white label client with no list is not counted */, 'answer line: ' + (t.match(/Price lists(.{0,100})/) || [])[1]);
     ok(d.querySelector('.phr [data-plmake]') && /Make a list/.test(d.querySelector('.phr').textContent), 'Make a list beside Help');
     const tabs = [...d.querySelectorAll('[data-pltab]')]; ok(tabs.length === 2 && tabs[0].getAttribute('aria-selected') === 'true' && /Who can see them\s*4 people/.test(tabs[1].textContent), 'tabs: ' + tabs.map(x => x.textContent).join('|'));
     const cards = [...d.querySelectorAll('table.plt tbody tr')]; ok(cards.length === 1 && cards[0].classList.contains('s-end'), 'D-209: the ended list is a row under Needs you');
     ok(/Ended 20 Oct 2026, not replaced/.test(cards[0].textContent) && cards[0].querySelector('[data-plget="1"]') && cards[0].querySelector('[data-plnew="dist"]') && /Issue a new PDF/.test(cards[0].textContent) && /VAN\/PL\/2026\/001/.test(cards[0].textContent), 'issued row: ' + cards[0].textContent.replace(/\s+/g, ' '));
     ok(cards[0].querySelector('.plact .btn:not(.ghost)[data-plnew]') && cards[0].querySelector('.plact .btn').hasAttribute('data-plnew'), 'D-209: Issue a new PDF is the main button, first, on a list that needs you');
     ok(/Not given out/.test(cards[0].textContent) && /^2$/.test(cards[0].querySelector('td[data-l="Sees it"]').textContent), 'D-209: an ended list prints no price state; Sees it counts ali and saad');
-    const ni = [...d.querySelectorAll('table.plni tr')]; ok(ni.length === 15 && ni.every(r => r.querySelector('[data-plnew]') && /Make the first one/.test(r.textContent)), 'never issued 15 rows');
-    ok(ni.filter(r => r.querySelector('[data-plclient]')).length === 9 && ni.filter(r => /VAN brand/.test(r.textContent)).length === 6, 'never issued kinds');
-    ok(/Never issued\s*15/.test(t) && /Needs you\s*1/.test(t) && [...d.querySelectorAll('h2.plh')].length === 1, 'section counts: no Current heading with nothing under it');
-    ok(d.querySelector('details.plnev') && !d.querySelector('details.plnev').open && /6 VAN brand, 9 white label\. Only the CFO or the COO issues a list/.test(d.querySelector('details.plnev summary').textContent), 'D-209: never issued folds into 1 line');
-    ok([...d.querySelectorAll('.pltiles .tile .v')].map(v => v.textContent).join(',') === '1,0,15', 'D-209: tiles Needs you, Current, Never issued');
+    const ni = [...d.querySelectorAll('table.plni tr')]; ok(ni.length === 6 && ni.every(r => r.querySelector('[data-plnew]') && /Make the first one/.test(r.textContent)), 'never issued: the 6 VAN brand lists (D-236)');
+    ok(ni.filter(r => r.querySelector('[data-plclient]')).length === 0 && ni.filter(r => /VAN brand/.test(r.textContent)).length === 6, 'never issued kinds: no white label client with no list (D-236)');
+    ok(/Never issued\s*6/.test(t) && /Needs you\s*1/.test(t) && [...d.querySelectorAll('h2.plh')].length === 1, 'section counts: no Current heading with nothing under it');
+    ok(d.querySelector('details.plnev') && !d.querySelector('details.plnev').open && /Never issued 6: .*MRP printing list.*\. Only the CFO or the COO issues a list/.test(d.querySelector('details.plnev summary').textContent), 'D-209: never issued folds into 1 line');
+    ok([...d.querySelectorAll('.pltiles .tile .v')].map(v => v.textContent).join(',') === '1,0,6', 'D-209: tiles Needs you, Current, Never issued');
     ok(d.querySelector('.plpub a[href$="/c2m/prices/farmers"]') && /Public price pages/.test(d.querySelector('.plpub').textContent) && /No credit price/.test(d.querySelector('.plpub').textContent), 'D-215: public pages, the farmer link'); 
     E('ST.pubTrade = "0123456789abcdef0123456789abcdef"'); { const d2 = V(); ok(d2.querySelector('.plpub a[href$="/c2m/prices/trade/0123456789abcdef0123456789abcdef"]') && d2.querySelector('[data-plnewcode][data-confirm]') && d2.querySelectorAll('.plpub [data-plcopy]').length === 2, 'D-215: the secret trade link with Copy and Make a new link'); E('delete ST.pubTrade'); }
     ok(d.querySelector('table.plt [data-plview="1"]'), 'D-215: View on an issued list');
     ok(!/Download latest PDF|Make a new one|Who can see the lists/.test(d.innerHTML), 'old wording gone');
     // more issued: in force and later
     E('PLX = [{ id: 1, ref: "VAN/PL/2026/001", audience: "dist", client: null, effective: "2026-10-11", till: "2026-10-20" }, { id: 2, ref: "VAN/PL/2026/002", audience: "dealer", client: null, effective: "2026-11-01", till: "2026-12-31" }, { id: 3, ref: "VAN/PL/2026/003", audience: "wl", client: "BKK", effective: "2026-11-24", till: null }]');
-    d = V(); ok(/16 lists\. 1 needs you \(1 ended and not replaced\), 2 current, 13 never issued\./.test(d.textContent), 'answer with 3: ' + (d.textContent.match(/16 lists[^?]*/) || [])[0]);
+    d = V(); ok(/8 lists\. 1 needs you \(1 ended and not replaced\), 2 current, 5 never issued\./.test(d.textContent), 'answer with 3: ' + (d.textContent.match(/8 lists[^?]*/) || [])[0]);
     const c2 = [...d.querySelectorAll('table.plt tbody tr')].map(c => c.className + ':' + c.querySelector('.pill').textContent); ok(c2.join('|') === 's-end:Ended 20 Oct 2026, not replaced|s-on:In force|s-later:Starts 24 Nov 2026', 'states: ' + c2.join('|'));
     E('PLX[1].behind = true'); d = V(); const old = d.querySelector('tr.s-old');
-    ok(old && /In force/.test(old.textContent) && /Older than today's prices/.test(old.textContent) && /1 Nov 2026 to 31 Dec 2026/.test(old.textContent) && old.querySelector('.plact .btn').hasAttribute('data-plnew'), 'D-209: in force with old prices says both, Issue a new PDF first: ' + (old && old.textContent));
-    ok(/16 lists\. 2 need you \(1 older than today's prices, 1 ended and not replaced\), 1 current, 13 never issued\./.test(d.textContent), 'D-209: answer line leads with what needs you');
+    ok(old && /In force/.test(old.textContent) && /A price changed: issue a new PDF/.test(old.textContent) && /1 Nov 2026 to 31 Dec 2026/.test(old.textContent) && old.querySelector('.plact .btn').hasAttribute('data-plnew'), 'D-209: in force with old prices says both, Issue a new PDF first: ' + (old && old.textContent));
+    ok(/8 lists\. 2 need you \(1 with a price changed since issue, 1 ended and not replaced\), 1 current, 5 never issued\./.test(d.textContent), 'D-209: answer line leads with what needs you');
     const bk = [...d.querySelectorAll('table.plt tbody tr')].find(r => /BKK/.test(r.textContent)); ok(bk && /Same as today/.test(bk.textContent) && bk.querySelector('.plact .btn').hasAttribute('data-plview') && bk.querySelectorAll('.plact .btn')[1].hasAttribute('data-plget') && bk.querySelector('td[data-l="Sees it"]').textContent === '1', 'D-209: a current list downloads first; BKK seen by 1');
     E('PLX.push({ id: 4, ref: "VAN/PL/2026/004", audience: "mrp", client: null, effective: "2026-11-01", till: null })'); d = V(); const mr = [...d.querySelectorAll('table.plt tbody tr')].find(r => /VAN\/PL\/2026\/004/.test(r.textContent));
     ok(mr && /Same as today/.test(mr.textContent) && !/Not checked/.test(mr.textContent) && /CFO, COO/.test(mr.textContent), 'D-210: the MRP list is checked like the others, seen by the CFO and COO');
-    E('PLX[PLX.length - 1].behind = true'); d = V(); const mr2 = [...d.querySelectorAll('table.plt tbody tr.s-old')].find(r => /VAN\/PL\/2026\/004/.test(r.textContent)); ok(mr2 && /Older than today's prices/.test(mr2.textContent), 'D-210: an MRP list behind today is under Needs you');
+    E('PLX[PLX.length - 1].behind = true'); d = V(); const mr2 = [...d.querySelectorAll('table.plt tbody tr.s-old')].find(r => /VAN\/PL\/2026\/004/.test(r.textContent)); ok(mr2 && /A price changed: issue a new PDF/.test(mr2.textContent), 'D-210 (D-236): an MRP list with a changed MRP is under Needs you');
     E('PLX.pop(); delete PLX[1].behind');
-    E('PLX = []'); d = V(); ok(/16 lists\. None has been issued yet\./.test(d.textContent), 'none issued');
+    E('PLX = []'); d = V(); ok(/7 lists\. None has been issued yet\./.test(d.textContent), 'none issued');
     E("PLX = 'loading'"); d = V(); ok(/Looking for the issued lists/.test(d.textContent) && !d.querySelector('.plni'), 'loading');
     E('PLX = [{ id: 1, ref: "VAN/PL/2026/001", audience: "dist", client: null, effective: "2026-10-11", till: "2026-10-20" }]');
     // Who can see them

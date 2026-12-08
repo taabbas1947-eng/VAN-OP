@@ -850,7 +850,7 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 
 - 3 Dec 2026 (D-230): nsuO2s ends with o2sUnplaced(): ST.unmatched with its Rs total, and ST.fieldMap in a fold. Audit route: AUDIT_KIND costs + cost_pending, prices + list_bundle; AUD_THING cost_pending, list_bundle; AUD_DID approve_urgent, hold, drop, urgent, printed_mrp, one_price; itemOf names cost_pending (label), list_bundle (the lists of its revisions), list_price (list + listName or p; a row gone: "A list row no longer there"); audWhy drops a leading ": ", turns a leading dist, dealer or farmer into the list's name and capitalises; BYN(u) labels c2m, c2m-auto, import and each migration; a setting request summary is "label from X to Y". Client: the Who filter shows x.n. nsuLines0: dist and dealer lines show Price list and no product count. Products and variants: lists joined with " and ". boActuals: mon(month). topRates and the rate check leave out the Standard grade.
 
-## 3.91 VAN brand lists by nutrient group (D-231, 7 Dec 2026)
+## 3.91 VAN brand lists by nutrient group (D-231, 7 Dec 2026; the order no longer makes a list older since D-236, 3.96)
 - Order (lib.masterCmp, groupLists; the page's vanCmp is the same rule): group in the order of lib.LIST_GROUPS (Nitrogen, Phosphate, Potash, NPK, Secondary nutrients, Micronutrients, Soil amendment), not grouped last; in a group solids (sold per kg) before liquids (sold per L); then list_ord (none last); then A to Z; then pack size. With no group on any product (before 021) the order is D-87's: A to Z, packs small to large.
 - A row not on a master pack carries g '' and prints last with the not grouped.
 - Heading rows: c2m.js lgHead (the price list preview), ncpVan (the master price table), c2m-pricelist.js pdf (a band; a heading and its first row move to the next page together; a group that runs onto a new page repeats its heading there, "(continued)"), c2m-prices.html (the public pages). The page's table code offers no column sort on a table with full-width rows, so these tables keep the group order.
@@ -882,3 +882,19 @@ Tahir ruled (panel, 20 Nov 2026): the 19 targeted Minors now; the 6 rebuilds (C-
 - certN and the QC Head's certificate job leave out materials out of use (isOutOf grade), as noCert and To do.
 - prodFixBar: reds whose stuck recipe is not mine (pStuck(p).mine false) are named by who; the rest counted as a fix.
 - vLists (Price list viewer): the tabs sorted lists first (Distributor, Dealer, Farmer Punjab, Farmer Sindh, Farmer Sindh credit, Website), then clients; sel = the picked tab, else the first with an issued PDF not ended (VPLX), else the first.
+
+## 3.96 Only a price makes an issued list older (D-236, 7 Dec 2026)
+- docSig(aud, data): the sorted pairs of each row's pack (when linked) and its prices (cur, ppack; the MRP printing list: mrp; rrp left out since the RRP is no longer printed), without names, so a renamed or moved row is no change and 2 packs that swap prices are. behind = the issued snapshot's docSig differs from today's.
+- autoClientDoc: only when clientHasList(client) (a white label document with that client exists).
+- No change keeps the number: applyRevision with no items calls extendListDocs (each audience of the list: extendDoc, else its first PDF); the client review and applyDueReviews call extendClientDoc. extendDoc(aud, client, till): latestDoc; if docBehind (prices differ from today) returns null so a new PDF is issued; else sets valid_till and snapshot.till, audit price_doc extend. Runs after the commit (txNotes), as autoListDocs.
+- A farmer revision that changes a printed MRP no longer issues the dist and dealer lists again.
+- RRP: FIELDS dist and dealer have no rrp; RETIRED keeps it for docFields(aud), used by pdf() so an older PDF that picked rrp reprints with it; notes(aud, data, picked) adds the RRP line only when picked has rrp.
+- Price lists (page): white label clients with no document left out; History (PLH, plHist) reads /pricedocs/history.
+
+## 3.97 The Printed MRP table (D-237, 7 Dec 2026)
+- mrpLists(fed): today's farmer, dist and dealer rows with every waiting revision (proposed, or approved and not applied) laid over, derived as deriveList does.
+- mrpFloor(G, packId): the pack's farmer prices (Punjab, Sindh, Sindh credit), list 2 with FED (from nsv), list 1 with FED, highest first, as mrpIssues judges them.
+- mrpTable(): per farmer row with a packId: snc, worked (lib.workedMrp), workedNext (worked after the waiting prices, when it differs), mrp (lib.printMrp), floor and its word, pmrpBy, pmrpAt.
+- POST /api/c2m/mrp/:packId: whole rupees above 0; the pack must have a farmer row; refused when a waiting farmer revision changes its pmrp; refused below the floor (names the prices and the lowest allowed, rounded up); refused when unchanged; else every farmer row of the pack gets pmrp, pmrpBy, pmrpAt, audit list_price printed_mrp, writeVer++.
+- reviseList: a farmer revision with a pmrp value is refused (the grid column is read only). mrpBlock's message points to Printed MRP.
+- Review (7 Dec 2026): mrpLists returns G (all waiting revisions laid over) with G.all = [today, each waiting revision alone, all together]; mrpFloor takes the highest of each price across G.all. mrpBlock reads the list rows FOR UPDATE. extendDoc(aud, client, till, by, from, cx): returns null (a new PDF is issued) when the PDF picked a RETIRED field, when it ended before the day before from, when docBehind, or when it is no longer the latest inside the transaction; cx caches the data docBehind reads. autoListDocs extends each audience first. History also lists a PDF still in force (valid_till null or within 12 months). PL.title('wl') adds "in force to <Till>" when Till is in a later month.

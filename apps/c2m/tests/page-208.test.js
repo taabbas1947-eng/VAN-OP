@@ -25,9 +25,9 @@ setTimeout(async () => {
     // 1. Each row marked where it is
     let h = frag(E("ncpVan('')"));
     ok(h.querySelector('table[data-fixt="vgrid"]'), 'the grid is a fix table');
-    const r2 = row(h, 5002); ok(r2 && r2.classList.contains('fix-red') && /No printed MRP: type it in the last column/.test(r2.textContent), 'a pack on list 1 with no printed MRP is red, saying why: ' + (r2 && r2.textContent.slice(0, 120)));
-    const m2 = h.querySelector('[data-ncp-mx="5002|farmer|pmrp"]'); ok(m2 && m2.classList.contains('need') && m2.getAttribute('placeholder') === 'needed', 'its Printed MRP cell is outlined, "needed"');
-    const r3 = row(h, 5003); ok(r3 && r3.classList.contains('fix-red') && /A price above the printed MRP: lower it or raise the MRP/.test(r3.textContent), 'a price above the MRP: red, saying why');
+    const r2 = row(h, 5002); ok(r2 && r2.classList.contains('fix-red') && /No printed MRP: type its farmer prices; the MRP is worked out from them/.test(r2.textContent), 'a pack on list 1 with no printed MRP is red, saying why: ' + (r2 && r2.textContent.slice(0, 120)));
+    const m2 = h.querySelector('[data-ncp-mx="5002|farmer|snc"]'); ok(m2 && m2.classList.contains('need') && m2.getAttribute('placeholder') === 'needed' && !!h.querySelector('[data-ncp-mx="5002|farmer|pmrp"]'), 'D-237: its Sindh credit cell is outlined, "needed" (the MRP is worked out from it); a pack not yet on the farmer lists keeps its MRP box for its first MRP');
+    const r3 = row(h, 5003); ok(r3 && r3.classList.contains('fix-red') && /A price above the printed MRP: lower it, or raise the MRP on Printed MRP first/.test(r3.textContent), 'a price above the MRP: red, saying why');
     ok(h.querySelector('[data-ncp-mx="5003|farmer|snc"]').classList.contains('need') && !h.querySelector('[data-ncp-mx="5003|farmer|pb"]').classList.contains('need'), 'only the price above the MRP is outlined');
     const r4 = row(h, 5004); ok(r4 && r4.classList.contains('fix-amber') && /Check: list 4 not above list 3/.test(r4.textContent), 'a check is amber: ' + (r4 && r4.textContent.slice(0, 120)));
     ok(row(h, 5001) && !row(h, 5001).className, 'a pack with nothing wrong stays plain');
@@ -46,7 +46,7 @@ setTimeout(async () => {
     E("jobs().find(j => /no printed MRP/.test(j.t)).go(); 0"); ok(E('FIXONLY.vgrid') === true && E('fixGoto.rowId') === '5002' && E('ncp.tab') === 'van', 'it opens the grid at that pack, only the rows to fix');
     const host = w.document.createElement('main'); w.document.body.appendChild(host); host.innerHTML = E("ncpVan('')"); E('fixApply(); 0');
     ok(host.querySelector('tr[data-fixrow="5001"]').classList.contains('fixhide') && !row(host, 5002).classList.contains('fixhide') && !row(host, 5004).classList.contains('fixhide'), 'only the red and amber rows show');
-    ok(row(host, 5002).classList.contains('fixflash') && w.document.activeElement === host.querySelector('[data-ncp-mx="5002|farmer|pmrp"]'), 'the pack flashes and its MRP cell is ready to type in');
+    ok(row(host, 5002).classList.contains('fixflash') && w.document.activeElement === host.querySelector('[data-ncp-mx="5002|farmer|snc"]'), 'the pack flashes and its Sindh credit cell is ready to type in (D-237)');
     ok(E('fixGoto') === null, 'the jump runs once');
     E('FIXONLY.vgrid = false; fixApply(); 0'); ok(!host.querySelector('tr.fixhide'), 'Show every row brings them all back');
     host.remove();

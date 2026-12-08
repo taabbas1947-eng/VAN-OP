@@ -1315,3 +1315,16 @@ Tahir asked to look at the new website's design and colours: van.com.pk/new/, pr
 - Review fixes (page-235, 23 in all): the KAM's tab kept through a refresh; a product with a price to fix stays a fix; another version at your own step; a material out of use not counted for its class; the CFO's Materials bar; Ismail's ruling date; See what they see resets the tab; the COO's PDF lines after his approvals.
 - Known: the CFO and the COO pressing Issue within the same 2 minutes would make 2 VAN/PL numbers for 1 list.
 - Open: V-Germinator Pro, VAN brand recipe: Tahir asks Abdul Majid and Himayat Hussain.
+
+## 7 Dec 2026: D-236, only a price makes a list older
+- routes-236 (24, with 2 packs that swap prices): a client with no list gets none; the approval issues a client's list; a renamed product and a new printed name: same list, not older, no document by C2M after saves and loads; a price not on the list: older, nothing issued, the KAM told; the Distributor list: MRP, name, description and FED no change, a price older; History (12 months, now and replaced, who, 403, 400).
+- page-236: no "Older than today's prices"; no white label client without a list; the price-change words; History list; the Approvals job; no self-issue code; Guide; change list.
+- routes-236 (7), 6 more checks: No change on the Distributor list keeps the same document with the month end as Till, in its record and snapshot, with an extend line in the change record; No change for a client whose PDF has an old price issues a new one.
+- routes-200, routes-202, routes-207, routes-220, page-200, page-211, page-231 now check the new rules: No change keeps the client's number; no RRP on new trade lists (an older PDF keeps it); a printed MRP change no longer issues lists 1 and 2; a farmer price change does not touch them.
+- (Withdrawn 7 Dec 2026: the earlier assumption that the RRP is a price of the trade lists; Tahir took the RRP off.)
+
+## 7 Dec 2026: D-237, the Printed MRP table
+- routes-237 (28): 1 row per pack on the farmer lists; worked and printed; the highest list price; 403 for production and a viewer; below a list price refused with the lowest allowed; whole rupees; no change; no farmer row; lower than worked accepted, no revision, who and when, change record; the COO sets a higher one; a price that moves leaves the MRP fixed and the worked figure shows it; a waiting price counts and its worked figure shows; the grid's pmrp refused; the MRP printing list asks for a new PDF, no other list. Fails on the code before (0 pass).
+- page-237 (12): the answer line, how it works, red first with its reason, waiting worked figure, difference, who and when, the lowest allowed in the box, no table without the right, the read-only grid column, Guide, change list.
+- Not confirmed: a notice to the other of the CFO and the COO on a change (none sent).
+- Review fixes (7 Dec 2026): routes-237 (6b) today's Sindh credit counts while a cut waits (31 checks); routes-236 (8) a PDF with the retired RRP column and one that ended in January are replaced, not stretched; the client heading "in force to" (35 checks); page-237 a decimal refused (13); routes-207 a new pack may bring its first MRP, an MRP alone still refused.

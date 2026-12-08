@@ -514,3 +514,13 @@ No route added or removed.
 ## 7 Dec 2026 (D-233)
 - Every /api/c2m request may carry X-C2M-Preview-User: <username> or X-C2M-Preview-Role: <role key> (Preview as). Only a System Administrator: 403 "Only a System Administrator can preview another person or role." for anyone else. A non-GET request with either header: 403 "This is a preview. Nothing is saved." A person with no C2M role: 404; an unknown role: 404. Otherwise the request is answered with that person's or role's rights.
 - GET /api/c2m/state in a preview: previewAs { by, user (null for a role), roleOnly, role, label, name, holders (a role: how many hold it; a person: null) }.
+
+## 7 Dec 2026 (D-236)
+- GET /api/c2m/pricedocs/history?aud=<list>&client=<white label client> (cfo, coo: pricedoc.all): {docs:[{id, ref, effective, till, to, state (now, later, replaced, ended), by, at, reasons, note}], from}: every version issued in the last 12 months, newest first; to = the day before the next version's effective date, or its Till. 400 an unknown list; 403 anyone else.
+- POST /api/c2m/reviews, No change: a VAN list or a client with a price list keeps its PDF number; for a client, ref is the extended PDF's number (or a new one when the old PDF has an old price).
+- docsState, /pricedocs/latest and /latest-mine: behind is true only when a price printed on the list differs from today (not a name, order, FED or MRP; on the MRP printing list, its MRP).
+
+## 7 Dec 2026 (D-237)
+- GET /api/c2m/mrp (list.revise): {rows:[{id, packId, name, snc, worked, basis, workedNext, mrp, floor, floorWord, by, at}]}. 403 anyone else.
+- POST /api/c2m/mrp/:packId {mrp} (list.revise): {ok, packId, name, was, mrp}. 400: not a whole rupee above 0; no farmer row; a waiting farmer package changes its printed MRP; below a list price (names them, "Type Rs N or more"); already that figure. 403 anyone else.
+- POST /api/c2m/lists/revise and revise-all: a farmer item with values.pmrp is refused (400).

@@ -16,12 +16,15 @@ const AUDIENCES = {
 };
 const FIELDS = {
   wl: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Current price, Rs per kg or L', 1], ['ppack', 'Price per pack, Rs ex FED', 1], ['prev', 'Previous price', 1], ['chg', '% change', 1], ['reason', 'Reason for change', 1], ['eff', 'Effective date', 1]],
-  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['rrp', 'Recommended retail price, with FED', 1], ['mrp', 'MRP printed on the pack', 0]] /* D-220: the farmer price, Punjab */ /* D-211 (Tahir, 2 Dec 2026): no Payment terms column on any list; an older PDF reprints without it */,
-  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['rrp', 'Recommended retail price, with FED', 1], ['mrp', 'MRP printed on the pack', 0]] /* D-220: the farmer price, Sindh cash */, // D-202: 1 price; the extra discount and FRP are gone
+  dist: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['fed', 'Price with FED', 1], ['prev', 'Previous price', 0], ['chg', '% change', 0], ['reason', 'Reason for change', 0], ['mrp', 'MRP printed on the pack', 0]] /* D-236 (Tahir, 7 Dec 2026): no Recommended retail price (D-220) */ /* D-211 (Tahir, 2 Dec 2026): no Payment terms column on any list; an older PDF reprints without it */,
+  dealer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Price ex FED, Rs per pack', 1], ['netfed', 'Price with FED', 1], ['mrp', 'MRP printed on the pack', 0]] /* D-236 (Tahir, 7 Dec 2026): no Recommended retail price (D-220) */, // D-202: 1 price; the extra discount and FRP are gone
   farmer: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['cur', 'Sale price, Rs', 1]],
   mrp: [['product', 'Product', 1], ['spec', 'Specification', 1], ['pack', 'Pack size', 1], ['mrp', 'MRP, Rs', 1], ['basis', 'Based on', 0]],
 };
 const fieldsFor = a => FIELDS[a.startsWith('farmer') || a === 'web' ? 'farmer' : a];
+/** D-236: a field no longer printed, kept so that a PDF issued before reprints as it was sent. Never offered for a new PDF. */
+const RETIRED = { dist: [['rrp', 'Recommended retail price, with FED', 0, 'reason']], dealer: [['rrp', 'Recommended retail price, with FED', 0, 'netfed']] };
+const docFields = a => { const F = fieldsFor(a).slice(); (RETIRED[a] || []).forEach(r => { const i = F.findIndex(f => f[0] === r[3]); F.splice(i + 1, 0, r.slice(0, 3)); }); return F; };
 /** The printed MRP rows (D-122): every farmer row with a price, its MRP rounded up to the next Rs 50. */
 const mrpRows = list => (list || []).map(f => { const m = lib.printMrp(f); if (!m) return null; const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, mrp: rs(m.mrp), basis: m.basis, _g: f.g }; }).filter(Boolean);
 const rs = v => v == null || isNaN(v) ? '' : 'Rs ' + Math.round(v).toLocaleString('en-US');
@@ -54,7 +57,7 @@ function rows(aud, data, reasons = {}) {
 }
 
 function title(aud, data) {
-  if (aud === 'wl') { const q = String(data.date || data.eff).split('-'); /* the month it is issued (Tahir, 22 Oct 2026) */ return { t: 'Price List', to: data.addressee, sub: `Monthly price list for ${MONL[+q[1] - 1]} ${q[0]}` }; }
+  if (aud === 'wl') { const q = String(data.date || data.eff).split('-'); /* the month it is issued (Tahir, 22 Oct 2026) */ const tl = data.till ? String(data.till).slice(0, 7) : null; /* review of D-236: a list kept in force by No change says to when */ return { t: 'Price List', to: data.addressee, sub: `Monthly price list for ${MONL[+q[1] - 1]} ${q[0]}${tl && tl > q[0] + '-' + q[1] ? `, in force to ${fmtD(data.till)}` : ''}` }; }
   if (aud === 'dist') return { t: 'Price List for Distributors and Dealers', to: 'Distributors and dealers', sub: 'Prices per pack' };
   if (aud === 'dealer') return { t: 'Price List for Distributors and Dealers, Sindh', to: 'Distributors and dealers, Sindh', sub: 'Prices per pack' }; // D-202
   if (aud === 'web') return { t: 'Product Prices', to: 'van.com.pk', sub: 'Retail prices, Punjab' };
@@ -64,12 +67,12 @@ function title(aud, data) {
 
 /** FED is the only tax on VAN, charged on every product and client (Tahir, 19 Oct 2026, D-72); the % is the one stored with the document. */
 const fedTxt = data => `${lib.fedPct(data && data.fedPct)}%`;
-function notes(aud, data) {
+function notes(aud, data, picked) { const rrp = Array.isArray(picked) && picked.includes('rrp'); // D-236: the RRP line only on an older PDF that printed it
   const n = [];
   if (aud === 'wl') { n.push(`Prices are ex-factory and exclude FED (${fedTxt(data)}).`); if (data.rule === 'time') n.push('POs received before the effective date are supplied at the price on the PO.'); n.push('Prices apply to the packing arrangement agreed for each product.'); if (!data.till) n.push('Valid until replaced by a later list.'); }
-  if (aud === 'dist') n.push(`Price with FED includes FED at ${fedTxt(data)}. Recommended retail price: the farmer price, Punjab, with FED.`); // D-220
-  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); n.push('Recommended retail price: the farmer price, Sindh, with FED.'); } // D-220
-  if (aud === 'mrp') { n.push(`MRP includes FED (${fedTxt(data)}). It is the printed MRP set in the master price table; no list price of the pack is above it.`); n.push('Print this MRP on packs filled from the effective date. It changes only with a new MRP printing list.'); }
+  if (aud === 'dist') n.push(`Price with FED includes FED at ${fedTxt(data)}.${rrp ? ' Recommended retail price: the farmer price, Punjab, with FED.' : ''}`); // D-220, D-236
+  if (aud === 'dealer') { n.push('Payment by demand draft, pay order or bank deposit only. No returns.'); if (rrp) n.push('Recommended retail price: the farmer price, Sindh, with FED.'); } // D-220, D-236
+  if (aud === 'mrp') { n.push(`MRP includes FED (${fedTxt(data)}). It is the printed MRP of the pack; no list price of the pack is above it.`); /* D-237: no screen name on a document that goes to the printer */ n.push('Print this MRP on packs filled from the effective date. It changes only with a new MRP printing list.'); }
   if (aud.startsWith('farmer') || aud === 'web') n.push(`Prices include FED (${fedTxt(data)}) and may change; check the latest list.`);
   if (data.note) n.push(data.note);
   return n;
@@ -112,7 +115,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(10.5).text(t.to, 46, by + 18, { width: cw2 }).text(basis[0], 36 + W / 2, by + 18, { width: cw2 });
   doc.fillColor(MUTED).font('Helvetica').fontSize(8.5).text(t.sub, 46, by + 21 + h1, { width: cw2 }).text(basis[1], 36 + W / 2, by + 21 + h1, { width: cw2 });
   doc.y = by + bh;
-  const F = fieldsFor(aud).filter(f => picked.includes(f[0]));
+  const F = docFields(aud).filter(f => picked.includes(f[0])); // D-236: an older PDF keeps its Recommended retail price column
   const R = rows(aud, data, reasons).filter(r => !opt.pub || (r.cur !== '' && r.cur != null)); // review of D-215 (5): the public copy, as its page, lists only packs with a price if (!F.some(f => f[0] === 'pack')) R.forEach(r => { if (r._full) r.product = r._full; }); // an older document, or one without Pack size, keeps the pack in the name
   const cols = [['sr', 'Sr']].concat(F.map(f => [f[0], f[1]]));
   const widths = cols.map(([k, l]) => k === 'sr' ? 0.5 : (k === 'product' || k === 'spec' || k === 'reason') ? 2 : String(l || '').split(/\s+/).some(w => w.length > 10) ? 1.45 : 1); // a long word such as Recommended is not broken (review D-122)
@@ -144,7 +147,7 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   doc.y = y + 10; doc.x = 36;
   // Notes and signature stay together and above the footer rule (page height - 50): move them to a new page if needed
   const keyMap = new Map(); R.forEach(r => { if (r._fam && r._famName) keyMap.set(r._fam, r._famName); });
-  const N = notes(aud, data);
+  const N = notes(aud, data, picked);
   const need = 14 + 12 * Math.ceil(keyMap.size / 5) + N.reduce((h, n) => h + doc.font('Helvetica').fontSize(8).heightOfString('• ' + n, { width: W }), 0) + 80;
   if (doc.y + need > doc.page.height - 60) { doc.addPage(); doc.y = 40; }
   if (cols.some(c => c[0] === 'product') && keyMap.size) { let kx = 36, ky = doc.y; doc.fillColor(MUTED).font('Helvetica').fontSize(7.5); [...keyMap].forEach(([c, nm]) => { const w = doc.widthOfString(nm) + 22; if (kx + w > 36 + W) { kx = 36; ky += 12; } doc.rect(kx, ky + 1.5, 6, 6).fill(c); doc.fillColor(MUTED).text(nm, kx + 10, ky, { lineBreak: false }); kx += w; }); doc.y = ky + 14; doc.x = 36; }
@@ -170,4 +173,4 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
 
 /** Who issues a price list: 1 place for the PDF and the preview on the page (push 7g, finding 1). */
 const ISSUER = { name: 'Yawar Hussain', role: 'Chief Financial Officer' };
-module.exports = { ISSUER, AUDIENCES, FIELDS, fieldsFor, rows, title, notes, pdf, FOOTER, BASIS, fmtD };
+module.exports = { ISSUER, AUDIENCES, FIELDS, RETIRED, fieldsFor, docFields, rows, title, notes, pdf, FOOTER, BASIS, fmtD };

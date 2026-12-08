@@ -32,10 +32,10 @@ setTimeout(async () => {
       ST.docsState = { docs: [{ id: 1, ref: 'VAN/PL/2026/003', audience: 'wl', client: 'BKK', effective: '2026-11-01', till: null, behind: true, ended: false }, { id: 2, ref: 'VAN/PL/2026/004', audience: 'dealer', effective: '2026-10-11', till: '2026-10-20', behind: false, ended: true }, { id: 3, ref: 'VAN/PL/2026/005', audience: 'dist', effective: '2026-10-11', till: '2026-10-20', behind: false, ended: true }],
         lists: { dist: { issued: '2026-10-11', till: '2026-10-20' }, dealer: { issued: '2026-11-01', till: null } } }; ST.listRevisions = []; _pi = null`);
     let J = E('JSON.stringify(jobs0().map(j => j.t + " || " + j.d))');
-    ok(/Issue a new PDF: 1 price list is older than today's prices/.test(J) && /BKK \(VAN\/PL\/2026\/003\)/.test(J), 'K1: Issue a new PDF names the list and its number');
+    ok(/Issue a new PDF: 1 price list has a price changed since issue/.test(J) && /BKK \(VAN\/PL\/2026\/003\)/.test(J), 'K1: Issue a new PDF names the list and its number');
     ok(!/packing printer/.test(J), 'D-210: no MRP sentence while the MRP list is current');
     E(`ST.docsState.docs.push({ id: 9, ref: 'VAN/PL/2026/009', audience: 'mrp', client: null, effective: '2026-11-01', till: null, behind: true, ended: false }); _pi = null`);
-    { const J2 = E('JSON.stringify(jobs0().map(j => j.t + " || " + j.d))'); ok(/Issue a new PDF: 2 price lists are older than today's prices/.test(J2) && /MRP printing list \(packing and printer\) \(VAN\/PL\/2026\/009\)/.test(J2) && /packs are printed with the old MRP/.test(J2), 'D-210: a behind MRP list joins the job and says packs would carry the old MRP: ' + J2.slice(0, 400)); }
+    { const J2 = E('JSON.stringify(jobs0().map(j => j.t + " || " + j.d))'); ok(/Issue a new PDF: 2 price lists have a price changed since issue/.test(J2) && /MRP printing list \(packing and printer\) \(VAN\/PL\/2026\/009\)/.test(J2) && /packs are printed with the old MRP/.test(J2), 'D-210: a behind MRP list joins the job and says packs would carry the old MRP: ' + J2.slice(0, 400)); }
     E('ST.docsState.docs.pop(); _pi = null');
     ok(/Renew Distributor and dealer list: ended 20 Oct/.test(J), 'K1: an ended VAN list is a Renew job: ' + J.slice(0, 300));
     ok(/1 price list has ended/.test(J) && /Distributor and dealer, Sindh, ended/.test(J) && !/"Distributor and dealer, ended/.test(J), 'K1: the ended dealer PDF is a job; the distributor one is left to Renew');

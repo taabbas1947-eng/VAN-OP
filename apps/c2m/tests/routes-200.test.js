@@ -69,9 +69,11 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   R = await post('tahir', `/api/c2m/prices/${a1.insertId}/approve`); ok(R.s === 400 && /part of a package/.test(R.j.error), 'a price of a package is not approved alone');
   R = await post('tahir', `/api/c2m/prices/${a1.insertId}/sendback`, { reason: 'x' }); ok(R.s === 400 && /part of a package/.test(R.j.error), 'nor sent back alone');
   { const s = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; ok((s.proposals || []).filter(p => p.batchId === a1.insertId).length === 2 && s.m019 === true, 'the state carries the package and m019'); }
+  /* D-236: a white label client gets a list only once its first one is made: the COO makes Rudolf's first, then C2M keeps issuing it */
+  { const r0 = await post('tahir', '/api/c2m/pricedocs', { audience: 'wl', client: 'Rudolf' }); ok(r0.s === 200, 'D-236: Rudolf\'s first list is made in the builder'); }
   R = await post('tahir', `/api/c2m/prices/package/${a1.insertId}/approve`); ok(R.s === 200 && R.j.n === 2 && /^VAN\/PL\//.test(R.j.ref || ''), 'the COO approves the package; its list is issued: ' + JSON.stringify(R.j));
   { const [P] = await pdq('SELECT status, valid_from FROM c2m_price WHERE batch_id=?', [a1.insertId]); ok(P.every(p => p.status === 'approved' && String(p.valid_from).slice(0, 10) === today), 'both in force today: ' + JSON.stringify(P)); }
-  { const D = await docs('wl'); ok(D.length === 1 && JSON.parse(D[0].fields_json).client === 'Rudolf' && String(D[0].valid_till).slice(0, 10) === end(M), 'the client\'s monthly list, to the month end'); }
+  { const D = await docs('wl'); ok(D.length === 2 && JSON.parse(D[1].fields_json).client === 'Rudolf' && String(D[1].valid_till).slice(0, 10) === end(M), 'the client\'s monthly list, to the month end'); }
   { const [n] = await pdq("SELECT text FROM c2m_notice WHERE for_role='cfo' ORDER BY id DESC LIMIT 1"); ok(/^Approved by the COO: 2 prices for Rudolf, in force from today\. Its price list VAN\/PL\//.test(n[0].text), 'the CFO is told once: ' + n[0].text); }
   // send back as a whole
   const [b1] = await pdqT("INSERT INTO c2m_price (client_pack_id, price, valid_from, reason, status, proposed_by, proposed_at) VALUES (?, 125, ?, 'Up', 'proposed', 'yawar', NOW())", [pk1, today]);
@@ -83,7 +85,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   // review of D-200: a package sent back leaves the client's month open for No change
   await pdqT("INSERT INTO c2m_review (kind, ref, month, outcome, ref_id, by_user, at, issued) VALUES ('client', 'Rudolf', ?, 'package', ?, 'yawar', NOW(), 1)", [M, b1.insertId]);
   R = await post('yawar', '/api/c2m/reviews', { kind: 'client', ref: 'Rudolf', month: M }); ok(R.s === 200 && /^VAN\/PL\//.test(R.j.ref || '') === false, 'after a send-back the month is open: No change goes through (its list is issued after the save): ' + JSON.stringify(R.j));
-  { const D = await docs('wl'); ok(D.length === 2, 'the client\'s list for this month is issued: ' + D.length); }
+  { const D = await docs('wl'); const L = D[D.length - 1], te = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7), 0)).toISOString().slice(0, 10); ok(D.length === 2 && String(L.valid_till).slice(0, 10) === te && JSON.parse(L.fields_json).snapshot.till === te, 'D-236: No change keeps the client\'s list number; its PDF runs to the month end: ' + D.length + ' ' + String(L.valid_till).slice(0, 10)); }
   // review of D-200: taking back 1 price of a package takes back the whole package
   const [c1] = await pdqT("INSERT INTO c2m_price (client_pack_id, price, valid_from, reason, status, proposed_by, proposed_at) VALUES (?, 126, ?, 'Up', 'proposed', 'yawar', NOW())", [pk1, today]);
   const [c2] = await pdqT("INSERT INTO c2m_price (client_pack_id, price, valid_from, reason, status, proposed_by, proposed_at) VALUES (?, 127, ?, 'Up', 'proposed', 'yawar', NOW())", [pk2, today]);

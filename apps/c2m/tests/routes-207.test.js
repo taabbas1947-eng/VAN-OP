@@ -49,16 +49,18 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   R = await sendAll({ dist: [{ id: d1, values: { now: '5900' } }] }); ok(R.s === 400 && /with FED Rs 6,195/.test(R.j.error), 'list 1 is compared with FED (5,900 is 6,195 with FED): ' + JSON.stringify(R.j));
   R = await sendAll({ dist: [{ id: d1, values: { now: '5000' } }], farmer: [{ id: d3, values: { pb: '6150' } }] }); ok(R.s === 400 && /Farmer, Punjab/.test(R.j.error) && (await nRev()) === 0, 'a send with 1 price above the MRP saves none of its lists');
   R = await post('yawar', '/api/c2m/lists/revise', { list: 'farmer', items: [{ id: d3, values: { sn: '6150' } }], reason: 'x', when: 'now' }); ok(R.s === 400 && /printed MRP/.test(R.j.error) && (await nRev()) === 0, 'a list sent alone is checked too');
-  R = await sendAll({ farmer: [{ id: d3, values: { pmrp: '6250.5' } }] }); ok(R.s === 400 && /whole rupee/.test(R.j.error), 'the printed MRP is a whole rupee');
+  R = await sendAll({ farmer: [{ id: d3, values: { pmrp: '6250' } }] }); ok(R.s === 400 && /Printed MRP now/.test(R.j.error), 'D-237: a printed MRP is no longer sent with prices: ' + JSON.stringify(R.j));
   // 3. Raise the MRP in the same send: accepted; an older case on a pack not touched does not block
-  R = await sendAll({ farmer: [{ id: d3, values: { snc: '6200', pmrp: '6250' } }], dist: [{ id: d1, values: { now: '5000' } }] }); ok(R.s === 200 && R.j.lists === 2, 'a higher price with a higher printed MRP in the same send is accepted (the 50 kg pack, not touched, does not block): ' + JSON.stringify(R.j));
+  R = await post('yawar', `/api/c2m/mrp/${P}`, { mrp: 6250 }); ok(R.s === 200, 'D-237: the CFO raises the printed MRP first, on Printed MRP: ' + JSON.stringify(R.j));
+  R = await sendAll({ farmer: [{ id: d3, values: { snc: '6200' } }], dist: [{ id: d1, values: { now: '5000' } }] }); ok(R.s === 200 && R.j.lists === 2, 'then a higher price under it is accepted (the 50 kg pack, not touched, does not block): ' + JSON.stringify(R.j));
   R = await post('tahir', `/api/c2m/lists/bundle/${R.j.bundle}/approve`); ok(R.s === 200, 'the COO approves it');
   { const f = await data(d3); ok(f.pmrp === 6250 && f.snc === 6200, 'the farmer row has the new MRP and price'); }
   S = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; ok(S.lists.dist[0].mrp === 6250, 'list 1 shows the new printed MRP');
   { const [D] = await pdq("SELECT audience, fields_json FROM c2m_price_doc WHERE audience IN ('dist','dealer')"); ok(D.length >= 1, 'C2M issued the PDFs of lists 1 and 2'); }
   // 4. The 50 kg pack: touched, its older case now blocks until corrected
   R = await sendAll({ farmer: [{ id: d4, values: { snc: '9200' } }] }); ok(R.s === 400 && /Farmer, Sindh Rs 9,100/.test(R.j.error), 'touching a pack checks all its prices, also one not typed: ' + JSON.stringify(R.j));
-  R = await sendAll({ farmer: [{ id: d4, values: { snc: '9200', pmrp: '9200' } }] }); ok(R.s === 200, 'raising its MRP clears it');
+  R = await post('yawar', `/api/c2m/mrp/${P2}`, { mrp: 9200 }); ok(R.s === 200, 'D-237: raising its MRP on Printed MRP: ' + JSON.stringify(R.j));
+  R = await sendAll({ farmer: [{ id: d4, values: { snc: '9200' } }] }); ok(R.s === 200, 'clears it: the price is sent');
   // 5. A pack added to the farmer list takes its worked-out MRP
   const [k3] = await pdqT('INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 10)', [p1.insertId]);
   await post('tahir', `/api/c2m/lists/bundle/${R.j.bundle}/approve`);
@@ -66,14 +68,14 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   R = await post('tahir', `/api/c2m/lists/bundle/${R.j.bundle}/approve`); { const [[x]] = await pdq("SELECT data_json FROM c2m_list_price WHERE list_name='farmer' AND JSON_EXTRACT(data_json, '$.packId')=?", [k3.insertId]); const d = x ? JSON.parse(x.data_json) : {}; ok(d.pmrp === 2550, 'it takes the MRP worked out from Sindh credit 2,510 (2,550): ' + d.pmrp); }
   // 5b. review of D-207: the dealer path; an MRP alone does not put a pack on the farmer list; an MRP change re-issues lists 1 and 2
   R = await sendAll({ dealer: [{ id: d2, values: { nsv: '6000' } }] }); ok(R.s === 400 && /Sindh, price with FED Rs 6,300/.test(R.j.error), 'list 2 is compared with FED too: ' + JSON.stringify(R.j));
-  { const [k4] = await pdqT('INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 5)', [p1.insertId]); R = await sendAll({ farmer: [{ id: null, packId: k4.insertId, values: { pmrp: '1500' } }] }); ok(R.s === 400 && /MRP alone/.test(R.j.error), 'an MRP alone does not put a pack on the farmer lists: ' + JSON.stringify(R.j)); }
+  { const [k4] = await pdqT('INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 5)', [p1.insertId]); R = await sendAll({ farmer: [{ id: null, packId: k4.insertId, values: { pmrp: '1500' } }] }); ok(R.s === 400 && /MRP alone/.test(R.j.error), 'an MRP alone does not put a pack on the farmer lists (a new pack may still bring its first MRP with its prices): ' + JSON.stringify(R.j)); }
   { const nd = async () => Number((await pdq("SELECT COUNT(*) n FROM c2m_price_doc WHERE audience IN ('dist','dealer')"))[0][0].n); const before = await nd();
-    R = await sendAll({ farmer: [{ id: d3, values: { pmrp: '6300' } }] }); ok(R.s === 200, 'an MRP change alone is sent'); await post('tahir', `/api/c2m/lists/bundle/${R.j.bundle}/approve`);
-    ok((await nd()) === before + 2, 'its approval issues lists 1 and 2 again, which print the MRP: ' + before + ' to ' + (await nd())); }
+    R = await post('yawar', `/api/c2m/mrp/${P}`, { mrp: 6300 }); ok(R.s === 200, 'an MRP change alone, on Printed MRP (D-237)');
+    ok((await nd()) === before, 'D-236: its approval no longer issues lists 1 and 2 again (a printed MRP alone never gives them a new number): ' + before + ' to ' + (await nd())); }
   // 5c. review of D-207 (1): a waiting revision counts
-  R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: d3, values: { snc: '5900', pmrp: '6000' } }] }, reason: 'Next month', when: 'month' }); ok(R.s === 200, 'next month: a lower MRP, sent: ' + JSON.stringify(R.j));
+  R = await post('yawar', '/api/c2m/lists/revise-all', { lists: { farmer: [{ id: d3, values: { snc: '6290' } }] }, reason: 'Next month', when: 'month' }); ok(R.s === 200, 'next month: a higher Sindh credit price, sent: ' + JSON.stringify(R.j));
   R = await post('tahir', `/api/c2m/lists/bundle/${R.j.bundle}/approve`); ok(R.s === 200 && R.j.waitsUntil, 'approved, waiting for the 1st: ' + JSON.stringify(R.j));
-  R = await sendAll({ dist: [{ id: d1, values: { now: '5800' } }] }); ok(R.s === 400 && /printed MRP Rs 6,000/.test(R.j.error), 'a mid-month price above the MRP that waits for the 1st is refused: ' + JSON.stringify(R.j));
+  R = await post('tahir', `/api/c2m/mrp/${P}`, { mrp: 6250 }); ok(R.s === 400 && /Rs 6,290 or more/.test(R.j.error), 'D-237: the printed MRP cannot go below a price that waits for the 1st: ' + JSON.stringify(R.j));
   // 6. lib
   ok(lib.printMrp({ snc: 6100, pmrp: 6400 }).mrp === 6400 && lib.printMrp({ snc: 6100 }).mrp === 6100 && lib.workedMrp({ snc: 6101, pmrp: 9999 }).mrp === 6150, 'lib: the typed MRP wins; without one it is worked out');
   ok(lib.mrpIssues({ dist: [{ p: 'X', packId: 1, fed: 100, mrp: 999 }], dealer: [], farmer: [{ p: 'X', packId: 1, pb: 90, snc: 120, pmrp: 110 }] }).map(x => x.field).sort().join() === 'snc', 'lib: Sindh credit is checked; a Recommended MRP is not');

@@ -34,24 +34,24 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   ok(L.dealer && L.dealer[0] && L.dealer[0].rrp === 5900, 'the Dealer Sindh row carries the Farmer Sindh cash price 5,900, never credit 6,100: ' + JSON.stringify(L.dealer && L.dealer[0]));
   // the fields: printed by default, the printed MRP off
   const dflt = a => PL.fieldsFor(a).filter(f => f[2]).map(f => f[0]);
-  ok(dflt('dist').includes('rrp') && !dflt('dist').includes('mrp') && dflt('dealer').includes('rrp') && !dflt('dealer').includes('mrp'), 'lists 1 and 2 print the recommended retail price, not the printed MRP, by default');
+  ok(!PL.fieldsFor('dist').some(f => f[0] === 'rrp') && !PL.fieldsFor('dealer').some(f => f[0] === 'rrp') && !dflt('dist').includes('mrp') && !dflt('dealer').includes('mrp'), 'D-236: lists 1 and 2 no longer offer the recommended retail price; the printed MRP stays off by default');
   // a PDF issued now carries it; its rows say so
   let R = await call('tahir', 'POST', '/api/c2m/pricedocs', { audience: 'dist', fields: dflt('dist') }); /* as the builder sends its default picks */ ok(R.s === 200, 'the Distributor list is issued: ' + JSON.stringify(R.j)); const distDoc = R.j && R.j.id;
   const [[doc]] = await pdq('SELECT fields_json FROM c2m_price_doc WHERE id=?', [distDoc]); const meta = JSON.parse(doc.fields_json);
-  ok(meta.fields.includes('rrp') && !meta.fields.includes('mrp'), 'the issued document picked rrp, not mrp: ' + meta.fields.join(','));
+  ok(!meta.fields.includes('rrp') && !meta.fields.includes('mrp'), 'D-236: the issued document picked neither rrp nor mrp: ' + meta.fields.join(','));
   const rows = PL.rows('dist', meta.snapshot); ok(rows[0] && rows[0].rrp === 'Rs 5,800', 'its row prints Rs 5,800: ' + JSON.stringify(rows[0]));
-  ok(PL.notes('dist', meta.snapshot).some(n => /Recommended retail price: the farmer price, Punjab, with FED/.test(n)) && !PL.notes('dist', meta.snapshot).some(n => /MRP is the maximum/.test(n)), 'the note explains it');
+  ok(!PL.notes('dist', meta.snapshot, meta.fields).some(n => /Recommended retail price/.test(n)) && PL.notes('dist', meta.snapshot, meta.fields.concat('rrp')).some(n => /Recommended retail price: the farmer price, Punjab, with FED/.test(n)), 'D-236: no RRP note on a new PDF; an older PDF that printed it keeps its note');
   R = await call('tahir', 'POST', '/api/c2m/pricedocs', { audience: 'dealer', fields: dflt('dealer') }); const dealerDoc = R.j && R.j.id;
-  { const [[d]] = await pdq('SELECT fields_json FROM c2m_price_doc WHERE id=?', [dealerDoc]); const m = JSON.parse(d.fields_json); ok(PL.rows('dealer', m.snapshot)[0].rrp === 'Rs 5,900' && PL.notes('dealer', m.snapshot).some(n => /farmer price, Sindh/.test(n)), 'the Dealer Sindh PDF prints Rs 5,900 and its note'); }
+  { const [[d]] = await pdq('SELECT fields_json FROM c2m_price_doc WHERE id=?', [dealerDoc]); const m = JSON.parse(d.fields_json); ok(!m.fields.includes('rrp') && !PL.notes('dealer', m.snapshot, m.fields).some(n => /farmer price, Sindh/.test(n)), 'D-236: the Dealer Sindh PDF prints no recommended retail price and no RRP note'); }
   // a farmer price change makes both lists older than today
   { const r1 = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const D = (r1.j || {}).docs || []; ok(D.find(x => x.id === distDoc) && D.find(x => x.id === distDoc).behind === false, 'just issued: current'); }
   { const [[fr]] = await pdq('SELECT data_json FROM c2m_list_price WHERE id=?', [fId]); const d = JSON.parse(fr.data_json); d.pb = 5850; d.sn = 5950; await pdqT('UPDATE c2m_list_price SET data_json=? WHERE id=?', [JSON.stringify(d), fId]); }
-  { const r1 = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const D = (r1.j || {}).docs || []; ok(D.find(x => x.id === distDoc).behind === true && D.find(x => x.id === dealerDoc).behind === true, 'a farmer price change makes lists 1 and 2 older than today'); }
+  { const r1 = await call('tahir', 'GET', '/api/c2m/pricedocs/latest'); const D = (r1.j || {}).docs || []; ok(D.find(x => x.id === distDoc).behind === false && D.find(x => x.id === dealerDoc).behind === false, 'D-236: a farmer price change no longer touches lists 1 and 2'); }
   // a document issued before, with mrp picked, still prints it
   ok(PL.fieldsFor('dist').filter(f => ['product', 'mrp'].includes(f[0])).map(f => f[0]).join() === 'product,mrp', 'an older document that picked mrp still prints it');
   // the public trade page shows the column
   { const st = (await call('tahir', 'GET', '/api/c2m/state')).j || {}; const r1 = await call('', 'GET', '/api/public/c2m-prices/trade/' + st.pubTrade); const T = (r1.j || {}).lists || [];
-    const d = T.find(l => l.aud === 'dist'); ok(d && d.cols.includes('Recommended retail price, with FED') && !d.cols.includes('MRP printed on the pack') && JSON.stringify(d.rows).includes('Rs 5,850') && !JSON.stringify(T).includes('6,100'), 'the trade page: the recommended retail price, no credit price: ' + JSON.stringify(d && d.cols)); }
+    const d = T.find(l => l.aud === 'dist'); ok(d && !d.cols.includes('Recommended retail price, with FED') && !d.cols.includes('MRP printed on the pack') && !JSON.stringify(T).includes('6,100'), 'D-236: the trade page: no recommended retail price, no credit price: ' + JSON.stringify(d && d.cols)); }
 
   srv.close(); await pool.end();
   console.log(`routes-220: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

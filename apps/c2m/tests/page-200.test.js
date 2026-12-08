@@ -35,7 +35,7 @@ setTimeout(async () => {
     E(`ST.reviews = [{ kind: 'list', ref: 'dist', month: '2027-01', outcome: 'nochange' }, { kind: 'list', ref: 'dealer', month: '2027-01', outcome: 'package', ref_id: 31 }];
        ST.listRevisions = [{ id: 31, list_name: 'dealer', status: 'proposed', items: [{ id: 1 }], proposed_by: 'yawar', proposed_at: '2026-12-16 10:00:00', valid_from: '2027-01-01' }]`);
     h = frag(E('reviewBody()'));
-    ok(/No change: renewed on 1 January 2027/.test(h.textContent) && h.querySelector('.stag.s-ok') && h.querySelector('.stag.s-wait'), 'reviewed lists show green (no change) and amber (package with the COO)');
+    ok(/No change: renewed from 1 January 2027, same number/.test(h.textContent) && h.querySelector('.stag.s-ok') && h.querySelector('.stag.s-wait'), 'reviewed lists show green (no change) and amber (package with the COO)');
     ok(h.querySelector(`[data-revno='["list","farmer","2027-01"]']`) && h.querySelector(`[data-revno='["client","BKK","2027-01"]']`) && !h.querySelector(`[data-revno='["list","dist","2027-01"]']`), 'No change only where not reviewed yet');
     /* review of D-200: a package taken back leaves the month open; a sent-back one offers No change again */
     E(`ST.reviews.push({ kind: 'client', ref: 'BKK', month: '2027-01', outcome: 'package', ref_id: 70 }, { kind: 'client', ref: 'LCI', month: '2027-01', outcome: 'package', ref_id: 71 });

@@ -222,6 +222,8 @@ const MARKERS = [
   ['function trTick(',                     1, 'Time left on the Review truck card (2026-11-30k, D-391)'],
   ['function qsRoleShortcuts(',            1, 'Warehouse top bar shortcuts (2026-11-30l, D-392)'],
   ['function fixDC5310V1(',                1, 'DC 5310 correction (2026-12-04a, D-394)'],
+  ['function fixVT10507PartV1(',           1, 'VT10507 660 Kg back to Ready to pack (2026-12-11a, D-401)'],
+  ['fixDC5310V1(s); fixVT10507PartV1(s);',  1, 'VT10507 correction runs on load (2026-12-11a, D-401)'],
   ['function dcfApply(',                   1, 'Fix a delivered DC (2026-12-04b, D-395)'],
   ['function dcfNoticeCard(',              1, 'Must read and sign a DC fix (2026-12-04b, D-395)'],
   ['if(it.dcf) return w;',                 1, 'DC fix Today card shows its own text (2026-12-04c)'],

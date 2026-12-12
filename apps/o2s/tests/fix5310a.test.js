@@ -79,6 +79,6 @@ guards.forEach(([name, f, part]) => {
 /* no state: nothing thrown */
 ok('no state: returns quietly', (() => { try { b.fixDC5310V1(null); b.fixDC5310V1({}); return true; } catch (e) { return false; } })());
 /* wiring */
-ok('it runs on load, right after the DC 5305 correction', /fixDC5305V1\(s\); fixDC5310V1\(s\); healPRFlags\(s\);/.test(html));
+ok('it runs on load, right after the DC 5305 correction', /fixDC5305V1\(s\); fixDC5310V1\(s\); (fixVT10507PartV1\(s\); )?healPRFlags\(s\);/.test(html));   /* 2026-12-11a: the VT10507 correction may follow it */
 ok('the changelog entry tells people to print DC 5310 again', /ver:'2026-12-04a'[\s\S]{0,1200}Print DC 5310 again/.test(html));
 report('fix5310a');

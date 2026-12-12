@@ -149,7 +149,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 }
 
 /* ---------- wiring ---------- */
-ok('the restore runs on load, right after the clean-up', /dedupeShipmentsV1\(s\); restoreDC5264V1\(s\); fixDC5305V1\(s\); fixDC5310V1\(s\); healPRFlags\(s\);/ /* 2026-11-29j: the DC 5305 correction runs right after it; 2026-12-04a: then DC 5310 */.test(html));
+ok('the restore runs on load, right after the clean-up', /dedupeShipmentsV1\(s\); restoreDC5264V1\(s\); fixDC5305V1\(s\); fixDC5310V1\(s\); fixVT10507PartV1\(s\); healPRFlags\(s\);/ /* 2026-11-29j: the DC 5305 correction runs right after it; 2026-12-04a: then DC 5310; 2026-12-11a: then VT10507 */.test(html));
 ok('the restore has a fixed row id, so 2 people opening O2S together cannot add it twice', /row\.id='SHrestored5264L0'/.test(grab('restoreDC5264V1')));
 ok('the clean-up compares by line id', /'L\|'\+o\.po\+'\|'\+l\.id/.test(grab('dedupeShipmentsV1')));
 

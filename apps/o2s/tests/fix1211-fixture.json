@@ -1,0 +1,25 @@
+{
+ "_note": "Built 11 Dec 2026 from the live records' own ids and figures (read only, signed in as the COO, build 2026-12-07a). Fields the correction does not read are left out.",
+ "orders": [
+  {"id": "O58_2931-gxvs", "po": "22867", "client": "MAXIM AGRI (PVT) LTD", "lines": [
+   {"id": "O58_2931-gxvsL6", "brand": "Max Zinc", "ordered": 8000, "packed": 5692, "produced": 5692, "dispatched": 2400, "delivered": 2400}
+  ]}
+ ],
+ "batches": [
+  {"id": "B5021-z2r6", "batchNo": "VT10507", "base": "Zinc 21%", "status": "open", "producedKg": 11900, "packedKg": 9695, "disposedKg": 0,
+   "lots": [{"id": "LOT5024-u57z", "lotNo": "VT10507-L1", "qty": 11900, "certifiedKg": 11900}]}
+ ],
+ "packingLog": [
+  {"id":"PK5052-rjfr","po":"22867","lid":"O58_2931-gxvsL6","brand":"Max Zinc","kg":3060,"insKg":3060,"shipKg":2400,"packs":765,"packSize":4,"baseBatchId":"B5021-z2r6","baseBatchNo":"VT10507","brandBatchNo":"MAXZ10507","date":"2026-10-16","actualDate":"2026-10-16","movedOut":[{"moveId":"MV5500-uopn","kg":540,"insKg":540,"toPo":"22868","toLid":"O59_2935-dlj0L6","lotId":"PKMV5500-uopn-0","at":"2026-10-25T13:42:25.234Z"}],"bagMfg":"2026-10"},
+  {"id":"PK5374-6bdz","po":"22868","lid":"O59_2935-dlj0L6","brand":"Max Zinc","kg":3460,"insKg":3460,"shipKg":3460,"packs":865,"packSize":4,"baseBatchId":"B5021-z2r6","baseBatchNo":"VT10507","brandBatchNo":"VT10507","date":"2026-10-18","actualDate":"2026-10-18","bagMfg":"2026-10"},
+  {"id":"PK5436-zjot","po":"FRM-2610-9608","lid":"O75_5186-rhepL6","brand":"V-Transfarm","kg":3,"insKg":3,"shipKg":0,"packs":1,"packSize":3,"baseBatchId":"B5021-z2r6","baseBatchNo":"VT10507","brandBatchNo":"VT10507","date":"2026-10-17","actualDate":"2026-10-17","bagMfg":"2026-10"},
+  {"id":"PKMV5500-uopn-0","po":"22868","lid":"O59_2935-dlj0L6","brand":"Max Zinc","kg":540,"insKg":540,"shipKg":540,"packs":135,"packSize":4,"baseBatchId":"B5021-z2r6","baseBatchNo":"VT10507","brandBatchNo":"MAXZ10507","date":"2026-10-16","actualDate":"2026-10-16","movedFrom":{"moveId":"MV5500-uopn","po":"22867","lid":"O58_2931-gxvsL6","lotId":"PK5052-rjfr","at":"2026-10-25T13:42:25.234Z"},"bagMfg":"2026-10"},
+  {"id":"PK7074-zv90","po":"22867","lid":"O58_2931-gxvsL6","brand":"Max Zinc","kg":2632,"insKg":2632,"shipKg":0,"packs":658,"packSize":4,"baseBatchId":"B5021-z2r6","baseBatchNo":"VT10507","brandBatchNo":"MAX-Z10507","date":"2026-11-24","actualDate":"2026-11-24","bagMfg":"2026-11"}
+ ],
+ "shipments": [
+  {"id":"SHmvbb7wsu58xg6t","dc":"5243","po":"22867","lid":"O58_2931-gxvsL6","brand":"Max Zinc","kg":2400,"stage":"delivered","dispId":"live","dispCounted":true,"lotExact":true,"batches":[{"lotId":"PK5052-rjfr","batch":"VT10507","brand":"MAXZ10507","kg":2400}]}
+ ],
+ "inspections": [
+  {"id":"INSmvbaimf2tenj67","po":"22867","brand":"Max Zinc","kg":3600,"date":"2026-10-16","actualDate":"2026-10-16","pass":true,"batches":[{"lotId":"PK5052-rjfr","batch":"VT10507","brand":"MAXZ10507","kg":3600}]}
+ ]
+}

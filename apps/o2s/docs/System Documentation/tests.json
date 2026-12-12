@@ -170,6 +170,12 @@
         "2026-12-07a: Preview as. The address starts it in this tab and is cleaned; 30 minutes; every request that is not a read stopped (the order book, phone alerts, people), reads and the start pass; the server names the person and the role, the screens become theirs, the red band; a refused preview leaves the administrator's own screens and says why; a role is checked against O2S's roles; over after 30 minutes, a reload inside stays, a normal tab unchanged; End preview and the 30 minutes; a stopped save says so and draws the server's order book; the guards in save, saveNow, logout, logoutAsk, What's new, read and sign; the boot, the band; the server route: only a System Administrator, a person, the log once in 30 minutes, no O2S role, a role with its holders, nothing named; review fixes: a refused start stays read only with its band and no timer, the ended band, the frame and badge, a role's note, sign-in let through, the launcher link ends it, a stopped save's message kept, personFirst, pushTurnOn, rsKeep, cmpInvKeep, the boot order; round 2: no badge, the tab keeps a failed preview, the KAM welcome page and tips, Ctrl+click",
         "D-400",
         "65 passed, 0 failed (7 Dec 2026)"
+       ],
+       [
+        "fix1211a.test.js",
+        "2026-12-11a: fixVT10507PartV1 on the live records' own ids and figures (11 Dec): run PK5052-rjfr 3,060 to 2,400 Kg (600 packs), cleared and shipped 2,400, 660 Kg recorded as given back; VT10507 packed 9,035 and PO 22867 Max Zinc packed 5,032, each equal to its runs; 2,865 Kg ready to pack; produced 5,692 kept; DC 5243, the 16 Oct inspection, the 540 Kg move and every other run untouched; register once with fixed ids; a second load changes nothing; holds if the 2,632 Kg run is reversed first or after; a part-kept save is finished the same both ways; 15 changed-record cases do nothing (a truck loading more of the line, the batch closed or reconciled, a complaint hold among them); the every-load shipped routine (reconcileLotShipKgV1) runs first, as on load, and keeps 2,400 on DC 5243's exact lines; the register holds the real before figures; called after fixDC5310V1; changelog, D-401",
+        "D-401",
+        "42 passed, 0 failed (11 Dec 2026)"
        ]
       ]
      }

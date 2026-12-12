@@ -22119,6 +22119,33 @@
      ]
     }
    ]
+  },
+  {
+   "id": "D-401",
+   "title": "Max Zinc on PO 22867: 660 Kg of a part-shipped run back to Ready to pack, a one-off COO correction (2026-12-11a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 11 Dec 2026: Maxim is not lifting the rest of PO 22867 Max Zinc; 'we need to only correct the 660 KG record as a one-time COO data correction for this lot only, tested on local first'; the 660 Kg must come back to the available-to-pack stage so Production packs them as a new packing lot against COBO open POs. The 2,632 Kg run of 24 Nov is reversed by the team through the app (withdraw, then reverse).",
+    "Live data read 11 Dec 2026 (COO, read only, build 2026-12-07a): run PK5052-rjfr, Max Zinc 4 Kg, bags MAXZ10507, packed 16 Oct from VT10507: 3,060 Kg (765 packs) after the 540 Kg move MV5500-uopn to PO 22868; 2,400 Kg on DC 5243 (16 Oct, delivered); inspection INSmvbaimf2tenj67 of 16 Oct (3,600 Kg, pass). VT10507 made 11,900, cleared by the lab 11,900, packed 9,695 (equal to its runs); PO 22867 Max Zinc ordered 8,000, packed and produced 5,692 (equal to its runs), dispatched 2,400.",
+    "Why by hand: a run that is partly shipped cannot be reversed, voided or withdrawn in the app, and a run's Kg cannot be corrected.",
+    "o2s.html fixVT10507PartV1, called in ensureState after fixDC5310V1"
+   ],
+   "blocks": [
+    {
+     "p": "Run PK5052-rjfr 3,060 to 2,400 Kg (765 to 600 packs), cleared 2,400, shipped 2,400; it records partReversed FIX1211 (660 Kg, 165 packs) and a note. Batch VT10507 packed set to its other live runs + 2,400 (9,695 to 9,035): with 11,900 cleared by the lab, 2,865 Kg read ready to pack (was 2,205). PO 22867 Max Zinc packed set to its other live runs + 2,400 (5,692 to 5,032); produced stays 5,692, as a reverse leaves it. DC 5243, the 16 Oct inspection and the 540 Kg move are unchanged. Register: CRfix1211 (REVERSE) with the figures before the whole correction (run 3,060; its other runs + 3,060 for the line and the batch), AUfix1211, ALfix1211. reconcileLotShipKgV1 runs before it on every load: DC 5243 carries lotExact and dispCounted, so the run's shipped stays 2,400 (checked on live 11 Dec); a truck planned or loading on this line would move shipped, and the correction would wait."
+    },
+    {
+     "p": "Every figure is written from the records, never added, and every guard accepts the value before or after, so a part-kept save is finished on the next load and a second load changes nothing; it still holds if the team reverses the 2,632 Kg run first. Any other value (more shipped, run voided, reversed, on hold or moved again, inspection withdrawn, DC 5243 changed, batch or line out of step with its runs, batch closed or reconciled, a complaint hold on the run): it does nothing. Test: fix1211a.test.js."
+    },
+    {
+     "p": "Not confirmed: how the 165 bags of Max Zinc are physically emptied or relabelled before they are packed again is the floor's process, not recorded in O2S. The PO 22867 Max Zinc line stays open for the rest of its 8,000 Kg until the COO closes it short."
+    }
+   ]
   }
  ]
 }

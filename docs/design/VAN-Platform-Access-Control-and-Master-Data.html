@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAN Platform: Access Control and Master Data</title>
+<meta name="claude:search" content="The single page for VAN platform design: the access control model for every app (roles, duties, rights, place, dates, conflict rules, server checks, stages), the recovered 5 Dec 2026 access design, the master data plan (products, brands, recipes, materials, assay through the platform, option C in stages) and the product names page. Also called IAM, RBAC, single source of truth, master data management.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Fraunces:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+
+:root{
+  /* layout: one reading column, diagrams scroll inside their own boxes, options as 3 equal cards */
+  --paper:#f6f7fa; --card:#ffffff; --ink:#14203d; --muted:#5b6680; --line:#d6dbe6;
+  --navy:#16306e; --accent:#c8202f; --ok:#1d6b45; --warn:#8a5a00; --okbg:#e6f3ec; --warnbg:#fbf1dc;
+  --display:"Archivo", "Segoe UI", Arial, sans-serif; --body:"Public Sans", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1524; --card:#171f33; --ink:#e8ecf6; --muted:#a3adc4; --line:#2c3752;
+    --navy:#9db4f2; --accent:#ff7a85; --ok:#7fd2a6; --warn:#f0c36a; --okbg:#173527; --warnbg:#3a2f14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1524; --card:#171f33; --ink:#e8ecf6; --muted:#a3adc4; --line:#2c3752;
+  --navy:#9db4f2; --accent:#ff7a85; --ok:#7fd2a6; --warn:#f0c36a; --okbg:#173527; --warnbg:#3a2f14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:28px}
+header .topic{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,44px);letter-spacing:.02em;color:var(--navy);margin:0;line-height:1.05}
+header .finding{font-size:clamp(17px,2.4vw,21px);margin:10px 0 0;max-width:64ch;text-wrap:balance}
+header .rule{height:3px;background:linear-gradient(to right,var(--navy) 0 82%,var(--accent) 82% 86%,var(--navy) 86%);margin-top:18px}
+h2{font-family:var(--display);font-weight:700;font-size:21px;margin:0 0 4px;color:var(--navy);text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:16px;margin:0}
+p{margin:0;max-width:68ch}
+.sub{color:var(--muted);font-size:14.5px}
+section{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.dia{overflow-x:auto}
+.dia pre.mermaid{margin:0;min-width:640px;text-align:center;background:transparent;font-family:var(--body)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.opt .dia pre.mermaid{min-width:230px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qa .box{display:flex;flex-direction:column;gap:8px}
+.qa .q{font-size:13.5px;color:var(--muted)}
+.qa .a{font-family:var(--display);font-weight:700;font-size:17px;color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.num{display:flex;flex-direction:column;gap:2px}
+.num b{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px}
+.num small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.03em}
+.tag.rec{background:var(--okbg);color:var(--ok)}
+.tag.prop{background:var(--warnbg);color:var(--warn)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--display);font-size:13px;letter-spacing:.03em;color:var(--muted);font-weight:700}
+td:first-child{font-weight:700}
+td.n{white-space:nowrap}
+ol,ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+details{font-size:13.5px}
+summary{cursor:pointer;color:var(--muted)}
+summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+details pre{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px;font-size:12.5px;line-height:1.45}
+@media (max-width:820px){.opts,.qa{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dia pre.mermaid#ac-today{min-width:1000px}
+.dia pre.mermaid#ac-stages{min-width:1100px}
+.dia pre.mermaid#ac-model{min-width:860px}
+.dia pre.mermaid#md-today{min-width:1180px}
+.dia pre.mermaid#md-stages{min-width:1040px}
+.dia pre.mermaid#pn-today{min-width:1280px}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabbar .in{max-width:1040px;margin:0 auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:flex-end}
+.tabbar .name{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-right:10px;padding-bottom:9px}
+.tab{appearance:none;border:1px solid transparent;border-bottom:none;background:transparent;color:var(--muted);font:inherit;font-size:14.5px;font-weight:700;padding:8px 14px;border-radius:6px 6px 0 0;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--line);color:var(--navy);margin-bottom:-1px}
+.tab:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+.tab small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.panel[hidden]{display:none}
+.note{background:var(--warnbg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14.5px;max-width:1040px}
+.note p{max-width:none}
+.legacy main{padding-top:20px}
+.legacy{--paper:#f7f4ee; --card:#fffdf8; --ink:#171a16; --muted:#4b5148; --line:#d9d2c3;
+    --green:#2f5d3f; --gold:#8a5a14; --warn:#a3402b; --warn-bg:#f6e1da; --ok-bg:#dfeee2; --none-bg:#ebe6da;
+    --display:'Fraunces','Iowan Old Style',Georgia,serif; --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .legacy{--paper:#1f1e19; --card:#2b2a22; --ink:#f1ede3; --muted:#b9b3a3; --line:#4a473d;
+      --green:#9fd0a8; --gold:#e3b25a; --warn:#f0a391; --warn-bg:#4a2a22; --ok-bg:#24392a; --none-bg:#37352c;
+      color-scheme:dark;}}
+:root[data-theme="dark"] .legacy{--paper:#1f1e19; --card:#2b2a22; --ink:#f1ede3; --muted:#b9b3a3; --line:#4a473d;
+    --green:#9fd0a8; --gold:#e3b25a; --warn:#f0a391; --warn-bg:#4a2a22; --ok-bg:#24392a; --none-bg:#37352c;
+    color-scheme:dark;}
+.legacy *{box-sizing:border-box}
+.legacy{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.legacy main{max-width:1040px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:40px}
+.legacy header .topic{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.16em;color:var(--gold);margin:0 0 10px}
+.legacy h1{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance;max-width:22em}
+.legacy h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.legacy h3{font-family:var(--body);font-weight:600;font-size:1rem;margin:0 0 6px}
+.legacy p{margin:0 0 10px;max-width:68ch}
+.legacy .lead{color:var(--muted)}
+.legacy .status{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legacy .chip{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+.legacy section{display:flex;flex-direction:column;gap:14px}
+.legacy figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.legacy .scroll{overflow-x:auto}
+.legacy .mermaid{margin:0;text-align:center;font-family:var(--body)}
+.legacy .mermaid svg{max-width:none}
+.legacy .mermaid.seq svg{max-width:100%;height:auto}
+.legacy figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:80ch}
+.legacy details{margin-top:10px;font-size:13px}
+.legacy details summary{cursor:pointer;color:var(--green);font-weight:500}
+.legacy details pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;line-height:1.45}
+.legacy table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+.legacy .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.legacy th,.legacy td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.legacy th{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.legacy tr:last-child td{border-bottom:none}
+.legacy td:first-child{font-weight:500}
+.legacy .pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.legacy .pill.ok{background:var(--ok-bg);color:var(--green)}
+.legacy .pill.warn{background:var(--warn-bg);color:var(--warn)}
+.legacy .pill.none{background:var(--none-bg);color:var(--muted)}
+.legacy .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--muted)}
+.legacy .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.legacy .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.legacy .card .n{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--gold)}
+.legacy .card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
+.legacy .card dt{color:var(--muted);font-weight:500;white-space:nowrap}
+.legacy .card dd{margin:0}
+.legacy .rec{border-left:3px solid var(--green);padding-left:10px;font-size:14.5px}
+.legacy ol,.legacy ul{margin:0;padding-left:1.2em;max-width:72ch}
+.legacy li{margin:0 0 6px}
+.legacy a{color:var(--green)}
+.legacy a:focus-visible,.legacy summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.legacy .small{font-size:13.5px;color:var(--muted)}
+.legacy footer{border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="tabbar" aria-label="Pages"><div class="in" role="tablist"><span class="name">VAN PLATFORM</span><button class="tab" role="tab" id="tab-access" aria-controls="p-access" aria-selected="false" data-t="access">Access control<small>8 Dec, B chosen</small></button><button class="tab" role="tab" id="tab-design" aria-controls="p-design" aria-selected="false" data-t="design">Access design<small>5 Dec, recovered</small></button><button class="tab" role="tab" id="tab-master" aria-controls="p-master" aria-selected="false" data-t="master">Master data<small>8 Dec, option C chosen</small></button><button class="tab" role="tab" id="tab-names" aria-controls="p-names" aria-selected="false" data-t="names">Product names<small>8 Dec</small></button></div></nav>
+<section class="panel" role="tabpanel" id="p-access" aria-labelledby="tab-access" hidden><main>
+<header>
+  <p class="topic">ACCESS CONTROL</p>
+  <p class="finding">Every app shares 1 sign-in, but each person holds only 1 role per app, with no place, no end date and no second approver. O2S and C2M keep their rights in 2 different shapes, and only C2M checks them on the server. The page shows 3 ways to build 1 access model for every app, from O2S to the ERP. In the recommended way no running app changes until the new answers match the old ones. Read in the code on 8 Dec 2026. Nothing here is built.</p>
+  <div class="rule"></div>
+</header>
+
+<section>
+  <h2>Where things stand</h2>
+  <p class="sub">From the code and the platform records, 8 Dec 2026.</p>
+  <div class="box nums">
+    <div class="num"><b>1</b><span>role per person per app</span><small>The table allows no second role. Extra duties are kept inside each app.</small></div>
+    <div class="num"><b>2</b><span>shapes for rights</span><small>O2S: about 39 rights inside its 1 saved document. C2M: 51 actions in its own table.</small></div>
+    <div class="num"><b>1 of 2</b><span>apps check on the server</span><small>C2M checks every action on the server. O2S decides in the browser.</small></div>
+    <div class="num"><b>0</b><span>grants with a place or an end date</span><small>No plant, warehouse or department on a grant, and no access that ends by itself.</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why it matters before option C of the <a href="#master">master data</a></h2>
+  <p>The product register in stage 2 of option C asks "who may add a product, and for which company". The access model answers that question. If option C is built first, the register gets its own small rule, and later apps copy the pattern. This is the weakness you named.</p>
+</section>
+
+<section>
+  <h2>Today: who owns what</h2>
+  <p class="sub">The platform owns the person, the login and which role a person holds. Each app owns what its roles may do, and checks them its own way.</p>
+  <div class="box dia">
+<pre class="mermaid" id="ac-today">
+flowchart LR
+  subgraph P["Platform: 1 server, 1 sign-in"]
+    L["Person and login<br/>23 logins on 5 Dec"]
+    M["Who holds which role<br/>1 role per person per app"]
+    SA["System Administrator<br/>2 people"]
+    LOG["Access log<br/>cannot be edited"]
+  end
+  subgraph O["O2S"]
+    OR["Roles and about 39 rights<br/>inside its 1 saved document"]
+    OC["Checks rights in the browser"]
+  end
+  subgraph C["C2M"]
+    CR["Roles and 51 actions<br/>in its own table"]
+    CC["Checks every action<br/>on the server"]
+  end
+  H["HRMS<br/>own login, not joined"]
+  L --> M
+  M --> OC
+  M --> CC
+  SA -- "designs roles through<br/>each app's roles service" --> OR
+  SA --> CR
+  SA --> LOG
+  H -.-> L
+</pre>
+  </div>
+</section>
+
+<section>
+  <h2>What a full access model needs, and what exists</h2>
+  <p class="sub">The parts used by ERP systems such as SAP, Oracle, Dynamics 365, Odoo and ERPNext, and by the US NIST standard for role-based access (read on 5 Dec 2026).</p>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Part</th><th>What it answers</th><th>Today</th><th>Gap</th></tr></thead>
+    <tbody>
+      <tr><td>Person</td><td>Who is this human?</td><td>On the platform, separate from the login. A leaver is switched off, never deleted.</td><td>HRMS is not the source, so joiners and leavers are entered by hand.</td></tr>
+      <tr><td>Login and session</td><td>Is this really them?</td><td>1 login per person, company email, the password rule, everyone chooses a new password from 10 Dec.</td><td>A sign-in lasts 30 days and is not ended by a password change. Agents and outside systems have no login of their own.</td></tr>
+      <tr><td>Rights list</td><td>What can be done in each app?</td><td>Each app keeps its own list, in its own shape.</td><td>No common shape, so the platform cannot ask one question of every app.</td></tr>
+      <tr><td>Roles</td><td>Which rights go together as a job?</td><td>Designed by the System Administrator on 1 platform screen, kept by each app.</td><td>Roles of 2 apps cannot be compared or checked together.</td></tr>
+      <tr><td>Assignment</td><td>Who holds which role, where, and until when?</td><td>Person and role only.</td><td>No place (plant, warehouse, department), no dates, no stand-in, only 1 role per app.</td></tr>
+      <tr><td>Approval limits</td><td>Up to what amount may this person approve?</td><td>Fixed in each app's code by role name.</td><td>Not set anywhere central.</td></tr>
+      <tr><td>Conflict rules</td><td>Which 2 duties must never be held by 1 person?</td><td>5 pairs inside O2S. C2M's maker and checker inside C2M.</td><td>No rule across apps, for example raising a purchase in 1 app and approving its payment in another.</td></tr>
+      <tr><td>The check</td><td>May this person do this, here, now?</td><td>C2M asks on the server. O2S answers in the browser.</td><td>O2S's save accepts any signed-in login.</td></tr>
+      <tr><td>Record and review</td><td>Who gave what, and is it still right?</td><td>Every grant and change is logged; nobody can edit the log.</td><td>No second approver, and no regular review of who holds what.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>3 ways to build 1 model</h2>
+  <p class="sub">They differ in where roles and rights are kept, and who answers the check.</p>
+  <div class="opts">
+    <div class="box opt">
+      <h3>A. Keep today's split, and add to it</h3>
+      <div class="dia">
+<pre class="mermaid" id="ac-a">
+flowchart TB
+  A1["Platform: who holds which role,<br/>plus place and dates"] --> A2["Each app: its own roles,<br/>rights and checks"]
+</pre>
+      </div>
+      <p>Your ruling of 28 Oct 2026 stands. The platform adds place, dates and several roles to its own table. Each app keeps its rights, its shape and its own check.</p>
+      <p class="sub">Least change today. Every new app, and each part of the ERP, writes its own rights store. A rule across 2 apps cannot be checked.</p>
+    </div>
+    <div class="box opt">
+      <h3>B. The platform holds the whole model <span class="tag rec">CHOSEN, 8 DEC 2026</span></h3>
+      <div class="dia">
+<pre class="mermaid" id="ac-b">
+flowchart TB
+  B1["Each app: lists its rights,<br/>asks 1 question on the server"] --> B2["Platform: rights, roles,<br/>assignments with place and dates,<br/>conflict rules, reviews, log"]
+</pre>
+      </div>
+      <p>Each app lists its rights when it starts. Roles, assignments, approval limits and conflict rules sit in 1 set of platform tables. Each app asks 1 question on the server: may this person do this, here? Business rules inside a record, such as maker and checker, stay in the app.</p>
+      <p class="sub">Replaces point 5 of the 28 Oct ruling. Needs a change in each app, made one app at a time.</p>
+    </div>
+    <div class="box opt">
+      <h3>C. Run a ready-made identity system</h3>
+      <div class="dia">
+<pre class="mermaid" id="ac-c">
+flowchart TB
+  C1["Identity system:<br/>logins and roles"] --> C2["Platform"]
+  C1 --> C3["Apps and HRMS"]
+</pre>
+      </div>
+      <p>A separate product whose only job is sign-in and who may do what, like the key-card office of a building. Keycloak is one open-source example. Every app trusts it.</p>
+      <p class="sub">Best when many apps live on other servers. Another system to run, back up and learn, and the apps still need their own checks.</p>
+      <p><b>Set aside by your ruling of 8 Dec 2026:</b> VAN writes its own system and takes nothing from outside.</p>
+    </div>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Measure</th><th>A. Keep the split</th><th>B. Platform holds it</th><th>C. Identity system</th></tr></thead>
+    <tbody>
+      <tr><td>Risk to O2S and C2M today</td><td>Lowest</td><td>Low, if staged as below</td><td>Highest: the sign-in changes for everyone</td></tr>
+      <tr><td>1 place to see who may do what</td><td>No</td><td>Yes</td><td>Partly: roles yes, place and limits often still in the apps</td></tr>
+      <tr><td>Rules across apps</td><td>No</td><td>Yes</td><td>Partly</td></tr>
+      <tr><td>Ready for ERP parts on this server</td><td>Weak</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Ready for apps on other servers (HRMS)</td><td>No</td><td>Later, by adding a standard sign-in door</td><td>Yes</td></tr>
+      <tr><td>New system to run</td><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Fits the ruling of 8 Dec: own code, nothing from outside</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>You chose B on 8 Dec 2026.</b> <b>Why B.</b> It gives 1 model and 1 check for every app without adding a system to run, and it is VAN's own code, as ruled on 8 Dec 2026. The ERP will be built on this platform and use the model directly. If HRMS, which runs on its own server, has to share the sign-in, VAN can write a standard sign-in door (OpenID Connect, a published standard) into the platform later. That gives C's main benefit without taking a product from outside.</p>
+</section>
+
+<section>
+  <h2>Option B: the model</h2>
+  <p class="sub">A proposal to rule on. Roles are built from duties, and duties from rights, as on the 5 Dec page. The place levels follow your comment of 5 Dec: company, head office, plant, department, warehouse. The approval limit is drawn apart from place.</p>
+  <div class="box dia">
+<pre class="mermaid" id="ac-model">
+erDiagram
+  PERSON ||--o| LOGIN : "signs in with"
+  PERSON }o--|| PLACE : "home place"
+  PLACE ||--o{ PLACE : "contains"
+  APP ||--|{ RIGHT : "lists"
+  APP ||--o{ ROLE : "has"
+  ROLE ||--o{ ROLE_DUTY : "built from"
+  DUTY ||--o{ ROLE_DUTY : "used in"
+  DUTY ||--|{ DUTY_RIGHT : "made of"
+  RIGHT ||--o{ DUTY_RIGHT : "used in"
+  PERSON ||--o{ ASSIGNMENT : "is given"
+  ROLE ||--o{ ASSIGNMENT : "through"
+  PLACE ||--o{ ASSIGNMENT : "limited to"
+  DUTY ||--o{ CONFLICT_RULE : "never with"
+  ASSIGNMENT ||--o{ REVIEW : "checked in"
+  LOGIN ||--o{ ACCESS_LOG : "every change"
+  LOGIN {
+    string kind "person, agent or outside system"
+  }
+  PLACE {
+    string level "company, head office, plant, department, warehouse"
+  }
+  ROLE_DUTY {
+    number limit "approval limit, where the duty has one"
+  }
+  ASSIGNMENT {
+    date valid_from
+    date valid_to "empty means no end"
+    string given_by
+    string approved_by "second person, for sensitive roles"
+    string reason "job, stand-in or project"
+  }
+</pre>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Rule</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>1. Every check on the server</td><td>The browser only hides what a person cannot use. The server refuses it.</td></tr>
+      <tr><td>2. Roles are built from duties</td><td>A job role (for example Accounts Officer) is made of duties (for example Enter supplier invoices); a duty is made of the rights an app checks. Nothing is given to a person directly. Conflict rules are written once, on duties. From the 5 Dec page; Dynamics 365 and Oracle work this way. The examples are not agreed names.</td></tr>
+      <tr><td>3. Several roles per person</td><td>A person may hold more than 1 role in an app, for example Plant Manager and a stand-in for QC Head.</td></tr>
+      <tr><td>4. Every grant has a place</td><td>A plant role sees its own plant only, unless its place is the company.</td></tr>
+      <tr><td>5. Dates on every grant</td><td>A stand-in or project grant ends by itself.</td></tr>
+      <tr><td>6. Conflict rules across apps</td><td>A grant that breaks a pair of duties is refused, or needs a named exception.</td></tr>
+      <tr><td>7. A second approver for sensitive roles</td><td>For example System Administrator, CFO and approval roles. Others are given by the System Administrator alone.</td></tr>
+      <tr><td>8. A regular review</td><td>Each manager confirms the access of their people, for example every 3 months.</td></tr>
+      <tr><td>9. Agents and outside systems get their own login</td><td>With their own role, place and log, never a person's password.</td></tr>
+      <tr><td>10. People come from HRMS</td><td>A joiner, a move or a leaver in HRMS starts the change in access.</td></tr>
+      <tr><td>11. Part of the platform, in today's server</td><td>Its own tables, its own code folder and 1 check that every app calls. It can be split out into its own service later, if an app outside this server needs it. From the 5 Dec page.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Option B in 6 stages</h2>
+  <p class="sub">Each stage is its own piece and its own push, local database first. No running app changes until stage 2, and then only after the new answers match the old ones.</p>
+  <div class="box dia">
+<pre class="mermaid" id="ac-stages">
+flowchart LR
+  S0["0. Rulings<br/>this page and<br/>Ahmer's page"] --> S1["1. Platform tables<br/>and the 1 check,<br/>filled from today's data;<br/>apps unchanged"]
+  S1 --> S2["2. C2M asks the platform;<br/>its own check stays<br/>until they match"]
+  S2 --> S3["3. New apps use it<br/>from day 1: C2L,<br/>Nigehbaan, product register"]
+  S3 --> S4["4. O2S checks its saves<br/>on the server,<br/>then asks the platform"]
+  S4 --> S5["5. Switch on several roles,<br/>places, dates, conflict rules,<br/>reviews, agent logins, HRMS"]
+</pre>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Stage</th><th>What is done</th><th>Module</th><th>Done when</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>B ruled on 8 Dec 2026. Still to rule: the points below. Ahmer's page is read first.</td><td>Platform</td><td>Rulings recorded</td></tr>
+      <tr><td>1</td><td>New platform tables (migration P005 and on). Today's roles and rights of O2S and C2M are copied in. 1 check service. A daily report compares the platform's answer with each app's own answer.</td><td>Platform</td><td>0 differences for the agreed number of days</td></tr>
+      <tr><td>2</td><td>C2M asks the platform. Its own check runs alongside until they agree.</td><td>C2M (the collaborator's agreement)</td><td>C2M's own rights store retired</td></tr>
+      <tr><td>3</td><td>C2L, Nigehbaan and the product register of master data option C are built on it from day 1.</td><td>Each app</td><td>No new app keeps its own rights</td></tr>
+      <tr><td>4</td><td>O2S's save checks the person's rights on the server, then O2S reads them from the platform. The largest step.</td><td>O2S</td><td>O2S refuses on the server what its screen hides</td></tr>
+      <tr><td>5</td><td>Several roles, places, dates, conflict rules, reviews, agent logins, HRMS as the source of people. Shorter sign-ins that end when a password changes.</td><td>Platform</td><td>Each switched on by your ruling</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>What it protects</h2>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Aim</th><th>How option B serves it</th></tr></thead>
+    <tbody>
+      <tr><td>Confidentiality</td><td>The server sends a person only what their role and place allow. Cost, price and margin stay hidden from roles without the right, in every app.</td></tr>
+      <tr><td>Integrity</td><td>Only a person with the right can change data, checked on the server. Conflict rules and second approvers stop 1 person from controlling a whole process. The log cannot be edited.</td></tr>
+      <tr><td>Availability</td><td>The check runs inside the same server as the apps, so it adds no network step. Until stage 4 each app keeps its own check as a fall-back.</td></tr>
+      <tr><td>Accountability</td><td>Every grant has a giver, a reason and dates; every review is recorded.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>To confirm</h2>
+  <ol>
+    <li><b>Ahmer's page.</b> "VAN Systems Access Design" was deleted from claude.ai with the session that made it, on 6 Dec 2026. Its text was recovered on 8 Dec and is in the tab <a href="#design">Access design, 5 Dec</a>; its comment threads are lost. Does Ahmer's review still have to finish before stage 1?</li>
+    <li><b>Which option: ruled 8 Dec 2026, B.</b> The platform holds the whole model. This replaces point 5 of your 28 Oct ruling, that each app keeps its own roles.</li>
+    <li><b>Several roles per person.</b> Allowed in every app?</li>
+    <li><b>Place levels.</b> Is head office its own level, or the company? Are approval limits set as amounts per right, apart from place?</li>
+    <li><b>Second approver.</b> Which roles need one, and who approves?</li>
+    <li><b>Review.</b> How often, and who confirms?</li>
+    <li><b>The ERP: ruled 8 Dec 2026.</b> VAN builds its own ERP with its own code and its own documents. The best practice, documents and flowcharts of the world's ERP systems may be used as reference. Nothing is bought from outside.</li>
+    <li><b>HRMS.</b> When it becomes the source of people, and access to read it.</li>
+    <li><b>C2M</b> moves only with the collaborator's agreement.</li>
+    <li><b>Numbers.</b> O2S's rights count (about 39) and C2M's (51) come from the read of 5 Dec 2026 and should be counted again in stage 1.</li>
+  </ol>
+</section>
+
+
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<section class="panel" role="tabpanel" id="p-design" aria-labelledby="tab-design" hidden><div class="legacy"><main><div class="note"><p><b>Recovered page.</b> "VAN Systems Access Design", version of 5 Dec 2026 (the last one, live on 6 Dec). It was deleted from claude.ai with the session that made it and recovered on 8 Dec 2026 from this computer's Claude app. Its text is unchanged. Its comment threads were lost. Your answers in them, kept in the platform handoff: scope levels are company, plant, head office, department, warehouse, and authority and approval level; HRMS becomes the source of people; a second approval of access follows best practice but stays simple, switched on by how sensitive the role is; the C2M audit check was done (shown in To confirm). Later rulings: the ERP is VAN's own code and nothing is bought (8 Dec), so option C below is set aside. The <a href="#access">Access control</a> tab takes this page forward.</p></div>
+
+<header>
+  <p class="topic">VAN SYSTEMS ACCESS</p>
+  <h1>2 live apps keep roles in 2 different stores, 1 checks rights on the server and 1 in the browser, and 4 decisions are open before the ERP modules.</h1>
+  <p class="lead">For discussion between Tahir and the CTO. It shows how access works today in the platform, O2S and C2M, what an ERP will need that is missing, and a proposed foundation.</p>
+  <div class="status">
+    <span class="chip">5 December 2026</span>
+    <span class="chip">Nothing is built or changed</span>
+    <span class="chip">O2S and C2M keep working as they are</span>
+    <span class="chip">Database design is the next phase</span>
+  </div>
+</header>
+
+<section id="today">
+  <h2>How access works today</h2>
+  <p>The platform decides who a person is and which role they hold. Each app decides what that role may do, in its own store and its own way. Read from the code and the platform documents on 5 December 2026.</p>
+  <figure>
+    <div class="scroll"><pre class="mermaid">
+flowchart LR
+  P["Person<br/>signs in"] --> L
+  subgraph PLAT["PLATFORM"]
+    direction TB
+    L["Checks the login,<br/>gives a sign-in token<br/>(30 days)"]
+    SCR["People and access screen<br/>(System Administrator only)"]
+    R[("user_module_roles<br/>1 role per person per app")]
+    LOG[("platform_access_log<br/>rows cannot be edited")]
+  end
+  subgraph O2S["O2S"]
+    direction TB
+    OB["Browser decides every right,<br/>screen, price view<br/>and 2-person rule"]
+    OS["Server checks the sign-in only,<br/>then saves the whole<br/>data document"]
+    OD[("O2S data document<br/>roles, 39 rights,<br/>screen levels, 9 sign-offs")]
+  end
+  subgraph C2M["C2M"]
+    direction TB
+    CS["Server checks the right<br/>on each action, and removes<br/>cost, price and margin by role"]
+    CD[("c2m_role table<br/>roles and 51 rights")]
+  end
+  L -->|"role, each time<br/>O2S opens"| OB
+  OB -->|"save"| OS
+  OS --> OD
+  L -->|"role, on every<br/>request"| CS
+  CS --> CD
+  SCR -->|"gives a role<br/>to a person"| R
+  SCR -->|"designs roles"| OD
+  SCR -->|"designs roles"| CD
+  SCR -->|"every change"| LOG
+    </pre></div>
+    <figcaption>One sign-in and one screen for access, but 2 role stores in 2 shapes, and 2 places where a right is checked. The System Administrator designs roles through each app's own roles service.</figcaption>
+  </figure>
+
+  <div class="legend"><span><span class="pill ok">Server</span> the rule holds whatever the browser does</span><span><span class="pill warn">Browser only</span> the rule holds on screen, not underneath</span><span><span class="pill none">None</span> not there today</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>Platform</th><th>O2S</th><th>C2M</th></tr></thead>
+    <tbody>
+      <tr><td>People, logins, switch off</td><td>Owns it</td><td>Reads it</td><td>Reads it</td></tr>
+      <tr><td>Who holds which role</td><td>Owns it: 1 role per person per app</td><td>Reads it each time it opens</td><td>Reads it on every request</td></tr>
+      <tr><td>The roles and their rights</td><td>Stores none</td><td>Inside O2S's one data document. 39 rights, of which 26 are set by ticks and 13 are still fixed in O2S's code</td><td>In its own table. 51 rights in 4 groups, 6 built-in roles</td></tr>
+      <tr><td>Who designs a role</td><td>System Administrator, on Roles by app</td><td>Through the platform screen. O2S's own role tools are closed</td><td>Through the platform screen. C2M's own Roles screen is removed</td></tr>
+      <tr><td>Where a right is checked</td><td><span class="pill ok">Server</span></td><td><span class="pill warn">Browser only</span></td><td><span class="pill ok">Server</span></td></tr>
+      <tr><td>Limiting which data a person sees</td><td><span class="pill none">None</span></td><td><span class="pill warn">Browser only</span> a KAM's own clients; prices</td><td><span class="pill ok">Server</span> cost, price, margin; granted price lists</td></tr>
+      <tr><td>A second person must approve</td><td><span class="pill none">None</span> for access changes</td><td><span class="pill warn">Browser only</span> 5 pairs of duties, and maker cannot approve</td><td><span class="pill ok">Server</span> proposer cannot approve; rate check by a second person</td></tr>
+      <tr><td>Record of changes</td><td>Access changes. Rows cannot be edited</td><td>Inside the data document, so a save can overwrite it</td><td>Its own audit table; role design also goes to the platform log</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">C2M is the pattern to copy. O2S's gaps are already listed in the security register (S-01, S-05, S-18).</p>
+</section>
+
+<section id="gaps">
+  <h2>What an ERP needs that is missing</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Gap</th><th>Today</th><th>Why it matters for accounting, inventory and manufacturing</th></tr></thead>
+    <tbody>
+      <tr><td>Roles per person</td><td>1 role per app (ruled 26 Sept 2026)</td><td>A person who enters invoices and also reconciles the bank cannot be described without inventing a combined role for each mix</td></tr>
+      <tr><td>Scope on a role</td><td>None. Company is recorded for information only (ruled 27 Sept 2026)</td><td>A storekeeper for 1 warehouse, or an accountant for VAN but not VGreen, cannot be expressed</td></tr>
+      <tr><td>One shape for rights</td><td>O2S: rights, screen levels and sign-offs. C2M: actions</td><td>No report can answer "who can approve a payment" across apps</td></tr>
+      <tr><td>Conflict rules across apps</td><td>Inside O2S and C2M only</td><td>Nothing stops 1 person creating a supplier in one module and paying it in another</td></tr>
+      <tr><td>Dated and stand-in access</td><td>None. Leave cover is written into O2S's code by name</td><td>Cover for leave, auditors and trainees needs an end date</td></tr>
+      <tr><td>Approval and review of access</td><td>A change takes effect when the System Administrator saves; it is logged</td><td>Auditors ask who approved an access, and for a regular review of who holds what</td></tr>
+      <tr><td>Source of people</td><td>HRMS is a separate app with its own login</td><td>Joiners and leavers are entered twice; a leaver can keep access</td></tr>
+      <tr><td>Access for other systems</td><td>None</td><td>A bank link, a weighbridge or a mobile app needs its own identity, not a person's login</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="models">
+  <h2>What the reference systems do</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>System</th><th>The idea worth taking</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://csrc.nist.gov/projects/role-based-access-control/faqs">NIST RBAC standard (INCITS 359)</a></td><td>People get roles and roles get permissions. Roles can contain roles. Rules forbid one person holding conflicting roles</td></tr>
+      <tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/role-based-security">Microsoft Dynamics 365 Finance</a></td><td>Permissions are grouped into duties and duties into roles. Nothing is given to a person directly. <a href="https://learn.microsoft.com/en-ca/dynamics365/fin-ops-core/fin-ops/sysadmin/set-up-segregation-duties">Conflicts are checked</a> when a role is assigned</td></tr>
+      <tr><td><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fassc/role-types.html">Oracle Fusion</a></td><td>Job roles are built from duty roles. A separate layer limits <a href="https://docs.oracle.com/en/cloud/saas/applications-common/25b/faser/data-security.html">which data</a> a role reaches. No data access by default</td></tr>
+      <tr><td><a href="https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/implementing-a-derived-role-strategy">SAP S/4HANA</a></td><td>One reference role, copied for each company or plant. The copies differ only in that scope</td></tr>
+      <tr><td><a href="https://www.odoo.com/documentation/16.0/developer/reference/backend/security.html">Odoo</a> and <a href="https://docs.frappe.io/erpnext/user/manual/en/role-based-permissions">ERPNext</a></td><td>Role permissions per document type, then record rules that narrow a person to specific records</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Read on 5 December 2026 from the linked pages. Regular access reviews, dated access and HR as the source of joiners and leavers are common practice; no source was checked for those.</p>
+</section>
+
+<section id="proposal">
+  <h2>The proposed model</h2>
+  <p>Proposed, not ruled. A person is never given a permission directly. Table and column names come in the database phase.</p>
+  <figure>
+    <div class="scroll"><pre class="mermaid">
+flowchart TB
+  PER["Person"] --- ACC["Login"]
+  PER --> ASG["Assignment: a job role, a scope, a start date and an end date"]
+  SC["Scope: company, plant, department"] --> ASG
+  SOD["Conflict rules: pairs of duties one person may not hold"] -. "checked when a role is given" .-> ASG
+  ASG --> JR["Job role (example: Accounts Officer)"]
+  JR --> DU["Duty (example: Enter supplier invoices)"]
+  DU --> PM["Permission (example: invoice.create)"]
+  APP["Each app declares its own permissions"] --> PM
+  ASG -. "every change" .-> LOG[("Access log: rows cannot be edited")]
+  JR -. "every change" .-> LOG
+    </pre></div>
+    <figcaption>One store on the platform for every app. Job roles are what the business names; permissions are what an app's code checks; duties sit between them so conflict rules can be written once. The 3 examples are illustrations, not agreed names.</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll"><pre class="mermaid seq">
+sequenceDiagram
+  actor U as Person
+  participant A as App server (any module)
+  participant I as Access service (platform)
+  participant D as App data
+  U->>A: Asks to do something
+  A->>I: May this person do this, in this scope?
+  I-->>A: Yes or no, with the reason
+  alt Yes
+    A->>D: Does it, limited to the person's scope
+    A-->>U: Done
+  else No
+    A-->>U: Refused, and told who can do it
+  end
+    </pre></div>
+    <figcaption>Every module asks the same question in the same way, on the server. The browser only hides what the person cannot do.</figcaption>
+  </figure>
+</section>
+
+<section id="decisions">
+  <h2>The 4 decisions</h2>
+  <p>Each one changes the database design. Comments on any of them are welcome.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="n">1</span>
+      <h3>Where roles and rights are stored</h3>
+      <dl>
+        <dt>Today</dt><dd>Each app keeps its own. The platform screen talks to each app's roles service (ruled 28 Oct 2026, "Option A").</dd>
+        <dt>Proposed</dt><dd>The platform stores every app's roles, rights and assignments. Each app declares its permissions and asks the platform.</dd>
+        <dt>Gives</dt><dd>One report across apps, conflict rules across apps, and no roles store to build in each new module.</dd>
+        <dt>Costs</dt><dd>Both models run side by side until C2M and O2S move. It replaces the 28 Oct ruling.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <span class="n">2</span>
+      <h3>How many roles a person holds</h3>
+      <dl>
+        <dt>Today</dt><dd>1 per app. Extra duties sit in each app's own data (ruled 26 Sept 2026).</dd>
+        <dt>Proposed</dt><dd>Several job roles per person, each built from duties. Conflict rules stop bad pairs.</dd>
+        <dt>Gives</dt><dd>Real jobs can be described without a combined role for every mix of duties.</dd>
+        <dt>Costs</dt><dd>A longer assignment screen, and the business must write the list of conflicting duties.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <span class="n">3</span>
+      <h3>Scope and dates on an assignment</h3>
+      <dl>
+        <dt>Today</dt><dd>None. A role applies everywhere and has no end date.</dd>
+        <dt>Proposed</dt><dd>Each assignment names its scope and carries a start date and an optional end date.</dd>
+        <dt>Gives</dt><dd>VAN and VGreen, plants and warehouses can be separated. Leave cover becomes an assignment, not a code change.</dd>
+        <dt>Costs</dt><dd>Every list and report in a new module must respect scope from its first day.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <span class="n">4</span>
+      <h3>Where the check happens</h3>
+      <dl>
+        <dt>Today</dt><dd>C2M checks on the server. O2S checks in the browser.</dd>
+        <dt>Proposed</dt><dd>Every new module checks on the server, through one shared check, from its first day. O2S moves later as its own piece of work.</dd>
+        <dt>Gives</dt><dd>A right means the same thing in every module, and holds whatever the browser does.</dd>
+        <dt>Costs</dt><dd>Moving O2S is large, because its data is one document. It is not needed to start the ERP modules.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="standalone">
+  <h2>Standalone service, or part of the platform</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Option</th><th>What it is</th><th>Gives</th><th>Costs</th></tr></thead>
+    <tbody>
+      <tr><td>A. A separate part of the platform</td><td>Its own tables, its own code folder and one check that every module calls, inside today's server</td><td>Lowest cost. No new service to run. Can be split out later</td><td>Shares the server and the database with the apps</td></tr>
+      <tr><td>B. Our own separate service</td><td>Its own server. Apps call it over the network</td><td>Independent of any one app. Apps outside this server can use it</td><td>A second service to run and watch. A network call for each check. A sign-in standard to adopt</td></tr>
+      <tr><td>C. A bought or open-source identity product for sign-in, with our own store for business rights</td><td>The product handles logins and single sign-on. Roles, duties, scope and conflict rules stay ours</td><td>Sign-in features that already exist, such as single sign-on</td><td>Another system to host and learn. What it covers for ERP rights is to confirm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rec">Claude's recommendation to Tahir: option A now, built so it can become option B when an app outside this server needs it. The CTO's view on B and C is asked for.</p>
+</section>
+
+<section id="order">
+  <h2>Proposed order of work, with no stop for the live apps</h2>
+  <ol>
+    <li>Agree the model on this page.</li>
+    <li>Design the database on paper, then on the local database only.</li>
+    <li>Build the access service beside today's tables. O2S and C2M keep reading what they read today.</li>
+    <li>The first new ERP module uses the service from its first day.</li>
+    <li>People and access shows both for a period: today's stores for O2S and C2M, the new store for new modules.</li>
+    <li>C2M moves to the service, then O2S, each when its owner chooses.</li>
+  </ol>
+  <p class="small">Each step adds; none removes anything a live app reads.</p>
+</section>
+
+<section id="confirm">
+  <h2>To confirm</h2>
+  <ul>
+    <li>Which scope levels are needed: company, plant, warehouse, department, or others.</li>
+    <li>HRMS as the source of people: Tahir answered yes on 5 December 2026. HRMS is to be the centre for policy, attendance, payroll computation and HR data. Still open: how HRMS passes joiners and leavers to the platform. The Dropbox HR folder and the HRMS as it runs today were not read for this page.</li>
+    <li>Second approval of an access change: Tahir answered on 5 December 2026. Follow best practice but keep it simple at this stage. The design keeps the possibility of a second approval, switched on by the sensitivity and confidentiality of the role and its access level. Still open: which roles count as sensitive, and who the second approver is.</li>
+    <li>Whether sign-in rules (password length, 2-step sign-in, single sign-on) belong in this work or with the security department.</li>
+    <li>Option C: what an identity product would cover for VAN, and its hosting and running cost.</li>
+    <li>How many O2S roles exist today. The list lives in the live database and was not queried; the code seeds 10.</li>
+    <li>C2M's audit table: checked in full on 5 December 2026, from the code (not from the live database). Every C2M action that changes business data writes an audit row in the same save as the change: recipes, costs and rates, packing, labour and overhead, prices and price lists, settings, targets, clients, products, materials, nutrients, roles, access to price lists, deletions and taking out of use. Each O2S pull writes 1 row with its counts. 156 audit calls in all. 3 small exceptions write no audit row: marking notices as seen; the secret code of the public price link, when C2M first creates it; and a Company settings change waiting for the COO, which stays in its own request table until he decides. Notices, re-approval items, recipe steps and monthly reviews are kept in their own tables, beside an action that is audited. Still open: whether the 3 exceptions should also write an audit row.</li>
+    <li>The role and right counts on this page (39 and 26 for O2S, 51 for C2M) come from 2 read-only checks of the code on 5 December 2026 and were not recounted by hand.</li>
+  </ul>
+</section>
+
+<footer>
+  Sources inside VAN Systems: docs/ACCESS-MODEL.md, docs/ROLES-DESIGN.md, docs/PLATFORM-DESIGN.md, docs/SECURITY-REGISTER.md, server.js, apps/o2s (o2s.html, o2s-rolesvc.js), apps/c2m (c2m-routes.js, c2m-access.js). Outside sources are linked in the table above.
+</footer>
+
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></div></section>
+<section class="panel" role="tabpanel" id="p-master" aria-labelledby="tab-master" hidden><main><div class="note"><p><b>Your choice, 8 Dec 2026: option C</b> (the platform is the 1 door, in 4 stages). It waits for the access model in the <a href="#access">Access control</a> tab, because the product register needs it. Nothing of it is built.</p></div>
+<header>
+  <p class="topic">MASTER DATA</p>
+  <p class="finding">O2S and C2M keep the same 4 lists apart, and 12 products, 24 pack sizes, 32 recipes and 35 material costs do not match. 3 ways to reach 1 source. The safe one takes 4 stages and removes nothing until its replacement is proven. Read in the code and on the live site, 8 Dec 2026. Nothing here is built.</p>
+  <div class="rule"></div>
+</header>
+
+<section>
+  <h2>How far apart the 2 apps are today</h2>
+  <p class="sub">Live data, 8 Dec 2026. Read only.</p>
+  <div class="box nums">
+    <div class="num"><b>12</b><span>products in 1 app only</span><small>5 only in O2S, 7 only in C2M. 72 match.</small></div>
+    <div class="num"><b>24</b><span>products with different pack sizes</span><small>of the 72 that match</small></div>
+    <div class="num"><b>32</b><span>recipes that really differ</span><small>of 74 compared. 18 same, 19 differ in material spelling only, 5 have no O2S recipe.</small></div>
+    <div class="num"><b>35</b><span>material costs that differ</span><small>of 45 compared. O2S holds 52 materials, C2M 73.</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tahir's 3 questions</h2>
+  <div class="qa">
+    <div class="box">
+      <p class="q">Will moving master data to the platform hurt O2S or C2M?</p>
+      <p class="a">As 1 move, yes. In stages, no.</p>
+      <p>O2S reads its product list from its own saved document in about 20 places. C2M hangs every recipe, pack, cost and price on its own product number. C2M's month end stops if the O2S product list is missing. So each app keeps its own copy through every stage, and the copy is filled from 1 place.</p>
+    </div>
+    <div class="box">
+      <p class="q">How do the 2 apps stay in step, with no duplicate product?</p>
+      <p class="a">1 number per product, given in 1 place.</p>
+      <p>Today only the spelling joins the 2 apps. In the plan a product gets its number on the platform, both apps pick it from there, and neither can type a new name. A daily check lists every difference. The target is 0.</p>
+    </div>
+    <div class="box">
+      <p class="q">O2S still shows recipes that are out of date.</p>
+      <p class="a">O2S holds 50 recipes of its own.</p>
+      <p>They were loaded by code and then edited in O2S. C2M never reads them, and O2S never reads C2M's approved recipes. They still drive 3 things in O2S: the committed date, the "Value of loss, cost" figure on the Executive dashboard, and the RM Chain and RM Position reports. Stage 1 marks them, stage 3 replaces them.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Today: where each list is kept</h2>
+  <p class="sub">The platform holds no product, recipe or material data. The only link is C2M reading a copy of O2S.</p>
+  <div class="box dia">
+<pre class="mermaid" id="md-today">
+flowchart LR
+  subgraph O2S["O2S, Order to Ship: 1 saved document"]
+    OP["Products: 79<br/>no number, joined by spelling"]
+    OR["Recipes: 50<br/>1 per base"]
+    OM["Raw materials: 52<br/>each with a cost"]
+    OL["Lab templates: 65"]
+    OC["Cost sheet: 46 rows<br/>Packing prices: 32 rows<br/>read by nothing"]
+  end
+  subgraph C2M["C2M, Cost to Margin: database tables"]
+    CP["Products: 81<br/>each with a number"]
+    CR["Recipes: 88 versions, 84 approved<br/>1 per product"]
+    CM["Raw materials: 73<br/>dated rates"]
+    CA["Assay: 52 materials checked"]
+  end
+  subgraph PL["Platform"]
+    PP["Sign-in, people, roles<br/>no product, recipe or material data"]
+  end
+  subgraph NX["Not built yet"]
+    NG["Nigehbaan and C2L"]
+  end
+  OP -- "C2M reads a copy, read only:<br/>products, orders, production" --> CP
+  OR -. "no link: 32 really differ" .- CR
+  OM -. "no link: 35 costs differ" .- CM
+</pre>
+  </div>
+</section>
+
+<section>
+  <h2>What the code says about a move</h2>
+  <p class="sub">8 findings, each checked in the files named. They decide which option is safe.</p>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Finding</th><th>Where</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>O2S reads its product list from its own saved document in about 20 places, at the moment a screen opens.</td><td>o2s.html 3675, 3703</td><td>A list kept elsewhere must be copied into O2S. It cannot simply be switched.</td></tr>
+      <tr><td>O2S products carry no number. If 2 people save product changes at the same time, the later save replaces the whole list.</td><td>o2s.html 4022, 4069</td><td>The number must come from outside O2S, and adding a product must move out of the O2S form.</td></tr>
+      <tr><td>A rename in the O2S form does not carry to open orders. Old names are resolved by lists written inside the code.</td><td>o2s.html 25094, 23781, 23790</td><td>Renaming becomes 1 controlled job. Old names are kept as data, not as code.</td></tr>
+      <tr><td>C2M's month end reads the O2S product list. If the list is missing it stops with "O2S data has no product master".</td><td>c2m-o2s.js 39, 49</td><td>The O2S list stays in place through every stage.</td></tr>
+      <tr><td>In C2M every recipe, pack, cost version and price hangs on C2M's own product number.</td><td>c2m-engine.js 68 to 148</td><td>Moving that table touches every costing query. Adding 1 field to it does not.</td></tr>
+      <tr><td>O2S puts back about 13 recipes, its materials list, its cost sheet and its packing prices at every load, if they are missing.</td><td>o2s.html 3765 to 3790</td><td>They cannot be removed by cleaning the data. It needs an O2S code change.</td></tr>
+      <tr><td>Every platform data address today is for the System Administrator only. The platform has no screen for business data.</td><td>server.js 601 to 830</td><td>A product register needs its own screen and its own right.</td></tr>
+      <tr><td>C2M has no screen to add a stand-alone VAN brand product: only a variant, or a pack through a price list revision.</td><td>c2m-routes.js 1865, 1950</td><td>This is the likely reason Crop Star was renamed instead of Crop Force being added. The register closes the gap.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>3 ways to reach 1 source</h2>
+  <p class="sub">All 3 are proposals. Tahir picks 1 before anything is built.</p>
+  <div class="opts">
+    <div class="box opt">
+      <div><span class="tag prop">PROPOSAL</span></div>
+      <h3>A. Move all 5 lists to the platform in 1 build</h3>
+      <div class="dia"><pre class="mermaid" id="md-a">
+flowchart TB
+  A1["Platform tables:<br/>products, brands, recipes,<br/>materials, assay"] --> A2["O2S rewritten<br/>to read them"]
+  A1 --> A3["C2M rewritten<br/>to read them"]
+  A1 --> A4["Later apps"]
+</pre></div>
+      <p class="sub">The cleanest end state. Both running apps are rewritten around it, and the recipe sign-offs move with the recipes.</p>
+    </div>
+    <div class="box opt">
+      <div><span class="tag prop">PROPOSAL</span></div>
+      <h3>B. C2M is the master, O2S follows</h3>
+      <div class="dia"><pre class="mermaid" id="md-b">
+flowchart TB
+  B1["C2M holds the 5 lists"] --> B2["O2S reads C2M"]
+  B1 --> B3["Later apps<br/>read C2M"]
+</pre></div>
+      <p class="sub">The fastest. No platform list: Nigehbaan and C2L would depend on the costing app.</p>
+    </div>
+    <div class="box opt">
+      <div><span class="tag rec">RECOMMENDED</span> <span class="tag prop">PROPOSAL</span></div>
+      <h3>C. The platform is the 1 door, in 4 stages</h3>
+      <div class="dia"><pre class="mermaid" id="md-c">
+flowchart TB
+  C5["C2M keeps recipes, materials,<br/>assay and their sign-offs"] -- "gives" --> C1["Platform: product register<br/>and 1 reading door"]
+  C1 --> C2["O2S, C2M and later apps<br/>pick and read"]
+</pre></div>
+      <p class="sub">Every app asks the platform. Names and numbers live there. Recipes stay where their sign-offs already work, and are handed out through the platform.</p>
+    </div>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Option</th><th>Risk to the running apps</th><th>Meets Tahir's direction of 8 Dec</th><th>First result people see</th><th>What it costs</th></tr></thead>
+    <tbody>
+      <tr><td class="n">A. 1 build</td><td>High. O2S and C2M both change at their centre at the same time.</td><td>Yes, fully.</td><td>Only at the end.</td><td>The largest job. The recipe sign-off chain is rebuilt on the platform.</td></tr>
+      <tr><td class="n">B. C2M master</td><td>Low for C2M, medium for O2S.</td><td>No. C2M is the source, not the platform.</td><td>Early.</td><td>Later apps are tied to C2M. The repo rule says shared data goes through a platform service.</td></tr>
+      <tr><td class="n">C. 4 stages</td><td>Low at each stage. Each app keeps its copy until the new way has matched it.</td><td>Yes for every reader. 1 point needs his ruling: recipes are kept in C2M and served by the platform.</td><td>Stage 0 and stage 1, without waiting for the platform build.</td><td>More steps, and 2 copies of the product list for a time, kept in step by the daily check.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Option C in 4 stages</h2>
+  <p class="sub">Each stage can stop without undoing the one before. No dates are set.</p>
+  <div class="box dia">
+<pre class="mermaid" id="md-stages">
+flowchart LR
+  S0["Stage 0<br/>Match the 2 lists by hand<br/>no code"] --> S1["Stage 1<br/>O2S stops showing its own<br/>recipes and costs as current"]
+  S1 --> S2["Stage 2<br/>1 product register<br/>on the platform"]
+  S2 --> S3["Stage 3<br/>Recipes, materials and assay<br/>read through the platform"]
+  S3 -.-> S4{"Later decision:<br/>move the tables<br/>themselves?"}
+</pre>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Stage</th><th>What changes</th><th>Which part of the repo</th><th>Risk to the running apps</th><th>Done when</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0. Match by hand</td><td>1 sheet lists every difference: the 12 products, the 24 pack sizes, the name spellings. Tahir rules each line. The owners enter the rulings in each app. The working rule stays: new product in C2M first, then O2S letter for letter.</td><td>None. No code.</td><td>None.</td><td>Products in 1 app only: 12 to 0. Products with different pack sizes: 24 to 0.</td></tr>
+      <tr><td class="n">1. O2S recipes and costs</td><td>The O2S Recipes card says these are old working recipes and that the approved recipe is in C2M; editing closes. The material cost column and the dashboard "Value of loss, cost" leave O2S, because C2M owns cost (ruled 17 Oct 2026). The committed date and the RM reports keep running on the old recipes until stage 3.</td><td>O2S only. Its own session, with drawn options first.</td><td>Low. Nothing is removed from the data.</td><td>O2S screens showing a cost of their own: 2 to 0. O2S recipes shown as current: 50 to 0.</td></tr>
+      <tr><td class="n">2. Product register</td><td>2a. The platform gets a register: number, official name, owner, VAN brand or white label, pack sizes, in use. It is filled from C2M's 81 products and matched to O2S's 79. No app changes yet; a report shows the differences.<br/>2b. C2M adds, renames and retires through the register. Its products carry the number.<br/>2c. The O2S product form picks the name and packs from the register and adds only its own parts: base, form, group, lab template. Old spellings become "also known as" in data.<br/>2d. C2M joins O2S orders by the number, with the spelling as the fallback.</td><td>Platform first, then C2M, then O2S. 3 separate changes, never together.</td><td>Low to medium. Both apps keep their own copy. C2M's month end reads O2S as today.</td><td>The daily check shows 0 products without a number and 0 name or pack differences, for a run of days Tahir sets.</td></tr>
+      <tr><td class="n">3. Recipes, materials, assay</td><td>The platform hands out C2M's approved recipes, material names and assay to any app with the right. O2S's committed date and RM reports read them. O2S's own 50 recipes, 52 material costs, cost sheet and packing prices are archived and the code that puts them back is removed. Nigehbaan and C2L read the same door.</td><td>Platform, then C2M, then O2S.</td><td>Medium. It waits for "1 master formula per base product" in C2M (ruled 18 Oct 2026, not built), because O2S works per base.</td><td>Recipes held by O2S: 50 to 0. Material lists: 2 to 1. Costs held by O2S: 0.</td></tr>
+      <tr><td class="n">Later decision</td><td>Whether to move the recipe and material tables themselves from C2M to the platform. By then every app already reads through the platform, so a move would not be seen by them.</td><td>Platform and C2M.</td><td>Decided then.</td><td>Not set.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>6 safety rules for every stage</h2>
+  <div class="box">
+  <ol>
+    <li>Only new tables and new fields are added. Nothing is removed in the same push.</li>
+    <li>The old way keeps running until the new way has matched it for a run of days.</li>
+    <li>1 part of the repo per change: platform, C2M and O2S are changed one after the other, never together.</li>
+    <li>Local database first. Production by Tahir, by hand, when he chooses.</li>
+    <li>Each stage can stop without undoing the one before.</li>
+    <li>A product, recipe or material is changed only on Tahir's ruling.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2>To confirm</h2>
+  <div class="box">
+  <ul>
+    <li>Which option: A, B or C.</li>
+    <li>Recipes under option C: kept in C2M with their sign-offs and served by the platform, or held in platform tables. The ruling of 17 Oct 2026, "C2M owns cost, recipes and price", stands until Tahir changes it.</li>
+    <li>Who adds a product in the register. Today C2M lets the CFO and COO settle names; O2S lets the COO, CFO and Plant Manager save a product. Tahir said on 8 Dec that Abdul Majid also adds; his right is still open.</li>
+    <li>Whether anyone uses the O2S Recipes card, RM Chain and RM Position reports today. Not known. It decides how fast stage 1 can go.</li>
+    <li>Who may see a recipe in O2S once it comes from C2M. C2M limits who sees recipes.</li>
+    <li>How many days the new way must match the old before the old is closed. Not set.</li>
+    <li>Dates for each stage. Not set.</li>
+    <li>C2L has no code in the repo, so its needs are not known. Nigehbaan's plan has its own product and material tables and names no shared list; that plan would have to change.</li>
+    <li>The counts are from the live site on 8 Dec 2026. The recipe count is approximate: O2S keeps 1 recipe per base and C2M 1 per product, and some O2S recipes do not add up to 1.</li>
+    <li>The 12 products, by name. Only in O2S: V-Ferrous, Naya NPK- Powder, Naya Potash, ProMix Liquid, Liquid Bio Stimulant. Only in C2M: Grain Set Foliar, Max Humic Pellets, Max Urea, Germinator Pro P, Bio Dividend, Fusion Phosphate, Fusion Potash Granular. Each needs a ruling: add to the other app, or retire.</li>
+  </ul>
+  </div>
+</section>
+
+
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<section class="panel" role="tabpanel" id="p-names" aria-labelledby="tab-names" hidden><main><div class="note"><p><b>Your 5 comments of 8 Dec 2026</b> are on the earlier page "Product Names: One Source" and are answered there. In short: Crop Force 10 kg is the new name of the 20 kg Crop Star; Crop Star 1 kg stays until its packing material is used up, then stops; Abdul Majid also adds products; other modules should read products; all modules, C2L and Nigehbaan included, read 1 source on the platform for products, brands, recipes, materials and their assay. The plan for that is the <a href="#master">Master data</a> tab.</p></div>
+<header>
+  <p class="topic">PRODUCT NAMES</p>
+  <p class="finding">2 apps add product names today and only the spelling joins them. 3 ways to make 1 app the source. Checked in the code and on the live site, 8 Dec 2026.</p>
+  <div class="rule"></div>
+</header>
+
+<section>
+  <h2>Today: each app makes its own name</h2>
+  <p class="sub">C2M reads a copy of O2S. O2S reads nothing from C2M. No rule in either app says which comes first.</p>
+  <div class="box dia">
+<pre class="mermaid" id="pn-today">
+flowchart LR
+  subgraph O2S["O2S, Order to Ship"]
+    A["Back Office product form<br/>COO, CFO or Plant Manager"] --> B["O2S product list<br/>name, base, composition,<br/>form, packs, clients"]
+    B --> C["Purchase orders, batches, CoA<br/>each keeps the name as text"]
+  end
+  subgraph C2M["C2M, Cost to Margin"]
+    D["Add product and packs<br/>under a client"] --> E["C2M product<br/>official name and O2S spellings"]
+    E --> F["Recipe, cost, price lists, margin"]
+    G{"Name and pack size<br/>match a C2M product?"}
+    H["O2S names to settle<br/>sales with no cost"]
+  end
+  C -- "C2M pulls a copy, read only" --> G
+  G -- "yes" --> F
+  G -- "no" --> H
+  H -- "Tahir or Yawar picks the product<br/>and keeps the O2S spelling" --> E
+</pre>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Job</th><th>In O2S</th><th>In C2M</th></tr></thead>
+    <tbody>
+      <tr><td>Add a product</td><td>Back Office product form. COO, CFO or Plant Manager. Needs name, base, composition, form, production group, clients and pack sizes.</td><td>Add the product and its packs under a client. Then recipe, cost and price.</td></tr>
+      <tr><td>Rename</td><td>The form changes the product list only. Old orders and batches keep the old name. The "also known as" list is inside the code, so a safe rename is a code change.</td><td>Setup, Product names. Tahir or Yawar, no approval, every change logged. The old name stays as an O2S spelling, so old orders stay linked.</td></tr>
+      <tr><td>Stop selling</td><td>Deactivate: it can no longer be ordered; old orders and batches keep it.</td><td>Take a pack off a list, or take the product out of use. Nothing is deleted.</td></tr>
+      <tr><td>Knows the other app</td><td>No.</td><td>Yes, read only. C2M never changes O2S (D-85).</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>3 ways to make 1 source</h2>
+  <p class="sub">Nothing here is built. On 8 Dec 2026 Tahir pointed to option 3 and made it wider than names: the platform holds products, brands, recipes, materials and their assay, and every module reads from it.</p>
+  <div class="opts">
+    <div class="box opt">
+      <div><span class="tag prop">PROPOSAL</span></div>
+      <h3>1. C2M first</h3>
+      <div class="dia"><pre class="mermaid" id="pn-a">
+flowchart TB
+  A1["Product and packs<br/>added in C2M<br/>the 1 name"] --> A2["O2S form picks it<br/>from C2M's list"]
+  A2 --> A3["O2S adds its own parts<br/>base, group, clients,<br/>lab template"]
+  A1 -. "rename in C2M only" .-> A4["O2S shows the new name,<br/>old one kept as<br/>also known as"]
+</pre></div>
+      <p class="sub">A name cannot be typed in O2S. A product has its place for recipe, cost and price before its first order.</p>
+    </div>
+    <div class="box opt">
+      <div><span class="tag prop">PROPOSAL</span></div>
+      <h3>2. O2S first</h3>
+      <div class="dia"><pre class="mermaid" id="pn-b">
+flowchart TB
+  B1["Product added in<br/>O2S Back Office<br/>the 1 name"] --> B2["C2M picks it<br/>from O2S's list"]
+  B2 --> B3["C2M adds recipe,<br/>cost and price"]
+  B1 -. "rename in O2S only" .-> B4["A rename tool must be<br/>built in O2S first"]
+</pre></div>
+      <p class="sub">A name cannot be typed in C2M. A product must be in O2S before it can be costed.</p>
+    </div>
+    <div class="box opt">
+      <div><span class="tag prop">PROPOSAL</span></div>
+      <h3>3. 1 list on the platform <span class="tag rec">TAHIR'S DIRECTION, 8 DEC 2026</span></h3>
+      <div class="dia"><pre class="mermaid" id="pn-c">
+flowchart TB
+  C1["Product list on the platform<br/>name, packs, in use"] --> C2["O2S reads it"]
+  C1 --> C3["C2M reads it"]
+  C1 -.-> C4["Later apps read it"]
+</pre></div>
+      <p class="sub">Neither app owns the name. Both lose their add and rename.</p>
+    </div>
+  </div>
+  <div class="tw box">
+  <table>
+    <thead><tr><th>Option</th><th>Who types a new name</th><th>What must be built</th><th>What it costs</th></tr></thead>
+    <tbody>
+      <tr><td>1. C2M first</td><td>Whoever adds products in C2M today.</td><td>C2M: a read-only list of names and packs. O2S: the product form picks from that list and refuses any other name; old names become "also known as" from C2M's spellings.</td><td>O2S gets its first link to C2M. A new product cannot be ordered until it is in C2M.</td></tr>
+      <tr><td>2. O2S first</td><td>COO, CFO or Plant Manager, in Back Office.</td><td>O2S: a rename that carries old orders and batches. C2M: the add form picks from O2S names only.</td><td>A product must get its base and composition in O2S before C2M can cost it. O2S saves its whole state in 1 piece, so changes there carry more risk.</td></tr>
+      <tr><td>3. Platform list</td><td>1 screen on the platform.</td><td>A new platform table and screen, and changes in both apps.</td><td>The largest job of the 3. It touches the platform, O2S and C2M.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>A working rule for the team from today, with no code change</h2>
+  <div class="box">
+  <ol>
+    <li>A new product or pack goes into C2M first.</li>
+    <li>Then the same name goes into O2S Back Office, letter for letter.</li>
+    <li>A name is changed in C2M only (Setup, Product names). Nobody renames in the O2S form: it leaves old orders and batches under the old name.</li>
+    <li>Until O2S carries the new name, C2M keeps the old one as an O2S spelling and the data keeps flowing.</li>
+  </ol>
+  </div>
+</section>
+
+<section>
+  <h2>To confirm</h2>
+  <div class="box">
+  <ul>
+    <li>Crop Force, answered by Tahir on 8 Dec 2026: Crop Force 10 kg takes the place of Crop Star 20 kg. Crop Star 1 kg keeps its name until its packing material is used up, and is discontinued after that. Still open: live C2M shows the 1 kg as Crop Force too since 13:19 on 8 Dec, which does not match this; and whether Crop Force is NPK 12-12-18 (the product on live is still NPK 15-15-15).</li>
+    <li>Who adds a product in O2S. Tahir, 8 Dec 2026: "Abdul Majid also add". The O2S code lets only the COO, CFO and Plant Manager save the product form; the Production Manager is kept out of Back Office. Still open: does Majid add products today under another role, or is he to be given this right (an O2S change)?</li>
+    <li>Answered by Tahir on 8 Dec 2026: yes, under option 1 O2S people with no C2M access may read C2M's products ("they should be able to read products"). The list carries names and pack sizes only, no cost and no price.</li>
+    <li>White label client brands. Tahir, 8 Dec 2026: not sure, yes if it is possible; he asked how a brand reaches O2S, where it must be attached to a base. Under option 1 the base stays an O2S job: the name and packs come from C2M, and the person who opens the O2S product form picks that product and chooses its base there, as today. Still open: how C2M matches white label order lines was not read; to be checked before any build.</li>
+    <li>Answered by Tahir on 8 Dec 2026: the platform is to be the single source for products, brands, recipes, materials and their assay, and every module, C2L and Nigehbaan included, reads from that existing data. Still open: which piece is built first, and where each of the 5 lists is kept today (not yet mapped; C2L and Nigehbaan are not in this repo and were not read).</li>
+  </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Changes to this page</h2>
+  <div class="box">
+  <ul>
+    <li>8 Dec 2026: the Crop Force point under To confirm now carries Tahir's answer and the 2 points still open.</li>
+    <li>8 Dec 2026: Tahir's comment on who adds a product in O2S (Abdul Majid) recorded, with what the code allows.</li>
+    <li>8 Dec 2026: Tahir's yes recorded: O2S people may read C2M's product names and pack sizes.</li>
+    <li>8 Dec 2026: white label brands: Tahir's answer and his question on the base recorded, with how option 1 would handle the base.</li>
+    <li>8 Dec 2026: Tahir's direction recorded: the platform is the single source for products, brands, recipes, materials and assay. The mark moved from option 1 to option 3.</li>
+  </ul>
+  </div>
+</section>
+
+
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+(function(){
+  var t = document.documentElement.getAttribute('data-theme');
+  var dark = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  // keep each diagram's source before Mermaid replaces it
+  Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
+    var pres = p.querySelectorAll('pre.mermaid'), out = [];
+    Array.prototype.forEach.call(pres, function(pr, i){
+      var ta = document.createElement('textarea'); ta.innerHTML = pr.innerHTML;
+      out.push('%% ' + (pr.id || (p.id + '-' + (i + 1))) + '\n' + ta.value.trim());
+    });
+    var box = p.querySelector('pre.msrc'); if (box) box.textContent = out.join('\n\n');
+  });
+  if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
+    flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true }, sequence: { useMaxWidth: true },
+    themeVariables: { fontFamily: '"Public Sans", "Segoe UI", Arial, sans-serif', fontSize: '14px' } });
+  var done = {};
+  function show(k){
+    if (!document.getElementById('p-' + k)) k = 'access';
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){ b.setAttribute('aria-selected', b.dataset.t === k ? 'true' : 'false'); b.tabIndex = b.dataset.t === k ? 0 : -1; });
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){ p.hidden = p.id !== 'p-' + k; });
+    if (!done[k] && window.mermaid) { done[k] = 1; mermaid.run({ nodes: document.querySelectorAll('#p-' + k + ' pre.mermaid') }).catch(function(){}); }
+  }
+  document.querySelector('.tabbar').addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if (!b) return;
+    if (location.hash !== '#' + b.dataset.t) history.replaceState(null, '', '#' + b.dataset.t);
+    show(b.dataset.t); window.scrollTo(0, 0);
+  });
+  document.querySelector('.tabbar').addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var bs = Array.prototype.slice.call(document.querySelectorAll('.tab')), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    var n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click();
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var k = a.getAttribute('href').slice(1);
+    if (document.getElementById('p-' + k)) { e.preventDefault(); history.replaceState(null, '', '#' + k); show(k); window.scrollTo(0, 0); }
+  });
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  show((location.hash || '#access').slice(1));
+})();
+</script>
+</body>
+</html>

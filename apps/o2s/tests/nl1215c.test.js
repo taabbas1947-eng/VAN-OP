@@ -177,5 +177,5 @@ const revSheet = c => { run(c, 'state=ensureState(state)'); raise(c); wd(c); as(
   ok('Morning view: a run with no line id is found under the product name', html.includes("old[r.po+'|'+((typeof brandCanon==='function'?brandCanon(r.product):r.product))]"));
   ok('approving a move: a case on the target line is part of what is checked', /nlPackCases\(b\.l\)\.map\(function\(c\)\{ return c\.id\+':'/.test(html)); }
 
-ok('the build is 2026-12-15c, with its change log entry', /var BUILD_ID='2026-12-15c';/.test(html) && /ver:'2026-12-15c', date:'2026-12-15'/.test(html));
+ok('the build is 2026-12-15c or later, with its change log entry', /var BUILD_ID='2026-12-(15[c-z]|1[6-9][a-z]|[23]\d[a-z])';/.test(html) && /ver:'2026-12-15c', date:'2026-12-15'/.test(html));
 })().then(() => { process.exitCode = report('The brief, the 3 gaps and the rename (2026-12-15c, D-411 to D-413)') ? 1 : 0; }, e => { console.error(e); process.exitCode = 1; });

@@ -992,6 +992,12 @@
         "2026-12-15c: the brief (id, roles, parts per role, questions, own lines per role, the CFO asked); the stock move warning on both sheets, none without a case; a reverse after the check: nothing changed (reversed), changed (refused), no server (refused), signed out (at once); Add shipment record: nothing changed (saved), changed (refused), page left (refused), checked after its own checks; Vibrant: the product list, once only, brandCanon, units, pack sizes, CoA generic, the pack sheet, an open Vibrant line offered for the new name, old records unchanged, the load chain; the build; after the 2 reviews of 15 Dec: the brief's rename line, part 3 lines, part 5 answer, Haan/Nahi pictures, no empty picture; an existing Vibrant brand batch number is the same brand; an old Vibrant line keeps its name on packing and in the Pack list; the price check finds the old spelling; a moved run keeps its name (no Vibrant run onto a new-name PO); the Morning view finds a run with no line id; reports 1 row; a fresh state gets the specification; Add shipment record takes off held Kg; refusal wording per sheet; a case on the move target is checked; the approval warning names the approver.",
         "R-063, R-064, R-008 (D-411 to D-413)",
         "57 passed, 0 failed (15 Dec 2026)"
+       ],
+       [
+        "mv2c1215d.test.js",
+        "2026-12-15d: mvCols (2 columns, order kept, empty parts left out; narrower: 1 column built in reading order); mvPage left and right parts, headline above, a page with fewer parts; the COO page columns and nothing lost; the CSS for below 1,180 px, from 1,180 px and print at any paper width; screenMorning checks after drawing; the right column follows the page (fits: under the header; taller: scrolls until its end shows, back up brings its top; a fold opened keeps its place, also near the end of the page); crossing 1,180 px draws again; fold and fonts re-check; build, change log, Guide.",
+        "D-414",
+        "28 passed, 0 failed (15 Dec 2026)"
        ]
       ]
      }

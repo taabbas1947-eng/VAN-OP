@@ -22398,6 +22398,104 @@
      "p": "Review of the fixes, 15 Dec: an ended sign-in (401) says so and saves nothing; a merge made by the person's own save during the check still counts as a change; a complaint hold put on a run is a change; Keep the DC batch pressed during the check, or the multi-PO sheet moved to another step, saves nothing; a reversed run names the latest case that released it."
     }
    ]
+  },
+  {
+   "id": "D-411",
+   "title": "Read and sign brief: Fix this, aur customer will not lift (2026-12-15c)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-063",
+    "R-064"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel after the push of 2026-12-15b (all the recommended options), and 'GO AHEAD' on the brief text: a read and sign brief in O2S, in his Roman Urdu-English mix with screen names in English, for the roles in the case, the Supply Chain Officer and the CFO.",
+    "RS_BRIEFS id 2026-12-15c (parts n1 to n6)"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Who reads it"
+      ],
+      "rows": [
+       [
+        "n1 Fix this",
+        "KAM, Supply Chain, Warehouse, Supply Chain Officer, QA Inspector, Production Manager, Production, Plant Manager, CFO, COO"
+       ],
+       [
+        "n2 Raising a case",
+        "KAM, Supply Chain, Warehouse, COO"
+       ],
+       [
+        "n3 The case steps (each role its own lines)",
+        "QA Inspector, Production Manager, Production, Plant Manager, COO"
+       ],
+       [
+        "n4 The Not lifted hold and trucks",
+        "KAM, Supply Chain, Warehouse, Supply Chain Officer, COO"
+       ],
+       [
+        "n5 Packing on a case line",
+        "Production Manager, Production, Plant Manager, COO"
+       ],
+       [
+        "n6 The Cases and Fix asks list",
+        "KAM, Supply Chain, Warehouse, COO"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Each part has a picture of its steps and 1 question with 3 answers, as the 26 Nov whole packs brief. The text is the one Tahir approved on the review page 'O2S brief draft: Fix this and customer will not lift'. After the 2 reviews (Tahir, 15 Dec, panel): part 1 has 1 line on the rename for all roles; part 3 says to all roles that a run partly taken by a truck is not reversed, and to the Production Manager, Plant Manager and COO that a reverse is now saved on the latest records; the 3rd answer of part 5 is 'Pack dobara dabayein, KAM ko baad mein bata dein'. The pictures name their answers as on the approved page (Haan:/Nahi:, Release:/Keep:); part 6 has no picture."
+    }
+   ]
+  },
+  {
+   "id": "D-412",
+   "title": "The 3 gaps of 2026-12-15b: stock move warning; a reverse and Add shipment record on the latest records (2026-12-15c)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel after the push of 2026-12-15b (all the recommended options), and 'GO AHEAD' on the brief text: stock move onto a case line 'Warn, allow'; a reverse 'Check before saving'; Add shipment record 'Same check'.",
+    "fn nlMoveWarn, renderMoveStock, renderMoveApprove, applyCorrect, dfSubmitShipment, nlTkStart (rev, dfship), nlTkGuard, nlTkSig"
+   ],
+   "blocks": [
+    {
+     "p": "Moving packed stock (Supply Chain asks, the Plant Manager approves) onto a PO line with a case that is kept, releasing, at the floor, or closed with its short close still to decide shows the case on both sheets; the move can still be asked and approved."
+    },
+    {
+     "p": "A reverse of a packing run (Correct a record, Batch trace, or the case) and Correct a record > Add shipment record first pull the server's latest records, after their own checks, the same way as a truck sheet (nlTkGuard, strict): no server, nothing saved; the record changed meanwhile (a new truck on the run is now part of the signature), nothing saved and the person checks again; the sheet closed (or, for Add shipment record, the page left or the quantity changed) while checking, nothing saved. Signed out, they save at once as before."
+    },
+    {
+     "p": "Add shipment record never counts Kg on a Not lifted hold: its 'At most' takes the held Kg off the packed Kg, and its check reads the held runs too, so a hold put on while the page was open refuses the save (review 15 Dec, before the push). A refusal on a reverse or on Add shipment record says what to do on that sheet, not 'plan again'. Approving a move: a case raised on the target line while the sheet was open counts as a change, so the sheet is shown again with the warning; a person who cannot approve sees who approves."
+    }
+   ]
+  },
+  {
+   "id": "D-413",
+   "title": "Vibrant is Humi Grow Plus (Vibrant) in O2S (2026-12-15c)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 7 Dec 2026 (C2M handoff, D-231 day): the O2S rename comes as an O2S code change with the old name kept as an alias (BRAND_AKA), never through the product screen.",
+    "Tahir, 15 Dec 2026, panel: do the Vibrant rename.",
+    "fn productNamesV2, brandCanon, seedPackForBrand, coaGenericOf, brandsForPack; BRAND_AKA; BRANDMAP_FIX, packLineName, packBrandOpts, packBbState, packSimilarNos, entryLastPrice, ordGroupsHTML",
+    "Tahir, 15 Dec 2026, panel after the 2 reviews of 2026-12-15c: packing onto a PO line records the line's own name (an old Vibrant line keeps Vibrant: 1 line, 1 name); Orders by product, Shipped by product and the Morning view show both names as 1 row under Humi Grow Plus (Vibrant)."
+   ],
+   "blocks": [
+    {
+     "p": "Runs once on load (masters._namesV2): the product list gets Humi Grow Plus (Vibrant) with the whole specification of Vibrant (base, form, packs, clients, group); Vibrant stays, inactive, with aka = the new name; its lab template moves to the new name. BRAND_AKA maps Vibrant to the new name, so old orders, packing runs, trucks, CoAs and QA keep the name Vibrant and find the product through brandCanon (prices, lab templates, pack sizes, CoA generic, PO lines offered for packing). The pack sheet offers the new name; on an old Vibrant line it shows and records Vibrant (packLineName, packBrandOpts). A brand batch number already on Vibrant is the same brand, not 'a different brand' (packBbState, doPack, packSimilarNos). The last Vibrant price counts for the price check of a new-name order (entryLastPrice); a moved run keeps its name, so Vibrant stock is not offered for a new-name PO (1 line, 1 name; delta review 15 Dec). Orders by product, Shipped by product and the Morning view group both names as 1 row. On a fresh state, where the new name first comes as a map-only entry, it is given the specification of Vibrant. Nothing on any record is rewritten."
+    }
+   ]
   }
  ]
 }

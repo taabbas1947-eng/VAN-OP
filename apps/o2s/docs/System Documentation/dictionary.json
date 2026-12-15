@@ -3815,6 +3815,11 @@
         "On hold: customer will not lift",
         "A line whose packed stock is on a case's Not lifted hold, on the order screens (2026-12-15b).",
         "heldTagHTML"
+       ],
+       [
+        "Humi Grow Plus (Vibrant)",
+        "The product once called Vibrant; old records keep the name Vibrant (2026-12-15c, D-413).",
+        "BRAND_AKA, productNamesV2"
        ]
       ]
      }

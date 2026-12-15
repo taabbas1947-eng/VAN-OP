@@ -259,7 +259,7 @@ const ships = c => run(c, '(state.shipments||[]).filter(function(s){ return !s.v
 { /* the Morning view order panel shows the hold */
   const c = app(); one(c); raise(c); run(c, 'openOrder(' + JSON.stringify(OID) + ')');
   ok('the Morning view order panel says On hold: customer will not lift', /On hold: customer will not lift/.test(run(c, 'document.getElementById("drawer").innerHTML'))); }
-ok('the build is 2026-12-15b, with its change log entry', /var BUILD_ID='2026-12-15b';/.test(html) && /ver:'2026-12-15b', date:'2026-12-15', title:"Customer will not lift: the order screens, packing, the bags, the list and the truck sheet"/.test(html) && /New on 15 Dec \(2026-12-15b\)/.test(html));
+ok('the build is 2026-12-15b, with its change log entry', /var BUILD_ID='2026-12-(1[5-9]|[23]\d)[b-z]';/.test(html) && /ver:'2026-12-15b', date:'2026-12-15', title:"Customer will not lift: the order screens, packing, the bags, the list and the truck sheet"/.test(html) && /New on 15 Dec \(2026-12-15b\)/.test(html));
 ok('the 1-PO truck sheet and the batch change at loading are checked the same way, after their own checks', /nlTkStart\('disp'\)\) return;[^\n]*\n  const dispId=_uid\('DSP'\)/.test(html) && /if\(!c\)\{ toast\('That batch is no longer free[^\n]*\n  if\(_nlOk!==true&&typeof nlTkStart==='function'&&nlTkStart\('swap'/.test(html));
 ok('the packing correction sheets (Add missing packing, Write the packing record) warn the same way', html.indexOf("packConfirmGate(dfForm,'df')||((typeof nlPackGate==='function')?nlPackGate(dfForm,'df'):'')") > -1 && html.indexOf("packConfirmGate(lfForm,'lf')||((typeof nlPackGate==='function')?nlPackGate(lfForm,'lf'):'')") > -1);
 

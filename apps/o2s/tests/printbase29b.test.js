@@ -51,7 +51,7 @@ const mk = () => ({ masters: { products: [
   eq('Pack window for an Amino Acid batch still lists them', w.brandsForPack('Amino Acid'), ['Amino Acid', 'Max Amino', 'Tornado', 'Tornado 500 ML']);
   eq('the divert list (brandsForBase) is not widened', w.brandsForBase('Liquid Bio Stimulant'), ['Humi Cash', 'Liquid Bio Stimulant']);
   const app = html.slice(0, html.indexOf('/*SYSDOC_DATA_START*/'));
-  eq('brandsForPack is defined once and called in the Pack window and its multi-PO pre-select only (not the Divert list)', (app.match(/brandsForPack\(/g) || []).length, 3);
+  eq('brandsForPack is defined once and called in the Pack window, its multi-PO pre-select and packBrandOpts (2026-12-15c) only (not the Divert list)', (app.match(/brandsForPack\(/g) || []).length, 4);
   ok('the call is in renderPackModal', /brandsForPack\(b\.base\)/.test(grab('renderPackModal')));
 }
 { /* a link to its own base is ignored */
@@ -107,7 +107,7 @@ const mk = () => ({ masters: { products: [
   b._list[1].open = true; b.state.screen = 'today';
   eq('coming back to a screen does not borrow the other screen\'s open lists', draw(13), [false, false, false, false]);
   ok('the Pack window dropdown writes the brand\'s own base beside a borrowed brand and keeps the value plain', /<option value="\$\{x\}"/.test(grab('renderPackModal')) && /' \(base '\+_ob\+'\)'/.test(grab('renderPackModal')));
-  ok('a multi-PO batch pre-selects its brand from the Pack list', /brandsForPack\(b\.base\)\.indexOf\(_bs\[0\]\)>-1\) packForm\.brand=_bs\[0\]/.test(html));
+  ok('a multi-PO batch pre-selects its brand from the Pack list', html.includes("brandsForPack(b.base).map(function(x){ return (typeof brandCanon==='function')?brandCanon(x):x; }).indexOf((typeof brandCanon==='function'?brandCanon(_bs[0]):_bs[0]))>-1) packForm.brand=_bs[0];"));   /* 2026-12-15c: an old spelling counts */
   const r = grab('render');
   ok('render() notes the open ones before it draws and restores them after', r.indexOf('detCapture()') > -1 && r.indexOf('detRestore(_detC)') > r.indexOf('[state.screen])()'));
   eq('a missing view does not crash', (function () { const c = { console, state: { screen: 'today' }, $: () => null }; vm.createContext(c); vm.runInContext("var _detScr='';\n" + ['detList', 'detCapture', 'detRestore'].map(grab).join('\n'), c); return [c.detCapture(), c.detRestore(null)]; })().map(String), ['null', 'undefined']);

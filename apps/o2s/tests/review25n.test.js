@@ -11,7 +11,7 @@ const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, rep
     { po: 'P', lid: 'M', brand: 'X', kg: 999, stage: 'truck_planned', dispId: 'D6' }] } };
   vm.createContext(b); vm.runInContext(grab('lineOnTruckKg'), b);
   eq('planned + loading + old-style pending, not counted or voided or other lines', b.lineOnTruckKg({ po: 'P' }, { id: 'L', brand: 'X' }), 280); }
-ok('the backfill room takes off what is on a truck', /-_onT\)/.test(grab('dfSubmitShipment')) && /lid:l\.id/.test(grab('dfSubmitShipment')));
+ok('the backfill room takes off what is on a truck', /-_onT(-_nlH)?\)/.test(grab('dfSubmitShipment')) && /lid:l\.id/.test(grab('dfSubmitShipment')));
 /* old trucks with a dispatch id count as sold */
 { const b = { console }; vm.createContext(b); vm.runInContext(grab('saleLeft'), b);
   ok('an old approved truck with a dispatch id is a sale', b.saleLeft({ dispId: 'DSP1477', dcStatus: 'approved', kg: 10 }));

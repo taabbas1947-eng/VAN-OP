@@ -3805,6 +3805,16 @@
         "Fix asked",
         "A fix sent to the role that does it, with the asker's words.",
         "nlFixAsk"
+       ],
+       [
+        "Cases and Fix asks",
+        "The list of every customer will not lift case and every Fix asked, open and closed (2026-12-15b).",
+        "nlListRows"
+       ],
+       [
+        "On hold: customer will not lift",
+        "A line whose packed stock is on a case's Not lifted hold, on the order screens (2026-12-15b).",
+        "heldTagHTML"
        ]
       ]
      }

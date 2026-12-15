@@ -3105,7 +3105,10 @@
     "fn nlActionItems",
     "fn nlApplyPart",
     "fn nlBags",
-    "tests/nl1215a.test.js"
+    "tests/nl1215a.test.js",
+    "D-406",
+    "D-407",
+    "D-410"
    ],
    "blocks": [
     {
@@ -3166,6 +3169,9 @@
     },
     {
      "p": "Each step escalates after 2 working days (Sundays and the holiday list skipped): QA and the Production Manager's step to the Plant Manager, the Plant Manager's approval and the short close to the COO, the bags to the Production Manager. The raiser or the COO may cancel until any lot is reversed or released. On raise the customer's KAM, the Production Manager and the Plant Manager are told (Today, alert)."
+    },
+    {
+     "p": "2026-12-15b (D-406, D-407, D-410): while the lots are on the hold the order screens say On hold: customer will not lift and the next step comes from the case; packing onto the line warns first (the second Pack goes ahead); the bags step records the shift and the in-charge; a truck sheet opened before the release is refused when saved, naming the case."
     }
    ]
   },
@@ -3181,7 +3187,9 @@
     "D-402",
     "fn nlDoors",
     "fn nlFixAsk",
-    "fn nlFixAnswer"
+    "fn nlFixAnswer",
+    "D-408",
+    "D-409"
    ],
    "blocks": [
     {
@@ -3217,6 +3225,9 @@
        }
       ]
      }
+    },
+    {
+     "p": "2026-12-15b (D-408, D-409): a Fix asked not answered in 2 working days escalates to the COO. The people who may raise a case see every case and Fix ask in 1 list (Cases and Fix asks). Fix this is also in the Morning view order panel."
     }
    ]
   }

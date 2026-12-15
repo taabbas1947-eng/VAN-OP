@@ -4243,6 +4243,53 @@
      "p": "Steps: QA for pending lots on the reverse path still cleared; the Production Manager for pending lots with no open ask (reverse or ask); the Plant Manager for each open ask. The clock of each card: the raise (or the keep date); the Production Manager's from the latest withdrawal or refusal; the bags from the latest release. Escalation: 2 working days (cmpIsWorkDay). The Plant Manager's approval waits until no lot of the case waits for its reverse (plReady). A truck not gone that carries a lot of a case releasing it (any truck in release mode; one put together from the date in keep mode) is held until the bags are recorded (nlTruckHeldLot, nlLotCase)."
     }
    ]
+  },
+  {
+   "id": "LG-55",
+   "title": "The Not lifted hold on the order screens, and the truck sheet check (2026-12-15b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-064",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn heldPOHas, lineCmpHeld, orderCmpHeld, nlWhoNow, nlTkStart, nlTkGuard",
+    "D-406",
+    "D-410"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Question",
+       "Answer"
+      ],
+      "rows": [
+       [
+        "Is a line held?",
+        "Its bucket is QA Pre-shipment or Shipment, nothing is to inspect or cleared, and its held Kg (lotHeldWhy: complaint, QA or Not lifted) cover what it still owes; a Not lifted hold counts even when more is owed."
+       ],
+       [
+        "Is the order held?",
+        "Every line at the order's bucket is held."
+       ],
+       [
+        "Who acts now?",
+        "QA Officer (a cleared lot), Production Manager (reverse or ask), Plant Manager (an ask, once ready), else Supply Chain (bags on a truck that has not left)."
+       ],
+       [
+        "Truck sheet: which runs are checked?",
+        "The runs of the ticked lines that are free for a truck on the sheet's records (lotShipKg)."
+       ],
+       [
+        "Truck sheet: refused when",
+        "After the pull, a checked run is in a case releasing it, or reversed or part released by a case: refused, naming the case. Else, if any checked run changed (Kg, on trucks, cleared, reversed, void, QA hold, part releases, case): check the sheet again."
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

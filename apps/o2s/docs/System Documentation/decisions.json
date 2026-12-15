@@ -22278,6 +22278,126 @@
      "p": "Correct a record keeps its Void card greyed with the words 'Removed on 14 Dec 2026. A packing run is reversed: Fix this on the run (Batch trace) or on the order's product.' dfSubmitVoid refuses every call and changes nothing. Records voided before stay as they are."
     }
    ]
+  },
+  {
+   "id": "D-406",
+   "title": "The order screens show the Not lifted hold (2026-12-15b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel on the 7 'Things to know (not built)' of 2026-12-15a (OP-HANDOFF-O2S.md, 15 Dec): every option he picked was the recommended one: item 1, 'Show the hold': the line reads 'On hold: customer will not lift' with an Open the case button, the same way complaint holds show.",
+    "fn lineHeld, lineCmpHeld, orderCmpHeld, heldPOHas, nlHeldPOs, nlWhoNow, heldNextText, heldWhoText, heldTagHTML, openOrderSheet"
+   ],
+   "blocks": [
+    {
+     "p": "Until 2026-12-15b the order screens knew only complaint holds, so a line whose packed stock was all on the Not lifted hold still said Book & dispatch. Now the same path as complaint holds (16e) counts the Not lifted hold: the tag 'On hold: customer will not lift', the next step 'Customer will not lift: <case> (<where it stands>)', the owner from the case (the QA Officer, the Production Manager, the Plant Manager, or Supply Chain for bags on a truck that has not left), not stalled, not in the bucket owner's own list, and Open the case on the order sheet. A complaint hold reads exactly as before."
+    },
+    {
+     "p": "One difference from a complaint hold: a line on the Not lifted hold shows the case even when the line still owes more than is held, because the customer will not lift it; Supply Chain decides the short close. A case kept for the customer puts no hold, so nothing changes on the order screens."
+    },
+    {
+     "p": "Review of 15 Dec: the case shows over the owed rule only when nothing of the line is on a truck that has not left (a truck to load stays visible). The Morning view order panel shows the same tag."
+    }
+   ]
+  },
+  {
+   "id": "D-407",
+   "title": "Packing onto a line with a case warns; the bags step records the shift and the in-charge (2026-12-15b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064",
+    "R-052"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel on the 7 'Things to know (not built)' of 2026-12-15a (OP-HANDOFF-O2S.md, 15 Dec): every option he picked was the recommended one: item 2, 'Warn, allow': at packing entry 'Customer said they will not lift this line (case ...). Pack anyway?', Production can go on if the customer changed their mind; item 4, 'Record both': the bags step asks for the shift and the in-charge, both required.",
+    "fn nlPackCases, nlPackNote, nlPackGate, packConfirmBlock, packConfirmRefresh, doPack, submitProdQty, submitDivert, nlBagSIHTML, nlBagSIGate, nlBags"
+   ],
+   "blocks": [
+    {
+     "p": "A PO line with a case that is kept, releasing, at the floor or closed (not cancelled, not a duplicate, not lifted) shows the warning above the packs on every packing sheet (Pack, Produce and pack, Divert, and the 2 correction sheets). On the 3 live packing sheets the first Pack is stopped with the warning; the second Pack, for the same case and line, goes ahead. A different case or line asks again. The warning names Supply Chain's reason when it kept the line open."
+    },
+    {
+     "p": "The bags step (Bags emptied or relabelled) asks for the shift and the in-charge on the floor, from the same 2 lists as the Shift log and the packing sheets (masters.shifts, masters.incharges); both are required. They are saved on the case (bags.shift, bags.incharge), shown on the case page and written to the log."
+    },
+    {
+     "p": "Review of 15 Dec: the 2 correction sheets that write a packing row (Add missing packing, Write the packing record) warn and allow the same way. A closed case warns only while its short close is still to decide; once Supply Chain keeps the line open, or the line is closed short, the warning stops. The warning says to ask the KAM or Supply Chain. A packing run saved after the warning carries nlWarned (the case ids). Moving packed stock onto a case line (stock move) has no warning: known, not ruled."
+    },
+    {
+     "p": "Review of the fixes, 15 Dec: the line-fix packing sheet asks again for each new record (its acknowledgement is cleared after a save)."
+    }
+   ]
+  },
+  {
+   "id": "D-408",
+   "title": "Fix asked escalates to the COO after 2 working days; Fix this in the Morning view order panel (2026-12-15b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-063"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel on the 7 'Things to know (not built)' of 2026-12-15a (OP-HANDOFF-O2S.md, 15 Dec): every option he picked was the recommended one: item 5a, 'Escalate at 2 days': after 2 working days a Fix asked escalates to the COO, the same clock as case steps; item 3, 'Add it': each line in the Morning view order panel gets Fix this.",
+    "NL_ESC 'Fix asked': 'COO'; notify-routes.js ESC_TO; fn openOrder"
+   ],
+   "blocks": [
+    {
+     "p": "The clock starts when the fix is asked and counts working days (Sundays and the holiday list skipped, nlWorkDaysSince). Fix answered never escalates. The alert server escalates the same job to the COO. Fix this on each product of the Morning view order panel opens the same Fix this sheet as the order sheet."
+    }
+   ]
+  },
+  {
+   "id": "D-409",
+   "title": "One list of every case and Fix ask (2026-12-15b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-063",
+    "R-064"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel on the 7 'Things to know (not built)' of 2026-12-15a (OP-HANDOFF-O2S.md, 15 Dec): every option he picked was the recommended one: item 5b, 'List page': one list of every case and Fix ask, open, closed and cancelled, with customer, PO, Kg, step, owner and days open; anyone with the raise right can see it.",
+    "fn nlListMay, nlListRows, nlListOpen, nlListRender, nlTodayListCard, nlWorkDaysBetween"
+   ],
+   "blocks": [
+    {
+     "p": "Who sees it: whoever holds case.notlift_raise (KAM, Supply Chain, Warehouse, COO by default). Where: Cases and Fix asks on Today (under the complaints), and All cases and Fix asks on the Fix this sheet. Tabs Open, Closed, All; open first, oldest first; closed newest first. Each row: what, the record, Kg/L (cases), where it stands, who acts now (with Supply Chain when the short close is still to decide), who raised it and when, working days open (to the close for a closed one), and Open, which opens the case or the Fix ask. Nothing is written by the list."
+    },
+    {
+     "p": "Review of 15 Dec: a KAM sees only his own clients' cases (kamOwns) and the Fix asks he asked himself (R-051). The Today card is counted on the full records (nlFullRun), the same as the list. A closed case whose short close is still to decide counts as open. A case closed as Lifted or a duplicate shows no working days."
+    }
+   ]
+  },
+  {
+   "id": "D-410",
+   "title": "A truck sheet is saved on the latest records; the inspection says what was part released (2026-12-15b)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 15 Dec 2026, panel on the 7 'Things to know (not built)' of 2026-12-15a (OP-HANDOFF-O2S.md, 15 Dec): every option he picked was the recommended one: item 7, 'Refuse the save': the save is refused for released stock with 'This stock was released by case NL-... Reload and plan again'; nothing is counted twice; item 6, 'Add a note': the inspection stays valid for the stock that shipped and gets a line 'Part released X Kg on date, case NL-...'.",
+    "fn nlTkStart, nlTkGuard, nlTkSig, nlTkRefusal, nlTkCaseOf, mpCreate, saveDispatch, truckSwapBatch, nlInspPartNote"
+   ],
+   "blocks": [
+    {
+     "p": "A truck sheet stays open while the screen does not refresh, so it could be saved on old records: a run a case released after the sheet opened was counted twice (the truck's Kg on a reversed or cut run) until Supply Chain cancelled the truck. Now Plan the truck (mpCreate), the 1-PO truck sheet (saveDispatch) and a batch change at loading (truckSwapBatch) first pull the server's latest records (srvUpToDate, as every approval). If a run the sheet would take is in a case that released it, the save is refused, naming the case; if anything else about those runs changed, the person is asked to check the sheet again. The sheet is drawn again on the latest records. Signed out (no server), the sheet saves at once as before."
+    },
+    {
+     "p": "Inspections on file shows, under a passing inspection that was not withdrawn, each part release of a run it covers (the run's partReversed): 'Part released X of <bags batch> on <date>, case <case>' or, for D-401, 'one-off COO correction'. The inspection itself is not changed."
+    },
+    {
+     "p": "Review of 15 Dec: the check runs after the sheet's own checks (a missing field is said at once) and covers only the runs this truck would take. Nothing is saved when the sheet was closed or another sheet opened during the check, when the server cannot be reached or does not answer with the records (srvUpToDate strict: null; 25 seconds), or on a second tap while checking. A refusal names the case only for a hold, part release or reverse made after the sheet's records; an old part release of a closed case never blocks stock that came back. After a refusal the sheet's figures are refitted to what is ready now. Known: a case action saved between the check and the truck's own save (under a second) is still merged without a check, the same as every approval; a reverse made from an old correction sheet is not checked against new trucks."
+    },
+    {
+     "p": "Review of the fixes, 15 Dec: an ended sign-in (401) says so and saves nothing; a merge made by the person's own save during the check still counts as a change; a complaint hold put on a run is a change; Keep the DC batch pressed during the check, or the multi-PO sheet moved to another step, saves nothing; a reversed run names the latest case that released it."
+    }
+   ]
   }
  ]
 }

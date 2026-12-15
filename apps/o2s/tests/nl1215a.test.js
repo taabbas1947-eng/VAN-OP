@@ -147,7 +147,7 @@ const raise = (c, words, mode, until) => { run(c, 'nlRaiseOpen(' + JSON.stringif
   as(c, 'aliraza'); run(c, 'nlBags(state.nlCases[0].id)'); ok('a missing count is refused', !run(c, 'state.nlCases[0].bags'));
   run(c, 'nlBagForm={"' + A + '":{n:"160",how:"emptied"},"' + B + '":{n:"658",how:"relabelled"}}; nlBags(state.nlCases[0].id)'); ok('160 of 165 with no note is refused', !run(c, 'state.nlCases[0].bags') && /not 165/.test(run(c, 'toasts').join()));
   run(c, 'nlBagForm={"' + A + '":{n:"165"},"' + B + '":{n:"658",how:"relabelled"}}; nlBags(state.nlCases[0].id)'); ok('emptied or relabelled must be picked for each lot', !run(c, 'state.nlCases[0].bags') && /pick emptied or relabelled/.test(run(c, 'toasts').join()));
-  run(c, 'nlBagForm={"' + A + '":{n:"165",how:"emptied"},"' + B + '":{n:"658",how:"relabelled"}}; nlBags(state.nlCases[0].id)');
+  run(c, 'nlBagForm={"' + A + '":{n:"165",how:"emptied"},"' + B + '":{n:"658",how:"relabelled"}}; nlBagSI={shift:(state.masters.shifts||[])[0],incharge:(state.masters.incharges||[])[0]}; nlBags(state.nlCases[0].id)');   /* 2026-12-15b (D-407): the shift and the in-charge too */
   eq('recorded: the case closes', [main(c).st, run(c, 'state.nlCases[0].bags.rows.map(function(r){ return r.bags+" "+r.how; }).join("+")')].join(), 'closed,165 emptied+658 relabelled');
   ok('...no step is left on Today but the short close decision and the notices to read', run(c, 'nlActionItems()').every(i => ['Decide the short close', 'Not lifted case raised'].indexOf(i.label) > -1));
   /* Supply Chain keeps the line open, with a reason */
@@ -163,7 +163,7 @@ const raise = (c, words, mode, until) => { run(c, 'nlRaiseOpen(' + JSON.stringif
   run(c, 'TODAY=new Date("2026-12-17T07:00:00Z")'); eq('2 working days: the QA step goes to the Plant Manager', JSON.stringify(run(c, 'acEscalation(nlActionItems().filter(function(i){ return i.label==="Withdraw inspection for a case"; })[0])')), JSON.stringify({ days: 2, to: 'Plant Manager', stall: false }));
   eq('the working days skip Sunday 20 Dec: from Sat 19 Dec to Mon 21 Dec is 1', run(c, 'TODAY=new Date("2026-12-21T07:00:00Z"); nlWorkDaysSince("2026-12-19")'), 1);
   run(c, 'state.masters.holidays=[{date:"2026-12-25",name:"Quaid Day"}]'); eq('...and a holiday on the list (25 Dec): Thu 24 to Sat 26 is 1', run(c, 'TODAY=new Date("2026-12-26T07:00:00Z"); nlWorkDaysSince("2026-12-24")'), 1);
-  eq('the escalation targets', JSON.stringify(run(c, 'NL_ESC')), JSON.stringify({ 'Withdraw inspection for a case': 'Plant Manager', 'Release packed stock': 'Plant Manager', 'Approve part release': 'COO', 'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO' }));
+  eq('the escalation targets', JSON.stringify(run(c, 'NL_ESC')), JSON.stringify({ 'Withdraw inspection for a case': 'Plant Manager', 'Release packed stock': 'Plant Manager', 'Approve part release': 'COO', 'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO', 'Fix asked': 'COO' }));   /* 2026-12-15b (D-408) */
   ok('a notice to read never escalates', run(c, 'acEscalation(nlActionItems().filter(function(i){ return i.label==="Not lifted case raised"; })[0])') === null);
 }
 /* ===== 3. keep for the customer ===== */
@@ -270,6 +270,7 @@ const wd = c => { as(c, 'asif'); run(c, 'nlWithdraw(state.nlCases[0].id,"INS24NO
   const c = app(); raise(c); run(c, 'var _d=JSON.parse(JSON.stringify(state.nlCases[0])); _d.id="NLdup"; _d.at=state.nlCases[0].at; state.nlCases.push(_d)');
   as(c, 'saad'); run(c, 'nlCancelWhy="Maxim will lift after all"; nlCancel(state.nlCases[0].id)');
   eq('...the twin stays closed, no hold comes back', [run(c, 'nlMain(nlById("NLdup")).st'), run(c, 'lotShipKg(lotById("' + B + '"))')].join(), 'duplicate,2632');
+  run(c, 'var _nn0=nlNow; nlNow=function(){ return new Date(Date.parse(_nn0())+5).toISOString(); }');   /* 2026-12-15b: raised 5 ms after the cancel, never in the same millisecond (the check flaked 1 run in 3) */
   raise(c); eq('...a case raised after the cancel is a new case', run(c, 'nlMain(state.nlCases[0]).st'), 'release'); }
 { /* a reverse refused for another reason (the line would go below what has left) goes the part release way: no dead end */
   const c = app(); run(c, 'state.orders[0].lines[0].packed=4500'); raise(c);
@@ -302,7 +303,7 @@ const wd = c => { as(c, 'asif'); run(c, 'nlWithdraw(state.nlCases[0].id,"INS24NO
 ok('the Create shipment wizard stamps when the truck was put together', /by:state\.role,recordedAt:new Date\(\)\.toISOString\(\)\}\);/.test(grab('mpCreate')));
 
 /* ===== 7. wiring, Void, Guide, documentation ===== */
-ok('the build is 2026-12-15a, with its change log entry', /var BUILD_ID='2026-12-15a';/.test(html) && /ver:'2026-12-15a', date:'2026-12-15', title:"Fix this, and the case customer will not lift"/.test(html));
+ok('the build is 2026-12-15a or later, with its change log entry', /var BUILD_ID='2026-12-(1[5-9]|[23]\d)[a-z]';/.test(html) && /ver:'2026-12-15a', date:'2026-12-15', title:"Fix this, and the case customer will not lift"/.test(html));
 ['lotShipKg', 'lotAvail', 'pmvLotFree', 'dcfHeld', 'lotHeldWhy'].forEach(f => ok(f + ' reads the Not lifted hold', /nlLotHold/.test(grab(f))));
 ok('the truck allocation skips held lots too', /\(typeof nlLotHold==='function'&&nlLotHold\(p\)\)\)\) return; var cap=/.test(html));
 ok('render() clears the hold map', /nlHoldMapClear\(\); \}catch\(e\)\{\}   \/\* 2026-12-15a: the Not lifted holds \*\//.test(html));

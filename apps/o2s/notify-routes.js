@@ -78,7 +78,8 @@ const ESC_TO = {
   'Approve DC fix': 'COO', 'Print DC again': 'Plant Manager',   /* 2026-12-04b (D-395) */
   'Approve production fix': 'COO', 'Check production fix': 'Plant Manager',   /* 2026-12-04d (D-396) */
   'Withdraw inspection for a case': 'Plant Manager', 'Release packed stock': 'Plant Manager', 'Approve part release': 'COO',   /* 2026-12-15a: 2 working days (nlEscalation in o2s.html) */
-  'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO'
+  'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO',
+  'Fix asked': 'COO'   /* 2026-12-15b (D-408): Fix asked escalates to the COO after 2 working days */
 };
 const O2S_ROLES = ['COO', 'KAM', 'Supply Chain', 'Supply Chain Officer', 'Production', 'Production Manager', 'Plant Manager',
   'Warehouse', 'QA Inspector', 'Lab Rep', 'AQCM', 'QCM', 'CFO', 'Finance', 'Finance Desk Officer'];

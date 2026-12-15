@@ -1722,6 +1722,14 @@
        [
         "Everyone",
         "Fix this on any record: opens a fix they hold, or sends Fix asked to the role that does it"
+       ],
+       [
+        "KAM, Supply Chain, Warehouse (Senior Warehouse Officer), COO",
+        "See the list of cases and Fix asks (case.notlift_raise; 2026-12-15b, D-409)"
+       ],
+       [
+        "The COO",
+        "Gets a Fix asked after 2 working days (escalation, D-408)"
        ]
       ]
      }

@@ -7133,7 +7133,7 @@
         "object",
         "no",
         "null",
-        "at, by, rows (lotId, brandNo, expected, bags, note). Closes the case.",
+        "at, by, rows (lotId, brandNo, expected, bags, how, note), shift and incharge (2026-12-15b). Closes the case.",
         "nlBags"
        ],
        [

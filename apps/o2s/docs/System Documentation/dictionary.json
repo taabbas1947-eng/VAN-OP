@@ -3752,6 +3752,64 @@
      }
     }
    ]
+  },
+  {
+   "id": "DD-40",
+   "title": "Customer will not lift, and Fix this: the words (2026-12-15a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-063",
+    "R-064"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-402",
+    "D-403",
+    "LG-54"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Not lifted",
+        "Packed stock the customer will not take; while the case releases it, no truck can take it.",
+        "nlLotHold"
+       ],
+       [
+        "At VAN",
+        "Packed and on no truck (a planned truck counts).",
+        "nlAtVan"
+       ],
+       [
+        "Kept",
+        "Raised with keep: no hold until the release date.",
+        "nlKept"
+       ],
+       [
+        "Lifted",
+        "Every kept lot left on trucks: the case closed by itself.",
+        "nlMain"
+       ],
+       [
+        "Part release",
+        "The unshipped part of a run back to its batch; the run keeps what trucks took.",
+        "nlApplyPart"
+       ],
+       [
+        "Fix asked",
+        "A fix sent to the role that does it, with the asker's words.",
+        "nlFixAsk"
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

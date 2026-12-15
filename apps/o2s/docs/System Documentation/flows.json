@@ -2066,7 +2066,7 @@
      "note": "A packing run already inspected cannot be voided until the inspection is withdrawn; a run that was moved to another PO cannot be corrected on its own. Packed, dispatched and delivered can never be typed (R-009)."
     },
     {
-     "note": "The Guide (Why packing asks for the shift, the in-charge and the packs) names both routes since 11-03a: the record's Correct button and Void an entry under Correct a record; since 11-03b both are the packing area (COO, Plant Manager, Production Manager). Settled."
+     "note": "The Guide (Why packing asks for the shift, the in-charge and the packs) names both routes since 11-03a: the record's Correct button and Void an entry under Correct a record; since 11-03b both are the packing area (COO, Plant Manager, Production Manager). Settled. Since 2026-12-15a (D-405) Void an entry is removed: the run is reversed with Fix this or its Correct button."
     },
     {
      "note": "16b: a wrong month on the bag is corrected from Batch trace (the picker under the packing runs, Correct the month): the 2 month fields only, by the COO, the Plant Manager or the Production Manager (Production until 11-03b); once QA has cleared the run, QA withdraws the inspection first; a run already on a truck cannot be corrected (D-289, D-292)."
@@ -3085,6 +3085,138 @@
     },
     {
      "note": "Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026). A batch made for several POs is not fixed here yet."
+    }
+   ]
+  },
+  {
+   "id": "PF-30",
+   "title": "Customer will not lift (2026-12-15a)",
+   "owner": "Raiser; QA Officer; Production Manager; Plant Manager; production officer on the shift",
+   "rules": [
+    "R-064",
+    "R-003",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-403",
+    "D-404",
+    "fn nlRaise",
+    "fn nlActionItems",
+    "fn nlApplyPart",
+    "fn nlBags",
+    "tests/nl1215a.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Raiser (KAM, Supply Chain, Senior Warehouse Officer, COO)",
+       "QA Officer",
+       "Production Manager",
+       "Plant Manager",
+       "Production (shift officer)",
+       "Supply Chain"
+      ],
+      "steps": [
+       {
+        "role": "Raiser (KAM, Supply Chain, Senior Warehouse Officer, COO)",
+        "text": "The order, the product, Fix this: The customer will not lift this packed stock. Tick the lots still at VAN and write the customer's words and how you know.",
+        "kind": "start",
+        "rule": "R-064"
+       },
+       {
+        "role": "Raiser (KAM, Supply Chain, Senior Warehouse Officer, COO)",
+        "text": "Release for another PO, or keep for this customer until a date (up to 30 days)? release: Not lifted hold now; keep: no hold, release on the date, or Lifted when every kept lot ships.",
+        "kind": "decision",
+        "rule": "R-064"
+       },
+       {
+        "role": "QA Officer",
+        "text": "Withdraw inspection for a case: withdraw the inspection of each cleared lot that has not shipped (the reason is filled in).",
+        "kind": "step",
+        "rule": "R-055"
+       },
+       {
+        "role": "Production Manager",
+        "text": "Release packed stock: a lot nothing took is reversed; a lot a truck took part of, or partly moved to another PO, asks for a part release.",
+        "kind": "decision",
+        "rule": "R-064"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Approve part release, or refuse with a reason (back to the Production Manager). Never the asker.",
+        "kind": "decision",
+        "rule": "R-003"
+       },
+       {
+        "role": "Production (shift officer)",
+        "text": "Bags emptied or relabelled: the bags done for each lot (a note if not the expected count). The case closes; the stock is Ready to pack on its batch.",
+        "kind": "end",
+        "rule": "R-064"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "Decide the short close: ask for it by today's rule, or keep the line open with a reason. Outside the case.",
+        "kind": "step",
+        "rule": "R-049"
+       }
+      ]
+     }
+    },
+    {
+     "p": "Each step escalates after 2 working days (Sundays and the holiday list skipped): QA and the Production Manager's step to the Plant Manager, the Plant Manager's approval and the short close to the COO, the bags to the Production Manager. The raiser or the COO may cancel until any lot is reversed or released. On raise the customer's KAM, the Production Manager and the Plant Manager are told (Today, alert)."
+    }
+   ]
+  },
+  {
+   "id": "PF-31",
+   "title": "Fix this (2026-12-15a)",
+   "owner": "Everyone; each fix stays with its own roles",
+   "rules": [
+    "R-063"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-402",
+    "fn nlDoors",
+    "fn nlFixAsk",
+    "fn nlFixAnswer"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Anyone in O2S",
+       "The role that does the fix"
+      ],
+      "steps": [
+       {
+        "role": "Anyone in O2S",
+        "text": "Fix this on the record: pick what happened.",
+        "kind": "start",
+        "rule": "R-063"
+       },
+       {
+        "role": "Anyone in O2S",
+        "text": "Do you hold the fix? yes: its sheet opens (its own checks); no: write what is wrong and send it.",
+        "kind": "decision",
+        "rule": "R-063"
+       },
+       {
+        "role": "The role that does the fix",
+        "text": "Fix asked on Today: open the fix from the card, then Done, or Not needed with a reason.",
+        "kind": "step",
+        "rule": "R-063"
+       },
+       {
+        "role": "Anyone in O2S",
+        "text": "Fix answered on Today: read it.",
+        "kind": "end",
+        "rule": "R-063"
+       }
+      ]
+     }
     }
    ]
   }

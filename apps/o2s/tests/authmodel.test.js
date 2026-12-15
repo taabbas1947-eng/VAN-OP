@@ -173,16 +173,18 @@ const asRole = r => { B.state.role = r; };
     const DCF_LIVE = ['dc.fix_request','dc.fix_approve'];
     /* 2026-12-04d (D-396): fixing production went live on Tahir's rulings of 4 Dec; the ticks decide and the COO holds none */
     const PFX_LIVE = ['production.fix_request','production.fix_direct','production.fix_approve'];
-    eq('exactly the eleven Production codes, the eight Supply Chain ones, the two customer ones, the two DC fix ones and the three production fix ones are live',
-       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE).sort().join(','));
+    /* 2026-12-15a (D-403, D-404): customer will not lift went live on Tahir's rulings of 14 and 15 Dec; the ticks decide */
+    const NL_LIVE = ['case.notlift_raise','packing.part_release_request','packing.part_release_approve','case.notlift_bags'];
+    eq('exactly the eleven Production codes, the eight Supply Chain ones, the two customer ones, the two DC fix ones, the three production fix ones and the four customer will not lift ones are live',
+       Object.keys(B.RIGHTS_LIVE).sort().join(','), PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE, NL_LIVE).sort().join(','));
     ok('...and every one of them is true, not merely present',
-       PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
+       PROD_LIVE.concat(SC_LIVE, CUST_LIVE, DCF_LIVE, PFX_LIVE, NL_LIVE).every(c => B.RIGHTS_LIVE[c] === true), JSON.stringify(B.RIGHTS_LIVE));
     /* order.acknowledge is filed under Commercial but is Supply Chain work -
        Saad acknowledges the order. It is the one Commercial-filed code that went
        live, and it went live on a ruling, not by accident. */
     eq('...and the Commercial-filed codes that went live are exactly the ruled ones',
        B.RIGHTS.filter(r => r.dept === 'commercial' && B.RIGHTS_LIVE[r.code] === true).map(r => r.code).sort().join(','),
-       'customer.amend,customer.create,dc.fix_request,order.acknowledge');
+       'case.notlift_raise,customer.amend,customer.create,dc.fix_request,order.acknowledge');
 
     /* THE THING THAT FELL OUT OF IT, and the reason this change was worth making
        beyond the split itself. Seven rights carried legacy:{kind:'canEdit'}, which
@@ -289,6 +291,11 @@ const asRole = r => { B.state.role = r; };
     'production.fix_request': { handler: 'submitPfx',  since: '4 Dec 2026', why: 'Asking to fix a shift\u2019s output.' },
     'production.fix_direct':  { handler: 'submitPfx',  since: '4 Dec 2026', why: 'A small fix made directly, and checking Production\u2019s small asks.' },
     'production.fix_approve': { handler: 'approvePfx', since: '4 Dec 2026', why: 'Approving a big fix; the asker may not approve, nor the COO.' },
+    /* 2026-12-15a (D-403, D-404) - customer will not lift. Tahir, 14 and 15 Dec. Nothing could release part of a packing run before (D-401 was a code fix). */
+    'case.notlift_raise':           { handler: 'nlRaise',      since: '15 Dec 2026', why: 'Raising the case: the KAM, Supply Chain, the Senior Warehouse Officer or the COO.' },
+    'packing.part_release_request': { handler: 'nlAskPart',    since: '15 Dec 2026', why: 'Asking to release the unshipped part of a packing run.' },
+    'packing.part_release_approve': { handler: 'nlDecidePart', since: '15 Dec 2026', why: 'Approving that release; the asker may not approve, nor the COO.' },
+    'case.notlift_bags':            { handler: 'nlBags',       since: '15 Dec 2026', why: 'The production officer on the shift records the bags emptied or relabelled.' },
   };
   /* CLOSED GAPS — the third shape, neither of the two above. NOT a conversion:
      there is no old answer to freeze, because the old answer was "anyone, no
@@ -460,13 +467,19 @@ ROLES.concat(['Somebody New']).forEach(() => {});
    the rights are ticks, and the COO can tick them back on the access screen. */
 const DCF_CODES = ['dc.fix_request', 'dc.fix_approve'];
 const PFX_CODES = ['production.fix_request', 'production.fix_direct', 'production.fix_approve'];   /* 2026-12-04d (D-396): the same, for fixing production */
-B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
+const NLX_CODES = ['packing.part_release_request', 'packing.part_release_approve', 'case.notlift_bags'];   /* 2026-12-15a (D-404): the COO raises the case, but does not ask or approve a part release, nor record bags */
+B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.code) < 0 && NLX_CODES.indexOf(rt.code) < 0).forEach(rt => ok('the COO always has ' + rt.code, B.mayRole('COO', rt.code) === true));
 { const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedDcFixRightsV1'), sb); sb.seedDcFixRightsV1(m);
   const cooId = (m.masters.roles || []).filter(r => r && r.name === 'COO').map(r => r.id)[0];
   ok('the seed ticks both DC fix rights off for the COO (D-395)', !!cooId && DCF_CODES.every(c => m.masters.roleRights[cooId][c] === false && m.masters.roleRightsSet[cooId][c] === true)); }
 { const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedProdFixRightsV1'), sb); sb.seedProdFixRightsV1(m);
   const cooId = (m.masters.roles || []).filter(r => r && r.name === 'COO').map(r => r.id)[0];
   ok('the seed ticks the 3 production fix rights off for the COO (D-396)', !!cooId && PFX_CODES.every(c => m.masters.roleRights[cooId][c] === false && m.masters.roleRightsSet[cooId][c] === true)); }
+{ const m = JSON.parse(JSON.stringify({ masters: B.state.masters })); const sb = {}; require('vm').createContext(sb); require('vm').runInContext(H.grab('seedNotLiftRightsV1'), sb); sb.seedNotLiftRightsV1(m);
+  const id = n => (m.masters.roles || []).filter(r => r && r.name === n).map(r => r.id)[0], rr = m.masters.roleRights;
+  ok('the seed: the COO raises the case, and holds none of the other 3 (D-404)', rr[id('COO')]['case.notlift_raise'] === true && NLX_CODES.every(c => rr[id('COO')][c] === false));
+  ok('the seed: KAM and Supply Chain raise; the Production Manager asks; the Plant Manager approves; Production records the bags', rr[id('KAM')]['case.notlift_raise'] === true && rr[id('Supply Chain')]['case.notlift_raise'] === true && (!id('Production Manager') || rr[id('Production Manager')]['packing.part_release_request'] === true) && rr[id('Plant Manager')]['packing.part_release_approve'] === true && rr[id('Production')]['case.notlift_bags'] === true);
+  ok('the seed: the Plant Manager does not ask, the Production Manager does not approve, the Lab Rep holds nothing of it', rr[id('Plant Manager')]['packing.part_release_request'] === false && (!id('Production Manager') || rr[id('Production Manager')]['packing.part_release_approve'] === false) && ['case.notlift_raise'].concat(NLX_CODES).every(c => rr[id('Lab Rep')][c] === false)); }
 
 /* 2e. A role nobody has heard of gets nothing (except where the old rule really
    did say "anyone" — and that is recorded, not invented). */
@@ -1189,7 +1202,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
     ok('the seed writes no grant row for the COO: his row is exactly the one cooUnlockV1 wrote',
        JSON.stringify(b.state.masters.roleRights['coo']) === JSON.stringify(STATE.masters.roleRights['coo']),
        JSON.stringify(b.state.masters.roleRights['coo']));
-    ok('...and that row ticks every right (D-357), except the DC fix rights Tahir kept from the COO (D-395, 4 Dec)', B.RIGHTS.map(r => r.code).filter(c => c !== 'dc.fix_request' && c !== 'dc.fix_approve' && !/^production\.fix_/.test(c)).every(c => STATE.masters.roleRights['coo'][c] === true));
+    ok('...and that row ticks every right (D-357), except the DC fix rights Tahir kept from the COO (D-395, 4 Dec)', B.RIGHTS.map(r => r.code).filter(c => c !== 'dc.fix_request' && c !== 'dc.fix_approve' && !/^production\.fix_/.test(c) && !/^(packing\.part_release_|case\.notlift_)/.test(c)).every(c => STATE.masters.roleRights['coo'][c] === true));   /* 2026-12-15a: the test data's COO row predates the case rights (like the DC fix ones); seedNotLiftRightsV1 sets them, pinned in section 2d */
   }
   /* review 3 Nov: the first check above cannot see a seed that GRANTS to the COO (true over true changes nothing), so the
      original check is kept as well, on the raw test data where the COO step has not run: there the seed must create no row */
@@ -1880,6 +1893,11 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
     'production.fix_request':{ kind: 'hard',   scr: undefined },
     'production.fix_direct': { kind: 'hard',   scr: undefined },
     'production.fix_approve':{ kind: 'hard',   scr: undefined },
+    /* 2026-12-15a (D-403, D-404) */
+    'case.notlift_raise':           { kind: 'hard', scr: undefined },
+    'packing.part_release_request': { kind: 'hard', scr: undefined },
+    'packing.part_release_approve': { kind: 'hard', scr: undefined },
+    'case.notlift_bags':            { kind: 'hard', scr: undefined },
   };
   eq('every right in the catalogue is pinned here', B.RIGHTS.filter(r => !WANT[r.code]).length, 0);
   eq('and nothing pinned here has been dropped',
@@ -1988,7 +2006,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
 {
   const b = mk('COO');
   /* 2026-12-04d (D-396): the 3 production fix rights are new capabilities of 4 Dec, pinned in NEW_RIGHTS and dcfix/pfx tests, not conversions */
-  const PR = b.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code));
+  const PR = b.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code) && !/^(packing\.part_release_|case\.notlift_)/.test(r.code));   /* 2026-12-15a (D-404): the case rights are new capabilities too, pinned in NEW_RIGHTS and nl1215a */
   eq('eleven Production rights', PR.length, 11);
   /* TEN are conversions of the old hardRole(['Production']) gate. ONE —
      production.void, added 26 Aug — is a new capability with no old answer, and
@@ -2497,13 +2515,13 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
    TWELVE and there are TEN. Nothing pinned it, so the number was free to drift
    and be quoted back as fact. It is now tied to the catalogue itself. */
 {
-  const DEPT_N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code)).length;   /* 2026-12-04d: the fix rights apart, as in 31 */
+  const DEPT_N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code) && !/^(packing\.part_release_|case\.notlift_)/.test(r.code)).length;   /* 2026-12-15a: the case rights apart */   /* 2026-12-04d: the fix rights apart, as in 31 */
   eq('eleven Production rights in the department', DEPT_N, 11);
   /* The sentence is about what the PRODUCTION ROLE holds, not what the department
      contains — and since 26 Aug those are different numbers, because
      production.void went to the head instead. Tying the prose to the department
      total would have made the true sentence fail. */
-  const N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code)
+  const N = B.RIGHTS.filter(r => r.dept === 'production' && !/^production\.fix_/.test(r.code) && !/^(packing\.part_release_|case\.notlift_)/.test(r.code)
               && B.whoMayRight(r.code).indexOf('Production') >= 0).length;
   eq('...of which the Production role holds ten', N, 10);
   const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine',

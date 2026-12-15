@@ -7052,6 +7052,118 @@
      }
     }
    ]
+  },
+  {
+   "id": "SC-53",
+   "title": "nlCases, fixAsks, and partReversed on a packing run (new in 2026-12-15a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-063",
+    "R-064"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn nlRaise, nlAskPart, nlDecidePart, nlApplyPart, nlBags, nlCancel, nlScKeep, nlSeen, nlFixAsk, nlFixAnswer, nlFixAskSeen",
+    "D-402",
+    "D-403",
+    "D-404"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "nlCases[]",
+        "list",
+        "no",
+        "[] (ensureState)",
+        "1 entry per customer will not lift case.",
+        "nlRaise"
+       ],
+       [
+        ".id, .kind, .at, .by, .build",
+        "text, object",
+        "yes",
+        "",
+        "NL id; notlift; when and who raised it.",
+        "nlRaise"
+       ],
+       [
+        ".oid, .lid, .po, .client, .brand",
+        "text",
+        "yes",
+        "",
+        "The PO line.",
+        "nlRaise"
+       ],
+       [
+        ".mode, .until, .words",
+        "text",
+        "yes (until for keep)",
+        "release",
+        "release or keep; the release date; the customer's words.",
+        "nlRaise"
+       ],
+       [
+        ".lots[]",
+        "list",
+        "yes",
+        "",
+        "lotId, kg, shipKg, insKg, atVan, packSize, brandNo, baseNo, batchId, date: the lots as they were at the raise.",
+        "nlRaise"
+       ],
+       [
+        ".parts[]",
+        "list",
+        "no",
+        "[]",
+        "Part release asks: id, lotId, kg, packs, runKg, shipKg, at, by, status (asked, approved, refused), decidedBy, decidedAt, why.",
+        "nlAskPart, nlDecidePart"
+       ],
+       [
+        ".bags",
+        "object",
+        "no",
+        "null",
+        "at, by, rows (lotId, brandNo, expected, bags, note). Closes the case.",
+        "nlBags"
+       ],
+       [
+        ".cancelled, .sc, .seen[]",
+        "object, list",
+        "no",
+        "null, null, []",
+        "Cancelled (at, by, why); Supply Chain kept the line open (how, why, at, by); who read the notice (role, user, at).",
+        "nlCancel, nlScKeep, nlSeen"
+       ],
+       [
+        "fixAsks[]",
+        "list",
+        "no",
+        "[] (ensureState)",
+        "1 entry per Fix asked: id, at, by, type, recId, x, recLabel, door, doorKey, what, toRole, words, done (how, note, at, by), seenAt.",
+        "nlFixAsk, nlFixAnswer, nlFixAskSeen"
+       ],
+       [
+        "packingLog[] .partReversed[]",
+        "list",
+        "no",
+        "absent",
+        "The part released back to the batch: id, kg, packs, at, by, why, nl (the case).",
+        "nlApplyPart (and fixVT10507PartV1 for D-401)"
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

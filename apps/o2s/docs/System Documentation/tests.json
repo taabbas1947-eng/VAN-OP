@@ -176,6 +176,12 @@
         "2026-12-11a: fixVT10507PartV1 on the live records' own ids and figures (11 Dec): run PK5052-rjfr 3,060 to 2,400 Kg (600 packs), cleared and shipped 2,400, 660 Kg recorded as given back; VT10507 packed 9,035 and PO 22867 Max Zinc packed 5,032, each equal to its runs; 2,865 Kg ready to pack; produced 5,692 kept; DC 5243, the 16 Oct inspection, the 540 Kg move and every other run untouched; register once with fixed ids; a second load changes nothing; holds if the 2,632 Kg run is reversed first or after; a part-kept save is finished the same both ways; 15 changed-record cases do nothing (a truck loading more of the line, the batch closed or reconciled, a complaint hold among them); the every-load shipped routine (reconcileLotShipKgV1) runs first, as on load, and keeps 2,400 on DC 5243's exact lines; the register holds the real before figures; called after fixDC5310V1; changelog, D-401",
         "D-401",
         "42 passed, 0 failed (11 Dec 2026)"
+       ],
+       [
+        "nl1215a.test.js",
+        "2026-12-15a: the whole app on PO 22867 Max Zinc's live records of 11 Dec, the case walked end to end: who may raise; the form and its refusals; the Not lifted hold (lotShipKg, lotAvail, pmvLotFree, dcfHeld, lotHeldWhy); the notices, the steps and their alerts; QA withdraw and the reverse from the case, reasons filled in; part release asked, refused, asked again and approved, landing on D-401's figures (run 2,400, batch 6,403, line 2,400, register 3,060>2,400 765>600 3,060>2,400 7,063>6,403); bags refused then recorded, the case closes; 2 working days (Sunday, holidays); keep, the date, Lifted; cancel; a lot on a loading truck; the review fixes (a blocked withdrawal goes part release, trucks held after the hold, lifted only when gone, no defer, the Assigned KAM, duplicates, the approval waits for the reverse and is refused once cancelled, the register id; round 2: released from the run itself, cancel and reverse together, twins stay closed, a refused reverse goes part release, the Plant Manager refuses while it waits, a kept truck goes, a late truck sheet is stopped until the bags); Fix this on the 5 records and Fix asked answered; Void removed; Guide, alerts and wiring pins",
+        "D-402, D-403, D-404, D-405",
+        "181 passed, 0 failed (15 Dec 2026)"
        ]
       ]
      }
@@ -1246,7 +1252,7 @@
       "The page checks for changes every 7 seconds and for a newer build at most every 10 minutes.",
       "Sign-in failures and public lookups are counted in the server's memory; a restart clears them.",
       "The corrections switch is read by each person's page: a correction form or Fix sheet that was already open when the COO switched corrections off can still be saved, until that page next refreshes (since 11-03a).",
-      "A wrong shift or in-charge cannot be edited after saving: the record is reversed (its Correct button, or Void an entry under Correct a record: the COO, the Plant Manager or the Production Manager; since 11-03b) and it is entered again.",
+      "A wrong shift or in-charge cannot be edited after saving: the record is reversed (its Correct button or Fix this: the COO, the Plant Manager or the Production Manager; Void an entry was removed on 15 Dec 2026, D-405) and it is entered again.",
       "A PO line with no pack size saves packing without packs and without the tick.",
       "Reports show the first 500 rows; older rows need the period buttons or export.",
       "If Saad loads and Shoaib issues the gate pass (or the reverse), only the COO can review, or the 2 hour lapse lets the Plant Manager release.",

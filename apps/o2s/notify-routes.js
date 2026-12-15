@@ -24,6 +24,10 @@ const JOB_ROLES = {
   'Customer sent back': null, 'Approve move': ['Plant Manager'], 'Move refused': null, 'Check after move': ['Supply Chain'],
   'Approve DC fix': ['Plant Manager'], 'DC fix refused': null, 'Print DC again': ['Warehouse', 'Supply Chain', 'Supply Chain Officer'],   /* 2026-12-04b (D-395) */
   'Approve production fix': ['Plant Manager'], 'Check production fix': ['Production Manager'], 'Production fix refused': null,   /* 2026-12-04d (D-396) */
+  /* 2026-12-15a (D-402 to D-404): customer will not lift, and Fix this. Fix asked goes to the role that does the fix; Fix answered to the person who asked */
+  'Withdraw inspection for a case': ['QA Inspector'], 'Release packed stock': ['Production Manager'], 'Approve part release': ['Plant Manager'],
+  'Bags emptied or relabelled': ['Production'], 'Decide the short close': ['Supply Chain'], 'Not lifted case raised': ['KAM', 'Production Manager', 'Plant Manager'],
+  'Fix asked': null, 'Fix answered': null,
   'Duplicate number': ['Supply Chain'], 'Pack': ['Production'], 'Name a cover': ['Plant Manager'], 'Rework lot': ['Production'],
   'Assign sample': ['QCM'], 'Lab test': null, 'Lab late': ['Plant Manager'], 'Lab QC': ['Lab Rep'], 'Correct COA': ['Lab Rep'],
   'Review': ['AQCM', 'Plant Manager'], 'Approve': ['QCM'], 'Print price': ['Finance', 'Finance Desk Officer'],   /* 2026-11-04a (D-367) */ 'Load': ['Warehouse'],
@@ -72,7 +76,9 @@ const ESC_TO = {
   'Pack': 'Production Manager', 'Pack from base': 'Plant Manager', 'Stuck at packing': 'COO', 'Check after move': 'Plant Manager',
   'Duplicate number': 'Plant Manager', 'Lab test': 'QCM',
   'Approve DC fix': 'COO', 'Print DC again': 'Plant Manager',   /* 2026-12-04b (D-395) */
-  'Approve production fix': 'COO', 'Check production fix': 'Plant Manager'   /* 2026-12-04d (D-396) */
+  'Approve production fix': 'COO', 'Check production fix': 'Plant Manager',   /* 2026-12-04d (D-396) */
+  'Withdraw inspection for a case': 'Plant Manager', 'Release packed stock': 'Plant Manager', 'Approve part release': 'COO',   /* 2026-12-15a: 2 working days (nlEscalation in o2s.html) */
+  'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO'
 };
 const O2S_ROLES = ['COO', 'KAM', 'Supply Chain', 'Supply Chain Officer', 'Production', 'Production Manager', 'Plant Manager',
   'Warehouse', 'QA Inspector', 'Lab Rep', 'AQCM', 'QCM', 'CFO', 'Finance', 'Finance Desk Officer'];

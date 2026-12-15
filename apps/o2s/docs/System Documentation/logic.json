@@ -4151,6 +4151,98 @@
      "p": "Going up on a PO batch: the line takes min(Kg, ordered - produced); the rest is aboveOrderKg. Coming down: off aboveOrderKg first, then the line, never below 0. Made, yield and last-close variance (planned - made) follow."
     }
    ]
+  },
+  {
+   "id": "LG-54",
+   "title": "Customer will not lift: each lot's path and the case's state (2026-12-15a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-064",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn nlPath, nlLotState, nlMain, nlHoldMap, nlLotBlock, nlWorkDaysSince, nlEscalation",
+    "D-403",
+    "D-404"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Lot (live records)",
+       "Path or state"
+      ],
+      "rows": [
+       [
+        "At VAN",
+        "packed Kg minus shipKg (a truck counts from the day it is planned)"
+       ],
+       [
+        "Nothing on any truck, not moved",
+        "reverse; QA withdraws first if cleared (insKg)"
+       ],
+       [
+        "A truck took part, partly moved, its inspection cannot be withdrawn, or its reverse is refused for another reason",
+        "part release (no QA step)"
+       ],
+       [
+        "Reversed, or the run carries this case's part release and nothing is at VAN",
+        "released"
+       ],
+       [
+        "Nothing at VAN and no truck still at the plant",
+        "lifted (all left on trucks)"
+       ],
+       [
+        "Nothing at VAN, but on a truck not yet gone",
+        "waits; a truck put together after the hold cannot load (cmpTruckHeld)"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Case",
+       "When"
+      ],
+      "rows": [
+       [
+        "cancelled",
+        "cancelled"
+       ],
+       [
+        "closed",
+        "bags recorded"
+       ],
+       [
+        "duplicate",
+        "an earlier open case holds the same lot (raised at the same moment on 2 screens)"
+       ],
+       [
+        "floor",
+        "no lot pending, at least 1 released"
+       ],
+       [
+        "lifted",
+        "no lot pending, none released"
+       ],
+       [
+        "kept",
+        "keep chosen and today before the date"
+       ],
+       [
+        "release",
+        "otherwise: Not lifted hold on every pending lot"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Steps: QA for pending lots on the reverse path still cleared; the Production Manager for pending lots with no open ask (reverse or ask); the Plant Manager for each open ask. The clock of each card: the raise (or the keep date); the Production Manager's from the latest withdrawal or refusal; the bags from the latest release. Escalation: 2 working days (cmpIsWorkDay). The Plant Manager's approval waits until no lot of the case waits for its reverse (plReady). A truck not gone that carries a lot of a case releasing it (any truck in release mode; one put together from the date in keep mode) is held until the bags are recorded (nlTruckHeldLot, nlLotCase)."
+    }
+   ]
   }
  ]
 }

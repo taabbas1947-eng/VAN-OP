@@ -47,7 +47,8 @@ Object.keys(WANT).forEach(role => { const b = mk(role, true);
   { const b = mk('Plant Manager', true, { lfForm: { reason: 'checked on paper' }, _lfCtx: () => ({ o: {}, l: {} }) }); vm.runInContext(grab('_lfGuard') + '\nvar DF_LINEFIX_WHO="W";', b);
     ok('the Plant Manager passes all 3', ['rec', 'cut', 'date'].every(m => b._lfGuard(m) !== null)); } }
 /* 5. the save buttons check the area, not only the screen */
-[['dfSubmitProduction', 'production'], ['dfSubmitPacking', 'packing'], ['dfSubmitVoid', 'void'], ['dfSubmitShipment', 'shipment'], ['dfSubmitPO', 'po']].forEach(([fn, area]) => {
+/* 2026-12-15a (D-405, Tahir 14 Dec): Void is removed for packing runs, so dfSubmitVoid refuses everyone; pinned in nl1215a.test.js */
+[['dfSubmitProduction', 'production'], ['dfSubmitPacking', 'packing'], ['dfSubmitShipment', 'shipment'], ['dfSubmitPO', 'po']].forEach(([fn, area]) => {
   const src = grab(fn);
   ok(fn + ' asks dfMay(\'' + area + '\') first', src.indexOf("if(!dfMay('" + area + "'))") > -1 && src.indexOf("if(!dfMay('" + area + "'))") < 120);
   Object.keys(WANT).forEach(role => { const b = mk(role, true, { dfForm: { reason: '' }, dfReasonOk: () => false, state: { role, dataFixEnabled: true, orders: [], batches: [], packingLog: [] } });
@@ -84,7 +85,7 @@ function correctRun(role) {
   ok('Majid: Order / PO is greyed, for the COO and CFO', /<b>Order \/ PO<\/b><div class="muted"[^>]*>For the COO and CFO/.test(h));
   ok('Majid: Shipment is greyed, for the COO, Plant Manager and Supply Chain', /Shipment \/ Delivery<\/b><div class="muted"[^>]*>For the COO, Plant Manager and Supply Chain/.test(h));
   ok('Majid: Correct values says Produced only', /Correct values<\/b> <span[^>]*>\(Produced only\)/.test(h));
-  ok('Majid: Void has its button', /dfStart\('void'\)/.test(h));
+  ok('Majid: Void has no button now; the card says a packing run is reversed (D-405)', !/dfStart\('void'\)/.test(h) && /Removed on 14 Dec 2026/.test(h));
   const s = mk('Supply Chain', true); vm.runInContext(cards, s); const hs = s.dfCardsHtml();
   ok('Saad: only Shipment has Add missing', /dfStart\('shipment'\)/.test(hs) && !/dfStart\('(po|production|packing|void|correct)'\)/.test(hs)); }
 /* 8. the page and dfStart */

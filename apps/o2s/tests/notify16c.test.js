@@ -15,6 +15,7 @@ const R = require(path.join(DIR, 'notify-routes.js'));
   ok('1a every Today job name can alert', miss.length === 0, miss.join(', '));
   const esc = H.grab('acEscalation'); const th = {}; esc.replace(/'([^']+)':\[(?:\d+|PL_LINE_STUCK_DAYS),'([^']+)'\]/g, (m, l, r) => { th[l] = r; });
   th['Lab test'] = 'QCM';
+  Object.assign(th, new Function(H.grabTopVar('NL_ESC', '{') + ';return NL_ESC')());   /* 2026-12-15a: the case steps escalate by NL_ESC (2 working days) */
   const diff = Object.keys(th).filter(l => R.ESC_TO[l] !== th[l]).concat(Object.keys(R.ESC_TO).filter(l => th[l] !== R.ESC_TO[l]));
   ok('1b escalations: the same targets as Today (acEscalation)', diff.length === 0, diff.join(', '));
   /* the job's own role must be allowed: the roles each builder gives (read from the code) */

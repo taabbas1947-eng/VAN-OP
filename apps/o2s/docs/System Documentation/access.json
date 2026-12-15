@@ -1657,6 +1657,76 @@
      }
     }
    ]
+  },
+  {
+   "id": "AC-21",
+   "title": "Customer will not lift, and Fix this: who may (2026-12-15a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-063",
+    "R-064",
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "RIGHTS case.notlift_raise, packing.part_release_request, packing.part_release_approve, case.notlift_bags (delegable: false; live, so the ticks decide)",
+    "fn seedNotLiftRightsV1",
+    "D-402",
+    "D-403",
+    "D-404"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "KAM, Supply Chain, Warehouse (Senior Warehouse Officer), COO",
+        "Raise the case (case.notlift_raise)"
+       ],
+       [
+        "The raiser, or the COO",
+        "Cancel it, until any lot is reversed or released, and not while a part release waits"
+       ],
+       [
+        "QA Officer, Plant Manager, COO",
+        "Withdraw the inspection (as before, CORRECT_ENTITY inspection)"
+       ],
+       [
+        "Production Manager, Plant Manager, COO",
+        "Reverse a run (as before, the packing area)"
+       ],
+       [
+        "Production Manager",
+        "Ask a part release (packing.part_release_request)"
+       ],
+       [
+        "Plant Manager",
+        "Approve or refuse it (packing.part_release_approve); never his own ask"
+       ],
+       [
+        "Production",
+        "Record the bags (case.notlift_bags)"
+       ],
+       [
+        "Supply Chain, COO",
+        "Keep the line open on the reminder; the short close ask follows po.shortclose_request"
+       ],
+       [
+        "COO",
+        "Raises and cancels; holds none of the other 3 (seeded off)"
+       ],
+       [
+        "Everyone",
+        "Fix this on any record: opens a fix they hold, or sends Fix asked to the role that does it"
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

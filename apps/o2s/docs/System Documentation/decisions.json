@@ -22146,6 +22146,138 @@
      "p": "Not confirmed: how the 165 bags of Max Zinc are physically emptied or relabelled before they are packed again is the floor's process, not recorded in O2S. The PO 22867 Max Zinc line stays open for the rest of its 8,000 Kg until the COO closes it short."
     }
    ]
+  },
+  {
+   "id": "D-402",
+   "title": "Fix this on the PO line, the packing run, the batch, the DC and the inspection (2026-12-15a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-063",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 14 Dec 2026, panels on the pictures 'O2S corrections' and 'Customer will not lift' (OP-HANDOFF-O2S.md, 14 Dec): option 3 on top of option 2; 'our people still not able to make the correction which they have a right to because they are buried' (11 doors on 6 screens; 30 of 38 corrections since 1 Sep came to the COO or a code fix).",
+    "Tahir, 15 Dec 2026, panel: a run partly moved to another PO is released by part release; the 2 days are working days; on the keep date the case moves to release that morning; Fix this on all 5 records now",
+    "fn nlDoors, nlFixOpen, nlFixRender, nlFixAsk, nlFixAskOpen, nlFixAnswer, nlFixAskSeen, nlFixBtn, nlRunPicker"
+   ],
+   "blocks": [
+    {
+     "p": "Each record gets 1 Fix this button. The person picks what happened, in plain words. If the person holds the fix, its existing sheet opens, with its own rights and checks unchanged. If not, O2S names who does it and the person sends the job with their words: Fix asked on that role's Today (alert), answered as done or not needed (with a reason), then Fix answered on the asker's Today to read. No right is added or widened by Fix this."
+    },
+    {
+     "table": {
+      "head": [
+       "Record",
+       "Where",
+       "What it offers"
+      ],
+      "rows": [
+       [
+        "PO line",
+        "The order sheet, each product",
+        "Customer will not lift (a case); Bring packed back to its records; Move packed stock; Close the line short; Correct the PO line; the line's packing runs"
+       ],
+       [
+        "Packing run",
+        "Batch trace, 1 picker under the runs (the 10 Oct ruling)",
+        "Correct the run; Reverse the run; Customer will not lift; Move packed stock; Withdraw the inspection"
+       ],
+       [
+        "Batch",
+        "Production, the batch",
+        "Correct the batch; Fix production for each shift's lot; the batch's packing runs"
+       ],
+       [
+        "DC",
+        "Reports, Documents",
+        "Fix a delivered DC; A truck that came back (no truck correction here: Correct on a shipment changes 1 row of a truck, so it stays off any screen)"
+       ],
+       [
+        "Inspection",
+        "QA, Cleared, Inspections on file",
+        "Withdraw the inspection; Customer will not lift; the runs it covers"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "D-403",
+   "title": "Customer will not lift: the first correction case (2026-12-15a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064",
+    "R-003",
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 14 Dec 2026, panels on the pictures 'O2S corrections' and 'Customer will not lift' (OP-HANDOFF-O2S.md, 14 Dec): raised by the KAM, Supply Chain, the Senior Warehouse Officer or the COO; a written note of the customer's words is enough; raising puts a Not lifted hold on the lots; keep for this customer up to 30 days with no hold, closes by itself as Lifted when every kept lot ships, moves to release at the date; the steps on Today (QA withdraw, Production Manager reverse or ask part release, Plant Manager approves, production officer on the shift records bags); the case closes when the bags are recorded; cancel by the raiser or the COO until any lot is reversed or released; each step escalates after 2 days; on raise, alerts to the customer's KAM, the Production Manager and the Plant Manager; the short close stays outside the case, Supply Chain gets a reminder.",
+    "Tahir, 15 Dec 2026, panel: a run partly moved to another PO is released by part release; the 2 days are working days; on the keep date the case moves to release that morning; Fix this on all 5 records now",
+    "fn nlRaiseOpen, nlRaise, nlMain, nlLotState, nlHoldMap, nlLotHold, nlActionItems, nlOpenCase, nlWithdraw, nlReverse, nlBags, nlCancel, nlScKeep, nlSeen, nlEscalation, seedNotLiftRightsV1",
+    "tests/nl1215a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Every step reads the records themselves: a withdrawn inspection, a reversed run, a run's Kg at VAN (packed minus what trucks took). A step done through the old door (Batch trace, QA screen) counts for the case too, so the case cannot disagree with the stock. The hold (nlLotHold) is read by lotShipKg, lotAvail, pmvLotFree, dcfHeld, the truck allocation and lotHeldWhy, as the complaint hold is."
+    },
+    {
+     "p": "A lot on a truck that has not left, on QA hold, on complaint hold or already in an open case cannot be ticked; the form says why and who acts. The release date must be from tomorrow to 30 days ahead."
+    },
+    {
+     "p": "Reviews of 15 Dec (code, data safety, workflow), all fixed before push: a cleared lot whose inspection cannot be withdrawn (it also cleared stock that has shipped) or has no lot link is released the part release way, so no case waits for ever; a lot on a truck counts as lifted only when the truck has left; a truck put together after the hold cannot load, take a gate pass or be released (cmpTruckHeld; a truck planned while a case was kept goes); case jobs cannot be deferred, and an escalated one opens the case; the KAM told is the customer's Assigned KAM; nothing is ticked on the raise form for you; a case raised twice at the same moment on the same lot closes the later one as a duplicate; the bags step asks emptied or relabelled for each lot; the raiser cannot cancel while a part release waits (cancel withdraws a waiting ask), and a case cancelled while a release was approved on another screen goes on to the bags."
+    },
+    {
+     "p": "Reviews of 15 Dec, round 2, fixed: a lot whose reverse is refused for another reason (the line would go below what has left the gate, a QA hold) also goes the part release way, so no case waits for ever; a lot counts as released when its run carries the case's part release (an ask refused on a stale screen does not undo it); a case cancelled while a lot was reversed or released on another screen goes on to the bags; a twin raised while the first case was open stays closed for good, and is never the original of a later case; the case's lots on any truck not gone (release) or put together from the release date (keep) block loading, the gate pass and the release until the bags are recorded, and those truck jobs say NOT LIFTED and do not escalate; the Create shipment wizard stamps when a truck was put together; no short close reminder while every lot left is on the customer's truck."
+    }
+   ]
+  },
+  {
+   "id": "D-404",
+   "title": "Releasing the unshipped part of a packing run: the Production Manager asks, the Plant Manager approves (2026-12-15a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-064",
+    "R-003",
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 14 Dec 2026, panels on the pictures 'O2S corrections' and 'Customer will not lift' (OP-HANDOFF-O2S.md, 14 Dec): 'Release the unshipped part of a run: the Production Manager asks, the Plant Manager approves'. D-401 had to do it by code.",
+    "Tahir, 15 Dec 2026, panel: a run partly moved to another PO is released by part release; the 2 days are working days; on the keep date the case moves to release that morning; Fix this on all 5 records now: the same path for a run partly moved to another PO (lotMoveLock stops its reverse).",
+    "fn nlAskPart, nlDecidePart, nlApplyPart"
+   ],
+   "blocks": [
+    {
+     "p": "Used when a truck took part of the run, or the run was partly moved to another PO. On approval, checked again on the records as they are then: the run keeps what trucks took (kg = shipKg, cleared at most that, packs from the pack size) and records partReversed; the batch's packed and the PO line's packed come down by the rest; made stays, as a reverse leaves it. Refused if the run changed after the ask, is on QA hold, or the line would be packed below what has left the gate. One correction in the register (REVERSE, packingLot) by the approver. The asker cannot approve; the COO holds neither tick (seeded off). On the live records of 11 Dec it lands on the very figures of D-401: run 2,400, batch 6,403, line 2,400 (when the 2,632 Kg run is reversed first)."
+    },
+    {
+     "p": "Reviews of 15 Dec: the approval waits until every other lot of the case is reversed (a reverse and a part release both lower the batch and the line; saved at the same moment one would be lost), reads the latest records first (srvUpToDate, as approveMove, approvePfx, approveDcFix), is refused for a case not releasing stock or a run on a truck that has not left, and writes its register entry as CRnl- plus the ask id, so 2 screens approving it make 1 entry. D-401's load-time fix leaves a run a case has released alone."
+    },
+    {
+     "p": "Round 2: the Plant Manager may refuse while the approval waits for the reverse (only Approve waits); a refusal also reads the latest records first; a truck planned for the customer while the case was kept does not stop the approval of the rest; the asker is told when the ask waits for the reverse; the line's QA date is cleared when the line is no longer fully cleared, as a withdrawal does."
+    }
+   ]
+  },
+  {
+   "id": "D-405",
+   "title": "Void is removed for packing runs (2026-12-15a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-052"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 14 Dec 2026, panels on the pictures 'O2S corrections' and 'Customer will not lift' (OP-HANDOFF-O2S.md, 14 Dec): 'Void for packing runs is removed; packing uses Reverse only'. Void took the run and the batch but never the PO line, and left PO 22867 Max Zinc 2,632 Kg too high on 11 Dec.",
+    "fn dfSubmitVoid (refuses), dfCardsHtml (the Void card says removed)"
+   ],
+   "blocks": [
+    {
+     "p": "Correct a record keeps its Void card greyed with the words 'Removed on 14 Dec 2026. A packing run is reversed: Fix this on the run (Batch trace) or on the order's product.' dfSubmitVoid refuses every call and changes nothing. Records voided before stay as they are."
+    }
+   ]
   }
  ]
 }

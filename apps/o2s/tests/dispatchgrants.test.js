@@ -112,7 +112,9 @@ function makeBox() {
     PROC.forEach(x => ok(r + ' can NOT ' + x + ' - not even standing on Shipments', c.indexOf(x) < 0, c.join(' ')));
     /* Nothing beyond dispatch, apart from one asymmetry recorded below. */
     eq(r + ' holds exactly the dispatch four and nothing else',
-       c.filter(x => x !== 'sample.issue' && x !== 'po.shortclose_small' && x !== 'dc.fix_request').slice().sort().join(' '), DISPATCH.slice().sort().join(' '));
+       c.filter(x => x !== 'sample.issue' && x !== 'po.shortclose_small' && x !== 'dc.fix_request' && x !== 'case.notlift_raise').slice().sort().join(' '), DISPATCH.slice().sort().join(' '));
+    /* 2026-12-15a (D-403, Tahir 14 Dec): the Senior Warehouse Officer (Warehouse) raises customer will not lift; the Supply Chain Officer does not */
+    eq(r + (r === 'Warehouse' ? ' may' : ' may NOT') + ' raise a customer will not lift case (D-403)', c.indexOf('case.notlift_raise') > -1, r === 'Warehouse');
     ok(r + ' also issues free samples (25o, ruled 25 Sep)', c.indexOf('sample.issue') > -1);
     ok(r + ' may ask to fix a delivered DC (12-04b, D-395, ruled 4 Dec)', c.indexOf('dc.fix_request') > -1);
     /* 29c, Tahir 29 Oct: Warehouse (Shoaib) may close a line short when 50 Kg/L or less is left; the Supply Chain Officer (Zain) may not */

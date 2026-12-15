@@ -159,7 +159,10 @@ function baseState() {
   eq('checkbox off (default): batch IS credited, exactly as the earlier test expects', st.batches[0].packedKg, 3875 + 2500);
 }
 
-/* ============ 3. dfSubmitVoid: RUD26824-shaped case ============ */
+/* ============ 3. dfSubmitVoid: RUD26824-shaped case ============
+   2026-12-15a (D-405, Tahir 14 Dec 2026): "Void for packing runs is removed; packing uses Reverse only." Void only ever took the
+   run and the batch, never the PO line, and left PO 22867 Max Zinc 2,632 Kg too high. Every call is refused now and changes nothing;
+   a packing run is reversed (Fix this, or Batch trace, Correct). The checks below were the Void tests; they now pin the refusal. */
 function voidState() {
   return {
     role: 'COO', dataFixEnabled: true, currentUser: { name: 'tahir' },
@@ -175,62 +178,20 @@ function voidState() {
     ],
   };
 }
-{
-  const st = voidState();
-  const b = box(st, { pid: '', reason: 'wrong batch keyed', restoreBatch: true });
+[['no record picked', { pid: '', reason: 'wrong batch keyed', restoreBatch: true }],
+ ['no reason', { pid: 'PK2132', reason: '', restoreBatch: true }],
+ ['a full, good request (the RUD26824 case)', { pid: 'PK2132', reason: 'Mistakenly selected VB26004 (Vibrant) instead of the Tervalis Plus batch', restoreBatch: true }],
+ ['restore unticked', { pid: 'PK2132', reason: 'wrong batch keyed, but keep it counted against VB26004', restoreBatch: false }]].forEach(([name, f]) => {
+  const st = voidState(), was = JSON.stringify(st);
+  const b = box(st, f);
   b.dfSubmitVoid();
-  ok('no record picked -> refused', b.toasts.some(t => /Pick the record/.test(t)));
-}
-{
-  const st = voidState();
-  const b = box(st, { pid: 'PK2132', reason: '', restoreBatch: true });
-  b.dfSubmitVoid();
-  eq('no reason -> nothing changes', st.packingLog[0].kg, 3000);
-}
-{
-  const st = voidState();
-  st.packingLog[0].insKg = 3000; // already QA-inspected
-  const b = box(st, { pid: 'PK2132', reason: 'wrong batch keyed', restoreBatch: true });
-  b.dfSubmitVoid();
-  eq('already-inspected record -> refused, kg untouched', st.packingLog[0].kg, 3000);
-  ok('...and says why', b.toasts.some(t => /already been QA-inspected|withdraw the inspection/i.test(t)), JSON.stringify(b.toasts));
-}
-{
-  const st = voidState();
-  const b = box(st, { pid: 'PK2132', reason: 'Mistakenly selected VB26004 (Vibrant) instead of the Tervalis Plus batch', restoreBatch: true });
-  b.dfSubmitVoid();
-  eq('the stray record is zeroed (drops out of the Awaiting QA queue)', st.packingLog[0].kg, 0);
-  eq('...and flagged void', st.packingLog[0].void, true);
-  eq('...remembering what it used to be, for the audit trail', st.packingLog[0].voidedKg, 3000);
-  eq('the OTHER (correct) record is untouched', st.packingLog[1].kg, 10000);
-  eq('batch VB26004’s capacity is restored: 5,000 -> 2,000', st.batches[0].packedKg, 2000);
-  eq('the order line is NOT touched — it was already corrected separately',
-     st.orders[0].lines[0].packed, 10000);
-  eq('...produced too', st.orders[0].lines[0].produced, 10000);
-  ok('a VOID correction is on record', st.corrections.some(c => c.op === 'VOID' && c.entityType === 'packingLot'));
-  ok('...and it names the batch cascade', st.corrections.some(c => (c.cascade || []).some(x => /VB26004/.test(x))));
-}
-{
-  const st = voidState();
-  const b = box(st, { pid: 'PK2132', reason: 'wrong batch keyed, but keep it counted against VB26004', restoreBatch: false });
-  b.dfSubmitVoid();
-  eq('unchecking "restore batch capacity" leaves the batch untouched', st.batches[0].packedKg, 5000);
-  eq('but the stray record is still voided out of the queue', st.packingLog[0].kg, 0);
-}
-{
-  const st = voidState();
-  const b1 = box(st, { pid: 'PK2132', reason: 'first void', restoreBatch: true });
-  b1.dfSubmitVoid();
-  const b2 = box(st, { pid: 'PK2132', reason: 'second attempt', restoreBatch: true });
-  b2.dfSubmitVoid();
-  eq('voiding an already-voided record a second time changes nothing further',
-     st.batches[0].packedKg, 2000);
-  ok('...and says so', b2.toasts.some(t => /already been voided/.test(t)));
-}
+  eq('Void removed (D-405), ' + name + ': nothing changes', JSON.stringify(st), was);
+  ok('...and it says a packing run is reversed now', b.toasts.some(t => /no longer offered for packing runs/.test(t) && /Fix this/.test(t)), JSON.stringify(b.toasts));
+});
 
-/* ============ 4. the Data Fix card is really switched on ============ */
-ok('GUARD: "Void an entry" card now starts a real op (not the greyed-out placeholder)',
-   /dfStart\('void'\)/.test(H.html));
+/* ============ 4. the Data Fix card no longer offers Void ============ */
+ok('GUARD: "Void an entry" no longer starts an op (D-405)', !/dfStart\('void'\)/.test(H.html));
+ok('GUARD: its card says it was removed and what to do instead', /Removed on 14 Dec 2026\. A packing run is reversed/.test(H.html));
 ok('GUARD: the placeholder card’s dead onclick is gone',
    !/card\('Void an entry','',false\)/.test(H.html));
 

@@ -22586,6 +22586,35 @@
      "p": "Independent review, 16 Dec, before the push ('push, but know this'; no write, no unescaped text): fixed: the late money is spread over what has not left the gate (lateValue/toShip), so Kg on the road carry none; production is not made plus not packed on both the COO and the Production Manager pages, with packed and waiting for QA shown apart; delivery is cleared and not yet out of the gate (ready, or on a truck at the plant), with Kg on the road shown apart; on the 1st of a month every figure is the new month's (no day yet), never the last month's; Supply Chain's truck tile counts truck jobs too; the CFO tile is 'Waiting on you'. Not drawn on the new pages, for Tahir's ruling: the 30a comments fold (the Plant Manager page keeps the 2 counts), the 30d small-remainder closes in the COO's watching list, 'Why your jobs wait' (F14), and the link to the production and packing record (1118a); the Guide still describes them."
     }
    ]
+  },
+  {
+   "id": "D-417",
+   "title": "Fix a delivered DC: less went than the DC shows (2026-12-16c)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 16 Dec 2026: 'DC 5349 HAS A MISTAKE AS IT TOOK 20 KG MORE ON DC WHILE ACTUALLY IT WAS 2580 KG INSTEAD OF 2600'; his pick: 'I build a 4th fix in \"Fix a delivered DC\": \"Less went than the DC shows\"'.",
+    "Tahir's panel, 16 Dec 2026, where the Kg that did not go are: 'Still at the plant'.",
+    "var DCF_KINDS, DCF_NOTICE_ROLES; fn dcfProblems, dcfApply, renderDcFix, nlDoors",
+    "tests/dcless1216c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Fix a delivered DC has a 4th fix, Less went than the DC shows. The asker picks the part of the DC (a packing run on that DC) and enters the Kg/L that were on the DC but did not go, with a reason. The Warehouse or Supply Chain asks and the Plant Manager approves, as for the other 3 fixes (D-395)."
+    },
+    {
+     "p": "On approval the DC keeps its number, is marked revised and is printed again. The part's Kg/L and its batch entries go down; the PO line's dispatched goes down, and its delivered too when the DC was delivered; the packing run's shipped goes down, so those Kg/L are again stock cleared by QA, ready to ship, because they are still at the plant. The sale on that DC is that much less. The Production Manager, Production and the QA Inspector read and sign, besides the roles the other fixes notify."
+    },
+    {
+     "p": "It is refused when the Kg/L would take the whole DC (that is Truck came back), all of 1 PO on a DC that carries more (a part at 0 Kg would still print and still be on To invoice; taking a whole PO off a DC is not built yet), more than the bags of that run on the DC hold, more than the order line has on trucks, and when the DC is marked invoiced on that PO (D-415): the invoiced mark is undone first, then the DC is fixed. If the packing run is on hold, the Kg/L go back to it, and the register says they are not ready to ship until the hold is lifted."
+    },
+    {
+     "p": "Known, not built: the 'Truck came back' window of 2 days does not apply to this fix, so an old DC can be fixed this way; the ERP sales order and the gate pass are not changed by O2S and are corrected outside it; the Kg/L are not checked against the pack size, so a figure that is not whole bags is accepted (for Tahir to rule)."
+    }
+   ]
   }
  ]
 }

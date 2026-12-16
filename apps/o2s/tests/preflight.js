@@ -268,6 +268,8 @@ const MARKERS = [
   ["typeof invDocBtn==='function'?invDocBtn(g):''", 1, 'The invoiced button on the Documents row (2026-12-16a, D-415)'],
   ['var MVB_PAGES={tahir:mvbTahir,',            1, 'The Morning view in the Power BI look (2026-12-16b, D-416)'],
   ['html=MVB_PAGES[who](M);',                  1, 'screenMorning draws the Power BI pages (2026-12-16b, D-416)'],
+  ["less:'Less went than the DC shows'",      1, 'The 4th DC fix (2026-12-16c, D-417)'],
+  ["} else if(q.kind==='less'){",             1, 'dcfApply takes the Kg/L off the DC and back to the packing run (2026-12-16c, D-417)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

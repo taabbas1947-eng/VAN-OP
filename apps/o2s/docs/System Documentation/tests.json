@@ -1010,6 +1010,10 @@
         "2026-12-16b: the 8 Power BI pages: each draws with its title bar, 4 tiles, main part and note, dated the day and yesterday; screenMorning draws MVB_PAGES in a full-width wrap without the 15d right column; the pages sit inside the write-free Morning view module; the container query; the COO page running POs (supplied in parts) with supplied to date and this month, all open POs on 1 click; the Invoicing page with Mark invoiced, earlier days from 1 Jan 2027; Run shown as Open production; no empty brackets in client names; phone cell kinds; a lot with no quantity left out of the lab list; stock on a truck not counted as waiting for QA; the late split after the review (money only on what has not left the gate, QA apart); the 1st of a month shows the new month only; the Guide; the build.",
         "D-416",
         "46 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "dcless1216c.test.js",
+        "2026-12-16c: the 4th DC fix, Less went than the DC shows, on the fix5310 fixture. Refused for 0 Kg, more than the part, no part, no reason, the whole DC and a DC marked invoiced on that PO; on approval the DC row, its batches, the PO line dispatched and delivered and the packing run shipped all go down by the Kg/L; the notes, register rows, changes and notice roles are written; a second apply is refused; a whole run can be taken off; all of 1 PO on a DC with more is refused; no rounding past the bags of a run; a run on hold is named as on hold; a DC not yet delivered keeps delivered; the sheet note, Fix this door, Guide rule and build 2026-12-16c are checked."
        ]
       ]
      }

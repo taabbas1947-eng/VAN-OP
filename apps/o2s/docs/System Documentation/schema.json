@@ -6855,7 +6855,7 @@
         "text",
         "yes",
         "",
-        "DCF id; batch, repack or missing; the truck and its DC number.",
+        "DCF id; batch, repack, missing or less (2026-12-16c); the truck and its DC number.",
         "submitDcFix"
        ],
        [

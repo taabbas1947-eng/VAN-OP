@@ -187,7 +187,7 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
 ok('The rules: R-048 says nothing delivered goes the normal way and the later of the 2 dates', /A line with nothing delivered yet cannot be closed this way; it goes the normal way, to the Plant Manager\. The PO must be at least '\+SHORTCLOSE_TINY_MIN_DAYS\+' days old, counted from the later of the day it was received and the day it was entered in O2S\./.test(html));
 ok('The rules: a new rule After a line is closed short, R-049', /<h3>After a line is closed short<\/h3>/.test(html) && /'After a line is closed short':'R-049'/.test(html));
 ok('My job says nothing delivered cannot be closed this way', /A line with nothing delivered yet cannot be closed this way\. It closes at once\./.test(html));
-ok('How the app works: the COO\'s Watching rows', /also lists yesterday\\u2019s small remainder closes and any pack entered late on a closed line \(30d\)/.test(html));
+ok('How the app works: the COO\'s Watching rows are no longer claimed (Tahir, 16 Dec 2026: the small remainder closes stay off the Power BI COO page, D-421)', !/also lists yesterday\\u2019s small remainder closes and any pack entered late on a closed line \(30d\)/.test(html));
 ok('the changelog has the 30d entry and the build matches', /ver:'2026-10-30d'/.test(html) && /var BUILD_ID='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[d-z]|31[a-z]))'/.test(html) && /var SYSDOC_VER='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[d-z]|31[a-z]))'/.test(html));
 ok('System documentation: D-353, LG-42, SC-45', /"id":"D-353"/.test(html) && /"id":"LG-42"/.test(html) && /"id":"SC-45"/.test(html));
 process.exitCode = report('30d: small remainder close leftovers') ? 1 : 0;

@@ -320,6 +320,11 @@ Update 2026-12-05 (later the same day): Tahir reports P004 run on production. Ev
 
 `server.js` does not set Express's `trust proxy`, so behind Render `req.ip` may be Render's own address for every caller. `platform-email.js` therefore keeps its per-address counts wide (60 forgot-password requests and 200 link checks per 15 minutes) and relies on the per-login counts and the 256-bit link tokens. What it allows: nothing by itself; a flood of forgot-password requests could use up the shared count and make real requests wait 15 minutes. Suggested handling: confirm what `req.ip` shows on Render, then set `trust proxy` to match.
 
+### S-28 · An id inside a single-quoted onclick is escaped only for double quotes · MODULE: O2S
+**Severity: low · Read from the code, not confirmed on the live server · Raised 2026-12-16**
+
+O2S builds links such as `onclick="openOrder('<id>');return false"` with `_av(id)` (`o2s.html`, `function _av`), which escapes `&` and `"` but not `'`. An id that held a single quote would close the string inside the onclick. Order ids are made by the app (`nid`), so no case is known today. The same pattern was already in `mvCommentRow` (30a) and is repeated in the new Morning view comments panel (`mvbComments`, 2026-12-16e). Direction (for the department): escape `'` (and `\`) for values placed inside single-quoted JavaScript strings, or pass ids through a data attribute.
+
 ## Closed items
 
 _None yet._
@@ -347,3 +352,4 @@ _None yet._
 | 2026-12-05 | S-22 to S-25 raised from PLATFORM while building company email and password reset by email: tokens outlive a password change; the first email is proven by the password alone; no count on wrong current passwords; per-address counts behind Render. |
 | 2026-12-05 | The password rule built (Tahir's ruling): the length part of S-24 closed. S-26 and S-27 raised: passwords set before the rule are not judged; 2 older O2S routes set a password without it. A second reading of the new email code the same day found 6 defects, all corrected before any push (listed in `docs/ACCESS-MODEL.md`, "Review of 5 Dec 2026"). |
 | 2026-12-05 | S-27 handled in O2S build 2026-12-05a: the 2 older O2S routes ask the password rule and mark the login as set by an administrator. Left open for the security department to confirm. |
+| 2026-12-16 | S-28 raised by the independent review of O2S 2026-12-16e: `_av` does not escape single quotes for ids inside single-quoted onclick strings (pre-existing pattern, repeated in the new Morning view comments panel). |

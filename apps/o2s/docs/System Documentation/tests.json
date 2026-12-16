@@ -1018,6 +1018,14 @@
        [
         "dcrun1216d.test.js",
         "2026-12-16d: draws the real Fix a delivered DC sheet on the DC 5310 records: the 4 fixes are offered; Which part of this DC lists both runs, each with its packing date and Kg/L; a run with no date shows no date; the same list serves Wrong batch on the bags; picking a run and 20 Kg/L gives no warning, shows what the Plant Manager will approve and the send button."
+       ],
+       [
+        "dcpo1216e.test.js",
+        "2026-12-16e: A whole PO did not go on the DC 5310 records: refused with no PO, no reason, a changed part, a DC with only that PO, bags with no packing run, a DC marked invoiced; on approval the part is kept as a record and voided, the DC keeps the other part and says revised, the line dispatched and delivered and their dates, each run back as cleared stock, notes, register rows, changes, cascade, a run on hold named, a second apply refused; the signature covers the runs and is unchanged for the other fixes; the real sheet lists the parts, shows the Kg/L it takes, and walks to the send button. The bag warning: 30 off 20 Kg/L packs warns with the packs the DC will show, is not a refusal, whole bags and loose do not warn; shown on the sheet and on the Plant Manager review. After the review: To invoice wording when another product of the PO stays or not; the line dates taken from its other trucks; Shipments edit leaves out the removed part. Guide, Fix this and the build."
+       ],
+       [
+        "mv1216e.test.js",
+        "2026-12-16e: the Morning view: Truck and PO comments today on the Production Manager and Warehouse pages (not the 5 others; the Plant Manager keeps its 2 counts), rows linked with No comment today in red and the count; the production and packing record link only when allowed; Why your jobs wait at the foot of every page, counted by reason with the jobs with no reason, before the note, absent when no job asks, and the page still draws if it fails; the Guide matches."
        ]
       ]
      }

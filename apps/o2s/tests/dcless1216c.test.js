@@ -65,7 +65,7 @@ eq('the 3 others are as before', [ctx.DCF_KINDS.batch, ctx.DCF_KINDS.repack, ctx
 /* the independent review of 16c */
 { const s = fresh(); const r = row(s, RID); r.batches = r.batches.filter(b => b.lotId === LOT); r.kg = 2960;
   ok('the DC carries other parts too', s.shipments.filter(x => x.dispId === DSP && !x.voided && x.id !== RID).length > 0);
-  ok('all of 1 PO on a DC with more: refused, not taken to 0 Kg', ctx.dcfProblems(s, qLess(2960)).some(t => /^That is all of COBO-2611-9374 Vital Potash on DC 5310\. This fix leaves some of each PO on the DC; taking a whole PO off a DC is not built yet\.$/.test(t))); }
+  ok('all of 1 PO on a DC with more: refused, not taken to 0 Kg', ctx.dcfProblems(s, qLess(2960)).some(t => /^That is all of COBO-2611-9374 Vital Potash on DC 5310\. To take all of it off, use A whole PO did not go\.$/.test(t))); }
 { const s = fresh(); const r = row(s, RID); const b = r.batches.find(x => x.lotId === LOT); r.kg = Math.round((r.kg - b.kg + 19.6) * 100) / 100; b.kg = 19.6;
   ok('not even 0.4 more than the bags of that run hold', ctx.dcfProblems(s, qLess(20)).some(t => /That part of the DC has only/.test(t))); }
 { const s = fresh(); ctx.nlLotHold = p => (p && p.id === LOT) ? { why: 'test' } : null; const res = ctx.dcfApply(s, qLess(20), PM, AT); delete ctx.nlLotHold;
@@ -75,8 +75,8 @@ eq('the 3 others are as before', [ctx.DCF_KINDS.batch, ctx.DCF_KINDS.repack, ctx
 
 /* the sheet, Fix this, the Guide, the build */
 ok('the ask sheet explains where the Kg go', /if\(f\.kind==='less'&&P\) h\+='<div class="note" style="margin-top:8px">Enter the Kg\/L that were on the DC but did not go\. They go back to this packing run as stock cleared by QA, ready to ship/.test(html));
-ok('Fix this on a DC names the 4th fix', /nlDoor\('dcfix','The bags carried another batch, were repacked from other stock, some were left off the DC, or less went than the DC shows'/.test(html));
-ok('the Guide rule says it', /When less went than the DC shows, the Kg\/L that did not go come off the DC and off the PO’s shipped \(and delivered, when the DC was delivered\), and go back to their packing run as stock cleared by QA, ready to ship/.test(html) && /all of 1 PO on a DC that carries more \(not built yet\)/.test(html));
+ok('Fix this on a DC names the 4th fix', /nlDoor\('dcfix','The bags carried another batch, were repacked from other stock, some were left off the DC, less went than the DC shows(, or a whole PO did not go)?'/.test(html));   /* 16e added the 5th fix to the same line */
+ok('the Guide rule says it', /When less went than the DC shows, the Kg\/L that did not go come off the DC and off the PO’s shipped \(and delivered, when the DC was delivered\), and go back to their packing run as stock cleared by QA, ready to ship/.test(html) && /all of 1 PO on a DC that carries more \(that is <b>A whole PO did not go<\/b>\)/.test(html));
 ok('the build is 2026-12-16c or later, with its change log entry', /var BUILD_ID='(2026-12-(16[c-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16c', date:'2026-12-16', title:"Fix a delivered DC: less went than the DC shows"/.test(html));
 
 process.exitCode = report('Fix a delivered DC: less went than the DC shows (2026-12-16c, D-417)') ? 1 : 0;

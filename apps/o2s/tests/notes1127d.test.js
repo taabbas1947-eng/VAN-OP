@@ -42,7 +42,7 @@ ok('packing run no longer in the records is red', /class="note sg bad" style="ma
 eq('no plain note sets its own text colour', (html.match(/class="note" style="[^"]*color:/g) || []).length, 0);
 
 /* 6. Counts: 26 amber and 13 red, each including the 1 phase C note of that colour; the Pack confirm note is counted in 5 */
-eq('amber notes', (html.match(/class="note sg warn"/g) || []).length, 28);   /* 2026-12-15b (D-407): + the customer will not lift warning on the packing sheets; 2026-12-15c (D-412): + on the stock move sheets */
+eq('amber notes', (html.match(/class="note sg warn"/g) || []).length, 30);   /* 2026-12-15b (D-407): + the customer will not lift warning on the packing sheets; 2026-12-15c (D-412): + on the stock move sheets; 2026-12-16e (D-420): + the bag warning on the DC fix sheet and on its Plant Manager review */
 eq('red notes', (html.match(/class="note sg bad"/g) || []).length, 13);
 
 /* 7. Build and changelog */

@@ -271,6 +271,11 @@ const MARKERS = [
   ["less:'Less went than the DC shows'",      1, 'The 4th DC fix (2026-12-16c, D-417)'],
   ["} else if(q.kind==='less'){",             1, 'dcfApply takes the Kg/L off the DC and back to the packing run (2026-12-16c, D-417)'],
   ["((Pd&&Pd.date)?(' · packed '+Pd.date):'')", 1, 'Which part of this DC shows each run\'s packing date (2026-12-16d, D-418)'],
+  ["po:'A whole PO did not go'",                1, 'The 5th DC fix (2026-12-16e, D-419)'],
+  ["} else if(q.kind==='po'){",                 1, 'dcfApply takes a whole PO off the DC (2026-12-16e, D-419)'],
+  ["function dcfWarnings(",                     1, 'The bag warning, warn but allow (2026-12-16e, D-420)'],
+  ["function mvbReasons(",                      1, 'Why your jobs wait on every Morning view page (2026-12-16e, D-421)'],
+  ["function mvbComments(",                     1, 'Truck and PO comments on the Production Manager and Warehouse pages (2026-12-16e, D-421)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

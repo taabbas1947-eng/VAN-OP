@@ -22635,6 +22635,79 @@
      "p": "In Fix a delivered DC, the list Which part of this DC shows, for each packing run on the DC, the bag number, the day the run was packed (packed 2026-12-09) and the Kg/L of that run on the DC. A run with no date shows no date. The same list serves every fix that picks a part of the DC. Nothing else changes."
     }
    ]
+  },
+  {
+   "id": "D-419",
+   "title": "Fix a delivered DC: A whole PO did not go (2026-12-16e)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 16 Dec 2026, to 'If none of one PO's bags went, what should O2S do?': 'Build it (Recommended)'; plan with each user's path shown before building; 'Go: build 16e'.",
+    "var DCF_KINDS, DCF_NOTICE_ROLES; fn dcfProblems, dcfSig, dcfApply, dcfDraft, renderDcFix, nlDoors",
+    "tests/dcpo1216e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Fix a delivered DC has a 5th fix, A whole PO did not go, for a DC that carries 2 or more parts (PO lines). The asker picks the part from Which PO did not go (PO, product, Kg/L, packing runs); the Kg/L are the whole part and cannot be typed. The Warehouse or Supply Chain asks and the Plant Manager approves (D-395)."
+    },
+    {
+     "p": "On approval the part is kept as a record, marked voided and removed from the DC (removedFromDc: the fix, when, who approved, who asked, why), and no longer counted as dispatched. The other parts are marked revised, so the DC keeps its number and prints again without it, and it leaves To invoice for that DC (when another product of the same PO stays on the DC, that PO's To invoice for the DC is that much less). The PO line's dispatched goes down by the part's Kg/L, and its delivered too when the DC was delivered; a date is cleared when 0.5 Kg/L or less is left, and otherwise worked out again from the line's other trucks, as Truck came back does. Each packing run of the part gets its Kg/L back as stock cleared by QA, and a run on hold is named. Production Manager, Production and the QA Inspector also read and sign."
+    },
+    {
+     "p": "It is refused when the DC carries only that part (Truck came back), when any bag of the part has no packing run on record, when a run is locked by a move, when the line has fewer Kg/L on trucks, when the part has changed since the ask, and when the DC is marked invoiced on that PO (D-415). The signature for this fix also covers the line and the part's runs; the signature of the other 4 fixes is unchanged, so a fix asked before 2026-12-16e still approves."
+    },
+    {
+     "p": "Known, not built: the fix takes 1 product of a PO at a time, so a PO with 2 products on the same DC takes 2 fixes (the sheet says so); a part under 0.5 Kg/L cannot be taken off this way; the ERP sales order and the gate pass are corrected outside O2S."
+    },
+    {
+     "p": "After the independent review (16 Dec 2026): Shipments edit on a truck leaves out a part taken off its DC by this fix, so the truck can still be edited and that part is never taken off dispatched a second time; a truck with every part voided opens as before. The Less went refusal and the Guide now point to A whole PO did not go."
+    }
+   ]
+  },
+  {
+   "id": "D-420",
+   "title": "Fix a delivered DC: a warning when the Kg/L are not whole bags (2026-12-16e)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 16 Dec 2026, to 'should O2S check the Kg against the bag size?': 'Warn but allow'.",
+    "fn dcfWarnings, renderDcFix, renderDcfReview",
+    "tests/dcpo1216e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "In Less went than the DC shows, when the Kg/L entered are not a whole number of packs (bags or cans) (the part's pack size, else the run's pack size), the sheet shows Check before sending with the packs and Kg/L the DC will show, and the Plant Manager sees Check before approving. It is never a refusal. A part with no bag size (loose or bulk) is not checked."
+    }
+   ]
+  },
+  {
+   "id": "D-421",
+   "title": "The Morning view: comments, Why your jobs wait and the record link come back (2026-12-16e)",
+   "owner": "Tahir (ruling)",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 16 Dec 2026, on the 4 items the Power BI pages left out (D-416): picked 'Why your jobs wait', 'Production record link', 'Truck and PO comments'; not 'Small remainder closes'.",
+    "fn mvbPage, mvbReasons, mvbComments, mvbMajid, mvbWarehouse; Guide, the Morning view and the daily comment rule",
+    "tests/mv1216e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Truck and PO comments today (the 30a list: every PO waiting 15 days or more and any PO with a comment today, read only) is a panel on the Production Manager and Warehouse pages: up to 6 POs, each linked, with the day's comment or No comment today in red, then a count. The Plant Manager page keeps its 2 counts."
+    },
+    {
+     "p": "Why your jobs wait (the 1119d F14 list) is a panel at the foot of every page, before the note: the waiting jobs of the person signed in, as Today, counted by the reason given and how many have no reason yet, with up to 8 jobs. If it cannot be worked out, the page draws without it."
+    },
+    {
+     "p": "The Production Manager page links to the production and packing record (1118a) from its by-product panel, only for people who may open the record (ppMay). The small remainder closes (30d) stay off the COO page; the Guide no longer says they are there. The closes and the Closed short report are unchanged."
+    }
+   ]
   }
  ]
 }

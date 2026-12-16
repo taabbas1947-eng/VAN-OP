@@ -1476,6 +1476,14 @@
         "",
         "Rows from Correct a record or from before the DC control went live on 2026-07-01.",
         "dfSubmitShipment, mpCreate"
+       ],
+       [
+        "removedFromDc",
+        "object",
+        "no",
+        "",
+        "A whole PO did not go (2026-12-16e): this part was taken off its DC by fix .fix, approved by .by on .at, asked by .askedBy, .why. The row is also voided.",
+        "dcfApply"
        ]
       ]
      }
@@ -6855,7 +6863,7 @@
         "text",
         "yes",
         "",
-        "DCF id; batch, repack, missing or less (2026-12-16c); the truck and its DC number.",
+        "DCF id; batch, repack, missing, less (2026-12-16c) or po (2026-12-16e); the truck and its DC number.",
         "submitDcFix"
        ],
        [

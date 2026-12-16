@@ -8538,3 +8538,93 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Independent review: nothing Blocking or Major; every row byte-identical to HEAD; rebuild identical. Minor left: the test ties All files to the register's row count, and the register to the folder, not All files to the folder directly.
 - NOT PUSHED. After the push: check live build 2026-12-16i and Tests and issues (Totals 3 rows; register 176 rows, 4 columns).
 - 2026-12-16 22:33, after Tahir pushed 16i: live check as the COO (nothing sent; What's changed hidden on Claude's screen only): build 2026-12-16i; Tests and issues: Totals 3 rows (174 files, 18,295 checks, 176 files), register 176 rows, each 4 cells; qains1126a shows its result in Last result. Changing screens saved state.screen only.
+
+## 16 Dec 2026, 23:30 - RESUME HERE (next session): the consolidated O2S pending list (MODULE: O2S)
+- Tahir, 16 Dec 22:39: "see whats in the list which are pending or to do, test improve or built"; 23:21: put it in the O2S Pending List doc AND in this handoff so the next session picks up exactly the same list, and add anything missed. This entry does step 3 of the 15 Dec resume (the consolidated list).
+- The list lives in 2 places with the SAME codes: (1) Claude Doc "O2S Pending List" (rewritten 16 Dec, rev 11, was "O2S Pending List, 30 Nov 2026"): https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP - Tahir ticks items and comments there; read it first (a read with sinceRev 11 shows his ticks and edits); (2) below. If they differ, the doc's ticks and Tahir's comments win; update this file in the next entry.
+- Made from this file (21 Jun to 16 Dec), System Documentation, O2S memory rulings; checked 16 Dec against files: API-02/API-11 still say token, accessmoved has no exit code, build names in the closed table match the change log. "Not confirmed" = last seen open on that date. Live build 2026-12-16i; suite 176 files, 18,295 passed, 3 failed (T1).
+- How to work it: Tahir picks the item; design page and his rulings first; safe-edit sequence; tests; Guide; System Documentation; independent review; walk the user's path (rule 97); never push. Suggested order (offered, not ruled): T1, then R1, R2, R7, then group B.
+
+### R. Rulings needed from Tahir
+- R1 Rule number for D-367 (FDO does Finance's jobs) (16 Dec).
+- R2 A Back Office list of who signed each brief; today only RS_BRIEFS[0] and 2026-10-16e show (16 Dec).
+- R3 Fixes wait while Fahim is away (COO has no fix approval right): accept or a stand-in? (4 Dec).
+- R4 Fix production for a batch made for several POs (refused, D-396) (4 Dec).
+- R5 Notice roles per DC fix kind, "not confirmed" in D-395 (4 Dec).
+- R6 Refuse a batch with no approved COA / bags matching no cleared run: final ruling not confirmed (27 Oct).
+- R7 Majid cannot withdraw an inspection; QA officers' menu has no QA inspection link (11 Dec).
+- R8 Same sales tax invoice number on 2 DCs: warn? (16 Dec).
+- R9 Sign-out by 401 after 30 days leaves a sheet over the sign-in page: same tidy-up? (7 Dec).
+- R10 Phase E asks: Today in 2 columns; Today urgency order; money in plant pulse (conflicts with phase B) (27 Nov).
+- R11 Next role for the top bar (27 Nov).
+- R12 Audit batch 2 inputs: F18 KAMs use O2S?; F10 RM lot number at receipt?; F9 returns who/where; F5 lot pick; F2, F3, F4 approval (19 Nov).
+- R13 Audit batch 3: F13 FO-43 lead time, capacity per line, who plans; F1 D-016 server-side actions; F8 approval (19 Nov).
+- R14 Live data: 2,857 Kg/L packed on closed-short/over-packed lines counted ready (1,000 Kg Max Sulfur, Maxim PO 21301); DC 11 (PO 00453) no gate pass; 22 lab-template keys; duplicate Vital Agri Centers; Tornado- hyphen; HG26026/PO 0254 Ali Raza 4,000 Kg.
+- R15 Brand owner Option 2: what "Vital Agri" as owner means for the 7 client products; the Tornado- dash (2 Nov).
+- R16 Rule 97 and the review skill edit: offered 16 Dec 17:06 as 2 save cards; whether saved is unknown.
+
+### P. Waiting on people
+- P1 Brief 2026-12-15c: Yawar, Ali Raza, Muhammad Asif, Muhammad Ali, Irfan, Mamoon, Umer, Ahmer to sign (all 8, ruled 16 Dec).
+- P2 Brief 2026-12-16f: Shoaib and Zain to sign.
+- P3 Majid: VP26020's 60 Kg (made 300, O2S 240); then Fix production (4 Dec).
+- P4 Majid: VU26196 2 x 3,500 Kg, 29 s apart (25 Nov).
+- P5 Majid: "VG 26002" spelt 2 ways and V Germinator Pro spelt 2 ways (26 Nov); BS26001 returned 500 Kg row SE3828-gcy6 (30 Oct); VAN6JW001 should be VAN6JE001 (1,632 Kg, DC 5224, 5229) (10 Oct).
+- P6 Majid: 8 points on Start/Close shift incl. packing in-charge on the same line (since 21 Nov; blocks D1, D2).
+- P7 Himayat: base name on the COA for Max Amino/Tornado from LBS or Amino Acid (4 Dec).
+- P8 Shoaib: print DC 5310 again (4 Dec).
+- P9 Floor: 165 printed MAXZ10507 bags read as bulk VT10507: empty or relabel before repack (11 Dec).
+- P10 Maxim PO 22867: team to close Max Zinc and Enroot short (14 Dec); Majid to pack Green Phosphate from NP26010 on a COBO PO (11 Dec).
+- P11 2 old Vibrant lines to ship: COBO-2612-1658 (2,000 L), DLR-PB-SHE-013-2612-8200 (200 L) (15 Dec).
+- P12 Tahir: monthly client sales targets in Sales & Budget (21 Oct).
+- P13 Tahir: commit this handoff file (live-check lines after the 16i push and this entry).
+
+### U. Built, not yet used or confirmed by the real people
+- U1 Fix a delivered DC: only Less went used (DC 5349, Saad, 16 Dec); whole PO, left off, wrong batch, repacked not yet used.
+- U2 Invoiced tick: 0 marks at the 16 Dec check (Ismaeel/Basit); earlier-days count from 1 Jan 2027.
+- U3 Customer will not lift and Fix this: 0 cases, 0 Fix asks (15 Dec).
+- U4 Morning view Power BI pages, each person on their own page (16 Dec).
+- U5 Fix production (VP26020 first, see P3) (4 Dec).
+- U6 FOC lab grade samples, Plant Manager and QCM end to end (29 Nov).
+- U7 Review truck time left and the 2-hour refusal on a real truck (30 Nov).
+- U8 Warehouse page and Left to ship downloads, Shoaib and Zain (17 Nov).
+- U9 Production and packing record, Majid (18 Nov).
+- U10 Small remainder close: new PO, reopen card, late pack (30 Oct).
+- U11 Lab and report views by role (Lab Rep Today/Lab, failed lot, KAM/Lab Rep/QA Inspector on Reports) (13 Oct).
+- U12 Print Back bar on Tahir's phone (13 Oct).
+- U13 Near expiry, first job about Feb 2027.
+- U14 Preview as used once by the System Administrator; first password changes from 10 Dec seen (7 Dec).
+
+### B. Ruled, ready to build
+- B1 Open buttons say what they open (2 Nov). B2 Printed only after a real print (2 Nov). B3 Brand owner beside shared names, picture first (2 Nov; R15). B4 30g product ids and row merge in a save clash (2 Nov). B5 Reopen closed-short asks a new committed date, design page first (30 Oct). B6 Split at loading in whole bags (27 Oct; only when a split exists). B7 Top bar next role (after R11).
+
+### D. Designed or asked, waiting
+- D1 F17 Start/Close shift (v3 agreed 20 Nov; waits P6). D2 Labour utilisation (after D1 and audit batches; page published). D3 Bulk-first production (page with 2-3 options, 4 Dec). D4 Audit batch 2: F18, F10, F9, F2, F3, F5, F4 (waits R12). D5 Audit batch 3: F13, F1, F8 (waits R13).
+
+### W. Weak points to improve
+- W1 Vibrant leftovers: no move to the new-name PO; Divert offers both names; multi-PO batch shows both names; move-approval warning wording for a COO asker (15 Dec).
+- W2 Add shipment record counts complaint-hold Kg, no latest-records check (15 Dec).
+- W3 Reverse from an old correction sheet not checked against a new truck; case action within a second of a truck save merged unchecked (15 Dec).
+- W4 DC fixes write absolute numbers (race); approve path non-strict srvUpToDate; markDelivered has no voided check; dcfPreview hides errors (16 Dec, older code).
+- W5 Part under 0.5 Kg/L cannot be fixed; trucks without lotExact give Kg back oldest run first; 2 runs same bag number same day look alike; long name wraps in the tick list (16 Dec).
+- W6 Invoiced: a leaver's mark cannot be undone; number not editable (16 Dec).
+- W7 Morning view: Production Manager by-product table can show 1 product twice; footer "Read only" while the Finance page links to the sheet (16 Dec).
+- W8 2-base line shows on both bases' batches (watch); What to make counts per line, not per base (4 Dec).
+- W9 Corrections (3 Nov): per-pack price not redone; free-text customer; Correct the PO open on delivered/closed; no shipment Correct; corrections OFF still writes "Record the packing against a batch".
+- W10 Access/KAM (2 Nov): VGreen POs no KAM; 2 BKK KAMs; white-label names in FOC list; single-signer sign-offs.
+- W11 Trucks/QA/complaints (Oct): QA per lot or combined; Zain's loading check; Truck came back names first PO only; single complaint hold fields; Warehouse clears a QA hold; no real complaint yet.
+- W12 Provisional release gaps (Defer, HA pending on sheet, divert/move tag); Print buttons that do not print; 4 parts out of 07i.
+- W13 Reports (17 Nov): CSV as .xls; CSV formula characters; Bags left summable; oldest packed counts planned-truck runs.
+- W14 Older (Sep): no refused/short/damaged delivery; DC and GP numbers not server-given; COO runs a truck alone; browser prompts and empty COA deviation note; old screens not in the new look; bench sheet on a phone; late reason not on the order journey.
+
+### T. Tests and records
+- T1 nl1215a (2) and nl1215b (1) fail on the date: give them a fixed test date. T2 dcreject28a speed check fails with 6 files at once. T3 accessmoved sets no exit code (checked 16 Dec). T4 Guard test for rights/screens added after D-357. T5 API-02 and API-11 still say role from the token (checked 16 Dec); TS-06 and TS-07 lack recent rows. T6 docs FAULT-REGISTER.md and OPEN-ITEMS.md stale. T7 Dead code: rpTrace table, labSetRep/labExtendRep/labRepWaiting, Dashboard code.
+
+### K and O. Parked, other modules, security
+- K1 Client PO attachment. K2 PO confirmation document. K3 Public sample tracker. K4 Approver names on old lab reports. K5 Board write-up of reviews. K6 Small old faults (apostrophe onclick, dead CSS, header keyboard).
+- O1 C2M reads a reopened O2S line as closed (apps/c2m/c2m-o2s.js; C2M session; not confirmed). O2 Security only in docs/SECURITY-REGISTER.md (S-01 to S-28).
+
+### Added on 16 Dec that the chat list of 22:39 left out (now in both places)
+- R5, R9, R16, P9, P10, P13, U5, U14, W3, W4, W5 (part), W8, T5 (TS-06, TS-07) and T4.
+
+### Closed since 30 Nov (in the doc's section 9)
+- 2026-11-27i Max Sulfur 23214; 2026-11-29j to 30l DC 5305, review time left, 2-hour refusal, Warehouse top bar; 2026-12-04a to 04f; 2026-12-05a passwords; 2026-12-07a Preview as; 2026-12-11a Max Zinc 660 Kg; 2026-12-15a to 15d; 2026-12-16a to 16i; AM26002; Tornado- 80 delivered; Shoaib's 20 Oct questions replaced by the 16 Dec 5-questions doc.

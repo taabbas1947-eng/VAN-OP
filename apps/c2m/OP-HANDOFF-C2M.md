@@ -2531,3 +2531,14 @@ Open for the next session, in this order
 - The session moved to MODULE: PLATFORM for the access control model of all apps; see `OP-HANDOFF-PLATFORM.md`, entry of 8 Dec 2026.
 - Still open for C2M: the 7 points of the 14:34 entry; the 4 questions of the 13:43 entry; `docs/02-data-flows.md` line 30 not corrected.
 - Files changed: this file only. Ready to push (not pushed).
+
+## 16 Dec 2026, MODULE: C2M, full audit of C2M and a simplification plan with a Claude assistant (read only, NOT BUILT)
+
+- Asked by Tahir: audit the code, workflow, data integrations, API, logic, business use case and UX of C2M and bring a plan to make it simple, clear, accessible and adoptable ("too much confusion on pricing, list, updates, changes"); then also a Claude agent that proactively supports, advises and guides each user on prices, margins, price lists and recipe cost.
+- Done, read only: 3 readers (business workflow and decisions; server, API and data; screens and UX) read apps/c2m/ in full; main claims checked again in the files. No code, data or live page was changed.
+- The audit and plan are in a Claude doc, private to Tahir: "C2M audit and simplification plan", https://claude.ai/artifact/KCpFK5M9GJzUpNiFcTFBcA. Its source is not in the repo.
+- Main findings: about 238 rulings in 9 weeks (54 reverse or replace others); effect-date rule changed 6 times, MRP/RRP 6 times in 12 days; 2 separate price pipelines (white label rows, VAN lists in JSON); 4 ways to propose a client price, 3 to set a list price, 2 to set the printed MRP; about 100 status words, up to 6 names for 1 list; 140 routes in a 591 KB file; thin use (lists ended 6 weeks, 79 of 81 products with no declared grade, Oct and Nov not closed).
+- Confirmed in code, not fixed: POST /api/c2m/mrp/:packId saves a higher printed MRP at once with no approval, against D-238 (c2m-routes.js 2952); /notices/seen and /names/rename-linked have no caller; "from Monday" text still in c2m.js after D-200/D-201; docs/04 still draws 39 tables (61 exist).
+- Plan in 5 stages (each shown as options before any build): 0 freeze rulings 4 weeks and sign 10 pricing rules plus 1 word list; 1 one pricing model (1 price change, 4 states, 1 effect rule, list in force until a printed price changes, MRP in 1 place, 1 GP test, C2M issues the PDF); 2 one screen per job (new Prices place, max 5 jobs per home, text and touch sizes); 3 data and code underneath (list prices out of JSON, 1 shared prices-in-force function, split routes file); 4 the C2M assistant (in the C2M server, Messages API tool loop, role-checked read tools, draft-only writes, morning briefs after the 06:00 O2S pull, Ask C2M box; pilot Tahir and Yawar).
+- Open for Tahir: the 11 decisions at the end of the doc. Still open from 8 Dec: Crop Force on live; option C stage 0.
+- Files changed: this file only. Ready to push (not pushed).

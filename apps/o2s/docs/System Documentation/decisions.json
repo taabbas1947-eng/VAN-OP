@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -22542,7 +22542,7 @@
      "p": "Only the person who marked a PO invoiced can undo it, and only with a written reason (at least 5 characters). Nothing is removed: every mark and every undo is a row in invoiceTicks with who, role and when, and the latest row for a DC and PO is its state. Each action also writes the action log."
     },
     {
-     "p": "The mark works from 16 Dec 2026. Not invoiced from earlier days, on the Finance Desk Officer's page, counts only DCs whose truck left the gate on or after 1 Jan 2027 and before the page's day, not free of charge, with no mark (INV_COUNT_FROM). Yesterday's list counts only DCs not yet marked; when all are marked the headline says so. The 'What this page cannot show' line now says payments received are not recorded (the COO, CFO and Finance Desk Officer pages)."
+     "p": "The mark works from 16 Dec 2026. Not invoiced from earlier days, on the Finance Desk Officer's page, counts only DCs whose truck left the gate on or after 1 Jan 2027 and before the day the page reports (yesterday; the page is built for yesterday), not free of charge, with no mark (INV_COUNT_FROM). Yesterday's list counts only DCs not yet marked; when all are marked the headline says so. The 'What this page cannot show' line now says payments received are not recorded (the COO, CFO and Finance Desk Officer pages)."
     },
     {
      "p": "Review, 16 Dec, before the push (\"push, but know this\"): a new row is never stamped before the latest row for the same DC and PO (invAt), so a device whose clock is behind cannot write an undo or a mark that does nothing; yesterday's To invoice list is grouped by the truck, the tick's own key, so 2 trucks given the same DC number stay 2 lines. This decision replaces the earlier statement on the Finance Desk Officer page that O2S does not record which invoices are sent. Known: in Preview as a Finance role the sheet shows the trial mark until it is closed; nothing is saved."
@@ -22554,9 +22554,11 @@
   },
   {
    "id": "D-416",
-   "title": "The Morning view rebuilt in the Power BI look (2026-12-16b)",
+   "title": "The Morning view rebuilt in the Power BI look (2026-12-16b) (the 4 items left out: ruled in D-421)",
    "owner": "Tahir (ruling)",
-   "rules": [],
+   "rules": [
+    "R-019"
+   ],
    "status": "confirmed",
    "src": [
     "Tahir, 16 Dec 2026: 'THE MORNING VIEW IS A PATHETIC VIEW'; panel: too much to read, looks poor, no clear action, wrong information; start again, picture first, all 8 pages together.",
@@ -22584,12 +22586,15 @@
     },
     {
      "p": "Independent review, 16 Dec, before the push ('push, but know this'; no write, no unescaped text): fixed: the late money is spread over what has not left the gate (lateValue/toShip), so Kg on the road carry none; production is not made plus not packed on both the COO and the Production Manager pages, with packed and waiting for QA shown apart; delivery is cleared and not yet out of the gate (ready, or on a truck at the plant), with Kg on the road shown apart; on the 1st of a month every figure is the new month's (no day yet), never the last month's; Supply Chain's truck tile counts truck jobs too; the CFO tile is 'Waiting on you'. Not drawn on the new pages, for Tahir's ruling: the 30a comments fold (the Plant Manager page keeps the 2 counts), the 30d small-remainder closes in the COO's watching list, 'Why your jobs wait' (F14), and the link to the production and packing record (1118a); the Guide still describes them."
+    },
+    {
+     "note": "Replaced in part (16 Dec 2026): the 4 items this decision left for Tahir's ruling were ruled the same day. Truck and PO comments, Why your jobs wait and the production record link came back; the small remainder closes stay off the COO page (D-421)."
     }
    ]
   },
   {
    "id": "D-417",
-   "title": "Fix a delivered DC: less went than the DC shows (2026-12-16c)",
+   "title": "Fix a delivered DC: less went than the DC shows (2026-12-16c) (taking a whole PO off: D-419, D-422)",
    "owner": "Tahir (ruling)",
    "rules": [
     "R-059"
@@ -22609,10 +22614,13 @@
      "p": "On approval the DC keeps its number, is marked revised and is printed again. The part's Kg/L and its batch entries go down; the PO line's dispatched goes down, and its delivered too when the DC was delivered; the packing run's shipped goes down, so those Kg/L are again stock cleared by QA, ready to ship, because they are still at the plant. The sale on that DC is that much less. The Production Manager, Production and the QA Inspector read and sign, besides the roles the other fixes notify."
     },
     {
-     "p": "It is refused when the Kg/L would take the whole DC (that is Truck came back), all of 1 PO on a DC that carries more (a part at 0 Kg would still print and still be on To invoice; taking a whole PO off a DC is not built yet), more than the bags of that run on the DC hold, more than the order line has on trucks, and when the DC is marked invoiced on that PO (D-415): the invoiced mark is undone first, then the DC is fixed. If the packing run is on hold, the Kg/L go back to it, and the register says they are not ready to ship until the hold is lifted."
+     "p": "It is refused when the Kg/L would take the whole DC (that is Truck came back), all of 1 product of a PO on a DC that carries more (a part at 0 Kg would still print and still be on To invoice; taking a whole PO off a DC is not built yet), more than the bags of that run on the DC hold, more than the order line has on trucks, and when the DC is marked invoiced on that PO (D-415): the invoiced mark is undone first, then the DC is fixed. If the packing run is on hold, the Kg/L go back to it, and the register says they are not ready to ship until the hold is lifted."
     },
     {
      "p": "Known, not built: the 'Truck came back' window of 2 days does not apply to this fix, so an old DC can be fixed this way; the ERP sales order and the gate pass are not changed by O2S and are corrected outside it; the Kg/L are not checked against the pack size, so a figure that is not whole bags is accepted (for Tahir to rule)."
+    },
+    {
+     "note": "Replaced in part (16 Dec 2026): all of 1 PO on a DC that carries more is no longer 'not built'; it is the fix A whole PO did not go (D-419, then pick the PO and tick its products, D-422). The pack warning is D-420."
     }
    ]
   },
@@ -22638,7 +22646,7 @@
   },
   {
    "id": "D-419",
-   "title": "Fix a delivered DC: A whole PO did not go (2026-12-16e)",
+   "title": "Fix a delivered DC: A whole PO did not go (2026-12-16e) (1 product at a time: replaced by D-422)",
    "owner": "Tahir (ruling)",
    "rules": [
     "R-059"
@@ -22664,12 +22672,15 @@
     },
     {
      "p": "After the independent review (16 Dec 2026): Shipments edit on a truck leaves out a part taken off its DC by this fix, so the truck can still be edited and that part is never taken off dispatched a second time; a truck with every part voided opens as before. The Less went refusal and the Guide now point to A whole PO did not go."
+    },
+    {
+     "note": "Replaced in part (16 Dec 2026, build 2026-12-16f): the fix no longer takes 1 product (PO line) at a time. The asker picks the PO and ticks its products, and 1 request and 1 approval take every ticked product off (D-422). Everything else here stands."
     }
    ]
   },
   {
    "id": "D-420",
-   "title": "Fix a delivered DC: a warning when the Kg/L are not whole bags (2026-12-16e)",
+   "title": "Fix a delivered DC: a warning when the Kg/L are not whole packs (2026-12-16e)",
    "owner": "Tahir (ruling)",
    "rules": [
     "R-059"
@@ -22683,6 +22694,9 @@
    "blocks": [
     {
      "p": "In Less went than the DC shows, when the Kg/L entered are not a whole number of packs (bags or cans) (the part's pack size, else the run's pack size), the sheet shows Check before sending with the packs and Kg/L the DC will show, and the Plant Manager sees Check before approving. It is never a refusal. A part with no bag size (loose or bulk) is not checked."
+    },
+    {
+     "note": "Since the review of 2026-12-16e the warning says packs (bags or cans), so it also reads right for liquids."
     }
    ]
   },
@@ -22690,7 +22704,9 @@
    "id": "D-421",
    "title": "The Morning view: comments, Why your jobs wait and the record link come back (2026-12-16e)",
    "owner": "Tahir (ruling)",
-   "rules": [],
+   "rules": [
+    "R-019"
+   ],
    "status": "confirmed",
    "src": [
     "Tahir's panel, 16 Dec 2026, on the 4 items the Power BI pages left out (D-416): picked 'Why your jobs wait', 'Production record link', 'Truck and PO comments'; not 'Small remainder closes'.",
@@ -22741,7 +22757,9 @@
    "id": "D-423",
    "title": "Read-and-sign brief 2026-12-16f: the new Warehouse Morning view (2026-12-16f)",
    "owner": "Tahir (ruling)",
-   "rules": [],
+   "rules": [
+    "R-036"
+   ],
    "status": "confirmed",
    "src": [
     "Tahir's panel, 16 Dec 2026, to how Shoaib and Zain confirm their new Warehouse page: 'Read-and-sign in O2S'; the drafted text: 'yes'.",

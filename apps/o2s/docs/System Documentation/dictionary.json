@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -3274,7 +3274,7 @@
        [
         "Device",
         "1 browser on 1 phone or laptop where a person switched alerts on.",
-        "SC-38"
+        "SC-55"
        ],
        [
         "Turn on alerts",
@@ -3820,6 +3820,89 @@
         "Humi Grow Plus (Vibrant)",
         "The product once called Vibrant; old records keep the name Vibrant (2026-12-15c, D-413).",
         "BRAND_AKA, productNamesV2"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-41",
+   "title": "Fixing a delivered DC, the invoiced mark and the Morning view: the words (2026-12-16)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-059",
+    "R-065",
+    "R-019"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-415",
+    "D-416",
+    "D-417",
+    "D-419",
+    "D-420",
+    "D-421",
+    "D-422"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Less went than the DC shows",
+        "A DC fix: some Kg/L on a DC did not go; they go back to their packing run as stock cleared by QA",
+        "DCF_KINDS.less"
+       ],
+       [
+        "A whole PO did not go",
+        "A DC fix: the ticked products of 1 PO come off a DC that keeps something else; kept as a record, marked removed",
+        "DCF_KINDS.po"
+       ],
+       [
+        "Left off the DC",
+        "A DC fix: bags went on the truck but were not on the DC; the opposite of Less went",
+        "DCF_KINDS.missing"
+       ],
+       [
+        "Packs",
+        "Bags or cans of the line's pack size; the pack warning counts in packs",
+        "dcfWarnings"
+       ],
+       [
+        "Marked invoiced",
+        "A PO on a DC with a sales tax invoice number recorded by Finance, the Finance Desk Officer or the CFO",
+        "invNow"
+       ],
+       [
+        "Sales tax invoice number",
+        "The number on the sales tax invoice; required to mark invoiced",
+        "invTick"
+       ],
+       [
+        "Running PO",
+        "A PO with at least 1 truck gone and more still to ship",
+        "mvbPOs"
+       ],
+       [
+        "Waiting on you",
+        "Jobs on Today of the person signed in",
+        "mvToday"
+       ],
+       [
+        "Why your jobs wait",
+        "Those jobs counted by the reason given on Today",
+        "mvbReasons"
+       ],
+       [
+        "No comment today",
+        "A PO waiting 15 days or more for a truck whose daily comment is not yet written",
+        "mvbComments"
        ]
       ]
      }

@@ -1,8 +1,8 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
  "items": [
@@ -3594,6 +3594,129 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): rows added for the late-entry reason (6), PO ageing (3 days) and the minimum reasons found in the code (FO-45)."
+    }
+   ]
+  },
+  {
+   "id": "FO-53",
+   "title": "Morning view figures: late money, who holds it, running POs, shipped this month (2026-12-16b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-019",
+    "R-018"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn mvbPer, mvbLateSplit, mvbPOs, mvbOutThisMonth",
+    "D-416",
+    "tests/mvb1216b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Figure",
+       "Formula",
+       "Unit"
+      ],
+      "rows": [
+       [
+        "Late money per Kg/L of a late line",
+        "late value ÷ the Kg/L of the line not yet out of the gate (mvbPer); 0 when the line is not late",
+        "PKR per Kg/L"
+       ],
+       [
+        "Production holds",
+        "(not made + made, not packed) × late money per Kg/L",
+        "Kg/L, PKR"
+       ],
+       [
+        "QA holds",
+        "packed, waiting for QA × late money per Kg/L",
+        "Kg/L, PKR"
+       ],
+       [
+        "Delivery (Supply Chain) holds",
+        "(cleared, ready + on a truck at the plant) × late money per Kg/L",
+        "Kg/L, PKR"
+       ],
+       [
+        "On the road",
+        "left the gate, not confirmed delivered: shown in Kg/L, carries no money",
+        "Kg/L"
+       ],
+       [
+        "Running PO",
+        "a PO with at least 1 truck gone (shipped above 0.5) and something left to ship (above 0.5)",
+        "yes / no"
+       ],
+       [
+        "Shipped this month",
+        "Kg/L on trucks that left the gate from the 1st of the month to the day the page reports (yesterday)",
+        "Kg/L"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Worked example: a late line has PKR 300,000 late value and 3,000 Kg not out of the gate, so PKR 100 per Kg. 1,000 Kg not made and 500 Kg made but not packed: production holds 1,500 Kg, PKR 150,000. 1,000 Kg cleared and 500 Kg on a truck at the plant: delivery holds 1,500 Kg, PKR 150,000. 200 Kg on the road: 200 Kg, no money. The same formulas are checked, with other figures, in mvb1216b.test.js."
+    }
+   ]
+  },
+  {
+   "id": "FO-54",
+   "title": "Fix a delivered DC: the pack warning, and the invoiced count date (2026-12-16a, 16e)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-059",
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn dcfWarnings",
+    "var INV_COUNT_FROM",
+    "D-415",
+    "D-420"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Figure",
+       "Formula",
+       "Unit"
+      ],
+      "rows": [
+       [
+        "Kg/L entered",
+        "rounded to whole Kg/L first",
+        "Kg/L"
+       ],
+       [
+        "Pack warning",
+        "shown when Kg/L entered ÷ pack size is not a whole number (more than 0.001 from it); pack size = the DC part's pack, else the run's pack size; no pack size, no check",
+        "packs"
+       ],
+       [
+        "Packs the DC will show",
+        "(the part's Kg/L − Kg/L entered) ÷ pack size, rounded",
+        "packs"
+       ],
+       [
+        "Invoiced count from",
+        "2027-01-01 (INV_COUNT_FROM)",
+        "date"
+       ],
+       [
+        "Undo reason",
+        "5 characters or more",
+        "characters"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Worked example (from dcpo1216e.test.js): 30 Kg off a part of 3,000 Kg in 20 Kg packs: 30 ÷ 20 = 1.5, not whole, so the warning shows. The DC will show (3,000 − 30) ÷ 20 = 148.5, rounded to 149 packs against 2,970 Kg. On 16 Dec 2026 the warning was also seen live on DC 5347, with 30 Kg off 20 Kg packs."
     }
    ]
   }

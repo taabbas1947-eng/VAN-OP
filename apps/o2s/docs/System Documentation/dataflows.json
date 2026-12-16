@@ -1,8 +1,8 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
  "items": [
@@ -1472,7 +1472,10 @@
     "fn cancelDcFix",
     "fn dcfReprintDone",
     "fn dcfNoticeSign",
-    "D-395"
+    "D-395",
+    "D-417",
+    "D-419",
+    "D-422"
    ],
    "blocks": [
     {
@@ -1486,7 +1489,7 @@
       "rows": [
        [
         "Warehouse / Supply Chain (ask)",
-        "fix: id, kind, dispId, dc, rowId, lotId, toBatchId, bagNo, srcLotId, toPo, toLid, kg, reasonCode, reason, proof, by, at, sig; status asked",
+        "fix: id, kind, dispId, dc, rowId, lotId, toBatchId, bagNo, srcLotId, toPo, toLid, po, rowIds (A whole PO did not go), kg, reasonCode, reason, proof, by, at, sig; status asked",
         "dcFixes; actionLog",
         "submitDcFix"
        ],
@@ -1506,6 +1509,18 @@
         "Plant Manager (approve)",
         "left-off kind: run shipKg (a moved run when from another PO); line packed, produced, dispatched, delivered, dates; shortClose reopened; DC row kg and batches, or a new row on the truck",
         "packingLog; orders[].lines[]; shipments",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "Less went than the DC shows: DC row kg, batches, dcRevised, lessNote; run shipKg (back to cleared, ready to ship), fixNote; line dispatched, and delivered when delivered",
+        "shipments; packingLog; orders[].lines[]",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "A whole PO did not go: each ticked row voided, dispCounted false, removedFromDc (fix, at, by, askedBy, why); the other rows dcRevised; each run shipKg; each line dispatched and delivered, dates cleared or taken from the line's other trucks",
+        "shipments; packingLog; orders[].lines[]",
         "dcfApply"
        ],
        [
@@ -2274,6 +2289,51 @@
         "1 line of what was written and what it replaced",
         "actionLog",
         "logAction"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-19",
+   "title": "Level 1: marking a DC invoiced (2026-12-16a)",
+   "owner": "Finance, Finance Desk Officer, CFO",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invTick, invUndo, invNow, invLines, invEarlier",
+    "D-415"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Finance / Finance Desk Officer / CFO (mark)",
+        "id, key (disp|po), disp, dc, po, kind tick, taxInv, by, user, role, at",
+        "invoiceTicks; actionLog",
+        "invTick"
+       ],
+       [
+        "The same person (undo)",
+        "id, key, kind untick, taxInv, reason, by, user, role, at",
+        "invoiceTicks; actionLog",
+        "invUndo"
+       ],
+       [
+        "invoiceTicks (latest row per DC and PO)",
+        "marked or not, the sales tax invoice number",
+        "To invoice and Not invoiced from earlier days on the Finance page; the DC row in Reports, Documents; the DC fix checks",
+        "invNow, invLines, invEarlier, dcfProblems"
        ]
       ]
      }

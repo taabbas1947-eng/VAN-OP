@@ -1,8 +1,8 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
  "items": [
@@ -32,17 +32,17 @@
       "rows": [
        [
         "Passed",
-        "131 files with every check passed",
-        "15,745 checks passed (summed from each file's last count line), 3 Nov 2026, build 2026-11-03c"
+        "173 files with every check passed",
+        "18,288 checks passed (summed from each file's last count line), 16 Dec 2026, build 2026-12-16h"
        ],
        [
         "Failed",
-        "2 files. audit17c (2 checks) and truckback17a depend on today's date, as before. The 7 files that failed after 11-02a (authmodel 245, batchclose 1, certremove, customermaster 4, lotpack, prodcards 4, prodstuck 1) pass since 3 Nov: the test data (data/state.json, 16 Jul) had no COO ticks; harness.js now runs the app's own cooUnlockV1 on a temporary copy of it, as live ran it (D-357). No app fault.",
+        "2 files: nl1215a (2 checks) and nl1215b (1 check) were written for 15 Dec and depend on the date, as audit17c and truckback17a did before. No app fault.",
         "see the files"
        ],
        [
         "All files",
-        "133",
+        "175",
         ""
        ],
        [
@@ -55,7 +55,7 @@
         "pack1126b.test.js",
         "2026-11-26b: the PO line label (pack size, note, need in Kg and packs; a long note cut; no size, no packs), grouping by size and escaping; the packs box and its Kg; 22.5 packs refused and shown; more than the line or the batch refused with the whole packs that fit; no line or no pack size keeps the Kg box; Write the packing record default in packs; wiring on Pack, Divert, run sheet, Add missing packing, Write the packing record, Today, QA and the inspection sheet; Guide R-004, My job, change log, build id, D-380. packs.test.js, datafix-batchvoid.test.js and lotpack.test.js rewritten from the tick to whole packs; review fixes (no-size lines keep their figure, pool, Add missing packing and Write the packing record refuse any excess); the read-and-sign brief 2026-11-26b",
         "R-004",
-        "58 passed, 0 failed (27 Nov 2026)"
+        "57 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "search1127a.test.js",
@@ -211,7 +211,7 @@
         "audit15g.test.js",
         "15g rulings: a line is moving when the same client and product was packed in 7 days; Waiting for production, X of Y ready; both cards; bulk-base run stalled after 4 days with no output; day 7 Stuck at packing job for Supply Chain: Close short or Waiting for client (1 to 30 days).",
         "R-023, R-024, R-025",
-        "167 passed, 0 failed"
+        "168 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "audit16a.test.js",
@@ -247,7 +247,7 @@
         "authmodel.test.js",
         "Departments, roles and rights: every converted gate answers exactly as before, per role and per right, live and not live; a lead cannot widen himself.",
         "R-003, R-019",
-        "7425 passed, 0 failed"
+        "7604 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "backlog.test.js",
@@ -343,13 +343,13 @@
         "datafix-batchvoid.test.js",
         "Add missing packing needs a QC-approved batch and sets its numbers and dates like a normal pack; a packing entry can be voided with a reason.",
         "R-004, R-009",
-        "51 passed, 0 failed"
+        "43 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "datafix-bulkprice.test.js",
         "Correct a record writers have a permission check; the bulk print-on-pack screen cannot set every PO to no price unasked.",
         "-",
-        "41 passed, 0 failed"
+        "43 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "dcrow28d.test.js",
@@ -367,7 +367,7 @@
         "dispatchgrants.test.js",
         "Dispatch rights (plan, load, gate pass, confirm delivery) and procurement rights (RM check, receive, close PR, acknowledge PO) are decided by the grant, not by the screen a person stands on.",
         "R-019",
-        "132 passed, 0 failed"
+        "136 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "docbar.test.js",
@@ -385,7 +385,7 @@
         "findcopy.test.js",
         "Every paper is easy to find: the order's Papers list, each paper under the rule it already has.",
         "R-035",
-        "59 passed, 0 failed"
+        "61 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "firefighter.test.js",
@@ -397,7 +397,7 @@
         "firstsave.test.js",
         "Save path: the merge baseline is set on opening, and a failed save does not stop the tab pulling changes.",
         "-",
-        "17 passed, 0 failed"
+        "18 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "fixes26a.test.js",
@@ -463,7 +463,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "85 passed, 0 failed"
+        "112 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -511,7 +511,7 @@
         "lotpack.test.js",
         "AP26012: a certified lot can be packed; a duplicate lot can be removed; checked against older baseline files.",
         "R-016",
-        "118 passed, 0 failed"
+        "122 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "lotpick.test.js",
@@ -535,7 +535,7 @@
         "notify16c.db.test.js",
         "Alerts on the server against a throwaway MySQL or MariaDB database: switch on, own device only, the first list sends nothing, 1 alert per job and person, never to the person who saved, named person only, escalations only to their role, night hold and the 7 am summary, gone devices removed, Who has alerts on. Skipped unless O2S_ALERTS_TEST_DB is set.",
         "R-039",
-        "63 passed, 0 failed"
+        "0 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "notify16c.test.js",
@@ -553,7 +553,7 @@
         "packs.test.js",
         "Packs typed whole (from 2026-11-26b; the tick and the cut are retired, D-380); an entry over 10,000 Kg/L (or a shift and in-charge total over it) is flagged to the Production Manager, never stopped.",
         "R-004",
-        "134 passed, 0 failed; widened for 30d (30 Oct 2026)"
+        "131 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "packshift.test.js",
@@ -763,7 +763,7 @@
         "shortclosereport.test.js",
         "The short-close report: shortfall by reason and month from the figures frozen at close.",
         "-",
-        "68 passed, 0 failed"
+        "77 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "similarno.test.js",
@@ -841,7 +841,7 @@
         "savestate21a.test.js",
         "A failed save (dropped line, no internet, 500, 502, 503, 413, a 409 without the server copy, an error in the merge) is shown as Not saved and tried again until it lands; a slow save says Saving; 2 saves at once keep the page pending until the newest lands; sign out and sign in start clean; the same 4xx stops after 5 tries.",
         "-",
-        "82 passed, 0 failed (21 Oct 2026)"
+        "85 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "audit27a.test.js",
@@ -931,7 +931,7 @@
         "area1103a.test.js",
         "11-03a: Correct a record by area for every role, with and without the launcher tick; each save button (production, packing, void, shipment, PO) refuses outside its area; Correct values changes only the CFO's fields for the CFO and only Produced for the Plant Manager and Production Manager; the form disables what is not yours and the cards show who does a part; the order line Fix sheet and Reconcile's fix by area (packing fixes: COO, Plant Manager, Production Manager; delivery date: COO, Plant Manager, Supply Chain), and (11-03c) the line Fix sheet keeps working while the corrections switch is OFF; the bulk page writers stop; the switch, snapshot, import, restore and new-year reset are COO only; Sales & Budget opens for Finance, Supply Chain and the Production Manager with mayMoney still false elsewhere, Set the budget and Set invoice prices COO and CFO only; a late RM Check and Receive go up to the Plant Manager, on Today and in the alert server (notify-routes.js ESC_TO); BUILD_ID, changelog and Guide rule R-052.",
         "D-362, D-363, D-364, R-052",
-        "253 passed, 0 failed (3 Nov 2026, 11-03c: the line Fix sheet keeps working when OFF)"
+        "243 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "correct1103b.test.js",
@@ -979,13 +979,13 @@
         "nl1215a.test.js",
         "2026-12-15a: the whole app on PO 22867 Max Zinc's live records of 11 Dec, the case walked end to end: who may raise; the form and its refusals; the Not lifted hold (lotShipKg, lotAvail, pmvLotFree, dcfHeld, lotHeldWhy); the notices, the steps and their alerts; QA withdraw and the reverse from the case, reasons filled in; part release asked, refused, asked again and approved, landing on D-401's figures (run 2,400, batch 6,403, line 2,400, register 3,060>2,400 765>600 3,060>2,400 7,063>6,403); bags refused then recorded, the case closes; 2 working days (Sunday, holidays); keep, the date, Lifted; cancel; a lot on a loading truck; the review fixes (a blocked withdrawal goes part release, trucks held after the hold, lifted only when gone, no defer, the Assigned KAM, duplicates, the approval waits for the reverse and is refused once cancelled, the register id; round 2: released from the run itself, cancel and reverse together, twins stay closed, a refused reverse goes part release, the Plant Manager refuses while it waits, a kept truck goes, a late truck sheet is stopped until the bags); Fix this on the 5 records and Fix asked answered; Void removed; Guide, alerts and wiring pins",
         "R-063, R-064 (D-402, D-403, D-404, D-405)",
-        "181 passed, 0 failed (15 Dec 2026)"
+        "179 passed, 2 failed (16 Dec 2026) — the failed checks depend on the date (written for 15 Dec), not a fault"
        ],
        [
         "nl1215b.test.js",
         "2026-12-15b: on PO 22867 Max Zinc's live records, the 7 things left known: the order screens show the Not lifted hold (tag, next step, owners, Open the case; complaint text unchanged; keep shows nothing); packing warns once, the second Pack goes ahead, a new case asks again, a cancelled case or another line does not; Fix this on each product of the Morning view order panel; the bags step refuses without the shift or the in-charge and records both; Fix asked escalates to the COO after 2 working days (Sunday skipped); the list of cases and Fix asks (who sees it, rows, tabs, Today card, the Fix this sheet link); the part release note on the inspection (and D-401's); the build and its change log; a truck sheet saved on the latest records: nothing changed (planned), a case released the run (refused, named, not counted twice), another truck took some (check again, then planned), signed out (saved at once). Reviews of 15 Dec: a sheet closed or replaced while checking saves nothing; no server or a 401 saves nothing; a missing field is said before any check; a second tap waits; the sheet is refitted after a refusal; an old part release of a closed case does not block; a KAM sees only his client's cases and his own asks, and his Today card counts the same; the warning ends once Supply Chain keeps the line open; the packing run carries the warning; the Morning view panel shows the hold. Review of the fixes: a 401 says to sign in again; a complaint hold changes the check; our own merge counts; the line-fix sheet asks again; Keep the DC batch pressed during the check changes nothing; the KAM's card says the cases are his.",
         "R-063, R-064 (D-406 to D-410)",
-        "91 passed, 0 failed (15 Dec 2026)"
+        "90 passed, 1 failed (16 Dec 2026) — the failed check depends on the date (written for 15 Dec), not a fault"
        ],
        [
         "nl1215c.test.js",
@@ -1008,32 +1008,104 @@
        [
         "mvb1216b.test.js",
         "2026-12-16b: the 8 Power BI pages: each draws with its title bar, 4 tiles, main part and note, dated the day and yesterday; screenMorning draws MVB_PAGES in a full-width wrap without the 15d right column; the pages sit inside the write-free Morning view module; the container query; the COO page running POs (supplied in parts) with supplied to date and this month, all open POs on 1 click; the Invoicing page with Mark invoiced, earlier days from 1 Jan 2027; Run shown as Open production; no empty brackets in client names; phone cell kinds; a lot with no quantity left out of the lab list; stock on a truck not counted as waiting for QA; the late split after the review (money only on what has not left the gate, QA apart); the 1st of a month shows the new month only; the Guide; the build.",
-        "D-416",
+        "R-019 (D-416)",
         "46 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "dcless1216c.test.js",
-        "2026-12-16c: the 4th DC fix, Less went than the DC shows, on the fix5310 fixture. Refused for 0 Kg, more than the part, no part, no reason, the whole DC and a DC marked invoiced on that PO; on approval the DC row, its batches, the PO line dispatched and delivered and the packing run shipped all go down by the Kg/L; the notes, register rows, changes and notice roles are written; a second apply is refused; a whole run can be taken off; all of 1 PO on a DC with more is refused; no rounding past the bags of a run; a run on hold is named as on hold; a DC not yet delivered keeps delivered; the sheet note, Fix this door, Guide rule and build 2026-12-16c are checked."
+        "2026-12-16c: the 4th DC fix, Less went than the DC shows, on the fix5310 fixture. Refused for 0 Kg, more than the part, no part, no reason, the whole DC and a DC marked invoiced on that PO; on approval the DC row, its batches, the PO line dispatched and delivered and the packing run shipped all go down by the Kg/L; the notes, register rows, changes and notice roles are written; a second apply is refused; a whole run can be taken off; all of 1 product of a PO on a DC with more is refused; no rounding past the bags of a run; a run on hold is named as on hold; a DC not yet delivered keeps delivered; the sheet note, Fix this door, Guide rule and build 2026-12-16c are checked.",
+        "R-059 (D-417)",
+        "37 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "dcrun1216d.test.js",
-        "2026-12-16d: draws the real Fix a delivered DC sheet on the DC 5310 records: the 4 fixes are offered; Which part of this DC lists both runs, each with its packing date and Kg/L; a run with no date shows no date; the same list serves Wrong batch on the bags; picking a run and 20 Kg/L gives no warning, shows what the Plant Manager will approve and the send button."
+        "2026-12-16d: draws the real Fix a delivered DC sheet on the DC 5310 records: the 4 fixes are offered; Which part of this DC lists both runs, each with its packing date and Kg/L; a run with no date shows no date; the same list serves Wrong batch on the bags; picking a run and 20 Kg/L gives no warning, shows what the Plant Manager will approve and the send button.",
+        "R-059 (D-418)",
+        "12 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "dcpo1216e.test.js",
-        "2026-12-16e: A whole PO did not go on the DC 5310 records: refused with no PO, no reason, a changed part, a DC with only that PO, bags with no packing run, a DC marked invoiced; on approval the part is kept as a record and voided, the DC keeps the other part and says revised, the line dispatched and delivered and their dates, each run back as cleared stock, notes, register rows, changes, cascade, a run on hold named, a second apply refused; the signature covers the runs and is unchanged for the other fixes; the real sheet lists the parts, shows the Kg/L it takes, and walks to the send button. The bag warning: 30 off 20 Kg/L packs warns with the packs the DC will show, is not a refusal, whole bags and loose do not warn; shown on the sheet and on the Plant Manager review. After the review: To invoice wording when another product of the PO stays or not; the line dates taken from its other trucks; Shipments edit leaves out the removed part. Guide, Fix this and the build."
+        "2026-12-16e: A whole PO did not go on the DC 5310 records: refused with no PO, no reason, a changed part, a DC with only that PO, bags with no packing run, a DC marked invoiced; on approval the part is kept as a record and voided, the DC keeps the other part and says revised, the line dispatched and delivered and their dates, each run back as cleared stock, notes, register rows, changes, cascade, a run on hold named, a second apply refused; the signature covers the runs and is unchanged for the other fixes; the real sheet lists the parts, shows the Kg/L it takes, and walks to the send button. The bag warning: 30 off 20 Kg/L packs warns with the packs the DC will show, is not a refusal, whole bags and loose do not warn; shown on the sheet and on the Plant Manager review. After the review: To invoice wording when another product of the PO stays or not; the line dates taken from its other trucks; Shipments edit leaves out the removed part. Guide, Fix this and the build.",
+        "R-059 (D-419, D-420)",
+        "45 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "mv1216e.test.js",
-        "2026-12-16e: the Morning view: Truck and PO comments today on the Production Manager and Warehouse pages (not the 5 others; the Plant Manager keeps its 2 counts), rows linked with No comment today in red and the count; the production and packing record link only when allowed; Why your jobs wait at the foot of every page, counted by reason with the jobs with no reason, before the note, absent when no job asks, and the page still draws if it fails; the Guide matches."
+        "2026-12-16e: the Morning view: Truck and PO comments today on the Production Manager and Warehouse pages (not the 5 others; the Plant Manager keeps its 2 counts), rows linked with No comment today in red and the count; the production and packing record link only when allowed; Why your jobs wait at the foot of every page, counted by reason with the jobs with no reason, before the note, absent when no job asks, and the page still draws if it fails; the Guide matches.",
+        "R-019 (D-421)",
+        "32 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "dctick1216f.test.js",
-        "2026-12-16f: A whole PO did not go with ticks on the DC 5310 records (a 3rd part of another PO added): the list shows each PO once; picking it ticks its 2 products; the total follows the ticks; untick both asks for 1; a new PO starts ticked; every part ticked is Truck came back; 1 apply takes both parts off, keeps the other PO revised, both lines to 0, 4 runs back, 7 change rows, 1 cascade line, 1 register row, a second apply refused; only 1 ticked keeps the PO on To invoice; a 16e request still works; parts of 2 POs and a changed PO refused; the signature covers the 1st product's runs. After the review: 2 products of 1 line sharing a run give 1 change row per line and per run and 1 note; checked together against what is on trucks; repeats counted once; another PO refused; a product added after drawing not sent; plain words for the approver. 16g: the tick list is drawn outside the field box, with normal tick boxes on 1 line. Guide and build."
+        "2026-12-16f: A whole PO did not go with ticks on the DC 5310 records (a 3rd part of another PO added): the list shows each PO once; picking it ticks its 2 products; the total follows the ticks; untick both asks for 1; a new PO starts ticked; every part ticked is Truck came back; 1 apply takes both parts off, keeps the other PO revised, both lines to 0, 4 runs back, 7 change rows, 1 cascade line, 1 register row, a second apply refused; only 1 ticked keeps the PO on To invoice; a 16e request still works; parts of 2 POs and a changed PO refused; the signature covers the 1st product's runs. After the review: 2 products of 1 line sharing a run give 1 change row per line and per run and 1 note; checked together against what is on trucks; repeats counted once; another PO refused; a product added after drawing not sent; plain words for the approver. 16g: the tick list is drawn outside the field box, with normal tick boxes on 1 line. Guide and build.",
+        "R-059 (D-422)",
+        "41 passed, 0 failed (16 Dec 2026)"
        ],
        [
         "brief1216f.test.js",
-        "2026-12-16f: the brief for the Warehouse Morning view: after 15c; title; Warehouse and Supply Chain Officer only; 3 parts each with text, 1 question of 3 answers, the right one and why; the tile and link names match the page; the parts are placed as on the page (left, right, phone order); the comments and Why your jobs wait lines say when they show; Shoaib and Zain read it once 15c is signed and not after signing; Supply Chain and the Production Manager do not; someone with 15c unsigned reads 15c first."
+        "2026-12-16f: the brief for the Warehouse Morning view: after 15c; title; Warehouse and Supply Chain Officer only; 3 parts each with text, 1 question of 3 answers, the right one and why; the tile and link names match the page; the parts are placed as on the page (left, right, phone order); the comments and Why your jobs wait lines say when they show; Shoaib and Zain read it once 15c is signed and not after signing; Supply Chain and the Production Manager do not; someone with 15c unsigned reads 15c first.",
+        "R-036 (D-423)",
+        "18 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "accessmoved.test.js",
+        "2026-11-02a: people, roles, rights and screen access come from the System Administrator on the launcher; every O2S writer refuses before it changes anything, the People screen is read only, and the start-up takes the role the server gives",
+        "R-050, R-019 (D-356)",
+        "53 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "alerts-follow-ticks.test.js",
+        "2026-11-02a: the phone and laptop alert for a sign-off job goes to the roles ticked for that sign-off on the launcher; with nothing saved it goes where it went before",
+        "R-039",
+        "38 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "dcreject28a.test.js",
+        "2026-10-28a: a failed truck or rejected DC leaves Supply Chain's list by itself when no line of that PO with that product has packed, cleared stock waiting for a truck (DC 5260 case)",
+        "R-011, R-017 (D-339)",
+        "37 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "fdo1104a.test.js",
+        "2026-11-04a: every job O2S gives the role name Finance is the Finance Desk Officer's too, and nothing is taken from Finance",
+        "D-367 (the decision has no rule number)",
+        "31 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "morning28b.test.js",
+        "2026-10-28b: the Morning view, 1 read-only page for each person, own page only, with its own skin that cannot touch the rest of O2S; + New entry on Today; the FOC samples list in the Back Office",
+        "R-019 (D-340)",
+        "66 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "morning28c.test.js",
+        "2026-10-28c: + New entry has the tabs New order and FOC sample; the FOC samples link on Today for every role that may open the list; a shift is running only if it logged on 3 or more days of the last 14",
+        "R-005 (D-342)",
+        "47 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "rolesvc-signs.test.js",
+        "2026-11-02a: the roles service lists every sign-off for each role and writes the lists to masters.signoffs: only the admin's own changes, never an empty list, the 2-person rules checked",
+        "R-003, R-050 (D-359)",
+        "24 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "signoffs.test.js",
+        "2026-11-02a: every gate that saves a signature asks 1 table (SIGNOFF_RULES), and each gate answers exactly as its old line did, for every role, leave cover and access widening",
+        "R-003, R-050 (D-358)",
+        "51 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "tdcardwarn.test.js",
+        "2026-11-02a: a Today job waiting 1 to 6 days keeps its own card look and no longer takes the red warning box look",
+        "none: a look fix, no ruling",
+        "6 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "sysdoc1216h.test.js",
+        "2026-12-16h: the System Documentation covers the builds of 16 Dec 2026: the 5 DC fixes, the invoiced mark, the Morning view pages and figures, the new words and fields, rule numbers, replaced-in-part notes, and a row in this register for every test file",
+        "R-037",
+        "26 passed, 0 failed (16 Dec 2026)"
        ]
       ]
      }
@@ -1042,7 +1114,7 @@
      "note": "harness.js and preflight.js in the same folder are helpers, not tests. _before-auth.html and _before-lot.html are old copies of the app that lotpack and certremove compare against."
     },
     {
-     "note": "Last result: 17 Oct 2026, all 105 files run one after the other on o2s.html build 2026-10-17a as delivered. 105 files passed every check; 0 failed; notify16c.db.test.js run on a throwaway MariaDB database."
+     "note": "History (replaced by the Totals table above): Last result: 17 Oct 2026, all 105 files run one after the other on o2s.html build 2026-10-17a as delivered. 105 files passed every check; 0 failed; notify16c.db.test.js run on a throwaway MariaDB database."
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): counts and the last-result line moved to tonight's run (23:37). Changed rows: audit16a (now 90 passed), authmodel (1 failed), guide (77 passed, was 74), poentry (1 failed), publicbatch (passing on Tahir's computer, 15 Oct)."

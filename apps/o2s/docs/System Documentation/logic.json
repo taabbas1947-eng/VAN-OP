@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -2946,6 +2946,9 @@
    ],
    "blocks": [
     {
+     "note": "Describes the 15d Morning view pages. Since 2026-12-16b the pages are the Power BI pages in LG-56; the figures below are worked out the same way unless LG-56 says otherwise."
+    },
+    {
      "p": "The page is worked out each time it opens from the lists O2S already has (orders, batches, lots, certificates, trucks, Today jobs, Sales & Budget). Nothing is stored and nothing is written."
     },
     {
@@ -3276,6 +3279,9 @@
    ],
    "blocks": [
     {
+     "note": "Since 2026-12-16e this list shows as the panel Truck and PO comments today on the Production Manager and Warehouse pages (mvbComments): up to 6 POs, then and N more, and a count; the Plant Manager page shows 2 counts (D-421)."
+    },
+    {
      "table": {
       "head": [
        "Case",
@@ -3605,6 +3611,9 @@
     "D-370"
    ],
    "blocks": [
+    {
+     "note": "Describes the 15d Morning view pages. Since 2026-12-16b the pages are the Power BI pages in LG-56; the figures below are worked out the same way unless LG-56 says otherwise."
+    },
     {
      "table": {
       "head": [
@@ -4021,7 +4030,7 @@
   },
   {
    "id": "LG-52",
-   "title": "Fix a delivered DC: the checks and what changes (2026-12-04b)",
+   "title": "Fix a delivered DC: the checks and what changes (2026-12-04b; 5 fixes since 2026-12-16f)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-059",
@@ -4030,7 +4039,12 @@
    "status": "confirmed",
    "src": [
     "fn dcfProblems, dcfSig, dcfApply, dcfPreview",
-    "D-395"
+    "D-395",
+    "fn dcfWarnings, dcfPoIds, dcfPoParts",
+    "D-417",
+    "D-419",
+    "D-420",
+    "D-422"
    ],
    "blocks": [
     {
@@ -4059,6 +4073,18 @@
        [
         "Left off",
         "the PO is not on this truck, or dispatched would pass ordered"
+       ],
+       [
+        "Less went than the DC shows",
+        "the whole DC (Truck came back); all of 1 product of a PO on a DC with more (for that, A whole PO did not go); above that run's bags on the DC; the line has fewer Kg/L on trucks; the DC marked invoiced on that PO"
+       ],
+       [
+        "A whole PO did not go",
+        "no product ticked; products of 2 POs; every part of the DC ticked (Truck came back); bags with no packing run; a run locked by a move; the ticked Kg/L of a line above what it has on trucks; the PO changed since the ask; the DC marked invoiced on that PO"
+       ],
+       [
+        "Pack warning",
+        "never refused: Less went with Kg/L that are not whole packs shows Check before sending and Check before approving"
        ],
        [
         "At approval",
@@ -4285,6 +4311,117 @@
        [
         "Truck sheet: refused when",
         "After the pull, a checked run is in a case releasing it, or reversed or part released by a case: refused, naming the case. Else, if any checked run changed (Kg, on trucks, cleared, reversed, void, QA hold, part releases, case): check the sheet again."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-56",
+   "title": "The Morning view pages in the Power BI look (2026-12-16b; 16e)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-019"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn screenMorning, mvbPage, MVB_PAGES (mvbTahir to mvbIsmaeel), mvbLateSplit, mvbPOs, mvbReasons, mvbComments",
+    "D-416",
+    "D-421",
+    "tests/mvb1216b.test.js",
+    "tests/mv1216e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "What it shows",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Who sees which page",
+        "8 pages, 1 for each named job (COO, CFO, Plant Manager, Production Manager, Supply Chain, QC Manager, Finance invoicing, Warehouse with the Supply Chain Officer); each person sees only their own page",
+        "mvMine"
+       ],
+       [
+        "Every page",
+        "a title bar with the day and yesterday, 4 tiles (red when something needs attention), 1 main table, 1 or 2 side panels, a note; read only",
+        "mvbPage"
+       ],
+       [
+        "Figures of your own jobs",
+        "Waiting on you, Your jobs today and Why your jobs wait count the jobs of the person signed in, as Today does",
+        "mvToday"
+       ],
+       [
+        "Why your jobs wait (since 2026-12-16e)",
+        "at the foot of every page, only when Today asks a reason for some job: counted by reason, the jobs with no reason yet, up to 8 jobs",
+        "mvbReasons"
+       ],
+       [
+        "Truck and PO comments today (since 2026-12-16e)",
+        "on the Production Manager and Warehouse pages: the LG-40 list, up to 6 POs, then and N more; the Plant Manager page: 2 counts",
+        "mvbComments"
+       ],
+       [
+        "Production and packing record link (since 2026-12-16e)",
+        "on the Production Manager page, only for those who may open the record",
+        "ppMay"
+       ],
+       [
+        "Late money and running POs",
+        "see FO-53",
+        "mvbLateSplit, mvbPOs"
+       ],
+       [
+        "Phone",
+        "the page lays itself out by its own width: below 900 px the tiles go 2 across and the page goes to 1 column; below 560 px the table rows show as cards, the padding is smaller and long numbers wrap",
+        "MVB_CSS"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-57",
+   "title": "Is a DC invoiced, and Not invoiced from earlier days (2026-12-16a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invNow, invEarlier, invLines",
+    "var INV_COUNT_FROM",
+    "D-415"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Question",
+       "How O2S decides"
+      ],
+      "rows": [
+       [
+        "Is a PO on a DC invoiced?",
+        "the latest invoiceTicks row for that DC and PO (by time, then list order): tick means invoiced, untick means not"
+       ],
+       [
+        "Not invoiced from earlier days",
+        "DCs whose truck left the gate on or after 1 Jan 2027 (INV_COUNT_FROM) and before the day the page reports (yesterday; the page is built for yesterday), not free of charge, with no mark; before 1 Jan 2027 the tile shows From 1 Jan"
+       ],
+       [
+        "Who may mark",
+        "Finance, Finance Desk Officer, CFO (AC-22); undo only by the person who marked it, with a reason"
+       ],
+       [
+        "Fixes",
+        "Less went and A whole PO did not go are refused on a DC marked invoiced on that PO until the mark is undone"
        ]
       ]
      }

@@ -1,8 +1,8 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
  "items": [
@@ -1484,6 +1484,14 @@
         "",
         "A whole PO did not go (2026-12-16e): this part was taken off its DC by fix .fix, approved by .by on .at, asked by .askedBy, .why. The row is also voided.",
         "dcfApply"
+       ],
+       [
+        "lessNote",
+        "text",
+        "no",
+        "",
+        "Less went than the DC shows (2026-12-16c): when and by which fix, and the Kg/L that did not go; several fixes joined with ·",
+        "dcfApply"
        ]
       ]
      }
@@ -2506,6 +2514,14 @@
         "",
         "Data Fix entry; June seed import.",
         "dfSubmitPacking, buildFromSeed"
+       ],
+       [
+        "fixNote",
+        "text",
+        "no",
+        "",
+        "The last DC fix (dcfApply, 2026-12-04b on) or COO data correction that changed this run: when, what changed and why",
+        "dcfApply"
        ]
       ]
      }
@@ -5718,7 +5734,7 @@
    ]
   },
   {
-   "id": "SC-38",
+   "id": "SC-55",
    "title": "Alert tables: o2s_push_devices, o2s_push_open, o2s_push_held (16c)",
    "owner": "COO (Tahir)",
    "rules": [

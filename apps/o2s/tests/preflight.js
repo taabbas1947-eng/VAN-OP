@@ -278,6 +278,7 @@ const MARKERS = [
   ["function mvbComments(",                     1, 'Truck and PO comments on the Production Manager and Warehouse pages (2026-12-16e, D-421)'],
   ["function dcfPoParts(",                      1, 'A whole PO: the ticked products (2026-12-16f, D-422)'],
   ['<div class="dcf-ticks">',                  1, 'The whole-PO tick list outside the field box (2026-12-16g, D-422)'],
+  ["title:\"System Documentation brought up to date\"", 1, 'The change log of the documentation catch-up (2026-12-16h)'],
   ["{id:'2026-12-16f', title:'Aap ka naya Morning view (Warehouse)'", 1, 'Brief for the Warehouse Morning view (2026-12-16f, D-423)'],
 ];
 

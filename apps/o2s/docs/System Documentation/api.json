@@ -1,8 +1,8 @@
 {
  "tab": "api",
  "title": "API",
- "ver": "2026-10-16a",
- "date": "2026-10-16",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "Every address O2S calls, and the 2 public addresses it serves to van.com.pk: who may call each one, what goes in and out, the errors, and an example made from the code. O2S has no API versions.",
  "items": [

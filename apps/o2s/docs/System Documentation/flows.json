@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-04d",
- "date": "2026-12-04",
+ "ver": "2026-12-16h",
+ "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -2850,7 +2850,7 @@
   },
   {
    "id": "PF-28",
-   "title": "Fix a delivered DC (2026-12-04b)",
+   "title": "Fix a delivered DC (2026-12-04b; 5 fixes since 2026-12-16f)",
    "owner": "Plant Manager (approves); Warehouse and Supply Chain (ask)",
    "rules": [
     "R-059",
@@ -2877,7 +2877,17 @@
     "fn acEscalation (Approve DC fix 3 d COO; Print DC again 3 d Plant Manager)",
     "fn guideRules (Fixing a delivered DC)",
     "tests/dcfix04b.test.js",
-    "D-395"
+    "D-395",
+    "fn dcfWarnings, dcfPoIds, dcfPoParts, dcfTick",
+    "D-417",
+    "D-418",
+    "D-419",
+    "D-420",
+    "D-422",
+    "tests/dcless1216c.test.js",
+    "tests/dcrun1216d.test.js",
+    "tests/dcpo1216e.test.js",
+    "tests/dctick1216f.test.js"
    ],
    "blocks": [
     {
@@ -2890,13 +2900,13 @@
       "steps": [
        {
         "role": "Warehouse / Supply Chain",
-        "text": "Reports, Documents, Fix beside a DC whose truck has left. Pick what is wrong (wrong batch on the bags, repacked from other stock, left off the DC), the part of the DC, the Kg, and write what happened. The sheet shows every figure before and after.",
+        "text": "Fix this on the DC (Reports, Documents, or the order), then Fix a delivered DC, on a truck that has left. Pick what is wrong: wrong batch on the bags, repacked from other stock, left off the DC, less went than the DC shows (the part and its packing run, with its packing date, and the Kg/L that did not go), or a whole PO did not go (pick the PO; its products on the DC are ticked; untick what went). Write what happened. The sheet shows every figure before and after.",
         "kind": "start",
         "rule": "R-059"
        },
        {
         "role": "Warehouse / Supply Chain",
-        "text": "Every check passes (truck left, same product, approved COA, stock cleared by QA and not held, not a run moved by a stock move, Kg within the DC, the stock and the order), and no fix already waits on this DC? yes: saved, waits for the Plant Manager; no: refused with the reason.",
+        "text": "Every check passes (truck left, same product, approved COA, stock cleared by QA and not held, not a run moved by a stock move, Kg within the DC, the stock and the order), and no fix already waits on this DC? yes: saved, waits for the Plant Manager; no: refused with the reason. Less went: not the whole DC (Truck came back), not all of 1 product of a PO on the DC (for that, A whole PO did not go), not more than that run's bags on the DC or the line has on trucks, not a DC marked invoiced on that PO. A whole PO: something must stay on the DC (else Truck came back), at least 1 product ticked, 1 PO only, not marked invoiced. When the Kg/L are not whole packs, the sheet warns and the fix can still be sent; the Plant Manager sees the same warning.",
         "kind": "decision",
         "rule": "R-059"
        },
@@ -2966,6 +2976,9 @@
     },
     {
      "note": "Only for a truck that has left. The DC keeps its number and says revised. Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026); while the Plant Manager is away a fix waits."
+    },
+    {
+     "note": "Since 16 Dec 2026: Less went than the DC shows (D-417) and A whole PO did not go (D-419, D-422) give the Kg/L back to their packing runs as stock cleared by QA; the line's shipped (and delivered, when the DC was delivered) goes down. A whole PO is kept as a record on the DC, marked removed, and no longer prints or shows on To invoice."
     }
    ]
   },
@@ -3228,6 +3241,82 @@
     },
     {
      "p": "2026-12-15b (D-408, D-409): a Fix asked not answered in 2 working days escalates to the COO. The people who may raise a case see every case and Fix ask in 1 list (Cases and Fix asks). Fix this is also in the Morning view order panel."
+    }
+   ]
+  },
+  {
+   "id": "PF-32",
+   "title": "Mark a DC invoiced (2026-12-16a)",
+   "owner": "Finance, Finance Desk Officer, CFO",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invOpen, invRender, invTick, invUndo, invNow, invEarlier",
+    "D-415",
+    "tests/inv1216a.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Finance / Finance Desk Officer / CFO",
+       "O2S"
+      ],
+      "steps": [
+       {
+        "role": "Finance / Finance Desk Officer / CFO",
+        "text": "To invoice on the Morning view (Finance page), or the DC row in Reports, Documents: Mark invoiced beside a PO on a DC whose truck has left the gate.",
+        "kind": "start",
+        "rule": "R-065"
+       },
+       {
+        "role": "Finance / Finance Desk Officer / CFO",
+        "text": "Type the sales tax invoice number (required) and mark. A DC that carries 2 POs is 2 marks, 1 for each PO.",
+        "kind": "task",
+        "rule": "R-065"
+       },
+       {
+        "role": "O2S",
+        "text": "Truck left the gate, not free of charge, not already marked, a number typed? yes: a tick row is saved (who, role, when) and the action log written; no: refused with the reason.",
+        "kind": "decision",
+        "rule": "R-065"
+       },
+       {
+        "role": "Finance / Finance Desk Officer / CFO",
+        "text": "Undo: only the person who marked it, with a written reason (5 characters or more); an untick row is saved. Nothing is removed.",
+        "kind": "sendback",
+        "rule": "R-065"
+       },
+       {
+        "role": "O2S",
+        "text": "The DC and PO stay in the To invoice table with their sales tax invoice number. They no longer count in the To invoice tile or in Not invoiced from earlier days. Not invoiced from earlier days counts only DCs out of the gate from 1 Jan 2027, before the day the page reports (yesterday; the page is built for yesterday), not free of charge, with no mark.",
+        "kind": "end",
+        "rule": "R-065"
+       }
+      ]
+     }
+    },
+    {
+     "states": {
+      "name": "DC and PO",
+      "rows": [
+       [
+        "not marked",
+        "Finance, the Finance Desk Officer or the CFO marks with the sales tax invoice number",
+        "invoiced"
+       ],
+       [
+        "invoiced",
+        "the same person undoes with a reason",
+        "not marked"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "A DC marked invoiced cannot be fixed by Less went than the DC shows or A whole PO did not go until the mark is undone (D-417, D-419)."
     }
    ]
   }

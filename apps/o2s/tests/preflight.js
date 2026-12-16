@@ -270,6 +270,7 @@ const MARKERS = [
   ['html=MVB_PAGES[who](M);',                  1, 'screenMorning draws the Power BI pages (2026-12-16b, D-416)'],
   ["less:'Less went than the DC shows'",      1, 'The 4th DC fix (2026-12-16c, D-417)'],
   ["} else if(q.kind==='less'){",             1, 'dcfApply takes the Kg/L off the DC and back to the packing run (2026-12-16c, D-417)'],
+  ["((Pd&&Pd.date)?(' · packed '+Pd.date):'')", 1, 'Which part of this DC shows each run\'s packing date (2026-12-16d, D-418)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

@@ -22615,6 +22615,26 @@
      "p": "Known, not built: the 'Truck came back' window of 2 days does not apply to this fix, so an old DC can be fixed this way; the ERP sales order and the gate pass are not changed by O2S and are corrected outside it; the Kg/L are not checked against the pack size, so a figure that is not whole bags is accepted (for Tahir to rule)."
     }
    ]
+  },
+  {
+   "id": "D-418",
+   "title": "Fix a delivered DC: each packing run shows its packing date (2026-12-16d)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 16 Dec 2026, to 'Should I add the packing date to each run in that list in the next build?': 'yes'.",
+    "Found on the live walk of the DC 5349 fix (16 Dec 2026): its 2 runs both showed bags RUBS26006 (RUBS26005); only the weight, 2,000 or 600 Kg, told them apart.",
+    "fn renderDcFix",
+    "tests/dcrun1216d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "In Fix a delivered DC, the list Which part of this DC shows, for each packing run on the DC, the bag number, the day the run was packed (packed 2026-12-09) and the Kg/L of that run on the DC. A run with no date shows no date. The same list serves every fix that picks a part of the DC. Nothing else changes."
+    }
+   ]
   }
  ]
 }

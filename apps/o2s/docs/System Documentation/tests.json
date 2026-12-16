@@ -1014,6 +1014,10 @@
        [
         "dcless1216c.test.js",
         "2026-12-16c: the 4th DC fix, Less went than the DC shows, on the fix5310 fixture. Refused for 0 Kg, more than the part, no part, no reason, the whole DC and a DC marked invoiced on that PO; on approval the DC row, its batches, the PO line dispatched and delivered and the packing run shipped all go down by the Kg/L; the notes, register rows, changes and notice roles are written; a second apply is refused; a whole run can be taken off; all of 1 PO on a DC with more is refused; no rounding past the bags of a run; a run on hold is named as on hold; a DC not yet delivered keeps delivered; the sheet note, Fix this door, Guide rule and build 2026-12-16c are checked."
+       ],
+       [
+        "dcrun1216d.test.js",
+        "2026-12-16d: draws the real Fix a delivered DC sheet on the DC 5310 records: the 4 fixes are offered; Which part of this DC lists both runs, each with its packing date and Kg/L; a run with no date shows no date; the same list serves Wrong batch on the bags; picking a run and 20 Kg/L gives no warning, shows what the Plant Manager will approve and the send button."
        ]
       ]
      }

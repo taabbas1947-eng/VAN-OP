@@ -8529,3 +8529,11 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Left: D-367 (Finance Desk Officer does Finance's jobs) has no rule number; for Tahir to rule.
 - A stray empty file (tests/preflight.js.tmp, made by mistake) was moved to _to_delete/ at the repo top: Tahir deletes that folder before committing.
 - NOT PUSHED. After the push: check live build 2026-12-16h and Back Office, System Documentation (PF-32, LG-56, the test register).
+- 2026-12-16 20:20, after Tahir pushed 16h: live check as the COO (nothing sent; the What's changed popup was hidden on Claude's screen only, Got it not pressed): build and SYSDOC_VER 2026-12-16h; every section 2026-12-16h; Back Office tile shows 2026-12-16h; PF-32 shows the corrected last step; Tests and issues shows 175 file rows, totals 175 files, 18,288 checks. Changing screens saved state.screen only (setScreen), as for anyone. FOUND (not fixed, pre-existing): 22 test file rows sit in the 3-column Totals table, so their Last result shows in a narrow extra column.
+
+## 2026-12-16i — Test register: every test in 1 table (documentation only)
+- Tahir, 20:21: "yes" to fixing the fault found on the 16h live check: 22 test file rows (qains1126a to fix1211a) sat in the 3-column Totals table of TS-01, so their Last result showed in a narrow extra column.
+- Done: the 22 rows moved, unchanged and in the same order, into the register table before the 10 rows added in 16h; the Totals table holds only Passed, Failed and All files. New row sysdoc1216i. Totals 176 files, 174 with every check passed, 18,295 checks. tests.json ver 2026-12-16i; BUILD_ID and SYSDOC_VER 2026-12-16i; changelog entry; preflight marker.
+- Tests: new sysdoc1216i (7 checks; 5 fail on 16h). Whole suite 176 files, 18,295 passed, 3 failed (nl1215a 2, nl1215b 1: date-dependent), 0 crashes (18,288 + 7).
+- Independent review: nothing Blocking or Major; every row byte-identical to HEAD; rebuild identical. Minor left: the test ties All files to the register's row count, and the register to the folder, not All files to the folder directly.
+- NOT PUSHED. After the push: check live build 2026-12-16i and Tests and issues (Totals 3 rows; register 176 rows, 4 columns).

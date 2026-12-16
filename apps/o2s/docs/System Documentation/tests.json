@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-16h",
+ "ver": "2026-12-16i",
  "date": "2026-12-16",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "173 files with every check passed",
-        "18,288 checks passed (summed from each file's last count line), 16 Dec 2026, build 2026-12-16h"
+        "174 files with every check passed",
+        "18,295 checks passed (summed from each file's last count line), 16 Dec 2026, build 2026-12-16i"
        ],
        [
         "Failed",
@@ -42,140 +42,8 @@
        ],
        [
         "All files",
-        "175",
+        "176",
         ""
-       ],
-       [
-        "qains1126a.test.js",
-        "2026-11-26a: Inspections on file lists the newest first (an inspection stored near the end is in the newest 40; same date keeps the stored order; a back-dated one sorts by its actual date; the stored list is not reordered); the find box finds by PO, base batch, inspector and several words, and finds an old inspection beyond the newest 40; the card no longer takes the first 40 stored, has the box and Clear, escapes the typed text, keeps Withdraw for the same people and stays on the Cleared tab; Guide rule R-055, My job note, change log, build id, D-379",
-        "R-055",
-        "26 passed, 0 failed (26 Nov 2026)"
-       ],
-       [
-        "pack1126b.test.js",
-        "2026-11-26b: the PO line label (pack size, note, need in Kg and packs; a long note cut; no size, no packs), grouping by size and escaping; the packs box and its Kg; 22.5 packs refused and shown; more than the line or the batch refused with the whole packs that fit; no line or no pack size keeps the Kg box; Write the packing record default in packs; wiring on Pack, Divert, run sheet, Add missing packing, Write the packing record, Today, QA and the inspection sheet; Guide R-004, My job, change log, build id, D-380. packs.test.js, datafix-batchvoid.test.js and lotpack.test.js rewritten from the tick to whole packs; review fixes (no-size lines keep their figure, pool, Add missing packing and Write the packing record refuse any excess); the read-and-sign brief 2026-11-26b",
-        "R-004",
-        "57 passed, 0 failed (16 Dec 2026)"
-       ],
-       [
-        "search1127a.test.js",
-        "2026-11-27a: Search status for a product (open lines, left to ship, ready, on hold, waiting for QA, base packable; a closed PO left out; Kg or L), a customer (open POs, lines, late first with days late, pack size), a PO (stage, lines, committed date, days late; the link opens the PO sheet), a batch (from Batch trace; voided not offered) and a brand batch (reversed run not counted); no price or value anywhere; at most 12 and the share between POs, batches and trucks; no rights, no link; a KAM sees only his own clients and the full lists come back after; tap opens and closes the card, a screen opens at once, typing closes the card; names escaped; after the 27 Nov reviews: the magnifier at the top right of the header (reachable by Tab), the box shown when opened and no rule hiding it for good, a Close button and Escape from anywhere, Ctrl K not behind an open sheet, a search waiting to run cancelled on close or flushed by a tap, arrows or Enter, Enter while composing ignored, the pack size on product card lines, a long name shortened on a small phone so the clock still fits, Batch trace finding a batch number stored with spaces, no hidden product filter on the Open orders link, open POs first, at most 3 screens, trucks only with the Shipments right, no link without the Reports screen, 2 batches with the same number, a trimmed batch number, a brand batch linked by its base number with its POs counted, a KAM's batch without production, a batch that cannot be read says so, the highlight kept after closing a card, typing waits 180 ms and Enter searches at once, the box lets go of focus when closed; Guide R-056, How it works, R-051 text, change log, build id, D-381",
-        "R-056, R-051",
-        "71 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "pulse1127b.test.js",
-        "2026-11-27b: the 4 periods (and a month boundary); produced without a voided batch, packed without reversed or voided runs, left the gate only trucks counted as a sale, 1 truck per DC; the doubled entry marked once with its seconds, not one 7 minutes apart, the record itself untouched; the 3 columns with batch, shift, in-charge, packs, PO, DC and vehicle; on a past day a running shift that logged nothing named (not for Today, not a voided batch's shift), a future date read as today, the date box stopping at today; no price or value; a week with 1 row a day; More opens the record on the same days; the Morning view strip for the page's day, only a link on the Plant Manager's, Production Manager's, Supply Chain and Warehouse pages, the Morning view counting made like the record, Reports opening on Yesterday, a double kept in the total, an opened group kept open on redraw, dates day first with the year, none for a role without the pulse; names escaped; Reports entry, roles and group; Guide R-057, How it works, change log, build id, D-382; review round 3: the COO and CFO strips without left the gate, today or yesterday picked in the box light their chip, a typed future date becomes Today, Add missing production counts as a logged shift, groups remembered per column, no stale period, the Morning view not counting an entry with no shift or a stock move copy, unpriced trucks not read as no truck",
-        "R-057",
-        "65 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "safe1127c.test.js",
-        "2026-11-27c: shift output room (115% of plan, the PO when smaller, none with no plan) and the over-limit line; a second run found once shift and in-charge are picked, with Kg, who and when, and its note box; a note for another entry not shown; Save needs the note tied to the same batch, day, shift and in-charge, no second press, the note kept as secondRun; whole packs that fit on Pack (limited by the base batch), the run sheet (the batch), Divert (the PO), none without a base batch or a pack size, not on the correction sheets; every brand batch # case (blank, base number, base batch number, another brand, same brand adds, 1 letter different, next number in a series not look-alike, new); escaping; Pack keeps its own checks; Guide R-058 and R-033, change log, build id, D-383. lotpack.test.js: the second press without a note writes nothing; a note for another entry does not count; with its note the second run is logged and kept. similarno.test.js: the field checks as it is typed; review fixes: the exact room (1,151.15 on a plan of 1,001), a 0 Kg entry not a run on the sheet and at Save, Divert limited by the pool, a capitals-only difference named, a second run with its note not marked doubled, the note shown in the record and the pulse",
-        "R-058, R-033",
-        "54 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "notes1127d.test.js",
-        "2026-11-27d: no note sets its own border colour; the note colour classes come after the page note rule; the short close, look-alike number, KAM, complaint hold, held stock, role, PR late move, Pack confirm, ERP SO # and packing-run-missing notes carry amber or red; no plain note sets its own text colour; build id, change log, D-384",
-        "D-384",
-        "23 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "header1127e.test.js",
-        "2026-11-27e: the Launcher button first in the right group, the magnifier beside the name, the word from 1,161 px; the header sticky at z-index 30 with no fixed height and no z-index 1000; the 1,280 px header box from 1,300 px; the guard (no shrinking, names shortened at 140 and 100 px); the phone row that slides, the fade and initials under 600 px; qsNavFit run in a sandbox (from either side, under the fade, on resize, after a scroll to the end); the title hidden from 900 to 1,299 px with no inline style; the name button's aria-label; 6 px word padding from 1,300 px; no header on print; role checks unchanged; Guide, build id, change log, D-385",
-        "D-385",
-        "39 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "yp1127f.test.js",
-        "2026-11-27f: Your people run in a sandbox: opens on Needs attention, red then amber, oldest first; All by name for green; chip counts; the card keeps jobs waiting and oldest; on hold and none as before; the choice kept on the device and never saved; storage blocked still works; names escaped; the tapped list carries % current, done today, shared names; colour rule unchanged; 3 and 2 to a row; Guide, build id, change log, D-386",
-        "D-386",
-        "32 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "names1127g.test.js",
-        "2026-11-27g: the name line run in a sandbox: Review drafted by; Approve drafted by and reviewed by; 2 analysts both named; batch with no lots; UNFIT job and empty names give no line; escaped; Pack QC latest waiting entry with +N more, inspected, other PO, held and old entries left out; wiring display only; Guide, build, changelog and D-387",
-        "D-387",
-        "23 passed, 0 failed (27 Nov 2026)"
-       ],
-       [
-        "foc1127h.test.js",
-        "2026-11-27h: lab grade samples in a sandbox: type required; grams and ml; the Plant Manager's grant job (not the COO's); only the Plant Manager or COO grants; refusing needs a reason; the QCM's send job and its required fields; no DC, gate pass, issue or QA; no 'did it arrive'; feedback after 30 days; refused and cancel paths; commercial unchanged; the QCM may open a sample; alerts; Guide, build, changelog and D-388",
-        "D-388",
-        "47 passed, 0 failed (29 Nov 2026)"
-       ],
-       [
-        "voidcause1127i.test.js",
-        "2026-11-27i: lineCause names voided runs (count, kg, latest date, who) from packingLog (not the load repair's duplicates), only when they cover the whole gap, other POs left out; the old text stays with no voided run; nothing saved; build, changelog, D-389",
-        "D-389",
-        "9 passed, 0 failed (29 Nov 2026)"
-       ],
-       [
-        "fix5305j.test.js",
-        "2026-11-29j: fixDC5305V1 on the 29 Nov snapshot's own records: COBO 100, Fahad 200 delivered, close short reopened with the reason, source and moved runs, DC 5305 2 rows on the same truck, no new DC, register written once; a second load changes nothing; 6 changed-record cases change nothing; called after restoreDC5264V1; build, changelog, D-390",
-        "D-390",
-        "24 passed, 0 failed (30 Nov 2026)"
-       ],
-       [
-        "trleft1130k.test.js",
-        "2026-11-30k: the review deadline from the gate pass, QA pass or fix; the line at 2 h, 85, 12 and part of a minute; none when up; amber at 30 not 31; wiring on the card, the sheet and the clock tick; redraw held back while a sheet, a box or an entry is open, tried again; nothing saved; the sample review and the 2-hour rule unchanged; Guide, build, changelog, D-391",
-        "D-391",
-        "25 passed, 0 failed (30 Nov 2026)"
-       ],
-       [
-        "whbar1130l.test.js",
-        "2026-11-30l: the warehouse's Trucks and Reports after Today, marked on, a screen it cannot open left out, no shortcuts for 6 other roles, nothing else moves; a review after the 2 hours refused before anything is written; Guide, build, changelog, D-392, D-393",
-        "D-392, D-393",
-        "20 passed, 0 failed (30 Nov 2026)"
-       ],
-       [
-        "fix5310a.test.js",
-        "2026-12-04a: fixDC5310V1 on the live records' own ids and figures (4 Dec): the 40 Kg Vital Potash run names VP26020 with its bag dates, VP26021 2,960 and VP26020 240 made and packed (each equal to its runs), DC 5310 rows and the 21 Nov QA pass updated, no new DC; the 500 Kg Green Phosphate run comes from NPR26006 (bag number NP26010 kept), COBO-2608-4613 3,100 packed (100 ready), NP26010 16,400; register written once with fixed ids; a second load changes nothing; a part-kept save is finished the same; 10 changed-record cases leave their part alone and the other part applies; called after fixDC5305V1; build, changelog, D-394",
-        "D-394",
-        "47 passed, 0 failed (4 Dec 2026)"
-       ],
-       [
-        "dcfix04b.test.js",
-        "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring",
-        "D-395",
-        "106 passed, 0 failed (4 Dec 2026)"
-       ],
-       [
-        "pfx04d.test.js",
-        "2026-12-04d: fix production on VP26020 as on live (made 240, PO 200, certified lot): made more 240 to 300 gives made 300, PO line 200, free stock 60, ready to pack 60, the certificate follows (also as on live: 200 certified under a lot of 240); coming down takes the free stock first; not below packed; a small fix made directly by the Production Manager; a small ask by Production checked by the Production Manager; a big ask goes to the Plant Manager only; refuse and the asker's job; a change after the ask stops the approval; wrong batch moves the lot, a certified lot cannot move; wrong shift and date; 8 refusals; escaped Today text; the seed; wiring and phone alerts; review: 2 batches of one PO line, this shift's free-stock row first, no move onto a pool or a reconciled batch, lot numbers never repeat",
-        "D-396",
-        "94 passed, 0 failed (4 Dec 2026)"
-       ],
-       [
-        "base04e.test.js",
-        "2026-12-04e: the base change as on live 4 Dec: the 3 products go to Liquid Bio Stimulant with Amino Acid as 2nd base; the 3 open Max Amino lines move (Maxim Old POs, whose close short was refused, too); closed short and delivered lines and other products stay; 1 correction and audit row per line, fixed ids; 1 action-log row; runs once; a line with output or a batch stays and is named; a missing product leaves no flag; a product moved by hand or on another base is left; a moved line's raw material check goes back to RM Check with the old check recorded, a closed line keeps its check; a cancelled order, an open purchase request and a multi batch linked by lineId or by PO and product leave the line; a missing product still rebuilds the product lists; a product on Liquid Bio Stimulant by hand gets Amino Acid as 2nd base; wiring",
-        "D-397",
-        "28 passed, 0 failed (4 Dec 2026)"
-       ],
-       [
-        "both04f.test.js",
-        "2026-12-04f: the 2-base count as on live 4 Dec (Maxim Old POs 300 and 22867 500 covered, 22868 120 covered and a run for 380); the 2 Nov examples A (a 1-base Tornado order first, Max Amino 427 Amino Acid and 873 Liquid Bio Stimulant) and B (a 1-base order of 600 first, 22868 273 short); lab stock after ready; close short asked takes no share; 1 base as before; Run sheet and Pack sheet list both bases oldest first, a 1-base sheet still refuses another base; a 2nd-base batch sees the lines; review: a 2nd-base batch counts a line only for what it gives, totals count a line once, the stall clock sees both bases, Correct a record writes the batch's base, a brand change clears the 2-base list, Pack refuses a base the line may not use; wiring, Guide, changelog",
-        "D-398",
-        "36 passed, 0 failed (4 Dec 2026)"
-       ],
-       [
-        "signin1205a.test.js",
-        "2026-12-05a: the password rule on Change my password (8 or more characters, 2 of the 3 kinds, a phrase with spaces passes, the 6-character check is gone, the sheet states the rule); the stop note: a 401 or a 403 with code PASSWORD_CHANGE_NEEDED or EMAIL_NOT_CONFIRMED sets the note with the server's sentence and keeps the browser's sign-in, any other answer signs out as before; the note is shown escaped with the link to the front page; a real sign-in or sign-out clears it; all 5 refused-call places ask it; sign-in handles the code; the 2 people addresses on the server ask the rule and mark the login; the Guide, R-061, change log and build",
-        "D-399",
-        "103 passed, 0 failed (5 Dec 2026)"
-       ],
-       [
-        "preview1207a.test.js",
-        "2026-12-07a: Preview as. The address starts it in this tab and is cleaned; 30 minutes; every request that is not a read stopped (the order book, phone alerts, people), reads and the start pass; the server names the person and the role, the screens become theirs, the red band; a refused preview leaves the administrator's own screens and says why; a role is checked against O2S's roles; over after 30 minutes, a reload inside stays, a normal tab unchanged; End preview and the 30 minutes; a stopped save says so and draws the server's order book; the guards in save, saveNow, logout, logoutAsk, What's new, read and sign; the boot, the band; the server route: only a System Administrator, a person, the log once in 30 minutes, no O2S role, a role with its holders, nothing named; review fixes: a refused start stays read only with its band and no timer, the ended band, the frame and badge, a role's note, sign-in let through, the launcher link ends it, a stopped save's message kept, personFirst, pushTurnOn, rsKeep, cmpInvKeep, the boot order; round 2: no badge, the tab keeps a failed preview, the KAM welcome page and tips, Ctrl+click",
-        "D-400",
-        "65 passed, 0 failed (7 Dec 2026)"
-       ],
-       [
-        "fix1211a.test.js",
-        "2026-12-11a: fixVT10507PartV1 on the live records' own ids and figures (11 Dec): run PK5052-rjfr 3,060 to 2,400 Kg (600 packs), cleared and shipped 2,400, 660 Kg recorded as given back; VT10507 packed 9,035 and PO 22867 Max Zinc packed 5,032, each equal to its runs; 2,865 Kg ready to pack; produced 5,692 kept; DC 5243, the 16 Oct inspection, the 540 Kg move and every other run untouched; register once with fixed ids; a second load changes nothing; holds if the 2,632 Kg run is reversed first or after; a part-kept save is finished the same both ways; 15 changed-record cases do nothing (a truck loading more of the line, the batch closed or reconciled, a complaint hold among them); the every-load shipped routine (reconcileLotShipKgV1) runs first, as on load, and keeps 2,400 on DC 5243's exact lines; the register holds the real before figures; called after fixDC5310V1; changelog, D-401",
-        "D-401",
-        "42 passed, 0 failed (11 Dec 2026)"
        ]
       ]
      }
@@ -1048,6 +916,138 @@
         "18 passed, 0 failed (16 Dec 2026)"
        ],
        [
+        "qains1126a.test.js",
+        "2026-11-26a: Inspections on file lists the newest first (an inspection stored near the end is in the newest 40; same date keeps the stored order; a back-dated one sorts by its actual date; the stored list is not reordered); the find box finds by PO, base batch, inspector and several words, and finds an old inspection beyond the newest 40; the card no longer takes the first 40 stored, has the box and Clear, escapes the typed text, keeps Withdraw for the same people and stays on the Cleared tab; Guide rule R-055, My job note, change log, build id, D-379",
+        "R-055",
+        "26 passed, 0 failed (26 Nov 2026)"
+       ],
+       [
+        "pack1126b.test.js",
+        "2026-11-26b: the PO line label (pack size, note, need in Kg and packs; a long note cut; no size, no packs), grouping by size and escaping; the packs box and its Kg; 22.5 packs refused and shown; more than the line or the batch refused with the whole packs that fit; no line or no pack size keeps the Kg box; Write the packing record default in packs; wiring on Pack, Divert, run sheet, Add missing packing, Write the packing record, Today, QA and the inspection sheet; Guide R-004, My job, change log, build id, D-380. packs.test.js, datafix-batchvoid.test.js and lotpack.test.js rewritten from the tick to whole packs; review fixes (no-size lines keep their figure, pool, Add missing packing and Write the packing record refuse any excess); the read-and-sign brief 2026-11-26b",
+        "R-004",
+        "57 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "search1127a.test.js",
+        "2026-11-27a: Search status for a product (open lines, left to ship, ready, on hold, waiting for QA, base packable; a closed PO left out; Kg or L), a customer (open POs, lines, late first with days late, pack size), a PO (stage, lines, committed date, days late; the link opens the PO sheet), a batch (from Batch trace; voided not offered) and a brand batch (reversed run not counted); no price or value anywhere; at most 12 and the share between POs, batches and trucks; no rights, no link; a KAM sees only his own clients and the full lists come back after; tap opens and closes the card, a screen opens at once, typing closes the card; names escaped; after the 27 Nov reviews: the magnifier at the top right of the header (reachable by Tab), the box shown when opened and no rule hiding it for good, a Close button and Escape from anywhere, Ctrl K not behind an open sheet, a search waiting to run cancelled on close or flushed by a tap, arrows or Enter, Enter while composing ignored, the pack size on product card lines, a long name shortened on a small phone so the clock still fits, Batch trace finding a batch number stored with spaces, no hidden product filter on the Open orders link, open POs first, at most 3 screens, trucks only with the Shipments right, no link without the Reports screen, 2 batches with the same number, a trimmed batch number, a brand batch linked by its base number with its POs counted, a KAM's batch without production, a batch that cannot be read says so, the highlight kept after closing a card, typing waits 180 ms and Enter searches at once, the box lets go of focus when closed; Guide R-056, How it works, R-051 text, change log, build id, D-381",
+        "R-056, R-051",
+        "71 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "pulse1127b.test.js",
+        "2026-11-27b: the 4 periods (and a month boundary); produced without a voided batch, packed without reversed or voided runs, left the gate only trucks counted as a sale, 1 truck per DC; the doubled entry marked once with its seconds, not one 7 minutes apart, the record itself untouched; the 3 columns with batch, shift, in-charge, packs, PO, DC and vehicle; on a past day a running shift that logged nothing named (not for Today, not a voided batch's shift), a future date read as today, the date box stopping at today; no price or value; a week with 1 row a day; More opens the record on the same days; the Morning view strip for the page's day, only a link on the Plant Manager's, Production Manager's, Supply Chain and Warehouse pages, the Morning view counting made like the record, Reports opening on Yesterday, a double kept in the total, an opened group kept open on redraw, dates day first with the year, none for a role without the pulse; names escaped; Reports entry, roles and group; Guide R-057, How it works, change log, build id, D-382; review round 3: the COO and CFO strips without left the gate, today or yesterday picked in the box light their chip, a typed future date becomes Today, Add missing production counts as a logged shift, groups remembered per column, no stale period, the Morning view not counting an entry with no shift or a stock move copy, unpriced trucks not read as no truck",
+        "R-057",
+        "65 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "safe1127c.test.js",
+        "2026-11-27c: shift output room (115% of plan, the PO when smaller, none with no plan) and the over-limit line; a second run found once shift and in-charge are picked, with Kg, who and when, and its note box; a note for another entry not shown; Save needs the note tied to the same batch, day, shift and in-charge, no second press, the note kept as secondRun; whole packs that fit on Pack (limited by the base batch), the run sheet (the batch), Divert (the PO), none without a base batch or a pack size, not on the correction sheets; every brand batch # case (blank, base number, base batch number, another brand, same brand adds, 1 letter different, next number in a series not look-alike, new); escaping; Pack keeps its own checks; Guide R-058 and R-033, change log, build id, D-383. lotpack.test.js: the second press without a note writes nothing; a note for another entry does not count; with its note the second run is logged and kept. similarno.test.js: the field checks as it is typed; review fixes: the exact room (1,151.15 on a plan of 1,001), a 0 Kg entry not a run on the sheet and at Save, Divert limited by the pool, a capitals-only difference named, a second run with its note not marked doubled, the note shown in the record and the pulse",
+        "R-058, R-033",
+        "54 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "notes1127d.test.js",
+        "2026-11-27d: no note sets its own border colour; the note colour classes come after the page note rule; the short close, look-alike number, KAM, complaint hold, held stock, role, PR late move, Pack confirm, ERP SO # and packing-run-missing notes carry amber or red; no plain note sets its own text colour; build id, change log, D-384",
+        "D-384",
+        "23 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "header1127e.test.js",
+        "2026-11-27e: the Launcher button first in the right group, the magnifier beside the name, the word from 1,161 px; the header sticky at z-index 30 with no fixed height and no z-index 1000; the 1,280 px header box from 1,300 px; the guard (no shrinking, names shortened at 140 and 100 px); the phone row that slides, the fade and initials under 600 px; qsNavFit run in a sandbox (from either side, under the fade, on resize, after a scroll to the end); the title hidden from 900 to 1,299 px with no inline style; the name button's aria-label; 6 px word padding from 1,300 px; no header on print; role checks unchanged; Guide, build id, change log, D-385",
+        "D-385",
+        "39 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "yp1127f.test.js",
+        "2026-11-27f: Your people run in a sandbox: opens on Needs attention, red then amber, oldest first; All by name for green; chip counts; the card keeps jobs waiting and oldest; on hold and none as before; the choice kept on the device and never saved; storage blocked still works; names escaped; the tapped list carries % current, done today, shared names; colour rule unchanged; 3 and 2 to a row; Guide, build id, change log, D-386",
+        "D-386",
+        "32 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "names1127g.test.js",
+        "2026-11-27g: the name line run in a sandbox: Review drafted by; Approve drafted by and reviewed by; 2 analysts both named; batch with no lots; UNFIT job and empty names give no line; escaped; Pack QC latest waiting entry with +N more, inspected, other PO, held and old entries left out; wiring display only; Guide, build, changelog and D-387",
+        "D-387",
+        "23 passed, 0 failed (27 Nov 2026)"
+       ],
+       [
+        "foc1127h.test.js",
+        "2026-11-27h: lab grade samples in a sandbox: type required; grams and ml; the Plant Manager's grant job (not the COO's); only the Plant Manager or COO grants; refusing needs a reason; the QCM's send job and its required fields; no DC, gate pass, issue or QA; no 'did it arrive'; feedback after 30 days; refused and cancel paths; commercial unchanged; the QCM may open a sample; alerts; Guide, build, changelog and D-388",
+        "D-388",
+        "47 passed, 0 failed (29 Nov 2026)"
+       ],
+       [
+        "voidcause1127i.test.js",
+        "2026-11-27i: lineCause names voided runs (count, kg, latest date, who) from packingLog (not the load repair's duplicates), only when they cover the whole gap, other POs left out; the old text stays with no voided run; nothing saved; build, changelog, D-389",
+        "D-389",
+        "9 passed, 0 failed (29 Nov 2026)"
+       ],
+       [
+        "fix5305j.test.js",
+        "2026-11-29j: fixDC5305V1 on the 29 Nov snapshot's own records: COBO 100, Fahad 200 delivered, close short reopened with the reason, source and moved runs, DC 5305 2 rows on the same truck, no new DC, register written once; a second load changes nothing; 6 changed-record cases change nothing; called after restoreDC5264V1; build, changelog, D-390",
+        "D-390",
+        "24 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "trleft1130k.test.js",
+        "2026-11-30k: the review deadline from the gate pass, QA pass or fix; the line at 2 h, 85, 12 and part of a minute; none when up; amber at 30 not 31; wiring on the card, the sheet and the clock tick; redraw held back while a sheet, a box or an entry is open, tried again; nothing saved; the sample review and the 2-hour rule unchanged; Guide, build, changelog, D-391",
+        "D-391",
+        "25 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "whbar1130l.test.js",
+        "2026-11-30l: the warehouse's Trucks and Reports after Today, marked on, a screen it cannot open left out, no shortcuts for 6 other roles, nothing else moves; a review after the 2 hours refused before anything is written; Guide, build, changelog, D-392, D-393",
+        "D-392, D-393",
+        "20 passed, 0 failed (30 Nov 2026)"
+       ],
+       [
+        "fix5310a.test.js",
+        "2026-12-04a: fixDC5310V1 on the live records' own ids and figures (4 Dec): the 40 Kg Vital Potash run names VP26020 with its bag dates, VP26021 2,960 and VP26020 240 made and packed (each equal to its runs), DC 5310 rows and the 21 Nov QA pass updated, no new DC; the 500 Kg Green Phosphate run comes from NPR26006 (bag number NP26010 kept), COBO-2608-4613 3,100 packed (100 ready), NP26010 16,400; register written once with fixed ids; a second load changes nothing; a part-kept save is finished the same; 10 changed-record cases leave their part alone and the other part applies; called after fixDC5305V1; build, changelog, D-394",
+        "D-394",
+        "47 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "dcfix04b.test.js",
+        "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring",
+        "D-395",
+        "106 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "pfx04d.test.js",
+        "2026-12-04d: fix production on VP26020 as on live (made 240, PO 200, certified lot): made more 240 to 300 gives made 300, PO line 200, free stock 60, ready to pack 60, the certificate follows (also as on live: 200 certified under a lot of 240); coming down takes the free stock first; not below packed; a small fix made directly by the Production Manager; a small ask by Production checked by the Production Manager; a big ask goes to the Plant Manager only; refuse and the asker's job; a change after the ask stops the approval; wrong batch moves the lot, a certified lot cannot move; wrong shift and date; 8 refusals; escaped Today text; the seed; wiring and phone alerts; review: 2 batches of one PO line, this shift's free-stock row first, no move onto a pool or a reconciled batch, lot numbers never repeat",
+        "D-396",
+        "94 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "base04e.test.js",
+        "2026-12-04e: the base change as on live 4 Dec: the 3 products go to Liquid Bio Stimulant with Amino Acid as 2nd base; the 3 open Max Amino lines move (Maxim Old POs, whose close short was refused, too); closed short and delivered lines and other products stay; 1 correction and audit row per line, fixed ids; 1 action-log row; runs once; a line with output or a batch stays and is named; a missing product leaves no flag; a product moved by hand or on another base is left; a moved line's raw material check goes back to RM Check with the old check recorded, a closed line keeps its check; a cancelled order, an open purchase request and a multi batch linked by lineId or by PO and product leave the line; a missing product still rebuilds the product lists; a product on Liquid Bio Stimulant by hand gets Amino Acid as 2nd base; wiring",
+        "D-397",
+        "28 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "both04f.test.js",
+        "2026-12-04f: the 2-base count as on live 4 Dec (Maxim Old POs 300 and 22867 500 covered, 22868 120 covered and a run for 380); the 2 Nov examples A (a 1-base Tornado order first, Max Amino 427 Amino Acid and 873 Liquid Bio Stimulant) and B (a 1-base order of 600 first, 22868 273 short); lab stock after ready; close short asked takes no share; 1 base as before; Run sheet and Pack sheet list both bases oldest first, a 1-base sheet still refuses another base; a 2nd-base batch sees the lines; review: a 2nd-base batch counts a line only for what it gives, totals count a line once, the stall clock sees both bases, Correct a record writes the batch's base, a brand change clears the 2-base list, Pack refuses a base the line may not use; wiring, Guide, changelog",
+        "D-398",
+        "36 passed, 0 failed (4 Dec 2026)"
+       ],
+       [
+        "signin1205a.test.js",
+        "2026-12-05a: the password rule on Change my password (8 or more characters, 2 of the 3 kinds, a phrase with spaces passes, the 6-character check is gone, the sheet states the rule); the stop note: a 401 or a 403 with code PASSWORD_CHANGE_NEEDED or EMAIL_NOT_CONFIRMED sets the note with the server's sentence and keeps the browser's sign-in, any other answer signs out as before; the note is shown escaped with the link to the front page; a real sign-in or sign-out clears it; all 5 refused-call places ask it; sign-in handles the code; the 2 people addresses on the server ask the rule and mark the login; the Guide, R-061, change log and build",
+        "D-399",
+        "103 passed, 0 failed (5 Dec 2026)"
+       ],
+       [
+        "preview1207a.test.js",
+        "2026-12-07a: Preview as. The address starts it in this tab and is cleaned; 30 minutes; every request that is not a read stopped (the order book, phone alerts, people), reads and the start pass; the server names the person and the role, the screens become theirs, the red band; a refused preview leaves the administrator's own screens and says why; a role is checked against O2S's roles; over after 30 minutes, a reload inside stays, a normal tab unchanged; End preview and the 30 minutes; a stopped save says so and draws the server's order book; the guards in save, saveNow, logout, logoutAsk, What's new, read and sign; the boot, the band; the server route: only a System Administrator, a person, the log once in 30 minutes, no O2S role, a role with its holders, nothing named; review fixes: a refused start stays read only with its band and no timer, the ended band, the frame and badge, a role's note, sign-in let through, the launcher link ends it, a stopped save's message kept, personFirst, pushTurnOn, rsKeep, cmpInvKeep, the boot order; round 2: no badge, the tab keeps a failed preview, the KAM welcome page and tips, Ctrl+click",
+        "D-400",
+        "65 passed, 0 failed (7 Dec 2026)"
+       ],
+       [
+        "fix1211a.test.js",
+        "2026-12-11a: fixVT10507PartV1 on the live records' own ids and figures (11 Dec): run PK5052-rjfr 3,060 to 2,400 Kg (600 packs), cleared and shipped 2,400, 660 Kg recorded as given back; VT10507 packed 9,035 and PO 22867 Max Zinc packed 5,032, each equal to its runs; 2,865 Kg ready to pack; produced 5,692 kept; DC 5243, the 16 Oct inspection, the 540 Kg move and every other run untouched; register once with fixed ids; a second load changes nothing; holds if the 2,632 Kg run is reversed first or after; a part-kept save is finished the same both ways; 15 changed-record cases do nothing (a truck loading more of the line, the batch closed or reconciled, a complaint hold among them); the every-load shipped routine (reconcileLotShipKgV1) runs first, as on load, and keeps 2,400 on DC 5243's exact lines; the register holds the real before figures; called after fixDC5310V1; changelog, D-401",
+        "D-401",
+        "42 passed, 0 failed (11 Dec 2026)"
+       ],
+       [
         "accessmoved.test.js",
         "2026-11-02a: people, roles, rights and screen access come from the System Administrator on the launcher; every O2S writer refuses before it changes anything, the People screen is read only, and the start-up takes the role the server gives",
         "R-050, R-019 (D-356)",
@@ -1106,6 +1106,12 @@
         "2026-12-16h: the System Documentation covers the builds of 16 Dec 2026: the 5 DC fixes, the invoiced mark, the Morning view pages and figures, the new words and fields, rule numbers, replaced-in-part notes, and a row in this register for every test file",
         "R-037",
         "26 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "sysdoc1216i.test.js",
+        "2026-12-16i: the Totals table of this register holds only its 3 total rows; every test file has its own row, with all 4 cells, in the register table, and none has 2 rows",
+        "R-037",
+        "7 passed, 0 failed (16 Dec 2026)"
        ]
       ]
      }

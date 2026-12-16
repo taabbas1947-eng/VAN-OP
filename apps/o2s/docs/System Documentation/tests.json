@@ -1004,6 +1004,12 @@
         "2026-12-16a: the invoiced tick. Who may mark (Finance, Finance Desk Officer, CFO; not COO, KAM, Supply Chain, Warehouse); the sales tax invoice number is required; a truck not yet out and a free of charge order are refused; 2 POs on 1 DC are 2 marks; already marked is refused; undo by the same person only, with a reason; history kept; the latest row decides; rows from 2 sides merge by id, also with a shared base; a device clock behind the last row still takes effect; 2 trucks with the same DC number stay 2 lines; the Morning view: yesterday's list marks and headline, earlier days counted from 1 Jan 2027 only, oldest first; the Documents button by role and state; the gaps line; the Morning view module still writes nothing (the sheet lives outside it); the Guide rule and note; the build.",
         "R-065 (D-415)",
         "97 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "mvb1216b.test.js",
+        "2026-12-16b: the 8 Power BI pages: each draws with its title bar, 4 tiles, main part and note, dated the day and yesterday; screenMorning draws MVB_PAGES in a full-width wrap without the 15d right column; the pages sit inside the write-free Morning view module; the container query; the COO page running POs (supplied in parts) with supplied to date and this month, all open POs on 1 click; the Invoicing page with Mark invoiced, earlier days from 1 Jan 2027; Run shown as Open production; no empty brackets in client names; phone cell kinds; a lot with no quantity left out of the lab list; stock on a truck not counted as waiting for QA; the late split after the review (money only on what has not left the gate, QA apart); the 1st of a month shows the new month only; the Guide; the build.",
+        "D-416",
+        "46 passed, 0 failed (16 Dec 2026)"
        ]
       ]
      }

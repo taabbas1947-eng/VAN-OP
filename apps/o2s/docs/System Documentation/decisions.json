@@ -22551,6 +22551,41 @@
      "p": "Known, not built: the same sales tax invoice number can be typed on 2 DCs (no check, not asked); a person who has left cannot have a mark undone by anyone else (the ruling is same person only); an invoice number cannot be edited, only undone and marked again; the mark is not shown to roles other than the 3 in Reports > Documents."
     }
    ]
+  },
+  {
+   "id": "D-416",
+   "title": "The Morning view rebuilt in the Power BI look (2026-12-16b)",
+   "owner": "Tahir (ruling)",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 16 Dec 2026: 'THE MORNING VIEW IS A PATHETIC VIEW'; panel: too much to read, looks poor, no clear action, wrong information; start again, picture first, all 8 pages together.",
+    "Claude Doc 'Morning view: 5 morning questions for each page', settled 16 Dec 2026 (running POs first, 1 click for all open POs; supplied this month counts trucks out this month; a running PO is supplied in parts; the CFO also sees what is produced and stuck; the invoiced tick; trucks delivered on both Supply Chain and Warehouse).",
+    "Tahir, 16 Dec 2026: rejected 3 looks; picked 'look 4 power BI' of 4 references (Stripe, Linear, Apple, Power BI), for laptop and phone equally; Majid's page shows Kg by product, no rupees; Saad's jobs waiting 7 days or more as a count with a link.",
+    "Tahir, 16 Dec 2026 (15:51), on the review page 'Morning view, 8 pages, Power BI look': 'go ahead'.",
+    "fn mvbTahir, mvbYawar, mvbFahim, mvbMajid, mvbSaad, mvbWarehouse, mvbHimayat, mvbIsmaeel, MVB_PAGES, mvbStyle, MVB_CSS, mvbPOs, mvbLateSplit, mvbLabWait, mvbUnfit, mvbAllJobs, mvbMore, screenMorning",
+    "tests/mvb1216b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Every Morning view page is drawn again from the same model as before (mvModel, mvDayMaps, mvToday and the lists of the other screens), in 1 frame: a dark title bar with the person, the role and the day, 4 figure tiles (a red top and figure when something needs attention), 1 main table, 1 or 2 side panels and 1 note. The page lays itself out by its own width (a container query): 4 tiles across on a laptop, 2 on a narrower window, the side panels under the table, and on a phone each table row becomes a card with its figure at the right and its other columns under it with their headings. Fonts: Segoe UI, as Power BI."
+    },
+    {
+     "p": "COO: sold this month (with each day), target still to sell, late money (with who holds it), yesterday; Running POs (at least 1 truck gone and more to ship), the 6 largest by value left, with supplied to date and this month (trucks out this month); 1 click shows all open POs; who holds the late money (production, delivery); jobs escalated to the COO by person. CFO: sold, target, open orders due by month end and how much of it is late, approvals waiting; who holds the stuck jobs (every Today list by role); production yesterday and this month; new orders priced 5% or more off the last price."
+    },
+    {
+     "p": "Plant Manager: made and packed yesterday, decisions waiting, packed not shipped; client POs made, packed, shipped and left (the 6 with most left; all on 1 click); held up (the lab, cleared not packed, packed not shipped); truck and PO comments. Production Manager: made yesterday, the late Kg that is production's (not made, not packed) with its value, the team's list, cleared by the lab; late Kg by client; the month by product, made and packed, in Kg or L; the team's jobs by kind. Supply Chain: the late Kg that is delivery's, Ship jobs, Stuck at packing jobs, jobs waiting 7 days or more (Open the list opens Today); trucks out yesterday and how each was confirmed delivered; late Kg by client; oldest jobs."
+    },
+    {
+     "p": "Warehouse: trucks out yesterday, packed stock now (ready, on a truck at the plant, waiting for QA, on hold, with no open order), the oldest packed stock, the person's jobs; left to ship by customer, each with Open, download (the One customer report); packed stock by customer. QC Manager: certificates approved yesterday, lots waiting in the lab (no certificate, in draft, or tested and not reviewed; a lot with no quantity is left out), waiting for approval, the month on deviation and passed first time; the lots waiting, oldest first; lots with a test marked unfit and not decided; the lab's jobs on Today. Invoicing: as D-415, with DCs without an SO number and the person's jobs."
+    },
+    {
+     "p": "Read only, as before: the module writes nothing; its links show a fuller list on the page (mvbMore), open Today, open the One customer report, open an order or open the invoiced sheet (D-415). The 15d pages (MV_PAGES, mvPage, mvCols, the right column that follows the page, D-414) are kept unused for 1 build, so going back is 1 line in screenMorning. Known: the Warehouse page showed stock loaded on a truck at the plant as waiting for QA (mvWhStock, since 17a; 9,860 Kg on PO 23215 on 16 Dec); the new page shows it as on a truck. 'Run' on Today is shown as Open production, as in the approved picture."
+    },
+    {
+     "p": "Independent review, 16 Dec, before the push ('push, but know this'; no write, no unescaped text): fixed: the late money is spread over what has not left the gate (lateValue/toShip), so Kg on the road carry none; production is not made plus not packed on both the COO and the Production Manager pages, with packed and waiting for QA shown apart; delivery is cleared and not yet out of the gate (ready, or on a truck at the plant), with Kg on the road shown apart; on the 1st of a month every figure is the new month's (no day yet), never the last month's; Supply Chain's truck tile counts truck jobs too; the CFO tile is 'Waiting on you'. Not drawn on the new pages, for Tahir's ruling: the 30a comments fold (the Plant Manager page keeps the 2 counts), the 30d small-remainder closes in the COO's watching list, 'Why your jobs wait' (F14), and the link to the production and packing record (1118a); the Guide still describes them."
+    }
+   ]
   }
  ]
 }

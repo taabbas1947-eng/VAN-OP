@@ -36,7 +36,7 @@ const sb = (src, extra) => { const c = Object.assign({ console, JSON, Math, Stri
 ok('below 1,180 px: 1 column, the parts in their 1-column order', html.includes('.mv-2c{display:flex;flex-direction:column}.mv-2c>.mv-c1,.mv-2c>.mv-c2{display:contents}.mv-2c.mv-1c{display:flex;flex-direction:column}'));
 ok('from 1,180 px: 2 columns, 58 and 42, the page as wide as O2S, the headline full width', /@media \(min-width:1180px\)\{\.mv-wrap\{max-width:none\}\.mv-hero p\{max-width:none\}\.mv-2c\{display:grid;grid-template-columns:minmax\(0,58fr\) minmax\(0,42fr\)/.test(html));
 ok('print: 1 column, 760 px, full-width parts, in the 1-column order, whatever the paper width', html.includes('@media print{.mv-wrap{max-width:760px}.mv-hero p{max-width:62ch}.mv-2c{display:flex;flex-direction:column;align-items:stretch}.mv-2c>.mv-c1,.mv-2c>.mv-c2{display:contents}.mv-2c>.mv-c2.mv-stick{position:static}}'));
-ok('the page is drawn, then the right column is checked', /el\.innerHTML='<div class="mv"><div class="mv-wrap">'\+html\+'<\/div><\/div>';\n  mvStickWatch\(\); try\{ _mvWideNow=[^\n]*mvStickFit\(\);/.test(grab('screenMorning')));
+ok('2026-12-16b (D-416) replaces the 2 columns: the page is drawn in its own layout and the right column is no longer followed', /el\.innerHTML='<div class="mv"><div class="mv-wrap mvb-wrap">'\+html\+'<\/div><\/div>';/.test(grab('screenMorning')) && !/mvStickWatch\(\)/.test(grab('screenMorning')));
 
 /* ===== the right column follows the page ===== */
 const col = (vh, colH, hdH, top) => { const cls = {}; const c = { offsetHeight: colH, style: { top: top || '' }, classList: { add(k) { cls[k] = 1; }, remove(k) { delete cls[k]; }, contains: k => !!cls[k] } }; return { c, cls, hd: { offsetHeight: hdH } }; };
@@ -60,6 +60,6 @@ ok('it follows scrolling; a window that crosses 1,180 px draws the page again in
 
 /* ===== the build, the change log and the Guide ===== */
 ok('the build is 2026-12-15d or later, with its change log entry', /var BUILD_ID='2026-12-(15[d-z]|1[6-9][a-z]|[23]\d[a-z])';/.test(html) && /ver:'2026-12-15d', date:'2026-12-15', title:"Morning view in 2 columns on a laptop"/.test(html));
-ok('the Guide says it', /On a wide screen \(a laptop at normal zoom\) each page has 2 columns, How things stand on the left and Do today and Watching on the right; on a phone or a narrower window it is 1 column\./.test(html));
+ok('the Guide says it (2026-12-16b: the Power BI pages replace the 2 columns)', /Each page opens with 4 figure tiles, red when something needs attention, then 1 main table and 1 or 2 side panels, in about 1 screen \(16 Dec 2026\)\. On a phone the tiles go 2 across and each table row becomes a card\./.test(html));
 
 process.exitCode = report('Morning view in 2 columns (2026-12-15d, D-414)') ? 1 : 0;

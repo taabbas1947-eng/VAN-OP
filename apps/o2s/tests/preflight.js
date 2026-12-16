@@ -266,6 +266,8 @@ const MARKERS = [
   ['function invTick(',                       1, 'Mark a DC invoiced, with the sales tax invoice number (2026-12-16a, D-415)'],
   ['function invUndo(',                       1, 'Only the person who marked it undoes it, with a reason (2026-12-16a, D-415)'],
   ["typeof invDocBtn==='function'?invDocBtn(g):''", 1, 'The invoiced button on the Documents row (2026-12-16a, D-415)'],
+  ['var MVB_PAGES={tahir:mvbTahir,',            1, 'The Morning view in the Power BI look (2026-12-16b, D-416)'],
+  ['html=MVB_PAGES[who](M);',                  1, 'screenMorning draws the Power BI pages (2026-12-16b, D-416)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

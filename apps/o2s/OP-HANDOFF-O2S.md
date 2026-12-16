@@ -8537,3 +8537,4 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Tests: new sysdoc1216i (7 checks; 5 fail on 16h). Whole suite 176 files, 18,295 passed, 3 failed (nl1215a 2, nl1215b 1: date-dependent), 0 crashes (18,288 + 7).
 - Independent review: nothing Blocking or Major; every row byte-identical to HEAD; rebuild identical. Minor left: the test ties All files to the register's row count, and the register to the folder, not All files to the folder directly.
 - NOT PUSHED. After the push: check live build 2026-12-16i and Tests and issues (Totals 3 rows; register 176 rows, 4 columns).
+- 2026-12-16 22:33, after Tahir pushed 16i: live check as the COO (nothing sent; What's changed hidden on Claude's screen only): build 2026-12-16i; Tests and issues: Totals 3 rows (174 files, 18,295 checks, 176 files), register 176 rows, each 4 cells; qains1126a shows its result in Last result. Changing screens saved state.screen only.

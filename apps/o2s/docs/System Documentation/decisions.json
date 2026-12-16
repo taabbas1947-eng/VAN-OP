@@ -22708,6 +22708,54 @@
      "p": "The Production Manager page links to the production and packing record (1118a) from its by-product panel, only for people who may open the record (ppMay). The small remainder closes (30d) stay off the COO page; the Guide no longer says they are there. The closes and the Closed short report are unchanged."
     }
    ]
+  },
+  {
+   "id": "D-422",
+   "title": "A whole PO did not go: pick the PO, tick its products (2026-12-16f)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 16 Dec 2026, to 'When a PO has 2 or more products on the same DC and none of them went, how should it work?': 'Pick PO, tick products (Recommended)'; the plan and path: 'yes'.",
+    "fn dcfPoIds, dcfPoParts, dcfTick, dcfDraft, dcfProblems, dcfSig, dcfApply, renderDcFix",
+    "tests/dctick1216f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Which PO did not go lists each PO on the DC once, with its products and total. Picking it ticks all its products on the DC; the asker unticks any that did go. The Kg/L box shows the ticked total and cannot be typed in. The request carries the PO and its ticked parts (rowIds); 1 request and 1 Plant Manager approval take every ticked part off the DC, each as in D-419. The DC before and after is listed once, then each line and each run."
+    },
+    {
+     "p": "Refused: no part ticked (Tick at least 1 product), parts of 2 POs, every part on the DC ticked (Truck came back), and the D-419 checks for each part. The signature covers each ticked part's line and runs. A whole-PO request asked on 16e (1 rowId, no list) still checks and applies; none was waiting when 16f was built."
+    },
+    {
+     "p": "After the independent review (16 Dec 2026): the request sends only the products the asker saw ticked (a product of the PO added while the sheet is open is left out); a repeated product counts once and a request naming another PO is refused; 2 ticked products of 1 line are checked together against what is on trucks; the changes list each line and each packing run once, before and after, and each run's note names all its Kg/L; when a product has left the DC by approval time, the Plant Manager reads 'A product on this request is no longer on the DC. Refuse it; it can be asked again.'"
+    }
+   ]
+  },
+  {
+   "id": "D-423",
+   "title": "Read-and-sign brief 2026-12-16f: the new Warehouse Morning view (2026-12-16f)",
+   "owner": "Tahir (ruling)",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 16 Dec 2026, to how Shoaib and Zain confirm their new Warehouse page: 'Read-and-sign in O2S'; the drafted text: 'yes'.",
+    "var RS_BRIEFS (2026-12-16f), fn rsPending",
+    "tests/brief1216f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "For the Warehouse and the Supply Chain Officer only (today Shoaib and Zain), in the team's Roman Urdu: 3 parts with 1 question each: the 4 tiles (on a truck is stock loaded at the plant, not waiting for QA), Left to ship by customer (Open, download opens the One customer report), and Truck and PO comments with Why your jobs wait (No comment today means today's comment is still to be written; report anything wrong to the COO). It is read after 2026-12-15c, as every brief is read in turn."
+    },
+    {
+     "p": "A brief records that the person read the page and understood it; it cannot record that the page is right for them. The signature, with the line asking them to tell the COO of anything wrong or missing, is the confirmation Tahir asked for. Scroll smoothness (asked of the 15d page) is closed: the 16b pages removed the column it was about."
+    },
+    {
+     "p": "After the independent review (16 Dec 2026), the brief text was put right to match the page, and shown to Tahir before the push: the table is on the left (on a phone at the top), Packed stock by customer is on the right (on a phone below) and is named, a PO ready for a truck needs no comment and is left out of the list, 6 POs show first, and Why your jobs wait shows only when Today asks a reason for some job."
+    }
+   ]
   }
  ]
 }

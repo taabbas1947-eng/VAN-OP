@@ -67,9 +67,9 @@ eq('production and QA read and sign it too', ctx.dcfNoticeRoles('po').join(','),
 /* the sheet as Shoaib sees it, to the last click before sending */
 ctx.state = fresh();
 let h = draw({ kind: 'po' });
-eq('Which PO did not go lists both parts of the DC', opts(h).filter(o => o.v === RID || o.v === GID).map(o => o.t).join(' | '), 'COBO-2611-9374 · Vital Potash · 3,000 Kg/L · 2 packing runs | COBO-2611-9374 · Green Phosphate · 6,750 Kg/L · 2 packing runs');
-ok('the sheet says where the Kg go and when to use Truck came back', /All the Kg\/L of this PO on the DC come off it and go back to their packing runs as stock cleared by QA/.test(h) && /use <b>Truck came back<\/b> instead/.test(h));
-h = draw({ kind: 'po', part: GID, reason: 'Green Phosphate stayed' });
+eq('Which PO did not go lists the PO once, with its products (16f)', opts(h).filter(o => o.v === PO).map(o => o.t).join(' | '), 'COBO-2611-9374 · Vital Potash 3,000, Green Phosphate 6,750 · 9,750 Kg/L');
+ok('the sheet says where the Kg go and when to use Truck came back', /The ticked products come off the DC with all their Kg\/L, and go back to their packing runs as stock cleared by QA/.test(h) && /use <b>Truck came back<\/b> instead/.test(h));
+h = draw({ kind: 'po', part: PO, ticks: { [RID]: false }, reason: 'Green Phosphate stayed' });   /* 16f: pick the PO, untick what went */
 ok('the Kg/L box shows the PO\'s 6,750 and cannot be typed in', /<input type="number" disabled value="6750">/.test(h));
 ok('no warning; it shows what the Plant Manager will approve, and the send button', !/banner warn/.test(h) && /What the Plant Manager will approve/.test(h) && /onclick="submitDcFix\(\)">Send to the Plant Manager</.test(h));
 eq('...and nothing was changed by drawing it', row(ctx.state, GID).voided, undefined);
@@ -107,6 +107,6 @@ ok('the Plant Manager sees the same warning before approving', /<b>Check before 
 
 /* ===== the Guide, Fix this, the build ===== */
 ok('Fix this on a DC names the 5th fix', /nlDoor\('dcfix','The bags carried another batch, were repacked from other stock, some were left off the DC, less went than the DC shows, or a whole PO did not go'/.test(html));
-ok('the Guide rule says both', /When the Kg\/L entered are not whole packs \(bags or cans\), the sheet and the Plant Manager see a warning, and the fix can still go ahead/.test(html) && /<b>A whole PO did not go<\/b> takes that PO \(1 product at a time\) off the DC/.test(html));
+ok('the Guide rule says both', /When the Kg\/L entered are not whole packs \(bags or cans\), the sheet and the Plant Manager see a warning, and the fix can still go ahead/.test(html) && /<b>A whole PO did not go<\/b> takes that PO off the DC \(all its products on the DC are ticked; untick any that went; 1 request, 1 approval\)/.test(html));
 ok('the build is 2026-12-16e or later, with its change log entry', /var BUILD_ID='(2026-12-(16[e-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16e', date:'2026-12-16', title:"Fix a delivered DC: a whole PO; bag warning; Morning view items back"/.test(html));
 process.exitCode = report('Fix a delivered DC: a whole PO; the bag warning (2026-12-16e, D-419, D-420)') ? 1 : 0;

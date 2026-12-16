@@ -6929,6 +6929,14 @@
         "",
         "Notes added when a fix moves a made figure.",
         "dcfApply"
+       ],
+       [
+        ".rowIds, .po",
+        "list, text",
+        "for po",
+        "",
+        "A whole PO did not go (2026-12-16f): the PO and its ticked parts (shipment ids). A 16e request has only .rowId.",
+        "submitDcFix"
        ]
       ]
      }

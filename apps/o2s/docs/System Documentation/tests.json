@@ -1026,6 +1026,14 @@
        [
         "mv1216e.test.js",
         "2026-12-16e: the Morning view: Truck and PO comments today on the Production Manager and Warehouse pages (not the 5 others; the Plant Manager keeps its 2 counts), rows linked with No comment today in red and the count; the production and packing record link only when allowed; Why your jobs wait at the foot of every page, counted by reason with the jobs with no reason, before the note, absent when no job asks, and the page still draws if it fails; the Guide matches."
+       ],
+       [
+        "dctick1216f.test.js",
+        "2026-12-16f: A whole PO did not go with ticks on the DC 5310 records (a 3rd part of another PO added): the list shows each PO once; picking it ticks its 2 products; the total follows the ticks; untick both asks for 1; a new PO starts ticked; every part ticked is Truck came back; 1 apply takes both parts off, keeps the other PO revised, both lines to 0, 4 runs back, 7 change rows, 1 cascade line, 1 register row, a second apply refused; only 1 ticked keeps the PO on To invoice; a 16e request still works; parts of 2 POs and a changed PO refused; the signature covers the 1st product's runs. After the review: 2 products of 1 line sharing a run give 1 change row per line and per run and 1 note; checked together against what is on trucks; repeats counted once; another PO refused; a product added after drawing not sent; plain words for the approver. Guide and build."
+       ],
+       [
+        "brief1216f.test.js",
+        "2026-12-16f: the brief for the Warehouse Morning view: after 15c; title; Warehouse and Supply Chain Officer only; 3 parts each with text, 1 question of 3 answers, the right one and why; the tile and link names match the page; the parts are placed as on the page (left, right, phone order); the comments and Why your jobs wait lines say when they show; Shoaib and Zain read it once 15c is signed and not after signing; Supply Chain and the Production Manager do not; someone with 15c unsigned reads 15c first."
        ]
       ]
      }

@@ -276,6 +276,8 @@ const MARKERS = [
   ["function dcfWarnings(",                     1, 'The bag warning, warn but allow (2026-12-16e, D-420)'],
   ["function mvbReasons(",                      1, 'Why your jobs wait on every Morning view page (2026-12-16e, D-421)'],
   ["function mvbComments(",                     1, 'Truck and PO comments on the Production Manager and Warehouse pages (2026-12-16e, D-421)'],
+  ["function dcfPoParts(",                      1, 'A whole PO: the ticked products (2026-12-16f, D-422)'],
+  ["{id:'2026-12-16f', title:'Aap ka naya Morning view (Warehouse)'", 1, 'Brief for the Warehouse Morning view (2026-12-16f, D-423)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

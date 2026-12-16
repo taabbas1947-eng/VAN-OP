@@ -66,7 +66,7 @@ const online = (c, srv) => { run(c, '_token="test"; authHdr=function(){ return {
 const copyWith = (c, fn) => () => { const d = JSON.parse(run(c, 'JSON.stringify(dataOnly(state))')); fn(d); return d; };
 (async () => {
 /* ===== the read and sign brief (D-411) ===== */
-{ const c = app(); const b = run(c, 'RS_BRIEFS[RS_BRIEFS.length-1]');
+{ const c = app(); const b = run(c, 'RS_BRIEFS.filter(function(x){ return x.id==="2026-12-15c"; })[0]');   /* 16f added a later brief */
   eq('the new brief is the last one, 2026-12-15c', b.id + ' | ' + b.title, '2026-12-15c | Fix this, aur customer will not lift');
   eq('who signs it: the roles in the case, the Supply Chain Officer, the CFO and the COO', b.roles.slice().sort().join(), ['KAM','Supply Chain','Warehouse','Supply Chain Officer','QA Inspector','Production Manager','Production','Plant Manager','CFO','COO'].sort().join());
   const parts = r => b.parts.filter(p => p.roles.indexOf(r) > -1).map(p => p.id).join();
@@ -75,7 +75,7 @@ const copyWith = (c, fn) => () => { const d = JSON.parse(run(c, 'JSON.stringify(
   eq('Production Manager, Production, Plant Manager: 1, 3, 5; COO all', [parts('Production Manager'), parts('Production'), parts('Plant Manager'), parts('COO')].join(' / '), 'n1,n3,n5 / n1,n3,n5 / n1,n3,n5 / n1,n2,n3,n4,n5,n6');
   ok('every part has 1 question with 3 options, the first right, and a why', b.parts.every(p => p.q && p.q.o.length === 3 && p.q.a === 0 && p.q.why && (p.id === 'n6' ? !p.pic : p.pic && p.pic.length)));   /* part 6 has no picture, as approved */
   ok('in the Roman Urdu-English mix, screen names in English', /Fix this<\/b> dabayein/.test(b.parts[0].what[1]) && /Withdraw inspection for a case/.test(JSON.stringify(b.parts[2])));
-  as(c, 'aliraza'); const pw = run(c, 'rsWhat(RS_BRIEFS[RS_BRIEFS.length-1].parts[2]).join(" ")');
+  as(c, 'aliraza'); const pw = run(c, 'rsWhat(RS_BRIEFS.filter(function(x){ return x.id==="2026-12-15c"; })[0].parts[2]).join(" ")');
   ok('a role sees only its own lines of a shared part (Production: the bags, not the QA withdrawal)', /Bags emptied or relabelled/.test(pw) && !/Withdraw inspection for a case/.test(pw));
   as(c, 'yawar'); run(c, 'state.readSigns=[]');
   ok('the CFO is asked to read and sign it', run(c, 'rsPending()&&RS_BRIEF') === '2026-12-15c' || run(c, 'rsPending()') === true); }
@@ -136,7 +136,7 @@ const revSheet = c => { run(c, 'state=ensureState(state)'); raise(c); wd(c); as(
   ok('it runs on every load, after the recipes', /loadBaseRecipesV2\(s\); if\(typeof productNamesV2==='function'\) productNamesV2\(s\);/.test(html)); }
 
 /* ===== after the 2 reviews of 15 Dec: Tahir's panel (1 line 1 name; reports 1 row; 2 brief lines; fairer questions) and the fixes ===== */
-{ const c = app(); const NW = 'Humi Grow Plus (Vibrant)'; const b = run(c, 'RS_BRIEFS[RS_BRIEFS.length-1]'); const P = id => b.parts.find(p => p.id === id);
+{ const c = app(); const NW = 'Humi Grow Plus (Vibrant)'; const b = run(c, 'RS_BRIEFS.filter(function(x){ return x.id==="2026-12-15c"; })[0]');   /* 16f added a later brief */ const P = id => b.parts.find(p => p.id === id);
   ok('brief part 1 tells every role about the rename', P('n1').roles.length === 10 && P('n1').what.some(w => w === 'Vibrant ka naya naam Humi Grow Plus (Vibrant) hai. Purane orders, packing aur trucks par Vibrant hi rehta hai; naye orders naye naam se.'));
   ok('brief part 3 tells every role a part-shipped run is not reversed, and the Production Manager, Plant Manager and COO that a reverse is saved on the latest records',
     P('n3').what.some(w => w === 'Jis run ka kuch hissa truck le gaya ho, woh reverse nahi hota.') && P('n3').what.some(w => w && w.r && w.r.join() === 'Production Manager,Plant Manager,COO' && /Reverse bhi ab latest records par save hota hai/.test(w.t)));

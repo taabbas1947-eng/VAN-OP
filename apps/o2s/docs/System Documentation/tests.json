@@ -998,6 +998,12 @@
         "2026-12-15d: mvCols (2 columns, order kept, empty parts left out; narrower: 1 column built in reading order); mvPage left and right parts, headline above, a page with fewer parts; the COO page columns and nothing lost; the CSS for below 1,180 px, from 1,180 px and print at any paper width; screenMorning checks after drawing; the right column follows the page (fits: under the header; taller: scrolls until its end shows, back up brings its top; a fold opened keeps its place, also near the end of the page); crossing 1,180 px draws again; fold and fonts re-check; build, change log, Guide.",
         "D-414",
         "28 passed, 0 failed (15 Dec 2026)"
+       ],
+       [
+        "inv1216a.test.js",
+        "2026-12-16a: the invoiced tick. Who may mark (Finance, Finance Desk Officer, CFO; not COO, KAM, Supply Chain, Warehouse); the sales tax invoice number is required; a truck not yet out and a free of charge order are refused; 2 POs on 1 DC are 2 marks; already marked is refused; undo by the same person only, with a reason; history kept; the latest row decides; rows from 2 sides merge by id, also with a shared base; a device clock behind the last row still takes effect; 2 trucks with the same DC number stay 2 lines; the Morning view: yesterday's list marks and headline, earlier days counted from 1 Jan 2027 only, oldest first; the Documents button by role and state; the gaps line; the Morning view module still writes nothing (the sheet lives outside it); the Guide rule and note; the build.",
+        "R-065 (D-415)",
+        "97 passed, 0 failed (16 Dec 2026)"
        ]
       ]
      }

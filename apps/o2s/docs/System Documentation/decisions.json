@@ -22519,6 +22519,38 @@
      "p": "Reviews, 15 Dec, before the push: the breakpoint moved from 1,100 (the example on the design page) to 1,180 px, because the Warehouse table Left to ship by customer did not fit its column between 1,100 and 1,175 px; print undoes every wide rule, whatever the paper width; a fold opened in the right column no longer throws it off the screen or scrolls the page; narrow screens are built in reading order. Known: a fold opened in the Morning view closes when the window is made narrower or wider across 1,180 px (the page is drawn again); the column following the page is set from a scroll listener and should be seen on a real laptop with a mouse wheel and a trackpad; at 125% browser zoom a 1,366 px laptop is under 1,180 CSS px and keeps 1 column; when the right column is longer than the left, the left ends early."
     }
    ]
+  },
+  {
+   "id": "D-415",
+   "title": "Mark a DC invoiced, with the sales tax invoice number (2026-12-16a)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 16 Dec 2026, on the Morning view review page (Power BI look): 'trucks not invoiced from earlier days can't be listed until the invoiced tick you approved is built LETS BUILD IT'.",
+    "Tahir's panel, 16 Dec 2026: who ticks 'Finance roles and CFO'; what it holds 'sALE TEX INVPIOCE NUMBER IS PRMAMARY SO HE WILL ADD THAT'; undo 'Same person, with reason'; start 'FROM 1ST JAN 2027, APLIAVLE FROM TODAY BUT COUNTERD FROM 1ST JAN'.",
+    "fn invMay, invKey, invAt, invEvents, invNow, invLines, invEarlier, invEarlierHTML, invCell, invDocBtn, invOpen, invRender, invTick, invUndo, mvPageIsmaeel, mvKnownGaps, rpDocs",
+    "tests/inv1216a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Finance, the Finance Desk Officer and the CFO mark each PO on a released DC as invoiced. The sales tax invoice number is required. A DC that carries 2 POs is 2 marks, 1 for each PO, as on the To invoice list. A mark needs the truck to have left the gate, and a free of charge order is never marked. Where: To invoice on the Finance Desk Officer's Morning view page (Mark invoiced, or Open on a marked line), and the DC row in Reports > Documents (Mark invoiced, Invoiced in part, Invoiced), shown there only to the 3 roles that mark."
+    },
+    {
+     "p": "Only the person who marked a PO invoiced can undo it, and only with a written reason (at least 5 characters). Nothing is removed: every mark and every undo is a row in invoiceTicks with who, role and when, and the latest row for a DC and PO is its state. Each action also writes the action log."
+    },
+    {
+     "p": "The mark works from 16 Dec 2026. Not invoiced from earlier days, on the Finance Desk Officer's page, counts only DCs whose truck left the gate on or after 1 Jan 2027 and before the page's day, not free of charge, with no mark (INV_COUNT_FROM). Yesterday's list counts only DCs not yet marked; when all are marked the headline says so. The 'What this page cannot show' line now says payments received are not recorded (the COO, CFO and Finance Desk Officer pages)."
+    },
+    {
+     "p": "Review, 16 Dec, before the push (\"push, but know this\"): a new row is never stamped before the latest row for the same DC and PO (invAt), so a device whose clock is behind cannot write an undo or a mark that does nothing; yesterday's To invoice list is grouped by the truck, the tick's own key, so 2 trucks given the same DC number stay 2 lines. This decision replaces the earlier statement on the Finance Desk Officer page that O2S does not record which invoices are sent. Known: in Preview as a Finance role the sheet shows the trial mark until it is closed; nothing is saved."
+    },
+    {
+     "p": "Known, not built: the same sales tax invoice number can be typed on 2 DCs (no check, not asked); a person who has left cannot have a mark undone by anyone else (the ruling is same person only); an invoice number cannot be edited, only undone and marked again; the mark is not shown to roles other than the 3 in Reports > Documents."
+    }
+   ]
   }
  ]
 }

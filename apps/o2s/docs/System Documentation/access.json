@@ -1735,6 +1735,44 @@
      }
     }
    ]
+  },
+  {
+   "id": "AC-22",
+   "title": "Marking a DC invoiced: who may (2026-12-16a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var INV_TICK_ROLES",
+    "fn invMay, invUndo, invDocBtn",
+    "D-415"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "Finance, Finance Desk Officer, CFO",
+        "Mark a PO on a released DC invoiced, with the sales tax invoice number (fixed by role in INV_TICK_ROLES, not a tick on the launcher)"
+       ],
+       [
+        "The person who marked it",
+        "Undo the mark, with a reason. No one else, the COO included."
+       ],
+       [
+        "Every other role",
+        "Open the sheet from the Morning view and see what is marked; nothing else. The Documents button is shown only to the 3 roles."
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

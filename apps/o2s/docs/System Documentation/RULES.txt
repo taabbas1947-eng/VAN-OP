@@ -62,3 +62,4 @@ R-061	Your password and signing in
 R-062	Preview as
 R-063	Fix this
 R-064	When a customer will not lift packed stock
+R-065	Marking a DC invoiced

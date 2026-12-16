@@ -263,6 +263,9 @@ const MARKERS = [
   ['function pwRuleLocal(',                1, 'The password rule on Change my password (2026-12-05a, D-399)'],
   ['async function pvxApply(',             1, 'Preview as: the person\'s or the role\'s screens, read only (2026-12-07, D-400)'],
   ['function pvxNoSave(',                  1, 'Preview as: every save stopped, the order book drawn again (2026-12-07, D-400)'],
+  ['function invTick(',                       1, 'Mark a DC invoiced, with the sales tax invoice number (2026-12-16a, D-415)'],
+  ['function invUndo(',                       1, 'Only the person who marked it undoes it, with a reason (2026-12-16a, D-415)'],
+  ["typeof invDocBtn==='function'?invDocBtn(g):''", 1, 'The invoiced button on the Documents row (2026-12-16a, D-415)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

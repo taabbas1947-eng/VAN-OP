@@ -7164,6 +7164,91 @@
      }
     }
    ]
+  },
+  {
+   "id": "SC-54",
+   "title": "invoiceTicks: a DC and PO marked invoiced, and undone (new in 2026-12-16a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invTick, invUndo, invNow",
+    "D-415"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "invoiceTicks[]",
+        "list",
+        "no",
+        "absent until the first mark",
+        "1 row per mark or undo. Rows are never changed or removed; the latest row (by at, then list order) for a key is its state.",
+        "invTick, invUndo"
+       ],
+       [
+        ".id",
+        "text",
+        "yes",
+        "",
+        "INV id (nid), so the merge matches rows by id.",
+        "invTick, invUndo"
+       ],
+       [
+        ".key, .disp, .dc, .po",
+        "text",
+        "yes",
+        "",
+        "key is disp|po. disp is the truck's dispId (or its DC number or id for a truck with none), the same key as the Morning view's trucks.",
+        "invTick, invUndo"
+       ],
+       [
+        ".kind",
+        "text",
+        "yes",
+        "",
+        "tick (marked invoiced) or untick (undone).",
+        "invTick, invUndo"
+       ],
+       [
+        ".taxInv",
+        "text",
+        "yes",
+        "",
+        "The sales tax invoice number as typed (spaces made single, up to 40 characters). An undo carries the number it undid.",
+        "invTick, invUndo"
+       ],
+       [
+        ".reason",
+        "text",
+        "yes on untick",
+        "",
+        "Why the mark was undone (at least 5 characters).",
+        "invUndo"
+       ],
+       [
+        ".by, .user, .role, .at",
+        "text",
+        "yes",
+        "",
+        "Who (name and username), their role, and when (ISO time).",
+        "invTick, invUndo"
+       ]
+      ]
+     }
+    }
+   ]
   }
  ]
 }

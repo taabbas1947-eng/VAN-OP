@@ -22731,6 +22731,9 @@
     },
     {
      "p": "After the independent review (16 Dec 2026): the request sends only the products the asker saw ticked (a product of the PO added while the sheet is open is left out); a repeated product counts once and a request naming another PO is refused; 2 ticked products of 1 line are checked together against what is on trucks; the changes list each line and each packing run once, before and after, and each run's note names all its Kg/L; when a product has left the DC by approval time, the Plant Manager reads 'A product on this request is no longer on the DC. Refuse it; it can be asked again.'"
+    },
+    {
+     "p": "2026-12-16g, found on the live walk of 16f: the tick list sat inside a field box, so each product showed as a small grey heading with a stretched tick box. It is now drawn outside the field box as a plain list (as the complaint sheet's cmp-line), with 18 px tick boxes on 1 line with the product."
     }
    ]
   },

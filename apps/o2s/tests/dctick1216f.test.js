@@ -38,6 +38,8 @@ eq('Which PO did not go: each PO once, with its products and total', opts(h).fil
 ok('no product list before a PO is picked', !/type="checkbox"/.test(h));
 h = draw({ kind: 'po', part: PO, reason: 'The whole PO stayed' });
 eq('the PO picked: its 2 products, both ticked', (h.match(/<input type="checkbox" checked onchange="dcfTick\(/g) || []).length, 2);
+{ const tl = (h.match(/<div class="dcf-ticks">[^]*?<\/div>/) || [''])[0];
+  ok('16g: the products are a plain tick list outside the field box (not headings), with normal tick boxes on 1 line with the name, rows tall enough to tap', /\(untick any that did go\)<\/label><\/div><div class="dcf-ticks"><label class="cmp-line" /.test(h) && (tl.match(/<label class="cmp-line" style="[^"]*display:flex;align-items:center[^"]*min-height:40px[^"]*">/g) || []).length === 2 && (tl.match(/<input type="checkbox" checked onchange="dcfTick\('[^']+',this\.checked\)" style="width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none">/g) || []).length === 2 && /> Vital Potash · 3,000 Kg\/L/.test(tl)); }
 ok('each product with its Kg/L and packing runs', /Vital Potash · 3,000 Kg\/L · 2 packing runs/.test(h) && /Green Phosphate · 6,750 Kg\/L · 2 packing runs/.test(h));
 ok('the Kg/L box shows the ticked total, 9,750, and cannot be typed in', /<input type="number" disabled value="9750">/.test(h));
 ok('no warning; what the Plant Manager will approve; the send button', !/banner warn/.test(h) && /What the Plant Manager will approve/.test(h) && /onclick="submitDcFix\(\)">Send to the Plant Manager</.test(h));
@@ -93,5 +95,5 @@ const split = s => { const g = row(s, GID); const g2 = JSON.parse(JSON.stringify
 
 /* ===== the Guide and the build ===== */
 ok('the Guide rule says tick and untick', /<b>A whole PO did not go<\/b> takes that PO off the DC \(all its products on the DC are ticked; untick any that went; 1 request, 1 approval\)/.test(html));
-ok('the build is 2026-12-16f or later, with its change log entry', /var BUILD_ID='(2026-12-(16[f-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16f', date:'2026-12-16', title:"A whole PO: tick its products; a brief for the Warehouse Morning view"/.test(html));
+ok('the build is 2026-12-16f or later, with its change log entry', /var BUILD_ID='(2026-12-(16[f-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16f', date:'2026-12-16', title:"A whole PO: tick its products; a brief for the Warehouse Morning view"/.test(html) && /ver:'2026-12-16g', date:'2026-12-16', title:"A whole PO: the tick list drawn as a list"/.test(html));
 process.exitCode = report('A whole PO: tick its products (2026-12-16f, D-422)') ? 1 : 0;

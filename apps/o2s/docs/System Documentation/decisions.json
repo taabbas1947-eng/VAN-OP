@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17c",
+ "ver": "2026-12-17d",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -22863,6 +22863,39 @@
     },
     {
      "note": "Getting a copy back is by hand for now: export the data of a row from o2s_state_history to a .json file; the COO restores it with Import a snapshot. Not confirmed: whether Tahir wants a screen for this. Not yet run on a real MySQL at the time of the build: the migration is applied to the local database first (Tahir's rule), then the SQL of the copies is checked there."
+    }
+   ]
+  },
+  {
+   "id": "D-427",
+   "title": "1 merge and 1 rule for every copy of the server's data that comes into a tab (2026-12-17d, A4 and A20)",
+   "owner": "Tahir (asked: 'lets go to A4')",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A4 and A20 (code audit of 16 Dec 2026; A20 from the review of A1)",
+    "fn pullStart, pullReplyStale, mergeSrvCopy",
+    "fn saveNow (409), syncTick and syncReplyStale, tinyFresh, srvUpToDate",
+    "tests/merge1217d.test.js",
+    "fn pullCheckVerdict"
+   ],
+   "blocks": [
+    {
+     "p": "The server's copy came into a tab by 4 paths, each with its own copy of the 3-way merge and its own rule for a reply that is no longer new: the save's 409 (always merged), the background refresh (the full rule since 17a), the small-remainder check tinyFresh (only: not older than this tab) and Check the latest records srvUpToDate (only: newer than this tab). A1 came from that. A20: tinyFresh merged a reply that was downloaded while a save was on its way."
+    },
+    {
+     "p": "Now: mergeSrvCopy is the one merge (base, this tab, the server; the server copy taken as the new base before the merge; who is signed in and what is open kept). pullStart takes what the tab holds as a pull begins, and pullReplyStale is the one rule: a reply is not merged when it is not the records, a save is waiting or on its way, a save was made or landed or someone signed in again since the pull began, or it is at the rev the tab holds. A lower rev with nothing changed in the tab means the server copy was restored or reset, and every path now takes it (before, the 2 checks did not). The background refresh adds its own: never under an open field or box."
+    },
+    {
+     "p": "What the person sees. The 2 checks (tinyFresh before a small-remainder close, srvUpToDate before a decision) now answer by pullCheckVerdict: merge (merged, then the record is compared); current (not merged, and the tab is surely the newest: the same rev with nothing changed, or a save of ours landed and the reply is not newer; the record being decided is compared, in every mode); unknown (a save waiting, failing or on its way, a sign-in, or a newer copy that came while something changed here): the close closes nothing and says it could not check; a decision says the records changed, check the sheet again, and decides nothing. srvUpToDate does not download the records at all while a save of ours is still failing or on its way after its 4-second wait."
+    },
+    {
+     "p": "Review of 17 Dec 2026 (independent): nothing blocking; 2 Major taken. (1) A newer copy that came while our own save landed was dropped and the check still passed: now 'unknown', look again. (2) With a failed save pending, every decision check passed without checking (this undid the 07i fix): now look again, with no download. Minor taken: a sign-in during the check answers 'could not check'. Minor taken: a restored lower copy in tinyFresh is tested."
+    },
+    {
+     "note": "Rule 97 (walk the user's path) was replayed in the test, not in a browser: these are timing races. 1 older test was corrected: tinyclose29c's 'an older state is a pass, not a rewind' now lands the save during the download, as in the app."
     }
    ]
   }

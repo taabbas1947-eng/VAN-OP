@@ -215,7 +215,7 @@ const ships = c => run(c, '(state.shipments||[]).filter(function(s){ return !s.v
   run(c, 'toasts=[]'); c.fetch = () => Promise.resolve({ ok: false, status: 401, json: () => Promise.resolve({}) }); run(c, 'mpCreate()'); await flush();
   ok('a 401 reply (sign-in ended): nothing saved, and it says to sign in again', ships(c) === n0 && /Your sign-in has ended, so nothing was saved/.test(run(c, 'toasts').join()));
   ok('a complaint hold put on a run is a change to that stock', run(c, 'var _s0=nlTkSig(["' + B + '"]); cmpLotHold=function(){ return {c:{no:"C-1"}}; }; var _s1=nlTkSig(["' + B + '"]); cmpLotHold=function(){ return null; }; _s0!==_s1'));
-  ok('a merge made meanwhile (our own save) still counts as a change in the truck check', /if\(strict&&sigFn\)\{ try\{ return sigFn\(\)===sig0; \}/.test(html));
+  ok('a merge made meanwhile (our own save) still counts as a change in the truck check (since 2026-12-17d in every mode, D-427)', /if\(_v==='current'\)\{ if\(sigFn\)\{ try\{ return sigFn\(\)===sig0; \}/.test(html));
   ok('the line-fix packing sheet asks again for the next record', /lfForm\.nlAck='';/.test(html));
   run(c, 'toasts=[]; mpForm.truckSize=""; mpCreate()'); await flush();
   ok('a missing field is said at once, before any server check', /truck size/i.test(run(c, 'toasts').join()) && !/Checking the latest records/.test(run(c, 'toasts').join())); }

@@ -20,7 +20,7 @@ const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, rep
 ok('the refresh tick is a named function the timer calls', /setInterval\(syncTick,\s*7000\)/.test(html));
 ok('syncTick exists once', (html.match(/\nasync function syncTick\(/g) || []).length === 1);
 ok('syncReplyStale exists once', (html.match(/\nfunction syncReplyStale\(/g) || []).length === 1);
-ok('the auto-refresh still takes the server copy as its baseline (26c)', /const _srvBase=_srvCopy\(j\.data\);\s*state=ensureState\(merge3/.test(html));
+ok('the auto-refresh still takes the server copy as its baseline (26c; since 17d through the one merge, mergeSrvCopy)', /const sb=_srvCopy\(j\.data\);[^\n]*\n\s*state=ensureState\(merge3/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('syncTick')));
 
 function world() {
   const C = o => JSON.parse(JSON.stringify(o));
@@ -57,7 +57,7 @@ function world() {
     (/\nvar _savesOut=[^\n]*;/.exec(html) || [''])[0], (/\nvar SAVE_RETRY_MS=[^\n]*;/.exec(html) || [''])[0],
     (/\nvar _syncBusy=[^\n]*;/.exec(html) || [''])[0],
     ['saveRetryMs', 'saveStateEl', 'saveStateShow', 'saveStateHide', 'saveStateBusy', 'saveStateDone', 'saveFailed', 'saveTryNow', 'saveUnsaved',
-     'syncReplyStale', 'syncTick'].map(grab).join('\n')].join('\n'), ctx);
+     'syncReplyStale', 'pullStart', 'pullReplyStale', 'mergeSrvCopy', 'syncTick'].map(grab).join('\n')].join('\n'), ctx);   /* 2026-12-17d (A4): the shared rule and merge */
   ctx.state = C(server.data); ctx.state.currentUser = { name: 'Zain Ghaffar' }; ctx.state.role = 'Supply Chain';
   vm.runInContext('_snapBase()', ctx);
   const w = { ctx, server, calls, C, hold: false, release: () => { const h = held; held = null; h.resolve(); },
@@ -132,7 +132,7 @@ const flush = () => new Promise(r => setImmediate(r));
 
   /* 7. syncReplyStale on its own */
   { const w = world();
-    const st = (j, c, s, r) => { w.ctx.jj = j; return vm.runInContext('syncReplyStale(jj,' + c + ',' + s + ',' + r + ')', w.ctx); };
+    const st = (j, c, s, r) => { w.ctx.jj = j; return vm.runInContext('syncReplyStale(jj,{chg:' + c + ',sess:' + s + ',rev:' + r + '})', w.ctx); };   /* 17d: the start is 1 object (pullStart) */
     const good = { rev: 11, data: { orders: [] } };
     eq('a newer reply with nothing happening locally is used', st(good, 0, 0, 10), false);
     eq('nothing changed here and a lower rev (the server copy restored): it is taken, as before 17a', st({ rev: 9, data: { orders: [] } }, 0, 0, 10), false);

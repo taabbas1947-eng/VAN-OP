@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-17c",
+ "ver": "2026-12-17d",
  "date": "2026-12-17",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -2448,7 +2448,10 @@
     "apps/o2s/o2s-statesafe.js",
     "server.js app.post('/api/state') and the line that creates o2sStateSafe",
     "apps/o2s/migrations/O002_state_history.sql",
-    "tests/statesafe1217c.test.js"
+    "tests/statesafe1217c.test.js",
+    "fn pullStart, pullReplyStale, mergeSrvCopy",
+    "fn saveNow (409), syncTick and syncReplyStale, tinyFresh, srvUpToDate",
+    "tests/merge1217d.test.js"
    ],
    "blocks": [
     {
@@ -2533,7 +2536,8 @@
       "21a: refresh, close or sign out while a change is pending or out asks first (beforeunload, saveUnsaved; the Sign out buttons ask with confirm, logoutAsk). Most desktop browsers show the question; a phone browser may not, so the Guide says to wait for Saved. Not asked when O2S was updated (the Refresh banner) or when signed out: both say Not saved and to do the step again. Signing in, and opening O2S, start clean (saveStateReset), so no retry of the last person's page can fire under the new login. A reply that comes back after someone signed in again on the same page (for example the last person's sign-out save) is ignored (_saveSess), so it cannot move the new page's rev or baseline.",
       "17a (17 Dec 2026, D-424): the 7-second refresh (syncTick) never runs twice at once, and after its download it merges only a copy newer than the one this tab holds, and only when no save was made, is waiting or out, or landed meanwhile and no box or field was opened (syncReplyStale). Before 17a a late reply could put an older copy over a save that had just landed.",
       "17b (17 Dec 2026, D-425): the server tells each save its own rev (baseRev + 1 from the guarded UPDATE, with no second read). Before 17b a save committed between the UPDATE and the read could give the first person the other save's rev, and their next save could overwrite that change.",
-      "17c (17 Dec 2026, D-426): before writing, the server refuses (422) a save that is not O2S data or would remove more than half of the orders (20 or more held), unless it carries a new year-end reset or Import a snapshot mark (_wholeReplace not already stored); O2S shows Not saved with the reason, keeps the change and stops at once. At most once an hour it copies the stored data to o2s_state_history before the save, keeping 24."
+      "17c (17 Dec 2026, D-426): before writing, the server refuses (422) a save that is not O2S data or would remove more than half of the orders (20 or more held), unless it carries a new year-end reset or Import a snapshot mark (_wholeReplace not already stored); O2S shows Not saved with the reason, keeps the change and stops at once. At most once an hour it copies the stored data to o2s_state_history before the save, keeping 24.",
+      "17d (17 Dec 2026, D-427): 1 merge (mergeSrvCopy) and 1 rule (pullStart, pullReplyStale) for the 4 paths: the save's 409, the background refresh, tinyFresh, srvUpToDate. A reply is not merged when a save is waiting or on its way, anything was saved or a sign-in happened since the pull began, or it is at the same rev; a lower rev with nothing changed is a restore and is taken. The 2 checks (tinyFresh, srvUpToDate) answer by pullCheckVerdict: merge, current (the tab is surely the newest) or unknown (look again, decide nothing)."
      ]
     },
     {

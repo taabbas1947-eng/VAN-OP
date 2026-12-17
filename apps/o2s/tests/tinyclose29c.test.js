@@ -62,7 +62,7 @@ const names = ['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'scA
   'shortCloseGap', 'shortCloseAgainstUs', 'shortCloseRefusal', 'scPackedConflict', 'scPackedConflictMsg',
   'requestShortClose', 'approveShortClose', 'reopenShortClose',
   'scLeft', 'tinyFmt', 'tinyMade', 'tinyRefusal', 'tinyMay', 'openTinyClose', 'renderTinyClose', 'tinyFresh', 'tinyConfirm', 'tinyShortClose',
-  'tinyNoticeDue', 'tinyNoticeCard', 'tinySeen', 'cpOpenLines', 'cpMode', 'closeLineButtonHTML', 'tinyWhyNot', 'tinyWindowOpen', 'winOpenWith', 'tinyRedrawIfIdle', 'tinyPoAgeDays',
+  'tinyNoticeDue', 'tinyNoticeCard', 'tinySeen', 'cpOpenLines', 'cpMode', 'closeLineButtonHTML', 'tinyWhyNot', 'tinyWindowOpen', 'winOpenWith', 'tinyRedrawIfIdle', 'tinyPoAgeDays', 'pullStart', 'pullReplyStale', 'pullCheckVerdict', 'mergeSrvCopy',
   'reopenLineButtonHTML', 'openReopenClose', 'renderReopenClose', 'reopenConfirm', 'tinyOpensOn', 'packLineOwes', 'nid', 'scReopenNote', 'tinyPoStart', 'tinyDay', 'localDateOf', 'scAsker'];
 const src = names.map(n => { try { return grab(n); } catch (e) { return 'throw new Error("missing ' + n + '");'; } }).join('\n\n');
 
@@ -88,7 +88,7 @@ function world(opts) {
   box.globalThis = box;
   vm.createContext(box);
   if (opts.fetch) box.fetch = opts.fetch;
-  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + 'var SHORTCLOSE_SMALL_KG=50; var SHORTCLOSE_TINY_MIN_DAYS=7; var rcForm=null; var tcForm=null; var _savePending=false; var _rev=5; var _baseSnapshot=null;\n' + src, box);
+  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + 'var SHORTCLOSE_SMALL_KG=50; var SHORTCLOSE_TINY_MIN_DAYS=7; var rcForm=null; var tcForm=null; var _savePending=false; var _savesOut=0, _saveChg=0, _saveSess=0; var _rev=5; var _baseSnapshot=null;\n' + src, box);
   return box;
 }
 const last = b => b.toasts[b.toasts.length - 1] || '';
@@ -579,10 +579,12 @@ function confirmWorld(fresh) { const b = world({ line: tinyLine }); b.tinyFresh 
     b = world({ line: tinyLine, fetch: async () => { throw new Error('offline'); } });
     b.openTinyClose('O1', 'L1'); setForm(b, 'customer_reduced', ''); await b.tinyConfirm();
     ok('offline still says check the connection', /connection/.test(formOf(b).note)); }
-  { /* a save of ours landed meanwhile: what comes down is older, so it is not merged in and the revision does not go back */
-    const b = world({ line: tinyLine, fetch: async u => u === '/api/rev' ? jr({ rev: 3 }) : jr({ rev: 3, data: { orders: [{ id: 'O1', po: '22868', client: 'Maxim', lines: [{ id: 'L1', brand: 'Max Potash', ordered: 1000, delivered: 500, packed: 500 }] }] } }) });
+  { /* a save of ours landed meanwhile: what comes down is older, so it is not merged in and the revision does not go back.
+       2026-12-17d (A4): the save now really lands during the download (the rev moves 5 to 6), as in the app; before, the
+       test only started at rev 5, which the one shared rule reads as the server copy restored (taken, as the refresh does). */
+    const b = world({ line: tinyLine, fetch: async u => { if (u === '/api/rev') return jr({ rev: 4 }); vm.runInContext('_rev=6; _saveChg++', b); return jr({ rev: 4, data: { orders: [{ id: 'O1', po: '22868', client: 'Maxim', lines: [{ id: 'L1', brand: 'Max Potash', ordered: 1000, delivered: 500, packed: 500 }] }] } }); } });
     vm.runInContext('_rev=5', b);
-    ok('an older state from the server is a pass, not a rewind', (await b.tinyFresh()) === true && vm.runInContext('_rev', b) === 5 && b.l.delivered === 990); }
+    ok('an older state from the server is a pass, not a rewind', (await b.tinyFresh()) === true && vm.runInContext('_rev', b) === 6 && b.l.delivered === 990); }
   /* the words */
   { const x = world({ line: { ordered: 36, delivered: 0, packed: 0 } }); const n0 = x.shown.length; x.openTinyClose('O1', 'L1');
     ok('30d: with nothing delivered the window does not open, and the reason is said', x.shown.length === n0 && /Nothing has been delivered on Max Potash yet/.test(last(x)));

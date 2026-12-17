@@ -289,6 +289,9 @@ const MARKERS = [
   ["why:'Year-end reset'}", 1, 'A3: the year-end reset marks its save as a whole-data replace (2026-12-17c)'],
   ["why:'Import a snapshot'}", 1, 'A3: Import a snapshot marks its save as a whole-data replace (2026-12-17c)'],
   ["if(r.status===422){", 1, 'A3: a refused save says why (2026-12-17c)'],
+  ['function pullReplyStale(j,t0){', 1, 'A4: the one rule for every pull of the server copy (2026-12-17d, D-427)'],
+  ['function mergeSrvCopy(j){', 1, 'A4: the one merge of the server copy (2026-12-17d, D-427)'],
+  ['title:"One way to bring in other people\'s changes"', 1, 'The change log of A4 (2026-12-17d)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

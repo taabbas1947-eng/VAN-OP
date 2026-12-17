@@ -8,10 +8,11 @@
 const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, report, grab, grabTopVar, html } = H;
 const src = html;
 
+/* 2026-12-17d (A4): the 4 copies of the merge became 1, mergeSrvCopy; these 2 checks now read it */
 ok('the baseline after a conflict is the server copy, not our merged state',
-  /_srvBase=_srvCopy\(j\.data\);[\s\S]{0,400}_rev=j\.rev; _baseSnapshot=_srvBase;/.test(src));
+  /const sb=_srvCopy\(j\.data\);[\s\S]{0,400}_rev=j\.rev; _baseSnapshot=sb;/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('saveNow')));
 ok('the auto-refresh takes the same server copy as its baseline',
-  /const _srvBase=_srvCopy\(j\.data\);\s*state=ensureState\(merge3/.test(src));
+  /const sb=_srvCopy\(j\.data\);[^\n]*\n\s*state=ensureState\(merge3/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('syncTick')));
 ok('neither path re-snapshots the live state after a merge any more',
   !/_rev=j\.rev; _snapBase\(\)/.test(src));
 ok('after 5 conflicts in a row the change is tried again, never left unsent',
@@ -42,7 +43,7 @@ function world() {
     'let _baseSnapshot=null, _saveRetries=0;',
     grab('mergeDupNumbers'), 'function logAction(){}',
     grab('dataOnly'), grab('_srvCopy'), grab('_snapBase'), grab('_arrId'), grab('_eq'), grab('merge3'),
-    grab('save'), grab('saveNow'),
+    grab('save'), grab('saveNow'), grab('mergeSrvCopy'),   /* 2026-12-17d (A4) */
     /* 21a: the save state note and the retry, which saveNow now calls */
     (/\nvar _savesOut=[^\n]*;/.exec(H.html)||[''])[0], (/\nvar SAVE_RETRY_MS=[^\n]*;/.exec(H.html)||[''])[0],
     ['saveRetryMs','saveStateEl','saveStateShow','saveStateHide','saveStateBusy','saveStateDone','saveFailed','saveTryNow','saveUnsaved'].map(grab).join('\n')].join('\n'), ctx);

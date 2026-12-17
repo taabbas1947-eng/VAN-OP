@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-17c",
+ "ver": "2026-12-17d",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "177 files with every check passed",
-        "18,418 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17c"
+        "178 files with every check passed",
+        "18,463 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17d"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "179",
+        "180",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "114 passed, 0 failed (17 Dec 2026)"
+        "115 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -751,7 +751,7 @@
         "tinyclose29c.test.js",
         "The small remainder close (29c): the right po.shortclose_small is held by exactly Supply Chain, Finance and Warehouse and is not delegable; which lines qualify (ordered minus delivered, 50 or less, 50.01 does not, nothing delivered does); stock made and not yet delivered, a raw material request still open, a refusal or a reopen on the line or in its history, a waiting request and an already closed line are each refused with a sentence and write nothing; the close writes who, when, why, the frozen quantities and the three tiny marks, one log line, one audit row, one save; closing twice is refused; the button shows per role and line and never to the COO; the window says what happens and promises nothing false; the one-time card on Today per person; the screen asks the server for the latest figures first (same revision, newer revision merged, offline, a save pending, figures that moved, someone asking meanwhile, a double tap, a cancelled window); a frozen 0 delivered is read as 0 on a tiny close only (the older route keeps its old reading); Cancel while the figures are checked closes nothing; the check gives up after 15 seconds (the abort signal is proved to reach the fetch); the page behind is redrawn after a walk-away; a signed-out person is told so; an older server state never winds the revision back; a line that cannot be closed this way says why where the button would be; the report column and the default view; the 23 Sep route is unchanged; each guard was broken on purpose and the test failed.",
         "R-048, D-348, D-349",
-        "335 passed, 0 failed (30 Oct 2026; 30d: nothing delivered is now refused)"
+        "335 passed, 0 failed (17 Dec 2026; 17d: the \"older state\" check lands the save during the download, D-427)"
        ],
        [
         "morningcomments30a.test.js",
@@ -1130,6 +1130,12 @@
         "2026-12-17c (A3): the shape check (an empty object, a list, null, no batches, orders not a list, no masters refused; O2S data passes); the drop rule (half kept accepted, 49 of 100 refused with the count and Tell the COO; 0 refused; the stored count read once and then followed from each accepted save; under 20 orders not applied; a new year-end reset or Import a snapshot mark accepted, also with a device clock years off; a mark without a time, the stored mark sent back by another screen, and after a restart the mark already stored allow no drop); the hourly copies on a fake table (the first save copies, 10 minutes later nothing and no query, an hour later a copy, after 42 copies the newest 24 kept, a copy 30 minutes old respected after a restart; without the O002 table no copy, said once naming the migration, asked again once an hour; O002 applied while running: the first copy an hour later with no restart, 'copies are on' logged once; local-file mode no copies; a failed copy logged, the save goes on, tried again after 5 minutes); the route run with a fake store (an empty object and 10 of 100 orders get 422 and write nothing, a normal save is written, the save without X-Base-Rev is checked too) and its text (created by 1 guarded line, checks and copies before it writes, 422 with the reason, both write paths note the save, a 409 does not); the app (the year-end reset and Import a snapshot mark their save; a refused save shows Not saved with the reason and tell the COO, stops at once with no retry, keeps the change pending and the rev). Fails on the build before 17c.",
         "R-008 (D-426)",
         "62 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "merge1217d.test.js",
+        "2026-12-17d (A4, A20): the server copy is merged in 1 place (mergeSrvCopy) and the 4 paths (saveNow 409, syncTick, tinyFresh, srvUpToDate) use it and no merge3 of their own; tinyFresh, srvUpToDate and syncTick take pullStart before they download and ask pullReplyStale; the old rules are gone. The rule on its own (newer merged; same rev, not the records, no start, a save on its way, waiting, made, landed, a sign-in: not merged; a lower rev with nothing changed: taken). The A20 replay on the real functions: a save going out during tinyFresh's download: could not check, not merged, rev kept; a save of ours landing during it: checked, not merged; a newer copy: merged, mine kept. srvUpToDate: a save on its way: not merged; a restored copy: taken; a newer copy: merged. The review cases: my save landed and a newer copy came: tinyFresh could not check, srvUpToDate look again; a sign-in during the download: could not check; a restored copy in tinyFresh: taken and checked; my save landed, not newer, the record unchanged: up to date, the record changed: look again also when not strict; a save of mine still failing: look again with no download. Fails on the build before 17d (10 passed, 25 failed).",
+        "R-008 (D-427)",
+        "44 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1543,7 +1549,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427); the rest open."
        ]
       ]
      }

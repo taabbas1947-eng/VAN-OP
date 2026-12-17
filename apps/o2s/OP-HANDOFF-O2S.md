@@ -8731,3 +8731,18 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - First use: O002_state_history.sql (A3, build 2026-12-17c); the message was given to Tahir to send on 17 Dec. This replaces the "NOT DONE: migration O002 on the local database" line of the A3 entry above.
 - Still open: Ahmer to send back SELECT id, rev, saved_at, bytes FROM o2s_state_history ORDER BY id DESC; after a day live, to prove the copies on real MySQL.
 - Next: A4, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A4 and A20 built, build 2026-12-17d
+
+- Module: O2S. Pending List 7A, A4 (the same merge written 4 times, each with its own rule for an older reply) and A20 (tinyFresh merged while a save was on its way). Tahir: "Pushed, lets go to A4" (17c pushed).
+- Built (o2s.html only): pullStart(), pullReplyStale(j,t0) (the 1 rule), pullCheckVerdict(j,t0) (merge / current / unknown, for the 2 checks), mergeSrvCopy(j) (the 1 merge). saveNow's 409, syncTick (syncReplyStale delegates, plus its UI checks), tinyFresh and srvUpToDate use them; no merge3 of their own. srvUpToDate: no download while a save of ours is still failing or on its way after its wait (answers false); the record (sigFn) is compared in every mode. A lower rev with nothing changed (a restore) is now taken by all paths.
+- What people see: a small-remainder close during a save says it could not check and closes nothing; an approval/decision during a failing or in-flight save, or when a newer copy came while our save landed, says the records changed, check again.
+- D-427 (R-008); LG-22; changelog 2026-12-17d; BUILD_ID/SYSDOC 17d; preflight +3 markers; guide.test +1.
+- Tests: merge1217d.test.js new (44/0; on the old code 10/25). Updated: sync1217a (helpers loaded; syncReplyStale takes 1 start object), fixes26c (the 2 baseline checks read mergeSrvCopy), tinyclose29c (helpers; "older state is a pass" now lands the save during the download, as in the app), nl1215b (the truck-check pin reads the new line).
+- Full suite: 180 files, 18,463 passed, 3 failed (T1 only, unchanged). Delta +45 = 44 + 1.
+- Independent review: nothing blocking; 2 Major taken (a newer copy dropped while the check passed; a failed save made every decision pass unchecked, undoing 07i), Minor sign-in during the check taken, restored-copy test added.
+- Rule 97: replayed in the tests (timing races), not in a browser.
+- Pending List doc: A4 and A20 ticked with Done lines (rev 18).
+- NOT PUSHED. o2s.html only (no server change). After the push: live footer build 2026-12-17d; a save and the refresh still work.
+- Next: A5, unless Tahir says otherwise.

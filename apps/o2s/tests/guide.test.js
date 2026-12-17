@@ -190,4 +190,5 @@ ok('The Rules: Preview as (12-07a, D-400)', /<h3>Preview as<\/h3>/.test(grab('gu
 ok('The changelog has the 12-07a entry and the build matches', /ver:'2026-12-07a'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-07a');
 ok('How the app works: a save the server refuses says why, keeps the change and says tell the COO (12-17c, D-426)', /If the server refuses a save because it is not the whole O2S data or would remove more than half of the orders, the red note says so: your change stays on your screen and nothing is written; do not refresh, tell the COO/.test(grab('guideHow')));
 ok('The changelog has the 12-17c entry and the build matches', /ver:'2026-12-17c'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17c');
+ok('The changelog has the 12-17d entry and the build matches', /ver:'2026-12-17d'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17d');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

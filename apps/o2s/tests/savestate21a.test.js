@@ -15,7 +15,7 @@ const ok = (n, c, x) => c ? pass++ : (fail++, fails.push(n + (x ? '  [' + x + ']
 const eq = (n, g, w) => ok(n, JSON.stringify(g) === JSON.stringify(w), 'got ' + JSON.stringify(g) + ' want ' + JSON.stringify(w));
 const html = H.html;
 
-const FNS = ['save', 'saveNow', 'saveRetryMs', 'saveStateEl', 'saveStateShow', 'saveStateHide', 'saveStateBusy', 'saveStateDone', 'saveStateReset', 'saveFailed', 'saveTryNow', 'saveUnsaved'];
+const FNS = ['save', 'saveNow', 'saveZip', 'saveSend',   /* 17g (A8) */ 'saveRetryMs', 'saveStateEl', 'saveStateShow', 'saveStateHide', 'saveStateBusy', 'saveStateDone', 'saveStateReset', 'saveFailed', 'saveTryNow', 'saveUnsaved'];
 const SRC = FNS.map(n => H.grab(n)).join('\n');
 const varLine = (n) => { const m = new RegExp('\\nvar ' + n + '=[^\\n]*;').exec(html); if (!m) throw new Error('no var ' + n); return m[0].trim(); };
 

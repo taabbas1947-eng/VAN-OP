@@ -71,7 +71,7 @@ eq('packed on the line did not move', L('P-VMG').packed, 150);
 eq('it is marked shipped (it left on a truck), inspection noted as not on record', [lot.shipKg, lot.insKg, lot.qa.retro].join('|'), '150|150|true');
 eq('the batch gives up the quantity', sb.state.batches[0].packedKg, 650);
 ok('the correction register has it, with the reason', sb.corr.some(c => c.op === 'ADD' && c.t === 'packingLot' && /never logged/.test(c.reason)));
-eq('the line is no longer flagged', sb.lineIssues(O('P-VMG'), L('P-VMG')).length, 0);
+eq('the line is no longer flagged', sb.lineIssues(O('P-VMG'), L('P-VMG')).filter(i => i.k !== 'trucksum').length, 0);   /* 17f (A6): this made-up line has Dispatched with no trucks, which the new check rightly raises; the point here is the packing */
 /* Transfarm 600 on 300: record refused (would pass ordered); cut to 300 allowed */
 sb.lfForm = {}; sb.lineFixOpen('P-OVER', 'L2', 'rec'); sb.lfForm.shift = 'Morning'; sb.lfForm.incharge = 'Faisal Nadeem'; sb.lfForm.bid = 'B1'; sb.lfForm.kg = 300; sb.lfForm.reason = 'double entry'; sb.lineFixRecord();
 ok('recording past the ordered quantity is refused', /At most 0/.test(sb.toasts.pop()));
@@ -119,7 +119,7 @@ ok('the history lists the packing, the truck and the corrections', (() => { cons
   eq('untick Take: the record is written against UKL226006, as VL-Potash', [f.lid, f.baseBatchNo, f.base, f.kg].join('|'), 'LF|UKL226006|VL-Potash|683');
   eq('the batch is not counted twice', sb.state.batches.find(b => b.id === 'BVL').packedKg, 21000);
   eq('nothing of it is marked shipped (all trucks are covered)', f.shipKg, undefined);
-  eq('the line is no longer flagged', sb.lineIssues(o, l).length, 0);
+  eq('the line is no longer flagged', sb.lineIssues(o, l).filter(i => i.k !== 'trucksum').length, 0);   /* 17f (A6): as above, no trucks in this made-up line */
   sb.state.orders.push({ po: 'P-MG2', client: 'X', lines: [{ id: 'LM', brand: 'V-Mg', base: 'Mg', ordered: 10, packed: 10, dispatched: 0, delivered: 0 }] });
   sb.lfForm = {}; sb.lineFixOpen('P-MG2', 'LM', 'rec'); sb.lfForm.shift = 'Morning'; sb.lfForm.incharge = 'Faisal Nadeem'; sb.lfForm.bid = 'BVL'; sb.lfForm.kg = 1; sb.lfForm.take = false; sb.lfForm.reason = 'wrong product'; sb.lineFixRecord();
   ok('a batch of another product is still refused', /this line is Mg/.test(sb.toasts.pop())); }

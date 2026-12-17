@@ -163,7 +163,7 @@ function fakeDb(opts) {
     ctx.fetch = async () => ({ status: 422, ok: false, json: async () => ({ refused: true, error: 'This save would remove 51 of the 100 orders on the server, so it was refused and nothing was written. Tell the COO.' }) });
     vm.createContext(ctx);
     vm.runInContext(['var state, _token="t", _buildStale=false, _rev=10, _savePending=false, _saveTimer=null;', 'let _baseSnapshot=null, _saveRetries=0;',
-      grab('dataOnly'), grab('_srvCopy'), grab('_snapBase'), grab('_arrId'), grab('_eq'), grab('merge3'), grab('save'), grab('saveNow'),
+      grab('dataOnly'), grab('_srvCopy'), grab('_snapBase'), grab('_arrId'), grab('_eq'), grab('merge3'), grab('save'), grab('saveNow'), grab('saveZip'), grab('saveSend'),
       (/\nvar _savesOut=[^\n]*;/.exec(html) || [''])[0], (/\nvar SAVE_RETRY_MS=[^\n]*;/.exec(html) || [''])[0],
       ['saveRetryMs', 'saveStateEl', 'saveStateHide', 'saveStateBusy', 'saveStateDone', 'saveFailed', 'saveTryNow', 'saveUnsaved'].map(grab).join('\n'),
       'function saveStateShow(kind,h){ shown.push(kind+": "+h); }'].join('\n'), Object.assign(ctx, { shown }));

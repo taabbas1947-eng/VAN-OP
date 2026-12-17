@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "179 files with every check passed",
-        "18,481 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17e"
+        "181 files with every check passed",
+        "18,535 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17g"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "181",
+        "183",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "116 passed, 0 failed (17 Dec 2026)"
+        "119 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1142,6 +1142,18 @@
         "2026-12-17e (A5, and its review): merge3 merges only the named logs row by row (_rowLog; the field name passed down). The logs: sample history (2 steps at once: both kept); sample feedback; the changes of a correction; the batch changes and QA history of a truck line; an audit list with rows without ids (S-09): both new rows kept. Not logs, the old rule (A21): lab results keep their order (K stays 3rd); batch allocations keep their order; the batches on a shipment stay with its kg; the lots of a move: mine. As before: only one side changed; a list that is not a log; plain values (bed ids) and a pair of numbers; a log new on both sides; lists with ids merge by id. Fails on the build before 17e (11 passed, 6 failed).",
         "R-008 (D-428)",
         "17 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "totals1217f.test.js",
+        "2026-12-17f (A6): lineIssues checks Dispatched against the trucks that left and Delivered against the delivered trucks (kind trucksum). The clash through the real merge3 (both trucks kept, the line keeps 300 of 500) is caught; Needs you lists it, not on the packing list; planned, voided and old unstaged trucks; 0.5 Kg rounding; a PO with 2 lines of a product and a truck with no line id is skipped; the line sheet offers no fix and says so; the copy of 29 Nov: 298 lines, none raised.",
+        "R-009 (D-429)",
+        "18 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "zip1217g.test.js",
+        "2026-12-17g (A8): saveZip gzips a save with CompressionStream and it unzips to the same text, about 8 times smaller on the copy of 29 Nov; saveSend posts it with Content-Encoding gzip, the rev given with the body and the sign-in; a 400, 413 or 415 is sent again plain once and plain after that; 409 and 422 are not resent; no CompressionStream sends plain; saveNow reads the rev with the body; express.json as server.js sets it reads the zipped save (same orders, same rev).",
+        "R-008 (D-430)",
+        "33 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1555,7 +1567,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430); the rest open."
        ]
       ]
      }

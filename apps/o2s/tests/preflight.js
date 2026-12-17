@@ -294,6 +294,10 @@ const MARKERS = [
   ['title:"One way to bring in other people\'s changes"', 1, 'The change log of A4 (2026-12-17d)'],
   ['  function _mergeRows(base, local, srv){', 1, 'A5: lists of rows without ids are merged row by row (2026-12-17e, D-428)'],
   ['title:"2 people adding to the same list at once: both rows are kept"', 1, 'The change log of A5 (2026-12-17e)'],
+  ["if(!_twin&&Math.abs(F.dispatched-F.outKg)>0.5) I.push({k:'trucksum'", 1, 'A6: Dispatched checked against the trucks (2026-12-17f, D-429)'],
+  ['title:"A line\'s shipped and delivered totals are checked against its trucks"', 1, 'The change log of A6 (2026-12-17f)'],
+  ["async function saveSend(str, rev){", 1, 'A8: each save is sent zipped (2026-12-17g, D-430)'],
+  ['title:"Saving is quicker: each save is sent zipped"', 1, 'The change log of A8 (2026-12-17g)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

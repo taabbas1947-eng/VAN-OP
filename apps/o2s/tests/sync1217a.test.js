@@ -53,7 +53,7 @@ function world() {
   vm.runInContext(['var state, _token="t", _buildStale=false, _rev=10, _savePending=false, _saveTimer=null, _syncOn=false;',
     'let _baseSnapshot=null, _saveRetries=0;',
     grab('dataOnly'), grab('_srvCopy'), grab('_snapBase'), grab('_arrId'), grab('_eq'), grab('merge3'),
-    grab('save'), grab('saveNow'),
+    grab('save'), grab('saveNow'), grab('saveZip'), grab('saveSend'),
     (/\nvar _savesOut=[^\n]*;/.exec(html) || [''])[0], (/\nvar SAVE_RETRY_MS=[^\n]*;/.exec(html) || [''])[0],
     (/\nvar _syncBusy=[^\n]*;/.exec(html) || [''])[0],
     ['saveRetryMs', 'saveStateEl', 'saveStateShow', 'saveStateHide', 'saveStateBusy', 'saveStateDone', 'saveFailed', 'saveTryNow', 'saveUnsaved',

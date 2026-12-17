@@ -313,7 +313,9 @@
     "apps/o2s/o2s-statesafe.js",
     "server.js app.post('/api/state') and the line that creates o2sStateSafe",
     "apps/o2s/migrations/O002_state_history.sql",
-    "tests/statesafe1217c.test.js"
+    "tests/statesafe1217c.test.js",
+    "o2s.html saveZip, saveSend (2026-12-17g)",
+    "tests/zip1217g.test.js"
    ],
    "blocks": [
     {
@@ -329,7 +331,7 @@
        ],
        [
         "Input",
-        "The whole O2S document as JSON (dataOnly: without currentUser, role, screen, expanded, users). Header X-Base-Rev: the rev this copy was loaded at."
+        "The whole O2S document as JSON (dataOnly: without currentUser, role, screen, expanded, users). Header X-Base-Rev: the rev this copy was loaded at, read together with the body. Since 2026-12-17g (D-430, A8) the body is sent zipped (Content-Encoding: gzip, about 0.47 MB instead of 4.0 MB on the copy of 29 Nov); express.json unzips it and the server reads and stores it as before. A browser without CompressionStream sends plain JSON; if the zipped body is refused with 400, 413 or 415 (before anything is written), the page sends the same body plain once and plain from then on (saveSend)."
        ],
        [
         "Output 200",

@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17e",
+ "ver": "2026-12-17f",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -22911,7 +22911,7 @@
     "O2S Pending List, section 7A, A5 (code audit of 16 Dec 2026)",
     "fn merge3 (its inner _mergeRows)",
     "tests/rows1217e.test.js",
-    "tests/firstsave.test.js (BUG 3 and BUG 4 b now FIXED)"
+    "tests/firstsave.test.js (BUG 3 now FIXED; BUG 4 a and b stay open, A21)"
    ],
    "blocks": [
     {
@@ -22925,6 +22925,64 @@
     },
     {
      "note": "Left open, as A21: (1) the lists above that are not logs; (2) when every row on this tab has an id, a server row WITHOUT an id is still dropped (firstsave.test.js BUG 4 a), and 1 local row without an id still discards the server's list (BUG 4 b, a list that is not a log). S-09 in docs/SECURITY-REGISTER.md (a platform file, not edited from O2S): audit rows without ids are now kept in a save clash; the register's owner may mark it."
+    }
+   ]
+  },
+  {
+   "id": "D-429",
+   "title": "A line's Dispatched and Delivered are checked against its trucks (2026-12-17f, A6)",
+   "owner": "Tahir (asked: 'YES GO AHEAD', A6 next on the list)",
+   "rules": [
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A6 (code audit of 16 Dec 2026)",
+    "fn lineIssues (kind trucksum)",
+    "fn boNeeds, fn lineFixList, fn lineFixOpen, fn dfLineFixCan",
+    "tests/totals1217f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Dispatched and Delivered on an order line are running totals: each truck adds its Kg when it leaves (approveDC, a back-filled truck) and when it is delivered. merge3 keeps one side of a number, so when 2 saves land at the same moment, one addition can be lost, while both trucks are kept (shipments merge by id). Before 17f nothing compared the totals with the trucks."
+    },
+    {
+     "p": "Now lineIssues raises 'trucksum' when Dispatched differs by more than 0.5 from the trucks that left (saleLeft, the same trucks out the line sheet shows), or Delivered from the trucks with a delivered date; voided and reversed trucks count in neither. Skipped, as lineLostKg, when a truck has no line id and the PO has 2 lines of that product. Back Office Needs you lists such lines for those who may correct shipments (COO, Plant Manager, Supply Chain, with Correct a record), and the order line shows it."
+    },
+    {
+     "p": "Nothing is changed by the check: the trucks are the record. There is no screen that sets the 2 totals (Correct a record does not edit them), so the line sheet says to tell the COO. On the copy of 29 Nov 2026 all 298 lines agree, so nothing is expected to show at go-live."
+    },
+    {
+     "note": "Open, as A22 for Tahir: a fix on the line that sets Dispatched and Delivered from the trucks, with a reason (as Bring packed back to its records does). W4 (DC fixes write absolute numbers) is a related clash on the same totals."
+    }
+   ]
+  },
+  {
+   "id": "D-430",
+   "title": "Each save is sent zipped (2026-12-17g, A8)",
+   "owner": "Tahir (chose 'Compress each save (Recommended)', 17 Dec 2026)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A8 (code audit of 16 Dec 2026)",
+    "fn saveZip, fn saveSend, fn saveNow",
+    "server.js app.use(express.json) (unchanged)",
+    "tests/zip1217g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A8 said the action log has no limit (5,617 rows, 940 KB, 23% of each save in the 29 Nov copy) and a save took 9.3 s. Measured 17 Dec: the whole save was 4.0 MB of plain text; downloads were already zipped (compression on the server) but saves were not. Zipped, the same save is 0.47 MB."
+    },
+    {
+     "p": "Options put to Tahir, drawn: (1) compress each save: about 8 times less to send, nothing moved, o2s.html only, no migration; (2) archive action log rows older than 60 days to the server: about 11% smaller now, stops the log growing in the data, needs a server change and history views reading the archive; (3) compress now, archive later. Tahir chose (1)."
+    },
+    {
+     "p": "How: saveNow reads the body and its base rev together, then saveSend zips the body with the browser's CompressionStream and posts it with Content-Encoding: gzip. express.json on the server unzips it (tested 17 Dec with the 29 Nov copy); the server's checks, the history copy and the guarded write see the same JSON as before. A browser without CompressionStream sends plain. A refusal of the zipped body (400, 413, 415) is sent again plain once, and that page sends plain from then on. A clash (409) and a refusal of the data (422) go to saveNow as before."
+    },
+    {
+     "note": "Not done (Tahir did not choose it): the action log still grows inside the data. Archiving it is option (2), if it is wanted later. A7 (the 61 data passes) was closed by measurement the same day: about 30 ms in all, under 1 ms in the applied one-time fixes, so they stay."
     }
    ]
   }

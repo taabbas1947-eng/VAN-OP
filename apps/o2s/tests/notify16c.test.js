@@ -109,7 +109,7 @@ function box(over) {
 
 /* ---------- 5. wiring ---------- */
 { const sv = H.grab('saveNow');
-  ok('5a the base before the save is kept', /const _pushBase=_baseSnapshot;/.test(sv) && sv.indexOf('const _pushBase') < sv.indexOf("await fetch('/api/state'"));
+  ok('5a the base before the save is kept', /const _pushBase=_baseSnapshot;/.test(sv) && sv.indexOf('const _pushBase') < sv.indexOf('await saveSend(_bodyStr, _bodyRev)'));   /* 17g (A8): the save goes out through saveSend */
   ok('5b alerts only after the server took the save, never on a conflict', /if\(!_older\) _baseSnapshot=JSON\.parse\(_bodyStr\); try\{ if\(!_older\) pushAfterSave\(_pushBase,_bodyStr\); \}catch\(e\)\{\} \}/.test(sv) && sv.indexOf('pushAfterSave') > sv.indexOf('if(r.ok)'));
   ok('5c sign-out stops this device first', /function logout\(\)\{ (if\(\(typeof PVX!=='undefined'&&PVX\)\)\{ pvxEnd\(false\); return; \} )?try\{ pushSignOut\(\); \}catch\(e\)\{\}/.test(html));   /* 2026-12-07a: a Preview as tab ends the preview first and never signs out (D-400) */
   const ra = H.grab('renderApp');

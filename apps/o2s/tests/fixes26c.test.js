@@ -43,7 +43,7 @@ function world() {
     'let _baseSnapshot=null, _saveRetries=0;',
     grab('mergeDupNumbers'), 'function logAction(){}',
     grab('dataOnly'), grab('_srvCopy'), grab('_snapBase'), grab('_arrId'), grab('_eq'), grab('merge3'),
-    grab('save'), grab('saveNow'), grab('mergeSrvCopy'),   /* 2026-12-17d (A4) */
+    grab('save'), grab('saveNow'), grab('saveZip'), grab('saveSend'), grab('mergeSrvCopy'),   /* 2026-12-17d (A4) */
     /* 21a: the save state note and the retry, which saveNow now calls */
     (/\nvar _savesOut=[^\n]*;/.exec(H.html)||[''])[0], (/\nvar SAVE_RETRY_MS=[^\n]*;/.exec(H.html)||[''])[0],
     ['saveRetryMs','saveStateEl','saveStateShow','saveStateHide','saveStateBusy','saveStateDone','saveFailed','saveTryNow','saveUnsaved'].map(grab).join('\n')].join('\n'), ctx);

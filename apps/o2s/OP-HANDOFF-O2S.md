@@ -8760,3 +8760,44 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A5 ticked with a Done line saying what moved to A21; A21 added after A20 (rev 19).
 - NOT PUSHED. o2s.html and tests only.
 - Next: A6, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A6 built, build 2026-12-17f; A22 added
+
+- Module: O2S. Pending List 7A, A6 (Dispatched and Delivered can lose an addition in a save clash, unnoticed). Tahir: "YES GO AHEAD" (after A5). 17e is not pushed yet; 17f sits on top of it.
+- Built (o2s.html): lineIssues raises kind 'trucksum' when Dispatched differs > 0.5 from the trucks that left (saleLeft = lineFacts outKg) or Delivered from the trucks with a delivered date; voided/reversed trucks count in neither; skipped as lineLostKg when a truck has no lid and the PO has 2 lines of the brand. Back Office Needs you item (has Correct a record and dfMay('shipment'): COO, Plant Manager, Supply Chain) opens lineFixList('trucksum'); the order line card shows it; the line sheet offers no fix (dfLineFixCan and the Fix it guards exclude it) and says no screen sets the totals, tell the COO. Nothing is changed by the check. Guide rule "A number moves only with its record" extended.
+- Measured on data/snap-2026-11-29.json: 298 lines, 0 disagree, so nothing shows at go-live.
+- Independent review: no Blocking or Major; every writer of l.dispatched / l.delivered traced and consistent with the trucks. Minors: wording made direction-neutral (taken); saveDispatch with control off adds unrounded kg to the line but stores Math.round on the truck (latent, put in A22); boNeeds does 1 more pass over lines.
+- D-429 (R-009); LG-22 17f line; D-428 src corrected (BUG 4 b stays open); tests.json row and totals; TS-06 row; changelog 2026-12-17f; BUILD_ID/SYSDOC 17f; preflight +2; guide.test +2.
+- Tests: totals1217f.test.js new (18/0; old code 10/8). linefix.test.js (2 made-up lines with Dispatched and no trucks: filter trucksum) and area1103a.test.js (lineFixList text pin) updated.
+- Full suite: 182 files, 18,501 passed, 3 failed (T1 only). Delta +20 = 18 + 2.
+- Pending List doc: A6 ticked with a Done line; A22 added after A21 (rev 20): Tahir to rule a fix on the line that sets both totals from the trucks, plus the rounding point.
+- NOT PUSHED (17e and 17f). o2s.html, docs JSON and tests.
+- Next: A7, unless Tahir says otherwise.
+- Correction to the 2 lines above that say 17e is not pushed: 17e was already committed and pushed by Tahir as "FIX 5" (161eb91; main = origin/main). Only 17f is NOT PUSHED.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A7 closed by measurement, no code change
+
+- Module: O2S. Pending List 7A, A7 (every load runs 61 data passes in ensureState, including applied one-time fixes). Tahir: "yes".
+- Measured: the whole app script loaded in a node vm with a dummy DOM (scratchpad a7/load.js), run on data/snap-2026-11-29.json (6.2 MB). ensureState is 27-33 ms after the first run (JSON.parse of the data 18 ms). Per pass: reconcileLotShipKgV1 8.8 ms, migrateBrandNames 7.9 ms, dedupePackingLots 1.0, dedupeShipmentsV1 0.7, fixDC5310V1 0.6, bumpSeqV1 0.6; the other 55 are 0.3 ms or less, the applied one-time fixes under 0.1 ms (each returns at its mark). On data already through ensureState, none of the 61 changes anything.
+- ensureState runs on load, Import a snapshot (7268), the preview reload and mergeSrvCopy (when another person's newer copy is merged), not on every 7-second tick.
+- Decision: no change. Retiring the applied fixes saves under 1 ms and loses the repair on an imported older copy. Pending List: A7 ticked "Closed by measurement" (rev 21). The bigger gain is A8 (action log size).
+- To do with the next build: add to the TS-06 audit row in tests.json "A7 closed by measurement 17 Dec (no change)".
+- No files changed by A7. 17f is still NOT PUSHED.
+- Next: A8, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A8 built, build 2026-12-17g (zipped saves); A23 added
+
+- Module: O2S. Pending List 7A, A8 (action log 23% of each save; a save took 9.3 s). Tahir: "go ahead", then chose "Compress each save (Recommended)" from 3 drawn options (compress; archive the action log older than 60 days; compress now, archive later).
+- Measured: a save sent 4.0 MB of plain JSON; downloads were already zipped (compression), saves were not; gzip gives 0.47 MB (8.5x). express.json (body-parser 1.20.5) already inflates a Content-Encoding: gzip body and applies the 25mb limit to the unzipped size: tested with the 29 Nov copy, so server.js is unchanged.
+- Built (o2s.html): saveZip (CompressionStream gzip; null when the browser has none or saveZip.off), saveSend(str, rev) posts zipped with Content-Encoding: gzip; on 400/413/415 (all raised before auth and the handler, so nothing written) it sends the same body plain once and sets saveZip.off. saveNow reads _bodyRev=_rev on the same line as _bodyStr, so the zip's wait cannot pair a body with a newer rev.
+- Independent review: no Blocking or Major. Protocol unchanged for 401/409/422/500 and network errors; pulls are still refused while _savesOut > 0. Minors: about 9 MB peak memory on a phone for a moment; a refused zip uploads twice once; test label when the data copy is missing (fixed). Pre-existing, for the security register (platform file, not edited): body-parser reads and unzips up to 25 MB before auth checks the sign-in.
+- D-430 (R-008, notes the A7 measurement too); API-05 input row and sources; LG-22 17g line; TS-06 row now lists A7 (closed by measurement) and A8; changelog 2026-12-17g; BUILD_ID/SYSDOC 17g; preflight +2; guide.test +1.
+- Tests: zip1217g.test.js new (33/0; old code 0/2). Save tests that load saveNow now also load saveZip and saveSend: savestate21a, statesafe1217c, sync1217a, fixes26c; notify16c's order pin reads saveSend.
+- Full suite: 183 files, 18,535 passed, 3 failed (T1 only). Delta +34 = 33 + 1.
+- Pending List doc: A8 ticked with a Done line; A23 added (the action log archive, not chosen, kept for later) (rev 22).
+- After the push, check live: a save shows Saved; in the browser's Network panel the POST /api/state request carries Content-Encoding: gzip and is about 0.5 MB.
+- NOT PUSHED: 17f and 17g together. o2s.html, docs JSON, tests.
+- Next: A9, unless Tahir says otherwise.

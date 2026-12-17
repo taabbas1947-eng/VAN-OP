@@ -192,4 +192,7 @@ ok('How the app works: a save the server refuses says why, keeps the change and 
 ok('The changelog has the 12-17c entry and the build matches', /ver:'2026-12-17c'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17c');
 ok('The changelog has the 12-17d entry and the build matches', /ver:'2026-12-17d'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17d');
 ok('The changelog has the 12-17e entry and the build matches', /ver:'2026-12-17e'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17e');
+ok('The changelog has the 12-17f entry and the build matches', /ver:'2026-12-17f'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17f');
+ok('The Guide says dispatched and delivered are checked against the trucks (17f, A6)', /Dispatched and delivered are also checked against the line/.test(html));
+ok('The changelog has the 12-17g entry and the build matches', /ver:'2026-12-17g'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17g');
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

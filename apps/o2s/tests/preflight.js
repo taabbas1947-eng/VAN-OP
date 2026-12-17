@@ -302,6 +302,8 @@ const MARKERS = [
   ['title:"A sheet that checks the latest records waits for your own last save"', 1, 'The change log of A9 (2026-12-17h)'],
   ["const recv=$('e_recv').value; const po=isManualPO()?$('e_po').value.trim():entryAutoPO(recv);", 1, 'A10: New PO saves the number on the form (2026-12-17i, D-432)'],
   ['title:"New order: the PO number on the form is the one saved"', 1, 'The change log of A10 (2026-12-17i)'],
+  ["{ const _tg=truckDateGate(dispForm.date||evToday()); if(_tg){ toast(_tg); return; } }", 1, 'A11: a truck date before go-live or in the future is refused (2026-12-17j, D-433)'],
+  ['title:"A truck date before 1 Jul 2026 or in the future is refused"', 1, 'The change log of A11 (2026-12-17j)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

@@ -8829,3 +8829,17 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A10 ticked with a Done line (rev 24).
 - NOT PUSHED: 17h and 17i together.
 - Next: A11 (Major: a truck dated before the DC go-live skips the checks), unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A11 built, build 2026-12-17j (on top of 17h and 17i, none pushed)
+
+- Module: O2S. Pending List 7A, A11 (Major: a truck dated before the DC go-live skipped loading, gate pass, review and the Plant Manager; a future date was accepted). Tahir: "Next is A11, a Major: go ahead".
+- Measured: copy of 29 Nov, 0 of 392 trucks dated before 1 Jul 2026, so the year-end entry has no use left.
+- Built (o2s.html): truckDateGate(d) refuses not-a-date, before DC_GO_LIVE, after today (TODAY is PKT). Called before anything is written in saveDispatch (date||evToday()), mpCreate, dfSubmitShipment (backfill), and the truck edit save when the date changed. Date boxes on the several-POs sheet and the truck edit offer go-live to today. Old-date code paths kept for records already dated before go-live. Guide (The rules, "Why you cannot back-date") gets 1 sentence.
+- Independent review: no Blocking or Major; all 3 minors taken (backfill, cleared date, edit box limits). Known, in D-433: the general Correct form can set shipment.dispatch to any date, but no screen opens it for a shipment; if one is added it must use truckDateGate.
+- Tests: truckdate1217j.test.js new (15/0; old code 0/2). lotpick, refusenothing and fixesA sandboxes given truckDateGate (stub or real) with a note.
+- D-433 (R-011); LG-22 17j; tests.json row and totals; TS-06 lists A11; changelog 2026-12-17j; BUILD_ID/SYSDOC 17j; preflight +2; guide.test +2 (125).
+- Full suite: 186 files, 18,605 passed, 3 failed (T1 only).
+- Pending List doc: A11 ticked with a Done line (rev 25).
+- NOT PUSHED: 17h, 17i and 17j together.
+- Next: A12, unless Tahir says otherwise.

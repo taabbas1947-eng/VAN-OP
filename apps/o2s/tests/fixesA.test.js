@@ -4,9 +4,9 @@ const H = require('./harness.js');
 const vm = require('vm');
 const { ok, eq, report, grab, grabTopVar } = H;
 const sb = { console, toasts: [], toast: m => sb.toasts.push(m), fmt: n => String(Math.round(n)), save: () => {}, dfBack: () => {}, recordBackfill: () => {}, logAction: () => {},
-  screenEditOK: () => true, dfReasonOk: () => true, packDates: () => ({}), batchLabApproved: () => true, TODAY: new Date('2026-10-07T06:00:00Z') };
+  screenEditOK: () => true, dfReasonOk: () => true, packDates: () => ({}), batchLabApproved: () => true, TODAY: new Date('2026-10-07T06:00:00Z'), DC_GO_LIVE: '2026-07-01' /* 17j (A11): dfSubmitShipment checks the truck date */ };
 vm.createContext(sb);
-vm.runInContext(['_uid', 'nid', '_arrId', '_eq', 'merge3', 'lotBaseNo', 'lotBrandNo', 'lotsFor', '_releaseShip', 'batchPackableKg', 'lineOnTruckKg', 'dfSubmitShipment', 'dfSubmitPacking', 'packSizeOf', 'dfSubmitProduction', 'mergeDupNumbers'].map(f => { try { return grab(f); } catch (e) { return ''; } }).join('\n')
+vm.runInContext(['_uid', 'nid', '_arrId', '_eq', 'merge3', 'lotBaseNo', 'lotBrandNo', 'lotsFor', '_releaseShip', 'batchPackableKg', 'lineOnTruckKg', 'truckDateGate', 'dfSubmitShipment', 'dfSubmitPacking', 'packSizeOf', 'dfSubmitProduction', 'mergeDupNumbers'].map(f => { try { return grab(f); } catch (e) { return ''; } }).join('\n')
   + '\nvar dfForm={};\nfunction seedPackForBrand(){ return 0; }\n' + H.dfSrc(), sb);
 
 /* A1 - after 2 audits: no adding in the merge (it double-counted); a lost pack is caught */

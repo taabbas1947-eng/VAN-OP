@@ -23032,6 +23032,31 @@
      "note": "Independent review of 17 Dec: no Blocking or Major. Taken: 1 number kept per key (a redraw of a PO received in an earlier month passed through today's date and drew new numbers); an automatic number taken by another order before Submit is drawn again and the person told, instead of a refusal with no way out. Not done: there is no screen to renumber or remove a PO, so the COO settles a clash by hand; the clash warning is shown once, to the person whose save meets the other, and is not a job on Today (the Today job for duplicate numbers covers DC and gate pass only). The server does not refuse a duplicate PO number. White Label and Distributor numbers are typed, as before."
     }
    ]
+  },
+  {
+   "id": "D-433",
+   "title": "A truck date before the DC go-live (1 Jul 2026) or in the future is refused (2026-12-17j, A11)",
+   "owner": "Tahir (asked: 'Next is A11, a Major: go ahead')",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A11 (code audit of 16 Dec 2026)",
+    "fn truckDateGate, fn saveDispatch, fn mpCreate, the truck edit save (Shipments), DC_GO_LIVE, fn dcControlOn",
+    "tests/truckdate1217j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before 17j neither truck sheet checked the dispatch date. mpCreate approved a truck dated before DC_GO_LIVE (1 Jul 2026) at once and counted it dispatched (the year-end bypass), with no loading, gate pass, review or Plant Manager; saveDispatch did the same through dcControlOn; a future date was taken by both, and the several-POs date box had no limit."
+    },
+    {
+     "p": "Measured on the copy of 29 Nov 2026: 0 of 392 trucks are dated before 1 Jul 2026, so the year-end entry has no use left. truckDateGate now refuses a date before go-live, after today, or not a date, in saveDispatch and mpCreate before anything is written, and in the truck edit when the dispatch date is changed (an unchanged date is left alone). The several-POs date box offers go-live to today."
+    },
+    {
+     "note": "Independent review of 17 Dec: no Blocking or Major. Taken: Add shipment record (dfSubmitShipment, the backfill) checks the date too; a cleared date on the one-PO sheet is read as today, as its box shows; the truck edit date box offers go-live to today. Known: the general Correct form can set shipment.dispatch to any date, but no screen opens a Correct for a shipment; if one is added it must use truckDateGate, or a release would skip the gate pass. Not changed: the old-date code paths (dcControlOn false) stay for any record already dated before go-live; none exists in the copy. Not confirmed: whether the live data, newer than 29 Nov, has any truck dated before 1 Jul 2026."
+    }
+   ]
   }
  ]
 }

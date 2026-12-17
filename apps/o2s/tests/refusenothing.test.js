@@ -25,7 +25,7 @@ const base = () => ({ console, toasts: [], saved: 0 });
   eq('the good values before it are not written', JSON.stringify(sb.state.masters.leadTime), JSON.stringify({ rateKgPerDay: 400, qcDays: 2, dispatchDays: 1, rmProcureDays: 7, minDays: 3 })); }
 /* 3. dispatch: nothing cleared -> no shipment number used */
 { const sb = base(); const l = { id: 'L', brand: 'X' }; const o = { id: 'O', po: 'P', lines: [l] };
-  Object.assign(sb, { toast: m => sb.toasts.push(m), may: () => true, denyRight: () => '', dcControlOn: () => false, nextDCNo: () => '9', lineCleared: () => 0,
+  Object.assign(sb, { toast: m => sb.toasts.push(m), may: () => true, denyRight: () => '', dcControlOn: () => false, truckDateGate: () => null /* 17j (A11): the date rule is tested in truckdate1217j */, nextDCNo: () => '9', lineCleared: () => 0,
     fifoAlloc: () => [], lotsFor: () => [], _uid: p => p, TODAY: new Date('2026-10-05'),
     state: { orders: [o], shipments: [], seq: 10, shipSerial: 41 },
     dispForm: { oid: 'O', dc: '777', date: '2026-10-05', lines: [{ lid: 'L', on: true, qty: 50 }] } });

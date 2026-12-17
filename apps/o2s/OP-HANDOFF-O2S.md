@@ -8723,3 +8723,11 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A3 ticked with its Done line (rev 17).
 - NOT PUSHED. server.js changed. After the push: live footer build 2026-12-17c; a normal save still works; the Render log says once that o2s_state_history is missing until O002 is applied live.
 - Next: apply O002 locally when MySQL is up; then A4, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - Tahir's ruling: O2S migrations go live by Ahmer, directly
+
+- Tahir, 17 Dec 2026: "Ahmer applies O2S migrations live directly." For O2S migrations (apps/o2s/migrations/), the local-database-first step (CLAUDE.md §2, 23 Sept rule) is no longer required: Claude writes the migration file and a message for Ahmer (what, where: phpMyAdmin, jodilkah_vanop_db; the SQL; the check; what to expect), and Ahmer applies it to the live database. Claude does not ask Tahir to start XAMPP for an O2S migration.
+- First use: O002_state_history.sql (A3, build 2026-12-17c); the message was given to Tahir to send on 17 Dec. This replaces the "NOT DONE: migration O002 on the local database" line of the A3 entry above.
+- Still open: Ahmer to send back SELECT id, rev, saved_at, bytes FROM o2s_state_history ORDER BY id DESC; after a day live, to prove the copies on real MySQL.
+- Next: A4, unless Tahir says otherwise.

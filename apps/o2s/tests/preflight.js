@@ -281,6 +281,9 @@ const MARKERS = [
   ["title:\"System Documentation brought up to date\"", 1, 'The change log of the documentation catch-up (2026-12-16h)'],
   ["title:\"Test register: every test in 1 table\"", 1, 'The change log of the test register fix (2026-12-16i)'],
   ["{id:'2026-12-16f', title:'Aap ka naya Morning view (Warehouse)'", 1, 'Brief for the Warehouse Morning view (2026-12-16f, D-423)'],
+  ['async function syncTick(',              1, 'A1: the refresh tick never runs twice at once (2026-12-17a, D-424)'],
+  ['function syncReplyStale(',              1, 'A1: a late or older refresh reply is not merged (2026-12-17a, D-424)'],
+  ["title:\"A save that has just landed stays on screen\"", 1, 'The change log of A1 (2026-12-17a)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

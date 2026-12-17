@@ -1,8 +1,8 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-16i",
- "date": "2026-12-16",
+ "ver": "2026-12-17a",
+ "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
  "items": [
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "174 files with every check passed",
-        "18,295 checks passed (summed from each file's last count line), 16 Dec 2026, build 2026-12-16i"
+        "175 files with every check passed",
+        "18,333 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17a"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "176",
+        "177",
         ""
        ]
       ]
@@ -1112,6 +1112,12 @@
         "2026-12-16i: the Totals table of this register holds only its 3 total rows; every test file has its own row, with all 4 cells, in the register table, and none has 2 rows",
         "R-037",
         "7 passed, 0 failed (16 Dec 2026)"
+       ],
+       [
+        "sync1217a.test.js",
+        "2026-12-17a (A1): drives the real syncTick, saveNow and merge against a fake server whose download can be held: someone saves, the refresh starts downloading, a gate pass is issued and its save lands (after a clash) as the newer rev; the late reply leaves the gate pass and the rev; a save still waiting drops the reply; 2 refreshes never run at once; the normal refresh still brings another person's save; a box opened during the download makes it wait for the next refresh; a dropped download does not stop the next one; each reason syncReplyStale drops a reply. With the check switched off it loses the gate pass, as before 17a.",
+        "R-008 (D-424)",
+        "38 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1405,7 +1411,9 @@
    "status": "confirmed",
    "src": [
     "OP-HANDOFF-O2S.md 13 Oct 2026 (1) to 15 Oct 2026 (11)",
-    "findings page https://claude.ai/artifact/VJPFjNaXdoNoHxqBXwngGy (15d)"
+    "findings page https://claude.ai/artifact/VJPFjNaXdoNoHxqBXwngGy (15d)",
+    "O2S Pending List section 7A (16 Dec 2026)",
+    "OP-HANDOFF-O2S.md 16 Dec 2026, 23:55"
    ],
    "blocks": [
     {
@@ -1518,6 +1526,12 @@
         "Independent code and workflow review, 17 Oct",
         "1 blocker (a Today filter whose kind had gone could hide the other jobs), 5 should-fix, 5 minor. The documentation finding was a staging gap: the JSON source was updated, only not sent to the reviewer.",
         "Blocker fixed (the filter reset always runs). Fixed: Guide wording on the order line clock, the older-batch note names a held batch’s reason, Plant counts how many times a reason was written, a batch with no open order is listed only under Held for orders, 1 action group per stuck row, no older-batch note for a batch no longer on the list. Put to Tahir and confirmed as built: the next batch judged when the oldest is marked, the order line clock, renewing Under processing (D-327). Not changed: tally tiles in the ready view; the client list includes every active customer."
+       ],
+       [
+        "2026-12-16i",
+        "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
+        "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424); the rest open."
        ]
       ]
      }

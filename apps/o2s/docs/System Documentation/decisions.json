@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-17a",
+ "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -22775,6 +22775,32 @@
     },
     {
      "p": "After the independent review (16 Dec 2026), the brief text was put right to match the page, and shown to Tahir before the push: the table is on the left (on a phone at the top), Packed stock by customer is on the right (on a phone below) and is named, a PO ready for a truck needs no comment and is left out of the list, 6 POs show first, and Why your jobs wait shows only when Today asks a reason for some job."
+    }
+   ]
+  },
+  {
+   "id": "D-424",
+   "title": "The refresh never puts an older copy over a save that has just landed (2026-12-17a, A1)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 17 Dec 2026, on the O2S Pending List: 'Lets do 7A ... start with A-1'",
+    "O2S Pending List, section 7A, A1 (code and UX/UI audit of 16 Dec 2026)",
+    "fn startSync, syncTick, syncReplyStale; var _syncBusy",
+    "tests/sync1217a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "O2S brings in other people's changes every 7 seconds (syncTick). Before 17a the tick checked for a waiting save only before its download. A save made and landed during the download moved this tab to a newer rev, and the late, older reply was still merged with this tab's own body as the base, so the fields just saved took the older values: a gate pass just issued disappeared from the screen and the tab went back to the older rev. The server kept the change. 2 ticks could also run at once."
+    },
+    {
+     "p": "Now the tick never runs twice at once, and after the download it merges the reply only when it is newer than the rev this tab holds, no save was made, is waiting or out, no save landed and no sign-in happened meanwhile, and no box, drawer or field is open and no entry is unsaved (syncReplyStale). A dropped reply costs nothing: the next tick, 7 seconds later, asks again. tinyFresh and srvUpToDate already refused an older reply."
+    },
+    {
+     "note": "Shown by the test with the check switched off: the gate pass is lost from the screen and the tab goes back from rev 12 to 11; with 17a it stays. A2 (the server's rev after a save) is a separate item on the list."
     }
    ]
   }

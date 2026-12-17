@@ -33,7 +33,7 @@ ok('SC-07 lists lessNote, SC-12 lists fixNote', /"lessNote"/.test(txt(get('schem
 const rows = []; (SD.tests.items[0].blocks || []).forEach(x => { if (x.table) x.table.rows.forEach(r => rows.push(r)); });
 const today = ['inv1216a', 'mvb1216b', 'dcless1216c', 'dcrun1216d', 'dcpo1216e', 'mv1216e', 'dctick1216f', 'brief1216f'].map(f => rows.find(r => r[0] === f + '.test.js'));
 ok('every test file of 16 Dec is in the register with its rule and its last result', today.every(r => r && r.length >= 4 && /^R-0\d\d/.test(r[2]) && /\d+ passed, \d+ failed \(16 Dec 2026\)/.test(r[3])));
-ok('the totals are of 16 Dec', /16 Dec 2026/.test((rows.find(r => r[0] === 'Passed') || [])[2] || '') && /nl1215a/.test((rows.find(r => r[0] === 'Failed') || [])[1] || ''));
+ok('the totals carry the date and the build they were counted on (16 Dec, or a later build: 2026-12-17a moved them on)', /\d{1,2} (Dec 2026|[A-Z][a-z]{2} 20\d\d), build 20\d\d-\d\d-\d\d[a-z]/.test((rows.find(r => r[0] === 'Passed') || [])[2] || '') && /nl1215a/.test((rows.find(r => r[0] === 'Failed') || [])[1] || ''));
 ok('nl1215a and nl1215b say their failed checks depend on the date', ['nl1215a', 'nl1215b'].every(f => /depends? on the date/.test((rows.find(r => r[0] === f + '.test.js') || [])[3] || '')));
 // after the independent review of 16h
 const fs = require('fs');

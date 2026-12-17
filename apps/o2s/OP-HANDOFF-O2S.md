@@ -8682,3 +8682,15 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 
 ### Security
 - Nothing new. The 3 server points the review raised (/api/state no O2S role check, /api/users readable by any login, push jobs trust the screen) are already in docs/SECURITY-REGISTER.md.
+
+## 17 Dec 2026 - RESUME HERE (next session): A1 built, build 2026-12-17a (MODULE: O2S)
+- Tahir, 17 Dec: the O2S Pending List stays with him, live; done lines are ticked (struck through), never removed. "Lets do 7A ... start with A-1." Memory saved: o2s-pending-list-live.
+- A1 (the refresh could undo a save that had just landed): startSync now calls syncTick every 7 s. syncTick never runs twice at once (_syncBusy), gives up each download after 45 s (AbortController, as tinyFresh), and after the download asks syncReplyStale: not merged if a save was made, is waiting or out, or landed meanwhile (_saveChg, _saveSess, _rev vs the values at the start), if the reply is at the rev held, or if a box, drawer or field is open or an entry is unsaved. A lower rev with nothing changed here (server restored) is taken, as before. D-424, rule R-008.
+- Proof: tests/sync1217a.test.js (38 checks) drives the real syncTick, saveNow and merge3 against a fake server with a held download. With syncReplyStale switched off it fails exactly as A1 says (gate pass "" not GP-0201; rev 11 not 12). Rule 97 (walk the user's path): the path is a timing race that cannot be made by hand in the browser; the test replays it on the real code instead.
+- Independent review: nothing blocking. Major (a stalled download kept _syncBusy forever) fixed with the 45 s limit; Minor (a lower server rev never merged again) fixed; Minor (heavy saving delays the refresh) written in the code comment. Noted: tinyFresh has a related gap, added to the list as A20.
+- Files: apps/o2s/o2s.html (syncTick, syncReplyStale, BUILD_ID 2026-12-17a, change log, SYSDOC_VER, SYSDOC_DATA rebuilt), tests/sync1217a.test.js (new), tests/preflight.js (3 markers), tests/sysdoc1216h.test.js (its totals check no longer pins 16 Dec: it failed on every later build, like T1), System Documentation: decisions.json (D-424), logic.json (LG-22), api.json (/api/rev When O2S calls it), tests.json (register row, totals, TS-06 row for the 16 Dec audit). The Guide is unchanged: no flow, job or rule changed.
+- build_sysdoc.py on Windows needs PYTHONUTF8=1, and it writes CRLF line endings into o2s.html; they were turned back to LF (the file has none in git).
+- Suite: 177 files, 18,333 passed, 3 failed (nl1215a 2, nl1215b 1 = T1). Delta from 16i: +38 (sync1217a).
+- Doc "O2S Pending List" rev 15: A1 ticked with its done line; A20 added. Tahir's only change since rev 12 was to R1's item (text the same).
+- NOT PUSHED. After the push: check live build 2026-12-17a in the footer, and Back Office, System Documentation shows D-424.
+- Next: A2 (the server's rev after a save, server.js setStateGuarded: O2S route), then the rest of 7A in order unless Tahir says otherwise.

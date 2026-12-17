@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-17a",
+ "date": "2026-12-17",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -2440,7 +2440,9 @@
     "D-331",
     "fn saveStateReset",
     "fn doLogin",
-    "fn logoutAsk"
+    "fn logoutAsk",
+    "fn syncTick, syncReplyStale (2026-12-17a, D-424)",
+    "tests/sync1217a.test.js"
    ],
    "blocks": [
     {
@@ -2522,7 +2524,8 @@
       "Records that must survive 2 people at once carry ids: wait marks, close history, sent-back history, COA returns.",
       "21a (21 Oct 2026): a save that fails (the line drops, no internet, the server answers 500, 502, 503, 413, or 409 without its copy, or O2S hits an error while saving) is not dropped. The change stays pending, a red note says Not saved yet with a Try now button, and O2S tries again after about 3, 6, 12 and 24 seconds, then every 30 seconds (each wait +-20%, so waiting tabs do not all send at once), until the server has it (saveFailed, SAVE_RETRY_MS). The same 4xx answer (not 408 or 429), or a 409 without a copy, is tried 5 times; then O2S stops trying by itself and says to press Try now or tell the COO. Before 21a all of these were caught and ignored, and the tab stopped pulling other people's changes.",
       "21a: a save still out after 1.2 seconds shows Saving, do not refresh or close O2S yet (saveStateBusy). Each save() counts a change (_saveChg); a save that lands clears the pending mark, and says Saved, only when no newer change was made after its body was taken; otherwise the newer save keeps the page pending and shows its own state (saveStateDone). When the newest save lands, any retry still waiting is cancelled.",
-      "21a: refresh, close or sign out while a change is pending or out asks first (beforeunload, saveUnsaved; the Sign out buttons ask with confirm, logoutAsk). Most desktop browsers show the question; a phone browser may not, so the Guide says to wait for Saved. Not asked when O2S was updated (the Refresh banner) or when signed out: both say Not saved and to do the step again. Signing in, and opening O2S, start clean (saveStateReset), so no retry of the last person's page can fire under the new login. A reply that comes back after someone signed in again on the same page (for example the last person's sign-out save) is ignored (_saveSess), so it cannot move the new page's rev or baseline."
+      "21a: refresh, close or sign out while a change is pending or out asks first (beforeunload, saveUnsaved; the Sign out buttons ask with confirm, logoutAsk). Most desktop browsers show the question; a phone browser may not, so the Guide says to wait for Saved. Not asked when O2S was updated (the Refresh banner) or when signed out: both say Not saved and to do the step again. Signing in, and opening O2S, start clean (saveStateReset), so no retry of the last person's page can fire under the new login. A reply that comes back after someone signed in again on the same page (for example the last person's sign-out save) is ignored (_saveSess), so it cannot move the new page's rev or baseline.",
+      "17a (17 Dec 2026, D-424): the 7-second refresh (syncTick) never runs twice at once, and after its download it merges only a copy newer than the one this tab holds, and only when no save was made, is waiting or out, or landed meanwhile and no box or field was opened (syncReplyStale). Before 17a a late reply could put an older copy over a save that had just landed."
      ]
     },
     {

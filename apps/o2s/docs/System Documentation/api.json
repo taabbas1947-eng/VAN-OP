@@ -1,8 +1,8 @@
 {
  "tab": "api",
  "title": "API",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-17a",
+ "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every address O2S calls, and the 2 public addresses it serves to van.com.pk: who may call each one, what goes in and out, the errors, and an example made from the code. O2S has no API versions.",
  "items": [
@@ -400,7 +400,8 @@
    "status": "confirmed",
    "src": [
     "server.js app.get('/api/rev')",
-    "o2s.html startSync"
+    "o2s.html startSync",
+    "fn syncTick, syncReplyStale (2026-12-17a)"
    ],
    "blocks": [
     {
@@ -424,7 +425,7 @@
        ],
        [
         "When O2S calls it",
-        "Every 7 seconds, but not when the tab is hidden, while typing in a box, while a sheet is open, while an entry is unsaved, or while a save is waiting. A new rev makes O2S read GET /api/state and merge."
+        "Every 7 seconds, but not when the tab is hidden, while typing in a box, while a sheet is open, while an entry is unsaved, or while a save is waiting. A new rev makes O2S read GET /api/state and merge. 2026-12-17a (D-424): 2 refreshes never run at once, and the copy is merged only when it is newer than the one held and no save, box or field came meanwhile; otherwise the next refresh asks again."
        ]
       ]
      }

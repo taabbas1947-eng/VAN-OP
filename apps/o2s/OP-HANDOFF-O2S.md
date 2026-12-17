@@ -8802,3 +8802,16 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - NOT PUSHED: 17f and 17g together. o2s.html, docs JSON, tests.
 - Next: A9, unless Tahir says otherwise.
 - 17 Dec: Tahir pushed 17f and 17g together (b305318 "psuehd"). Live /o2s shows BUILD_ID 2026-12-17g. The live save check (Saved shows; POST /api/state carries Content-Encoding: gzip, about 0.5 MB) is still to be done by someone signed in.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A9 built, build 2026-12-17h
+
+- Module: O2S. Pending List 7A, A9 (srvUpToDate waited 4 s for this tab's own save; a save could take 9 s). Tahir: "YES". 17f and 17g were pushed (b305318) and live 17g was confirmed before this.
+- Built (o2s.html): srvUpToDate waits while _savePending or _savesOut and no failed save, up to 120 x 250 ms (30 s), with the toast "Waiting for your last change to save..." after 1 s. A failed save (_saveFailN) or one that cannot go (_buildStale) is not waited for. If the save has not landed: srvUpToDate.why = 'saving' (or 'failed') and false. srvStaleMsg(m) gives "has not reached the server yet ... wait for Saved" or "did not save ... the red note", else m; used by 7 caller toasts (approve and refuse move, production fix ask and approve, 2 case steps, DC fix approve) and the truck sheets' message (nlTk). Guide paragraph "When you press a button" extended.
+- Independent review: no Blocking or Major. Taken: the failed / cannot-go cases (why 'failed'); the Guide and changelog name the sheets exactly. Known, recorded in D-431: callers that go ahead whatever the answer may now wait up to 30 s; why is shared by calls made at the same moment; a signed-out page still waits up to 30 s (saveNow returns early with no failure mark); after a 'saving' false the truck sheet's refit still clears hand-picked runs (as since 17d).
+- D-431 (R-011); LG-22 17h; tests.json row and totals; TS-06 lists A9; changelog 2026-12-17h; BUILD_ID/SYSDOC 17h; preflight +2; guide.test +2.
+- Tests: srvwait1217h.test.js new (28/0; old code 4 passed, 9 failed).
+- Full suite: 184 files, 18,565 passed, 3 failed (T1 only). Delta +30 = 28 + 2.
+- Pending List doc: A9 ticked with a Done line (rev 23).
+- NOT PUSHED (17h).
+- Next: A10, unless Tahir says otherwise.

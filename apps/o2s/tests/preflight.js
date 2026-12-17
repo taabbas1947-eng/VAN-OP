@@ -298,6 +298,8 @@ const MARKERS = [
   ['title:"A line\'s shipped and delivered totals are checked against its trucks"', 1, 'The change log of A6 (2026-12-17f)'],
   ["async function saveSend(str, rev){", 1, 'A8: each save is sent zipped (2026-12-17g, D-430)'],
   ['title:"Saving is quicker: each save is sent zipped"', 1, 'The change log of A8 (2026-12-17g)'],
+  ["if(_savePending||_savesOut>0){ srvUpToDate.why=_sFail()?'failed':'saving'; return false; }", 1, 'A9: the check says when our own save has not landed (2026-12-17h, D-431)'],
+  ['title:"A sheet that checks the latest records waits for your own last save"', 1, 'The change log of A9 (2026-12-17h)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

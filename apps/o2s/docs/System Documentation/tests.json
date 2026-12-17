@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "181 files with every check passed",
-        "18,535 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17g"
+        "182 files with every check passed",
+        "18,565 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17h"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "183",
+        "184",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "119 passed, 0 failed (17 Dec 2026)"
+        "121 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1154,6 +1154,12 @@
         "2026-12-17g (A8): saveZip gzips a save with CompressionStream and it unzips to the same text, about 8 times smaller on the copy of 29 Nov; saveSend posts it with Content-Encoding gzip, the rev given with the body and the sign-in; a 400, 413 or 415 is sent again plain once and plain after that; 409 and 422 are not resent; no CompressionStream sends plain; saveNow reads the rev with the body; express.json as server.js sets it reads the zipped save (same orders, same rev).",
         "R-008 (D-430)",
         "33 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "srvwait1217h.test.js",
+        "2026-12-17h (A9): with timers that run, srvUpToDate waits for a 9-second save and then checks once (about 36 steps, a waiting note after 1 s); a quick save shows no note; a save still out after 30 s (120 steps): false, no download, why saving, srvStaleMsg says wait for Saved; a failed save, or one that cannot go (O2S updated), is not waited for and the sheet points to the red note; works where _saveFailN is not defined; nothing pending checks at once and clears an earlier why; 7 sheets and the truck sheets use srvStaleMsg; the 4-second wait is gone.",
+        "R-011 (D-431)",
+        "28 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1567,7 +1573,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431); the rest open."
        ]
       ]
      }

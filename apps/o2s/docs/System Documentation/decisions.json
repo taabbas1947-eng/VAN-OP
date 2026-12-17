@@ -22985,6 +22985,28 @@
      "note": "Not done (Tahir did not choose it): the action log still grows inside the data. Archiving it is option (2), if it is wanted later. A7 (the 61 data passes) was closed by measurement the same day: about 30 ms in all, under 1 ms in the applied one-time fixes, so they stay."
     }
    ]
+  },
+  {
+   "id": "D-431",
+   "title": "Check the latest records waits for this tab's own save, up to 30 s (2026-12-17h, A9)",
+   "owner": "Tahir (asked: 'YES', A9 next on the list)",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A9 (code audit of 16 Dec 2026)",
+    "fn srvUpToDate, fn srvStaleMsg; approveMove, refuseMove, the production fix ask and approve, the 2 case steps, the DC fix approve, the truck sheets (nlTk)",
+    "tests/srvwait1217h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "srvUpToDate (Check the latest records) runs before a decision that must be made on the latest records. It first waited for this tab's own save, but only 16 steps of 250 ms (4 s); a save could take 9 s (A8 made it smaller since). Since 17d it then answers not up to date while the save is still on its way, so the sheet said the records changed a moment ago, about the person's own change."
+    },
+    {
+     "p": "Now it waits while the save is pending or out, up to 120 steps (30 s), and says Waiting for your last change to save after 1 s. A save that has failed (_saveFailN > 0, a retry waiting) or cannot go (O2S was updated while the page was open, _buildStale) is not waited for; why is then 'failed' and the sheet says the last change did not save and points to the red note. If the save has not landed, srvUpToDate.why is 'saving' and the sheet's message comes from srvStaleMsg: the change has not reached the server, wait for Saved, press again. Nothing is done either way, as before; only the words and the wait change. Every other reason keeps its own message. Independent review of 17 Dec: no Blocking or Major; taken: the failed and cannot-go cases, and the Guide and changelog naming the sheets exactly. Known: callers that go ahead whatever the answer (refusing a production or DC fix, cancelling a move, approving a truck that came back, the COA draft, the gate pass renumbers) may now wait up to 30 s before they do; srvUpToDate.why is shared by calls made at the same moment."
+    }
+   ]
   }
  ]
 }

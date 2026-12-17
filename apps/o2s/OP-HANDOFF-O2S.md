@@ -8628,3 +8628,57 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 
 ### Closed since 30 Nov (in the doc's section 9)
 - 2026-11-27i Max Sulfur 23214; 2026-11-29j to 30l DC 5305, review time left, 2-hour refusal, Warehouse top bar; 2026-12-04a to 04f; 2026-12-05a passwords; 2026-12-07a Preview as; 2026-12-11a Max Zinc 660 Kg; 2026-12-15a to 15d; 2026-12-16a to 16i; AM26002; Tornado- 80 delivered; Shoaib's 20 Oct questions replaced by the 16 Dec 5-questions doc.
+
+## 16 Dec 2026, 23:55 - RESUME HERE (next session): code and UX/UI audit added to the pending list (MODULE: O2S)
+- Tahir, 16 Dec: "O2S CODE AUDIT AND UX/UI AUDIT AND PENDING LIST", with the pending list text attached. Read-only audit of build 2026-12-16i; NOTHING in the app changed. Files changed: this file only. NOT PUSHED.
+- Method: 3 independent reviews (data and saving incl. server.js O2S routes; business flows; screens), each told the existing codes so nothing repeats; every Major checked again in the code by the main session (startSync 4719, setStateGuarded server.js:159, genPO 7851/8005/8221, saveReconcile 10612 + batchPackableKg 11243, mpCreate 24339 + dcControlOn 23985, modalBg 3552, doPack 10932 / submitProdQty 10675 Math.min clamps, compact table 1390).
+- Test suite re-run 16 Dec 23:50, one file at a time: 176 files, 18,295 passed, 3 failed (nl1215a 2, nl1215b 1 = T1). Unchanged.
+- The doc "O2S Pending List" (https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP) is now rev 12: new section 7A (A1-A19, X1-X15) before section 8, and T8, T9 added to section 7. No ticks by Tahir since rev 11. Same codes below.
+- Suggested first (offered, not ruled): A1, A2, A11, A12, X1, X3. UX items X1-X15 need a drawn options page before any build (design-options rule).
+
+### A. Code: data and saving
+- A1 Major: startSync (4719) merges a late /api/state reply without re-checking _savePending or j.rev<=_rev after the await; ticks can overlap; a just-saved gate pass can vanish.
+- A2 Major: server.js setStateGuarded reads rev with a separate SELECT after the UPDATE; return baseRev+1.
+- A3 Major (risk): POST /api/state accepts any body, no shape check, no history copy (server.js:835).
+- A4 The merge exists 4 times (4171, 4735, 5104, 15784) with different older-reply rules; one helper.
+- A5 Lists without row ids keep one side in a clash (samples history, batch allocations, shipments/inspections .batches, corrections .changes, poMoves lots); _arrId 4085.
+- A6 l.dispatched/l.delivered can lose one of 2 simultaneous additions; add a lineIssues check vs sum of trucks.
+- A7 ensureState runs 61 passes incl. applied one-time fixes on every load/merge/pull.
+- A8 actionLog unbounded: 5,617 rows, ~940 KB, 23% of the 29 Nov body; save 9.3 s.
+- A9 srvUpToDate polls only 4 s for own save (15777).
+- A10 genPO draws a new random suffix on Submit, so the PO shown differs from the PO saved; duplicate check local only.
+
+### A. Code: business flows
+- A11 Major: truck dated before DC_GO_LIVE is auto-approved (no loading, gate pass, review, PM release); no evDateGate on mpCreate/saveDispatch; future dates accepted.
+- A12 Major: Reconcile divert capped by batchRemainderKg (includes untested/UNFIT lots), pool created qcCleared:true and packable; cap at batchPackableKg.
+- A13 Divert-pool packing dated TODAY, no printedMfg (10322).
+- A14 Closed-short gap counts packed stock that still ships; frozen at request (4909).
+- A15 submitProdQty/submitDivert use shortCloseRefusal, doPack uses latePackRefusal.
+- A16 dfSubmitPacking (7487): no close-short or date check.
+- A17 dfSubmitShipment (7569): delivered date not checked.
+- A18 QA/truck sheets allow part packs; bags counted 3 ways (23900, 24062, 24400, 14459).
+- A19 Small: fifoAlloc rounding shows 11 for 10; device clock vs PKT (coaTS, analysisTime, labNow); fmt hides <0.5 and can print -0; null lookups at 8703/8744.
+
+### X. Screens (UX/UI)
+- X1 Major: backdrop tap closes a box and loses typed data; no Esc (3552).
+- X2 Major: errors one at a time in a toast, no field marked (Pack, PO-direct Pack).
+- X3 Major: quantity above the limit silently cut (doPack 10932, submitProdQty 10675).
+- X4 Major: tables 11.5px everywhere incl. phone (.app.compact 1390; density button hidden 2922).
+- X5 Close button named 4 ways (Cancel 47, Close 27, Later 23, Back 9); stock-move "Close" beside "Cancel the request".
+- X6 Refuse/Remove styled like Approve; add one red-outline style.
+- X7 Touch targets 26-36px; 44px on phone.
+- X8 Form warnings 10.5-11px.
+- X9 No role=dialog/aria-modal, no focus handling; 53 of ~492 labels linked.
+- X10 3 of 70 number fields have inputmode; wheel changes values.
+- X11 Messages without a next step ("Network error", "Shipment not found", "COO only", "Enter a valid qty").
+- X12 Mfg month: list in Pack, typed YYYY-MM in Correct a record.
+- X13 cancelShip confirms before checking delivered (24495).
+- X14 Keyboard can cover Save in a box (90vh, no dvh).
+- X15 Small: unexplained short forms and a card titled "Run"; 2 low-contrast greys; no hint on sideways tables; 4 stacked CSS layers.
+
+### T additions
+- T8 No test for the sync tick's older reply or the server's rev read-back (A1, A2).
+- T9 More dead code: saveShip + renderShipModal, coaReject, voidProdEntry; 2 different fyKey helpers (3918 returns "2026-27", 29000 returns 2026).
+
+### Security
+- Nothing new. The 3 server points the review raised (/api/state no O2S role check, /api/users readable by any login, push jobs trust the screen) are already in docs/SECURITY-REGISTER.md.

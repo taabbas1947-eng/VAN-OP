@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-17b",
+ "ver": "2026-12-17c",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "176 files with every check passed",
-        "18,354 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17b"
+        "177 files with every check passed",
+        "18,418 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17c"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "178",
+        "179",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "112 passed, 0 failed (16 Dec 2026)"
+        "114 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1124,6 +1124,12 @@
         "2026-12-17b (A2): pulls the real MySQL store out of server.js and runs it on a fake app_state row where another person's save can commit between 2 queries: Zain's guarded save is told its own rev (11, not 12) and his next save gets a 409 with Saad's copy, so Saad's change stays; a plain guarded save returns base + 1 in 1 query; a save at an old rev is refused and writes nothing; a save without X-Base-Rev writes its body and returns its own rev, whether the other save lands before or after it; the local-file store and the route are as before. Against the server before 17b it shows Saad's change overwritten.",
         "R-008 (D-425)",
         "21 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "statesafe1217c.test.js",
+        "2026-12-17c (A3): the shape check (an empty object, a list, null, no batches, orders not a list, no masters refused; O2S data passes); the drop rule (half kept accepted, 49 of 100 refused with the count and Tell the COO; 0 refused; the stored count read once and then followed from each accepted save; under 20 orders not applied; a new year-end reset or Import a snapshot mark accepted, also with a device clock years off; a mark without a time, the stored mark sent back by another screen, and after a restart the mark already stored allow no drop); the hourly copies on a fake table (the first save copies, 10 minutes later nothing and no query, an hour later a copy, after 42 copies the newest 24 kept, a copy 30 minutes old respected after a restart; without the O002 table no copy, said once naming the migration, asked again once an hour; O002 applied while running: the first copy an hour later with no restart, 'copies are on' logged once; local-file mode no copies; a failed copy logged, the save goes on, tried again after 5 minutes); the route run with a fake store (an empty object and 10 of 100 orders get 422 and write nothing, a normal save is written, the save without X-Base-Rev is checked too) and its text (created by 1 guarded line, checks and copies before it writes, 422 with the reason, both write paths note the save, a 409 does not); the app (the year-end reset and Import a snapshot mark their save; a refused save shows Not saved with the reason and tell the COO, stops at once with no retry, keeps the change pending and the rev). Fails on the build before 17c.",
+        "R-008 (D-426)",
+        "62 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1537,7 +1543,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426); the rest open."
        ]
       ]
      }

@@ -1,7 +1,7 @@
 {
  "tab": "api",
  "title": "API",
- "ver": "2026-12-17b",
+ "ver": "2026-12-17c",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every address O2S calls, and the 2 public addresses it serves to van.com.pk: who may call each one, what goes in and out, the errors, and an example made from the code. O2S has no API versions.",
@@ -309,7 +309,11 @@
     "o2s.html save, saveNow, merge3, mergeDupNumbers",
     "tests firstsave.test.js, fixes26c.test.js",
     "docs/SECURITY-REGISTER.md S-01, S-09",
-    "tests/srvrev1217b.test.js (2026-12-17b)"
+    "tests/srvrev1217b.test.js (2026-12-17b)",
+    "apps/o2s/o2s-statesafe.js",
+    "server.js app.post('/api/state') and the line that creates o2sStateSafe",
+    "apps/o2s/migrations/O002_state_history.sql",
+    "tests/statesafe1217c.test.js"
    ],
    "blocks": [
     {
@@ -334,6 +338,14 @@
        [
         "409 conflict",
         "Someone saved after this copy was loaded. Reply 409 {conflict:true, rev, data}: the server's current copy. Nothing is written."
+       ],
+       [
+        "422 refused",
+        "Since 2026-12-17c (D-426): the body is not O2S data (not an object; orders, batches or shipments not lists; no masters) or would remove more than half of the orders the server holds (20 or more), and it does not carry a new year-end reset or Import a snapshot mark (_wholeReplace other than the stored one). Reply 422 {refused:true, error}: the reason in plain words. Nothing is written. O2S shows Not saved with the reason and does not retry by itself."
+       ],
+       [
+        "Before the write",
+        "Since 2026-12-17c: at most once an hour, the stored data is copied to o2s_state_history (the newest 24 kept). A failed copy never stops the save."
        ],
        [
         "Without X-Base-Rev",

@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-17c",
+ "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -3903,6 +3903,49 @@
         "No comment today",
         "A PO waiting 15 days or more for a truck whose daily comment is not yet written",
         "mvbComments"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-42",
+   "title": "A refused save and the earlier copies: the words (2026-12-17c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "apps/o2s/o2s-statesafe.js",
+    "server.js app.post('/api/state') and the line that creates o2sStateSafe",
+    "apps/o2s/migrations/O002_state_history.sql",
+    "tests/statesafe1217c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Not saved yet (refused)",
+        "The server did not take the save because it is not the whole O2S data or would remove more than half of the orders. Nothing is written; the change stays on the screen. Tell the COO.",
+        "saveNow (422), o2s-statesafe.js check"
+       ],
+       [
+        "Earlier copy",
+        "A copy of the whole O2S data the server takes before a save, at most once an hour; the newest 24 are kept.",
+        "o2s-statesafe.js snapshot, table o2s_state_history"
+       ],
+       [
+        "Whole-data replace",
+        "The COO's year-end reset or Import a snapshot: the 2 saves allowed to hold far fewer orders.",
+        "_wholeReplace, startNewYearClean, importSnapshotApply"
        ]
       ]
      }

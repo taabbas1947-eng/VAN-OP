@@ -841,15 +841,28 @@ app.get('/api/platform/holders', auth, accessAdmin, async (req, res) => {
 app.get('/api/state', auth, async (req, res) => { try { const s = await store.getState(); res.json({ rev: s.rev, data: s.data ? stripUsers(s.data) : null }); } catch (e) { res.status(500).json({ error: String(e) }); } });
 // Lightweight change-check: returns ONLY the rev (no data blob). The client polls this and pulls full /api/state only when rev changed.
 app.get('/api/rev', auth, async (req, res) => { try { res.json({ rev: await store.getRev() }); } catch (e) { res.status(500).json({ error: String(e) }); } });
+/* O2S save safety (2026-12-17c, A3 of the O2S Pending List): apps/o2s/o2s-statesafe.js refuses a body that is not O2S data
+   or would remove more than half of the orders (422, nothing written), and keeps hourly copies (24) in o2s_state_history.
+   Same guard as the alerts: a broken file is logged and the saves go on as before. */
+let o2sStateSafe = null;
+try { o2sStateSafe = require('./apps/o2s/o2s-statesafe')({ store, q: pdq }); } catch (e) { console.error('[o2s state] save safety not loaded: ' + e.message); }
 app.post('/api/state', auth, async (req, res) => {
   try {
+    if (o2sStateSafe) {
+      const bad = await o2sStateSafe.check(req.body);
+      if (bad) { console.error('[o2s state] save refused: ' + bad); return res.status(422).json({ refused: true, error: bad }); }
+      await o2sStateSafe.snapshot(Date.now());
+    }
     const h = req.headers['x-base-rev'];
     if (h !== undefined && h !== '' && !isNaN(Number(h))) {
       const out = await store.setStateGuarded(Number(h), stripUsers(req.body));
       if (out.conflict) return res.status(409).json({ conflict: true, rev: out.rev, data: out.data ? stripUsers(out.data) : null });
+      if (o2sStateSafe) o2sStateSafe.saved(req.body);
       return res.json({ rev: out.rev });
     }
-    res.json({ rev: await store.setState(stripUsers(req.body)) });
+    const rev = await store.setState(stripUsers(req.body));
+    if (o2sStateSafe) o2sStateSafe.saved(req.body);
+    res.json({ rev });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
 

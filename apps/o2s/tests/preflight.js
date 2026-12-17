@@ -285,6 +285,10 @@ const MARKERS = [
   ['function syncReplyStale(',              1, 'A1: a late or older refresh reply is not merged (2026-12-17a, D-424)'],
   ["title:\"A save that has just landed stays on screen\"", 1, 'The change log of A1 (2026-12-17a)'],
   ["title:\"The server gives each save its own number\"", 1, 'The change log of A2 (2026-12-17b, D-425; the fix is in server.js setStateGuarded)'],
+  ["title:\"The server refuses a broken save and keeps hourly copies\"", 1, 'The change log of A3 (2026-12-17c, D-426)'],
+  ["why:'Year-end reset'}", 1, 'A3: the year-end reset marks its save as a whole-data replace (2026-12-17c)'],
+  ["why:'Import a snapshot'}", 1, 'A3: Import a snapshot marks its save as a whole-data replace (2026-12-17c)'],
+  ["if(r.status===422){", 1, 'A3: a refused save says why (2026-12-17c)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

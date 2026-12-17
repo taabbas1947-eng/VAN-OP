@@ -1,8 +1,8 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-17c",
+ "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
  "items": [
@@ -17,7 +17,8 @@
     "server.js store.init / getState / setState / setStateGuarded (MySQL and file store)",
     "server.js app.get /api/state, app.post /api/state, stripUsers",
     "o2s.html fn dataOnly, SESSION_KEYS, saveNow, merge3, _arrId, ensureState",
-    "CLAUDE.md: Data in MySQL on HostGator (jodilkah_vanop_db)"
+    "CLAUDE.md: Data in MySQL on HostGator (jodilkah_vanop_db)",
+    "apps/o2s/o2s-statesafe.js (2026-12-17c)"
    ],
    "id": "SC-01",
    "title": "Where O2S keeps its data: 1 JSON document",
@@ -70,7 +71,8 @@
       "The server removes the key users from every read and write (stripUsers). Logins live in the separate table auth_users (username, name, role, pass_hash).",
       "The page never saves its session keys: currentUser, role, screen, expanded (dataOnly).",
       "Every load runs ensureState: it fills missing lists, then runs the one-off migrations and the every-load repairs (see SC-34).",
-      "Merge rule (merge3): a list whose every row has an id is merged row by row by id. A list where any row has no id is treated as 1 value: 1 person's copy wins and the other person's new rows are lost. This is why every new list row carries an id."
+      "Merge rule (merge3): a list whose every row has an id is merged row by row by id. A list where any row has no id is treated as 1 value: 1 person's copy wins and the other person's new rows are lost. This is why every new list row carries an id.",
+      "Since 2026-12-17c (D-426): the server refuses a write that is not O2S data or would remove more than half of the orders (422), and keeps hourly copies of the document in o2s_state_history (SC-56)."
      ]
     },
     {
@@ -7276,6 +7278,75 @@
         "",
         "Who (name and username), their role, and when (ISO time).",
         "invTick, invUndo"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-56",
+   "title": "Earlier copies: o2s_state_history, and the whole-data replace mark (17c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "apps/o2s/o2s-statesafe.js",
+    "server.js app.post('/api/state') and the line that creates o2sStateSafe",
+    "apps/o2s/migrations/O002_state_history.sql",
+    "tests/statesafe1217c.test.js",
+    "fn startNewYearClean, importSnapshotApply"
+   ],
+   "blocks": [
+    {
+     "p": "Outside the O2S data: 1 MySQL table in the same database as app_state, created once by hand from apps/o2s/migrations/O002_state_history.sql (local first, then live). The server writes it; nothing in the page reads it."
+    },
+    {
+     "table": {
+      "head": [
+       "Table",
+       "Field",
+       "Type",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        "o2s_state_history",
+        "id",
+        "number",
+        "Row id; the newest 24 rows are kept."
+       ],
+       [
+        "o2s_state_history",
+        "rev",
+        "number",
+        "The rev of app_state when it was copied."
+       ],
+       [
+        "o2s_state_history",
+        "saved_at",
+        "date and time",
+        "When it was copied (the server's clock)."
+       ],
+       [
+        "o2s_state_history",
+        "bytes",
+        "number",
+        "Size of the copy."
+       ],
+       [
+        "o2s_state_history",
+        "data",
+        "long text",
+        "The whole O2S document as it was before the save."
+       ],
+       [
+        "O2S data",
+        "_wholeReplace",
+        "{at, by, why}",
+        "Set by the year-end reset (why: Year-end reset) and Import a snapshot (why: Import a snapshot) before they save; at is the device time and serves only to make each mark new. A save with far fewer orders is allowed only when its mark differs from the one the stored data holds."
        ]
       ]
      }

@@ -8705,3 +8705,21 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Doc "O2S Pending List" rev 16: A2 ticked with its done line. No change by Tahir since rev 14.
 - NOT PUSHED. server.js changed: Render restarts the server on deploy. After the push: live footer build 2026-12-17b; a save still works (any job); Back Office, System Documentation shows D-425.
 - Next: A3 (POST /api/state accepts any body and keeps no earlier copy; server.js /api/state + likely a history table = a migration, local database first per CLAUDE.md §2), unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A3 built, build 2026-12-17c
+
+- Module: O2S. Pending List 7A, A3 (Major, code audit of 16 Dec): the server took any save as the whole O2S data and kept no earlier copy.
+- Tahir ruled (panel, 17 Dec): "Shape, and no big drop" and "Every hour, keep 24". D-426, rule R-008.
+- Built:
+  - apps/o2s/o2s-statesafe.js (new). check(): refuse (422, nothing written) a body that is not O2S data (orders, batches, shipments lists; masters object) or would remove more than half of the orders (server holds 20 or more), unless it carries a NEW _wholeReplace mark (not the stored one; no clock). snapshot(): before a save, at most once an hour, INSERT ... SELECT app_state into o2s_state_history, keep newest 24 (about 100 MB). Missing table: logged once, asked again each hour (O002 applied by hand without a restart works).
+  - server.js: 1 guarded line creates o2sStateSafe; POST /api/state checks, copies, then writes; notes accepted saves. O2S route only.
+  - apps/o2s/migrations/O002_state_history.sql (new; 1 new table, IF NOT EXISTS).
+  - o2s.html: startNewYearClean and importSnapshotApply set state._wholeReplace before save(); saveNow on 422 shows "Not saved." with the server's reason, keeps the change, stops at once (Try now), says tell the COO. Guide: guideHow "When you press a button". CHANGELOG 2026-12-17c, BUILD_ID 2026-12-17c, SYSDOC rebuilt (D-426, LG-22, api 422 row, SC-01, SC-56 new, DD-42 new, TS-01, TS-06).
+  - Tests: statesafe1217c.test.js (new, 62/0; fails on the old code 2/11; runs the route with a fake store). guide.test.js +2. preflight markers +4.
+- Full suite: 179 files, 18,418 passed, 3 failed (T1 only: nl1215a 2, nl1215b 1; unchanged). Delta +15 = the new checks.
+- Independent review: nothing blocking. Taken: table asked again hourly, mark judged new not by clock, 422 stops at once, route run in the test. Left (within the ruling, written in D-426): batches/shipments not guarded; a run of under-half drops not caught; count kept per server process (1 on Render).
+- NOT DONE: migration O002 on the local database. XAMPP MySQL was not running (17 Dec). When it is up: apply O002 locally, then check the copy SQL there (first save makes a copy; SELECT id, rev, saved_at, bytes FROM o2s_state_history). Production later, by Tahir.
+- Pending List doc: A3 ticked with its Done line (rev 17).
+- NOT PUSHED. server.js changed. After the push: live footer build 2026-12-17c; a normal save still works; the Render log says once that o2s_state_history is missing until O002 is applied live.
+- Next: apply O002 locally when MySQL is up; then A4, unless Tahir says otherwise.

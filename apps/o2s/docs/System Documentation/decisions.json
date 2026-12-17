@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17b",
+ "ver": "2026-12-17c",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -22827,6 +22827,42 @@
     },
     {
      "note": "Shown by the test against the server before 17b: Zain is told 12 instead of 11, and his next save overwrites Saad's change; with 17b his next save gets a 409 with Saad's copy. The fix is in server.js (the O2S data store), so it reaches live with the deploy."
+    }
+   ]
+  },
+  {
+   "id": "D-426",
+   "title": "The server refuses a broken save or a big drop, and keeps hourly copies (2026-12-17c, A3)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir's panel, 17 Dec 2026: 'Every hour, keep 24' (of: every 30 min keep 48; every hour keep 24; every save keep 10) and 'Shape, and no big drop' (of: that; shape only); then 'yes go ahead'.",
+    "O2S Pending List, section 7A, A3 (code and UX/UI audit of 16 Dec 2026)",
+    "apps/o2s/o2s-statesafe.js",
+    "server.js app.post('/api/state') and the line that creates o2sStateSafe",
+    "apps/o2s/migrations/O002_state_history.sql",
+    "tests/statesafe1217c.test.js",
+    "fn startNewYearClean, importSnapshotApply, saveNow (422)",
+    "fn guideHow (When you press a button)"
+   ],
+   "blocks": [
+    {
+     "p": "Before 17c the server took any save as the whole O2S data and kept no earlier copy: one faulty save (an empty object, a cut-down list) replaced everything, and the only way back was a snapshot downloaded by hand."
+    },
+    {
+     "p": "Now the server refuses, with 422 and nothing written, a save that is not O2S data (not an object; orders, batches or shipments not lists; no master lists) and a save that would remove more than half of the orders it holds, when it holds 20 or more. O2S then shows Not saved with the server's reason and stops at once (the server would refuse it again): the change stays on the screen, nothing is written, Try now is there, and the note says tell the COO. The 2 deliberate whole-data replaces are allowed: the COO's year-end reset and Import a snapshot put a mark (_wholeReplace: time, who and which) in the data they save, and a drop is allowed only when the mark is new, that is not the one the stored data already holds. No clock is used, so a device clock that is off does not matter, and the old mark that other screens pull and send back allows nothing."
+    },
+    {
+     "p": "Before a save, when the newest copy is an hour old or more, the server copies the stored data into the table o2s_state_history, then keeps only the newest 24 copies (about 4 MB each, about 100 MB). A copy that fails is logged and the save goes on; it is tried again after 5 minutes. Until migration O002 is applied, saves go on without copies, the server log says so once, and the server asks again each hour, so the copies start without a restart once O002 is applied; the first copy is logged once. With the local-file store there are no copies."
+    },
+    {
+     "p": "Review of 17 Dec 2026 (independent): nothing blocking. Taken: the missing table is asked again each hour (it was asked once until a restart); the mark is judged by being new, not by the clock; a refused save stops at once instead of 5 uploads of about 2.7 MB; the route itself is run in the test. Known and left, within the ruling: only orders are guarded, not batches or shipments; a run of saves that each remove just under half is not caught; the drop is compared with the last accepted count. The hourly copies are the way back for those."
+    },
+    {
+     "note": "Getting a copy back is by hand for now: export the data of a row from o2s_state_history to a .json file; the COO restores it with Import a snapshot. Not confirmed: whether Tahir wants a screen for this. Not yet run on a real MySQL at the time of the build: the migration is applied to the local database first (Tahir's rule), then the SQL of the copies is checked there."
     }
    ]
   }

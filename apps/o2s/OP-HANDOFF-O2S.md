@@ -8801,3 +8801,4 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - After the push, check live: a save shows Saved; in the browser's Network panel the POST /api/state request carries Content-Encoding: gzip and is about 0.5 MB.
 - NOT PUSHED: 17f and 17g together. o2s.html, docs JSON, tests.
 - Next: A9, unless Tahir says otherwise.
+- 17 Dec: Tahir pushed 17f and 17g together (b305318 "psuehd"). Live /o2s shows BUILD_ID 2026-12-17g. The live save check (Saved shows; POST /api/state carries Content-Encoding: gzip, about 0.5 MB) is still to be done by someone signed in.

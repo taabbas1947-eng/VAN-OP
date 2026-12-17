@@ -13,7 +13,9 @@
 
    THREE THINGS THIS FILE PINS THAT ARE EASY TO GET WRONG:
 
-   1. THE FIGURES ARE THE FROZEN ONES. `shortClose.orderedAtClose` and
+   1. THE FIGURES ARE THE FROZEN ONES. (Changed 17 Dec 2026, 2026-12-17n, A14, Tahir: ordered stays frozen; a LIVE close reads
+      delivered and the packed stock still to ship now, so the shortfall follows the stock as it ships or is reversed; a
+      reopened close keeps the figures of its approval. Section 3 pins the new rule.) `shortClose.orderedAtClose` and
       `deliveredAtClose` are written when the close is approved precisely so the
       shortfall still reads correctly a year later if the line's own numbers move
       underneath it. A report that read `l.ordered` would drift away from the
@@ -55,7 +57,7 @@ vm.createContext(box);
 vm.runInContext(
   H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' +
   ['scReason', 'lineShortClosed', 'shortCloseGap', 'shortCloseAgainstUs', 'localDateOf'].map(H.grab).join('\n') +
-  '\nvar state={orders:[]};\n' + dsSrc, box);
+  '\nvar state={orders:[]};\n' + dsSrc + H.scSrc(), box);
 const DS = box.DS;
 
 /* ---- fixtures ---- */
@@ -113,13 +115,18 @@ eq('several orders and lines all come through',
 {
   /* The line's own numbers have moved since the close. The report must still
      report the close. */
-  const r = run([order([line({ ordered: 500, delivered: 480,
-                               shortClose: sc({ orderedAtClose: 100, deliveredAtClose: 60 }) })])])[0];
+  /* 17n (A14): closed 100 ordered, 60 delivered, 90 packed: 30 still ships, so 10 is short. The ordered quantity was then
+     edited to 500 and the 30 delivered: still 10 short. */
+  const L0 = line({ ordered: 100, delivered: 60, packed: 90, shortClose: sc({ orderedAtClose: 100, deliveredAtClose: 60 }) });
+  eq('packed stock still to ship is not short', run([order([L0])])[0].shortfall, 10);
+  const L1 = line({ ordered: 500, delivered: 90, packed: 90, shortClose: sc({ orderedAtClose: 100, deliveredAtClose: 60 }) });
+  const r = run([order([L1])])[0];
   eq('ordered is the figure at the close, not today', r.ordered, 100);
-  eq('delivered is the figure at the close', r.delivered, 60);
-  eq('shortfall is the gap between them', r.shortfall, 40);
-  eq('...and matches shortCloseGap exactly', r.shortfall,
-     box.shortCloseGap({ shortClose: sc({ orderedAtClose: 100, deliveredAtClose: 60 }) }));
+  eq('delivered is today\'s, for a live close', r.delivered, 90);
+  eq('...so the shortfall is unchanged once that stock ships', r.shortfall, 10);
+  eq('...and matches shortCloseGap exactly', r.shortfall, box.shortCloseGap(L1));
+  const L2 = line({ ordered: 100, delivered: 90, packed: 90, shortClose: sc({ orderedAtClose: 100, deliveredAtClose: 60, stillAtClose: 30, reopenedAt: '2026-09-01' }) });
+  eq('a reopened close keeps the figures of its approval', run([order([L2])])[0].reopened, 10);
 }
 
 /* ================= 4. A REOPEN COSTS NOTHING AND HIDES NOTHING ================= */
@@ -167,11 +174,11 @@ eq('several orders and lines all come through',
    builder would group. Two months, two reasons, one reopen that must not count. */
 {
   const rows = run([
-    order([line({ shortClose: sc({ approvedAt: '2026-08-12', reasonCode: 'customer_cancelled',
+    order([line({ delivered: 60, shortClose: sc({ approvedAt: '2026-08-12', reasonCode: 'customer_cancelled',
                                   orderedAtClose: 100, deliveredAtClose: 60 }) }),
-           line({ shortClose: sc({ approvedAt: '2026-08-20', reasonCode: 'our_shortfall',
+           line({ delivered: 150, shortClose: sc({ approvedAt: '2026-08-20', reasonCode: 'our_shortfall',
                                   orderedAtClose: 200, deliveredAtClose: 150 }) })]),
-    order([line({ shortClose: sc({ approvedAt: '2026-09-03', reasonCode: 'customer_cancelled',
+    order([line({ delivered: 30, shortClose: sc({ approvedAt: '2026-09-03', reasonCode: 'customer_cancelled',
                                   orderedAtClose: 80, deliveredAtClose: 30 }) }),
            line({ shortClose: sc({ approvedAt: '2026-09-05', reasonCode: 'our_shortfall',
                                   orderedAtClose: 90, deliveredAtClose: 90, reopenedAt: '2026-09-09' }) })],
@@ -196,7 +203,7 @@ eq('several orders and lines all come through',
   const first = sc({ approvedAt: '2026-10-02', reopenedAt: '2026-10-05T05:00:00Z', reopenedBy: 'Tahir Abbas', reopenedWhy: 'closed by mistake', tinyRemainder: true, orderedAtClose: 100, deliveredAtClose: 60 });
   const second = sc({ approvedAt: '2026-10-09', orderedAtClose: 100, deliveredAtClose: 70, approvedBy: 'Fahim Asghar' });
   const refused = sc({ approvedAt: undefined, refusedAt: '2026-09-01', refusedBy: 'Fahim Asghar' });
-  const rows = run([order([line({ shortClose: second, shortCloseHistory: [Object.assign({ id: 'SCH1' }, first), Object.assign({ id: 'SCH2' }, refused)] })])]);
+  const rows = run([order([line({ delivered: 70, shortClose: second, shortCloseHistory: [Object.assign({ id: 'SCH1' }, first), Object.assign({ id: 'SCH2' }, refused)] })])]);
   eq('a line closed twice gives 2 rows (the reopened one is not lost); a refused request is not a close', rows.length, 2);
   const r1 = rows.find(r => r.status === 'Reopened'), r2 = rows.find(r => r.status === 'Closed');
   ok('the earlier close reads Reopened, shortfall 0, its 40 in the reopened measure, reopened date shown', r1 && r1.shortfall === 0 && r1.reopened === 40 && r1.reopenedon === '2026-10-05');

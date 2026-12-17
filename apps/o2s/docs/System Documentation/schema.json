@@ -1045,12 +1045,28 @@
         "requestShortClose, submitClosePO"
        ],
        [
-        "orderedAtClose, deliveredAtClose, packedAtClose",
+        "orderedAtClose, deliveredAtClose, packedAtClose, stillAtClose",
         "number, Kg/L",
         "yes",
         "",
-        "Line totals frozen at the request.",
-        "scFreeze"
+        "Line totals frozen at the request, and again at the approval (2026-12-17n, A14); stillAtClose is the packed stock still to ship. A live close reads delivered and the stock still to ship from the records now; a reopened close keeps these (scGapOf).",
+        "scFreeze, approveShortClose"
+       ],
+       [
+        "asked",
+        "object",
+        "no",
+        "",
+        "2026-12-17n (A14): the totals as they were at the request, kept when the approval takes today's.",
+        "approveShortClose"
+       ],
+       [
+        "stock",
+        "object {choice:'ships', kg, at, by, user}",
+        "no",
+        "",
+        "2026-12-17n (A14): packed stock at VAN that the asker (or Supply Chain later) said will ship to this customer. Valid 30 days (SC_SHIPS_DAYS); after that the line returns to Supply Chain's Today.",
+        "requestShortClose, submitClosePO, scStockShips"
        ],
        [
         "approvedBy, approvedAt",

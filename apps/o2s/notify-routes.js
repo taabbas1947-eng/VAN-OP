@@ -26,7 +26,7 @@ const JOB_ROLES = {
   'Approve production fix': ['Plant Manager'], 'Check production fix': ['Production Manager'], 'Production fix refused': null,   /* 2026-12-04d (D-396) */
   /* 2026-12-15a (D-402 to D-404): customer will not lift, and Fix this. Fix asked goes to the role that does the fix; Fix answered to the person who asked */
   'Withdraw inspection for a case': ['QA Inspector'], 'Release packed stock': ['Production Manager'], 'Approve part release': ['Plant Manager'],
-  'Bags emptied or relabelled': ['Production'], 'Decide the short close': ['Supply Chain'], 'Not lifted case raised': ['KAM', 'Production Manager', 'Plant Manager'],
+  'Bags emptied or relabelled': ['Production'], 'Decide the short close': ['Supply Chain'], 'Closed short, packed stock here': ['Supply Chain'], 'Not lifted case raised': ['KAM', 'Production Manager', 'Plant Manager'],
   'Fix asked': null, 'Fix answered': null,
   'Duplicate number': ['Supply Chain'], 'Pack': ['Production'], 'Name a cover': ['Plant Manager'], 'Rework lot': ['Production'],
   'Assign sample': ['QCM'], 'Lab test': null, 'Lab late': ['Plant Manager'], 'Lab QC': ['Lab Rep'], 'Correct COA': ['Lab Rep'],

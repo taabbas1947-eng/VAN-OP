@@ -80,7 +80,7 @@ const box = {
 };
 box.globalThis = box;
 vm.createContext(box);
-vm.runInContext(src, box);
+vm.runInContext(src + H.scSrc(), box);   /* 17n (A14) */
 const { BUCKETS, PIPELINE_BUCKETS, BUCKET_META, BUCKET_SCREEN, NEXT_ACT, T2_SHORT,
         lineBucket, orderBucket, bucketOpen, orderOpen, aggOpen } = box;
 

@@ -310,6 +310,8 @@ const MARKERS = [
   ['title:"Packing from the diverted pool asks the date and the month on the bags"', 1, 'The change log of A13 (2026-12-17l)'],
   ["async function lineFixTrucks(){ var c=_lfGuard('trucks'); if(!c||_lfTkBusy) return;", 1, 'A22: a line set to its trucks (2026-12-17m, D-436)'],
   ['title:"A line\'s Dispatched and Delivered can be set to its trucks"', 1, 'The change log of A22 (2026-12-17m)'],
+  ["function scGapOf(o,l,sc){ if(!l||!sc) return 0;", 1, 'A14: closed short less packed stock still to ship (2026-12-17n, D-437)'],
+  ['title:"Closing short with packed stock still at VAN"', 1, 'The change log of A14 (2026-12-17n)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

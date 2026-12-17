@@ -9,7 +9,7 @@ const sb = { console, toasts: [], saved: 0, toast: m => sb.toasts.push(m), fmt: 
   may: () => true, denyRight: () => '', save: () => sb.saved++, render: () => {}, closeModal: () => {}, logAction: () => {}, scArchive: () => {}, scFreeze: () => ({}),
   scWho: () => sb.who, who: 'Saad Jamal', shortCloseGap: l => (+l.ordered || 0) - (+l.delivered || 0), state: { role: 'Supply Chain', currentUser: { username: 'saad' }, audit: [], orders: [] } };
 vm.createContext(sb);
-vm.runInContext(grabTopVar('SHORTCLOSE_REASONS', '[') + ';\n' + ['scReason', 'lineShortClosed', 'lineShortRequested', 'scPackedConflict', 'scPackedConflictMsg', '_scLine', 'requestShortClose', 'approveShortClose', 'cpOpenLines', 'submitClosePO'].map(grab).join('\n') + '\nvar cpForm=null;', sb);
+vm.runInContext(grabTopVar('SHORTCLOSE_REASONS', '[') + ';\n' + ['scReason', 'lineShortClosed', 'lineShortRequested', 'scPackedConflict', 'scPackedConflictMsg', '_scLine', 'requestShortClose', 'approveShortClose', 'cpOpenLines', 'submitClosePO'].map(grab).join('\n') + '\nvar cpForm=null;' + H.scSrc(), sb);
 const L = (id, brand, ordered, packed) => ({ id, brand, ordered, packed, produced: packed, dispatched: 0, delivered: 0 });
 const o = { id: 'O1', po: 'DLR-SN-TAN-008-2608-3355', lines: [L('a', 'V-Zinc', 1000, 1000), L('b', 'Vibrant', 640, 640), L('c', 'Cal-Mag V', 60, 0), L('d', 'Green Sulfur', 100, 0), L('e', 'Half', 100, 40)] };
 sb.state.orders = [o];

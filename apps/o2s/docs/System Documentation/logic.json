@@ -2549,7 +2549,8 @@
       "17j (17 Dec 2026, D-433): truckDateGate refuses a truck dispatch date before DC_GO_LIVE or after today in both truck sheets and a changed date in the truck edit, so dcControlOn is false only for records already dated before go-live.",
       "17k (17 Dec 2026, D-434): saveReconcile caps the total QC-cleared diverted at divertCapKg(b): final-approved lots less packed less earlier diverts (+0.5 rounding), before anything is written.",
       "17l (17 Dec 2026, D-435): submitDivert (pack mode) takes divForm.date through evDateGate and needs divForm.printedMfg before consumeDivertSources; packBagFields gets the printed month.",
-      "17m (17 Dec 2026, D-436): lineFixTrucks sets l.dispatched to the counted trucks (F.outKg) and l.delivered to the trucks with a delivered date, by the shipment area, with a reason, on the corrections register."
+      "17m (17 Dec 2026, D-436): lineFixTrucks sets l.dispatched to the counted trucks (F.outKg) and l.delivered to the trucks with a delivered date, by the shipment area, with a reason, on the corrections register.",
+      "17n (17 Dec 2026, D-437): closed short = orderedAtClose - delivered - scStillToShip (packed - delivered - stock on a Not lifted hold) for a live close; a reopened close reads its frozen figures. Packed stock at VAN at a close: it will ship (shortClose.stock), or the Not lifted case first."
      ]
     },
     {

@@ -26,7 +26,7 @@ const src = ['lineShortClosed','lineShortRequested','scReason','shortCloseGap',
 const box = { console, TODAY: new Date('2026-09-23'), fmt: n => String(n) };
 box.globalThis = box;
 vm.createContext(box);
-vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + src, box);
+vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + src + H.scSrc(), box);
 
 const closed = (code='customer_cancelled') => ({
   brand:'Max Boron', ordered:30000, delivered:18000, packed:18000, committed:'2026-09-01',

@@ -35,7 +35,7 @@ function world(opts) {
   box.toast = m => box.toasts.push(String(m));
   box.globalThis = box;
   vm.createContext(box);
-  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS','[') + '\n' + src, box);
+  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS','[') + '\n' + src + H.scSrc(), box);
   return box;
 }
 const last = b => b.toasts[b.toasts.length - 1] || '';
@@ -183,11 +183,11 @@ ok('26a: the refuse form needs the reason', /rejectShortClose\(scRefuseForm\.oid
 ok('26a: a refusal goes back to the asker on Today', /lineRefusalOpen\(l\)/.test(ac) && /openRefusal\(/.test(ac) && /label:'Refused'/.test(ac) && /who:_as\.user/.test(ac));
 ok('26a: the asker can ask again or leave it open', /openShortClose\(/.test(grab('openRefusal')) && /refusalSeen\(/.test(grab('openRefusal')));
 ok('it shows what is being given up, not just a yes/no',
-   /Closing short/.test(rv) && /still ships/.test(rv));
+   /Closing short/.test(rv) && /Packed, still to ship/.test(rv));   /* 17n (A14): packed stock still to ship is shown apart */
 
 const rm = grab('renderShortClose');
-ok('the request form says packed stock still ships', /still ships/.test(rm));
-ok('it names the shortfall before you commit',       /shortfall/.test(rm));
+ok('the request form says packed stock that can still ship is not short (17n)', /it is not short while it can still ship/.test(rm));
+ok('it names the shortfall before you commit',       /Closed short: <b>'\+fmt\(gap\)/.test(rm));
 ok('it says whether the reason counts against us',
    /delivery performance/.test(rm));
 ok('it says plainly that this is only a request',    /takes effect only when/.test(rm));

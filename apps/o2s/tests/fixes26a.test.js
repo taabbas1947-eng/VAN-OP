@@ -29,7 +29,7 @@ function cpWorld(role, rights) {
   b.toast = m => b.toasts.push(String(m));
   b.$ = () => ({ set innerHTML(v) { b.html = v; }, classList: { add() {} } });
   vm.createContext(b);
-  vm.runInContext(grabTopVar('SHORTCLOSE_REASONS', '[') + '\nvar cpForm=null;\n' +
+  vm.runInContext(grabTopVar('SHORTCLOSE_REASONS', '[') + '\nvar cpForm=null;\n' + H.scSrc() +
     ['scPackedConflict','scPackedConflictMsg','lineShortClosed','lineShortRequested','lineShortRefused','scArchive','scReason','scWho','scFreeze','cpOpenLines','cpMode','openClosePO','cpPicked','cpTick','cpTickAll','renderClosePO','submitClosePO'].map(grab).join('\n'), b);
   return b; }
 { const b = cpWorld('Production Manager', ['po.shortclose_request']);
@@ -39,7 +39,7 @@ function cpWorld(role, rights) {
   vm.runInContext("cpForm.reasonCode='customer_reduced'", b); b.submitClosePO();
   ok('submitting with nothing ticked closes nothing', !b.o.lines.some(l => l.shortClose) && /Tick at least one product/.test(b.toasts.slice(-1)[0]));
   b.cpTick('L2', true);
-  ok('ticking one product names it on the button', /Ask to close 1 product · 2000 Kg\/L/.test(b.html));
+  ok('ticking one product names it on the button', /Ask to close 1 product · 1700 Kg\/L/.test(b.html));   /* 17n (A14): its 300 packed still ships, so 1,700 is short */
   b.submitClosePO();
   ok('only the ticked product is asked for', !!b.o.lines[1].shortClose && !b.o.lines[0].shortClose);
   ok('...as a request, not a close', !b.o.lines[1].shortClose.approvedAt && b.o.lines[1].shortClose.requestedBy === 'Abdul Majid');
@@ -49,7 +49,7 @@ function cpWorld(role, rights) {
   ok('from a product row, that product comes ticked', / checked/.test(b.html) && /Ask to close 1 product/.test(b.html)); }
 { const b = cpWorld('COO', ['po.close','po.shortclose_request','po.shortclose_approve']);
   b.openClosePO('O1'); b.cpTickAll(true);
-  ok('Tick all ticks every open product', /Close 2 products · 14000 Kg\/L/.test(b.html));
+  ok('Tick all ticks every open product', /Close 2 products · 13100 Kg\/L/.test(b.html));   /* 17n (A14): 900 packed still ships */
   b.cpTick('L1', false); vm.runInContext("cpForm.reasonCode='outside_o2s'", b); b.submitClosePO();
   ok('the COO closes only what is ticked', !!(b.o.lines[1].shortClose && b.o.lines[1].shortClose.approvedAt) && !b.o.lines[0].shortClose);
   ok('the PO stays open while a product is still open', !b.o.closed); }

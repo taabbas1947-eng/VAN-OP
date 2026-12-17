@@ -23135,6 +23135,34 @@
      "note": "tests/harness.js now reads DF_LINEFIX_WHO from the app instead of a copy. Tests repinned from A6's 'no fix yet': totals1217f (3 checks), area1103a (the list's 'and fix it there'). Independent review of the build, 17 Dec: no Blocking or Major. Taken: the latest-records signature includes each truck's stage and counted flag; the line and the reason are captured before the wait; a total set to 0 clears its date, on the register; the harness throws if DF_LINEFIX_WHO is not found. Known: the fix writes absolute totals, so a truck saved by someone else in the moment between the check and this save could still be lost (the A6 risk; short window)."
     }
    ]
+  },
+  {
+   "id": "D-437",
+   "title": "Closing short with packed stock still at VAN: close now, the stock follows (2026-12-17n, A14)",
+   "owner": "Tahir, 17 Dec 2026: 'if one is closing short and packed product is still in stock for the said order/po, it should either not close until it is delivered or if client is not lifting the packed, it should have a clear reversal process and taking the batch back to available to pack and might have to undo the QA inspections as well'; picked option B and the list of the old lines for Supply Chain",
+   "rules": [
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A14",
+    "fn shortCloseGap, scGapOf, scStillToShip, scAtVanFree, scHeldKg, scStockGate, scStockRec, scStockBlock, scShipsOk, scStockItems, scStockOpen, scStockShips, scFreeze, requestShortClose, approveShortClose, renderShortClose, openShortCloseReview, renderClosePO, submitClosePO, tinyRefusal, lineBucket; the Closed short register (RB_DATASETS shortclose); notify-routes.js JOB_ROLES",
+    "tests/closestock1217n.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A14 found 2 faults: the closed-short figure was ordered less delivered, so packed stock that still ships was counted as short (ordered 10,000, packed 8,000, delivered 5,000 read 5,000 short; the real gap is 2,000), and it was fixed when the close was asked, not approved. Tahir added the rule for packed stock still at VAN and was shown 3 drawn options: A wait to close, B close now and the stock follows, C the close reverses all packed stock. He picked B."
+    },
+    {
+     "p": "Built: closed short = ordered at the close, less delivered, less packed stock still to ship (packed less delivered, less stock on a Not lifted hold, which will not ship). A live close reads the records now, so the figure settles as the last Kg ships or is reversed; a reopened close keeps the figures of its approval (stillAtClose). The approval takes today's figures (the ask's are kept in asked). Asking to close (one line, the PO sheet, or the COO's direct close) with packed stock at VAN needs 'It will ship to this customer', or the Not lifted case raised first (D-403: QA withdraws, the run goes back to its batch, bags emptied or relabelled); the approval refuses an ask that left it unanswered; a small remainder close is refused while packed stock is at VAN. A closed line with packed stock still to ship stays on Shipments (lineBucket); lineStage still says Closed short. Supply Chain's Today gets Closed short, packed stock here for a closed line whose stock at VAN nobody said will ship, or said so more than 30 days ago (the 30 days is my choice, so a 'will ship' cannot hold a line open for ever; Not confirmed by Tahir)."
+    },
+    {
+     "p": "On the 29 Nov data copy: 63 lines closed short; 11 hold 1,857 Kg packed and not delivered (10 QA-cleared); the total closed short goes from 155,047 to 153,190 Kg; the 11 lines move to Shipments and are listed for Supply Chain. Nothing moves by itself."
+    },
+    {
+     "note": "This replaces an earlier design pin, 'the figures are the frozen ones' (shortclosereport.test.js), for a live close: ordered stays frozen, delivered and the stock still to ship are read now. Tests repinned with the reason: shortclosereport, shortcloseactions, fixes26a, small30d (a late pack adds to packed, so it is counted as still to ship), tinyclose29c (a frozen 0 is read for a reopened close). tests/harness.js gained scSrc() for the sandboxes. Independent review of the build, 17 Dec: no Blocking; 2 Majors taken (stock in a Not lifted case kept for the customer counts as answered, scLotAnswered; the Morning view, mvLines, reads the same figure and counts a closed line's stock still to ship). Minors taken: the Approve close short job shows the new figure; more stock at VAN than was said will ship is asked again; the small remainder refusal names who asks; the changelog wording. Known, not changed: a lot with no line on a PO with 2 lines of the same product counts on both (lotsFor's brand match); lots on a QA or complaint hold still need an answer; the reopen card keeps its 'left at the close' figure."
+    }
+   ]
   }
  ]
 }

@@ -32,7 +32,7 @@ function makeBox() {
                 _pe: v => String(v == null ? '' : v), ROLE_TITLE: {}, USER_TITLE: {} };
   box.globalThis = box;
   vm.createContext(box);
-  vm.runInContext(src, box);
+  vm.runInContext(src + H.scSrc(), box);
   box.seedDeptRightsV1(box.state);
   return box;
 }
@@ -88,7 +88,7 @@ function world(opts) {
   box.globalThis = box;
   vm.createContext(box);
   if (opts.fetch) box.fetch = opts.fetch;
-  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + 'var SHORTCLOSE_SMALL_KG=50; var SHORTCLOSE_TINY_MIN_DAYS=7; var rcForm=null; var tcForm=null; var _savePending=false; var _savesOut=0, _saveChg=0, _saveSess=0; var _rev=5; var _baseSnapshot=null;\n' + src, box);
+  vm.runInContext(H.grabTopVar('SHORTCLOSE_REASONS', '[') + '\n' + 'var SHORTCLOSE_SMALL_KG=50; var SHORTCLOSE_TINY_MIN_DAYS=7; var rcForm=null; var tcForm=null; var _savePending=false; var _savesOut=0, _saveChg=0, _saveSess=0; var _rev=5; var _baseSnapshot=null;\n' + src + H.scSrc(), box);
   return box;
 }
 const last = b => b.toasts[b.toasts.length - 1] || '';
@@ -424,7 +424,7 @@ function heldWorld() { let release; const gate = new Promise(r => { release = r;
   ok('the Closed short report has a How it was closed column', /Tiny remainder, no approval/.test(rep) && /{k:'how',l:'How it was closed',t:'dim'}/.test(html));
   ok('and it is in the default view of the ready report', /ds:'shortclose', cols:\[[^\]]*'approvedby','how'\]/.test(html));
   ok('a close approved by the COO is not labelled as the Plant Manager\'s alone', /Approved by the Plant Manager or the COO/.test(rep));
-  ok('the frozen 0 is read as a real number in both places that read it', (html.match(/sc\.tinyRemainder&&sc\.deliveredAtClose!=null&&isFinite\(\+sc\.deliveredAtClose\)/g) || []).length === 2);
+  ok('the frozen 0 is read as a real number where frozen figures are read (17n: once, in scGapOf, for a reopened close)', (html.match(/sc\.tinyRemainder&&sc\.deliveredAtClose!=null&&isFinite\(\+sc\.deliveredAtClose\)/g) || []).length === 1);
   ok('the report shows no approver for a close that nobody approved', /approvedby:\(sc\.tinyRemainder\?'None, closed at once':\(sc\.approvedBy\|\|''\)\)/.test(html));
   ok('the window gives the unit with the limit and with the ordered quantity', /'\+SHORTCLOSE_SMALL_KG\+' Kg\/L or less, so you may close it yourself/.test(html) && /ordered '\+tinyFmt\(ord\)\+' Kg\/L · delivered /.test(html));
   ok('the changelog names the people the way the app does', /Saad \(Supply Chain\), Ismaeel \(Finance\) and Shoaib \(Warehouse\)/.test(html) && !/Muhammad Ismail/.test(html.replace(/SYSDOC_DATA_START[\s\S]*$/, '')));
@@ -450,8 +450,10 @@ function confirmWorld(fresh) { const b = world({ line: tinyLine }); b.tinyFresh 
 (async () => {
   /* the frozen 0 */
   { const b = world();
-    eq('a frozen 0 delivered is a real 0 (36 ordered, 0 delivered at close, 100 later)',
-       b.shortCloseGap({ ordered: 36, delivered: 100, shortClose: { approvedAt: 't', tinyRemainder: true, orderedAtClose: 36, deliveredAtClose: 0 } }), 36);
+    eq('a frozen 0 delivered is a real 0 on a reopened close (36 ordered, 0 delivered at close, 100 later)',
+       b.scGapOf(null, { ordered: 36, delivered: 100 }, { approvedAt: 't', reopenedAt: 'u', tinyRemainder: true, orderedAtClose: 36, deliveredAtClose: 0 }), 36);
+    eq('17n (A14): a live close reads delivered today, so 100 delivered later on 36 ordered leaves nothing short',
+       b.shortCloseGap({ ordered: 36, delivered: 100, shortClose: { approvedAt: 't', tinyRemainder: true, orderedAtClose: 36, deliveredAtClose: 0 } }), 0);
     eq('the older route keeps its old reading: a frozen 0 on a normal close still falls back to the live figure (no old closed line changes)',
        b.shortCloseGap({ ordered: 36, delivered: 10, shortClose: { approvedAt: 't', orderedAtClose: 36, deliveredAtClose: 0 } }), 26);
     eq('an old record with no frozen figures still falls back to the live ones',

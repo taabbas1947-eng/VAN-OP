@@ -207,4 +207,6 @@ ok('The changelog has the 12-17l entry and the build matches', /ver:'2026-12-17l
 ok('The Guide says packing from the diverted pool asks the printed month and the date (17l, A13)', /On Pack, Pack on a run and packing from the diverted pool the officer reads a bag/.test(html));
 ok('The changelog has the 12-17m entry and the build matches', /ver:'2026-12-17m'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17m');
 ok('How the app works says who sets a line to its trucks (17m, A22)', /the COO, the Plant Manager or Supply Chain sets Dispatched and Delivered to the trucks, with a reason in their name/.test(html));
+ok('The changelog has the 12-17n entry and the build matches', /ver:'2026-12-17n'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17n');
+ok('How the app works says what happens to packed stock at a close short (17n, A14)', /The line stays open on Shipments until the last packed Kg ships or is reversed/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

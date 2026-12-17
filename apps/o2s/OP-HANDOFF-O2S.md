@@ -8883,3 +8883,18 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A22 ticked (rev 30).
 - NOT PUSHED: 17h to 17m.
 - Next: A14, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A14 built, build 2026-12-17n (on top of 17h-17m; none pushed)
+
+- Module: O2S. Pending List 7A, A14, widened by Tahir: packed stock still at VAN at a close short must ship, or go through a reversal (QA withdrawn, batch available to pack again). 3 drawn options; Tahir picked B (close now, the stock follows) and "List them for Supply Chain" for the old lines.
+- Built (o2s.html): scGapOf / shortCloseGap = orderedAtClose - delivered - scStillToShip (packed - delivered - Not lifted release holds) for a live close; reopened closes frozen (stillAtClose). scFreeze again at approval (ask kept in sc.asked). scStockGate/scStockRec/scStockBlock on requestShortClose, renderShortClose, renderClosePO/submitClosePO (ask and COO direct close); approveShortClose refuses an unanswered ask; tinyRefusal refuses with stock at VAN. lineBucket: closed line with stock still to ship = Shipment. scStockItems/scStockOpen/scStockShips: Today job "Closed short, packed stock here" (Supply Chain), 30 days (SC_SHIPS_DAYS, my choice, Not confirmed by Tahir). mvLines (Morning view), the register and the Approve close short job read the same figure. notify-routes.js JOB_ROLES gained the job.
+- Data copy 29 Nov: 63 closed lines; 11 hold 1,857 Kg at VAN (10 QA-cleared); closed short total 155,047 -> 153,190 Kg; the 11 go to Shipments and to Supply Chain's Today.
+- Independent review: no Blocking; 2 Majors fixed (keep-mode case counts as answered; Morning view); 4 minors taken; 3 known left in D-437.
+- Tests: closestock1217n.test.js new (30/0; old code 0/1). harness.js scSrc(). Repinned with reasons: shortclosereport (live close reads delivered now), shortcloseactions, fixes26a, small30d, tinyclose29c, notes1127d (amber notes 32; now sets exit code); sandboxes of closedshortbucket, closereason, shortclose get scSrc().
+- D-437; schema (stillAtClose, asked, stock); LG-22 17n; tests.json row and totals; TS-06; changelog 17n; Guide (Supply Chain My job, How the app works); preflight +2; guide.test 133.
+- Full suite: 190 files, 18,696 passed, 3 failed (T1 only).
+- Tahir 17 Dec: "Migration was done" (the O2S migration Ahmer was to apply live).
+- Pending List doc: A14 ticked (rev 31).
+- NOT PUSHED: 17h to 17n.
+- Next: A15, unless Tahir says otherwise.

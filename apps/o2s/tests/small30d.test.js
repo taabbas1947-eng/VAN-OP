@@ -21,7 +21,7 @@ function box(st, me) {
     usersList: [{ username: 'saad', name: 'Saad Jamal', role: 'Supply Chain' }, { username: 'majid', name: 'Abdul Majid', role: 'Production Manager' }, { username: 'tahir', name: 'Tahir Abbas', role: 'COO' }],
     may: () => true, denyRight: () => 'no', toast: m => b.toasts.push(m), logAction: m => b.logs.push(m), save: () => { b.saved++; }, render: () => {},
     nid: p => p + Math.random().toString(36).slice(2, 7), qsEsc: x => String(x), _pe: x => String(x == null ? '' : x), stageOf: () => 'Production', itemWaiting: () => false };
-  b.globalThis = b; vm.createContext(b); vm.runInContext(SRC, b); return b; }
+  b.globalThis = b; vm.createContext(b); vm.runInContext(SRC + H.scSrc(), b); return b; }
 const L = (x) => Object.assign({ id: 'L1', brand: 'Max Potash', ordered: 30000, delivered: 29960, packed: 29960, produced: 29960, dispatched: 29960 }, x || {});
 const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (PVT) LTD', received: '2026-09-11', lines: [l] }, x || {});
 
@@ -174,13 +174,14 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
   ok('outside O2S: no Inspect packed job (the code skips the reason)', /l\.shortClose\.reasonCode!=='outside_o2s' && lineToInspect\(o,l\)>0\.5/.test(grab('actionItems'))); }
 { /* Tahir, 30 Oct (review finding 4): the shortfall leaves out bags packed late against that close */
   const close = { tinyRemainder: true, approvedAt: '2026-10-31T05:00:00Z', orderedAtClose: 30000, deliveredAtClose: 29960, leftAtClose: 40 };
-  const l = L({ ordered: 30000, delivered: 29960, packed: 29960, shortClose: close, latePacks: [{ id: 'LP1', at: '2026-11-02T06:00:00Z', packDate: '2026-10-30', kg: 30, closeAt: close.approvedAt, pk: 'PK1' }] });
+  /* 17n (A14): a late pack adds to packed (doPack), and packed stock still to ship is not short, so the late pack counts by itself */
+  const l = L({ ordered: 30000, delivered: 29960, packed: 29990, shortClose: close, latePacks: [{ id: 'LP1', at: '2026-11-02T06:00:00Z', packDate: '2026-10-30', kg: 30, closeAt: close.approvedAt, pk: 'PK1' }] });
   let b = box({ orders: [O(l)], packingLog: [{ id: 'PK1', kg: 30 }] });
   eq('a small close of 40 with 30 packed late: shortfall 10', b.shortCloseGap(l), 10);
-  b = box({ orders: [O(l)], packingLog: [{ id: 'PK1', kg: 0, void: true }] }); eq('...the late pack voided: shortfall 40 again', b.shortCloseGap(l), 40);
+  l.packed = 29960; b = box({ orders: [O(l)], packingLog: [{ id: 'PK1', kg: 0, void: true }] }); eq('...the late pack voided (packed back down): shortfall 40 again', b.shortCloseGap(l), 40);
   const l2 = JSON.parse(JSON.stringify(l)); l2.latePacks[0].closeAt = '2026-09-01T00:00:00Z';
-  b = box({ orders: [O(l2)], packingLog: [{ id: 'PK1', kg: 30 }] }); eq('...a late pack of an earlier close does not count against this one', b.shortCloseGap(l2), 40);
-  ok('the Closed short report uses the same rule', /var gap=Math\.max\(0, Math\.round\(\(ord-del-\(\(typeof scLateKg==='function'\)\?scLateKg\(l,sc\):0\)\)\*100\)\/100\);/.test(html));
+  b = box({ orders: [O(l2)], packingLog: [{ id: 'PK1', kg: 30 }] }); eq('...a late-pack note alone does not move it, only packed stock still to ship (17n)', b.shortCloseGap(l2), 40);
+  ok('the Closed short report uses the same rule (17n: scGapOf)', /var gap=scGapOf\(o,l,sc\);/.test(html));
   ok('a late pack records the close it was entered against', /closedOn:scCloseDay\(l\),closeAt:l\.shortClose\.approvedAt,pk:state\.packingLog\[0\]\.id\}/.test(grab('doPack'))); }
 
 /* ---- Guide, rules, changelog, build ---- */

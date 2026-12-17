@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "187 files with every check passed",
-        "18,661 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17m"
+        "188 files with every check passed",
+        "18,696 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17n"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "189",
+        "190",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "131 passed, 0 failed (17 Dec 2026)"
+        "133 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1190,6 +1190,12 @@
         "2026-12-17m (A22): runs lineFixTrucks in the line-fix sandbox: no reason refused; records changed meanwhile refused; Dispatched and Delivered set to the trucks with before, after and reason on the register; trucks unchanged; the check quiet afterwards; pressed again does nothing; a total set to 0 clears its date; the line and reason are those of the press; a truck leaving the gate counts as a change; outside the shipment area refused with who may; the 2-line case refused; the button, the rounding tidy and the Guide.",
         "R-009 (D-436)",
         "21 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "closestock1217n.test.js",
+        "2026-12-17n (A14): Tahir's example (10,000 ordered, 8,000 packed, 5,000 delivered); the ask refused with stock at VAN and no answer; it will ship recorded; approved with today's figures and the ask kept; closed short = ordered - delivered - still to ship; the line stays on Shipments; back to Supply Chain after 30 days; a Not lifted hold counts as short; an old close listed; the small remainder refused; a reopened close frozen; the PO sheet, the approval, the register, the Guide and the job card.",
+        "R-009 (D-437)",
+        "30 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1603,7 +1609,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432), A11 in 2026-12-17j (D-433), A12 in 2026-12-17k (D-434), A13 in 2026-12-17l (D-435), A22 in 2026-12-17m (D-436); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432), A11 in 2026-12-17j (D-433), A12 in 2026-12-17k (D-434), A13 in 2026-12-17l (D-435), A22 in 2026-12-17m (D-436), A14 in 2026-12-17n (D-437); the rest open."
        ]
       ]
      }

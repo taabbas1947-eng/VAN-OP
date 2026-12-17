@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-17a",
+ "ver": "2026-12-17b",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "175 files with every check passed",
-        "18,333 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17a"
+        "176 files with every check passed",
+        "18,354 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17b"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "177",
+        "178",
         ""
        ]
       ]
@@ -1118,6 +1118,12 @@
         "2026-12-17a (A1): drives the real syncTick, saveNow and merge against a fake server whose download can be held: someone saves, the refresh starts downloading, a gate pass is issued and its save lands (after a clash) as the newer rev; the late reply leaves the gate pass and the rev; a save still waiting drops the reply; 2 refreshes never run at once; the normal refresh still brings another person's save; a box opened during the download makes it wait for the next refresh; a dropped download does not stop the next one; each reason syncReplyStale drops a reply. With the check switched off it loses the gate pass, as before 17a.",
         "R-008 (D-424)",
         "38 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "srvrev1217b.test.js",
+        "2026-12-17b (A2): pulls the real MySQL store out of server.js and runs it on a fake app_state row where another person's save can commit between 2 queries: Zain's guarded save is told its own rev (11, not 12) and his next save gets a 409 with Saad's copy, so Saad's change stays; a plain guarded save returns base + 1 in 1 query; a save at an old rev is refused and writes nothing; a save without X-Base-Rev writes its body and returns its own rev, whether the other save lands before or after it; the local-file store and the route are as before. Against the server before 17b it shows Saad's change overwritten.",
+        "R-008 (D-425)",
+        "21 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1531,7 +1537,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425); the rest open."
        ]
       ]
      }

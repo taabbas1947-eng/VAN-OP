@@ -150,10 +150,20 @@ if (DATABASE_URL) {
 
     async getRev() { const [rows] = await q('SELECT rev FROM app_state WHERE id=1'); return rows[0] ? rows[0].rev : 0; },
 
+    /* O2S, 2026-12-17b (A2 of the O2S Pending List, code audit of 16 Dec 2026): the rev returned after a save
+       is the rev of THAT save. Before 17b both functions ran their UPDATE and then a separate SELECT rev; a
+       save committed in between made the first person's tab believe it held the other save's rev, so it never
+       pulled that change and its next save overwrote it. A guarded UPDATE that matched moved rev from baseRev
+       to exactly baseRev+1, so that is returned with no second read. setState (a save without X-Base-Rev)
+       is a short loop of guarded saves for the same reason. apps/o2s/tests/srvrev1217b.test.js. */
     async setState(d) {
-      await q('UPDATE app_state SET rev=rev+1, data=? WHERE id=1', [JSON.stringify(d)]);
-      const [rows] = await q('SELECT rev FROM app_state WHERE id=1');
-      return rows[0].rev;
+      let base = await this.getRev();
+      for (let i = 0; i < 20; i++) {
+        const out = await this.setStateGuarded(base, d);
+        if (!out.conflict) return out.rev;
+        base = out.rev;   // the conflict already read the current rev
+      }
+      throw new Error('O2S save: the data kept changing; not saved, try again');
     },
 
     async setStateGuarded(baseRev, d) {
@@ -166,8 +176,7 @@ if (DATABASE_URL) {
         const cur = await this.getState();
         return { conflict: true, rev: cur.rev, data: cur.data };
       }
-      const [rows] = await q('SELECT rev FROM app_state WHERE id=1');
-      return { conflict: false, rev: rows[0].rev };
+      return { conflict: false, rev: baseRev + 1 };   // 17b (A2): exact; a second read could see a later save
     },
 
     async usersCount() {

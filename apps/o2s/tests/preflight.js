@@ -284,6 +284,7 @@ const MARKERS = [
   ['async function syncTick(',              1, 'A1: the refresh tick never runs twice at once (2026-12-17a, D-424)'],
   ['function syncReplyStale(',              1, 'A1: a late or older refresh reply is not merged (2026-12-17a, D-424)'],
   ["title:\"A save that has just landed stays on screen\"", 1, 'The change log of A1 (2026-12-17a)'],
+  ["title:\"The server gives each save its own number\"", 1, 'The change log of A2 (2026-12-17b, D-425; the fix is in server.js setStateGuarded)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

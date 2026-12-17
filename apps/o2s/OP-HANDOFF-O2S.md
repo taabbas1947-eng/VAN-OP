@@ -8694,3 +8694,14 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Doc "O2S Pending List" rev 15: A1 ticked with its done line; A20 added. Tahir's only change since rev 12 was to R1's item (text the same).
 - NOT PUSHED. After the push: check live build 2026-12-17a in the footer, and Back Office, System Documentation shows D-424.
 - Next: A2 (the server's rev after a save, server.js setStateGuarded: O2S route), then the rest of 7A in order unless Tahir says otherwise.
+
+## 17 Dec 2026 - RESUME HERE (next session): A2 built, build 2026-12-17b (MODULE: O2S)
+- Tahir, 17 Dec: "yes" to A2 after A1. A2: after a save the server read the rev in a second query; a save committed in between gave the first person the other save's rev, so their tab never pulled that change and their next save overwrote it.
+- server.js, MySQL store only (the O2S data store under /api/state; sign-in, /api/login, /api/me untouched): setStateGuarded returns baseRev + 1 when the guarded UPDATE matched (no second SELECT). setState (no X-Base-Rev; no caller in the repo sends none, the browser always sends it) is a loop of guarded saves, up to 20, base taken from the conflict's rev; after 20 it throws (500). Local-file store unchanged (already exact). D-425, R-008.
+- Proof: tests/srvrev1217b.test.js (21 checks) pulls the real MySQL store out of server.js and runs it on a fake app_state row where another save commits between 2 queries. Against HEAD's server.js: Zain told 12 not 11, his next save overwrites Saad's ("Zain again"). Not run against a real MySQL (no app_state test copy); the SQL statements are the same as before, only the second SELECT is gone.
+- Independent review: nothing blocking or major. Minor taken: setState reuses the conflict's rev instead of a second getRev. Minors left as they are: a non-integer X-Base-Rev already gets a 409 (same in file mode); the fake DB compares strictly.
+- Files: server.js (store.setState, setStateGuarded), apps/o2s/o2s.html (BUILD_ID 2026-12-17b, change log, SYSDOC_VER, SYSDOC_DATA rebuilt, LF kept), tests/srvrev1217b.test.js (new), tests/preflight.js (1 marker), System Documentation: decisions.json (D-425), logic.json (LG-22), api.json (POST /api/state Output 200 and Without X-Base-Rev), tests.json (register row, totals, TS-06 audit row: A1 and A2 fixed).
+- Suite: 178 files, 18,354 passed, 3 failed (T1 only). Delta from 17a: +21.
+- Doc "O2S Pending List" rev 16: A2 ticked with its done line. No change by Tahir since rev 14.
+- NOT PUSHED. server.js changed: Render restarts the server on deploy. After the push: live footer build 2026-12-17b; a save still works (any job); Back Office, System Documentation shows D-425.
+- Next: A3 (POST /api/state accepts any body and keeps no earlier copy; server.js /api/state + likely a history table = a migration, local database first per CLAUDE.md §2), unless Tahir says otherwise.

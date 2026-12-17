@@ -1,7 +1,7 @@
 {
  "tab": "api",
  "title": "API",
- "ver": "2026-12-17a",
+ "ver": "2026-12-17b",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every address O2S calls, and the 2 public addresses it serves to van.com.pk: who may call each one, what goes in and out, the errors, and an example made from the code. O2S has no API versions.",
@@ -308,7 +308,8 @@
     "server.js app.post('/api/state'), setStateGuarded",
     "o2s.html save, saveNow, merge3, mergeDupNumbers",
     "tests firstsave.test.js, fixes26c.test.js",
-    "docs/SECURITY-REGISTER.md S-01, S-09"
+    "docs/SECURITY-REGISTER.md S-01, S-09",
+    "tests/srvrev1217b.test.js (2026-12-17b)"
    ],
    "blocks": [
     {
@@ -328,7 +329,7 @@
        ],
        [
         "Output 200",
-        "{rev} the new rev."
+        "{rev} the new rev: the rev of this save itself (2026-12-17b, D-425: baseRev + 1 from the guarded write, not read again afterwards)."
        ],
        [
         "409 conflict",
@@ -336,7 +337,7 @@
        ],
        [
         "Without X-Base-Rev",
-        "The server writes with no check. O2S always sends the header."
+        "The server writes over whatever is there (since 2026-12-17b as a loop of guarded writes, so the rev it returns is its own). O2S always sends the header."
        ],
        [
         "Errors",

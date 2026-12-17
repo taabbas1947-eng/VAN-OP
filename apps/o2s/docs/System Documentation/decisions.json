@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17a",
+ "ver": "2026-12-17b",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -22801,6 +22801,32 @@
     },
     {
      "note": "Shown by the test with the check switched off: the gate pass is lost from the screen and the tab goes back from rev 12 to 11; with 17a it stays. A2 (the server's rev after a save) is a separate item on the list."
+    }
+   ]
+  },
+  {
+   "id": "D-425",
+   "title": "Each save is told its own rev by the server (2026-12-17b, A2)",
+   "owner": "Tahir (ruling)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Tahir, 17 Dec 2026: 'yes' to A2 after A1 was built",
+    "O2S Pending List, section 7A, A2 (code and UX/UI audit of 16 Dec 2026)",
+    "server.js store (MySQL) setStateGuarded, setState",
+    "tests/srvrev1217b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Every save of O2S data moves a counter (rev) on the server, and the server answers with the new rev. O2S keeps it, and when /api/rev later shows a different number it brings in the other changes; its next save is checked against it (X-Base-Rev). Before 17b the server ran the guarded UPDATE and then a separate read of the rev. If another save committed between the two, the first person was told the other save's rev: their O2S never brought in that change, and their next save passed the check and overwrote it."
+    },
+    {
+     "p": "Now a guarded save that matched returns baseRev + 1, which is exactly the rev its UPDATE wrote, with no second read. A save without X-Base-Rev (O2S always sends it) is a loop of guarded saves, up to 20 tries, and returns the rev of its own write. The local-file mode already read and wrote in 1 step."
+    },
+    {
+     "note": "Shown by the test against the server before 17b: Zain is told 12 instead of 11, and his next save overwrites Saad's change; with 17b his next save gets a 409 with Saad's copy. The fix is in server.js (the O2S data store), so it reaches live with the deploy."
     }
    ]
   }

@@ -268,7 +268,7 @@ function rcWorld() {
     may: c => ['packing.reconcile', 'byproduct.call'].indexOf(c) > -1, denyRight: (c, w) => 'no ' + w, fyKey: () => '2026-27', batchOwnerInFY: () => false, batchNearGate: () => '', validateBatchNo: () => true, SEED: {} };
   b.toast = m => b.toasts.push(String(m)); b.$ = () => ({ set innerHTML(v) { b.html = v; }, classList: { add() {} } });
   vm.createContext(b);
-  vm.runInContext("var recForm=null, callBpForm=null, _seq=100; function nid(p){ return p+(++_seq); }\n" + ['prodSkin','prodTiles','batchRemainderKg','recAllocated','recItem','recSetKg','allBasesForRecon','openReconcile','renderReconcile','saveReconcile','consumeDivertSources','callBpTargets','openCallBp','renderCallBp','submitCallBp'].map(grab).join('\n'), b);
+  vm.runInContext("var recForm=null, callBpForm=null, _seq=100; function nid(p){ return p+(++_seq); }\n" + ['prodSkin','prodTiles','batchRemainderKg','divertCapKg','recAllocated','recItem','recSetKg','allBasesForRecon','openReconcile','renderReconcile','saveReconcile','consumeDivertSources','callBpTargets','openCallBp','renderCallBp','submitCallBp'].map(grab).join('\n'), b);
   b.B = () => b.state.batches.find(x => x.id === 'B1');
   return b; }
 { const w = rcWorld();

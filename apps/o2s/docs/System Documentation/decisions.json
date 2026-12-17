@@ -23057,6 +23057,34 @@
      "note": "Independent review of 17 Dec: no Blocking or Major. Taken: Add shipment record (dfSubmitShipment, the backfill) checks the date too; a cleared date on the one-PO sheet is read as today, as its box shows; the truck edit date box offers go-live to today. Known: the general Correct form can set shipment.dispatch to any date, but no screen opens a Correct for a shipment; if one is added it must use truckDateGate, or a release would skip the gate pass. Not changed: the old-date code paths (dcControlOn false) stay for any record already dated before go-live; none exists in the copy. Not confirmed: whether the live data, newer than 29 Nov, has any truck dated before 1 Jul 2026."
     }
    ]
+  },
+  {
+   "id": "D-434",
+   "title": "Packing finished: QC-cleared diverted is capped at the lab-approved, unpacked part (2026-12-17k, A12)",
+   "owner": "Tahir (asked: 'Next is A12, a Major:, GO AHEAD')",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A12 (code audit of 16 Dec 2026)",
+    "fn saveReconcile, fn renderReconcile, fn divertCapKg, fn batchPackableKg",
+    "tests/divert1217k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before 17k, saveReconcile let QC-cleared diverted take any part of the unpacked remainder (produced less packed less disposed). The divert pool is created with qcCleared:true and can be packed straight into a PO with no test of its own (Stage 4b), so untested or failed material could reach a customer."
+    },
+    {
+     "p": "Now the sum of the divert lines may not exceed divertCapKg(b): lots with a final approved COA (to their certified Kg), less packed, less what earlier reconciles of the batch diverted (from reconHistory); half a Kg/L of rounding is allowed. It errs low: packing is per batch, not per lot. Over it, nothing is written and the message names the limit and the other buckets. The divert line on the sheet shows the limit. Measured on the copy of 29 Nov: no divert pool exists and no reconcile has ever diverted, so no record changes."
+    },
+    {
+     "note": "Independent review of 17 Dec, 2 Major taken before the build was finished: (1) the first cap was batchPackableKg, which counts disposedKg as untested; a divert comes out of the approved part, so a second reconcile counted it twice and could divert a failed lot; divertCapKg subtracts earlier diverts. (2) the first cap counted provisionally released lots, but a divert pool and the packs made from it keep no lot link, so a later UNFIT result (provUnfitFacts) could not find them; provisional lots no longer count for a divert. Still open (pre-existing, packing): after a divert, batchPackableKg can still let ordinary packing take the diverted approved Kg from an untested or failed lot, for the same reason as (1); no divert has ever been made, so nothing is affected today."
+    },
+    {
+     "note": "Not changed: Keep as bulk stock still says 'cleared and packable later'; kept stock is packable only once approved (batchPackableKg), so the words claim more than is true for untested stock. Not changed: the divert pool still takes no test of its own once filled."
+    }
+   ]
   }
  ]
 }

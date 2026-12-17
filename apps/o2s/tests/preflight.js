@@ -304,6 +304,8 @@ const MARKERS = [
   ['title:"New order: the PO number on the form is the one saved"', 1, 'The change log of A10 (2026-12-17i)'],
   ["{ const _tg=truckDateGate(dispForm.date||evToday()); if(_tg){ toast(_tg); return; } }", 1, 'A11: a truck date before go-live or in the future is refused (2026-12-17j, D-433)'],
   ['title:"A truck date before 1 Jul 2026 or in the future is refused"', 1, 'The change log of A11 (2026-12-17j)'],
+  ["{ const _dv=items.filter(it=>it.type==='divert').reduce((a,it)=>a+(+it.kg||0),0), _pk=divertCapKg(b);", 1, 'A12: QC-cleared diverted is capped at the lab-approved part (2026-12-17k, D-434)'],
+  ['title:"Packing finished: QC-cleared diverted takes only lab-approved stock"', 1, 'The change log of A12 (2026-12-17k)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

@@ -201,4 +201,6 @@ ok('The changelog has the 12-17i entry and the build matches', /ver:'2026-12-17i
 ok('My job tells Finance, the Finance Desk Officer and the CFO the PO number on the form is the one saved (17i, A10)', (html.match(/the PO number on the form is the one saved; it changes only when you change the channel/g) || []).length === 3);
 ok('The changelog has the 12-17j entry and the build matches', /ver:'2026-12-17j'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17j');
 ok('The rules say a truck takes a dispatch date from 1 Jul 2026 to today (17j, A11)', /A truck takes a dispatch date from 1 Jul 2026, when DC approval started, to today/.test(html));
+ok('The changelog has the 12-17k entry and the build matches', /ver:'2026-12-17k'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17k');
+ok('How the app works: QC-cleared diverted takes only the lab-approved part (17k, A12)', /<b>QC-cleared diverted<\/b> can be packed for a customer with no test of its own, so it takes only the part with a final lab approval/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

@@ -8843,3 +8843,17 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A11 ticked with a Done line (rev 25).
 - NOT PUSHED: 17h, 17i and 17j together.
 - Next: A12, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A12 built, build 2026-12-17k (on top of 17h, 17i, 17j; none pushed)
+
+- Module: O2S. Pending List 7A, A12 (Major: Reconcile could put untested or failed stock into QC-cleared diverted, a pool packable for a customer with no test). Tahir: "Next is A12, a Major:, GO AHEAD".
+- Measured: copy of 29 Nov, no divert pool, no divert in any reconcile, no fromDivert pack. Nothing recorded changes.
+- Built (o2s.html): divertCapKg(b) = final-approved lots (certified Kg) less packed less earlier diverts (reconHistory); provisional releases do not count. saveReconcile refuses a divert total above it (+0.5) before anything is written, naming the limit. The divert line on the sheet shows it. guideHow paragraph on Packing finished extended.
+- Independent review: 2 Major taken before finishing (first cap batchPackableKg double-counted approved Kg on a second reconcile; it counted provisional lots, which a divert pool cannot trace back). Still open, recorded in D-434: after a divert, batchPackableKg can let ordinary packing count the diverted approved Kg again (pre-existing; unreachable while no divert exists). Also: Keep as bulk stock says "cleared and packable later", which overclaims for untested stock.
+- Tests: divert1217k.test.js new (16/0; old code 7/9). fixes26a grabs divertCapKg.
+- D-434 (R-008); LG-22 17k; tests.json row and totals; TS-06 lists A12; changelog 2026-12-17k; BUILD_ID/SYSDOC 17k; preflight +2; guide.test +2 (127).
+- Full suite: 187 files, 18,623 passed, 3 failed (T1 only). Documentation tests rerun after the last docs edit: all pass.
+- Pending List doc: A12 ticked with a Done line (rev 26).
+- NOT PUSHED: 17h, 17i, 17j and 17k together.
+- Next: A13, unless Tahir says otherwise. Possible new item for Tahir: the packing double-count after a divert.

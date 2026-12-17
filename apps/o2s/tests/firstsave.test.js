@@ -75,10 +75,11 @@ function eq(n, got, want) { ok(n, JSON.stringify(got) === JSON.stringify(want),
   const server = { audit: [{ id: 'AU1', what: 'old' }, { t: 'z', user: 'Zain', what: 'DC 118 approved' }] };
   const local  = { audit: [{ id: 'AU1', what: 'old' }, { t: 'z', user: 'Asma', what: 'slip signed 1500' }] };
   const out = merge3(base, local, server);
-  ok("BUG 3: Zain's audit row is gone after the merge",
-     !out.audit.some(r => r.what === 'DC 118 approved'),
+  /* 2026-12-17e (A5, D-428): FIXED in merge3 - a list of rows without ids is merged row by row */
+  ok("BUG 3 FIXED (17e): Zain's audit row survives the merge",
+     out.audit.some(r => r.what === 'DC 118 approved'),
      JSON.stringify(out.audit));
-  eq('BUG 3: only the local side survives', out.audit.length, 2);
+  eq('BUG 3 FIXED (17e): both sides survive (the old row, Zain\'s and Asma\'s)', out.audit.length, 3);
 }
 
 /* ---- 3. partial ids on one array lose rows in BOTH directions ---- */
@@ -90,6 +91,7 @@ function eq(n, got, want) { ok(n, JSON.stringify(got) === JSON.stringify(want),
   ok('BUG 4: server row without an id is dropped and nothing says so',
      !a.rows.some(r => r.v === 9), JSON.stringify(a.rows));
   const b = merge3(base, oneNoId, withId);
+  /* 2026-12-17e (D-428): still open, as A21 - only logs are merged row by row; 'rows' is not a log */
   ok("BUG 4: one local row without an id discards the server's whole array",
      b.rows.length === 2 && !b.rows.some(r => r.id === 'B'), JSON.stringify(b.rows));
 }

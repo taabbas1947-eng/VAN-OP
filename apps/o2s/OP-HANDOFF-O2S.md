@@ -8746,3 +8746,17 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A4 and A20 ticked with Done lines (rev 18).
 - NOT PUSHED. o2s.html only (no server change). After the push: live footer build 2026-12-17d; a save and the refresh still work.
 - Next: A5, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A5 built (logs only), build 2026-12-17e; A21 added
+
+- Module: O2S. Pending List 7A, A5 (lists whose rows have no id keep one side in a save clash). Tahir: "Next is A5. DO IT AND THEN BRING THE UPDATED PENDING LIST". 17d was pushed (git clean at start).
+- Built (o2s.html only): merge3(base, local, srv, key) passes each field name down; inner hoisted _rowLog(k) and _mergeRows(base, local, srv) (inside merge3, so merge3 stays whole for the 18 tests that take it alone). The logs history, changes, feedback, batchChanges, qaHistory, audit, actionLog are merged by content (theirs less what this tab took out plus what it added; the same row changed or removed on both sides: the old rule). All other id-less lists: the old rule.
+- Independent review: Blocking taken. My first version merged EVERY id-less list of rows by content; a changed row moves to the end, so coa.tests (written by index on the bench sheet: a result could land on the wrong test), batch allocations (order = production blocks in lotMultiLogRows), shipment/truck batches (beside kg and shipKg, not recounted), move lots, checklists, masters would break. Narrowed to the logs; the rest is A21 (needs ids on each row and reads by id). Minor, known: after a clash the last history/feedback entry (smpSince, feedback views) may not be the newest; key order counts in the row key.
+- D-428 (R-008); LG-22; SC-01 merge rule and S-09 notes (SC-01, SC-24); changelog 2026-12-17e; BUILD_ID/SYSDOC 17e; preflight +2; guide.test +1.
+- Tests: rows1217e.test.js new (17/0; old code 11/6). firstsave.test.js: BUG 3 (audit row lost) now checked FIXED; BUG 4 a and b stay open (A21).
+- Full suite: 181 files, 18,481 passed, 3 failed (T1 only, unchanged). Delta +18 = 17 + 1.
+- S-09 (docs/SECURITY-REGISTER.md, platform file, not edited): audit rows without ids are now kept in a clash. For the register's owner.
+- Pending List doc: A5 ticked with a Done line saying what moved to A21; A21 added after A20 (rev 19).
+- NOT PUSHED. o2s.html and tests only.
+- Next: A6, unless Tahir says otherwise.

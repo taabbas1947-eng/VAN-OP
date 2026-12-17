@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17d",
+ "ver": "2026-12-17e",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -22896,6 +22896,35 @@
     },
     {
      "note": "Rule 97 (walk the user's path) was replayed in the test, not in a browser: these are timing races. 1 older test was corrected: tinyclose29c's 'an older state is a pass, not a rewind' now lands the save during the download, as in the app."
+    }
+   ]
+  },
+  {
+   "id": "D-428",
+   "title": "Logs without ids are merged row by row in a save clash (2026-12-17e, A5)",
+   "owner": "Tahir (asked: 'Next is A5. DO IT')",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A5 (code audit of 16 Dec 2026)",
+    "fn merge3 (its inner _mergeRows)",
+    "tests/rows1217e.test.js",
+    "tests/firstsave.test.js (BUG 3 and BUG 4 b now FIXED)"
+   ],
+   "blocks": [
+    {
+     "p": "Before 17e, merge3 merged a list row by row only when every row had an id. Any other list was 1 value: when 2 people saved at once, 1 person's whole list won and the other's new row was lost. Named by the audit: sample history, batch allocations, the batches on a shipment or inspection, correction changes, move lots; the audit trail too (S-09, rows written in a session without an id)."
+    },
+    {
+     "p": "Now the LOGS (merge3's _rowLog: history, changes, feedback, batchChanges, qaHistory, audit, actionLog: lists that are only appended to and never read by position) are merged by content when every row is an object: the other person's list, less the rows this tab took out, plus the rows this tab added; a row both added the same is kept once. When both sides took out or changed the SAME row, the old rule stands (this tab's list wins). merge3 passes each value's field name down (its 4th argument) so it knows which list it merges."
+    },
+    {
+     "p": "Review of 17 Dec 2026 (independent), Blocking taken: a content merge moves a changed row to the end, so it is wrong for lists read by position or carrying a total: lab results (coa.tests, by index on the bench sheet: a result could land on the wrong test), batch allocations (their order marks the production blocks in lotMultiLogRows), shipment and truck batches (beside kg and shipKg, which are not recounted), move lots, checklists and master lists. Those keep the old rule (1 side wins, no row lost silently into a wrong place) and are A21: they need an id on each row first. Minor, known: after a clash the last entry of history or feedback (read as the latest by smpSince and the feedback views) may not be the newest; JSON key order counts in the row key."
+    },
+    {
+     "note": "Left open, as A21: (1) the lists above that are not logs; (2) when every row on this tab has an id, a server row WITHOUT an id is still dropped (firstsave.test.js BUG 4 a), and 1 local row without an id still discards the server's list (BUG 4 b, a list that is not a log). S-09 in docs/SECURITY-REGISTER.md (a platform file, not edited from O2S): audit rows without ids are now kept in a save clash; the register's owner may mark it."
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-17d",
+ "ver": "2026-12-17e",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -71,12 +71,12 @@
       "The server removes the key users from every read and write (stripUsers). Logins live in the separate table auth_users (username, name, role, pass_hash).",
       "The page never saves its session keys: currentUser, role, screen, expanded (dataOnly).",
       "Every load runs ensureState: it fills missing lists, then runs the one-off migrations and the every-load repairs (see SC-34).",
-      "Merge rule (merge3): a list whose every row has an id is merged row by row by id. A list where any row has no id is treated as 1 value: 1 person's copy wins and the other person's new rows are lost. This is why every new list row carries an id.",
+      "Merge rule (merge3): a list whose every row has an id is merged row by row by id. Since 2026-12-17e (D-428) the logs (history, changes, feedback, batchChanges, qaHistory, audit, actionLog) are merged row by row by content even without ids: the other person's log, less the rows taken out here, plus the rows added here. Any other list where a row has no id is 1 value: 1 person's copy wins and the other person's new rows are lost (A21). This is why every new list row carries an id.",
       "Since 2026-12-17c (D-426): the server refuses a write that is not O2S data or would remove more than half of the orders (422), and keeps hourly copies of the document in o2s_state_history (SC-56)."
      ]
     },
     {
-     "note": "S-09 in docs/SECURITY-REGISTER.md (15 Oct 2026): most audit rows written during a session carry no id, so 2 saves at the same moment can lose audit rows. ensureRecordIds gives them ids only at the next load."
+     "note": "S-09 in docs/SECURITY-REGISTER.md (15 Oct 2026): most audit rows written during a session carry no id, so 2 saves at the same moment can lose audit rows. ensureRecordIds gives them ids only at the next load. Since 2026-12-17e (D-428) such rows are merged row by row and kept in a save clash."
     }
    ]
   },
@@ -3834,7 +3834,7 @@
      }
     },
     {
-     "note": "S-09: rows written without an id during a session can be lost when 2 people save at the same moment."
+     "note": "S-09: rows written without an id during a session can be lost when 2 people save at the same moment. Since 2026-12-17e (D-428) they are kept: lists of rows without ids are merged row by row."
     }
    ]
   },

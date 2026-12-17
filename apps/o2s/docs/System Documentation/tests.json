@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-17d",
+ "ver": "2026-12-17e",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "178 files with every check passed",
-        "18,463 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17d"
+        "179 files with every check passed",
+        "18,481 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17e"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "180",
+        "181",
         ""
        ]
       ]
@@ -263,9 +263,9 @@
        ],
        [
         "firstsave.test.js",
-        "Save path: the merge baseline is set on opening, and a failed save does not stop the tab pulling changes.",
+        "Save path: the merge baseline is set on opening, and a failed save does not stop the tab pulling changes. 2026-12-17e (D-428): BUG 3 (an audit row without an id lost in a clash) is now checked as FIXED; BUG 4 a and b stay open (A21).",
         "-",
-        "18 passed, 0 failed (16 Dec 2026)"
+        "18 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "fixes26a.test.js",
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "115 passed, 0 failed (17 Dec 2026)"
+        "116 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1136,6 +1136,12 @@
         "2026-12-17d (A4, A20): the server copy is merged in 1 place (mergeSrvCopy) and the 4 paths (saveNow 409, syncTick, tinyFresh, srvUpToDate) use it and no merge3 of their own; tinyFresh, srvUpToDate and syncTick take pullStart before they download and ask pullReplyStale; the old rules are gone. The rule on its own (newer merged; same rev, not the records, no start, a save on its way, waiting, made, landed, a sign-in: not merged; a lower rev with nothing changed: taken). The A20 replay on the real functions: a save going out during tinyFresh's download: could not check, not merged, rev kept; a save of ours landing during it: checked, not merged; a newer copy: merged, mine kept. srvUpToDate: a save on its way: not merged; a restored copy: taken; a newer copy: merged. The review cases: my save landed and a newer copy came: tinyFresh could not check, srvUpToDate look again; a sign-in during the download: could not check; a restored copy in tinyFresh: taken and checked; my save landed, not newer, the record unchanged: up to date, the record changed: look again also when not strict; a save of mine still failing: look again with no download. Fails on the build before 17d (10 passed, 25 failed).",
         "R-008 (D-427)",
         "44 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "rows1217e.test.js",
+        "2026-12-17e (A5, and its review): merge3 merges only the named logs row by row (_rowLog; the field name passed down). The logs: sample history (2 steps at once: both kept); sample feedback; the changes of a correction; the batch changes and QA history of a truck line; an audit list with rows without ids (S-09): both new rows kept. Not logs, the old rule (A21): lab results keep their order (K stays 3rd); batch allocations keep their order; the batches on a shipment stay with its kg; the lots of a move: mine. As before: only one side changed; a list that is not a log; plain values (bed ids) and a pair of numbers; a log new on both sides; lists with ids merge by id. Fails on the build before 17e (11 passed, 6 failed).",
+        "R-008 (D-428)",
+        "17 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1549,7 +1555,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428); the rest open."
        ]
       ]
      }

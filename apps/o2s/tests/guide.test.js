@@ -197,4 +197,6 @@ ok('The Guide says dispatched and delivered are checked against the trucks (17f,
 ok('The changelog has the 12-17g entry and the build matches', /ver:'2026-12-17g'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17g');
 ok('The changelog has the 12-17h entry and the build matches', /ver:'2026-12-17h'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17h');
 ok('The Guide says a sheet waits for your own last change (17h, A9)', /waits for your own last change to save, up to 30 seconds/.test(html));
+ok('The changelog has the 12-17i entry and the build matches', /ver:'2026-12-17i'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17i');
+ok('My job tells Finance, the Finance Desk Officer and the CFO the PO number on the form is the one saved (17i, A10)', (html.match(/the PO number on the form is the one saved; it changes only when you change the channel/g) || []).length === 3);
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

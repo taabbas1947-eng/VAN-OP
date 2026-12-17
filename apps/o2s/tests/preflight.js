@@ -300,6 +300,8 @@ const MARKERS = [
   ['title:"Saving is quicker: each save is sent zipped"', 1, 'The change log of A8 (2026-12-17g)'],
   ["if(_savePending||_savesOut>0){ srvUpToDate.why=_sFail()?'failed':'saving'; return false; }", 1, 'A9: the check says when our own save has not landed (2026-12-17h, D-431)'],
   ['title:"A sheet that checks the latest records waits for your own last save"', 1, 'The change log of A9 (2026-12-17h)'],
+  ["const recv=$('e_recv').value; const po=isManualPO()?$('e_po').value.trim():entryAutoPO(recv);", 1, 'A10: New PO saves the number on the form (2026-12-17i, D-432)'],
+  ['title:"New order: the PO number on the form is the one saved"', 1, 'The change log of A10 (2026-12-17i)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

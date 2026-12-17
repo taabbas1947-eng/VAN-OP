@@ -8815,3 +8815,17 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A9 ticked with a Done line (rev 23).
 - NOT PUSHED (17h).
 - Next: A10, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A10 built, build 2026-12-17i (on top of 17h, neither pushed)
+
+- Module: O2S. Pending List 7A, A10 (New PO: the automatic PO number on the form was not the one saved; duplicates checked only on the device). Tahir: "YES".
+- Built (o2s.html): entryAutoPO(recv) keeps 1 number per key (channel | VGreen outlet | dealer code | year-month received) in entryPoNo, skipping numbers already on an order; the form shows it, validate() refreshes the disabled #e_po from #e_recv, submitPO saves it and clears entryPoNo; an automatic number taken by another order before Submit is cleared and drawn again with a toast. mergeDupNumbers also reports a PO number on 2 orders where one is not on the server (after a 409 merge). Label "auto on submit" -> "auto". My job lines for Finance, Finance Desk Officer and CFO.
+- Independent review: no Blocking or Major. Taken: 1 number per key (a redraw of a PO received in an earlier month passed through today's date and drew new numbers); a taken number is drawn again instead of a refusal with no way out. Known, in D-432: no screen to renumber or remove a PO; the clash warning is shown once, to the person whose save meets the other, not a Today job (dupNumbers covers DC and gate pass only); the server does not refuse a duplicate.
+- Also fixed in this build: 4 new tests of today (totals1217f, zip1217g, srvwait1217h, po1217i) did not set an exit code; they now set process.exitCode, and each exits 1 on its old code.
+- D-432 (R-011); LG-22 17i; tests.json row and totals; TS-06 lists A10; changelog 2026-12-17i; BUILD_ID/SYSDOC 17i; preflight +2; guide.test +2.
+- Tests: po1217i.test.js new (21/0; old code 0/2).
+- Full suite: 185 files, 18,588 passed, 3 failed (T1 only).
+- Pending List doc: A10 ticked with a Done line (rev 24).
+- NOT PUSHED: 17h and 17i together.
+- Next: A11 (Major: a truck dated before the DC go-live skips the checks), unless Tahir says otherwise.

@@ -19,7 +19,7 @@ function mk(extra) {
 (async () => {
   let have = true; try { grab('saveZip'); grab('saveSend'); } catch (e) { have = false; }
   ok('saveZip and saveSend exist', have);
-  if (!have) { const sn = grab('saveNow'); ok('saveNow sends through saveSend', /saveSend\(/.test(sn)); report('Each save goes zipped (2026-12-17g, A8)'); return; }
+  if (!have) { const sn = grab('saveNow'); ok('saveNow sends through saveSend', /saveSend\(/.test(sn)); process.exitCode = report('Each save goes zipped (2026-12-17g, A8)') ? 1 : 0; return; }
   const str = bodyOf();
   /* 1. the zip itself, with the browser's CompressionStream (Node has the same one) */
   { const sx = mk(); const z = await sx.saveZip(str);
@@ -77,5 +77,5 @@ function mk(extra) {
     eq('...and the same base rev', j.rev, '12');
     s.close(); }
 
-  report('Each save goes zipped (2026-12-17g, A8)');
+  process.exitCode = report('Each save goes zipped (2026-12-17g, A8)') ? 1 : 0;
 })();

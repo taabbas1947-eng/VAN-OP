@@ -70,5 +70,5 @@ const why = w => vm.runInContext('srvUpToDate.why', w);
   ok('...and the truck sheets too (nlTk)', /why=srvStaleMsg\(changedMsg\|\|'The stock for this truck changed a moment ago/.test(html));
   ok('the old 4-second wait is gone', !/_w<16&&_savePending/.test(g('srvUpToDate')));
   } catch (e) { ok('the checks ran to the end (stopped: ' + e.message + ')', false); }
-  report('Check the latest records waits for your own save (2026-12-17h, A9)');
+  process.exitCode = report('Check the latest records waits for your own save (2026-12-17h, A9)') ? 1 : 0;
 })();

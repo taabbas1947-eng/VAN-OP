@@ -23007,6 +23007,31 @@
      "p": "Now it waits while the save is pending or out, up to 120 steps (30 s), and says Waiting for your last change to save after 1 s. A save that has failed (_saveFailN > 0, a retry waiting) or cannot go (O2S was updated while the page was open, _buildStale) is not waited for; why is then 'failed' and the sheet says the last change did not save and points to the red note. If the save has not landed, srvUpToDate.why is 'saving' and the sheet's message comes from srvStaleMsg: the change has not reached the server, wait for Saved, press again. Nothing is done either way, as before; only the words and the wait change. Every other reason keeps its own message. Independent review of 17 Dec: no Blocking or Major; taken: the failed and cannot-go cases, and the Guide and changelog naming the sheets exactly. Known: callers that go ahead whatever the answer (refusing a production or DC fix, cancelling a move, approving a truck that came back, the COA draft, the gate pass renumbers) may now wait up to 30 s before they do; srvUpToDate.why is shared by calls made at the same moment."
     }
    ]
+  },
+  {
+   "id": "D-432",
+   "title": "New PO: the automatic PO number is chosen once and saved as shown (2026-12-17i, A10)",
+   "owner": "Tahir (asked: 'YES', A10 next on the list)",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A10 (code audit of 16 Dec 2026)",
+    "fn genPO, fn entryAutoPO, fn validate, fn submitPO (the Submit of New order), fn mergeDupNumbers",
+    "tests/po1217i.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "For Cobo, VGreen, Farmer and Dealer orders the PO number is made by O2S: a prefix (COBO, VG-outlet, FRM, the dealer code), the year and month received, and 4 random digits. Before 17i the form drew one from today's date at every redraw and Submit drew another from the received date, so the saved number was not the one on the screen; duplicates were checked only on this device."
+    },
+    {
+     "p": "Now entryAutoPO draws once for the channel, the VGreen outlet, the dealer code and the received month, keeps it while those stay the same (entryPoNo), shows it on the form (validate updates it when the date changes) and Submit saves it; Submit clears it so the next PO gets its own. A number already on an order on this device is skipped. When 2 people draw the same number at the same moment, the save that meets the other (409, mergeDupNumbers) says so and logs it, as for DC and gate pass numbers: tell the COO before anything is made or packed for either."
+    },
+    {
+     "note": "Independent review of 17 Dec: no Blocking or Major. Taken: 1 number kept per key (a redraw of a PO received in an earlier month passed through today's date and drew new numbers); an automatic number taken by another order before Submit is drawn again and the person told, instead of a refusal with no way out. Not done: there is no screen to renumber or remove a PO, so the COO settles a clash by hand; the clash warning is shown once, to the person whose save meets the other, and is not a job on Today (the Today job for duplicate numbers covers DC and gate pass only). The server does not refuse a duplicate PO number. White Label and Distributor numbers are typed, as before."
+    }
+   ]
   }
  ]
 }

@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "182 files with every check passed",
-        "18,565 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17h"
+        "183 files with every check passed",
+        "18,588 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17i"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "184",
+        "185",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "121 passed, 0 failed (17 Dec 2026)"
+        "123 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1160,6 +1160,12 @@
         "2026-12-17h (A9): with timers that run, srvUpToDate waits for a 9-second save and then checks once (about 36 steps, a waiting note after 1 s); a quick save shows no note; a save still out after 30 s (120 steps): false, no download, why saving, srvStaleMsg says wait for Saved; a failed save, or one that cannot go (O2S updated), is not waited for and the sheet points to the red note; works where _saveFailN is not defined; nothing pending checks at once and clears an earlier why; 7 sheets and the truck sheets use srvStaleMsg; the 4-second wait is gone.",
         "R-011 (D-431)",
         "28 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "po1217i.test.js",
+        "2026-12-17i (A10): entryAutoPO gives 1 number per channel, outlet, dealer and received month, the same on every redraw and on Submit, and again after a redraw through another month; an automatic number taken before Submit is drawn again; another month, channel, outlet or dealer gets its own; White Label and Distributor none; a number already on an order is skipped; the form and Submit use it, Submit clears it, validate follows the date, no auto on submit label; mergeDupNumbers warns on a PO number given to 2 orders at once, not on 2 the server already had, and still on DC numbers.",
+        "R-011 (D-432)",
+        "21 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1573,7 +1579,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432); the rest open."
        ]
       ]
      }

@@ -62,4 +62,4 @@ ok('Needs you lists it for whoever corrects shipments', /tsR=lineFixRows\('truck
     ok('the copy of 29 Nov: ' + n + ' lines checked, none raised', n > 250 && hit === 0); }
   else ok('the copy of 29 Nov is not on this computer (skipped)', true); }
 
-report('Dispatched and delivered against the trucks (2026-12-17f, A6)');
+process.exitCode = report('Dispatched and delivered against the trucks (2026-12-17f, A6)') ? 1 : 0;

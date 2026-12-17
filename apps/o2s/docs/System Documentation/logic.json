@@ -2544,7 +2544,8 @@
       "17e (17 Dec 2026, D-428): in merge3, the logs (history, changes, feedback, batchChanges, qaHistory, audit, actionLog) are merged row by row by content (theirs, less what this tab took out, plus what it added; the same row changed or taken out on both sides: this tab's list, as before). Every other list without ids keeps the old rule (A21).",
       "17f (17 Dec 2026, D-429): counters are still not added up in the merge, and Dispatched and Delivered are now checked as packed is: lineIssues (trucksum) compares each with the trucks that left (saleLeft) and the delivered trucks, and Needs you lists a line that disagrees. Nothing is changed by the check; the trucks are the record.",
       "17g (17 Dec 2026, D-430): a save is sent zipped (saveSend, Content-Encoding: gzip) with the base rev read together with the body before the zip waits; a refused zipped body goes once more plain. What the server checks, merges and stores is unchanged.",
-      "17h (17 Dec 2026, D-431): srvUpToDate waits for this tab's own save while it is on its way (not failed), up to 30 s instead of 4; if it has not landed it answers false with why 'saving', and the sheets say to wait for Saved (srvStaleMsg), not that the records changed."
+      "17h (17 Dec 2026, D-431): srvUpToDate waits for this tab's own save while it is on its way (not failed), up to 30 s instead of 4; if it has not landed it answers false with why 'saving', and the sheets say to wait for Saved (srvStaleMsg), not that the records changed.",
+      "17i (17 Dec 2026, D-432): mergeDupNumbers also reports a PO number this tab gave that another order on the server has (2 people at the same moment), beside DC and gate pass numbers."
      ]
     },
     {

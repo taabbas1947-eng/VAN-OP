@@ -66,7 +66,7 @@ const why = w => vm.runInContext('srvUpToDate.why', w);
     eq('...and the sheet keeps its own words', run(w, 'srvStaleMsg("The records changed a moment ago.")'), 'The records changed a moment ago.'); }
   /* 6. the sheets use it */
   const n = (html.match(/toast\(srvStaleMsg\(/g) || []).length;
-  eq('7 sheets say "wait for Saved" when it was our own save (stock move approve and refuse, fix production ask and approve, 2 case steps, DC fix approve)', n, 7);
+  eq('8 sheets say "wait for Saved" when it was our own save (stock move approve and refuse, fix production ask and approve, 2 case steps, DC fix approve; 17m: set a line to its trucks)', n, 8);
   ok('...and the truck sheets too (nlTk)', /why=srvStaleMsg\(changedMsg\|\|'The stock for this truck changed a moment ago/.test(html));
   ok('the old 4-second wait is gone', !/_w<16&&_savePending/.test(g('srvUpToDate')));
   } catch (e) { ok('the checks ran to the end (stopped: ' + e.message + ')', false); }

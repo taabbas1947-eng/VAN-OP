@@ -134,7 +134,7 @@ function correctRun(role) {
 /* 15. review 3: the Needs you rows, the list subtitle, the old 'COO only' lines, Produced raised by Bring packed back */
 { ok('Needs you: undated lines only for whoever stamps the date', /if\(ud\.length&&has\('Correct a record'\)&&dfMay\('shipment'\)\)/.test(html));
   ok('Needs you: packing mismatches only for whoever fixes packing', /if\(reconN&&has\('Reconcile packing'\)&&dfMay\('packing'\)\)/.test(html));
-  ok('the list promises a fix only to whoever may fix it', /tap one to see its history'\+\(kind!=='trucksum'&&dfLineFixMay\(kind==='undated'\?'date':'rec'\)\?' and fix it there':''\)/.test(grab('lineFixList')));
+  ok('the list promises a fix only to whoever may fix it', /tap one to see its history'\+\(dfLineFixMay\(kind==='undated'\?'date':kind==='trucksum'\?'trucks':'rec'\)\?' and fix it there':''\)/   /* 17m (A22): trucksum is fixed there too */.test(grab('lineFixList')));
   ok('no live text says only the COO reverses a packing record', !/the COO reverses the record|Ask the COO to reverse it under Correct a record|ask the COO to reverse the packing record under Correct a record/.test(html.replace(/\/\*SYSDOC_DATA_START\*\/[\s\S]*?\/\*SYSDOC_DATA_END\*\//, '')));
   ok('the Guide: the missing date is listed for those who stamp it', /the missing date is listed for the COO, the Plant Manager and Supply Chain, who stamp it\./.test(html));
   const cut = grab('lineFixCut');

@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "185 files with every check passed",
-        "18,623 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17k"
+        "187 files with every check passed",
+        "18,661 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17m"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "187",
+        "189",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "127 passed, 0 failed (17 Dec 2026)"
+        "131 passed, 0 failed (17 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1178,6 +1178,18 @@
         "2026-12-17k (A12): runs saveReconcile: 400 diverted with 100 approved is refused with the 100 named and nothing written; 100 diverted plus rework or bulk stock is taken; a failed batch diverts nothing but can go to rework; 2 divert lines are added together; an approved batch diverts all; half a Kg/L over the limit is allowed and 1 Kg/L is refused; a provisionally released lot is not counted; after an earlier divert the failed lot left cannot be diverted but can go to rework; the sheet shows the limit.",
         "R-008 (D-434)",
         "16 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "divpack1217l.test.js",
+        "2026-12-17l (A13): submitDivert takes the typed date (recycle keeps today), applies evDateGate, refuses until the printed month is picked with the words of Pack, all before the pool is drawn; the record carries the month and the late reason; the expiry follows the shelf life on the sheet; the sheet shows the date field and the month picker, starting on today with no month; divForm is var; the Guide names 2 correction sheets.",
+        "R-011 (D-435)",
+        "13 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "linetrucks1217m.test.js",
+        "2026-12-17m (A22): runs lineFixTrucks in the line-fix sandbox: no reason refused; records changed meanwhile refused; Dispatched and Delivered set to the trucks with before, after and reason on the register; trucks unchanged; the check quiet afterwards; pressed again does nothing; a total set to 0 clears its date; the line and reason are those of the press; a truck leaving the gate counts as a change; outside the shipment area refused with who may; the 2-line case refused; the button, the rounding tidy and the Guide.",
+        "R-009 (D-436)",
+        "21 passed, 0 failed (17 Dec 2026)"
        ]
       ]
      }
@@ -1591,7 +1603,7 @@
         "2026-12-16i",
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
-        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432), A11 in 2026-12-17j (D-433), A12 in 2026-12-17k (D-434); the rest open."
+        "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432), A11 in 2026-12-17j (D-433), A12 in 2026-12-17k (D-434), A13 in 2026-12-17l (D-435), A22 in 2026-12-17m (D-436); the rest open."
        ]
       ]
      }

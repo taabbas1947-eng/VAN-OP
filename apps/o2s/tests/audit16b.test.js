@@ -167,6 +167,8 @@ const run = (o) => Object.assign({ id: 'P' + Math.random().toString(36).slice(2,
   ok('8d Pack on a run: bag fields with the printed month', /packBagFields\([^)]*pqForm\.printedMfg\)/.test(pq));
   for (const [n, f] of [['Add missing packing', 'dfSubmitPacking'], ['Write the packing record', 'lineFixRecord'], ['QC-cleared diverted', 'submitDivert']]) {
     const s = fnSrc(f);
+    if (f === 'submitDivert') { ok('8e ' + n + ': since 17l (A13) the shelf life on the sheet, as Pack', /packDates\(srcNo, p\.id, d, divForm\.shelfMonths\)/.test(s));
+      ok('8f ' + n + ': since 17l (A13) it is real packing and asks the printed month, as Pack', /if\(!divForm\.printedMfg\)/.test(s) && /packBagFields\([^)]*divForm\.printedMfg\)/.test(s)); continue; }
     ok('8e ' + n + ': the shelf life already chosen', /bagShelfFor\(/.test(s));
     ok('8f ' + n + ': the worked-out month, no printed pick', /packBagFields\([^,]+,[^,)]+\)/.test(s) && !/printedMfg/.test(s));
   }

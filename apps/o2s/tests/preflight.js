@@ -306,6 +306,10 @@ const MARKERS = [
   ['title:"A truck date before 1 Jul 2026 or in the future is refused"', 1, 'The change log of A11 (2026-12-17j)'],
   ["{ const _dv=items.filter(it=>it.type==='divert').reduce((a,it)=>a+(+it.kg||0),0), _pk=divertCapKg(b);", 1, 'A12: QC-cleared diverted is capped at the lab-approved part (2026-12-17k, D-434)'],
   ['title:"Packing finished: QC-cleared diverted takes only lab-approved stock"', 1, 'The change log of A12 (2026-12-17k)'],
+  ["if(!divForm.printedMfg){toast('Pick the Mfg month printed on the bags. Read it off a bag.');return;}", 1, 'A13: packing from the diverted pool asks the printed month (2026-12-17l, D-435)'],
+  ['title:"Packing from the diverted pool asks the date and the month on the bags"', 1, 'The change log of A13 (2026-12-17l)'],
+  ["async function lineFixTrucks(){ var c=_lfGuard('trucks'); if(!c||_lfTkBusy) return;", 1, 'A22: a line set to its trucks (2026-12-17m, D-436)'],
+  ['title:"A line\'s Dispatched and Delivered can be set to its trucks"', 1, 'The change log of A22 (2026-12-17m)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

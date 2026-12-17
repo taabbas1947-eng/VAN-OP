@@ -175,7 +175,7 @@ function bagSrc() {
 /* 2026-11-03a: Correct a record by area (DF_AREAS and its helpers), for any suite that runs a Correct a record writer */
 /* 11-03b: CORRECT_ENTITY's role lists are the DF_AREAS arrays, so a sandbox that runs the registry needs DF_AREAS first. */
 function correctEntitySrc() { return grabTopVar('DF_AREAS', '{') + '\n' + grabObj('CORRECT_ENTITY'); }
-function dfSrc() { return grabTopVar('DF_AREAS', '{') + '\n' + ['dfMay', 'dfMayOp', 'dfAnyArea', 'dfWho', 'dfLineFixMay', 'dfLineFixCan', 'dfOn'].map(grab).join('\n') + "\nvar DF_OFF_MSG='Corrections are switched off. The COO turns them on under Correct a record, Corrections switch.';\nvar DF_LINEFIX_WHO='The COO, the Plant Manager or the Production Manager fixes the packing on a line; the COO, the Plant Manager or Supply Chain stamps its delivery date.';\n"; }
+function dfSrc() { return grabTopVar('DF_AREAS', '{') + '\n' + ['dfMay', 'dfMayOp', 'dfAnyArea', 'dfWho', 'dfLineFixMay', 'dfLineFixCan', 'dfOn'].map(grab).join('\n') + "\nvar DF_OFF_MSG='Corrections are switched off. The COO turns them on under Correct a record, Corrections switch.';\n" + (html.match(/^var DF_LINEFIX_WHO='[^']*';$/m) || (() => { throw new Error('harness: DF_LINEFIX_WHO not found in the app'); })())[0] + "\n"; }   /* 17m (A22): read from the app, not a copy */
 function signoffSrc() {
   const pickBlock = (start, end) => { const a = html.indexOf(start); if (a < 0) throw new Error('not found: ' + start); return html.slice(a, html.indexOf(end, a) + end.length); };
   return "if(typeof TRUCK_REVIEW_ROLES==='undefined'){ " + pickBlock('var TRUCK_REVIEW_ROLES=', ';') + " }\n"

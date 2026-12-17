@@ -72,7 +72,7 @@ function pack(kg, ok, over) { const sb = mk(over); sb.packForm = F(kg, ok); vm.r
   sb.packForm.lid = 'L2'; ok('the same Kg on the 50 Kg line is 20.5 packs and refused', /20\.5 packs of 50 Kg\/L/.test(R(sb, 'packConfirmGate(packForm,"pack")'))); }
 function div(qty, tickQty, plan) { const sb = mk({ brandsForBase: () => ['Enrich'], SEED: { brandMap: {} }, TODAY: new Date('2026-10-15') });
   sb.state.batches.push({ id: 'P', base: 'Potassium Humate', plannedKg: plan, pool: true, sources: [{ batch: 'B', batchNo: 'HG26038', kg: plan }] });
-  sb.divForm = { poolId: 'P', mode: 'pack', qty, bid: '', brand: 'Enrich', oid: 'O', lid: 'L', price: '', priceOk: false, shift: 'Morning', incharge: 'Faisal Nadeem', packsOkKg: tickQty || 0, packsOkSize: tickQty ? 25 : 0 };
+  sb.divForm = { poolId: 'P', mode: 'pack', qty, bid: '', brand: 'Enrich', oid: 'O', lid: 'L', price: '', priceOk: false, shift: 'Morning', incharge: 'Faisal Nadeem', packsOkKg: tickQty || 0, packsOkSize: tickQty ? 25 : 0, date: '2026-10-15', printedMfg: '2026-10' /* 17l (A13) */ };
   vm.runInContext(grab('consumeDivertSources') + '\n' + grab('submitDivert') + '\nsubmitDivert();', sb); return sb; }
 { const sb = mk(); sb.divForm = { poolId: 'P', qty: 100.4, oid: 'O', lid: 'L' }; sb.state.batches.push({ id: 'P', plannedKg: 1000.7 });
   const c = R(sb, 'packEntryCalc(divForm,"div")'); eq('2026-11-26b: divert on a line with a pack size is not rounded (100.4 stays 100.4)', c.kg, 100.4); ok('...which is a part pack and refused', /Packs are counted whole/.test(R(sb, 'packConfirmGate(divForm,"div")'))); }

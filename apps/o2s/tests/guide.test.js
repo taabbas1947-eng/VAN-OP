@@ -203,4 +203,8 @@ ok('The changelog has the 12-17j entry and the build matches', /ver:'2026-12-17j
 ok('The rules say a truck takes a dispatch date from 1 Jul 2026 to today (17j, A11)', /A truck takes a dispatch date from 1 Jul 2026, when DC approval started, to today/.test(html));
 ok('The changelog has the 12-17k entry and the build matches', /ver:'2026-12-17k'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17k');
 ok('How the app works: QC-cleared diverted takes only the lab-approved part (17k, A12)', /<b>QC-cleared diverted<\/b> can be packed for a customer with no test of its own, so it takes only the part with a final lab approval/.test(html));
+ok('The changelog has the 12-17l entry and the build matches', /ver:'2026-12-17l'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17l');
+ok('The Guide says packing from the diverted pool asks the printed month and the date (17l, A13)', /On Pack, Pack on a run and packing from the diverted pool the officer reads a bag/.test(html));
+ok('The changelog has the 12-17m entry and the build matches', /ver:'2026-12-17m'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17m');
+ok('How the app works says who sets a line to its trucks (17m, A22)', /the COO, the Plant Manager or Supply Chain sets Dispatched and Delivered to the trucks, with a reason in their name/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

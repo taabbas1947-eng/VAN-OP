@@ -48,7 +48,7 @@ function runQty(shift, inch) {
 
 /* 3 - divert to a PO (submitDivert, pack mode) */
 function runDiv(shift, inch) {
-  const sb = base({ divForm: { poolId: 'P', mode: 'pack', qty: 400, bid: '', brand: 'Enrich', oid: 'O', lid: 'L', price: '', priceOk: false, shift, incharge: inch },
+  const sb = base({ divForm: { poolId: 'P', mode: 'pack', qty: 400, bid: '', brand: 'Enrich', oid: 'O', lid: 'L', price: '', priceOk: false, shift, incharge: inch, date: '2026-10-15', printedMfg: '2026-10' /* 17l (A13): divert asks the date and the month on the bags */ },
     SEED: { brandMap: {} }, brandsForBase: () => ['Enrich'] });
   sb.state.batches.push({ id: 'P', base: 'Potassium Humate', plannedKg: 400, pool: true, sources: [{ batch: 'B', batchNo: 'HG26038', kg: 400 }] });
   vm.runInContext(GATE + '\n' + grab('consumeDivertSources') + '\n' + grab('submitDivert') + '\nsubmitDivert();', sb); return sb; }

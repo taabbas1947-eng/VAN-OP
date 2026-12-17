@@ -8857,3 +8857,29 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A12 ticked with a Done line (rev 26).
 - NOT PUSHED: 17h, 17i, 17j and 17k together.
 - Next: A13, unless Tahir says otherwise. Possible new item for Tahir: the packing double-count after a divert.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A13 built, build 2026-12-17l (on top of 17h-17k; none pushed); A22 ruled
+
+- Module: O2S. Pending List 7A, A13 (packing from the diverted pool always dated today, no Mfg month). Tahir: "Next is A13".
+- Built (o2s.html): divForm let -> var (evDateField reads window.divForm); openDivert starts date today, no month; renderDivert pack mode shows evDateField + packDatesBlock; submitDivert (pack) uses divForm.date, evDateGate, requires printedMfg before the pool is drawn, packDates with divForm.shelfMonths (as Pack), packBagFields with the printed month, evStamp with the late reason. Recycle unchanged. Guide (month on the bag paragraph) now says 2 correction sheets. Reverses one part of D-290 (16b, no reason recorded): recorded in D-435.
+- Independent review: Major taken (sheet showed 24-month expiry and Production's shelf-life pick but save used bagShelfFor). Minor not changed, pre-existing, also Pack on a run: shortCloseRefusal instead of latePackRefusal(o,l,d).
+- Tests: divpack1217l.test.js new (13/0; old code 2/10). audit16b 8e/8f, packs, packshift updated (packshift had crashed on the new code before its sandbox got the date and month).
+- D-435 (R-011); LG-22 17l; schema printedMfg row; tests.json row and totals; TS-06 lists A13; changelog 17l; BUILD_ID/SYSDOC 17l; preflight +2; guide.test +2 (129).
+- Full suite: 188 files, 18,638 passed, 3 failed (T1 only).
+- Pending List doc: A13 ticked (rev 29).
+- A22: Tahir approved the proposal subject to an independent agent review reaching the same conclusion. The review (fresh, without my proposal) agreed: a line fix setting Dispatched/Delivered from the trucks, reason, one line at a time, recordCorrection; refuse the _twin case; rounding branch unreachable since 17j, tidy Math.round, no repair. It differed on who: Tahir ruled 17 Dec "COO, Plant Manager, Supply Chain" (dfMay('shipment')). Building next as 17m.
+- NOT PUSHED: 17h to 17l.
+
+
+## 17 Dec 2026 - RESUME HERE (O2S) - A22 built, build 2026-12-17m (on top of 17h-17l; none pushed)
+
+- Module: O2S. Pending List 7A, A22. Tahir: "a-22 proposal is approved subject to an independent agent review and bring the same conclusion so go ahead, if different take me in loop". Review agreed except who; Tahir ruled "COO, Plant Manager, Supply Chain".
+- Built (o2s.html): dfLineFixMay('trucks') = dfMay('shipment'); dfLineFixCan counts trucksum for the shipment area; lineFixOpen opens Fix it for trucksum, button "Set Dispatched and Delivered to the trucks", note to add a missing truck first; lineTruckTotals + async lineFixTrucks (reason, srvUpToDate on line + trucks incl. stage, line and reason captured before the wait, refuses the 2-line case, sets dispatched=F.outKg and delivered=delivered trucks, clears a date when its total goes to 0, recordCorrection AMEND orderLine, save). lineFixList promises the fix. DF_LINEFIX_WHO names it. guideHow trucksum sentence. saveDispatch control-off adds Math.round(kg).
+- Independent review of the build: no Blocking or Major; 4 minors taken (signature stage, capture before wait, clear dates at 0, harness throws). Known: absolute totals, short race with another truck save (the A6 risk).
+- Tests: linetrucks1217m.test.js new (21/0; old code 0/1). harness.js dfSrc reads DF_LINEFIX_WHO from the app. totals1217f (3) and area1103a (1) repinned from "no fix yet"; srvwait1217h caller count 7 -> 8.
+- D-436 (R-009); LG-22 17m; tests.json row and totals; TS-06 lists A22; changelog 17m; BUILD_ID/SYSDOC 17m; preflight +2; guide.test +2 (131).
+- Full suite: 189 files, 18,661 passed, 3 failed (T1 only).
+- Pending List doc: A22 ticked (rev 30).
+- NOT PUSHED: 17h to 17m.
+- Next: A14, unless Tahir says otherwise.

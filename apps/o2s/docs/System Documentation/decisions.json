@@ -23085,6 +23085,56 @@
      "note": "Not changed: Keep as bulk stock still says 'cleared and packable later'; kept stock is packable only once approved (batchPackableKg), so the words claim more than is true for untested stock. Not changed: the divert pool still takes no test of its own once filled."
     }
    ]
+  },
+  {
+   "id": "D-435",
+   "title": "Packing from the diverted pool asks the pack date and the Mfg month printed on the bags (2026-12-17l, A13)",
+   "owner": "Tahir (asked: 'Next is A13')",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A13 (code audit of 16 Dec 2026)",
+    "fn submitDivert, fn renderDivert, fn openDivert, fn evDateField, fn evDateGate, fn packDatesBlock, fn packBagFields",
+    "tests/divpack1217l.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before 17l, Pack to a PO from the diverted pool was dated TODAY and called packBagFields without the printed month, so the bag month was worked out and never checked against a bag, and a pack keyed late carried the wrong day. Pack and Pack on a run ask both (16b, D-290)."
+    },
+    {
+     "p": "Now the pack mode of the diverted sheet shows the shared date field (evDateField, as Pack on a run) and the month picker (packDatesBlock); submitDivert refuses a future date or a late one with no reason (evDateGate, kind pack) and refuses until the printed month is picked, before the pool is drawn; the record carries the picked month (a different month sets bagMonthDiff for QA) and the late reason. divForm is now var, so the shared date field can read it. Recycling into a batch is not packing and keeps today."
+    },
+    {
+     "note": "This reverses one part of D-290 (16b): QC-cleared diverted was listed with the correction sheets as taking the worked-out month; D-290 records no reason. A diverted pack fills and prints new bags, so it is real packing (audit of 16 Dec). Independent review of 17 Dec (Major, taken): the month block showed a 24-month expiry and the Production shelf-life choice, but the save used bagShelfFor, so the screen and the record could differ; the diverted pack now uses divForm.shelfMonths, as Pack and Pack on a run. Minor, not changed (pre-existing, also on Pack on a run): a short-closed line is checked with shortCloseRefusal, not latePackRefusal(o,l,d), so a back-dated pack from before the close is refused. Tests audit16b 8f, packs and packshift updated to match."
+    }
+   ]
+  },
+  {
+   "id": "D-436",
+   "title": "A line's Dispatched and Delivered are set to its trucks on the line's Fix sheet (2026-12-17m, A22)",
+   "owner": "Tahir, 17 Dec 2026: 'a-22 proposal is approved subject to an independent agent review and bring the same conclusion'; who: 'COO, Plant Manager, Supply Chain'",
+   "rules": [
+    "R-009"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List, section 7A, A22 (from the A6 review, D-429)",
+    "fn lineFixTrucks, fn lineTruckTotals, fn lineFixOpen, fn dfLineFixMay, fn dfLineFixCan, fn lineFixList, fn saveDispatch, tests/harness.js dfSrc",
+    "tests/linetrucks1217m.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A6 (17f) lists a line whose Dispatched or Delivered does not match its trucks, but no screen could set these totals. The proposal: a fix on the line that sets both from the trucks with a reason, as Bring packed back to its records. Tahir approved it subject to an independent review reaching the same conclusion. The review (given the problem, not the proposal) agreed: a fix rather than deriving the totals (they are read in about 365 places and C2M reads the stored total, apps/c2m/c2m-o2s.js), from the trucks, with a reason, one line at a time, through recordCorrection, refused where a truck names no line on a PO with 2 lines of the product, saved on the latest records. It differed on who: the proposal said the COO; the review said the shipment area. Tahir ruled 17 Dec: COO, Plant Manager, Supply Chain."
+    },
+    {
+     "p": "Built: the Fix sheet of a trucksum line offers Set Dispatched and Delivered to the trucks to dfMay('shipment') (dfLineFixMay('trucks')); not stopped by the corrections switch, as the other line fixes. lineFixTrucks needs a reason, waits for srvUpToDate on the line and its trucks, refuses the 2-line case, sets dispatched to the counted trucks (F.outKg) and delivered to the trucks with a delivered date, records AMEND orderLine with before, after and the DCs, and saves. The trucks and the dates are not changed. The sheet warns to add a missing truck first. Rounding (A6 review): saveDispatch with control off now adds Math.round(kg), what the truck stores; that branch is unreachable since 17j, and no data needs repair (all 298 lines agree on 29 Nov)."
+    },
+    {
+     "note": "tests/harness.js now reads DF_LINEFIX_WHO from the app instead of a copy. Tests repinned from A6's 'no fix yet': totals1217f (3 checks), area1103a (the list's 'and fix it there'). Independent review of the build, 17 Dec: no Blocking or Major. Taken: the latest-records signature includes each truck's stage and counted flag; the line and the reason are captured before the wait; a total set to 0 clears its date, on the register; the harness throws if DF_LINEFIX_WHO is not found. Known: the fix writes absolute totals, so a truck saved by someone else in the moment between the check and this save could still be lost (the A6 risk; short window)."
+    }
+   ]
   }
  ]
 }

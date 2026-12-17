@@ -2362,8 +2362,8 @@
         "month YYYY-MM",
         "Pack and Pack on a run only",
         "box starts empty",
-        "The month the officer read off a bag at packing. The 3 correction sheets do not ask it.",
-        "doPack, submitProdQty (packBagFields); Correct a record"
+        "The month the officer read off a bag at packing. The 2 correction sheets do not ask it; the diverted pool asks it since 17l (A13).",
+        "doPack, submitProdQty, submitDivert (packBagFields); Correct a record"
        ],
        [
         "bagMonthDiff",

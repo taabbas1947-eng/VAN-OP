@@ -50,9 +50,10 @@ eq('under 0.5 Kg of rounding is not raised', issues(line({ dispatched: 300.4 }),
 
 /* 3. on the line sheet: no fix offered, an honest note; the fix buttons stay for the other issues */
 { const fo = grab('lineFixOpen'), can = grab('dfLineFixCan');
-  ok('the line sheet says nothing is changed and no screen sets the totals yet', /i\.k==='trucksum'[\s\S]{0,40}\)\) h\+='<div class="note">The trucks below are the record/.test(fo) && /no screen sets these totals yet/.test(fo));
-  ok('no Fix it section opens for a trucksum issue alone', /I\.some\(function\(i\)\{ return i\.k!=='overused'&&i\.k!=='trucksum'; \}\)/.test(fo));
-  ok('dfLineFixCan does not count trucksum as fixable', /i\.k!=='trucksum'/.test(can)); }
+  /* 17m (A22) replaced A6's "no fix yet": these 3 now pin the fix (its own checks are in linetrucks1217m) */
+  ok('the line sheet says the trucks are the record, and to add a missing truck first', /i\.k==='trucksum'[\s\S]{0,40}\)\) h\+='<div class="note">The trucks below are the record/.test(fo) && /If a truck is missing from the History below, add it first/.test(fo));
+  ok('a Fix it section opens for a trucksum issue alone (17m)', /if\(ed&&I\.some\(function\(i\)\{ return i\.k!=='overused'; \}\)\)\{/.test(fo));
+  ok('dfLineFixCan counts trucksum as fixable by the shipment area (17m)', /\(i\.k==='undated'\|\|i\.k==='trucksum'\)\?dfMay\('shipment'\)/.test(can)); }
 ok('Needs you lists it for whoever corrects shipments', /tsR=lineFixRows\('trucksum'\)/.test(grab('boNeeds')) && /tsR\.length&&has\('Correct a record'\)&&dfMay\('shipment'\)/.test(grab('boNeeds')));
 
 /* 4. the live copy of 29 Nov 2026: every line agrees, so nothing new shows */

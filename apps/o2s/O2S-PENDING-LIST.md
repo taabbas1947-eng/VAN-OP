@@ -1,0 +1,258 @@
+# O2S Pending List
+
+> **Copy of the live Claude Doc "O2S Pending List", revision 31, saved 17 Dec 2026.**
+> The live doc is the master: https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP
+> (doc id bbf58650-1d9d-4154-9b2e-51295bcf9a48). Done items are struck off with [x], never removed.
+> **Resume from A15** (section 7A). Builds up to 2026-12-17n (A14) are committed and pushed.
+
+Dec 16, 2026 · @Tahir Abbas
+
+This is the single list of open O2S work as at 16 Dec 2026, live build 2026-12-16i. It replaces the list of 30 Nov 2026. Each item has a code (R1, P1 and so on); the same codes are in the repo handoff file (OP-HANDOFF-O2S.md), so the next session picks up the same list. Tick an item when it is done, or comment on it.
+
+Made from the handoff file (21 Jun to 16 Dec 2026), the System Documentation and your O2S rulings on record. An item marked "not confirmed" was last seen open on the date given; the team may have done it since.
+
+## 1. Rulings needed from you
+
+Each of these waits for your decision before anything is built or changed.
+
+- [ ] **R1. Rule number for D-367.** The decision that the Finance Desk Officer does every job O2S gives Finance has no rule number (found 16 Dec).
+- [ ] **R2. A list of who has signed each brief.** Back Office shows signatures only for the newest brief and the 16 Oct brief, so nobody can see who has signed 2026-12-15c or 2026-12-16f (16 Dec).
+- [ ] **R3. Fixes while Fahim is away.** Fix a delivered DC and Fix production wait while the Plant Manager is away, because the COO covering him holds no fix approval right. Is that acceptable, or should someone stand in? (4 Dec)
+- [ ] **R4. Fix production for a batch made for several POs.** Today it is refused (D-396). Do you want it? (4 Dec)
+- [ ] **R5. Who is told about each kind of DC fix.** The notice roles per fix kind are marked "not confirmed" in D-395 (4 Dec).
+- [ ] **R6. Refuse a batch with no approved COA, and refuse bags that match no cleared run.** You answered "refuse" on 27 Oct, but the panel text changed the same day. The final ruling is not confirmed.
+- [ ] **R7. Who may withdraw an inspection.** Majid (Production Manager) cannot; only the QA Inspector, Plant Manager and COO can. The QA officers' menu also has no QA inspection link (found 11 Dec).
+- [ ] **R8. The same sales tax invoice number on 2 DCs.** O2S does not check it today. Should it warn? (16 Dec)
+- [ ] **R9. Sign-out after 30 days.** A sign-in older than 30 days still leaves an open sheet over the sign-in page. Do you want the same tidy-up as the password stop? (7 Dec)
+- [ ] **R10. Phase E asks.** Today in 2 columns; the urgency order on Today; money in the plant pulse, which conflicts with your phase B ruling of no money (27 Nov).
+- [ ] **R11. Top bar for the next role.** Warehouse is done; the next role is not chosen (27 Nov).
+- [ ] **R12. Audit batch 2 inputs.** F18 whether the KAMs are to use O2S; F10 whether raw material lots get a number at receipt; F9 who decides on returns and where returned stock goes; F5 how the packer picks the lot when a batch has several; F2, F3 and F4 approval only (19 Nov).
+- [ ] **R13. Audit batch 3 inputs.** F13 your ruling on the lead-time formula (FO-43), capacity per line and who plans; F1 your ruling on D-016, server-side actions, the real cure for save clashes; F8 approval only (19 Nov).
+- [ ] **R14. Live data decisions.** 2,857 Kg/L of packed stock on lines closed short or packed beyond the order is still counted as ready (largest 1,000 Kg Max Sulfur, Maxim PO 21301); DC 11 (PO 00453) is counted with no gate pass; 22 old lab-template keys match no product; a duplicate "Vital Agri Centers" customer with 0 POs; "Tornado-" with a hyphen against "Tornado" on older orders; Ali Raza's 4,000 Kg claim on HG26026, PO 0254 (27 Aug to 17 Nov).
+- [ ] **R15. Brand owner beside the name.** You ruled Option 2 on 2 Nov; still to confirm what "Vital Agri" as owner means for the 7 client products, and the "Tornado-" dash.
+- [ ] **R16. Rule 97 and the review skill.** On 16 Dec the new rule (walk the user's path end to end) was offered to you as 2 save cards, one for the rule book and one for the review skill. I cannot see whether you saved them.
+
+## 2. Waiting on people (no build needed)
+
+These need a person in the team to act or answer. Status since the date given is not confirmed.
+
+- [ ] **P1. Brief 2026-12-15c: 8 people have not signed.** Yawar, Ali Raza, Muhammad Asif, Muhammad Ali, Irfan, Mamoon, Umer and Ahmer. You ruled all 8 sign, no exceptions (16 Dec, 18:40).
+- [ ] **P2. Brief 2026-12-16f: Shoaib and Zain to sign.** It confirms the new Warehouse page (16 Dec).
+- [ ] **P3. Majid: where are batch VP26020's 60 Kg?** VP26020 made 300 Kg; O2S holds 240 Kg. Once he says, he records it with Fix production (4 Dec).
+- [ ] **P4. Majid: VU26196.** 2 identical 3,500 Kg entries 29 seconds apart on 25 Nov: a double entry or 2 runs?
+- [ ] **P5. Majid: older data points.** V Germinator Pro batch typed "VG 26002" and "VG  26002", and the product spelt 2 ways (26 Nov); BS26001's returned 500 Kg row (30 Oct); VAN6JW001 should be VAN6JE001 (1,632 Kg on DC 5224 and 5229; he raises the correction, you approve; 10 Oct).
+- [ ] **P6. Majid: his 8 points on Start shift and Close shift,** including whether each packing in-charge always packs on the same line. Waiting since 21 Nov; it blocks D1 and D2.
+- [ ] **P7. Himayat: the base name on the COA** for Max Amino and Tornado packed from Liquid Bio Stimulant or Amino Acid (4 Dec).
+- [ ] **P8. Shoaib: print DC 5310 again** (revised, same number; 4 Dec).
+- [ ] **P9. Floor: the 165 printed MAXZ10507 bags** read as bulk VT10507; they must be emptied or relabelled before they are repacked (11 Dec).
+- [ ] **P10. Maxim PO 22867.** The team was to close the Max Zinc and Enroot lines short themselves (14 Dec), and Majid was to pack Green Phosphate from NP26010 on a COBO PO (11 Dec).
+- [ ] **P11. The 2 old Vibrant lines still to ship:** COBO-2612-1658 (2,000 L) and DLR-PB-SHE-013-2612-8200 (200 L). They keep the name Vibrant when packed (15 Dec).
+- [ ] **P12. You: monthly client sales targets** in Sales & Budget, which the Morning view reads (21 Oct).
+- [ ] **P13. You: commit the handoff file.** The live-check line of build 2026-12-16i was written after your push; it goes with your next commit.
+
+## 3. Built, but not yet used or confirmed by the real people
+
+Each feature is live. It counts as tested only when the person who uses it has done it once on a real case.
+
+- [ ] **U1. Fix a delivered DC, 4 of its 5 fixes.** Saad used "Less went than the DC shows" once (DC 5349, approved, 16 Dec). Nobody has used "A whole PO did not go", "Left off the DC", "Wrong batch on the bags" or "Repacked from other stock" yet.
+- [ ] **U2. The invoiced tick.** No DC was marked at the 16 Dec check. Ismaeel or Basit marks the first one; the earlier-days count starts on 1 Jan 2027.
+- [ ] **U3. Customer will not lift, and Fix this.** No case and no Fix ask raised yet (15 Dec).
+- [ ] **U4. The Morning view pages (Power BI look).** Each person to open and use their own page (16 Dec).
+- [ ] **U5. Fix production.** VP26020 is to be the first use (4 Dec, see P3).
+- [ ] **U6. FOC lab grade samples,** start to end by the Plant Manager and the QCM (live 29 Nov).
+- [ ] **U7. Review truck:** the time left and the refusal after 2 hours, on a real truck that runs out of time (30 Nov).
+- [ ] **U8. Warehouse page and the Left to ship downloads,** by Shoaib and Zain on their own logins (17 Nov).
+- [ ] **U9. The production and packing record,** used by Majid (18 Nov).
+- [ ] **U10. Closing a small remainder:** a new PO, a reopen card and a late pack, seen live (30 Oct).
+- [ ] **U11. Lab and report views by role:** the Lab Rep's Today and Lab screen, a real failed lot, real KAM, Lab Rep and QA Inspector logins on Reports (13 Oct).
+- [ ] **U12. The Back bar on prints,** on your own phone (13 Oct).
+- [ ] **U13. Near expiry.** The first job is due about Feb 2027.
+- [ ] **U14. Preview as and the password rule.** The System Administrator to use Preview as once, and the first password changes from 10 Dec to be seen (7 Dec).
+
+## 4. Ruled by you, ready to build
+
+You have ruled on each; a design page comes first where noted.
+
+- [ ] **B1. Every "Open" button says what it opens** (ruled 2 Nov).
+- [ ] **B2. "Printed" shows only after a real print** (ruled 2 Nov).
+- [ ] **B3. Brand owner beside the name,** only where 2 active products share a name (Tornado- VAN, Tornado 500 ML UDPL). Picture first; see R15 (ruled 2 Nov).
+- [ ] **B4. Products get ids and merge row by row in a save clash;** audit rows the same. Today a clash takes the whole product list from one side (30g, ruled 2 Nov).
+- [ ] **B5. Reopening a closed-short line asks for a new committed date.** Design page still to draw (ruled 30 Oct).
+- [ ] **B6. Split a line at loading in whole bags only,** refusing a part bag. Applies only once a split at loading is built (ruled 27 Oct).
+- [ ] **B7. Top bar for the next role,** once you choose it (R11).
+
+## 5. Designed or asked, waiting before the build
+
+Nothing here is written to code until the flow is agreed (your 19 Nov rule).
+
+- [ ] **D1. Start shift and Close shift (F17).** Design version 3 agreed 20 Nov; waits for Majid's 8 points (P6).
+- [ ] **D2. Labour utilisation.** Phase 1 headcount × task × hours per production and packing shift; phase 2 named workers from HRMS; cost later in C2M. After D1 and the audit batches. Design page published (18 to 19 Nov).
+- [ ] **D3. Bulk-first production.** Every item recorded into a bulk batch as really made, packed per PO from it; the PO limits packing, not recording. Needs a page with 2 or 3 options (4 Dec).
+- [ ] **D4. Audit batch 2 (medium).** F18 a KAM page; F10 supplier lot at receipt; F9 a return flow; F2 totals worked out from the records; F3 customers and POs by id (local database first); F5 each packing run records its lot; F4 the shift entry as the only record of production. Waits for R12.
+- [ ] **D5. Audit batch 3 (large).** F13 a production plan; F1 server-side actions; F8 the app split into parts. Waits for R13.
+
+## 6. Weak points to improve
+
+Found in reviews and left as they are. Each needs a small fix or your ruling; none blocks daily work.
+
+**Fixes and corrections (Dec):**
+
+- [ ] **W1. Vibrant rename leftovers.** Vibrant stock cannot be moved to a Humi Grow Plus (Vibrant) PO; Divert still offers both names; a batch made for several POs shows both names until a line is picked; the move approval warning is worded wrongly for a COO who asked the move himself (15 Dec).
+- [ ] **W2. Correct a record, Add shipment record.** It still counts Kg on a complaint hold and is not checked against the latest records (15 Dec).
+- [ ] **W3. Reverse from an old correction sheet** is not checked against a new truck; a case action saved under a second before a truck's save is merged unchecked (15 Dec).
+- [ ] **W4. DC fixes write absolute numbers,** so 2 saves at the same moment may keep only 1; the approve path uses the weaker up-to-date check; marking a delivery does not skip a voided DC row; the DC fix preview hides some errors (16 Dec, older code).
+- [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
+- [ ] **W6. Invoiced tick.** A mark by a person who has left cannot be undone by anyone; a number cannot be edited, only undone and marked again (16 Dec).
+- [ ] **W7. Morning view.** The Production Manager's by-product table can show 1 product twice; the footer says "Read only" though the Finance page links to the invoice sheet (16 Dec).
+- [ ] **W8. 2 bases.** A 2-base line can show on the batches of both bases (by design, watch it); What to make still counts per line, not per base (4 Dec).
+
+**Corrections (3 Nov):**
+
+- [ ] **W9.** Correcting an invoice price does not redo the per-pack price; the CFO and COO can type the PO customer as free text; Correct the PO stays open on delivered and closed-short orders; no Correct button for a shipment; with corrections OFF, "Record the packing against a batch" still writes.
+
+**Access and KAM (2 Nov):**
+
+- [ ] **W10.** VGreen POs belong to no KAM; 2 KAMs named BKK both see BKK complaints; white-label names in the FOC product list; some sign-offs have a single signer.
+
+**Trucks, QA and complaints (Oct):**
+
+- [ ] **W11.** QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck against pallet batch; Truck came back names only the first PO on a multi-PO truck; complaint hold fields are single (2 people in the same second could clash); Warehouse can clear a QA hold; no real complaint has gone through yet.
+- [ ] **W12.** Provisional release: Defer allowed on its jobs, the release sheet does not show HA pending, divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once).
+
+**Reports (17 Nov):**
+
+- [ ] **W13.** The Excel button writes CSV named .xls; CSV formula characters are not made safe; Bags left can be summed in Custom summary; oldest packed counts runs on a planned truck.
+
+**Older (Sep):**
+
+- [ ] **W14.** Delivery has no refused, short or damaged outcome; DC and gate pass numbers are not given by the server; the COO can run a whole truck alone; rework, hold and correct use browser boxes and the COA deviation note can be empty; old screens not in the new look (Customers, Lists, Correct a record, Reconcile, Production frame, pop-ups); the bench sheet on a phone; the late reason not on the order journey.
+
+## 7. Tests and records
+
+The test suite at build 2026-12-16i: 176 files, 18,295 checks passed, 3 failed (T1 only).
+
+- [ ] **T1. 2 tests fail only because of the date.** nl1215a (2 checks) and nl1215b (1 check) were written for 15 Dec. They should use a fixed test date; then the suite is fully green.
+- [ ] **T2. dcreject28a's speed check** fails only when 6 test files run at once; alone it passes.
+- [ ] **T3. accessmoved.test.js sets no exit code** (checked 16 Dec).
+- [ ] **T4. A guard test** for rights or screens added after D-357 is still to write (3 Nov).
+- [ ] **T5. System Documentation API-02 and API-11** still say O2S reads the role from the token; since 29 Oct it asks the server (checked 16 Dec). TS-06 (review reports) and TS-07 (security register S-01 to S-09) have no recent rows.
+- [ ] **T6. docs/FAULT-REGISTER.md and docs/OPEN-ITEMS.md are stale;** the handoff file and this list are the live sources (3 Nov).
+- [ ] **T7. Dead code to remove:** the old rpTrace table, the old lab rep functions (labSetRep, labExtendRep, labRepWaiting), the Dashboard code with no menu entry.
+- [ ] T8. No test covers the refresh receiving an older reply, or the server's revision after a save (A1, A2). Re-run of 16 Dec, 23:50: 176 files, 18,295 passed, 3 failed (T1 only), unchanged.
+- [ ] T9. More dead code found on 16 Dec: saveShip and renderShipModal (they update Dispatched without the run Kg), coaReject, voidProdEntry; 2 different financial-year helpers named fyKey.
+
+## 7A. Found in the code and UX/UI audit of 16 Dec 2026
+
+A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, business flows, screens), and every Major item checked again in the code. None of these repeats an item above. Nothing was changed in the app. Major = it can lose or corrupt data, show wrong stock, or block a daily job. Suggested first: A1, A2, A11, A12, X1, X3.
+
+**Code: data and saving**
+
+- [x] A1. Major. The 7-second refresh can undo a save that has just landed. After the download returns, it does not check again whether a save started or whether the reply is older, and 2 refreshes can overlap. A gate pass just issued can vanish from the screen (o2s.html:4719, startSync).
+
+  Done 17 Dec 2026, build 2026-12-17a (decision D-424). The refresh never runs twice at once, gives up a stalled download after 45 seconds, and merges only a newer copy when no save, box or field came meanwhile. Test sync1217a, 38 checks; with the fix switched off it loses the gate pass, as before. Ready to push, not pushed.
+- [x] A2. Major. After a save, the server reads the revision in a second step. If another save lands in between, the first person is told the wrong revision, and their next save can overwrite the other change (server.js:159, setStateGuarded; return the base revision + 1 instead).
+
+  Done 17 Dec 2026, build 2026-12-17b (decision D-425). The server now tells each save its own number (the base + 1 from the guarded write, with no second read); a save without a number is a loop of guarded writes. Test srvrev1217b, 21 checks; against the old server it shows Saad's change overwritten. The fix is in server.js, so it reaches live with the deploy. Ready to push, not pushed.
+- [x] A3. Major (a risk, not seen). The server accepts any body as the whole O2S data and keeps no earlier copy. One faulty save replaces everything; recovery is only a manual snapshot (server.js:835). Check the shape, and keep the last few copies.
+
+  Done 17 Dec 2026, build 2026-12-17c (D-426). The server refuses a save that is not O2S data or would remove more than half of the orders; the person sees Not saved with the reason, the change stays on screen, and nothing is written. The year-end reset and Import a snapshot are still allowed. A copy is kept every hour, the newest 24, in a new table (migration O002: apply to your local database first, production when you choose; until then saves work as before, without copies).
+- [x] A4. The same merge is written 4 times with different rules for an older reply (o2s.html:4171, 4735, 5104, 15784). A1 comes from this. One shared helper.
+
+  Done 17 Dec 2026, build 2026-12-17d (D-427). One merge and one rule for all 4 ways other people's changes come into a screen. A close or an approval made while a save of yours is still on its way, or failing, now says check again and decides nothing.
+- [x] A5. In a save clash, lists whose rows have no id keep one side only: sample history, batch allocations, the batches on a shipment or inspection, correction changes, move lots. 2 people acting at once lose one row (o2s.html:4085).
+
+  Done 17 Dec 2026, build 2026-12-17e (D-428), for the running records: a sample's history and feedback, correction changes, truck batch changes and QA history, the audit trail and the action log now keep both people's entries in a clash. The review showed that allocations, shipment and truck batches, move lots and lab results must not be merged this way (they are read by order or go with a total), so they move to A21.
+- [x] A6. Line totals Dispatched and Delivered can lose one of 2 additions made at the same moment, and no check notices. Add a Needs you check that each equals the sum of its trucks (lineIssues, o2s.html:13006).
+
+  Done 17 Dec 2026, build 2026-12-17f (D-429): each line's Dispatched and Delivered are checked against its trucks. A line that disagrees is listed on Back Office Needs you (COO, Plant Manager, Supply Chain) and shows on the order line. Nothing is changed automatically; the trucks are the record. On the copy of 29 Nov all 298 lines agree. The fix itself is A22.
+- [x] A7. Every load and every refresh runs 61 data passes, including one-time fixes already applied (fixDC5305V1 and others). Retire the applied ones (ensureState, o2s.html:3647).
+
+  Closed 17 Dec 2026 by measurement, no code change. On the copy of 29 Nov (6.2 MB) all 61 passes take about 30 ms in total. Each applied one-time fix stops at its own mark in under 0.1 ms, so retiring them would save under 1 ms. They also repair an older copy brought back with Import a snapshot. On data already loaded once, none of them changes anything. Almost all the time is in 2 passes that work every load (lot shipped Kg 9 ms, brand names 8 ms). The passes run when O2S opens and when another person's save is merged in, not on every 7-second refresh. The bigger gain is A8, the size of the action log.
+- [x] A8. The action log has no limit: 5,617 rows, about 940 KB, 23% of each save in the 29 Nov copy. A save took 9.3 s. Archive old rows out of the saved data.
+
+  Done 17 Dec 2026, build 2026-12-17g (D-430), your choice "Compress each save": every save is now sent zipped, 0.47 MB instead of 4.0 MB on the copy of 29 Nov, so Saved shows sooner, most of all on a slow connection. Nothing in the data is moved or changed, and the server needed no change. An older browser that cannot zip sends as before. The action log itself still grows: archiving it is A23, if wanted later.
+- [x] A9. The up-to-date check waits only 4 s for your own save, but a save takes 9 s or more (srvUpToDate, o2s.html:15777).
+
+  Done 17 Dec 2026, build 2026-12-17h (D-431): a sheet that checks the latest records (approving or refusing a stock move, a production fix, a DC fix, a case step, a truck sheet) now waits for your own last change while it is on its way, up to 30 seconds, and says Waiting for your last change to save. If it still has not saved, the sheet says to wait for Saved, not that someone changed the records. If it failed, it points to the red note.
+- [x] A10. New PO: the PO number on the form is not the one saved. Cobo, Vgreen, Farmer and Dealer numbers are drawn at random again on Submit (genPO, o2s.html:7851, 8005, 8221). Duplicates are checked only on the device.
+
+  Done 17 Dec 2026, build 2026-12-17i (D-432): for Cobo, VGreen, Farmer and Dealer orders the PO number is chosen once, shown on the form and saved as shown. It changes only with the channel, the outlet, the dealer or the month received. It never takes a number another order already has; if one is taken just before Submit, O2S gives a new one and says so. 2 people given the same number at the same moment are warned when their saves meet. Still open: no screen to renumber a PO (the COO settles a clash by hand), and the server itself does not refuse a duplicate.
+- [x] A20. The quick refresh before a small-remainder close (tinyFresh, o2s.html:5130) drops only an older reply; it does not check whether a save started or is still out during its download, as the 7-second refresh now does (found in the A1 review, 17 Dec).
+
+  Done 17 Dec 2026 with A4, build 2026-12-17d (D-427). The small-remainder close no longer brings in an older copy over a save that is on its way; it says it could not check and closes nothing.
+- [ ] A21. Lists that are read by their order or go with a total still keep one person's copy in a save clash: lab results on a certificate, a batch's allocations to POs, the batches on a shipment or truck, the lots of a stock move, checklists, master lists. Each row needs its own id first, and the code that reads them by position must read by id (found in the A5 review, 17 Dec). Also: a server row without an id is dropped when every local row has one.
+- [x] A22. Needs your ruling. A line whose Dispatched or Delivered does not match its trucks (the A6 check) has no fix: no screen sets these totals. Proposed: a fix on the line, for the COO, that sets both from the trucks with a reason in their name, as "Bring packed back to its records" does. Also from the A6 review (minor): a truck made with control off stores its Kg rounded but adds the unrounded Kg to the line, so several trucks with part Kg could drift past 0.5 and show on the check (none on 29 Nov).
+
+  Done 17 Dec 2026, build 2026-12-17m (D-436). Tahir approved the proposal subject to an independent review reaching the same conclusion. The review, given the problem but not the proposal, agreed on everything except who may press the fix; Tahir ruled COO, Plant Manager and Supply Chain. The line's Fix sheet now offers Set Dispatched and Delivered to the trucks: it needs a reason, checks the latest records, goes on the corrections register, and leaves the trucks unchanged. It is refused where a truck does not say which of 2 lines it carried. A total set to 0 clears its date. Rounding: a truck entered with control off now adds the same whole Kg it stores (unreachable since 17j; no data to repair).
+- [ ] A23. Not chosen on 17 Dec, kept for later: archive action log rows older than 60 days out of the saved data into the server (nothing deleted; line History, who entered a PO and the Morning view of an older day read the archive). About 11% of each save today, and the log grows by about 1,300 rows a month. Only if saves grow slow again.
+
+**Code: business flows**
+
+- [x] A11. Major. A truck dated before the DC go-live date skips loading, gate pass, review and Plant Manager release: it is approved automatically and counted dispatched at once. Neither truck sheet checks the date; a future date is also accepted (mpCreate o2s.html:24339, saveDispatch 24100).
+
+  Done 17 Dec 2026, build 2026-12-17j (D-433): a truck date before 1 Jul 2026 (DC go-live) or after today is now refused, with the reason, on Plan the truck (one PO), Plan a truck (several POs), Add shipment record and a changed date in the truck edit. No truck in the records is dated before 1 Jul 2026 (copy of 29 Nov: 0 of 392), so nothing already entered changes. Still open: the general Correct form could set any truck date, but no screen opens it for a truck; if one is added it must use the same check.
+- [x] A12. Major. Reconcile can put untested or failed stock into QC-cleared diverted. The cap is the whole unpacked remainder, not the approved part, and the pool is marked cleared and can be packed for a customer (saveReconcile, o2s.html:10612). Cap it at the packable quantity.
+
+  Done 17 Dec 2026, build 2026-12-17k (D-434): on Packing finished, QC-cleared diverted now takes at most the part with a final lab approval that is not yet packed or already diverted. A provisional release does not count, because diverted stock keeps no link to its lot. The sheet shows the limit; the rest goes to rework, a by-product, loss, or stays as bulk stock. No batch has ever been diverted (copy of 29 Nov), so nothing recorded changes. Still open (older, in packing): after a divert, ordinary packing could still count the diverted approved Kg again; not reachable today.
+- [x] A13. Packing from the diverted pool is always dated today and asks no Mfg month, unlike Pack (o2s.html:10322).
+
+  Done 17 Dec 2026, build 2026-12-17l (D-435): packing from the diverted pool now asks the date it was packed (future refused, late needs a reason) and the Mfg month read off a bag (a different month is flagged to QA), as Pack. The expiry follows the shelf life shown on the sheet, as Pack. Recycling into a batch is unchanged. This reverses one part of D-290 (16b), which had grouped this pack with the correction sheets; no reason was recorded there. Still open (older, also on Pack on a run): a short-closed line refuses a back-dated pack from before the close.
+- [x] A14. The closed-short figure counts packed stock that still ships, and is fixed when the close is asked, not when approved (o2s.html:4909). Example: ordered 10,000, packed 8,000, delivered 5,000 gives 5,000 closed short; the real gap is 2,000.
+
+  Done 17 Dec 2026, build 2026-12-17n (D-437). Tahir picked option B (close now, the stock follows). Closed short is now ordered, less delivered, less packed stock still to ship, and a close is approved on today's figures. Asking to close with packed stock still at VAN needs one of 2 answers: it will ship to this customer, or the Not lifted case is raised first (QA withdraws the inspection, the run goes back to its batch). The line stays on Shipments until the last Kg ships or is reversed. The 11 old lines (1,857 Kg) are listed on Supply Chain's Today as Closed short, packed stock here.
+- [ ] **A15. ← RESUME HERE.** 2 rules for packing onto a closed-short line: Pack allows bags packed on or before the close day; PO-direct Pack and Divert refuse them all (o2s.html:10676, 10940).
+- [ ] A16. Correct a record, Add missing packing: no closed-short check and no date check, so Kg can be added to a closed line with a future date (dfSubmitPacking, o2s.html:7487).
+- [ ] A17. Correct a record, Add shipment record: the delivered date is not checked; delivered before dispatch, or in the future, is accepted (o2s.html:7569).
+- [ ] A18. QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
+- [ ] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
+
+**Screens (UX/UI)**
+
+- [ ] X1. Major. A tap on the grey area around a box closes it and throws away what was typed, with no question. Esc does nothing (o2s.html:3552). Ask "Discard what you typed?" first.
+- [ ] X2. Major. Form errors come one at a time in a toast that fades, and no field is marked. A packer may tap Pack 5 times to find 5 problems (Pack, PO-direct Pack). Check all rules at once and mark the fields in red.
+- [ ] X3. Major. A quantity above the limit is cut down without a word. Typing 5,000 when 4,200 is left saves 4,200 (doPack o2s.html:10932, submitProdQty 10675). Refuse it and say the limit.
+- [ ] X4. Major. Tables are 11.5px on every screen, phones included; the size button is hidden (o2s.html:1390, 2922). At least 13px on phones.
+- [ ] X5. The same close button has 4 names: Cancel (47), Close (27), Later (23), Back (9). On the stock-move box, Close sits beside "Cancel the request", which deletes the request.
+- [ ] X6. Refuse and Remove look like Approve (green or blue). Add one red-outlined style for Refuse, Remove and Cancel the request.
+- [ ] X7. Many buttons and chips are 26 to 36px high; 44px is the phone standard.
+- [ ] X8. Warnings inside forms are 10.5 to 11px, for example the Pack form's bag-month warning. At least 13px on phones.
+- [ ] X9. Boxes do not work for keyboard or screen-reader users: no dialog role, focus not moved in or back, and only 53 of about 492 labels are linked to their field.
+- [ ] X10. Quantity fields do not open the number keypad (3 of 70 do), and a mouse wheel over a field changes the number.
+- [ ] X11. Messages that do not say what to do: "Network error", "Shipment not found", "COO only", "Enter a valid qty". Say whether it saved and who to ask.
+- [ ] X12. Mfg month is picked from a list in Pack but typed as YYYY-MM in Correct a record.
+- [ ] X13. Cancel shipment asks "Cancel this shipment?" first and only then says it is already delivered (cancelShip o2s.html:24495).
+- [ ] X14. On a phone, the keyboard can cover the Save button in a box (90vh, not 90dvh).
+- [ ] X15. Small: short forms not explained on job cards (COA, DC, PR, RM, Bilty); a card titled only "Run"; light grey text below contrast in 2 places; tables that scroll sideways give no hint; 4 stacked style layers in the CSS make look changes slow.
+
+## 8. Parked by you, other modules and security
+
+Parked items are built only if you ask.
+
+- [ ] **K1.** Client PO attachment on New order (parked 26 Aug).
+- [ ] **K2.** PO confirmation document for the customer (29 Aug).
+- [ ] **K3.** Public sample tracker /sample/{ref} on van.com.pk (3 Oct).
+- [ ] **K4.** Approver names on old lab reports, confirm then correct (3 Oct).
+- [ ] **K5.** Board write-up of the independent reviews (offered 25 Sep).
+- [ ] **K6.** Small old faults: apostrophe quoting in onclick, dead CSS, header words not reachable by keyboard (30 Nov).
+- [ ] **O1. C2M reads a reopened O2S line as closed** (1 line in apps/c2m/c2m-o2s.js). It belongs to a C2M session; not confirmed whether done (29 Oct).
+- [ ] **O2. Security.** Findings are kept only in docs/SECURITY-REGISTER.md (now S-01 to S-28; S-28 added 16 Dec), per CLAUDE.md §2A.
+
+## 9. Closed since the 30 Nov list
+
+These were on the 30 Nov list, or asked since, and are now done.
+
+| Date | Build | What was done |
+| --- | --- | --- |
+| 16 Dec | 2026-12-16h, 16i | System Documentation brought up to date with every build of 16 Dec; test register lists every test in 1 table |
+| 16 Dec | 2026-12-16c to 16g | Fix a delivered DC: Less went than the DC shows, packing date on each run, A whole PO did not go (pick the PO, tick its products), pack warning; brief 2026-12-16f |
+| 16 Dec | 2026-12-16b, 16e | Morning view rebuilt in the Power BI look, 8 pages; truck and PO comments, Why your jobs wait and the production record link brought back |
+| 16 Dec | 2026-12-16a | Invoiced tick for Finance |
+| 15 Dec | 2026-12-15c, 15d | Vibrant renamed Humi Grow Plus (Vibrant); brief 2026-12-15c; Morning view in 2 columns (since replaced by 16b); scroll smoothness closed |
+| 15 Dec | 2026-12-15a, 15b | Fix this on 5 records; the customer will not lift case with its 7 follow-up points |
+| 12 Dec | 2026-12-11a | The unshipped 660 Kg of Max Zinc (PO 22867) released by a one-off COO correction (D-401) |
+| 7 Dec | 2026-12-07a | Preview as, for the System Administrator |
+| 5 Dec | 2026-12-05a | Password rule from the platform shown in O2S |
+| 4 Dec | 2026-12-04a to 04f | DC 5310 corrected; Fix a delivered DC and Fix production; base change for Max Amino and Tornado; Production counts both bases (Rule 2) |
+| 30 Nov | 2026-11-29j to 30l | DC 5305 (200 Kg to Fahad Basraa) corrected; time left on Review truck; no review after the 2 hours; Warehouse top bar |
+| 29 Nov | 2026-11-27i | Max Sulfur PO 23214: Bring packed back to its records |
+| Before 4 Dec | — | AM26002 settled; Tornado- 80 on COBO-2611-9374 delivered; the 16 Dec 5-questions document replaced Shoaib's missing 20 Oct questions |

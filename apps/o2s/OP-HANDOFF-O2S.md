@@ -8898,3 +8898,15 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List doc: A14 ticked (rev 31).
 - NOT PUSHED: 17h to 17n.
 - Next: A15, unless Tahir says otherwise.
+
+
+## 17 Dec 2026 - session close (O2S) - RESUME FROM A15
+
+- Module: O2S. Session closed at Tahir's request after A14.
+- The Pending List is saved in the repo: apps/o2s/O2S-PENDING-LIST.md (a copy of the live Claude Doc "O2S Pending List", rev 31; the live doc stays the master: https://claude.ai/artifact/QDBQJ8MfSXa6avFfe6TtYP). Done items carry [x] and a Done line; A15 is marked RESUME HERE.
+- Done this session: A1 to A14, A20, A22 (A7 closed by measurement). Pushed: A1 to A8, A20. NOT PUSHED: builds 2026-12-17h to 17n (A9 to A14, A22), plus this entry and the pending list file.
+- Open decision for Tahir: SC_SHIPS_DAYS = 30 (how long an "it will ship" answer on a closed-short line holds before Supply Chain is asked again). Not confirmed.
+- Next session: declare O2S, read this entry and O2S-PENDING-LIST.md, then start A15 (2 rules for packing onto a closed-short line: Pack allows bags packed on or before the close day; PO-direct Pack and Divert refuse them all). After the build, tick A15 in the live doc (listItem ids start m40ecckw26r.; search "A15.") and update the file copy.
+- Test baseline: 190 files, 18,696 passed, 3 failed (T1 only: nl1215a 2, nl1215b 1).
+
+- Correction (same day, checked with git): Tahir has already committed and pushed builds 17h to 17n (commits A11, A12, a13, A14; main in step with origin/main, the A14 commit includes the review fixes). The "NOT PUSHED" lines in the 2 entries above are out of date. Still to commit and push: this handoff file and O2S-PENDING-LIST.md.

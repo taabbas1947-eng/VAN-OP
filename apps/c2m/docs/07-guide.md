@@ -296,3 +296,6 @@ New job "Set a printed MRP" (CFO, COO; list.revise) replaces "Give a VAN brand p
 
 ## 8 Dec 2026 (change list 2026-12-08a, D-238)
 "Set a printed MRP": a higher MRP needed for a new price is typed with that price in the master price table; it waits for the COO and takes effect with the price. "Change VAN brand list prices": a price above the MRP needs a higher MRP in the last column, in the same send. "Download a price list": an extended PDF prints "Extended on".
+
+## 17 Dec 2026 (change list 2026-12-17a, D-239)
+"Download a price list" and the price list builder: a list without the Pack size column shows each product with its pack in the name, on the page and on the PDF ("Vital Potash 5 kg", "Vital Potash 20 kg"), on every list. A farmer, Website or MRP PDF printed from 3 to 17 Dec without Pack size showed the name without the pack; opened again it shows the full name under the same number. A distributor, dealer or white label document issued before 17 Dec without Pack size, opened again, also shows the pack in the name under the same number. Shown to the people who make the lists and to the KAMs who download them (What's changed).

@@ -34,6 +34,13 @@ const fmtD = s => { if (!s) return ''; const p = String(s).slice(0, 10).split('-
 
 /** The farmer list writes the pack inside the product name ("Nutrivant K 25 kg"); print the name and the pack apart. */
 const splitPack = p => { const m = /^(.*?)[\s·,(-]*(\d[\d,]*(?:\.\d+)?|\.\d+)\s*-?\s*(kgs?|l|ml|gm|g|liters?|litres?|ltrs?|lit)\.?\)?\s*$/i.exec(String(p || '').trim()); if (!(m && m[1])) return { p: String(p || ''), pack: '' }; const u = m[3].toLowerCase(); return { p: m[1].trim(), pack: `${Number(m[2].replace(/,/g, ''))} ${u.startsWith('kg') ? 'kg' : u === 'ml' ? 'ml' : u === 'g' || u === 'gm' ? 'g' : 'L'}` }; }; // also Liter, Litre, Ltr, 05-kg and (01 Liter) (live check of D-122)
+/** D-239 (Tahir, 17 Dec 2026): a distributor, dealer or white label row keeps its pack in its own field; on a list printed without the
+ *  Pack size column it prints the name with the pack after it ("Vital Urea 25 kg"), as a farmer row does. A name that already ends in
+ *  that same pack by size ("Old Mix 10 kg", "Brand 05-kg", "Zinc 1 Ltr" with "1000 ml") or as written ("Brand 25 Kg Bag", "Brand 2 x 5 L"),
+ *  or a row with no pack, prints as it is.
+ *  keepSize: the number and the unit of a size at the end of a name are joined by a non-breaking space (review of D-239). */
+const withPack = (name, pack) => { const n = String(name == null ? '' : name).trim(), k = String(pack == null ? '' : pack).trim(); if (!n || !k) return n; const sz = t => { const m = /^(\d[\d,]*(?:\.\d+)?|\.\d+)\s*-?\s*(kgs?|l|ml|gm|g|liters?|litres?|ltrs?|lit)\b/i.exec(String(t || '').trim()); if (!m) return null; const v = Number(m[1].replace(/,/g, '')), u = m[2].toLowerCase(), th = u === 'ml' || u === 'g' || u === 'gm'; return (th ? v / 1000 : v).toFixed(6) + (u.startsWith('kg') || u === 'g' || u === 'gm' ? 'kg' : 'L'); }; const a = sz(splitPack(n).pack), nn = n.toLowerCase().replace(/\s+/g, ' '), kn = k.toLowerCase().replace(/\s+/g, ' '); return (a && a === sz(k)) || nn === kn || nn.endsWith(' ' + kn) || nn.endsWith('(' + kn + ')') ? n : `${n} ${k}`; };
+const keepSize = s => String(s == null ? '' : s).replace(/(\d)[ \t]+(?=(?:kgs?|l|ml|gm|g|liters?|litres?|ltrs?|lit)\b\.?\)?\s*$)/i, '$1\u00a0'); // the size never breaks across 2 lines ("5" then "kg")
 /** Size of a pack in kg or L, from the saved size, else from its text (ml and g are thousandths). */
 const packSize = r => { if (Number(r.size) > 0) return Number(r.size); const m = /^([\d.]+)\s*(kg|L|ml|g)\b/i.exec(String(r.pack || '').trim()); if (!m) return null; const v = parseFloat(m[1]); return /^(ml|g)$/i.test(m[2]) ? v / 1000 : v; };
 const money2 = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -42,15 +49,15 @@ function rows(aud, data, reasons = {}) {
   if (aud === 'wl') return data.wl.map(r => {
     const ch = r.prev ? (r.cur - r.prev) / r.prev * 100 : null; // null = a new price, no previous
     const k = 'p' + r.packId;
-    const sz = packSize(r); return { product: r.brand, spec: r.spec || '', pack: r.pack, cur: r.cur.toFixed(2), ppack: sz != null ? money2(Math.round(r.cur * sz * 100) / 100) : '', prev: r.prev != null ? r.prev.toFixed(2) : '', chg: ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
+    const sz = packSize(r); return { product: r.brand, spec: r.spec || '', pack: r.pack, _full: withPack(r.brand, r.pack), cur: r.cur.toFixed(2), ppack: sz != null ? money2(Math.round(r.cur * sz * 100) / 100) : '', prev: r.prev != null ? r.prev.toFixed(2) : '', chg: ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
       reason: reasons[k] != null ? reasons[k] : (r.reason || (ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Raw material cost change' : 'No change')), eff: fmtD(data.eff), _k: k, _ch: ch, _fam: r.fam || null, _famName: r.famName || null }; // _ch: the page's reasons list (push 10e)
   });
   if (aud === 'dist') return data.list.map((d, i) => {
     const ch = d.prev ? (d.now - d.prev) / d.prev * 100 : null; const k = 'd:' + d.p + '|' + (d.pack || ''), k0 = 'd' + i; if (reasons[k] == null && reasons[k0] != null) reasons = { ...reasons, [k]: reasons[k0] }; /* keyed by product and pack (1.0.3: the list re-sorts A to Z); documents issued before keep their reasons by position */ const noPrice = d.now == null; // null = no previous price: "new", never "0.0%" (defect 12)
-    return { product: d.p, spec: d.d, pack: d.pack, cur: rs(d.now), fed: rs(d.fed), prev: rs(d.prev), chg: noPrice ? '' : ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
+    return { product: d.p, spec: d.d, pack: d.pack, _full: withPack(d.p, d.pack), cur: rs(d.now), fed: rs(d.fed), prev: rs(d.prev), chg: noPrice ? '' : ch == null ? 'new' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%',
       reason: reasons[k] != null ? reasons[k] : (noPrice ? '' : ch == null ? 'New price' : Math.abs(ch) > 0.01 ? 'Price revised' : 'No change'), mrp: rs(d.mrp), rrp: rs(d.rrp), terms: d.terms === 'TBD' ? 'As agreed' : d.terms, _k: k, _ch: noPrice ? undefined : ch, _g: d.g };
   });
-  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp), rrp: rs(d.rrp), _g: d.g }; });
+  if (aud === 'dealer') return data.list.map(d => { const p0 = d.net != null ? Number(d.net) : d.nsv != null ? Number(d.nsv) : null; /* D-202: 1 price per pack (net = the price on new rows); an older document prints as issued (review) */ return { product: d.p, spec: d.d, pack: d.pack, _full: withPack(d.p, d.pack), cur: rs(p0), disc: d.disc ? (d.disc * 100).toFixed(1) + '%' : '', netfed: rs(d.netfed != null ? d.netfed : p0 != null ? Math.round(p0 * (1 + lib.fedPct(data.fedPct) / 100) * 100) / 100 : null), frp: rs(d.frp), mrp: rs(d.mrp), rrp: rs(d.rrp), _g: d.g }; });
   if (aud === 'mrp') return mrpRows(data.list);
   const col = aud === 'farmer_sn' ? 'sn' : aud === 'farmer_snc' ? 'snc' : 'pb';
   return data.list.map(f => { const z = splitPack(f.p); return { product: z.p, spec: f.d, pack: z.pack, _full: f.p, cur: f[col] != null ? rs(f[col]) : '', _g: f.g }; });
@@ -116,7 +123,12 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
   doc.fillColor(MUTED).font('Helvetica').fontSize(8.5).text(t.sub, 46, by + 21 + h1, { width: cw2 }).text(basis[1], 36 + W / 2, by + 21 + h1, { width: cw2 });
   doc.y = by + bh;
   const F = docFields(aud).filter(f => picked.includes(f[0])); // D-236: an older PDF keeps its Recommended retail price column
-  const R = rows(aud, data, reasons).filter(r => !opt.pub || (r.cur !== '' && r.cur != null)); // review of D-215 (5): the public copy, as its page, lists only packs with a price if (!F.some(f => f[0] === 'pack')) R.forEach(r => { if (r._full) r.product = r._full; }); // an older document, or one without Pack size, keeps the pack in the name
+  const R = rows(aud, data, reasons).filter(r => !opt.pub || (r.cur !== '' && r.cur != null)); // review of D-215 (5): the public copy, as its page, lists only packs with a price
+  // An older document, or one without Pack size, keeps the pack in the name. Fix of 17 Dec 2026: from 3 Dec (4dd7218) this line sat
+  // inside the comment above and never ran, so "X 25 kg" and "X 10 kg" both printed as "X" (tests/page-pdfpack.test.js).
+  // D-239 (17 Dec 2026): distributor, dealer and white label rows carry _full too (withPack), so every list follows this rule, a document
+  // issued before D-239 too (Tahir, 17 Dec 2026: "Show pack too"). keepSize: "5 kg" never breaks across 2 lines.
+  if (!F.some(f => f[0] === 'pack')) R.forEach(r => { if (r._full) r.product = keepSize(r._full); });
   const cols = [['sr', 'Sr']].concat(F.map(f => [f[0], f[1]]));
   const widths = cols.map(([k, l]) => k === 'sr' ? 0.5 : (k === 'product' || k === 'spec' || k === 'reason') ? 2 : String(l || '').split(/\s+/).some(w => w.length > 10) ? 1.45 : 1); // a long word such as Recommended is not broken (review D-122)
   const tw = widths.reduce((a, b) => a + b, 0); const cw = widths.map(w => w / tw * W);
@@ -173,4 +185,4 @@ function pdf(res, aud, data, picked, reasons, opt) { opt = opt || {}; // D-215: 
 
 /** Who issues a price list: 1 place for the PDF and the preview on the page (push 7g, finding 1). */
 const ISSUER = { name: 'Yawar Hussain', role: 'Chief Financial Officer' };
-module.exports = { ISSUER, AUDIENCES, FIELDS, RETIRED, fieldsFor, docFields, rows, title, notes, pdf, FOOTER, BASIS, fmtD };
+module.exports = { ISSUER, AUDIENCES, FIELDS, RETIRED, fieldsFor, docFields, rows, title, notes, pdf, FOOTER, BASIS, fmtD, withPack, keepSize };

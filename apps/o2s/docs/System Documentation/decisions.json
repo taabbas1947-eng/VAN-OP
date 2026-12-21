@@ -23244,6 +23244,39 @@
      "p": "Not changed, open for Tahir: Correct a record > Add missing packing (dfSubmitPacking, a correction path for the COO, Plant Manager and Production Manager) still adds packing to a closed line with no pack-date check and no late-pack record, as before (tests/shortclose.test.js keeps it open on purpose). The pack date is typed and not checked against when the material existed (COA approval, the day it reached the divert pool); a date more than 1 day late asks a reason. Both are as on the Pack sheet since 30 Oct. The Pack sheet also keeps a picked line its date no longer allows (refused at Pack, as before)."
     }
    ]
+  },
+  {
+   "id": "D-440",
+   "title": "The Pack sheet refused Ferti Huma from Potassium Humate: the brand's base in the product list now counts for every PO line (2026-12-21c)",
+   "owner": "Tahir, 21 Dec 2026: reported from the floor with a photo ('system is not allowing to pack Ferti Huma from Potassium Humate bulk')",
+   "rules": [
+    "R-047"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn lineBases (now: the line's base, the brand's main base, then Also packed from)",
+    "fn lineFixBases (Correct a record, counted the brand base since 5 Oct)",
+    "fn doPack (the refusal 'is not packed from', since 2026-12-04f)",
+    "fn submitDivert (the same-product check, now also the brand's base)",
+    "fn applyProductsV1 (the product list builds SEED.brandMap)",
+    "data/snap-2026-11-29.json (both Ferti Huma lines of 4224000021 saved with base Ferti Huma)",
+    "fn guideMyJob (Fixed on 21 Dec), guideRules (A brand that can be packed from more than one base)",
+    "tests/basefix1221c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What happened: the packer picked Potassium Humate batch HG26057, then Ferti Huma and PO 4224000021, and Pack said 'Ferti Huma is not packed from Potassium Humate. Pick a batch of Ferti Huma.' The product list says Ferti Huma is packed from Potassium Humate, but the PO line had been saved with base 'Ferti Huma', the brand's own name (from the old catalogue). Since 2026-12-04f (D-398) the Pack sheet checks lineBases, which counted only the line's own base and the Also packed from list. Correct a record (lineFixBases) already counted the brand's base since 5 Oct."
+    },
+    {
+     "p": "Now: lineBases counts the line's own base, then the brand's main base in the product list, then its Also packed from bases. A line whose base already is the brand's base is unchanged. Everything that asks lineBases follows: the Pack sheet check, Pack from base, the Run sheet, the stuck count and the production count (such a line now counts the ready batches of its brand's base too)."
+    },
+    {
+     "p": "After the independent review (21 Dec): Divert (Pack to a PO) refused the same line from diverted Potassium Humate, as it checked only the line's saved base. It now also takes the brand's base in the product list; Also packed from still does not open Divert (R-047). Changes people will see: the 2 Ferti Huma lines of 4224000021 now show Pack from base on Today instead of Produce, and may show Stuck at packing until the first pack is entered; the run card, Pack from base and the Pack sheet message may name both bases (Ferti Huma + Potassium Humate). Production's To make tab still reads the line's saved base (isPODirectLine) and may still list these lines as their own PO batch: not changed."
+    },
+    {
+     "p": "Lines seen on the snapshot of 29 Nov with a base that is not the brand's base in the product list: Ferti Huma on 4224000021 (2 lines), V-Germinator Pro on DLR-SN-TAN-008-2608-3355, Fruitlish on 7500003954 (fully packed). Not confirmed on live data: the line's saved base itself is not changed, so What to make, the To make tab and the raw material check still read it, and new PO lines can still be saved with the brand's own name as their base (the catalogue's base). Question for Tahir: should the saved base of such lines be corrected to the product's base?"
+    }
+   ]
   }
  ]
 }

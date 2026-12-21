@@ -8953,3 +8953,17 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - No migration, so no message for Ahmer. After the push, tell the team: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - O2S-PENDING-LIST.md: A15 ticked with its Done line; RESUME HERE moved to A16.
 - Not pushed. Next: Tahir commits and pushes with GitHub Desktop, then A16.
+
+
+## 21 Dec 2026 - RESUME HERE (O2S) - fix: the Pack sheet refused Ferti Huma from Potassium Humate, build 2026-12-21c (D-440; not pushed)
+
+- Module: O2S. Reported by Tahir with a photo from the floor: Pack bulk base, batch HG26057 Potassium Humate, brand Ferti Huma, PO 4224000021 (LCI), and the message "Ferti Huma is not packed from Potassium Humate. Pick a batch of Ferti Huma."
+- Cause: both Ferti Huma lines of 4224000021 were saved with base "Ferti Huma" (the brand's own name, from the old catalogue), while the product list says Ferti Huma is packed from Potassium Humate. Since 2026-12-04f the Pack sheet checks lineBases(), which counted only the line's saved base and Also packed from. Checked on data/snap-2026-11-29.json; the toast in the photo names only Ferti Huma, which matches.
+- Fix (o2s.html): lineBases() counts the line's base, then the brand's main base in the product list, then Also packed from. submitDivert takes the brand's base too (Also packed from still does not open Divert, R-047). Everything that asks lineBases follows (Pack from base, Run sheet, the production count).
+- What people will see: the 2 Ferti Huma lines now show Pack from base on Today instead of Produce, and may show Stuck at packing until the first pack is entered. Some screens name both bases (Ferti Huma + Potassium Humate).
+- Guide: guideMyJob "Fixed on 21 Dec (2026-12-21c)" for Production, Production Manager, Plant Manager and COO; rule R-047 text. Changelog 2026-12-21c; BUILD_ID and SYSDOC_VER 2026-12-21c. System documentation: D-440 and the tests.json row; rebuilt, LF restored.
+- Tests: new tests/basefix1221c.test.js, 25 checks; real doPack, submitDivert and lineBases; 15 fail on the 21b code. a15late1221b: the build pin is now "21b or later". Suite: 193 files, 18,849 passed, 3 failed (the date-bound nl1215a 2 and nl1215b 1, as before).
+- Independent review: no data loss. Taken: Divert refused the same pack; wording; the test skips the snapshot part when data/snap-2026-11-29.json is missing (it is not in git).
+- Open, for Tahir: (1) the lines' saved base is not corrected, so What to make, Production's To make tab (isPODirectLine) and the raw material check still read "Ferti Huma"; new PO lines can still be saved with the brand's own name (catBase). Decide whether to correct such lines to the product's base. Seen on 29 Nov: Ferti Huma on 4224000021 (2 lines), V-Germinator Pro on DLR-SN-TAN-008-2608-3355, Fruitlish on 7500003954 (fully packed). (2) Lines left on Amino Acid by the 4 Dec move now count Liquid Bio Stimulant as well, as the product list allows.
+- No migration, so no message for Ahmer. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner." Then pack Ferti Huma from the Potassium Humate batch as usual.
+- Not pushed. Next: Tahir commits and pushes, then A16.

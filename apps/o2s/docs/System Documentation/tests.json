@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "190 files with every check passed",
-        "18,824 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21b"
+        "191 files with every check passed",
+        "18,849 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21c"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "192",
+        "193",
         ""
        ]
       ]
@@ -1208,6 +1208,12 @@
         "2026-12-21b (A15, Tahir picked Option 1): on a line closed short the pack date decides on every packing screen. Pack… on a PO batch and Divert take bags packed on or before the close day and refuse a later day, a line closed as Supplied from stock outside O2S and a fully packed line; each writes line.latePacks, a log line and an audit row through latePackRecord, as the Pack sheet; an open or reopened line packs as before; Recycle is not held. The drawn Pack… box shows the close day; Divert offers the closed line only for such a date. The Guide, the changelog and D-439. After the independent review: Divert drops a line the date no longer allows and says to set the pack date when a closed line waits for it; Pack\u2026 warns at once on a date after the close and on a line nothing can go on; Supply Chain and the QA Inspector are told. Fails 36 checks on the 21a code.",
         "R-049 (D-439)",
         "56 passed, 0 failed (21 Dec 2026)"
+       ],
+       [
+        "basefix1221c.test.js",
+        "The Pack sheet and Divert (Pack to a PO) take a brand from the base the product list gives it, when its PO line was saved with another base (Ferti Huma on 4224000021 from Potassium Humate batch HG26057, the photo of 21 Dec); a brand really made from another base is still refused, and nothing moves; Also packed from alone still does not open Divert (D-440).",
+        "R-047",
+        "25 passed, 0 failed (fails 15 checks on the 21b code)"
        ]
       ]
      }

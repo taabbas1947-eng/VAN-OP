@@ -2588,3 +2588,11 @@ Open for the next session, in this order
 - Tahir ruled (21 Dec 2026): Rs 3,750 is with FED; start 1 Jan 2027. A list price is a whole rupee (D-203): type 3,571 (x 1.05 = 3,749.55, the PDF prints Rs 3,571 and Rs 3,750; 3,572 would print 3,751).
 - To do, Yawar: in the January send (Monthly review, from 1 Jan), Sindh dealer column, Nitro Sulfur 25 kg = 3,571; Tahir approves. No January send was waiting on 21 Dec. The pack stays red: below cost (about Rs 4,483 a bag).
 - Pushed: nothing to push.
+
+## 21 Dec 2026, MODULE: C2M, the C2M findings of the code audit of 17 Dec 2026 (D-240)
+- Built: a pull refuses an empty O2S copy (no orders, trucks or production while C2M holds them) and NULL or unreadable O2S data, changing nothing; the first pull that sees O2S's year-end reset or Import a snapshot mark records it and lets an empty list through that once. Cost versions read ORDER BY valid_from, id. Import queue Correct in 1 transaction (2 presses save once). 1 broken nutrients value no longer stops C2M. "Customer not matched" no longer hidden by % or _. Make default names follower packs not costed.
+- Built and taken out after the independent review (code and data safety, 21 Dec): FED kept per PO line (goes against Tahir's I-38 ruling of 19 Oct; wrong for trucks after a FED change; false price-check alerts), so no migration 022; month lock re-check inside the saves (deadlocked 2 saves at once, reproduced); Take back without case (logins already lower case).
+- Files: c2m-o2s.js, c2m-engine.js, c2m-routes.js, c2m.js (change list 2026-12-21a), docs 03, 06 (D-240), 07, 08, 09, 12; new tests/routes-audit17.test.js (23; 17 fail on the old code). Whole suite 1889 pass, 0 fail (1866 + 23). No migration.
+- Pushed: no. Ready to push (not pushed).
+- Open for Tahir (D-240): (i) keep last year's sales in C2M after a year-end reset? (ii) refuse a large drop in orders too? (iii) I-38: FED by truck date, or 1 FED as now?
+- Next: the O2S findings (3, 4, 5, 10, 11, 12) need MODULE: O2S; the platform ones (6, 15) and the security list need MODULE: PLATFORM.

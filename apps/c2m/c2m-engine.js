@@ -16,6 +16,7 @@ async function loadSettings(q) {
 }
 
 /** Latest rate per material grade (and the one before it, for the rate warning). */
+const NUT_LOGGED = new Set(); // each unreadable grade is named in the log once per server run, not on every page
 async function loadRates(q) {
   const [rows] = await q(`SELECT g.id grade_id, g.grade, g.nutrients_json, m.id material_id, m.name, m.unit, m.type_id, t.name type_name, t.nutrient_fields, t.nutrient_role,
       r.rate, r.rate_date, r.source, r.entered_by, r.entered_at
@@ -24,9 +25,15 @@ async function loadRates(q) {
     LEFT JOIN c2m_material_rate r ON r.grade_id=g.id
     ORDER BY m.name, g.grade, r.rate_date DESC, r.id DESC`);
   const byGrade = new Map();
+  /* 1 unreadable nutrients value no longer stops every page and save (audit 17 Dec 2026, finding 13): that grade reads as no nutrients,
+     with nutrientsBad set, and the server log names it. */
+  const nutBad = new Set();
+  const nutrientsOf = r => { if (!r.nutrients_json) return {}; let v; try { v = JSON.parse(r.nutrients_json); } catch (_) { v = null; }
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v; nutBad.add(r.grade_id); if (!NUT_LOGGED.has(r.grade_id)) { NUT_LOGGED.add(r.grade_id); console.error(`[c2m] nutrients of ${r.name} ${r.grade} (grade ${r.grade_id}) cannot be read; taken as none`); } return {}; };
   for (const r of rows) {
     if (!byGrade.has(r.grade_id)) byGrade.set(r.grade_id, { gradeId: r.grade_id, materialId: r.material_id, name: r.name, grade: r.grade, unit: r.unit,
-      typeId: r.type_id, type: r.type_name, role: r.nutrient_role || 'unclassified', fields: r.nutrient_fields ? r.nutrient_fields.split('|') : [], nutrients: r.nutrients_json ? JSON.parse(r.nutrients_json) : {}, history: [] });
+      typeId: r.type_id, type: r.type_name, role: r.nutrient_role || 'unclassified', fields: r.nutrient_fields ? r.nutrient_fields.split('|') : [], nutrients: nutrientsOf(r), history: [] });
+    if (nutBad.has(r.grade_id)) byGrade.get(r.grade_id).nutrientsBad = true;
     if (r.rate != null) byGrade.get(r.grade_id).history.push({ rate: Number(r.rate), date: r.rate_date, source: r.source, by: r.entered_by });
   }
   for (const g of byGrade.values()) { g.rate = g.history.length ? g.history[0].rate : null; g.date = g.history.length ? g.history[0].date : null; g.source = g.history.length ? g.history[0].source : null; }
@@ -74,7 +81,7 @@ async function loadAll(q) {
     q('SELECT rule_id, client_product_id FROM c2m_conversion_rule_product'),
     q('SELECT id, name FROM c2m_base_product ORDER BY name'),
     q('SELECT * FROM c2m_freight_rate ORDER BY valid_from DESC'),
-    q('SELECT * FROM c2m_cost_version ORDER BY client_pack_id, valid_from'),
+    q('SELECT * FROM c2m_cost_version ORDER BY client_pack_id, valid_from, id'), // id too (audit 17 Dec 2026, finding 8): 2 costs approved in the same second keep the order they were saved in, so the later one is the cost
     // Piece 3 (D-98): families, variants, follows and client-only packs live in 5 link tables (migration 003). Until it is run they read as empty.
     soft('SELECT id, name FROM c2m_product_family ORDER BY name'), soft('SELECT id, family_id, name FROM c2m_product_variant ORDER BY family_id, name'),
     soft('SELECT * FROM c2m_product_ext'), soft('SELECT * FROM c2m_pack_ext'), soft('SELECT * FROM c2m_rule_variant'),

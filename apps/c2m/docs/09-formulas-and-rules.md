@@ -329,3 +329,6 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 
 ## 17 Dec 2026 (D-239, change list 2026-12-17a)
 - No formula changed. Rule R-239 (Tahir, 17 Dec 2026): on a price list shown or printed without the Pack size column, every product shows its pack in its name. Farmer, Website and MRP lists print the name as written in the master (it holds the pack; fix of 17 Dec 2026). Distributor, dealer (Sindh) and white label lists print the name, a space, and the row's pack ("Vital Potash 5 kg"), unless the name already ends in that pack, by size ("1 Ltr" is "1000 ml", "0.5 kg" is "500 g") or as written ("25 Kg Bag"). The number and the unit of the size never break across 2 lines. With Pack size printed, the name and the pack print apart. A distributor, dealer or white label document issued before D-239 follows the same rule when opened again (Tahir, 17 Dec 2026: "Show pack too"). Tests: page-pdfpack, page-239.
+
+## 21 Dec 2026 (D-240)
+- R-240: a pull changes nothing when O2S data is NULL or unreadable, or has no orders, shipments or production log while C2M holds rows from them; except the first pull that sees a mark of the COO's year-end reset or Import a snapshot in O2S, which goes through and names it in its issues.

@@ -299,3 +299,7 @@ New job "Set a printed MRP" (CFO, COO; list.revise) replaces "Give a VAN brand p
 
 ## 17 Dec 2026 (change list 2026-12-17a, D-239)
 "Download a price list" and the price list builder: a list without the Pack size column shows each product with its pack in the name, on the page and on the PDF ("Vital Potash 5 kg", "Vital Potash 20 kg"), on every list. A farmer, Website or MRP PDF printed from 3 to 17 Dec without Pack size showed the name without the pack; opened again it shows the full name under the same number. A distributor, dealer or white label document issued before 17 Dec without Pack size, opened again, also shows the pack in the name under the same number. Shown to the people who make the lists and to the KAMs who download them (What's changed).
+
+## 21 Dec 2026 (change list 2026-12-21a, D-240)
+- Pull now can say that O2S has no orders, no trucks or no production though C2M holds them, or that O2S data cannot be read: nothing in C2M changed and the last pull stays. Check O2S, then press Pull now again; if it still says this, tell IT the time. After the COO's year-end reset or Import a snapshot in O2S, the first pull goes through and its issues say so.
+- Make default: if a product that follows this one is not fully costed on the new recipe, the message names its packs; they keep their cost.

@@ -55,14 +55,34 @@ async function o2sBaseBrands(q) {
 /** Pull O2S now. Returns {syncId, poLines, trucks, issues}. */
 async function pullO2S(q, byUser) {
   const [[row]] = await q('SELECT data FROM app_state WHERE id=1');
-  if (!row) throw new Error('O2S data cannot be read: O2S has not saved any data yet. Open O2S once, then press Pull now again; if it still fails, tell IT the time.');
-  const d = JSON.parse(row.data);
+  if (!row || row.data == null || String(row.data).trim() === '') throw new Error('O2S data cannot be read: O2S has not saved any data yet. Open O2S once, then press Pull now again; if it still fails, tell IT the time.'); // NULL data too (audit 17 Dec 2026, finding 7)
+  let d; try { d = JSON.parse(row.data); } catch (e) { d = null; }
+  if (!d || typeof d !== 'object') throw new Error('O2S data cannot be read: what O2S saved is not readable. Nothing was changed in C2M; the last pull stays. Tell IT the time.');
+  /* Sanity check before anything is written (audit 17 Dec 2026, finding 7): a pull removes every PO line, truck and production row it
+     does not see, so a list that is missing or empty in O2S while C2M holds rows from it is refused, and the last pull stays.
+     The COO's year-end RESET TO ZERO and Import a snapshot in O2S empty or shrink those lists on purpose (see the mark below). */
+  const resetNote = [];
+  { const held = async t => { try { const [[c]] = await q(`SELECT COUNT(*) n FROM ${t}`); return Number(c.n) || 0; } catch (e) { if (e && e.code === 'ER_NO_SUCH_TABLE') return 0; throw e; } };
+    const empty = k => !Array.isArray(d[k]) || !d[k].length;
+    const gone = [];
+    if (empty('orders') && await held('c2m_o2s_po_line')) gone.push('orders');
+    if (empty('shipments') && await held('c2m_o2s_truck')) gone.push('trucks');
+    if (empty('productionLog') && await held('c2m_o2s_production')) gone.push('production');
+    /* The COO's year-end reset or Import a snapshot in O2S marks its save (_wholeReplace). The first pull that sees a mark records it in
+       its issues, whether or not anything is empty (review 21 Dec 2026), and an empty list is let through on that pull only. */
+    const w = d._wholeReplace; const why = w && typeof w === 'object' && /^(Year-end reset|Import a snapshot)$/.test(String(w.why)) ? String(w.why) : null;
+    const tag = why && typeof w.at === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(w.at) ? `O2S ${why.toLowerCase()} of ${w.at}` : null;
+    const [[used]] = tag ? await q('SELECT COUNT(*) n FROM c2m_sync_run WHERE issues_json LIKE ?', ['%' + tag + '%']) : [[{ n: 1 }]];
+    const fresh = !!tag && !Number(used.n);
+    if (gone.length && !fresh) throw new Error(`O2S data has no ${gone.join(', no ')}, though C2M holds them from the last pull. Nothing was changed in C2M; the last pull stays. Check O2S, then press Pull now again; if it still says this, tell IT the time.`);
+    if (fresh) resetNote.push(`${tag} (by ${String(w.by || 'the COO')}): ` + (gone.length ? `C2M now holds only what O2S holds; the ${gone.join(', ')} of the last pull are no longer in C2M.` : 'seen; nothing C2M holds was missing.'));
+  }
   BB.map = baseBrandsOf(d); BB.at = Date.now(); /* fix 4b */
   const now = lib.pkNow();
   const [ins] = await q('INSERT INTO c2m_sync_run (started_at, by_user) VALUES (?, ?)', [now, byUser]);
   const syncId = ins.insertId;
   const [[fr]] = await q("SELECT v FROM c2m_setting WHERE k='fed_pct'"); const fed = lib.fedPct(fr && fr.v); // D-72
-  const issues = [];
+  const issues = resetNote.slice();
   const lineById = new Map();
   // When each PO came in (migration 008, D-145): the time of O2S's "Created PO <po>" line in its action log, the earliest one
   // (printDecisionAt moves when a print decision is corrected, so it is only the fallback; review 4 Nov). Until 008 is run the column is not written.
@@ -122,9 +142,11 @@ async function pullO2S(q, byUser) {
   await q('DELETE FROM c2m_o2s_truck WHERE sync_id<>?', [syncId]);
   await q('DELETE FROM c2m_o2s_po_line WHERE sync_id<>?', [syncId]);
   // Customers on PO lines that C2M does not know yet
-  const [unknown] = await q(`SELECT DISTINCT p.customer_name FROM c2m_o2s_po_line p WHERE NOT EXISTS
-     (SELECT 1 FROM c2m_customer c WHERE CONCAT('|', c.o2s_names, '|') LIKE CONCAT('%|', p.customer_name, '|%'))`);
-  unknown.forEach(u => issues.push(`Customer not matched in C2M: ${u.customer_name}`));
+  /* Matched here, name by name, not with LIKE (audit 17 Dec 2026, finding 14): a % or _ in a name made SQL match other names, so an
+     unmatched customer was not reported. The names are compared exactly as the SQL compared them: each of a customer's o2s_names. */
+  const [pn] = await q('SELECT DISTINCT customer_name FROM c2m_o2s_po_line'); const [cn] = await q('SELECT o2s_names FROM c2m_customer');
+  const known = new Set(); cn.forEach(c => String(c.o2s_names == null ? '' : c.o2s_names).split('|').forEach(n => known.add(n.toLowerCase())));
+  pn.filter(u => !known.has(String(u.customer_name == null ? '' : u.customer_name).toLowerCase())).forEach(u => issues.push(`Customer not matched in C2M: ${u.customer_name}`));
   const fin = lib.pkNow();
   await q('UPDATE c2m_sync_run SET finished_at=?, po_lines=?, trucks=?, issues_json=? WHERE id=?', [fin, nl, nt, JSON.stringify(issues), syncId]);
   await q("UPDATE c2m_source SET last_pull_at=?, last_pull_note=?, status='Read' WHERE system_name='O2S' AND what LIKE 'Customers%'",

@@ -2282,25 +2282,28 @@ module.exports = function mountC2mRoutes(app, deps) {
 
   /* ---------- Import queue: nothing enters without Yawar ---------- */
   app.post('/api/c2m/import/:id/:act(accept|correct)', can('import.decide'), wrap(async (req, res) => {
-    const [[it]] = await q("SELECT * FROM c2m_import_item WHERE id=? AND status='open'", [req.params.id]); if (!it) throw moved();
-    let note = 'Accepted: ' + it.prefill_text, re = 0;
+    const [[it0]] = await q("SELECT id FROM c2m_import_item WHERE id=? AND status='open'", [req.params.id]); if (!it0) throw moved();
+    let re = 0, held = null, kind = null;
+    // 1 transaction, the item locked first (audit 17 Dec 2026, finding 9): a double click or 2 people at once save the rate once; the second is told it moved.
+    await tx(async () => {
+    const [[it]] = await q("SELECT * FROM c2m_import_item WHERE id=? AND status='open' FOR UPDATE", [req.params.id]); if (!it) throw moved(); kind = it.kind;
+    let note = 'Accepted: ' + it.prefill_text;
     const v = String((req.body || {}).value || '').trim(), why = String((req.body || {}).why || '').trim();
     if (req.params.act === 'correct') {
       if (!v || !why) throw bad('Type the correct value and why.');
       note = `Corrected to ${v}. Why: ${why}`;
     }
-    const pl = JSON.parse(it.payload || '{}'); let held = null;
+    let pl = {}; try { pl = JSON.parse(it.payload || '{}') || {}; } catch (_) { pl = {}; }
     /* A rate correction is saved through the same controls as any rate: digits only, 10% warning, re-approval, and Monday is cost day
        (review 2b, finding 4): Tuesday to Sunday it waits in Next week's costs. */
     if (req.params.act === 'correct' && it.kind === 'rate' && pl.gradeId) {
       const a = await callFn(weekly('rate', save_rate), { ...req, query: {}, body: { gradeId: pl.gradeId, rate: v.replace(/^rs\.?\s*/i, '').replace(/,/g, ''), source: 'Import queue correction: ' + why.slice(0, 150), confirmed: !!(req.body || {}).confirmed } });
       re = a.reapproval || 0; if (a.pending) { held = a.applyOn; note += ` Waits for Monday ${a.applyOn}.`; } }
-    await tx(async () => {
       const [u] = await q("UPDATE c2m_import_item SET status=?, decided_by=?, decided_at=?, decision_note=? WHERE id=? AND status='open'", [req.params.act === 'accept' ? 'accepted' : 'corrected', req.c2m.user, now(), note.slice(0, 400), it.id]);
       if (!u.affectedRows) throw moved();
       await audit(req.c2m.user, 'import_item', it.id, req.params.act, it.prefill_text, note, null);
     });
-    res.json({ ok: true, reapproval: re, kind: it.kind, pending: !!held, applyOn: held || undefined });
+    res.json({ ok: true, reapproval: re, kind, pending: !!held, applyOn: held || undefined });
   }));
 
   /* ---------- Master data that had no form (audit, 16 Oct) ---------- */
@@ -4623,18 +4626,18 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (vo.rname === engine.defaultName(D0, cp.id) && (engine.approvedVersion(D0, cp.id) || {}).id === v.id) throw bad('This is the Default recipe already.');
     const notCosted = []; for (const p of D0.packs.filter(p => p.client_product_id === cp.id)) { const c = engine.packCost(D0, p, { version: vo }); if (c && !c.costed) notCosted.push(`${cp.brand} ${Number(p.pack_size)} ${cp.sold_per}: ${c.gaps.join(', ')}`); }
     if (notCosted.length) throw bad(`It cannot be the Default until every pack is fully costed on it: ${notCosted.join('; ')}.`);
-    const was = engine.defaultName(D0, cp.id); let n = 0;
+    const was = engine.defaultName(D0, cp.id); let n = 0; const skipped = [];
     await tx(async () => {
       const [[still]] = await q("SELECT id FROM c2m_recipe_version WHERE id=? AND state='approved' FOR UPDATE", [v.id]); if (!still) throw moved();
       await q('INSERT INTO c2m_recipe_default (client_product_id, recipe_name, set_by, set_at) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE recipe_name=VALUES(recipe_name), set_by=VALUES(set_by), set_at=VALUES(set_at)', [cp.id, vo.rname, req.c2m.user, now()]);
       const D = await engine.loadAll(q);
       const write = async (p, cause) => { const c = engine.packCost(D, p); if (!c || !c.costed) return false; await q('INSERT INTO c2m_cost_version (client_pack_id, valid_from, materials, packing, conversion, freight, total, recipe_version_id, cause, approved_by) VALUES (?,?,?,?,?,?,?,?,?,?)', [p.id, now(), c.materials, c.packing, c.conversion, c.freight, c.total, v.id, cause, req.c2m.user]); n++; return true; };
       for (const p of D.packs.filter(p => p.client_product_id === cp.id)) { if (!(await write(p, `Default recipe set to "${vo.rname}" (version ${v.version_no})`))) throw bad('A pack is not fully costed on this recipe. Nothing was saved.'); }
-      for (const [fid, e] of D.ext) if (Number(e.followsId) === Number(cp.id)) for (const p of D.packs.filter(p => p.client_product_id === fid)) await write(p, `Default recipe of ${cp.brand} set to "${vo.rname}" (followed by ${(D.cpById.get(fid) || {}).brand || fid})`);
+      for (const [fid, e] of D.ext) if (Number(e.followsId) === Number(cp.id)) for (const p of D.packs.filter(p => p.client_product_id === fid)) { const fcp = D.cpById.get(fid) || {}; if (!(await write(p, `Default recipe of ${cp.brand} set to "${vo.rname}" (followed by ${fcp.brand || fid})`))) skipped.push(`${fcp.brand || fid} ${Number(p.pack_size)} ${fcp.sold_per || ''}`.trim()); } // audit 17 Dec 2026: a follower pack not costed is named, never skipped silently
       await audit(req.c2m.user, 'recipe', v.id, 'default', was, vo.rname, `${cp.brand}: the Default recipe is now "${vo.rname}" (version ${v.version_no})`);
-      await notice('coo', `${personNm(req)} made "${vo.rname}" (version ${v.version_no}) the Default recipe of ${cp.brand}, in place of "${was}". ${n} pack cost(s) approved from today.`, req.c2m.user);
+      await notice('coo', `${personNm(req)} made "${vo.rname}" (version ${v.version_no}) the Default recipe of ${cp.brand}, in place of "${was}". ${n} pack cost(s) approved from today.${skipped.length ? ` Not costed on it, so they keep their cost: ${skipped.join(', ')}.` : ''}`, req.c2m.user);
     });
-    res.json({ ok: true, packs: n });
+    res.json({ ok: true, packs: n, skipped });
   }));
   const NM_PRE = /^(m|md|mohd|m[uo]?h?am+[ae]d|abdul|abdur|abdus|ghulam|syed|sayed|sayyed|syyed|mian|mirza|malik|rana|raja|rao|sardar|khawaja|khwaja|ch|chaudhry|hafiz|sheikh|shaikh)\.?$/i; // D-234: as the page's shortNm
   const personNm = req => { const w = String(req.c2m.name || req.c2m.user).trim().split(/\s+/).filter(Boolean); let i = 0; while (i < w.length - 1 && NM_PRE.test(w[i])) i++; return w.slice(0, i + 1).join(' '); };

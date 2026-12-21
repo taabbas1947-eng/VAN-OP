@@ -251,13 +251,16 @@ module.exports = function mountC2mRoutes(app, deps) {
    *  FOC lines (price 0) are kept apart (D-62, D-64). */
   async function monthFigures(month) {
     const D = await engine.loadAll(q); const match = engine.matcher(D);
-    const [rows] = await q('SELECT t.truck_date, t.kg, p.customer_name, p.channel, p.brand, p.pack, p.net_price FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id WHERE t.truck_date>=? AND t.truck_date<?', [month + '-01', dayAfterMonth(month)]);
+    const [rows] = await q(`SELECT t.truck_date, t.kg, p.customer_name, p.channel, p.brand, p.pack, ${await truckNet()} FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id WHERE t.truck_date>=? AND t.truck_date<?`, [month + '-01', dayAfterMonth(month)]);
     const out = { sales: 0, cogs: 0, uncosted: 0, focCost: 0 };
     for (const r of rows) { const pk = match(r.customer_name, r.brand, r.channel, r.pack); const v = pk ? engine.versionOnDate(D, pk.id, r.truck_date) : null; const kg = Number(r.kg), pr = Number(r.net_price);
       if (!(pr > 0)) { if (v) out.focCost += kg * Number(v.total); continue; }
       out.sales += kg * pr; if (v) out.cogs += kg * Number(v.total); else out.uncosted += kg * pr; }
     return out;
   }
+  /** Each truck's own price (migration 022, D-241: worked out at the FED of its truck date); the PO line's price until 022 runs or the next pull. */
+  const TNET = { has: null, at: 0 };
+  async function truckNet() { if (TNET.has == null || Date.now() - TNET.at > 60000) { try { const [c] = await q("SHOW COLUMNS FROM c2m_o2s_truck LIKE 'net_price'"); TNET.has = c.length > 0; } catch (e) { TNET.has = false; } TNET.at = Date.now(); } return TNET.has ? 'COALESCE(t.net_price, p.net_price) net_price' : 'p.net_price'; }
   const dayAfterMonth = m => { const [y, mo] = m.split('-').map(Number); return mo === 12 ? `${y + 1}-01-01` : `${y}-${String(mo + 1).padStart(2, '0')}-01`; };
   /* ---------- Month end (push 4, R8 to R10, R23, R43 to R45, D-154) ---------- */
   const PROD = { has: null, at: 0 };
@@ -268,7 +271,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   async function absorbedFor(D, month, prodRows, poLines, match, C) {
     /* C: lookups shared across months (review 4, finding 5) */
     C = C || {};
-    const byPoBrand = C.byPoBrand || (C.byPoBrand = (() => { const m0 = new Map(); for (const l of poLines) { const k = String(l.po) + '|' + String(l.brand); if (!m0.has(k)) m0.set(k, l); } return m0; })());
+    const byPoBrand = C.byPoBrand || (C.byPoBrand = (() => { const m0 = new Map(); for (const l of poLines) { const k = String(l.po) + '|' + String(l.brand); if (!m0.has(k) || (m0.get(k).kept_at && !l.kept_at)) m0.set(k, l); } return m0; })()); // a current line before last year's kept one with the same PO and brand (D-241 review)
     const packOf = C.packOf || (C.packOf = (() => { const m0 = new Map(); for (const p of D.packs) if (!m0.has(p.client_product_id)) m0.set(p.client_product_id, p); return m0; })());
     /* A stock batch's base is O2S's base name (Potassium Humate, NP 6.32): its C2M products are those whose brand, or an
        O2S name on them, O2S packs from that base (fix 4b, 6 Nov 2026; push 4 keyed this on C2M's production lines). */
@@ -590,7 +593,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     const eSignAll = acc.admin ? earlySoft("SELECT by_user, entity_id, new_value, at FROM c2m_audit WHERE entity='signoff' ORDER BY id", []) : null;
     const ePeople = acc.admin ? earlySoft("SELECT r.username, a.name, r.role FROM user_module_roles r LEFT JOIN auth_users a ON a.username=r.username WHERE r.module='c2m' AND (a.active IS NULL OR a.active=1) ORDER BY r.username", []) : null;
     const eGrants = !has('see.products') && has('see.granted_lists') ? earlyQ('SELECT grant_kind, grant_value FROM c2m_list_grant WHERE username=?', [user]) : null;
-    const eSales = has('see.margin') ? earlyQ(`SELECT t.id, t.truck_date, t.kg, t.po, t.dc, p.line_id, p.received, p.customer_name, p.channel, p.brand, p.pack, p.net_price FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id ORDER BY t.truck_date`) : null;
+    const eSales = has('see.margin') ? earlyQ(`SELECT t.id, t.truck_date, t.kg, t.po, t.dc, p.line_id, p.received, p.customer_name, p.channel, p.brand, p.pack, ${await truckNet()} FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id ORDER BY t.truck_date`) : null;
     const eRegion = has('see.margin') ? earlyQ("SHOW COLUMNS FROM c2m_o2s_po_line LIKE 'region'") : null;
     const eHol = earlyQ('SELECT day, name FROM c2m_holiday ORDER BY day'); // push 10e (review M-5): read beside the others
     const eNextDoc = has('see.margin') ? earlyQ("SELECT GREATEST(COALESCE((SELECT MAX(CAST(SUBSTRING_INDEX(ref, '/', -1) AS UNSIGNED)) FROM c2m_price_doc WHERE ref LIKE ?), 0), COALESCE((SELECT CAST(v AS UNSIGNED) FROM c2m_setting WHERE k=?), 0)) n", [`VAN/PL/${today().slice(0, 4)}/%`, 'pl_seq_' + today().slice(0, 4)]) : null; // push 10e (C-33): the last number used, not a count
@@ -717,6 +720,7 @@ module.exports = function mountC2mRoutes(app, deps) {
     if (eReminded) { const [rm] = await eReminded; out.remindedToday = [...new Set((rm || []).map(r => Number(r.entity_id)))]; }
     out.issuer = PL.ISSUER; // push 7g: the price list preview names the issuer from the same place as the PDF
     if (!has('see.margin') && noticeKeys.some(k => ['production', 'qc', 'plant', 'cfo'].includes(k))) { const [nt] = await eNoticesRole; out.notices = (nt || []).map(n => has('see.cost') ? n : { ...n, text: lib.noRs(n.text) }); } // push 7b (R65), 7f: by the step rights held
+    if (has('see.settings')) { try { const [fr] = await q("SELECT DATE_FORMAT(from_date, '%Y-%m-%d') d, pct, set_by, why FROM c2m_fed_rate ORDER BY from_date"); out.fedRates = fr.map(r => ({ from: r.d, pct: Number(r.pct), by: r.set_by, why: r.why })); } catch (e) { if (e && e.code !== 'ER_NO_SUCH_TABLE') throw e; out.fedRates = null; } } /* D-241: the dated FED list (null until migration 022) */
     { try { const [hd] = await eHol; out.holidays = hd.map(h => ({ day: String(h.day).slice(0, 10), name: h.name })); out.holidaysReady = true; } catch (e) { if (e && e.code !== 'ER_NO_SUCH_TABLE') throw e; out.holidays = []; out.holidaysReady = false; } } /* push 10e (C-35): public holidays, kept by the COO; every role counts working days without them */
     { const gu = await glUntil(); out.golive = { until: gu, on: !!gu && today() <= gu, opening: viewerOnly ? [] : [...openingCps(D)] }; } /* D-170: everyone sees the window */
     if (has('see.materials')) {
@@ -965,18 +969,25 @@ module.exports = function mountC2mRoutes(app, deps) {
   /* ---------- O2S pull (read only) ---------- */
   /** 1 pull of O2S, by a person (Pull now) or by C2M itself (the daily pull). The claim on c2m_source lets only 1 pull run at a time,
    *  across every instance of the server: a second one gets 409 (manual) or is skipped (daily). */
-  async function pullOnce(by, why) {
+  async function pullOnce(by, why, opts) {
     const stale = lib.pkNow(new Date(Date.now() - 10 * 60 * 1000));
     const [claim] = await q("UPDATE c2m_source SET status='Pulling', last_pull_note=? WHERE system_name='O2S' AND what LIKE 'Customers%' AND (status<>'Pulling' OR last_pull_note IS NULL OR last_pull_note < ?)", ['Pulling since ' + now(), 'Pulling since ' + stale]);
     if (!claim.affectedRows) throw Object.assign(new Error('A pull is already running. Wait a minute, then look again.'), { status: 409 });
     try {
-      return await tx(async () => { const x = await pullO2S(q, by); await audit(by, 'sync', x.syncId, 'pull', null, { poLines: x.poLines, trucks: x.trucks }, why); return x; });
+      return await tx(async () => { const x = await pullO2S(q, by, opts); await audit(by, 'sync', x.syncId, opts && opts.force ? 'pull anyway' : 'pull', null, { poLines: x.poLines, trucks: x.trucks }, opts && opts.force ? `${why}: ${opts.why}` : why); return x; });
     } catch (e) {
       await q("UPDATE c2m_source SET status='Failed', last_pull_note=? WHERE system_name='O2S' AND what LIKE 'Customers%'", [String(e.message).slice(0, 250)]);
       throw e;
     }
   }
-  app.post('/api/c2m/sync', can('o2s.sync'), wrap(async (req, res) => { res.json(await pullOnce(req.c2m.user, 'Pull now')); }));
+  app.post('/api/c2m/sync', can('o2s.sync'), wrap(async (req, res) => {
+    const b = req.body || {}; const force = b.force === true; const why = String(b.why || '').trim().slice(0, 200);
+    /* Pull anyway (Tahir, 21 Dec 2026, D-241): only the COO, with a reason, after a pull was refused (an empty list or a large drop) */
+    if (force && !req.c2m.admin) throw bad('Only the COO can pull anyway, after checking O2S.');
+    if (force && !why) throw bad('Write why you pull anyway: what you checked in O2S.');
+    try { res.json(await pullOnce(req.c2m.user, force ? 'Pull anyway' : 'Pull now', force ? { force: true, why } : null)); }
+    catch (e) { if (e && e.refused && !req.c2m.admin) await notice('coo', `${req.c2m.user}'s O2S pull was refused; C2M still shows the last pull. O2S had ${e.what || 'a problem'}. Check O2S; to pull anyway: Setup, From O2S, Pull O2S now.`, req.c2m.user).catch(() => {}); throw e; } // review 21 Dec 2026: a refused pull is not left to a toast
+  }));
 
   /* ---------- Daily pull (Tahir, 4 Nov 2026, D-145: "Pull by itself daily") ----------
      Every day at about 06:00 Pakistan time, and once a few minutes after the server starts when the last finished pull is more than
@@ -1039,7 +1050,10 @@ module.exports = function mountC2mRoutes(app, deps) {
       return 'pulled';
     } catch (e) {
       if (e && e.status === 409) return 'busy';
-      console.error('[c2m] daily pull failed: ' + (e && e.message)); return 'failed';
+      console.error('[c2m] daily pull failed: ' + (e && e.message));
+      /* A refused daily pull (an empty list or a large drop, D-241) is told to the COO once a day, so C2M does not go stale unseen */
+      if (e && e.refused && AUTO.toldOn !== today()) { AUTO.toldOn = today(); await notice('coo', `The daily O2S pull was refused; C2M still shows the last pull. O2S had ${String(e.what || 'a problem').slice(0, 200)}. Check O2S; to pull anyway: Setup, From O2S, Pull O2S now.`, 'c2m-auto').catch(() => {}); }
+      return 'failed';
     } finally { autoBusy = false; }
   }
   if (!deps.noAutoPull) {
@@ -2177,6 +2191,28 @@ module.exports = function mountC2mRoutes(app, deps) {
     res.json({ ok: true });
   }));
 
+  /* ---------- The dated FED list (Tahir, 21 Dec 2026, D-241): each truck is taken out of FED at the rate on its own date ---------- */
+  async function fedListReady() { try { const [t] = await q("SHOW TABLES LIKE 'c2m_fed_rate'"); return t.length > 0; } catch (e) { return false; } }
+  /** The day a FED change starts: today when not given; never after today (a change is entered on or after the day it starts, so
+   *  today's FED, the price lists and the open orders change with it); never before the last change in the list. null before 022. */
+  async function fedFromOk(v) {
+    if (!(await fedListReady())) return null;
+    const d = String(v == null ? '' : v).trim() || today();
+    if (!isDate(d)) throw bad('FED from: pick the day the new FED starts.');
+    if (d > today()) throw bad('FED from: enter a FED change on or after the day it starts; the day cannot be after today.');
+    /* Past months never move (Tahir, 21 Dec 2026): a FED change starts in the current month at the earliest, and never in a locked month */
+    if (d < today().slice(0, 8) + '01') throw bad(`FED from: a FED change cannot start before this month (${fmtDay(today().slice(0, 8) + '01')}); past months do not move.`);
+    if (await lockOf(d.slice(0, 7))) throw bad(`FED from: ${d.slice(0, 7)} is locked (Month end); pick a day in an open month.`);
+    const [[L]] = await q("SELECT DATE_FORMAT(MAX(from_date), '%Y-%m-%d') d FROM c2m_fed_rate"); if (L && L.d && d < L.d) throw bad(`FED from: the last FED change starts on ${L.d}; a new one starts on that day or later.`);
+    return d;
+  }
+  const fmtDay = d => { const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return `${Number(d.slice(8, 10))} ${m[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`; };
+  async function recordFed(pct, from, by, why) {
+    if (!from || !(await fedListReady())) return;
+    await q('INSERT INTO c2m_fed_rate (from_date, pct, set_by, set_at, why) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE pct=VALUES(pct), set_by=VALUES(set_by), set_at=VALUES(set_at), why=VALUES(why)', [from, Number(pct), by, now(), why ? String(why).slice(0, 200) : null]);
+    await audit(by, 'fed_rate', from, 'set', null, String(pct), why || null);
+  }
+
   /* ---------- Settings: thresholds need Tahir's approval; budget lines notify Tahir (ruled 14 to 15 Oct) ---------- */
   app.post('/api/c2m/settings', can('settings.edit'), wrap(async (req, res) => {
     const ch = (req.body || {}).changes || {};
@@ -2187,12 +2223,14 @@ module.exports = function mountC2mRoutes(app, deps) {
     for (const L of LIST_ROWS.concat([MIX_ROW])) if (!rows.some(r => r.k === L.k)) rows.push({ ...L }); /* a list's target and freight: not set until first approved (D-153); D-222 the ladder's amount */
     for (const [k, v] of Object.entries(ch)) if (/^lt_/.test(k) && isListSet(k) && String(v).trim() !== '' && !(strictNum(v) > 0 && strictNum(v) < 100)) throw bad('A list target is a % above 0 and below 100.'); // D-75: waits for Tahir, under the name Setup shows (no SQL needed)
     const pend = {}, direct = [];
-    for (const r of rows) if (ch[r.k] != null && String(ch[r.k]) !== String(r.v)) { if (String(ch[r.k]).trim() === '' || !(strictNum(ch[r.k]) >= 0)) throw bad(`${r.label}: type a number (digits only). An empty box is not saved, since it would count as 0 (audit 4 Nov 2026, fault A3).`); if (r.k === 'fed_pct' && !(Number(ch[r.k]) > 0 && Number(ch[r.k]) < 100)) throw bad(`${r.label}: type a % above 0 and below 100.`); if (r.k === 'forward_months' && !(Number.isInteger(strictNum(ch[r.k])) && strictNum(ch[r.k]) >= 1 && strictNum(ch[r.k]) <= 24)) throw bad(`${r.label}: type whole months, from 1 to 24.`); /* D-206 (F5) */ if (/_gp$/.test(r.k) && !(strictNum(ch[r.k]) < 100)) throw bad(`${r.label}: type a % below 100.`); /* C2, 24 Nov 2026: a GP target of 100% or more has no price that meets it */ (r.needs_approval ? (pend[r.k] = String(ch[r.k])) : direct.push([r, String(ch[r.k])])); }
+    for (const r of rows) if (ch[r.k] != null && String(ch[r.k]) !== String(r.v)) { if (String(ch[r.k]).trim() === '' || !(strictNum(ch[r.k]) >= 0)) throw bad(`${r.label}: type a number (digits only). An empty box is not saved, since it would count as 0 (audit 4 Nov 2026, fault A3).`); if (r.k === 'fed_pct' && !(Number(ch[r.k]) > 0 && Number(ch[r.k]) < 100 && /^\d{1,2}(\.\d{1,3})?$/.test(String(ch[r.k]).trim()))) throw bad(`${r.label}: type a % above 0 and below 100, with at most 3 decimals.`); if (r.k === 'forward_months' && !(Number.isInteger(strictNum(ch[r.k])) && strictNum(ch[r.k]) >= 1 && strictNum(ch[r.k]) <= 24)) throw bad(`${r.label}: type whole months, from 1 to 24.`); /* D-206 (F5) */ if (/_gp$/.test(r.k) && !(strictNum(ch[r.k]) < 100)) throw bad(`${r.label}: type a % below 100.`); /* C2, 24 Nov 2026: a GP target of 100% or more has no price that meets it */ (r.needs_approval ? (pend[r.k] = String(ch[r.k])) : direct.push([r, String(ch[r.k])])); }
+    const fedFrom = pend.fed_pct != null || direct.some(([r]) => r.k === 'fed_pct') ? await fedFromOk((req.body || {}).fedFrom) : null; // D-241
+    if (pend.fed_pct != null && fedFrom) pend._fed_from = fedFrom; // kept with the request; a key with _ is not a setting
     await tx(async () => {
-      for (const [r, v] of direct) { await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), r.k]); await notice('coo', `Setting changed: ${r.label} ${r.v} to ${v}`, req.c2m.user); await audit(req.c2m.user, 'setting', r.k, 'change', r.v, v, null); if (r.k === 'fed_pct') await refedLists(req.c2m.user); }
+      for (const [r, v] of direct) { await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), r.k]); await notice('coo', `Setting changed: ${r.label} ${r.v} to ${v}`, req.c2m.user); await audit(req.c2m.user, 'setting', r.k, 'change', r.v, v, null); if (r.k === 'fed_pct') { await recordFed(v, fedFrom, req.c2m.user, null); await refedLists(req.c2m.user); } }
       if (Object.keys(pend).length) {
         const why = String((req.body || {}).why || '').trim().slice(0, 200); /* a list's target or freight carries why, for Tahir (D-153) */
-        const summary = (rows.filter(r => pend[r.k] != null).map(r => `${r.label} from ${String(r.v).trim() === '' ? 'not set' : r.v} to ${pend[r.k]}`).join('; ') + (why ? `. Why: ${why}` : '')).slice(0, 400); /* the column holds 400 (review 3b, finding 6) */
+        const summary = (rows.filter(r => pend[r.k] != null).map(r => `${r.label} from ${String(r.v).trim() === '' ? 'not set' : r.v} to ${pend[r.k]}${r.k === 'fed_pct' && pend._fed_from ? `, for trucks from ${fmtDay(pend._fed_from)}` : ''}`).join('; ') + (why ? `. Why: ${why}` : '')).slice(0, 400); /* the column holds 400 (review 3b, finding 6) */
         if (Object.keys(pend).some(isListSet) && !why) throw bad('Write why the list target or freight changes: the COO reads it before he approves.');
         /* D-206 (A5 of the review of 1 Dec 2026, Tahir: "Refuse the second"): 1 waiting request per setting; the open requests are locked, so 2 saves at once cannot both pass */
         const [openR] = await q("SELECT id, changes_json FROM c2m_setting_request WHERE status='open' FOR UPDATE");
@@ -2201,19 +2239,22 @@ module.exports = function mountC2mRoutes(app, deps) {
         await q('INSERT INTO c2m_setting_request (changes_json, summary, by_user, at) VALUES (?,?,?,?)', [JSON.stringify(pend), summary, req.c2m.user, now()]);
       }
     });
-    res.json({ applied: direct.length, pending: Object.keys(pend).length });
+    res.json({ applied: direct.length, pending: Object.keys(pend).filter(k => !k.startsWith('_')).length });
   }));
   app.post('/api/c2m/settings/requests/:id/:act(approve|refuse)', can('settings.approve'), wrap(async (req, res) => {
     const why = String((req.body || {}).reason || '').trim(); if (req.params.act === 'refuse' && !why) throw bad('Write why it is refused: the CFO reads it.'); // D-199 (A4)
     await tx(async () => {
       const [[r]] = await q("SELECT * FROM c2m_setting_request WHERE id=? AND status='open' FOR UPDATE", [req.params.id]); if (!r) throw moved(); if (req.params.act === 'approve') await notSelf(r.by_user, req);
       const [u] = await q("UPDATE c2m_setting_request SET status=?, decided_by=?, decided_at=? WHERE id=? AND status='open'", [req.params.act === 'approve' ? 'approved' : 'refused', req.c2m.user, now(), r.id]); if (!u.affectedRows) throw moved();
-      if (req.params.act === 'approve') for (const [k, v] of Object.entries(JSON.parse(r.changes_json))) {
+      const CH = JSON.parse(r.changes_json);
+      if (req.params.act === 'approve' && CH.fed_pct != null && CH._fed_from) { try { await fedFromOk(CH._fed_from); } catch (e) { throw bad(`${e.message} Refuse this request; the CFO sends it again with a day in this month that is not locked.`); } } // past months never move (D-241)
+      if (req.params.act === 'approve') for (const [k, v] of Object.entries(CH)) {
+        if (k.startsWith('_')) continue; // _fed_from goes with fed_pct, below
         const [[old]] = await q('SELECT v FROM c2m_setting WHERE k=?', [k]);
         if (!old && (isListSet(k) || k === MIX_ROW.k)) await q('INSERT INTO c2m_setting (k, v, label, needs_approval, updated_by, updated_at) VALUES (?,?,?,1,?,?) ON DUPLICATE KEY UPDATE v=VALUES(v), updated_by=VALUES(updated_by), updated_at=VALUES(updated_at)', [k, v, LIST_ROWS.concat([MIX_ROW]).find(r => r.k === k).label, req.c2m.user, now()]); /* first figure of a list (D-153) */
         else await q('UPDATE c2m_setting SET v=?, updated_by=?, updated_at=? WHERE k=?', [v, req.c2m.user, now(), k]);
         await audit(req.c2m.user, 'setting', k, 'change', old ? old.v : null, v, 'Approved request ' + r.id);
-        if (k === 'fed_pct') await refedLists(req.c2m.user);
+        if (k === 'fed_pct') { await recordFed(v, CH._fed_from || (await fedListReady() ? today() : null), req.c2m.user, 'Approved request ' + r.id); await refedLists(req.c2m.user); }
       }
       await audit(req.c2m.user, 'setting_request', r.id, req.params.act, null, r.summary, why || null);
       if (req.params.act === 'refuse') await decideReason('c2m_setting_request', r.id, why);
@@ -3110,7 +3151,7 @@ module.exports = function mountC2mRoutes(app, deps) {
   /** Trucks placed on product cpId under D but not D2 (leave), and under D2 but not D (join). */
   async function truckImpact(D, D2, cpId) {
     const m1 = engine.matcher(D), m2 = engine.matcher(D2); const mine = new Set(D.packs.filter(k => Number(k.client_product_id) === Number(cpId)).map(k => Number(k.id)));
-    const [rows] = await q('SELECT t.truck_date, t.kg, p.customer_name, p.channel, p.brand, p.pack, p.net_price FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id');
+    const [rows] = await q(`SELECT t.truck_date, t.kg, p.customer_name, p.channel, p.brand, p.pack, ${await truckNet()} FROM c2m_o2s_truck t JOIN c2m_o2s_po_line p ON p.line_id=t.line_id`);
     const out = { leave: { trucks: 0, rs: 0, from: null, names: [], open: 0, openKg: 0 }, join: { trucks: 0, rs: 0, from: null, names: [], open: 0, openKg: 0 } };
     /* open O2S order lines (nothing shipped yet) count too: their trucks would arrive with no cost (review 1.0.2 re-check 2, finding 3) */
     const [ol] = await q('SELECT customer_name, channel, brand, pack, open_kg FROM c2m_o2s_po_line WHERE open_kg>0');

@@ -998,3 +998,16 @@ flowchart LR
   D -->|COO sends back| F[Neither takes effect]
   G[CFO or COO: any MRP no price needs] --> H[Printed MRP: at once, never below a list price]
 ```
+
+## 1.59 A pull refused, and the year-end reset (D-241, 21 Dec 2026)
+```mermaid
+flowchart LR
+  A[Pull now or the daily pull] --> B{O2S has a list empty, or under half the PO lines or trucks C2M holds, 20 or more?}
+  B -->|no| C[Pulled as before]
+  B -->|yes, first pull after the COO's year-end reset| R[Pulled: last year's PO lines, trucks and production kept as history]
+  B -->|yes, no fresh mark| D[Refused: nothing changes, the last pull stays]
+  D -->|daily pull| N[Notice to the COO, once a day]
+  D -->|COO checks O2S| E[Pull anyway: he writes why]
+  E --> F[Pulled; issues and audit name him and why]
+```
+Owner: Tahir. Rule R-241.

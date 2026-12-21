@@ -2596,3 +2596,24 @@ Open for the next session, in this order
 - Pushed: no. Ready to push (not pushed).
 - Open for Tahir (D-240): (i) keep last year's sales in C2M after a year-end reset? (ii) refuse a large drop in orders too? (iii) I-38: FED by truck date, or 1 FED as now?
 - Next: the O2S findings (3, 4, 5, 10, 11, 12) need MODULE: O2S; the platform ones (6, 15) and the security list need MODULE: PLATFORM.
+
+## 21 Dec 2026, MODULE: C2M, last year kept, a large drop refused, FED by truck date (D-241)
+- Tahir's rulings of 21 Dec 2026 on the 3 open questions of D-240: keep last year's sales (history store), refuse a large drop with the COO's Pull anyway, and FED by truck date.
+- Built:
+  - The first pull after O2S's year-end reset keeps last year's PO lines, trucks and production, marked kept_at and kept_tag, with no open kg. No pull deletes a kept row.
+  - Under half the PO lines or trucks C2M holds (20 or more) is refused like an empty list. Pull anyway is for the COO only, with a reason, on Setup, From O2S. A refused pull by anyone else, and a refused daily pull, send the COO a notice.
+  - Each truck's price uses the FED on its own date, from the dated list c2m_fed_rate. Company settings asks the start day: blank is today, this month at the earliest, never a locked month.
+- Files: c2m-o2s.js, c2m-routes.js, c2m.js (change list 2026-12-21b), migrations/022_c2m_history_fed.sql and .PRODUCTION.sql (new), tests/routes-241.test.js and tests/page-241.test.js (new), tests/routes-audit17.test.js (checks 26 and 27 now count current rows), docs 01 to 12.
+- Independent review: code, data safety, workflow and design. Fixed after it:
+  - backdating into past or locked months;
+  - the Pull anyway box not opening (a case mismatch) and staying open after a pull;
+  - history deleted if the FED list was missing (the kept_at guard now stands alone);
+  - a reset before 022 forced through;
+  - a FED request from a past month that could not be approved;
+  - Month end matching production to a kept PO line;
+  - the drop count including orphan trucks;
+  - the dead boLinks copy.
+  What is left is in docs/06 D-241 (questions a to d for Tahir).
+- Tests: 1935 pass, 0 fail (1889 + 35 + 11), throwaway database c2m_test only.
+- Not pushed. Migration 022: local done (test database). Production is Tahir's, by hand, in phpMyAdmin (022_c2m_history_fed.PRODUCTION.sql). It must run before the COO's year-end reset in O2S; until then C2M refuses the reset pull. After it runs, press Pull now once.
+- Next: Tahir answers D-241 (a) to (d) and confirms the drop limit (half, 20). The O2S and PLATFORM findings of the 17 Dec audit still wait for their own module.

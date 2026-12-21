@@ -475,3 +475,11 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Printed MRP | The MRP printed on the pack; set by the CFO or the COO | c2m_list_price.data_json pmrp (farmer row) |
 | Set by, on | Who set the printed MRP last, and when (Pakistan time) | data_json pmrpBy, pmrpAt (farmer row); not sent to KAMs |
 | Highest list price | The highest list price of the pack, today's or waiting: the printed MRP may not be below it | Printed MRP table |
+
+## 10.36 21 Dec 2026 (D-241)
+| Term | Meaning | Where |
+|---|---|---|
+| Kept | Last year's PO line, truck or production row kept at the year-end reset; history, no open kg | kept_at, kept_tag on c2m_o2s_po_line, c2m_o2s_truck, c2m_o2s_production |
+| Truck price | The truck's sales price per kg at the FED on its date | c2m_o2s_truck.net_price |
+| FED from | The day a FED rate starts, for trucks | c2m_fed_rate.from_date |
+| Pull anyway | The COO's pull after a refused pull, with his reason | issues of the sync run; c2m_audit action "pull anyway" |

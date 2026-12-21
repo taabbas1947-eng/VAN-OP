@@ -52,36 +52,67 @@ async function o2sBaseBrands(q) {
   return BB.map;
 }
 
-/** Pull O2S now. Returns {syncId, poLines, trucks, issues}. */
-async function pullO2S(q, byUser) {
+/** Pull O2S now. Returns {syncId, poLines, trucks, issues}. opts.force: the COO's Pull anyway, opts.why: his reason (D-241). */
+const DROP_MIN = 20; // a drop is judged only when C2M holds at least this many PO lines or trucks (D-241)
+async function pullO2S(q, byUser, opts) {
+  const opt = opts || {}; const refuse = (m, what) => Object.assign(new Error(m), { status: 400, refused: true, what: what || null }); // shown as written on the page, not as "Something went wrong"
+  // Migration 022 (D-241): history kept at the year-end reset, and each truck's price at the FED of its own date. Until it runs: as before.
+  /* Migration 022 (D-241), in 2 parts checked apart (data-safety review, 21 Dec 2026): kept = the kept_at columns, which guard last
+     year's rows from every delete; fedOk = each truck's price and the dated FED list. A check that fails stops the pull: it is never
+     taken as "not migrated", or a pull could delete last year's kept rows. Until 022 runs: as before. */
+  const colIn = async (t, c) => { try { const [r] = await q(`SHOW COLUMNS FROM ${t} LIKE '${c}'`); return r.length > 0; } catch (e) { if (e && e.code === 'ER_NO_SUCH_TABLE') return false; throw refuse('C2M could not check its own tables; nothing was changed and the last pull stays. Tell IT the time.'); } };
+  const kept = (await colIn('c2m_o2s_po_line', 'kept_at')) && (await colIn('c2m_o2s_truck', 'kept_at'));
+  const prodKept = await colIn('c2m_o2s_production', 'kept_at');
+  const fedOk = (await colIn('c2m_o2s_truck', 'net_price')) && (await colIn('c2m_fed_rate', 'pct'));
+  const cur = kept ? ' WHERE kept_at IS NULL' : ''; // O2S's current rows; kept history is not counted
   const [[row]] = await q('SELECT data FROM app_state WHERE id=1');
-  if (!row || row.data == null || String(row.data).trim() === '') throw new Error('O2S data cannot be read: O2S has not saved any data yet. Open O2S once, then press Pull now again; if it still fails, tell IT the time.'); // NULL data too (audit 17 Dec 2026, finding 7)
+  if (!row || row.data == null || String(row.data).trim() === '') throw refuse('O2S data cannot be read: O2S has not saved any data yet. Open O2S once, then press Pull now again; if it still fails, tell IT the time.'); // NULL data too (audit 17 Dec 2026, finding 7)
   let d; try { d = JSON.parse(row.data); } catch (e) { d = null; }
-  if (!d || typeof d !== 'object') throw new Error('O2S data cannot be read: what O2S saved is not readable. Nothing was changed in C2M; the last pull stays. Tell IT the time.');
+  if (!d || typeof d !== 'object') throw refuse('O2S data cannot be read: what O2S saved is not readable. Nothing was changed in C2M; the last pull stays. Tell IT the time.');
   /* Sanity check before anything is written (audit 17 Dec 2026, finding 7): a pull removes every PO line, truck and production row it
      does not see, so a list that is missing or empty in O2S while C2M holds rows from it is refused, and the last pull stays.
      The COO's year-end RESET TO ZERO and Import a snapshot in O2S empty or shrink those lists on purpose (see the mark below). */
   const resetNote = [];
-  { const held = async t => { try { const [[c]] = await q(`SELECT COUNT(*) n FROM ${t}`); return Number(c.n) || 0; } catch (e) { if (e && e.code === 'ER_NO_SUCH_TABLE') return 0; throw e; } };
+  let resetTag = null;
+  { const held = async t => { try { const [[c]] = await q(`SELECT COUNT(*) n FROM ${t}${cur}`); return Number(c.n) || 0; } catch (e) { if (e && e.code === 'ER_NO_SUCH_TABLE') return 0; throw e; } };
     const empty = k => !Array.isArray(d[k]) || !d[k].length;
     const gone = [];
     if (empty('orders') && await held('c2m_o2s_po_line')) gone.push('orders');
     if (empty('shipments') && await held('c2m_o2s_truck')) gone.push('trucks');
     if (empty('productionLog') && await held('c2m_o2s_production')) gone.push('production');
+    /* A large drop (Tahir, 21 Dec 2026, D-241): O2S holds less than half the PO lines or trucks C2M holds (at least 20), e.g. a faulty
+       save that kept part of the data. Refused like an empty list; the COO may pull anyway after checking O2S. */
+    const drop = [];
+    { const hl = await held('c2m_o2s_po_line'), ht = await held('c2m_o2s_truck');
+      const ol = (Array.isArray(d.orders) ? d.orders : []).reduce((n, x) => n + (x && Array.isArray(x.lines) ? x.lines.length : 0), 0);
+      const lids = new Set(); (Array.isArray(d.orders) ? d.orders : []).forEach(x => (x && Array.isArray(x.lines) ? x.lines : []).forEach(l => l && lids.add(l.id)));
+      const ot = (Array.isArray(d.shipments) ? d.shipments : []).filter(x => x && !x.voided && String(x.approvedDate || '').slice(0, 10) && lids.has(x.lid)).length; // only trucks the pull keeps (review)
+      if (!gone.includes('orders') && hl >= DROP_MIN && ol * 2 < hl) drop.push(`${ol} PO lines (C2M holds ${hl})`);
+      if (!gone.includes('trucks') && ht >= DROP_MIN && ot * 2 < ht) drop.push(`${ot} trucks out (C2M holds ${ht})`); }
     /* The COO's year-end reset or Import a snapshot in O2S marks its save (_wholeReplace). The first pull that sees a mark records it in
        its issues, whether or not anything is empty (review 21 Dec 2026), and an empty list is let through on that pull only. */
     const w = d._wholeReplace; const why = w && typeof w === 'object' && /^(Year-end reset|Import a snapshot)$/.test(String(w.why)) ? String(w.why) : null;
-    const tag = why && typeof w.at === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(w.at) ? `O2S ${why.toLowerCase()} of ${w.at}` : null;
+    const tag = why && typeof w.at === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]{1,20}Z$/.test(w.at) ? `O2S ${why.toLowerCase()} of ${w.at}` : null;
     const [[used]] = tag ? await q('SELECT COUNT(*) n FROM c2m_sync_run WHERE issues_json LIKE ?', ['%' + tag + '%']) : [[{ n: 1 }]];
     const fresh = !!tag && !Number(used.n);
-    if (gone.length && !fresh) throw new Error(`O2S data has no ${gone.join(', no ')}, though C2M holds them from the last pull. Nothing was changed in C2M; the last pull stays. Check O2S, then press Pull now again; if it still says this, tell IT the time.`);
-    if (fresh) resetNote.push(`${tag} (by ${String(w.by || 'the COO')}): ` + (gone.length ? `C2M now holds only what O2S holds; the ${gone.join(', ')} of the last pull are no longer in C2M.` : 'seen; nothing C2M holds was missing.'));
+    const what = [gone.length ? `no ${gone.join(', no ')}` : '', drop.length ? `only ${drop.join(' and ')}` : ''].filter(Boolean).join('; ');
+    if (what && !fresh && !opt.force) throw refuse(`O2S data has ${what}, though C2M holds them from the last pull. Nothing was changed in C2M; the last pull stays. Check O2S, then press Pull now again. If O2S is right, only the COO can pull anyway (Setup, From O2S).`, what);
+    /* Before migration 022 C2M cannot keep last year: the reset would remove it for ever (review 21 Dec 2026). Refused until 022 runs. */
+    if (fresh && why === 'Year-end reset' && !kept) throw refuse(`O2S was reset for the new year, but C2M is not yet updated to keep last year's sales (migration 022). Nothing was changed in C2M; the last pull stays. Tell IT to run migration 022, then press Pull now.`, 'a year-end reset before migration 022');
+    if (what && !fresh && opt.force) resetNote.push(`Pulled anyway by ${byUser} (COO), though O2S had ${what}. Why: ${String(opt.why || '').slice(0, 200)}`);
+    if (fresh && why === 'Year-end reset') resetTag = tag;
+    if (fresh) resetNote.push(`${tag} (by ${String(w.by || 'the COO')}): ` + (why === 'Year-end reset' && kept ? `last year's PO lines, trucks and production are kept in C2M as history; C2M's current data is now what O2S holds.` : what ? `C2M now holds only what O2S holds; the ${[...gone, ...(drop.length ? ['missing PO lines or trucks'] : [])].join(', ')} of the last pull are no longer in C2M.` : 'seen; nothing C2M holds was missing.'));
   }
   BB.map = baseBrandsOf(d); BB.at = Date.now(); /* fix 4b */
   const now = lib.pkNow();
   const [ins] = await q('INSERT INTO c2m_sync_run (started_at, by_user) VALUES (?, ?)', [now, byUser]);
   const syncId = ins.insertId;
   const [[fr]] = await q("SELECT v FROM c2m_setting WHERE k='fed_pct'"); const fed = lib.fedPct(fr && fr.v); // D-72
+  /* FED by truck date (Tahir, 21 Dec 2026, D-241): each truck's price is worked out at the FED in force on its own date, from the
+     dated list c2m_fed_rate; the PO line's price (open kg, the PO checks) stays at today's FED. Until migration 022: today's FED. */
+  let fedList = []; if (fedOk) { const [fl] = await q("SELECT DATE_FORMAT(from_date, '%Y-%m-%d') d, pct FROM c2m_fed_rate ORDER BY from_date"); fedList = fl.map(r => [String(r.d), lib.fedPct(r.pct)]); }
+  const fedOn = day => { if (!fedList.length) return fed; let v = fedList[0][1]; for (const [d0, p0] of fedList) if (d0 <= day) v = p0; return v; };
+  const back = kept ? ', kept_at=NULL, kept_tag=NULL' : ''; // a kept row O2S holds again is current again (e.g. a snapshot that undoes a reset)
   const issues = resetNote.slice();
   const lineById = new Map();
   // When each PO came in (migration 008, D-145): the time of O2S's "Created PO <po>" line in its action log, the earliest one
@@ -108,10 +139,10 @@ async function pullO2S(q, byUser) {
                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?${hasEntered ? ',?' : ''}${hasRegion ? ',?' : ''})
                ON DUPLICATE KEY UPDATE po=VALUES(po), received=VALUES(received), customer_name=VALUES(customer_name), channel=VALUES(channel), brand=VALUES(brand), pack=VALUES(pack),
                ordered_kg=VALUES(ordered_kg), dispatched_kg=VALUES(dispatched_kg), open_kg=VALUES(open_kg), net_price=VALUES(net_price), fed_mode=VALUES(fed_mode),
-               payment_terms=VALUES(payment_terms), short_closed=VALUES(short_closed), sync_id=VALUES(sync_id)${hasEntered ? ', entered_at=VALUES(entered_at)' : ''}${hasRegion ? ', region=VALUES(region)' : ''}`,
+               payment_terms=VALUES(payment_terms), short_closed=VALUES(short_closed), sync_id=VALUES(sync_id)${back}${hasEntered ? ', entered_at=VALUES(entered_at)' : ''}${hasRegion ? ', region=VALUES(region)' : ''}`,
         [l.id, o.po, (o.received || '').slice(0, 10) || null, o2sCustomerName(o.client), o.channel || '', l.brand || '', Number(l.pack) || 0,
          ordered, disp, openKg, lib.round(price, 4), o.fedMode || null, o.paymentTerms || null, closed ? 1 : 0, syncId].concat(hasEntered ? [enteredPk(createdAt.get(String(o.po)) || o.printDecisionAt)] : [], hasRegion ? [region] : []));
-      lineById.set(l.id, true); nl++;
+      lineById.set(l.id, { inv: l.invoicePrice, fedMode: o.fedMode, foc: o.foc }); nl++;
     }
   }
   for (const s of d.shipments || []) {
@@ -121,7 +152,10 @@ async function pullO2S(q, byUser) {
        its kg as open on the PO (ruling 14; cost review 18 Oct 2026, D-60). */
     const dt = String(s.approvedDate || '').slice(0, 10);
     if (!dt) continue;
-    await q('INSERT INTO c2m_o2s_truck (id, line_id, po, dc, truck_date, kg, sync_id) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE line_id=VALUES(line_id), po=VALUES(po), dc=VALUES(dc), truck_date=VALUES(truck_date), kg=VALUES(kg), sync_id=VALUES(sync_id)',
+    const L0 = lineById.get(s.lid);
+    if (fedOk) await q('INSERT INTO c2m_o2s_truck (id, line_id, po, dc, truck_date, kg, sync_id, net_price) VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE line_id=VALUES(line_id), po=VALUES(po), dc=VALUES(dc), truck_date=VALUES(truck_date), kg=VALUES(kg), sync_id=VALUES(sync_id), net_price=VALUES(net_price)' + back,
+      [s.id, s.lid, s.po, s.dc || null, dt, Number(s.kg) || 0, syncId, lib.round(lib.netPoPrice(L0.inv, L0.fedMode, L0.foc, fedOn(dt)), 4)]);
+    else await q('INSERT INTO c2m_o2s_truck (id, line_id, po, dc, truck_date, kg, sync_id) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE line_id=VALUES(line_id), po=VALUES(po), dc=VALUES(dc), truck_date=VALUES(truck_date), kg=VALUES(kg), sync_id=VALUES(sync_id)' + back,
       [s.id, s.lid, s.po, s.dc || null, dt, Number(s.kg) || 0, syncId]);
     nt++;
   }
@@ -136,15 +170,28 @@ async function pullO2S(q, byUser) {
       let id = r.id ? String(r.id) : `old:${day}:${String(r.base || '').slice(0, 30)}:${kg}`; const n = (seen.get(id) || 0) + 1; seen.set(id, n); if (n > 1) id = `${id}:${n}`;
       rows.push([id.slice(0, 60), day, String(r.base || '').slice(0, 120), r.brand ? String(r.brand).slice(0, 120) : null, r.po ? String(r.po).slice(0, 60) : null, kg, syncId]); }
     for (let i = 0; i < rows.length; i += 300) { const B = rows.slice(i, i + 300); /* 300 rows a statement (review 4, finding 6) */
-      await q(`INSERT INTO c2m_o2s_production (id, made_on, base, brand, po, kg, sync_id) VALUES ${B.map(() => '(?,?,?,?,?,?,?)').join(',')} ON DUPLICATE KEY UPDATE made_on=VALUES(made_on), base=VALUES(base), brand=VALUES(brand), po=VALUES(po), kg=VALUES(kg), sync_id=VALUES(sync_id)`, B.flat()); np += B.length; }
-    await q('DELETE FROM c2m_o2s_production WHERE sync_id<>?', [syncId]);
+      await q(`INSERT INTO c2m_o2s_production (id, made_on, base, brand, po, kg, sync_id) VALUES ${B.map(() => '(?,?,?,?,?,?,?)').join(',')} ON DUPLICATE KEY UPDATE made_on=VALUES(made_on), base=VALUES(base), brand=VALUES(brand), po=VALUES(po), kg=VALUES(kg), sync_id=VALUES(sync_id)${prodKept ? ', kept_at=NULL, kept_tag=NULL' : ''}`, B.flat()); np += B.length; }
+    if (resetTag && prodKept) await q('UPDATE c2m_o2s_production SET kept_at=?, kept_tag=? WHERE sync_id<>? AND kept_at IS NULL', [now, resetTag, syncId]);
+    await q('DELETE FROM c2m_o2s_production WHERE sync_id<>?' + (prodKept ? ' AND kept_at IS NULL' : ''), [syncId]);
   }
-  await q('DELETE FROM c2m_o2s_truck WHERE sync_id<>?', [syncId]);
-  await q('DELETE FROM c2m_o2s_po_line WHERE sync_id<>?', [syncId]);
+  /* The first pull after the COO's year-end reset keeps what O2S no longer holds as history (Tahir, 21 Dec 2026, D-241): margin, sales and
+     Month end still read last year; a kept PO line has no open kg, and the PO screens show the current financial year only. Any other
+     pull removes what O2S no longer holds, as before (a PO deleted in O2S leaves C2M). Kept rows are never removed by a pull. */
+  if (resetTag && kept) {
+    await q('UPDATE c2m_o2s_truck SET kept_at=?, kept_tag=? WHERE sync_id<>? AND kept_at IS NULL', [now, resetTag, syncId]);
+    await q('UPDATE c2m_o2s_po_line SET kept_at=?, kept_tag=?, open_kg=0 WHERE sync_id<>? AND kept_at IS NULL', [now, resetTag, syncId]);
+    /* A reset pressed after the new year began (1 July) also keeps the new year's first trucks; entered again in O2S they would count twice (review) */
+    const fy = (Number(now.slice(5, 7)) >= 7 ? now.slice(0, 4) : String(Number(now.slice(0, 4)) - 1)) + '-07-01';
+    const [[nk]] = await q('SELECT COUNT(*) n, MIN(truck_date) d FROM c2m_o2s_truck WHERE kept_tag=? AND truck_date>=?', [resetTag, fy]);
+    if (Number(nk.n)) issues.push(`${Number(nk.n)} truck(s) out from ${String(nk.d).slice(0, 10)} (this financial year) were kept with last year. Do not enter them again in O2S, or they count twice; tell IT if they were.`);
+  }
+  await q('DELETE FROM c2m_o2s_truck WHERE sync_id<>?' + (kept ? ' AND kept_at IS NULL' : ''), [syncId]);
+  await q('DELETE FROM c2m_o2s_po_line WHERE sync_id<>?' + (kept ? ' AND kept_at IS NULL' : ''), [syncId]);
   // Customers on PO lines that C2M does not know yet
   /* Matched here, name by name, not with LIKE (audit 17 Dec 2026, finding 14): a % or _ in a name made SQL match other names, so an
      unmatched customer was not reported. The names are compared exactly as the SQL compared them: each of a customer's o2s_names. */
-  const [pn] = await q('SELECT DISTINCT customer_name FROM c2m_o2s_po_line'); const [cn] = await q('SELECT o2s_names FROM c2m_customer');
+  const [pn] = await q('SELECT DISTINCT customer_name FROM c2m_o2s_po_line' + cur); // last year's kept lines are not reported again
+  const [cn] = await q('SELECT o2s_names FROM c2m_customer');
   const known = new Set(); cn.forEach(c => String(c.o2s_names == null ? '' : c.o2s_names).split('|').forEach(n => known.add(n.toLowerCase())));
   pn.filter(u => !known.has(String(u.customer_name == null ? '' : u.customer_name).toLowerCase())).forEach(u => issues.push(`Customer not matched in C2M: ${u.customer_name}`));
   const fin = lib.pkNow();

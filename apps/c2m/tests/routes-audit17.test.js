@@ -19,7 +19,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const ship = [{ id: 'S1', lid: 'L1', po: 'T-1', kg: 25, approvedDate: '2026-12-02' }];
   const setO2S = async d => { await q('DELETE FROM app_state'); await q('INSERT INTO app_state (id, data, rev) VALUES (1, ?, 1)', [d == null ? null : JSON.stringify(d)]); };
   const lines = async () => (await q('SELECT line_id, net_price FROM c2m_o2s_po_line ORDER BY line_id'))[0];
-  const trucks = async () => Number((await q('SELECT COUNT(*) n FROM c2m_o2s_truck'))[0][0].n);
+  const trucks = async () => Number((await q('SELECT COUNT(*) n FROM c2m_o2s_truck WHERE kept_at IS NULL'))[0][0].n); // current trucks; last year's kept at a reset are history (D-241)
+  const curLines = async () => Number((await q('SELECT COUNT(*) n FROM c2m_o2s_po_line WHERE kept_at IS NULL'))[0][0].n);
   await setO2S({ orders: [order([L1])], shipments: ship, productionLog: [] });
   const r1 = await O2S.pullO2S(q, 'tahir');
   ok(near((await lines())[0].net_price, 100), '(1) first pull at FED 5%: Rs 105 with FED is Rs 100: ' + JSON.stringify(await lines()));
@@ -52,11 +53,11 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
   const mark = { at: '2027-07-01T04:00:00.000Z', by: 'Tahir', why: 'Year-end reset' };
   await setO2S({ orders: [], shipments: [], productionLog: [], _wholeReplace: mark });
   let r5 = null, e6 = null; try { r5 = await O2S.pullO2S(q, 'tahir'); } catch (e) { e6 = e; }
-  ok(r5 && r5.issues.some(i => /O2S year-end reset of 2027-07-01T04:00:00.000Z \(by Tahir\): C2M now holds only what O2S holds/.test(i)) && (await lines()).length === 0 && (await trucks()) === 0, '(26) the first pull after a year-end reset goes through and says so: ' + (e6 ? e6.message : JSON.stringify(r5 && r5.issues)));
+  ok(r5 && r5.issues.some(i => /O2S year-end reset of 2027-07-01T04:00:00.000Z \(by Tahir\): last year's PO lines, trucks and production are kept in C2M as history/.test(i)) && (await curLines()) === 0 && (await trucks()) === 0 && (await lines()).length === 2, '(26) the first pull after a year-end reset goes through, keeps last year as history (D-241) and says so: ' + (e6 ? e6.message : JSON.stringify(r5 && r5.issues)));
   await setO2S({ orders: [order([L1])], shipments: ship, productionLog: [], _wholeReplace: mark }); await O2S.pullO2S(q, 'tahir');
   await setO2S({ orders: [], shipments: [], productionLog: [], _wholeReplace: mark });
   let e7 = null; try { await O2S.pullO2S(q, 'tahir'); } catch (e) { e7 = e; }
-  ok(e7 && /no orders/.test(e7.message) && (await lines()).length === 1, '(27) the same reset mark does not let a later empty copy through: ' + (e7 && e7.message));
+  ok(e7 && /no orders/.test(e7.message) && (await curLines()) === 1, '(27) the same reset mark does not let a later empty copy through: ' + (e7 && e7.message));
 
   /* ---------- 2. Engine: nutrients and the order of costs (findings 13 and 8) ---------- */
   const engine = require(path.join(DIR, 'c2m-engine.js'));

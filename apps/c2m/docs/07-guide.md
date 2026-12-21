@@ -303,3 +303,10 @@ New job "Set a printed MRP" (CFO, COO; list.revise) replaces "Give a VAN brand p
 ## 21 Dec 2026 (change list 2026-12-21a, D-240)
 - Pull now can say that O2S has no orders, no trucks or no production though C2M holds them, or that O2S data cannot be read: nothing in C2M changed and the last pull stays. Check O2S, then press Pull now again; if it still says this, tell IT the time. After the COO's year-end reset or Import a snapshot in O2S, the first pull goes through and its issues say so.
 - Make default: if a product that follows this one is not fully costed on the new recipe, the message names its packs; they keep their cost.
+
+## 21 Dec 2026 (change list 2026-12-21b, D-241)
+- After the COO's year-end reset in O2S, C2M keeps last year's sales, trucks and production for margin and Month end. Open orders show only this year.
+- Pull now can be refused when O2S suddenly holds less than half the PO lines or trucks C2M holds. The COO, after checking O2S, can press Pull anyway and write why. Anyone else: tell the COO. A refused daily pull sends the COO a notice.
+- FED: changing FED in Company settings asks "for trucks from" (today by default). Trucks before that day keep the old FED; past months do not move.
+- The FED start day is this month at the earliest (blank: today), and never in a month locked on Month end.
+- Pull anyway is on Setup, From O2S, under Pull O2S now. A refused pull by anyone else also tells the COO.

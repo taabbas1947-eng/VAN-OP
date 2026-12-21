@@ -362,3 +362,6 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 
 ## 11.43 7 Dec 2026: the Printed MRP table (D-237)
 - No new action. list.revise (the CFO; the COO holds every action) reads the table and sets a printed MRP, with no approval. A price list viewer and the other roles cannot (403).
+
+## 11.44 21 Dec 2026: Pull anyway (D-241)
+- No new action. Pull anyway needs o2s.sync and the administrator (the COO, D-89); the CFO and others get 400 "Only the COO can pull anyway". The FED start day goes with settings.edit and settings.approve as before.

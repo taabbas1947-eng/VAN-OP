@@ -360,3 +360,8 @@ Built 10 Nov 2026, not pushed. Migration 015.
 ## 2.41 Groups on the VAN brand lists (owner: Tahir; D-231, 7 Dec 2026)
 - Who writes: Tahir or Yawar, c2m_client_product.list_group and list_ord (POST /api/c2m/names/product/:id/group); migration 021 filled them once.
 - Who reads: masterPacks (group, ord) → groupLists (order, row g) → the state's lists (every role that receives them), the PDFs (rows _g), the public pages (groups). Products carry listGroup and listOrd to the roles that see products.
+
+## 2.42 Last year's sales and FED by truck date (owner: Tahir; D-241, 21 Dec 2026)
+- Year-end reset: the first pull that sees O2S's fresh "Year-end reset" mark sets kept_at and kept_tag on every c2m_o2s_po_line, c2m_o2s_truck and c2m_o2s_production row O2S no longer holds (open_kg 0 on PO lines) instead of removing them. No pull removes a kept row. A kept row O2S holds again (same id) is current again.
+- Who reads kept rows: month figures, sales and margin on the state, truck impact, Month end (they are history). Open orders read open_kg > 0 only; the PO screens read the current financial year only.
+- FED: c2m_fed_rate (from_date, pct) is written when a FED change is saved or approved, with the day it starts. Each pull writes c2m_o2s_truck.net_price at the FED on the truck's date; month figures, the state's sales and truck impact read COALESCE(truck price, PO line price). c2m_o2s_po_line.net_price stays at today's FED (open orders, the PO checks).

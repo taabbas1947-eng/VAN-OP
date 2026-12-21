@@ -529,3 +529,9 @@ No route added or removed.
 - POST /api/c2m/lists/revise and revise-all, farmer items: values.pmrp above the row's printed MRP waits with the revision; below it, 400 ("a lower printed MRP ... is set on Printed MRP"); equal, ignored.
 - GET /api/c2m/mrp rows add mrpNext (the MRP waiting with prices, or null).
 - POST /api/c2m/lists/revisions/:id/withdraw: withdraws the whole send (every approved revision of its bundle not yet in force), each with its audit line (D-238 review). GET state: list rows and listItems carry no payment terms.
+
+## 21 Dec 2026 (D-241)
+- POST /api/c2m/sync {force: true, why} (o2s.sync, and only the administrator, the COO): pulls though O2S has an empty list or a large drop. 400: not the COO ("Only the COO can pull anyway"), no reason. A refused pull answers 400 with its message (it was 500).
+- POST /api/c2m/settings {changes, fedFrom}: fedFrom (YYYY-MM-DD) with a fed_pct change, default today; 400 when after today or before the last FED change. FED takes at most 3 decimals.
+- GET /api/c2m/state: fedRates [{from, pct, by, why}] for see.settings (null before migration 022); sales prices are each truck's own.
+- fedFrom: blank means today; before this month or in a locked month, 400 (also checked on approval). A year-end reset seen before migration 022: refused (400). The settings save's pending counts settings only.

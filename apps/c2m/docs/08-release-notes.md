@@ -1459,3 +1459,11 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - Fixed: a pull refuses an O2S copy with no orders, shipments or production while C2M holds them, and NULL or unreadable O2S data, and changes nothing (the first pull after the COO's year-end reset or Import a snapshot goes through, once, and says so); costs saved in the same second keep their order; Import queue Correct saves the rate once on 2 presses; 1 broken nutrients value no longer stops C2M; "Customer not matched" is no longer hidden by a % or _ in the name; Make default names follower packs not costed.
 - No migration. Taken out after the independent review: the FED kept per PO line (I-38 stays parked), the month lock re-check inside the saves (it deadlocked) and Take back without case (logins are already lower case); see D-240.
 - Tests: routes-audit17 (23 checks, throwaway database; 17 fail on the code before this change). Whole suite 1889 pass, 0 fail (1866 before + 23). Files: c2m-o2s.js, c2m-engine.js, c2m-routes.js, c2m.js.
+
+## 2026-12-21b (21 Dec 2026, D-241)
+- Last year's PO lines, trucks and production stay in C2M after the COO's year-end reset in O2S (sales, margin, Month end); open orders show this year only.
+- A pull is refused when O2S holds under half the PO lines or trucks C2M holds (20 or more); the COO can Pull anyway with a reason; a refused daily pull sends him a notice.
+- FED by truck date: a dated FED list; each truck's sales use the FED on its date; a FED change asks its start day.
+- Migration 022 (022_c2m_history_fed.PRODUCTION.sql): Tahir runs it on production in phpMyAdmin when he chooses. Before it runs the new code works as before. After it runs, press Pull now once so every truck gets its price.
+- Run migration 022 before the COO's year-end reset in O2S: until it runs, C2M refuses the reset pull rather than lose last year.
+- Tests: routes-241 (35 checks after the review; 29 fail on the code before) and page-241 (11 checks on the real screens); routes-audit17 checks 26 and 27 changed to the new reset rule. Whole suite 1935 pass, 0 fail (1889 + 35 + 11). Team: reload C2M first. Files: c2m-o2s.js, c2m-routes.js, c2m.js, migrations 022, tests.

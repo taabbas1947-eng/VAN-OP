@@ -885,3 +885,11 @@ File: apps/c2m/migrations/021_c2m_list_groups.sql and .PRODUCTION.sql. Safe to r
 - Filled for the 29 VAN brand products (and Green Sulfur (outsourced), out of use) by name, only where list_group is NULL; Vibrant is listed under its old and new name (Humi Grow Plus (Vibrant), renamed 7 Dec 2026).
 - A product set back to not grouped on purpose is filled again if 021 is run again (NULL cannot tell never set from cleared); a group someone set is never overwritten.
 Local first (van_platform); production later by hand. Until 021 runs: the lists keep A to Z with no headings; no group box, no job on Approvals.
+
+## 4.29 Migration 022 (21 Dec 2026, D-241): last year kept, FED by truck date
+File: apps/c2m/migrations/022_c2m_history_fed.sql and .PRODUCTION.sql. Safe to run twice.
+- c2m_o2s_po_line, c2m_o2s_truck, c2m_o2s_production: kept_at (DATETIME NULL) and kept_tag (VARCHAR(80) NULL), new. Set at the year-end reset on what O2S no longer holds; NULL = current.
+- c2m_o2s_truck.net_price (DECIMAL(12,4) NULL), new: the truck's sales price at the FED of its date; NULL until the next pull (readers fall back to the PO line's price).
+- c2m_fed_rate (new): from_date DATE PK, pct DECIMAL(6,3), set_by, set_at, why. Seeded once with today's fed_pct from 2000-01-01.
+- Known: O2S line ids restart after its reset (p + number + 4 random characters); if a new id ever equals a kept one, that kept line becomes current again (not counted twice). Not confirmed how often; very unlikely.
+Local first (the test database); production later by hand. Until 022 runs: as before (a reset removes last year; one FED for all).

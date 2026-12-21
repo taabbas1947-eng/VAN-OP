@@ -8937,3 +8937,5 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
   - Customer and Product edit rebuild the record from the form (older than 21a).
 - No migration, so there is no message for Ahmer. After the push, tell the team: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - Not pushed. Next: Tahir commits and pushes with GitHub Desktop. Then resume A15 from the 17 Dec entry above.
+
+- Correction (same day, checked with git): Tahir pushed build 2026-12-21a in commit 181430a ("plaform + o2s"), main in step with origin/main. The "Not pushed" in this entry's heading is out of date. Next: tell the team to reload O2S, then A15.

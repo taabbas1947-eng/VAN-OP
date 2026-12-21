@@ -27,7 +27,8 @@ anything else.
   departments, with a title beside the name where the module gives one.
 - **O2S Users & Access** is unchanged on screen. The routes it calls
   (`/api/users`) now write the platform table too. A rename carries the
-  person's rows with them; a delete removes them.
+  person's rows with them; a delete removes them. (Changed 21 Dec 2026, Tahir:
+  a rename and a delete are now refused; see the section "Login names are fixed".)
 - **O2S Admin → Roles** is still where an O2S role is created. The platform
   reads it from O2S's store (`masters.roles`: name, deptId, builtin, archived).
 
@@ -139,7 +140,8 @@ as before; the person's page then says Details, switch off and history need migr
 (checked in `auth()` from a set held in memory, loaded at boot). Roles are
 kept, so switching back on restores them. Guards: not yourself, not the last
 System Administrator. (The "last O2S COO" guard was dropped on 21 Oct 2026, Tahir: COO is an ordinary role.
-O2S's own `/api/users` routes still refuse to demote or delete the last COO; that is O2S's to decide.)
+O2S's own `/api/users` routes still refuse to demote the last COO; that is O2S's to decide. Since 21 Dec 2026 they
+refuse every delete: see the section "Login names are fixed".)
 
 **Logged actions:** `account.create`, `person.update`,
 `account.password_reset` (never the password), `account.switch_off`,
@@ -552,6 +554,38 @@ the person's name.
   person or role, kept in the server's memory; a failed write shows only in
   the server's log.
 - **Review round 2** (same day, all 3 reviewers: push, but know this). The corner badge was dropped (it covered buttons); the red frame stays. Activity shows role previews, because a role has no history of its own; person previews stay in the person's history only. An O2S preview that did not start keeps its place in the tab, so a reload tries again.
+
+## Login names are fixed; deleting a login is refused (21 December 2026, built, not pushed)
+
+Owner: Tahir. Source: the code audit of 17 Dec 2026, platform findings, fixed 21 Dec 2026.
+
+1. **A username never changes** (Tahir, 21 Dec 2026: "Refuse rename"). `PUT /api/users/:username` refuses a
+   different `username` with 400: "A login's username cannot be changed. Make a new login on People and access
+   and switch this one off." Name, role and password changes through that route work as before. Why: a rename
+   moved only the role rows; C2M's price-list grants (`c2m_list_grant`) and saved reports, O2S alert
+   subscriptions, the access history and the switch-off stayed under the old name, and whoever was later given
+   that name inherited them (security register S-29). No screen offered a rename: O2S's buttons stop at
+   "access moved", and People and access never had one.
+2. **A login is never deleted** (Tahir, 21 Dec 2026: "Refuse, switch off"; ruling of 27 Sept 2026, point 2
+   above). `DELETE /api/users/:username` answers 410: "Deleting a login was removed on 21 Dec 2026. Switch it
+   off on People and access instead: its history and roles are kept." Before, it removed the login for good and
+   wrote nothing to the access log.
+3. **1 username rule wherever a login is made**: letters, numbers, `.` `_` `-`, 2 to 60 characters, on People
+   and access (server and the launcher's form, which now also says the name cannot be changed later) and on
+   O2S's add-user route. Before, O2S's route took spaces, 1 character or any length, and People and access had
+   no upper limit (the column holds 191).
+4. **Smaller, same day:** a database password with `@` in it is now read whole (`parseMysqlUrl`, the password
+   runs to the last `@`; nothing is decoded, so a working address reads as before). A database that cannot be
+   reached at startup ends the server with 1 line, "Server not started: …", and exit code 1, instead of an
+   unhandled error.
+
+Tests: `tests/audit17-platform.test.js` (no database; 19 checks, failed on the old code), and
+`tests/people-access.test.js` (throwaway copy only) now expects the delete refused, a rename refused, and
+switch-off instead, and that a role change through that route is still logged. Not confirmed: whether anything outside this repo (a script, Nigehbaan) ever called the
+rename or delete routes; nothing in this repo does except O2S's screens behind "access moved".
+
+Security items found by the same audit and recorded, not fixed (per CLAUDE.md §2A): S-30 (the switch-off list
+fails open at boot) and S-31 (a crafted sign-in header shows the error page with file paths).
 
 ## Ruling of 8 December 2026: the platform holds the access model (option B, not built)
 

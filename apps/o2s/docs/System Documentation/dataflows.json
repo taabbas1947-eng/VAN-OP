@@ -93,8 +93,8 @@
        ],
        [
         "COO on People",
-        "new person, changed role or password, removed person",
-        "server POST, PUT, DELETE /api/users, then user_module_roles",
+        "new person, changed role or password (a leaver is switched off on People and access; since 21 Dec 2026 a rename is refused and DELETE answers 410)",
+        "server POST, PUT /api/users, then user_module_roles",
         "saveEditUser and the People screen (server: setModuleRole)"
        ],
        [

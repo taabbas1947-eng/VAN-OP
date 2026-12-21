@@ -1418,7 +1418,7 @@ var PREVIEW_APPS = {o2s: '/o2s', c2m: '/c2m'};
         var u = g('user').toLowerCase(), n = g('name'), pw = $('np_pass') ? $('np_pass').value : '', err = $('np_err');
         err.textContent = '';
         if (!n) { err.textContent = 'Enter their full name.'; return; }
-        if (!/^[a-z0-9._-]{2,}$/.test(u)) { err.textContent = 'Login name: at least 2 small letters, numbers, dot, dash or underscore.'; return; }
+        if (!/^(?!\.+$)[a-z0-9._-]{2,60}$/.test(u)) { err.textContent = 'Login name: 2 to 60 small letters, numbers, dot, dash or underscore. It cannot be changed later.'; return; }
         var weak = pwWeak(pw); if (weak) { err.textContent = weak; return; }
         if (n.length > 150) { err.textContent = 'The name is too long (150 characters at most).'; return; }
         var wa = g('whatsapp').replace(/[\s\-().]/g, '');

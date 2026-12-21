@@ -325,9 +325,23 @@ Update 2026-12-05 (later the same day): Tahir reports P004 run on production. Ev
 
 O2S builds links such as `onclick="openOrder('<id>');return false"` with `_av(id)` (`o2s.html`, `function _av`), which escapes `&` and `"` but not `'`. An id that held a single quote would close the string inside the onclick. Order ids are made by the app (`nid`), so no case is known today. The same pattern was already in `mvCommentRow` (30a) and is repeated in the new Morning view comments panel (`mvbComments`, 2026-12-16e). Direction (for the department): escape `'` (and `\`) for values placed inside single-quoted JavaScript strings, or pass ids through a data attribute.
 
+### S-30 · If the switch-off list cannot be read at startup, nobody is switched off, sometimes without a log line · MODULE: PLATFORM
+**Severity: medium · Confirmed from the code · Raised 2026-12-21 (code audit of 17 Dec 2026)**
+
+`loadSwitchedOff()` (`server.js`) runs once at boot. If the database check for the switch-off column fails (`platformTables()` catches the error and answers "no column"), it returns quietly and the list stays empty; if the read itself fails, 1 line is logged and the server starts anyway. Either way every switched-off login can sign in again until the next restart that reads the list. What it allows: a leaver whose login was switched off gets back in after a restart during a database hiccup. Suggested: retry the read, and refuse sign-in (fail closed) until the list has loaded once.
+
+### S-31 · A crafted sign-in header returns the framework's error page, with server file paths, to anyone · MODULE: PLATFORM
+**Severity: low · Confirmed from the code (a 1-line Node test shows the check throws); not confirmed on the live server · Raised 2026-12-21 (code audit of 17 Dec 2026)**
+
+`readToken()` (`server.js`) compares the token's signature with `crypto.timingSafeEqual` after checking only the length in characters. A signature of the right number of non-ASCII characters has a different length in bytes, so the call throws inside `auth()`, and the error reaches Express's default handler. Without `NODE_ENV=production` (`render.yaml` does not set it) that handler answers with a page that shows the stack and the server's file paths. No sign-in is needed. What it allows: an outsider learns the server's folder layout and library versions. Suggested: compare the byte lengths (or catch the throw) and answer 401; set `NODE_ENV=production` on Render.
+
 ## Closed items
 
-_None yet._
+### S-29 · Renaming a switched-off login switched it back on until the next restart · MODULE: PLATFORM
+**Severity: medium · Confirmed from the code · Raised 2026-12-21 (code audit of 17 Dec 2026) · Closed the same day**
+
+Sign-in and every request check switch-off against a list held in memory under the username (`switchedOff` in `server.js`). `PUT /api/users/:username` (O2S's older route, System Administrator only) could rename a login, which moved the row but not the memory list, so a switched-off login signed in again under its new name until the server restarted. **Closed 2026-12-21:** Tahir ruled "Refuse rename"; the route now refuses any username change (pinned by `tests/audit17-platform.test.js`). Nothing for the security department to do beyond confirming.
+
 
 ---
 
@@ -353,3 +367,4 @@ _None yet._
 | 2026-12-05 | The password rule built (Tahir's ruling): the length part of S-24 closed. S-26 and S-27 raised: passwords set before the rule are not judged; 2 older O2S routes set a password without it. A second reading of the new email code the same day found 6 defects, all corrected before any push (listed in `docs/ACCESS-MODEL.md`, "Review of 5 Dec 2026"). |
 | 2026-12-05 | S-27 handled in O2S build 2026-12-05a: the 2 older O2S routes ask the password rule and mark the login as set by an administrator. Left open for the security department to confirm. |
 | 2026-12-16 | S-28 raised by the independent review of O2S 2026-12-16e: `_av` does not escape single quotes for ids inside single-quoted onclick strings (pre-existing pattern, repeated in the new Morning view comments panel). |
+| 2026-12-21 | S-29 to S-31 raised from PLATFORM by the code audit of 17 Dec 2026: a renamed switched-off login came back on (S-29, closed the same day: renaming is refused, Tahir's ruling); the switch-off list fails open at boot; a crafted sign-in header shows the error page with file paths. |

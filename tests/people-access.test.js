@@ -261,8 +261,15 @@ const logRows = async (subject) => q('SELECT action, module, before_val, after_v
     assert.strictEqual(Number((await q("SELECT COUNT(*) n FROM platform_people pp JOIN auth_users a ON a.id=pp.account_id WHERE a.username='gate.test'"))[0].n), 1);
     const rows = await logRows('gate.test');
     assert.ok(rows.some(x => x.action === 'role.grant' && x.via === 'o2s-users'), JSON.stringify(rows));
-    assert.strictEqual((await call('DELETE', '/api/users/gate.test', T)).status, 200, 'O2S delete still works (person kept, login gone)');
-    assert.strictEqual(Number((await q("SELECT COUNT(*) n FROM platform_people WHERE full_name='Gate Test' AND account_id IS NULL"))[0].n), 1);
+    // 21 Dec 2026: a role change through O2S's PUT still goes through the one writer and is logged.
+    assert.strictEqual((await call('PUT', '/api/users/gate.test', T, { name: 'Gate Test', role: 'Production' })).status, 200, 'a role change through PUT works');
+    assert.ok((await logRows('gate.test')).some(x => x.action === 'role.change' && x.via === 'o2s-users'), 'and is logged');
+    // 21 Dec 2026 (Tahir: "Refuse, switch off"): O2S's delete is refused; the login stays, to be switched off on People and access.
+    assert.strictEqual((await call('DELETE', '/api/users/gate.test', T)).status, 410, 'O2S delete is refused');
+    assert.strictEqual(Number((await q("SELECT COUNT(*) n FROM auth_users WHERE username='gate.test'"))[0].n), 1, 'the login is kept');
+    assert.strictEqual((await call('PUT', '/api/users/gate.test', T, { username: 'gate.test2', name: 'Gate Test' })).status, 400, 'a rename is refused');
+    assert.strictEqual((await call('POST', '/api/platform/people/gate.test/active', T, { active: false })).status, 200, 'switched off instead');
+    await q("DELETE FROM user_module_roles WHERE username='gate.test'"); await q("DELETE FROM auth_users WHERE username='gate.test'");   // the test login removed (its person row and log rows stay, as on any throwaway copy)
   });
   await test('who holds what: every live system, vacant roles marked', async () => {
     const r = await call('GET', '/api/platform/holders', T);

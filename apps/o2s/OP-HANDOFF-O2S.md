@@ -8910,3 +8910,30 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Test baseline: 190 files, 18,696 passed, 3 failed (T1 only: nl1215a 2, nl1215b 1).
 
 - Correction (same day, checked with git): Tahir has already committed and pushed builds 17h to 17n (commits A11, A12, a13, A14; main in step with origin/main, the A14 commit includes the review fixes). The "NOT PUSHED" lines in the 2 entries above are out of date. Still to commit and push: this handoff file and O2S-PENDING-LIST.md.
+
+
+## 21 Dec 2026 - RESUME HERE (O2S) - code audit of 17 Dec, O2S findings fixed, build 2026-12-21a (D-438; not pushed)
+
+- Module: O2S (a side session started by the 17 Dec audit session). Only apps/o2s/ files changed, plus 1 O2S test repinned for a PLATFORM change (below).
+- Tahir's rulings, 21 Dec: build "All 5" of the ranked list (#5, #3, #4, #10, #12); #11 "Load server copy".
+- Built (o2s.html, public-routes.js):
+  - #5: a lab report PDF that failed to draw no longer stops the server (reportFailed: 500 before the PDF starts, cut off after; logged).
+  - #3: Edit shipment finds each truck in the records again; it refuses when a truck changed, is gone, or had a PO added while the box was open.
+  - #4: a list of records emptied here merges row by row. The year-end reset and Import a snapshot keep their emptied lists on a clash (mergeSrvCopy, while the whole-replace mark is new).
+  - #10: one save at a time. A waiting change goes when the save lands, or at 60 s if it never answers. A clash reply older than our revision is not merged; the change is sent again.
+  - #11: the red Not saved note offers Load the saved records. After a Yes it drops everything this tab has not saved, loads the server copy, and writes an action log line. It shows that it is loading, ignores a second press, sends nothing while loading, and says so if you were signed out. The COO's My job says what to do.
+  - #12: filters and searches marked data-view no longer stop the 7-second refresh. Plant's Find an order is applied again after every redraw.
+- Guide (guideHow, guideMyJob COO), CHANGELOG 2026-12-21a, BUILD_ID, SYSDOC_VER. System documentation: D-438, logic, API (report 500; API-07/08/09 per the PLATFORM ruling), access, dataflows, tests (rebuilt with build_sysdoc.py).
+- Tests: new tests/audit1221a.test.js (65 checks; 30 fail on the 17n code). guide.test +4. preflight markers +4. Repinned with reasons:
+  - dcpo1216e: its sandbox now needs shipEditSig.
+  - signin1205a: PUT /api/users now writes with store.putUser, because PLATFORM refuses a rename (Tahir 21 Dec, done by the PLATFORM session in server.js).
+- Whole suite: 191 files, 18,765 passed, 3 failed (only the date-bound nl1215a 2, nl1215b 1). Baseline was 18,695 / 4; the 4th, signin1205a, now passes.
+- Independent review (code, data safety, workflow and screens): no Blocking; every real Major taken (see D-438). Known and not changed:
+  - Lots and produced can show apart after that clash; the batch page's amber note says so.
+  - A list with a row without an id keeps the old rule.
+  - A search box that keeps the cursor holds the refresh until you click away.
+  - 2 Reports searches whose text a redraw clears still hold the refresh.
+  - Confirm delivery keeps rows by position (older than 21a).
+  - Customer and Product edit rebuild the record from the form (older than 21a).
+- No migration, so there is no message for Ahmer. After the push, tell the team: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
+- Not pushed. Next: Tahir commits and pushes with GitHub Desktop. Then resume A15 from the 17 Dec entry above.

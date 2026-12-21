@@ -23163,6 +23163,48 @@
      "note": "This replaces an earlier design pin, 'the figures are the frozen ones' (shortclosereport.test.js), for a live close: ordered stays frozen, delivered and the stock still to ship are read now. Tests repinned with the reason: shortclosereport, shortcloseactions, fixes26a, small30d (a late pack adds to packed, so it is counted as still to ship), tinyclose29c (a frozen 0 is read for a reopened close). tests/harness.js gained scSrc() for the sandboxes. Independent review of the build, 17 Dec: no Blocking; 2 Majors taken (stock in a Not lifted case kept for the customer counts as answered, scLotAnswered; the Morning view, mvLines, reads the same figure and counts a closed line's stock still to ship). Minors taken: the Approve close short job shows the new figure; more stock at VAN than was said will ship is asked again; the small remainder refusal names who asks; the changelog wording. Known, not changed: a lot with no line on a PO with 2 lines of the same product counts on both (lotsFor's brand match); lots on a QA or complaint hold still need an answer; the reopen card keeps its 'left at the close' figure."
     }
    ]
+  },
+  {
+   "id": "D-438",
+   "title": "Saving and refreshing made safer: the O2S findings of the code audit of 17 Dec (2026-12-21a)",
+   "owner": "Tahir, 21 Dec 2026: build 'All 5' of the ranked list (#5, #3, #4, #10, #12), and for #11 'Load server copy' (a button that drops the refused change and loads the saved records, with a line in the action log)",
+   "rules": [
+    "R-008"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Code audit of 17 Dec 2026 (O2S findings #3, #4, #5, #10, #11, #12)",
+    "fn merge3 (the emptied list), shipEditSig, shipEditFresh, openShipEdit, saveShipEdit, saveNow (one save at a time, the older 409), saveFailed, saveStateReset, saveDropReload, hasUnsavedEntry and the data-view filters, render (Plant's Find an order kept), regBar and rpRmChain (data-view), mergeSrvCopy (the whole-replace mark), guideMyJob (COO: a save the server refused)",
+    "apps/o2s/public-routes.js reportFailed, writeReport, the report.pdf route",
+    "fn guideHow (When you press a button)",
+    "tests/audit1221a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "#5 (the worst): a lab report PDF that failed to draw threw out of the public route, and an unhandled error stops the server for everyone. Now the failure is logged and answered: 500 with a plain message before the PDF starts, the download cut off after it has started. The server keeps running."
+    },
+    {
+     "p": "#3: Edit shipment kept the rows it opened with. After a 7-second refresh or a clash merge those rows were copies the records no longer held, so Save changes wrote to nothing (or over a newer change). Now Save changes finds each truck in the records again and refuses, with nothing saved, when the truck is gone or someone changed it while the box was open."
+    },
+    {
+     "p": "#4: a list emptied on this device (the last row removed) was merged as a plain value, so a row another device added at the same time was lost. Now an emptied list merges by id like any list of rows: rows we removed stay removed, a row they added or changed is kept."
+    },
+    {
+     "p": "#10: a second change while a save was on its way sent a second save at once on the same base revision, which clashed with our own first save. Now one save is out at a time (a queued change follows when it lands; after 60 s a stuck save no longer blocks). A clash answer older than our own newer revision is not merged: the change is sent again on the newer one."
+    },
+    {
+     "p": "#11: after the server refused a save (422, A3) or the retries ran out, the screen stayed stuck with the change. Tahir picked: a button Load the saved records, which after a Yes drops the refused change on this screen only, loads the records as the server holds them, writes a line in the action log, and restarts saving and the refresh. Try now and 'tell the COO' stay."
+    },
+    {
+     "p": "#12: the 7-second refresh skipped while any dropdown or box on the screen had a value, so a filter left set stopped the refresh for good. Filters and searches whose value the screen keeps are marked data-view and no longer count as typing; the filter stays after a refresh."
+    },
+    {
+     "p": "Not O2S, fixed by the PLATFORM session the same day (Tahir, 21 Dec: a rename is refused, DELETE /api/users answers 410, a username is checked): #6 (a renamed login kept grants and alerts under the old name) and #15 (the O2S user routes accepted any username; deleting a user wrote no access log). O2S's part: API-07, API-08, API-09 updated and tests/signin1205a.test.js repinned (PUT now writes with store.putUser). Security items of the audit are reported to the security department, not here (CLAUDE.md §2A)."
+    },
+    {
+     "note": "Independent review of 21a, 21 Dec 2026 (code, data safety, workflow and screens): no Blocking. Taken: the year-end reset and Import a snapshot keep their emptied lists on a clash (mergeSrvCopy, while the whole-replace mark is new to the server); a change waiting behind a save that never answers goes by itself at 60 s, and at once when that save lands; Load the saved records asks about everything this tab has not saved (the refused step, every step after it, anything typed in an open box), shows that it is loading, ignores a second press, sends nothing while loading, says so when signed out, takes the merge base from the server copy, and logs 'the steps this tab had not saved were dropped'; the red note says the COO may tell you to press it, and the COO's My job says what to do; Edit shipment also refuses when a PO was added to the truck meanwhile; Plant's Find an order is applied again after every redraw; the Searchable log's filters and dates, the Action log, CoA register and Daily output filters, and the raw-material picker no longer stop the refresh; the changelog says lists of records, and that a lab report already started is cut off. Known, not changed: a batch whose only lot was removed while another device added one shows the lots and produced figure apart, and the batch page's amber note says so; a list where a row has no id still keeps the old rule; a search box that keeps the cursor still holds the refresh until you click away (as before); the 2 Reports searches whose text a redraw clears still hold it; Edit shipment's refusal is a message and the box must be opened again; Confirm delivery keeps rows by position (older than 21a, its own item); Customer and Product edit rebuild the record from the form (older than 21a)."
+    }
+   ]
   }
  ]
 }

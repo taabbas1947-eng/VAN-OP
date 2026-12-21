@@ -176,7 +176,21 @@ function drawLogo(doc, x, y, w) {
   return vb[3] * s;
 }
 
-function writeReport(res, b, layout) {
+/* 2026-12-21a (#5 of the code audit of 17 Dec, D-438): the report was drawn inside an async route with nothing to catch
+   a failure (a missing font in a deploy is enough), so the Node process stopped and O2S, C2M and the launcher went down
+   for everyone. A failure is now written to the server log and answered: 500 with a short sentence when nothing has
+   gone to the visitor yet, or the download is cut off when the PDF had started. The server goes on. */
+function reportFailed(res, doc, e) {
+  console.error('public lab report failed:', e && e.message);
+  try { if (doc) doc.unpipe(res); } catch (x) {}
+  try {
+    if (res.writableEnded || res.destroyed) return;
+    if (!res.headersSent) { try { res.removeHeader('Content-Disposition'); } catch (x) {} res.status(500).type('text/plain').end('The report could not be made just now. Please try again later.'); }
+    else res.destroy();
+  } catch (x) {}
+}
+
+function writeReport(res, b, layout, hold) {
   const stamp = `VAN Lab · Batch ${b.batch} · downloaded ${longDate(new Date())} · van.com.pk · LAB 336`;
   // Protection (Tahir, 3 Oct 2026): AES-256, opens and prints freely; copying, editing, comments, page
   // extraction and text extraction (what converters use) refused. The owner password is random per
@@ -188,6 +202,8 @@ function writeReport(res, b, layout) {
     permissions: { printing: 'highResolution', modifying: false, copying: false, annotating: false, fillingForms: false,
                    contentAccessibility: false, documentAssembly: false },
     info: { Title: `Quality Analysis Report ${b.batch}`, Author: 'Vital Agri Nutrients Quality Control Laboratory', Subject: 'QCL-FRM-12.03' } });
+  if (hold) hold.doc = doc;
+  doc.on('error', e => reportFailed(res, doc, e));   // 21a (#5): a failure while the PDF streams
   res.status(200).set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="VAN-${b.batch}-quality-analysis-report.pdf"`, 'Cache-Control': 'no-store' });
   doc.pipe(res);
   Object.entries(fontBuffers()).forEach(([name, buf]) => doc.registerFont(name, buf));
@@ -353,7 +369,9 @@ module.exports = function mountO2sPublicRoutes(app, { store }) {
   });
   app.get('/api/public/batch/:batch/report.pdf', async (req, res) => {
     const b = await find(req, res); if (!b) return;
-    writeReport(res, b, layoutOf());
+    const hold = {};
+    try { writeReport(res, b, layoutOf(), hold); }
+    catch (e) { reportFailed(res, hold.doc, e); }   // 21a (#5): never out of the route, so the server keeps running
   });
 };
 module.exports._buildIndex = buildIndex;   // for the tests only

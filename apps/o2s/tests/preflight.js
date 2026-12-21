@@ -312,6 +312,10 @@ const MARKERS = [
   ['title:"A line\'s Dispatched and Delivered can be set to its trucks"', 1, 'The change log of A22 (2026-12-17m)'],
   ["function scGapOf(o,l,sc){ if(!l||!sc) return 0;", 1, 'A14: closed short less packed stock still to ship (2026-12-17n, D-437)'],
   ['title:"Closing short with packed stock still at VAN"', 1, 'The change log of A14 (2026-12-17n)'],
+  ["if((_arrId(local) || (Array.isArray(local) && local.length===0 && _arrId(srv))) && Array.isArray(srv)){", 1, 'Audit 17 Dec #4: an emptied list merges by id (2026-12-21a, D-438)'],
+  ['function shipEditFresh(f){', 1, 'Audit 17 Dec #3: Edit shipment refuses a truck changed meanwhile (2026-12-21a, D-438)'],
+  ['async function saveDropReload(){', 1, 'Audit 17 Dec #11: Load the saved records (2026-12-21a, D-438)'],
+  ['title:"Saving and refreshing made safer (code audit of 17 Dec)"', 1, 'The change log of 2026-12-21a'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

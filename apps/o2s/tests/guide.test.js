@@ -209,4 +209,8 @@ ok('The changelog has the 12-17m entry and the build matches', /ver:'2026-12-17m
 ok('How the app works says who sets a line to its trucks (17m, A22)', /the COO, the Plant Manager or Supply Chain sets Dispatched and Delivered to the trucks, with a reason in their name/.test(html));
 ok('The changelog has the 12-17n entry and the build matches', /ver:'2026-12-17n'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-17n');
 ok('How the app works says what happens to packed stock at a close short (17n, A14)', /The line stays open on Shipments until the last packed Kg ships or is reversed/.test(html));
+ok('The changelog has the 12-21a entry and the build matches', /ver:'2026-12-21a'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-21a');
+ok('How the app works says what Load the saved records does (21a, audit of 17 Dec)', /Load the saved records\. Use it when the COO says so\. After you say Yes it drops everything this tab has not saved/.test(html));
+ok('How the app works says a filter does not stop the refresh (21a)', /A filter or a search left set does not stop it, and your filter stays\./.test(html));
+ok('My job (COO) says what to do about a refused save (21a review)', /<b>A save the server refused\.<\/b> When someone calls you about a red <b>Not saved<\/b> note/.test(grab('guideMyJob')));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

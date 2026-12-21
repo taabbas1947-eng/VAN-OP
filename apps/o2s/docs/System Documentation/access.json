@@ -861,7 +861,7 @@
     "Guide rule 'The 2-person rules' (guideRules)",
     "o2s.html SEPARATION, SIGNOFF_ROLES, separationRefusal, sodConflicts, grantRefusal",
     "fn renameRole, archiveRole, amxCycle, addRole, setDeptLead, screenDataFix",
-    "server.js app.put/app.delete('/api/users/:username'), app.post('/api/platform/people/:username/active')",
+    "server.js app.put('/api/users/:username') (a rename refused, 21 Dec 2026), app.delete('/api/users/:username') (410 since 21 Dec 2026: switch off instead), app.post('/api/platform/people/:username/active')",
     "changelog 2026-09-24c",
     "fn approveRMPR, refusePR (canEdit(['CFO']))"
    ],

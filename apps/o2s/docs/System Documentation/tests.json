@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "188 files with every check passed",
-        "18,696 checks passed (summed from each file's last count line), 17 Dec 2026, build 2026-12-17n"
+        "189 files with every check passed",
+        "18,765 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21a"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "190",
+        "191",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "133 passed, 0 failed (17 Dec 2026)"
+        "137 passed, 0 failed (21 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1196,6 +1196,12 @@
         "2026-12-17n (A14): Tahir's example (10,000 ordered, 8,000 packed, 5,000 delivered); the ask refused with stock at VAN and no answer; it will ship recorded; approved with today's figures and the ask kept; closed short = ordered - delivered - still to ship; the line stays on Shipments; back to Supply Chain after 30 days; a Not lifted hold counts as short; an old close listed; the small remainder refused; a reopened close frozen; the PO sheet, the approval, the register, the Guide and the job card.",
         "R-009 (D-437)",
         "30 passed, 0 failed (17 Dec 2026)"
+       ],
+       [
+        "audit1221a.test.js",
+        "2026-12-21a (code audit of 17 Dec): an emptied list keeps a row added or changed on another device; Edit shipment after a refresh writes to the truck in the records and refuses a truck changed or gone; one save at a time, a stuck save no longer blocks after 60 s, an older clash answer is not merged; the refused-save note offers Load the saved records, which drops the change after Yes, keeps the user and screen, logs it and saves; No keeps everything; a filter or search with data-view does not stop the refresh; a failed lab report PDF answers 500 or is cut off, is logged, and does not stop the server. After the independent review: the year-end reset keeps its emptied lists on a clash; a waiting change goes at 60 s or when the save lands; Load the saved records asks about everything unsaved, ignores a second press and sends nothing while loading; a PO added to the truck is refused; Plant's search kept on redraw. Fails 30 checks on the 17n code.",
+        "R-008 (D-438)",
+        "65 passed, 0 failed (21 Dec 2026)"
        ]
       ]
      }
@@ -1610,6 +1616,12 @@
         "Code and UX/UI audit, 16 Dec 2026: 3 independent reviews (data and saving, business flows, screens), every Major checked again in the code",
         "34 items: A1 to A19 (code) and X1 to X15 (screens); 9 Major (A1, A2, A3, A11, A12, X1, X2, X3, X4)",
         "Listed on the O2S Pending List, section 7A, and in OP-HANDOFF-O2S.md (16 Dec, 23:55). A1 fixed in 2026-12-17a (D-424), A2 in 2026-12-17b (D-425), A3 in 2026-12-17c (D-426), A4 and A20 in 2026-12-17d (D-427), A5 in 2026-12-17e (D-428), A6 in 2026-12-17f (D-429), A7 closed by measurement (no change, 17 Dec), A8 in 2026-12-17g (D-430), A9 in 2026-12-17h (D-431), A10 in 2026-12-17i (D-432), A11 in 2026-12-17j (D-433), A12 in 2026-12-17k (D-434), A13 in 2026-12-17l (D-435), A22 in 2026-12-17m (D-436), A14 in 2026-12-17n (D-437); the rest open."
+       ],
+       [
+        "2026-12-17",
+        "Code audit of 17 Dec 2026 (whole repo); its O2S findings",
+        "6 O2S items fixed (#3, #4, #5, #10, #11, #12); #6 and #15 are PLATFORM (fixed there 21 Dec: rename refused, delete 410, username checked); the C2M items were fixed in C2M (D-240, D-241); security items went to the security department",
+        "Fixed in 2026-12-21a (D-438). Ranked by harm and put to Tahir 21 Dec; he picked all 5 and, for #11, Load the saved records."
        ]
       ]
      }

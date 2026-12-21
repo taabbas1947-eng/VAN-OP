@@ -100,7 +100,8 @@ ok('the Plant Manager sees the same warning before approving', /<b>Check before 
 { const s = fresh(); ctx.dcfApply(s, qPo(), PM, AT);
   const c2 = { console, JSON, Math, Object, Array, String, state: s, may: () => true, toast() {}, denyRight: (a, b) => b, render() {},
     $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => ({ classList: { add() {} }, innerHTML: '' }) } };
-  vm.createContext(c2); vm.runInContext(H.grab('shipRowsByKey') + '\n' + H.grab('openShipEdit') + '\nvar shipEditForm=null; function renderShipEdit(){} function _av(x){ return String(x); }', c2);
+  vm.createContext(c2); /* 2026-12-21a (D-438): openShipEdit keeps each truck's signature (shipEditSig), so the sandbox needs it too */
+  vm.runInContext(H.grab('shipRowsByKey') + '\n' + H.grab('shipEditSig') + '\n' + H.grab('openShipEdit') + '\nvar shipEditForm=null; function renderShipEdit(){} function _av(x){ return String(x); }', c2);
   try { vm.runInContext('openShipEdit(' + JSON.stringify(DSP) + ')', c2); } catch (e) {}
   const f = vm.runInContext('shipEditForm', c2);
   eq('Shipments edit on that truck: only the part still on the DC (the removed PO is not edited or taken off again)', f && f.rows.map(r => r.s.id).join(), RID); }

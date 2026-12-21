@@ -154,7 +154,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   ok('adding a person: the password meets the rule before the login is written', post.includes('const weak = await pwRule.check(String(b.password), { username, name: b.name });') && post.indexOf('pwRule.check(') < post.indexOf('store.putUser(') && post.indexOf('pwRule.check(') > 0);
   ok('adding a person: the rule\'s sentence goes back with 400', post.includes('if (weak) return res.status(400).json({ error: weak });'));
   ok('adding a person: the login is marked as set by an administrator', post.includes('if (pwState) await pwState.setByAdmin(username);'));
-  ok('changing a person: a password sent meets the rule before anything is written', put.includes('if (b.password) { const weak = await pwRule.check(String(b.password), { username: newU, name: b.name || ex.name }); if (weak) return res.status(400).json({ error: weak }); }') && put.indexOf('pwRule.check(') < put.indexOf('store.renameUser(') && put.indexOf('pwRule.check(') > 0);
+  /* 21 Dec 2026: PLATFORM refuses a rename (Tahir, audit of 17 Dec #6), so PUT writes with store.putUser, not store.renameUser */
+  ok('changing a person: a password sent meets the rule before anything is written', put.includes('if (b.password) { const weak = await pwRule.check(String(b.password), { username: newU, name: b.name || ex.name }); if (weak) return res.status(400).json({ error: weak }); }') && put.indexOf('pwRule.check(') < put.indexOf('store.putUser(') && put.indexOf('pwRule.check(') > 0);
   ok('changing a person: a password sent marks the login, a change without one does not', put.includes('if (b.password && pwState) await pwState.setByAdmin(newU);'));
 
   /* ---- Guide, rules, change log, build ---- */

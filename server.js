@@ -88,7 +88,9 @@ function readToken(tok) {
 function parseMysqlUrl(url) {
   // Supports:  mysql://user:pass@host:port/dbname
   // Also handles blank password: mysql://user:@host:port/dbname
-  const m = url.match(/^mysql:\/\/([^:]+):([^@]*)@([^:/]+)(?::(\d+))?\/(.+)$/);
+  // PLATFORM 21 Dec 2026 (audit of 17 Dec): the password runs to the LAST @, so a password with @ in it is read whole.
+  // Nothing is decoded: a working address reads exactly as before.
+  const m = url.match(/^mysql:\/\/([^:]+):(.*)@([^:/@]+)(?::(\d+))?\/(.+)$/);
   if (!m) throw new Error('DATABASE_URL must be in the form mysql://user:pass@host:port/dbname');
   return {
     host: m[3],
@@ -202,15 +204,8 @@ if (DATABASE_URL) {
       );
     },
 
-    async renameUser(oldU, u) {
-      // PLATFORM, 25 Sept 2026: an UPDATE, not delete-and-insert. The old way gave the
-      // person a new auth_users.id, and PD's owner_id and created_by point at that id.
-      await q('UPDATE auth_users SET username=?, name=?, role=?, pass_hash=? WHERE username=?', [u.username, u.name, u.role, u.pass_hash, oldU]);
-    },
-
-    async delUser(u) {
-      await q('DELETE FROM auth_users WHERE username=?', [u]);
-    }
+    // PLATFORM 21 Dec 2026 (Tahir: "Refuse rename", "Refuse, switch off"): renameUser and delUser were taken out, so
+    // nothing can rename or delete a login. Leavers are switched off on People and access.
   };
   console.log('Storage: MySQL');
 } else {
@@ -227,8 +222,6 @@ if (DATABASE_URL) {
     async listUsers() { return rd(AF, []).map(u => ({ username: u.username, name: u.name, role: u.role })); },
     async getUser(u) { return rd(AF, []).find(x => x.username === u) || null; },
     async putUser(u) { const a = rd(AF, []); const i = a.findIndex(x => x.username === u.username); if (i >= 0) a[i] = u; else a.push(u); fs.writeFileSync(AF, JSON.stringify(a)); },
-    async renameUser(oldU, u) { let a = rd(AF, []).filter(x => x.username !== oldU); a.push(u); fs.writeFileSync(AF, JSON.stringify(a)); },
-    async delUser(u) { fs.writeFileSync(AF, JSON.stringify(rd(AF, []).filter(x => x.username !== u))); }
   };
   console.log('Storage: local file');
 }
@@ -694,7 +687,7 @@ app.post('/api/platform/users', auth, admin, async (req, res) => {
     const name = String(b.name || '').trim();
     const password = String(b.password || '');
     if (!username || !name || !password) return res.status(400).json({ error: 'username, name and password are required' });
-    if (!/^[a-z0-9._-]{2,}$/.test(username)) return res.status(400).json({ error: 'username: letters, numbers, . _ - only (min 2 chars)' });
+    if (!USERNAME_OK.test(username)) return res.status(400).json({ error: USERNAME_MSG });   // 21 Dec 2026: the 1 username rule, 2 to 60 characters (was no upper limit)
     const [ex] = await pdq('SELECT username FROM auth_users WHERE username=?', [username]);
     if (ex[0]) return res.status(409).json({ error: 'that username already exists' });
     const weak = await pwRule.check(password, { username, name });
@@ -714,8 +707,8 @@ app.post('/api/platform/admin', auth, (req, res) => res.status(410).json({ error
 
 /* ---------- PLATFORM, 27 Sept 2026: People and access — the person, the login, the history ----------
    Platform administrator only (the admin gate). Each change writes 1 row to the access log.
-   Renaming a USERNAME is deliberately not here yet: O2S's own records point at usernames,
-   so it stays with O2S's Users & Access until the O2S session moves it (ruling of 26 Sept). */
+   Renaming a USERNAME is not offered anywhere: since 21 Dec 2026 (Tahir, "Refuse rename") a username is fixed for
+   the life of the login, because C2M, O2S and the history point at it. Make a new login and switch the old one off. */
 async function accountRow(username) {
   const [r] = await pdq('SELECT * FROM auth_users WHERE username=?', [username]);
   return r[0] || null;
@@ -894,10 +887,16 @@ app.post('/api/o2s/preview', auth, async (req, res) => {
     res.json(out);
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
+const USERNAME_OK = /^(?!\.+$)[a-z0-9._-]{2,60}$/;   // not dots alone: '..' could never be reached by an address
+const USERNAME_MSG = 'username: letters, numbers, . _ - only (2 to 60 characters)';
+const RENAME_MSG = 'A login\'s username cannot be changed. Make a new login on People and access, give it its roles, price lists and email again, and switch this one off.';
+const DELETE_MSG = 'Deleting a login was removed on 21 Dec 2026. Switch it off on People and access instead: its history and roles are kept.';
 app.post('/api/users', auth, admin, async (req, res) => {
   try {
     const b = req.body || {}; const username = String(b.username || '').trim().toLowerCase();
     if (!b.name || !username || !b.password) return res.status(400).json({ error: 'name, username, password required' });
+    // PLATFORM 21 Dec 2026 (audit of 17 Dec): the same username check as People and access (POST /api/platform/users), with a length cap.
+    if (!USERNAME_OK.test(username)) return res.status(400).json({ error: USERNAME_MSG });
     if (await store.getUser(username)) return res.status(409).json({ error: 'username exists' });
     const role = b.role || 'KAM';
     // O2S 5 Dec 2026 (S-27): the platform's one password rule, and a password set for someone is only a way in.
@@ -911,37 +910,28 @@ app.post('/api/users', auth, admin, async (req, res) => {
 });
 app.put('/api/users/:username', auth, admin, async (req, res) => {
   try {
-    const oldU = String(req.params.username || '').toLowerCase(); const ex = await store.getUser(oldU); if (!ex) return res.status(404).json({ error: 'not found' });
+    const oldU = String(req.params.username || '').trim().toLowerCase();
     const b = req.body || {}; const newU = String(b.username || oldU).trim().toLowerCase();
-    if (newU !== oldU && await store.getUser(newU)) return res.status(409).json({ error: 'username exists' });
+    /* PLATFORM 21 Dec 2026 (Tahir: "Refuse rename"; audit of 17 Dec, item 6). A rename moved only the role rows: C2M's
+       price-list grants and saved reports, O2S alerts, the access history and the switch-off stayed under the old name,
+       and whoever was later given that name inherited them. A username is now fixed for the life of the login. */
+    if (newU !== oldU) return res.status(400).json({ error: RENAME_MSG });
+    const ex = await store.getUser(oldU); if (!ex) return res.status(404).json({ error: 'not found' });
     if (ex.role === 'COO' && (b.role && b.role !== 'COO')) { const all = await store.listUsers(); if (all.filter(x => x.role === 'COO').length <= 1) return res.status(400).json({ error: 'need at least one COO' }); }
     // O2S 5 Dec 2026 (S-27): a password set here meets the platform's one password rule, and is only a way in.
     if (b.password) { const weak = await pwRule.check(String(b.password), { username: newU, name: b.name || ex.name }); if (weak) return res.status(400).json({ error: weak }); }
-    const rec = { username: newU, name: b.name || ex.name, role: b.role || ex.role, pass_hash: b.password ? hashPw(b.password) : ex.pass_hash };
-    if (newU !== oldU) await store.renameUser(oldU, rec); else await store.putUser(rec);
-    if (b.password && pwState) await pwState.setByAdmin(newU);
-    if (newU !== oldU && pwState && pwState.reload) await pwState.reload();   // a renamed login is known by its new name at once
-    // PLATFORM 25 Sept (R1): a rename carries the person's platform rows with them; a role
-    // change goes through the one writer. Rows an old username left behind are removed
-    // first, so the primary key (username, module) cannot collide.
-    if (pdq && newU !== oldU) {
-      await pdq('DELETE FROM user_module_roles WHERE username=?', [newU]);
-      await pdq('UPDATE user_module_roles SET username=? WHERE username=?', [newU, oldU]);
-    }
-    if (rec.role) await setModuleRole(newU, 'o2s', rec.role);
+    const rec = { username: oldU, name: b.name || ex.name, role: b.role || ex.role, pass_hash: b.password ? hashPw(b.password) : ex.pass_hash };
+    await store.putUser(rec);
+    if (b.password && pwState) await pwState.setByAdmin(newU);   // newU is oldU here (a rename is refused above)
+    // PLATFORM 25 Sept (R1): a role change goes through the one writer.
+    if (rec.role) await setModuleRole(oldU, 'o2s', rec.role);
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: String(e) }); }
 });
-app.delete('/api/users/:username', auth, admin, async (req, res) => {
-  try {
-    const u = String(req.params.username || '').toLowerCase(); const ex = await store.getUser(u); if (!ex) return res.status(404).json({ error: 'not found' });
-    if (req.user.u === u) return res.status(400).json({ error: 'cannot delete yourself' });
-    if (ex.role === 'COO') { const all = await store.listUsers(); if (all.filter(x => x.role === 'COO').length <= 1) return res.status(400).json({ error: 'cannot delete last COO' }); }
-    await store.delUser(u);
-    if (pdq) await pdq('DELETE FROM user_module_roles WHERE username=?', [u]);   // PLATFORM 25 Sept: no rows left behind
-    res.json({ ok: true });
-  } catch (e) { res.status(500).json({ error: String(e) }); }
-});
+/* PLATFORM 21 Dec 2026 (Tahir: "Refuse, switch off"; audit of 17 Dec, item 15). Deleting a login removed it for good,
+   wrote nothing to the access history, and left its C2M grants and O2S alerts for whoever was later given the name.
+   Leavers are switched off on People and access (ruling of 27 Sept 2026), which keeps the history and the roles. */
+app.delete('/api/users/:username', auth, admin, (req, res) => res.status(410).json({ error: DELETE_MSG }));
 
 
 /* O2S public batch check for van.com.pk (no sign-in, read-only): apps/o2s/public-routes.js.
@@ -1043,4 +1033,7 @@ async function runPlatformMigration() {
 // PLATFORM 27 Sept: load the switched-off logins before the first request. Non-fatal: if it
 // fails, nobody is switched off in memory, which is exactly today's behaviour.
 const loadSwitchedOffSafe = () => loadSwitchedOff().catch(e => console.error('Platform: switched-off list not loaded:', e.message));
-store.init().then(migrateAuth).then(runPlatformMigration).then(loadSwitchedOffSafe).then(() => app.listen(PORT, () => console.log('VAN Order Control Tower on port ' + PORT)));
+// PLATFORM 21 Dec 2026 (audit of 17 Dec): a database that cannot be reached at startup ends the server with 1 plain line
+// (Render then shows it in the log and restarts), not an unhandled error.
+store.init().then(migrateAuth).then(runPlatformMigration).then(loadSwitchedOffSafe).then(() => app.listen(PORT, () => console.log('VAN Order Control Tower on port ' + PORT)))
+  .catch(e => { console.error('Server not started: ' + ((e && (e.code || e.message)) || e) + (e && e.code && e.message ? ' (' + e.message + ')' : '')); process.exit(1); });

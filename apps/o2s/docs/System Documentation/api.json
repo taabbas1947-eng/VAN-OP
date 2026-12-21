@@ -489,7 +489,7 @@
        [
         "Errors",
         "401; 500",
-        "400 'name, username, password required'; 400 with the password rule's sentence when the password does not meet it; 409 'username exists'; 401; 403; 500"
+        "400 'name, username, password required'; 400 'username: letters, numbers, . _ - only (2 to 60 characters)' (21 Dec 2026, PLATFORM, audit of 17 Dec #15: the same check as People and access); 400 with the password rule's sentence when the password does not meet it; 409 'username exists'; 401; 403; 500"
        ],
        [
         "O2S use",
@@ -512,7 +512,7 @@
   },
   {
    "id": "API-08",
-   "title": "PUT /api/users/:username: move a person to a role, rename, reset a password",
+   "title": "PUT /api/users/:username: move a person to a role, reset a password (a rename is refused)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-019"
@@ -536,19 +536,19 @@
        ],
        [
         "Input",
-        "{name, username, role, password}. Each is kept as it was when left out; a password is set only when sent."
+        "{name, role, password}. Each is kept as it was when left out; a password is set only when sent. A username different from the one in the address is refused (400)."
        ],
        [
         "Output 200",
-        "{ok:true}. A rename carries the person's platform role rows to the new username; a role change goes through setModuleRole and is written to the access log."
+        "{ok:true}. A role change goes through setModuleRole and is written to the access log."
        ],
        [
         "Errors",
-        "404 'not found'; 409 'username exists'; 400 with the password rule's sentence when a password is sent and does not meet it; 400 'need at least one COO' (the last COO cannot be moved off COO); 401; 403; 500."
+        "400 'A login's username cannot be changed. Make a new login on People and access, give it its roles, price lists and email again, and switch this one off.'; 404 'not found'; 400 with the password rule's sentence when a password is sent and does not meet it; 400 'need at least one COO' (the last COO cannot be moved off COO); 401; 403; 500."
        ],
        [
         "O2S use",
-        "People: Move to a role, Reset password, Rename. O2S logs the change and signs you out if you moved your own role or changed your own login; a password reset of your own does not sign you out."
+        "People: Move to a role, Reset password. O2S logs the change and signs you out if you moved your own role; a password reset of your own does not sign you out. Rename is no longer possible (21 Dec 2026); O2S's own rename and delete buttons are already behind accessMoved."
        ]
       ]
      }
@@ -561,22 +561,24 @@
     },
     {
      "note": "5 Dec 2026 (2026-12-05a, D-399): a password sent here must meet the platform's password rule, and the login is then marked as set by an administrator: the person chooses their own at the next sign-in. O2S's own screens no longer send a password to this address (accessMoved); passwords are set on the VAN Systems front page, People and access."
+    },
+    {
+     "note": "21 Dec 2026 (PLATFORM, Tahir: 'Refuse rename'; audit of 17 Dec #6): a rename moved only the role rows, so C2M price-list grants and saved reports, O2S alerts, the access history and the switch-off stayed under the old name, and whoever was later given that name inherited them. A username is now fixed for the life of the login. Platform record: docs/ACCESS-MODEL.md, 'Login names are fixed; deleting a login is refused'."
     }
    ]
   },
   {
    "id": "API-09",
-   "title": "DELETE /api/users/:username: remove a login",
-   "owner": "COO (Tahir)",
+   "title": "DELETE /api/users/:username: refused (410), switch the login off instead",
+   "owner": "COO (Tahir); PLATFORM module. Tahir, 21 Dec 2026: 'Refuse, switch off'",
    "rules": [
     "R-008"
    ],
-   "status": "not confirmed",
+   "status": "confirmed",
    "src": [
     "server.js app.delete('/api/users/:username')",
     "o2s.html delUser, paintUsers, screenPeople"
    ],
-   "ask": "The People screen has no Delete button today; only an old screen that nothing opens does. Should O2S: A) keep the delete address unused, B) remove the old Delete code, C) use Switch off on People and access for leavers only?",
    "blocks": [
     {
      "table": {
@@ -590,22 +592,25 @@
         "Platform administrator (COO)."
        ],
        [
-        "Output 200",
-        "{ok:true}; the person's platform role rows are removed too."
+        "Output",
+        "410 'Deleting a login was removed on 21 Dec 2026. Switch it off on People and access instead: its history and roles are kept.' Nothing is deleted."
        ],
        [
         "Errors",
-        "404 'not found'; 400 'cannot delete yourself'; 400 'cannot delete last COO'; 401; 403; 500."
+        "401; 403 (not a platform administrator)."
        ],
        [
         "O2S use",
-        "Only delUser calls it, and only paintUsers (the old Users and Access screen) draws that button. Nothing calls paintUsers, so O2S does not delete logins today."
+        "None. Only delUser calls it, and only paintUsers (the old Users and Access screen) draws that button; nothing calls paintUsers. Leavers are switched off on People and access."
        ]
       ]
      }
     },
     {
      "note": "The platform ruling of 27 Sep 2026 is that leavers are switched off, never deleted (server.js comment above auth)."
+    },
+    {
+     "note": "21 Dec 2026 (PLATFORM, audit of 17 Dec #15): this answers the open question (option C). Deleting a login removed it for good, wrote nothing to the access history, and left its C2M grants and O2S alerts for whoever was later given the name."
     }
    ]
   },
@@ -767,7 +772,7 @@
    ],
    "status": "confirmed",
    "src": [
-    "apps/o2s/public-routes.js writeReport, drawCoa, publicCoa, summaryCoa, layoutOf"
+    "apps/o2s/public-routes.js writeReport, reportFailed, drawCoa, publicCoa, summaryCoa, layoutOf"
    ],
    "blocks": [
     {
@@ -784,6 +789,10 @@
        [
         "Output 200",
         "application/pdf, form QCL-FRM-12.03 Quality Analysis Report, A4. Opens and prints; copying, editing and text extraction are refused (random owner password per download); watermark and download stamp on every page."
+       ],
+       [
+        "Output 500",
+        "2026-12-21a (D-438): the PDF could not be drawn. Before the PDF has started: 500, text/plain 'The report could not be made just now. Please try again later.' After it has started: the download is cut off. Either way the failure is in the server log ('public lab report failed:') and the server keeps running (reportFailed)."
        ],
        [
         "On the report",

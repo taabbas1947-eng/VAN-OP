@@ -38,6 +38,9 @@ setTimeout(async () => {
     E(st(true, 'coo')); const s = E('boSettings(true)');
     ok(/id="setfedfrom" type="date"/.test(s) && /for trucks from \(blank: today; this month at the earliest\)/.test(s), '(9) beside FED: the day a new FED starts, blank for today');
     ok(/5% before 1 Dec 2026; 6% from 1 Dec 2026/.test(s), '(10) the dated FED list in words: ' + (s.match(/FED used[^<]*/) || [''])[0]);
+    const JS = fs.readFileSync(require('path').join(__dirname, '..', 'c2m.js'), 'utf8');
+    ok(/k\.lastPoOld \? ', from the last O2S PO, last year'/.test(JS) && /\$\{k\.lastPoOld \? ', last year' : ''\}/.test(JS) && /k\.lastPoOld && k\.lastPoPrice != null \? '<small>last year<\/small>'/.test(JS), '(12) the 3 places that show the last PO price say last year when it is (D-241 a)');
+    ok(/data-l="Price now">\$\{k\.price != null \? k\.price\.toFixed\(2\) \+ \(k\.priceSource === 'O2S PO' && k\.lastPoOld/.test(JS) && /'GP ' \+ pc\(g\) \+ \(k\.priceSource === 'O2S PO' && k\.lastPoOld \? ' on last year/.test(JS) && /lower than \$\{k\.priceSource === 'O2S PO' && k\.lastPoOld \? 'last year/.test(JS), '(13) Price now, the GP line and the propose warning say last year too (review of D-241 a)');
     E('ST.fedRates = null'); ok(!/setfedfrom/.test(E('boSettings(true)')), '(11) before migration 022 there is no date box');
   } catch (e) { fail++; console.log('ERROR ' + e.stack); }
   console.log(`page-241: ${pass} pass, ${fail} fail`); process.exit(fail ? 1 : 0);

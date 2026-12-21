@@ -97,6 +97,18 @@ const tryIt = async f => { try { return { r: await f() }; } catch (e) { return {
   ok(sp.length === 2 && near(sp[0], 95.4545) && near(sp[1], 100), '(21) sales and margin read each truck\'s own price: ' + JSON.stringify(sp));
   ok(Array.isArray(st.j.fedRates) && st.j.fedRates.length === 2 && st.j.fedRates[1].from === '2026-11-20', '(22) Company settings gets the dated FED list: ' + JSON.stringify(st.j.fedRates));
 
+  // (a) Tahir, 21 Dec 2026: a white label pack with no PO this year shows last year's PO price, marked last year
+  const [wc] = await q("INSERT INTO c2m_customer (name, o2s_names, grp, segment) VALUES ('Test Client','Test Client','White label','White label')");
+  const [wp] = await q("INSERT INTO c2m_client_product (customer_id, channel, brand, o2s_brand) VALUES (?, 'White label', 'Test Brand', 'Test Brand')", [wc.insertId]);
+  const [wk] = await q("INSERT INTO c2m_client_pack (client_product_id, pack_size) VALUES (?, 25)", [wp.insertId]);
+  await q("UPDATE c2m_o2s_po_line SET channel='White Label' WHERE line_id='A2' AND kept_at IS NOT NULL"); app.locals.c2mForgetKept(); const fresh = () => fetch(B + '/api/c2m/none', { method: 'POST', headers: { 'x-user': 'tahir' } }); await fresh(); // a direct database write: any post clears the 30 s state cache
+  const packOf = j => { for (const pr of j.products || []) for (const k of pr.packs || []) if (k.id === wk.insertId) return k; return null; };
+  const w1 = packOf((await get('tahir', '/api/c2m/state')).j);
+  ok(w1 && w1.lastPoPrice > 0 && w1.lastPoOld === true && w1.priceSource === 'O2S PO', '(36) only last year\'s PO: its price is shown, marked last year: ' + JSON.stringify(w1 && { p: w1.lastPoPrice, old: w1.lastPoOld, src: w1.priceSource }));
+  await q("UPDATE c2m_o2s_po_line SET channel='White Label', net_price=90 WHERE line_id='F1'"); app.locals.c2mForgetKept(); await fresh();
+  const w2 = packOf((await get('tahir', '/api/c2m/state')).j);
+  ok(w2 && Number(w2.lastPoPrice) === 90 && !w2.lastPoOld, '(37) a PO this year wins, not marked: ' + JSON.stringify(w2 && { p: w2.lastPoPrice, old: w2.lastPoOld }));
+
   /* ---------- 5. Changing FED asks the day it starts ---------- */
   const today = require(path.join(DIR, 'c2m-lib.js')).pkToday();
   const f1 = await post('yawar', '/api/c2m/settings', { changes: { fed_pct: '12' }, fedFrom: '2999-01-01' });

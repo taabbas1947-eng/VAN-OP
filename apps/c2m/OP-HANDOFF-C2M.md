@@ -2617,3 +2617,16 @@ Open for the next session, in this order
 - Tests: 1935 pass, 0 fail (1889 + 35 + 11), throwaway database c2m_test only.
 - Not pushed. Migration 022: local done (test database). Production is Tahir's, by hand, in phpMyAdmin (022_c2m_history_fed.PRODUCTION.sql). It must run before the COO's year-end reset in O2S; until then C2M refuses the reset pull. After it runs, press Pull now once.
 - Next: Tahir answers D-241 (a) to (d) and confirms the drop limit (half, 20). The O2S and PLATFORM findings of the 17 Dec audit still wait for their own module.
+- Correction, 21 Dec 2026 (same day): Tahir confirmed the drop limit ("Keep that limit"): under half, with 20 or more held. Recorded in docs 06 D-241 and 12. Still open: D-241 (a) to (d).
+
+## 21 Dec 2026, MODULE: C2M, Tahir's answers to D-241 (a) to (d)
+- Asked in this session; Tahir chose the recommended answer to each:
+  - (a) A pack with no PO this year shows last year's PO price, marked "last year". Built: c2m-routes.js (lastPo prefers this year's lines; lastPoOld flag), c2m.js (the mark in 6 places: Existing row, pack detail, waiting list, Price now, GP line, propose warning) and a change list item in 2026-12-21b.
+  - (b) A PO between 1 July and a late reset stays kept with last year, and the pull names it: no change.
+  - (c) To fix a FED start day, enter the rate again with the right day: no change.
+  - (d) A snapshot older than the reset, imported after it: no change; the Guide and change list tell the COO not to do it.
+- Independent review (code and data safety): order of rows, the state before 022 and access are clean; it found 3 more places showing last year's price unmarked, now marked.
+- Tests: routes-241 (36) (37), page-241 (12) (13). Whole suite 1939 pass, 0 fail, throwaway database only.
+- Docs: 06 D-241, 07, 08, 12.
+- Not pushed. No new migration.
+- Next: nothing open in D-241. The O2S and PLATFORM findings of the 17 Dec audit still wait for their own module.

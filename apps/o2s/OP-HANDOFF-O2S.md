@@ -9006,3 +9006,15 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List: follow-up line added under A16 (live doc and repo copy). A17 stays RESUME HERE.
 - No migration. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - Not pushed. Next: Tahir commits and pushes 21f; then A17, or the Correct button's dates if Tahir wants that first.
+
+
+## 21 Dec 2026 - RESUME HERE (O2S) - The Correct button on a packing run takes no future date or bag month, build 2026-12-21g (D-444; not pushed)
+
+- Module: O2S. Tahir: "Fix Correct next", then "1. Future only" (2 options shown), then after the review "Match the Pack sheet" for the printed month. Sits on top of 21f, which Tahir committed and pushed as a647416 ("fix o2s"); the live server serves 2026-12-21f.
+- o2s.html, CORRECT_ENTITY.packingLot: Date actually packed refuses after today (Night shift: tomorrow, dfDateRefusal21e); Mfg date refuses after today (Night run packed today or tomorrow: tomorrow) and must come before expiry; expiry cannot be emptied and must come after Mfg; Mfg month on the bag refuses after this month (pkFutureMonth21g, same Night rule); month printed on the bags up to 3 months after the bag month (pkPrintedMonth21g, the Pack sheet's range). New field option maxOf draws the date box max in renderCorrect. Locks and roles unchanged.
+- Guide: guideMyJob "New on 21 Dec (2026-12-21g)" (Production Manager, Plant Manager, COO; right and wrong choice); rule "Correct a record is by area". Changelog 2026-12-21g (last entry); BUILD_ID, SYSDOC_VER 2026-12-21g. System documentation: D-444 (R-049), D-443 open point settled, tests.json row and totals; rebuilt, LF restored.
+- Tests: new tests/correctdate1221g.test.js, 38 checks (runs the real applyCorrect), 26 fail on the 21f code. Suite: 197 files, 18,988 passed, 3 failed (date-bound nl1215a 2, nl1215b 1).
+- Independent review: "Push, but know this". Taken: printed month range (ruled by Tahir), Night allowance only for a run packed today or tomorrow, expiry cannot be emptied, wording, more test cases. Left: amending Date actually packed does not rewrite the run's older `date` field (readers use actualDate first); not changed here.
+- Pending List: line added under A16 (live doc and repo copy). A17 stays RESUME HERE.
+- No migration. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
+- Not pushed. Next: Tahir commits and pushes 21g; then A17.

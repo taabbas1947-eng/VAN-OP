@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "194 files with every check passed",
-        "18,950 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21f"
+        "195 files with every check passed",
+        "18,988 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21g"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "196",
+        "197",
         ""
        ]
       ]
@@ -1232,6 +1232,12 @@
         "Correct a record, Add missing production (the real dfSubmitProduction and dfFormHtml), bulk and against a PO: a date after today is refused and nothing is written; today, a past date and no date are taken; a Night shift may carry tomorrow only; the date boxes of Add missing production and the Fix sheet's Record a packing run offer tomorrow at most (D-443).",
         "R-049",
         "18 passed, 0 failed (fails 14 checks on the 21e code)"
+       ],
+       [
+        "correctdate1221g.test.js",
+        "The Correct button on a packing run (the real applyCorrect on CORRECT_ENTITY.packingLot): a Mfg date or date packed after today refused, a Night-shift run may carry tomorrow (an old Night run may not); a future bag month refused; the printed month up to 3 months after the bag month, as on the Pack sheet; expiry not empty, after Mfg; the 'Correct the month' route; an unrelated field still corrected on odd stored dates; a refusal saves nothing and puts the other fields back; the QA lock still wins; date box max (D-444).",
+        "R-049",
+        "38 passed, 0 failed (fails 26 checks on the 21f code)"
        ]
       ]
      }

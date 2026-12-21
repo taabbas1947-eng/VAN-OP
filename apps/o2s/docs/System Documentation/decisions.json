@@ -23371,7 +23371,40 @@
      "p": "Not changed: no closed-short check on Record a packing run, because it does not raise the line's packed total (it only writes a record for Kg the line already counts). Records already entered are not changed."
     },
     {
-     "p": "After the independent review (21 Dec): the Fix sheet test now shows a refused date moves nothing (record, batch, correction, save); the changelog says the date sets the month printed on the bag (the lot's Mfg comes from the batch's production date when it has one). Not confirmed, for Tahir: the Correct button on a packing run (CORRECT_ENTITY.packingLot) still lets the Plant Manager or COO set Mfg, expiry or the date packed, and the packing area the bag or printed month, to a future date or month; that is an amend, not part of D-443."
+     "p": "After the independent review (21 Dec): the Fix sheet test now shows a refused date moves nothing (record, batch, correction, save); the changelog says the date sets the month printed on the bag (the lot's Mfg comes from the batch's production date when it has one). Not confirmed, for Tahir: the Correct button on a packing run (CORRECT_ENTITY.packingLot) still lets the Plant Manager or COO set Mfg, expiry or the date packed, and the packing area the bag or printed month, to a future date or month; that is an amend, not part of D-443. Settled the same day by D-444 (Tahir: '1. Future only')."
+    }
+   ]
+  },
+  {
+   "id": "D-444",
+   "title": "The Correct button on a packing run takes no future date or month (2026-12-21g)",
+   "owner": "Tahir, 21 Dec 2026: '1. Future only' (2 options shown: future only, or future plus order); then 'Match the Pack sheet' for the printed month (asked after the review)",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-443 (its open point)",
+    "CORRECT_ENTITY.packingLot fields mfgDate, expDate, bagMfg, printedMfg, actualDate (checkIf, maxOf)",
+    "fn pkNight21g, pkLastDay21g, pkFutureMonth21g, pkPrintedMonth21g, dfDateRefusal21e",
+    "fn renderCorrect (a field's maxOf draws the date box max)",
+    "fn packDatesBlock (the Pack sheet's printed month range, up to 3 months ahead)",
+    "fn guideMyJob (New on 21 Dec, 2026-12-21g), guideRules (Correct a record is by area)",
+    "tests/correctdate1221g.test.js",
+    "Independent review of 21 Dec (code, data safety, workflow)"
+   ],
+   "blocks": [
+    {
+     "p": "What changed: on the Correct button of a packing run (from Batch trace, or 'A value on the run is wrong'), a Date actually packed after today is refused (a Night-shift run may carry tomorrow); a Mfg date after today is refused (a Night-shift run packed today or tomorrow may carry tomorrow); a Mfg month on the bag after this month is refused (a Night-shift run packed today or tomorrow may carry tomorrow's month); the month printed on the bags may be up to 3 months after the run's bag month, the Pack sheet's range, because bags can be pre-printed; the expiry date cannot be emptied and must come after the Mfg date, and the Mfg date before the expiry (each judged against a value typed in the same correction). The date boxes offer today at most, tomorrow where the Night allowance applies. A refusal saves nothing and puts back any other field of the same correction (applyCorrect, unchanged); a field not changed is not checked, so a run with odd stored dates can still have its price or batch number corrected."
+    },
+    {
+     "p": "Option not taken: option 2, the same plus the order rule (Mfg not after the day packed, the bag month not after the month packed). Not chosen; an old run with a wrong pack date would first need its pack date fixed."
+    },
+    {
+     "p": "Not changed: the locks that close these fields once QA clears a run or it goes on a truck; runs already entered; who may correct each field (Plant Manager and COO for Mfg and expiry; the packing area for the bag months and the date packed)."
+    },
+    {
+     "p": "After the independent review (21 Dec): Tahir ruled the printed month follows the Pack sheet ('Match the Pack sheet'; the other option, refusing a future printed month on Pack, Pack… and Divert too, was not taken); the Night allowance on the months and the Mfg date applies only to a run packed today or tomorrow, so an old Night run cannot take next month on a month's last day; the expiry cannot be emptied; the Guide note and rule sentence name the printed-month range, the Night allowance, and which roles change the Mfg date and expiry."
     }
    ]
   }

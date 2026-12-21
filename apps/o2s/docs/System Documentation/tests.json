@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "189 files with every check passed",
-        "18,765 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21a"
+        "190 files with every check passed",
+        "18,824 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21b"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "191",
+        "192",
         ""
        ]
       ]
@@ -331,7 +331,7 @@
         "guide.test.js",
         "The Guide says what each change made it say (pinned lines for every build since 24z).",
         "R-001 to R-035 (wording)",
-        "137 passed, 0 failed (21 Dec 2026)"
+        "140 passed, 0 failed (21 Dec 2026)"
        ],
        [
         "held16e.test.js",
@@ -1202,6 +1202,12 @@
         "2026-12-21a (code audit of 17 Dec): an emptied list keeps a row added or changed on another device; Edit shipment after a refresh writes to the truck in the records and refuses a truck changed or gone; one save at a time, a stuck save no longer blocks after 60 s, an older clash answer is not merged; the refused-save note offers Load the saved records, which drops the change after Yes, keeps the user and screen, logs it and saves; No keeps everything; a filter or search with data-view does not stop the refresh; a failed lab report PDF answers 500 or is cut off, is logged, and does not stop the server. After the independent review: the year-end reset keeps its emptied lists on a clash; a waiting change goes at 60 s or when the save lands; Load the saved records asks about everything unsaved, ignores a second press and sends nothing while loading; a PO added to the truck is refused; Plant's search kept on redraw. Fails 30 checks on the 17n code.",
         "R-008 (D-438)",
         "65 passed, 0 failed (21 Dec 2026)"
+       ],
+       [
+        "a15late1221b.test.js",
+        "2026-12-21b (A15, Tahir picked Option 1): on a line closed short the pack date decides on every packing screen. Pack… on a PO batch and Divert take bags packed on or before the close day and refuse a later day, a line closed as Supplied from stock outside O2S and a fully packed line; each writes line.latePacks, a log line and an audit row through latePackRecord, as the Pack sheet; an open or reopened line packs as before; Recycle is not held. The drawn Pack… box shows the close day; Divert offers the closed line only for such a date. The Guide, the changelog and D-439. After the independent review: Divert drops a line the date no longer allows and says to set the pack date when a closed line waits for it; Pack\u2026 warns at once on a date after the close and on a line nothing can go on; Supply Chain and the QA Inspector are told. Fails 36 checks on the 21a code.",
+        "R-049 (D-439)",
+        "56 passed, 0 failed (21 Dec 2026)"
        ]
       ]
      }

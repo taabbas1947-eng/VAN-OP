@@ -6398,7 +6398,8 @@
     "fn reopenSeen",
     "fn doPack",
     "fn tinySeen",
-    "D-353"
+    "D-353",
+    "fn latePackRecord (2026-12-21b, D-439): line.latePacks is written by Pack, Pack… on a PO batch and Divert"
    ],
    "blocks": [
     {

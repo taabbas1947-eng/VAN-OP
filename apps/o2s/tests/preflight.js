@@ -316,6 +316,8 @@ const MARKERS = [
   ['function shipEditFresh(f){', 1, 'Audit 17 Dec #3: Edit shipment refuses a truck changed meanwhile (2026-12-21a, D-438)'],
   ['async function saveDropReload(){', 1, 'Audit 17 Dec #11: Load the saved records (2026-12-21a, D-438)'],
   ['title:"Saving and refreshing made safer (code audit of 17 Dec)"', 1, 'The change log of 2026-12-21a'],
+  ['function latePackRecord(o,l,d,kg,pk){', 1, 'A15: one late-pack record for Pack, Pack on a PO batch and Divert (2026-12-21b, D-439)'],
+  ['var _sc=latePackRefusal(_po,_pl,d);', 1, 'A15: Pack on a PO batch asks the pack date on a closed line (2026-12-21b)'],
 ];
 
 const [, , mode, freshPath, otherPath] = process.argv;

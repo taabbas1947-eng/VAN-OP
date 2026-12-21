@@ -99,7 +99,7 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
   eq('(ai) ...and not with no date (other callers, for example Divert)', b.poLinesForBrand('Max Potash').length, 0);
   const dp = grab('doPack');
   ok('(ai) doPack checks the pack date against the close', /var _sc=latePackRefusal\(o,l,d\); if\(_sc\)\{toast\(_sc\);return;\}/.test(dp) && !/shortCloseRefusal\(o,l,'Packing'\)/.test(dp));
-  ok('(ai) doPack writes latePacks, a log line and an audit row, only on a closed line, after the pack is recorded', /if\(lineShortClosed\(l\)\)\{ var _lp=\{id:nid\('LP'\)/.test(dp) && dp.indexOf('_lp') > dp.indexOf('state.packingLog=state.packingLog') && /field:'Packed after the close'/.test(dp));
+  ok('(ai) doPack writes latePacks, a log line and an audit row, only on a closed line, after the pack is recorded', /if\(lineShortClosed\(l\)\) latePackRecord\(o,l,d,kg,state\.packingLog\[0\]\.id\);/.test(dp) && dp.indexOf('latePackRecord(') > dp.indexOf('state.packingLog=state.packingLog') && /if\(lineShortClosed\(l\)\)\{ var _lp=\{id:nid\('LP'\)/.test(grab('latePackRecord')) && /field:'Packed after the close'/.test(grab('latePackRecord')));   /* 21b (A15): the record moved into latePackRecord, shared by the 3 packing screens */
   ok('(ai) the Pack sheet passes its date and labels a closed line', /poLinesForBrand\(packForm\.brand,packForm\.packDate\|\|evToday\(\)\)/.test(html) && /only bags packed on or before that day/.test(html));
   l.latePacks = [{ id: 'LP1', at: '2026-11-02T06:00:00Z', packDate: '2026-10-30', kg: 40, by: 'Muhammad Shoaib' }];
   eq('(ai) the line note', b.latePackNoteHTML(l).replace(/<[^>]+>/g, ''), 'Packed after the close was recorded: 40 Kg/L, packed 30 Oct 2026, entered 2 Nov 2026 by Muhammad Shoaib. The line stays closed short; the bags still ship.');
@@ -182,7 +182,7 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
   const l2 = JSON.parse(JSON.stringify(l)); l2.latePacks[0].closeAt = '2026-09-01T00:00:00Z';
   b = box({ orders: [O(l2)], packingLog: [{ id: 'PK1', kg: 30 }] }); eq('...a late-pack note alone does not move it, only packed stock still to ship (17n)', b.shortCloseGap(l2), 40);
   ok('the Closed short report uses the same rule (17n: scGapOf)', /var gap=scGapOf\(o,l,sc\);/.test(html));
-  ok('a late pack records the close it was entered against', /closedOn:scCloseDay\(l\),closeAt:l\.shortClose\.approvedAt,pk:state\.packingLog\[0\]\.id\}/.test(grab('doPack'))); }
+  ok('a late pack records the close it was entered against', /closedOn:scCloseDay\(l\),closeAt:l\.shortClose\.approvedAt,pk:pk\}/.test(grab('latePackRecord')) && /latePackRecord\(o,l,d,kg,state\.packingLog\[0\]\.id\)/.test(grab('doPack'))); }   /* 21b (A15) */
 
 /* ---- Guide, rules, changelog, build ---- */
 ok('The rules: R-048 says nothing delivered goes the normal way and the later of the 2 dates', /A line with nothing delivered yet cannot be closed this way; it goes the normal way, to the Plant Manager\. The PO must be at least '\+SHORTCLOSE_TINY_MIN_DAYS\+' days old, counted from the later of the day it was received and the day it was entered in O2S\./.test(html));

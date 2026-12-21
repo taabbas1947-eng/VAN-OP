@@ -3460,7 +3460,8 @@
     "fn batchReopenDay",
     "fn actTiming",
     "fn tinyPoStart",
-    "D-353"
+    "D-353",
+    "fn latePackRecord, submitProdQty, renderProdQty, submitDivert, renderDivert (2026-12-21b, D-439)"
    ],
    "blocks": [
     {
@@ -3472,7 +3473,7 @@
       "rows": [
        [
         "Pack date on or before the close day, line not fully packed",
-        "The Pack sheet offers the line, marked closed short on that day; the pack is taken up to ordered minus packed; line.latePacks gets {id, at, packDate, kg, by, user, closedOn, closeAt, pk}; a log line and an audit row; not on a line closed as Supplied from stock outside O2S"
+        "Taken on the Pack sheet, on Pack… on a PO batch and on Divert (21b, D-439): the Pack sheet and Divert offer the line, marked closed short on that day, and Pack… shows the close day; the pack is taken up to ordered minus packed; line.latePacks gets {id, at, packDate, kg, by, user, closedOn, closeAt, pk}; a log line and an audit row, all written by latePackRecord; not on a line closed as Supplied from stock outside O2S"
        ],
        [
         "Pack date after the close day",

@@ -89,7 +89,7 @@ ok('Write the packing record refuses any excess over the gap and the batch on a 
 const pk = grab('renderPackModal');
 ok('the Pack sheet lists PO lines with packPoOptions and keeps the closed-short and linked notes', /packPoOptions\(poOpts,packForm\.oid,packForm\.lid,function\(x\)\{ return \(lineShortClosed\(x\.l\)/.test(pk) && /' · linked'/.test(pk));
 ok('the Pack sheet quantity box is packQtyHTML', /packQtyHTML\('pack','packForm','kg','3 · Qty \(Kg\/L\)','3'/.test(pk));
-ok('Divert uses the same list and box', /packPoOptions\(poOpts,divForm\.oid,divForm\.lid\)/.test(html) && /packQtyHTML\('div','divForm','qty'/.test(html));
+ok('Divert uses the same list and box', /packPoOptions\(poOpts,divForm\.oid,divForm\.lid[,)]/.test(html) && /packQtyHTML\('div','divForm','qty'/.test(html));
 ok('the run sheet, Add missing packing and Write the packing record use the box', /packQtyHTML\('pq','pqForm','qty'/.test(html) && /packQtyHTML\('df','dfForm','qty'/.test(html) && /packQtyHTML\('lf','lfForm','kg'/.test(html));
 ok('the old tick text is gone from the packs line', !/Tick this box to continue/.test(grab('packConfirmInner')) && !/tick below/.test(grab('packConfirmInner')));
 ok('Add missing packing shows the size on the product and the note on the PO', /\$\{l\.brand\}\$\{packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\}/.test(grab('dfLineSelect')) && /packNoteTxt\(o\)/.test(grab('dfPOSelect')));

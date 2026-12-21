@@ -23205,6 +23205,45 @@
      "note": "Independent review of 21a, 21 Dec 2026 (code, data safety, workflow and screens): no Blocking. Taken: the year-end reset and Import a snapshot keep their emptied lists on a clash (mergeSrvCopy, while the whole-replace mark is new to the server); a change waiting behind a save that never answers goes by itself at 60 s, and at once when that save lands; Load the saved records asks about everything this tab has not saved (the refused step, every step after it, anything typed in an open box), shows that it is loading, ignores a second press, sends nothing while loading, says so when signed out, takes the merge base from the server copy, and logs 'the steps this tab had not saved were dropped'; the red note says the COO may tell you to press it, and the COO's My job says what to do; Edit shipment also refuses when a PO was added to the truck meanwhile; Plant's Find an order is applied again after every redraw; the Searchable log's filters and dates, the Action log, CoA register and Daily output filters, and the raw-material picker no longer stop the refresh; the changelog says lists of records, and that a lab report already started is cut off. Known, not changed: a batch whose only lot was removed while another device added one shows the lots and produced figure apart, and the batch page's amber note says so; a list where a row has no id still keeps the old rule; a search box that keeps the cursor still holds the refresh until you click away (as before); the 2 Reports searches whose text a redraw clears still hold it; Edit shipment's refusal is a message and the box must be opened again; Confirm delivery keeps rows by position (older than 21a, its own item); Customer and Product edit rebuild the record from the form (older than 21a)."
     }
    ]
+  },
+  {
+   "id": "D-439",
+   "title": "Packing onto a line closed short: the pack date decides on every packing screen (2026-12-21b, A15)",
+   "owner": "Tahir, 21 Dec 2026: picked Option 1 ('Option 1, pack date') of the 2 drawn options for A15 of the O2S Pending List",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List A15",
+    "D-353 (the 30 Oct rule on the Pack sheet)",
+    "fn latePackRecord (new: one record for the 3 screens)",
+    "fn doPack, submitProdQty, renderProdQty, submitDivert, renderDivert",
+    "fn latePackRefusal, latePackOk, poLinesForBrand",
+    "fn guideMyJob (New on 21 Dec), guideRules (After a line is closed short)",
+    "tests/a15late1221b.test.js",
+    "Independent review of 21 Dec (code and data safety; workflow and design)"
+   ],
+   "blocks": [
+    {
+     "p": "Before: the Pack sheet took bags packed on or before the day a line was closed short (D-353), but Pack… on a PO batch and Divert (Pack to a PO) refused every pack on a closed line, whatever its pack date. The same bags were taken on one screen and refused on the other 2 Bags made on a PO batch could only be kept as bulk stock at Reconcile, or the line reopened, which brings its jobs and chasing back."
+    },
+    {
+     "p": "Option 1 (chosen): the D-353 rule on all 3 screens. Option 2 (not chosen): refuse every pack on a closed line, on the Pack sheet too, which would reverse D-353."
+    },
+    {
+     "p": "Now: Pack… on a PO batch and Divert ask latePackRefusal with the pack date, as the Pack sheet does. A pack date on or before the close day goes through; a later one is refused with the reason; so is any pack on a line closed as Supplied from stock outside O2S, or on a line already fully packed. Divert offers a closed line only for such a pack date, marked with its close day; Pack… shows a note with the close day. All 3 write the same record through latePackRecord: line.latePacks, a log line, an audit row, so the line note and the COO's Morning view show it. Recycling diverted material has no line and is not affected."
+    },
+    {
+     "p": "Not changed: allocating packed stock to a closed line is still refused (allocateStock refuses everything since 25b)."
+    },
+    {
+     "p": "After the independent review (21 Dec): Divert drops a picked line the new pack date no longer allows, and when the only line of the brand is closed short it says 'no open PO for this pack date' and to set the date the bags were packed. The note on Pack… says at once when the date typed is after the close, and on a line closed as Supplied from stock outside O2S or already fully packed gives that refusal instead. Supply Chain and the QA Inspector get the 21 Dec note too: a late pack puts packed stock back on the line, so it comes back onto Shipments and may raise Closed short, packed stock here again."
+    },
+    {
+     "p": "Not changed, open for Tahir: Correct a record > Add missing packing (dfSubmitPacking, a correction path for the COO, Plant Manager and Production Manager) still adds packing to a closed line with no pack-date check and no late-pack record, as before (tests/shortclose.test.js keeps it open on purpose). The pack date is typed and not checked against when the material existed (COA approval, the day it reached the divert pool); a date more than 1 day late asks a reason. Both are as on the Pack sheet since 30 Oct. The Pack sheet also keeps a picked line its date no longer allows (refused at Pack, as before)."
+    }
+   ]
   }
  ]
 }

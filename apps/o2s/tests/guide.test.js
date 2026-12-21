@@ -213,4 +213,7 @@ ok('The changelog has the 12-21a entry and the build matches', /ver:'2026-12-21a
 ok('How the app works says what Load the saved records does (21a, audit of 17 Dec)', /Load the saved records\. Use it when the COO says so\. After you say Yes it drops everything this tab has not saved/.test(html));
 ok('How the app works says a filter does not stop the refresh (21a)', /A filter or a search left set does not stop it, and your filter stays\./.test(html));
 ok('My job (COO) says what to do about a refused save (21a review)', /<b>A save the server refused\.<\/b> When someone calls you about a red <b>Not saved<\/b> note/.test(grab('guideMyJob')));
+ok('The changelog has the 12-21b entry and the build matches', /ver:'2026-12-21b'/.test(html) && ((/var BUILD_ID='([^']+)'/.exec(html) || [])[1] || '') >= '2026-12-21b');
+ok('The rules: a late pack goes on a closed line from all 3 packing screens (21b, A15)', /from the Pack sheet, from <b>Pack\\u2026<\/b> on a PO batch and from Divert \(21 Dec\)/.test(html));
+ok('My job (Production, Plant Manager, COO): the 21 Dec note on packing onto a closed line (21b, A15)', /New on 21 Dec \(2026-12-21b\)\.<\/b> Bags packed on or before the day a line was closed short/.test(grab('guideMyJob')));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

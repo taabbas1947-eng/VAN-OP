@@ -23277,6 +23277,37 @@
      "p": "Lines seen on the snapshot of 29 Nov with a base that is not the brand's base in the product list: Ferti Huma on 4224000021 (2 lines), V-Germinator Pro on DLR-SN-TAN-008-2608-3355, Fruitlish on 7500003954 (fully packed). Not confirmed on live data: the line's saved base itself is not changed, so What to make, the To make tab and the raw material check still read it, and new PO lines can still be saved with the brand's own name as their base (the catalogue's base). Question for Tahir: should the saved base of such lines be corrected to the product's base?"
     }
    ]
+  },
+  {
+   "id": "D-441",
+   "title": "Open PO lines saved with the brand's own name as their base get the brand's base from the product list (2026-12-21d)",
+   "owner": "Tahir, 21 Dec 2026: 'Yes, correct them' (asked after D-440)",
+   "rules": [
+    "R-047"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn lineBase21dV1 (new; in the load chain after productNamesV2, so product names are settled first)",
+    "fn isPODirectLine (To make: a line whose base is its brand)",
+    "D-440 (the Pack sheet and Divert count the brand's base)",
+    "D-397 (the 4 Dec base move: closed and delivered lines keep their base)",
+    "data/snap-2026-11-29.json",
+    "tests/linebase1221d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What: a PO line whose saved base is its brand's own name, while the product list gives the brand another base, gets that base. On the copy of 29 Nov: the 2 Ferti Huma lines of 4224000021 (25,200 and 6,800) move from Ferti Huma to Potassium Humate. Left: V-Germinator Pro on DLR-SN-TAN-008-2608-3355 (closed short) and Fruitlish on 7500003954 (all on trucks)."
+    },
+    {
+     "p": "Which lines: only open ones (order not cancelled, voided or closed; line not closed short unless reopened; not all on trucks), as the 4 Dec base move did. A line whose name is one of the brand's Also packed from bases, a line with a live PO or multi-PO batch made for it (To make finds such a batch only while the line's base is its brand), an inactive or unknown product, and a product with its own base (an old spelling included, e.g. Cala Mag V) are left. Each moved line gets 1 correction (Correct a record), 1 audit row, and the run 1 log line, with fixed ids. It runs on every load and changes only lines still wrong, so a line brought in later the same way (the opening import saves the brand name when no base is given) is corrected too."
+    },
+    {
+     "p": "Raw material check: a moved line with nothing made or packed goes back to RM Check (pending), as the 4 Dec move did, because its check was made on the old base, which has no recipe, so it asked for nothing. On the copy of 29 Nov that is the 6,800 line; the 25,200 line (24,200 made) keeps its check. RM Check does not stop packing from ready base. Not confirmed on live data: the live lines were not read (the copy is of 29 Nov); the result is in the log line 'Base corrected on PO lines saved with the brand's own name'."
+    },
+    {
+     "p": "After the independent review (21 Dec): own-base products under an old spelling are left (they moved to the new spelling and lost their PO path); a line with a live PO batch is left; the raw material check goes back to pending as on 4 Dec instead of being kept; the log line id uses '|' between line ids."
+    }
+   ]
   }
  ]
 }

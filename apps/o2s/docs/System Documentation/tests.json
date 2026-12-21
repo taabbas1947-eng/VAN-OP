@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "191 files with every check passed",
-        "18,849 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21c"
+        "192 files with every check passed",
+        "18,881 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21d"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "193",
+        "194",
         ""
        ]
       ]
@@ -1214,6 +1214,12 @@
         "The Pack sheet and Divert (Pack to a PO) take a brand from the base the product list gives it, when its PO line was saved with another base (Ferti Huma on 4224000021 from Potassium Humate batch HG26057, the photo of 21 Dec); a brand really made from another base is still refused, and nothing moves; Also packed from alone still does not open Divert (D-440).",
         "R-047",
         "25 passed, 0 failed (fails 15 checks on the 21b code)"
+       ],
+       [
+        "linebase1221d.test.js",
+        "An open PO line saved with its brand's own name as its base gets the brand's base from the product list (the 2 Ferti Huma lines of 4224000021 on the copy of 29 Nov); closed short, all on trucks, cancelled, voided or closed orders, a line with a PO or multi-PO batch, an own-base product under an old spelling, Also packed from, inactive and unknown products are left; a moved line with nothing made goes back to RM Check; 1 correction, 1 audit row, 1 log line; a 2nd load changes nothing; To make no longer treats them as their own PO batch (D-441).",
+        "R-047",
+        "32 passed, 0 failed (fails 24 checks on the 21c code)"
        ]
       ]
      }

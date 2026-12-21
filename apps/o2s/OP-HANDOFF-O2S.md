@@ -8980,3 +8980,5 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Open: Supply Chain will see RM Check for the 6,800 Ferti Huma line once (it does not stop packing). The PO's stage may show the raw material step until that check is done.
 - No migration, so no message for Ahmer. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - Not pushed. Next: Tahir commits and pushes, then A16.
+
+- Correction (same day, checked with git and the live site): Tahir pushed build 2026-12-21d in commit 4b2a615 (21c was b2696bf); main is in step with origin/main, and van-control-tower.onrender.com/o2s serves BUILD_ID 2026-12-21d. Next: the team reloads O2S and packs Ferti Huma from the Potassium Humate batch; then A16.

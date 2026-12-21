@@ -203,8 +203,11 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [x] A15. 2 rules for packing onto a closed-short line: Pack allows bags packed on or before the close day; PO-direct Pack and Divert refuse them all (o2s.html:10676, 10940).
 
   Done 21 Dec 2026, build 2026-12-21b (D-439). Tahir picked Option 1 (the pack date decides). Pack… on a PO batch and Divert (Pack to a PO) now take bags packed on or before the close day, as the Pack sheet, and refuse a later day; all 3 record the late pack the same way (latePackRecord: the line note, log, audit, Morning view). Divert drops a line the date no longer allows and says to set the pack date; Pack… warns at once. Supply Chain and QA told in My job. Not pushed.
-- [ ] **A16. ← RESUME HERE.** Correct a record, Add missing packing: no closed-short check and no date check, so Kg can be added to a closed line with a future date (dfSubmitPacking, o2s.html:7487).
-- [ ] A17. Correct a record, Add shipment record: the delivered date is not checked; delivered before dispatch, or in the future, is accepted (o2s.html:7569).
+- [x] A16. Correct a record, Add missing packing: no closed-short check and no date check, so Kg can be added to a closed line with a future date (dfSubmitPacking, o2s.html:7487).
+
+  Done 21 Dec 2026, build 2026-12-21e (D-442). Tahir picked Option 1 (the Pack rules). Add missing packing now refuses a date after today (a Night shift may be dated tomorrow) and, on a line closed short, takes only bags packed on or before the close day, recorded as Packed after the close like the other packing screens. Still open (not A16): Add missing production and the Fix sheet's Record a packing run accept a date after today. Not pushed.
+
+- [ ] **A17. ← RESUME HERE.** Correct a record, Add shipment record: the delivered date is not checked; delivered before dispatch, or in the future, is accepted (o2s.html:7569).
 - [ ] A18. QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
 - [ ] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
 

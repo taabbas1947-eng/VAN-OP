@@ -23308,6 +23308,40 @@
      "p": "After the independent review (21 Dec): own-base products under an old spelling are left (they moved to the new spelling and lost their PO path); a line with a live PO batch is left; the raw material check goes back to pending as on 4 Dec instead of being kept; the log line id uses '|' between line ids."
     }
    ]
+  },
+  {
+   "id": "D-442",
+   "title": "Correct a record, Add missing packing keeps the Pack sheet's date and closed-line rules (2026-12-21e)",
+   "owner": "Tahir, 21 Dec 2026: 'Option 1, Pack rules' (O2S Pending List A16)",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List A16",
+    "D-439 (A15: the pack date decides on every packing screen)",
+    "fn dfSubmitPacking (the 2 checks and latePackRecord)",
+    "fn dfDateRefusal21e (new: the future-date half of evDateGate)",
+    "fn dfFormHtml (Add missing packing: date box max tomorrow, the closed-line note)",
+    "fn latePackRefusal, latePackOk, latePackRecord",
+    "fn guideMyJob (New on 21 Dec, 2026-12-21e), guideRules (After a line is closed short; Correct a record is by area)",
+    "tests/a16df1221e.test.js",
+    "Independent review of 21 Dec (code, data safety, workflow)"
+   ],
+   "blocks": [
+    {
+     "p": "What: Add missing packing accepted any date and added Kg to a line closed short. It now refuses a date after today (a Night shift may be dated tomorrow, the day it ends), and on a closed line takes only bags packed on or before the close day, never on a line closed as Supplied from stock outside O2S. A pack it accepts on a closed line is recorded as Packed after the close was recorded (log line, audit row, Morning view), as from Pack, Pack on a PO batch and Divert."
+    },
+    {
+     "p": "Not taken: Option 2, a closed line takes nothing through Correct a record (stricter than Pack; a forgotten record from before the close would need a reopen and a new close). No separate late-entry reason: Correct a record already asks a reason for every entry."
+    },
+    {
+     "p": "Not changed (follow-ups, not part of A16): Add missing production has no date check either; the Fix sheet's Record a packing run on an order line (also opened from Reconcile packing; fn lineFixRecord) accepts a date after today, which becomes the lot's Mfg and expiry. It does not raise the line's packed total, so the closed-line risk there is small."
+    },
+    {
+     "p": "After the independent review (21 Dec): on a closed line the form, which opens dated today, first says to set the date to the day the bags were actually packed, and only then that later bags need the COO to reopen the line; the Guide note names lines closed as Supplied from stock outside O2S. The Night hint shows only once the shift is Night, as on the Pack sheet."
+    }
+   ]
   }
  ]
 }

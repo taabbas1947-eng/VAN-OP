@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "192 files with every check passed",
-        "18,881 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21d"
+        "193 files with every check passed",
+        "18,927 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21e"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "194",
+        "195",
         ""
        ]
       ]
@@ -1220,6 +1220,12 @@
         "An open PO line saved with its brand's own name as its base gets the brand's base from the product list (the 2 Ferti Huma lines of 4224000021 on the copy of 29 Nov); closed short, all on trucks, cancelled, voided or closed orders, a line with a PO or multi-PO batch, an own-base product under an old spelling, Also packed from, inactive and unknown products are left; a moved line with nothing made goes back to RM Check; 1 correction, 1 audit row, 1 log line; a 2nd load changes nothing; To make no longer treats them as their own PO batch (D-441).",
         "R-047",
         "32 passed, 0 failed (fails 24 checks on the 21c code)"
+       ],
+       [
+        "a16df1221e.test.js",
+        "Correct a record, Add missing packing (the real dfSubmitPacking and dfFormHtml): a date after today is refused, a Night shift may carry tomorrow only; on a line closed short only bags packed on or before the close day are taken and recorded as Packed after the close (log line, audit row); a later date, a line closed as Supplied from stock outside O2S and a fully packed closed line are refused; reopened and open lines pack as before; the form caps the date at tomorrow and its close note says first to set the real pack date (D-442).",
+        "R-049",
+        "46 passed, 0 failed (fails 30 checks on the 21d code)"
        ]
       ]
      }

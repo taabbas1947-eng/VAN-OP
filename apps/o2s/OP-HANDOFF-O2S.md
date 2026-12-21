@@ -8982,3 +8982,15 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Not pushed. Next: Tahir commits and pushes, then A16.
 
 - Correction (same day, checked with git and the live site): Tahir pushed build 2026-12-21d in commit 4b2a615 (21c was b2696bf); main is in step with origin/main, and van-control-tower.onrender.com/o2s serves BUILD_ID 2026-12-21d. Next: the team reloads O2S and packs Ferti Huma from the Potassium Humate batch; then A16.
+
+
+## 21 Dec 2026 - RESUME HERE (O2S) - A16: Correct a record, Add missing packing checks the date and closed lines as Pack does, build 2026-12-21e (D-442; not pushed)
+
+- Module: O2S. Tahir picked "Option 1, Pack rules" (Option 2, closed means closed, not taken).
+- o2s.html: dfSubmitPacking refuses a date after today (new dfDateRefusal21e, the future half of evDateGate; a Night shift may carry tomorrow), then latePackRefusal (closed line: only bags packed on or before the close day; never on outside_o2s); an accepted pack on a closed line is recorded by latePackRecord (line note, log, audit, Morning view), as Pack, Pack on a PO batch and Divert. No separate late reason: the box already asks one. The form (dfFormHtml 'packing'): date box max tomorrow, redraws on change, and on a closed line a note: first "set the date to the day these bags were actually packed", then that later bags need the COO to reopen.
+- Guide: guideMyJob "New on 21 Dec (2026-12-21e)" for Production Manager, Plant Manager, COO; rules "After a line is closed short" and "Correct a record is by area" name Add missing packing. Changelog 2026-12-21e; BUILD_ID, SYSDOC_VER 2026-12-21e. System documentation: D-442 (R-049), tests.json row and totals; rebuilt, LF restored.
+- Tests: new tests/a16df1221e.test.js, 46 checks (runs the real dfSubmitPacking and dfFormHtml); 30 fail on the 21d code. Updated 4 older tests: guide and a15late1221b (rule wording pin), datafix-batchvoid and fixesA (load the new helper functions). Suite: 195 files, 18,927 passed, 3 failed (date-bound nl1215a 2, nl1215b 1); 18,881 + 46.
+- Independent review: "Push, but know this". Taken: the closed-line note now leads with the real pack date (it opened dated today and sent people to the COO); the Guide note names lines closed as Supplied from stock outside O2S; totals recounted. Left (follow-ups, not A16): Add missing production (dfSubmitProduction) and the Fix sheet's Record a packing run (lineFixRecord, also from Reconcile packing) accept a date after today, which becomes the lot's Mfg and expiry. Minor, as on Pack: the Night hint shows only once the shift is Night.
+- Pending List: A15 and A16 ticked in the live doc (A15 had been ticked only in the repo copy) and in O2S-PENDING-LIST.md; A17 marked RESUME HERE.
+- No migration, so no message for Ahmer. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
+- Not pushed. Next: Tahir commits and pushes; then A17 (Add shipment record, the delivered date).

@@ -49,7 +49,8 @@ const FNS = ['lotMoveLock', 'dfSubmitPacking', 'dfSubmitVoid', 'dfBatchSelect', 
              '_batchApprovedDate', 'batchLabApproved', 'batchPackableKg',
              'packDates', 'packMfgFor', 'batchProdDate', 'addMonthsISO',
              'recordBackfill', 'recordCorrection', 'correctTypeLabel', 'correctReasonText',
-             'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packSizeOf', 'packShiftTotal', 'packRowExtras'];
+             'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packSizeOf', 'packShiftTotal', 'packRowExtras',
+             'evToday', 'evTomorrow', 'dfDateRefusal21e', 'lineShortClosed', 'latePackOk', 'latePackRefusal', 'latePackRecord'];   /* 21e (A16): dfSubmitPacking checks the date and closed lines */
 const src = FNS.map(H.grab).join('\n\n') + '\n' + H.dfSrc()
   + H.grabObj('CORRECT_ENTITY') + '\n'
   + H.grabObj('CORRECT_TYPE_LABEL') + '\n'

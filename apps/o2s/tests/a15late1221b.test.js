@@ -136,7 +136,7 @@ ok('allocateStock is not opened by this change', /Use Pack\./.test(g('allocateSt
 /* ---- Guide, changelog, documentation ---- */
 const html = H.html;
 ok('Guide, My job: the 21 Dec note for Production, Production Manager, Plant Manager and the COO', /New on 21 Dec \(2026-12-21b\)\.<\/b> Bags packed on or before the day a line was closed short can now be entered on it from all 3 packing screens/.test(g('guideMyJob')));
-ok('Guide, the rules: After a line is closed short names the 3 screens', /from the Pack sheet, from <b>Pack\\u2026<\/b> on a PO batch and from Divert \(21 Dec\)/.test(g('guideRules')));
+ok('Guide, the rules: After a line is closed short names the 3 screens', /from the Pack sheet, from <b>Pack\\u2026<\/b> on a PO batch(,| and) from Divert( and from <b>Correct a record \\u2192 Add missing packing<\/b>)? \(21 Dec\)/.test(g('guideRules')));
 ok('changelog 2026-12-21b', /ver:'2026-12-21b'/.test(html) && /Changed \(A15 of the O2S Pending List, Tahir 21 Dec\)/.test(html));
 ok('BUILD_ID is 2026-12-21b or later', /var BUILD_ID='2026-12-2(1[b-z]|[2-9][a-z])';|var BUILD_ID='2026-12-3|var BUILD_ID='202[7-9]-/.test(html));
 ok('System documentation: D-439', /"id":"D-439"/.test(html));

@@ -2580,3 +2580,11 @@ Open for the next session, in this order
 - Tests: page-pdfpack 31 pass (fails on a copy where the route turns the rule off, and on one where pdf() adds a condition); page-239 17 pass. Every C2M page check: 1252 pass, 0 fail in 60 files. Route checks not run (no local test database). Independent check after the change: code correct, nothing written, older-than-today unchanged; its 2 points (this entry; a test gap) done. Left as found: the committed comment at c2m-routes.js 4039 says a document "prints exactly as issued"; the rows do, only the printed name changes (doc 06, D-239).
 - Still open for Tahir: which farmer, Website or MRP documents to send again (entry of 17 Dec, query in release note 2026-12-17a); the same query for distributor, dealer and white label documents is there too.
 - Not pushed. Ready to push (not pushed). After the deploy: on Price lists, build a distributor list, untick Pack size, check "Check the document" shows "Vital Potash 5 kg"; then View an older distributor document issued without Pack size and check it now shows the pack in the name too.
+
+
+## 21 Dec 2026, MODULE: C2M, Nitro Sulfur 25 kg on the Sindh dealer list: Rs 3,100 should be Rs 3,750 with FED (investigation only, no files changed)
+- Tahir: the Sindh dealer PDF (VAN/PL/2026/008, 2 to 31 Dec) prints Nitro Sulfur 25 kg at Rs 3,100 (Rs 3,255 with FED); the price is Rs 3,750 with FED. Not on the distributor list.
+- Cause (live, read only): the row was loaded with nsv 3,100, a 5% discount and FRP 3,750. D-202 (1 Dec) made each Sindh row 1 price = nsv, so 3,100 became the price; 3,750 stays only as wasFrp. No change record on the row since. Not a code fault; the 17 Dec push did not touch it.
+- Tahir ruled (21 Dec 2026): Rs 3,750 is with FED; start 1 Jan 2027. A list price is a whole rupee (D-203): type 3,571 (x 1.05 = 3,749.55, the PDF prints Rs 3,571 and Rs 3,750; 3,572 would print 3,751).
+- To do, Yawar: in the January send (Monthly review, from 1 Jan), Sindh dealer column, Nitro Sulfur 25 kg = 3,571; Tahir approves. No January send was waiting on 21 Dec. The pack stays red: below cost (about Rs 4,483 a bag).
+- Pushed: nothing to push.

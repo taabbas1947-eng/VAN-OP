@@ -8994,3 +8994,15 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List: A15 and A16 ticked in the live doc (A15 had been ticked only in the repo copy) and in O2S-PENDING-LIST.md; A17 marked RESUME HERE.
 - No migration, so no message for Ahmer. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - Not pushed. Next: Tahir commits and pushes; then A17 (Add shipment record, the delivered date).
+
+
+## 21 Dec 2026 - RESUME HERE (O2S) - Add missing production and Record a packing run refuse a date after today, build 2026-12-21f (D-443; not pushed)
+
+- Module: O2S. Tahir: "Yes, add it" (the follow-up named in D-442). Sits on top of 21e, which Tahir committed and pushed as e828825 ("a16") while 21f was being built.
+- o2s.html: dfDateRefusal21e takes the words for what happened; dfSubmitProduction (bulk and against a PO) and lineFixRecord (the Fix sheet's Record a packing run, also from Reconcile packing) call it before anything is written; a Night shift may carry tomorrow. Date boxes of both: max tomorrow. No closed-short check on Record a packing run (it does not raise the line's packed total).
+- Guide: guideMyJob "New on 21 Dec (2026-12-21f)" for Production Manager, Plant Manager, COO; rule "Correct a record is by area". Changelog 2026-12-21f; BUILD_ID, SYSDOC_VER 2026-12-21f. System documentation: D-443 (R-049), D-442 follow-up line, tests.json rows and totals; rebuilt, LF restored.
+- Tests: new tests/futuredate1221f.test.js, 18 checks, 14 fail on the 21e code; linefix.test.js +5 checks (a refusal moves nothing: record, batch, correction, save), 4 fail on the 21e code. Suite: 196 files, 18,950 passed, 3 failed (date-bound nl1215a 2, nl1215b 1).
+- Independent review: "Push, but know this". Taken: the linefix checks now prove a refusal moves nothing; the changelog and Guide say the date sets the month printed on the bag. Every other writer of new production or packing rows already checks the date (evDateGate, or copies an existing date). Open, for Tahir: the Correct button on a packing run (CORRECT_ENTITY.packingLot) can still set Mfg, expiry, date packed, bag or printed month in the future.
+- Pending List: follow-up line added under A16 (live doc and repo copy). A17 stays RESUME HERE.
+- No migration. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
+- Not pushed. Next: Tahir commits and pushes 21f; then A17, or the Correct button's dates if Tahir wants that first.

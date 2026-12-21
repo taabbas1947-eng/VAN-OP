@@ -50,7 +50,7 @@ const sb = { console, toasts: [], saved: 0, corr: [],
     shipments: [{ po: 'P-VMG', lid: 'L1', brand: 'V-Mg', kg: 150, dispCounted: true, stage: 'delivered', delivered: '2026-08-02' },
                 { po: 'P-UND', lid: 'L4', brand: 'NPK', kg: 50, dispCounted: true, stage: 'delivered', delivered: '2026-07-20' }] } };
 vm.createContext(sb);
-vm.runInContext(['lineFixBases', 'lotsFor', 'saleLeft', 'lineFacts', 'lineLostKg', '_movedInMapBuild', '_movedInMap', 'lineOverUsed', 'lineIssues', 'lineFixRows', 'lineHistory', 'lineCause', 'lineFixOpen', '_lfCtx', '_lfGuard', 'lineFixRecord', 'lineFixCut', 'lineFixDate', 'lineFixList', 'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packShiftTotal', 'packRowExtras', 'packShiftIncBlock', 'packConfirmBlock', 'packConfirmInner', 'packFormOf', 'packQtyHTML', 'packSetPacks', 'packSizeOf', 'packSizeTxt', '_av'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + H.dfSrc() + '\nvar PACK_FLAG_KG=10000; var lfForm={};', sb);
+vm.runInContext(['lineFixBases', 'lotsFor', 'saleLeft', 'lineFacts', 'lineLostKg', '_movedInMapBuild', '_movedInMap', 'lineOverUsed', 'lineIssues', 'lineFixRows', 'lineHistory', 'lineCause', 'lineFixOpen', '_lfCtx', '_lfGuard', 'lineFixRecord', 'evTomorrow', 'dfDateRefusal21e', 'lineFixCut', 'lineFixDate', 'lineFixList', 'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packShiftTotal', 'packRowExtras', 'packShiftIncBlock', 'packConfirmBlock', 'packConfirmInner', 'packFormOf', 'packQtyHTML', 'packSetPacks', 'packSizeOf', 'packSizeTxt', '_av'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + H.dfSrc() + '\nvar PACK_FLAG_KG=10000; var lfForm={};', sb);
 const O = po => sb.state.orders.find(o => o.po === po), L = po => O(po).lines[0];
 eq('a reversed lot is not counted as packing', sb.lineFacts(O('P-OVER'), L('P-OVER')).logged, 300);
 eq('the list finds the 3 packing lines', sb.lineFixRows('packing').map(r => r.o.po).join(','), 'P-VMG,P-OVER,P-MAX');
@@ -64,7 +64,23 @@ ok('a batch of another product is refused', /this line is/.test(sb.toasts.pop())
 sb.lfForm.bid = 'B1'; sb.lfForm.kg = 151; sb.lineFixRecord(); ok('more than the gap is refused', /At most 150/.test(sb.toasts.pop()));
 sb.lfForm.kg = 150; sb.lfForm.shift = ''; sb.lineFixRecord(); ok('no shift: refused, nothing written', /Pick the shift/.test(sb.toasts.pop()) && sb.state.packingLog.length === 3);
 sb.lfForm.shift = 'Morning'; sb.lfForm.incharge = ''; sb.lineFixRecord(); ok('no in-charge: refused, nothing written', /Pick the in-charge/.test(sb.toasts.pop()) && sb.state.packingLog.length === 3);
-sb.lfForm.incharge = 'Faisal Nadeem'; sb.lineFixRecord();
+sb.lfForm.incharge = 'Faisal Nadeem';
+/* 2026-12-21f (D-443): the date sets the bag's month, so never after today (evToday here is 24 Sep).
+   A refusal must leave everything as it was: no record, the batch untouched, no correction, no save. */
+const _snap21f = () => [sb.state.packingLog.length, sb.state.batches[0].packedKg, sb.corr.length, sb.saved].join('|');
+const _before21f = _snap21f();
+sb.lfForm.date = '2026-09-25'; sb.lineFixRecord();
+ok('21f: a date after today is refused', /That date is in the future\. Enter the date the bags were actually packed/.test(sb.toasts.pop()));
+eq('21f: ...and nothing moves (record, batch, correction, save)', _snap21f(), _before21f);
+sb.lfForm.shift = 'Night'; sb.lfForm.date = '2026-09-26'; sb.lineFixRecord();
+ok('21f: a Night shift may not be dated the day after tomorrow', /A Night shift may be dated tomorrow at most/.test(sb.toasts.pop()));
+eq('21f: ...and nothing moves', _snap21f(), _before21f);
+sb.lfForm.date = '2026-09-25'; sb.lineFixRecord();
+eq('21f: a Night shift may be dated tomorrow (the record is written, dated tomorrow)', [sb.state.packingLog.length, (sb.state.packingLog[0] || {}).date, (sb.state.packingLog[0] || {}).po].join('|'), '4|2026-09-25|P-VMG');
+/* undo that record so the checks below run on the line as before */
+if (sb.state.packingLog.length === 4) { sb.state.packingLog.shift(); sb.state.batches[0].packedKg = 500; sb.corr.length = 0; }
+sb.lfForm = Object.assign(sb.lfForm, { shift: 'Morning', incharge: 'Faisal Nadeem', bid: 'B1', kg: 150, reason: 'Packed from VMG26001 in July, never logged', date: '' });
+sb.lineFixRecord();
 const lot = sb.state.packingLog[0];
 eq('the record is written against the batch', [lot.po, lot.lid, lot.baseBatchNo, lot.kg].join('|'), 'P-VMG|L1|VMG26001|150');
 eq('packed on the line did not move', L('P-VMG').packed, 150);

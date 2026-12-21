@@ -23340,6 +23340,38 @@
     },
     {
      "p": "After the independent review (21 Dec): on a closed line the form, which opens dated today, first says to set the date to the day the bags were actually packed, and only then that later bags need the COO to reopen the line; the Guide note names lines closed as Supplied from stock outside O2S. The Night hint shows only once the shift is Night, as on the Pack sheet."
+    },
+    {
+     "p": "Follow-up done the same day: D-443 (2026-12-21f) adds the future-date check to Add missing production and to the Fix sheet's Record a packing run."
+    }
+   ]
+  },
+  {
+   "id": "D-443",
+   "title": "Add missing production and the Fix sheet's Record a packing run refuse a date after today (2026-12-21f)",
+   "owner": "Tahir, 21 Dec 2026: 'Yes, add it' (asked after D-442)",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "D-442 (Add missing packing, A16)",
+    "fn dfDateRefusal21e (now with the words for what happened)",
+    "fn dfSubmitProduction, dfFormHtml (production: date box max tomorrow)",
+    "fn lineFixRecord, the Fix sheet's Record a packing run form (date box max tomorrow)",
+    "fn guideMyJob (New on 21 Dec, 2026-12-21f), guideRules (Correct a record is by area)",
+    "tests/futuredate1221f.test.js",
+    "Independent review of 21 Dec (code, data safety, workflow)"
+   ],
+   "blocks": [
+    {
+     "p": "What: Correct a record, Add missing production (bulk and against a PO) and Record a packing run on an order line's Fix sheet (also opened from Reconcile packing) refuse a date after today; a Night shift may be dated tomorrow, the day it ends. Nothing is written when refused. The date of a packing record sets the lot's Mfg and expiry, so a future date printed the wrong month."
+    },
+    {
+     "p": "Not changed: no closed-short check on Record a packing run, because it does not raise the line's packed total (it only writes a record for Kg the line already counts). Records already entered are not changed."
+    },
+    {
+     "p": "After the independent review (21 Dec): the Fix sheet test now shows a refused date moves nothing (record, batch, correction, save); the changelog says the date sets the month printed on the bag (the lot's Mfg comes from the batch's production date when it has one). Not confirmed, for Tahir: the Correct button on a packing run (CORRECT_ENTITY.packingLot) still lets the Plant Manager or COO set Mfg, expiry or the date packed, and the packing area the bag or printed month, to a future date or month; that is an amend, not part of D-443."
     }
    ]
   }

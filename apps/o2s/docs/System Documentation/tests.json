@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "193 files with every check passed",
-        "18,927 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21e"
+        "194 files with every check passed",
+        "18,950 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21f"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "195",
+        "196",
         ""
        ]
       ]
@@ -371,9 +371,9 @@
        ],
        [
         "linefix.test.js",
-        "Fix it where it happened: packed, dispatched and delivered cannot be typed; packing cannot pass ordered; a reversed lot does not count.",
+        "Fix it where it happened: packed, dispatched and delivered cannot be typed; packing cannot pass ordered; a reversed lot does not count; Record a packing run refuses a date after today and a refusal moves nothing (record, batch, correction, save); a Night shift may carry tomorrow (21f, D-443).",
         "R-009, R-004",
-        "53 passed, 0 failed (3 Nov 2026, 11-03c)"
+        "58 passed, 0 failed (21 Dec 2026, 2026-12-21f; 5 new checks; fails 4 checks on the 21e code)"
        ],
        [
         "lotpack.test.js",
@@ -1226,6 +1226,12 @@
         "Correct a record, Add missing packing (the real dfSubmitPacking and dfFormHtml): a date after today is refused, a Night shift may carry tomorrow only; on a line closed short only bags packed on or before the close day are taken and recorded as Packed after the close (log line, audit row); a later date, a line closed as Supplied from stock outside O2S and a fully packed closed line are refused; reopened and open lines pack as before; the form caps the date at tomorrow and its close note says first to set the real pack date (D-442).",
         "R-049",
         "46 passed, 0 failed (fails 30 checks on the 21d code)"
+       ],
+       [
+        "futuredate1221f.test.js",
+        "Correct a record, Add missing production (the real dfSubmitProduction and dfFormHtml), bulk and against a PO: a date after today is refused and nothing is written; today, a past date and no date are taken; a Night shift may carry tomorrow only; the date boxes of Add missing production and the Fix sheet's Record a packing run offer tomorrow at most (D-443).",
+        "R-049",
+        "18 passed, 0 failed (fails 14 checks on the 21e code)"
        ]
       ]
      }

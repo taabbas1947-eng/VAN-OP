@@ -80,7 +80,7 @@ L().shortClose = { requestedBy: 'Saad Jamal', requestedAt: '2026-12-11T07:15:22.
 ok('moving stock from that line still warns it has a close request open (pmvWhyNot asks lineShortRequested)', /lineShortRequested\(lA\)\|\|lineShortClosed\(lA\)/.test(g('pmvWhyNot')) && /lineShortRequested\(lB\)\|\|lineShortClosed\(lB\)/.test(g('pmvWhyNot')));
 
 /* 4. Guide, changelog, stamps */
-ok('BUILD_ID is 2026-12-22i', /var BUILD_ID='2026-12-22i'/.test(html));
+ok('BUILD_ID is 2026-12-22i or later', (html.match(/var BUILD_ID='([^']+)'/) || [])[1] >= '2026-12-22i');
 ok('the changelog says the request is no longer lost, naming Tervalis', /ver:'2026-12-22i'[\s\S]{0,900}Tervalis/.test(html));
 ok('the Guide tells the Plant Manager, Supply Chain and the COO', /New on 22 Dec \(2026-12-22i\)\.<\/b> A <b>close-short request<\/b> is no longer lost/.test(html));
 } catch (e) { ok('test ran: ' + e.message, false); }

@@ -34,7 +34,7 @@ const JOB_ROLES = {
   'Gate Pass': ['Warehouse'], 'Sent back': null, 'Review truck': ['Supply Chain', 'Warehouse'], 'Release': ['Plant Manager'],
   'Approve DC': ['Plant Manager'], 'Confirm delivery': null, 'Truck released': null, 'Inspect': ['QA Inspector'],
   'Truck came back': ['Plant Manager'],   /* 17a: Saad or Shoaib asks, the Plant Manager approves */
-  'Correct': ['Supply Chain'], 'Re-inspect': ['Production Manager'], 'Close batch': ['Production'],
+  'Correct': ['Supply Chain'], 'Re-inspect': ['Production Manager'], 'Close batch': ['Production'], 'Leftover of a batch': ['Production Manager'],   /* 2026-12-22j (D-448) */
   'Reopened — check first': ['Production'], 'Approve batch fix': ['COO'], 'Reprint DC': ['Supply Chain'],
   'Reprint report': ['QA Inspector'], 'DC rejected': ['Supply Chain'], 'Truck failed': ['Supply Chain'],
   'Yield short': ['Plant Manager'], 'Big pack run': ['Production Manager'], 'Packed in 2 months': ['Production Manager'], 'Near expiry': ['Warehouse'],   /* 2026-11-19a, F11 */
@@ -73,7 +73,7 @@ const ESC_TO = {
   'Inspect': 'Plant Manager', 'Ship': 'Supply Chain', 'Open Production': 'Plant Manager', 'Approve PR': 'COO',
   'Print price': 'COO', 'Load': 'Supply Chain', 'Gate Pass': 'Supply Chain', 'Review truck': 'Plant Manager', 'Release': 'COO',
   'Approve DC': 'COO', 'Truck came back': 'COO', 'Confirm delivery': 'Plant Manager', 'Approve move': 'COO', 'Approve close short': 'COO',
-  'Pack': 'Production Manager', 'Pack from base': 'Plant Manager', 'Stuck at packing': 'COO', 'Check after move': 'Plant Manager',
+  'Pack': 'Production Manager', 'Pack from base': 'Plant Manager', 'Stuck at packing': 'COO', 'Leftover of a batch': 'Plant Manager', 'Check after move': 'Plant Manager',
   'Duplicate number': 'Plant Manager', 'Lab test': 'QCM',
   'Approve DC fix': 'COO', 'Print DC again': 'Plant Manager',   /* 2026-12-04b (D-395) */
   'Approve production fix': 'COO', 'Check production fix': 'Plant Manager',   /* 2026-12-04d (D-396) */

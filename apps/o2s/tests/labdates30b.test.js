@@ -63,5 +63,5 @@ ok('nothing in labStageSince writes', !/save\(|logAction\(|state\.[A-Za-z_]+\s*=
 /* ---- Guide and changelog ---- */
 ok('the Guide says it, under Lab in How the app works', /counts its waiting days from the lot\\u2019s own production date/.test(grab('guideHow')));
 ok('the changelog has the 30b entry and the build matches', /ver:'2026-10-30b'/.test(html) && /var BUILD_ID='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[b-z]|31[a-z]))'/.test(html) && /var SYSDOC_VER='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[b-z]|31[a-z]))'/.test(html));
-ok('the UNFIT lot job (Plant Manager, label Review) is not changed: no lotAt', /items\.push\(\{role:'Plant Manager',batch:b,lid:u\.id,what:'UNFIT lot — '/.test(ai));
+ok('2026-12-22j (D-449): the UNFIT lot job waits from the lab result (it had no lotAt, so it counted from the batch open date)', /items\.push\(\{role:'Plant Manager',batch:b,lid:u\.id,lotAt:labStageSince\(u\.date,u\.coa,'Approve'\)/.test(ai));
 process.exitCode = report('30b: lab waiting days from each lot\'s own date') ? 1 : 0;

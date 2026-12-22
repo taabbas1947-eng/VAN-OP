@@ -18,7 +18,7 @@ const sb = { console, toasts: [], saved: 0, logs: [],
   scPackedConflictMsg: () => null, scArchive: () => {}, lotBrandNo: p => p.id, cmpTruckLeft: () => false };
 vm.createContext(sb);
 const names = ['lineShortClosed', 'lineShortRequested', 'shortCloseGap', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'scFreeze', 'scWho', '_scLine', 'scReason',
-  'requestShortClose', 'approveShortClose', 'scStockItems', 'scStockShips', 'lotsFor', 'nlCases', 'nlOpenOnLine', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays', 'lineBucket', 'tinyRefusal', 'scLeft', 'cpOpenLines', 'scReopenNote'];
+  'requestShortClose', 'approveShortClose', 'scStockAsks', 'scStockItems', 'scStockShips', 'lotsFor', 'nlCases', 'nlOpenOnLine', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays', 'lineBucket', 'tinyRefusal', 'scLeft', 'cpOpenLines', 'scReopenNote'];
 vm.runInContext(names.map(grab).join('\n') + "\nvar SC_SHIPS_DAYS=30, _nlHM=null, NL_CODES={raise:'case.notlift_raise'}; var SHORTCLOSE_REASONS=[{code:'customer_cancelled',label:'Customer cancelled the balance',ours:false}];" +
   "\nfunction nlOpen(c){ return !!c.open; } function nlHoldMap(){ var m={}; nlCases().forEach(function(c){ if(c.open&&c.mode!=='keep') (c.lots||[]).forEach(function(x){ m[x.lotId]=c; }); }); return m; } function nlLotCase(p){ return nlCases().filter(function(c){ return (c.lots||[]).some(function(x){ return x.lotId===p.id; }); })[0]||null; } function lineCleared(){ return 0; }", sb);
 const O = () => sb.state.orders[0], L = () => O().lines[0];

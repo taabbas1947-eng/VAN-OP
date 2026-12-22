@@ -1648,6 +1648,9 @@
     },
     {
      "note": "27a (D-332): if Supply Chain has not decided a Stuck at packing job in 3 days, the COO also sees it as escalated and gets an alert."
+    },
+    {
+     "note": "2026-12-22j (D-448): base that is only the little left of a finished batch does not start this flow. The Production Manager first says Close batch or Keep as stock."
     }
    ]
   },

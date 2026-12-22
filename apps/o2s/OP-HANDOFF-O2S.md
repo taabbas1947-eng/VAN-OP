@@ -9041,3 +9041,26 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Suite: 200 files, 19,050 passed, 3 failed (date-bound nl1215a 2, nl1215b 1). No migration. After the push: 'Reload O2S first. If you see only the old screen, wait for the newer-version banner.'
 - Other audit findings (not fixed, for Tahir to choose): closed-short stock at VAN also on Ship (7 POs double-listed); lot ages after a move between POs keep the old pack date (Max Sulfur 23215 shows 145 days); one base batch raises Stuck at packing on every PO that wants it (Naya S Urea x3, Max Amino x3); tiny remainders hold cards open for months; an order was saved with no PO number (LION AGRO, 17 Dec; submitPO does not refuse an empty manual PO); 3 refusals of 16 Oct on DLR-SN-TAN-008 never read by Saad.
 - Not pushed. Next: Tahir pushes 22i; then A18.
+- Pushed by Tahir, 22 Dec 2026 (2a61226); the live site serves BUILD_ID 2026-12-22i.
+
+## 22 Dec 2026, O2S: item-by-item audit of the Needs-you list on the snapshot of 22 Dec. Read only, no code changed.
+
+- Live code 22i on van-data-snapshot-2026-12-22.json: 151 jobs across all roles (Tahir's screen: 139). Scripts in the session scratchpad only.
+- Remainders of finished batches show as base ready to pack: 8 Sulfur Coated Urea batches (VU26206 to VU26213, 3,525 Kg, 5.0-8.2% left except VU26207 2.9%; the 43 closed ones left 6.0% on average) and GS10579 (90 of 10,000 Kg). Not proved to be loss: the Production Manager must check the floor. On a copy, closing those 9 takes Stuck 26 to 17, Pack from base 30 to 21, Cleared 24 to 15.
+- Maxim's Grain Set and Max Amino (22867, 22868, Maxim Old POs: 6 Stuck jobs) wait for Maxim's labels, written by Shoaib and Saad as daily notes in Oct and Dec; no line in O2S carries a 'waiting for client' mark. On a copy, marking them takes Stuck 26 to 20; both steps together, 26 to 11 and all jobs 151 to 127.
+- Wrong ages, from the code: an UNFIT lot's Review job ages from the batch's opened date (HG26057-L3 shows 15 d; the result was entered 22 Dec); a run made in a multi-PO batch ages from the PR date (711 Basic shows 42 d; its batch opened 8 Dec), because acProduceStallDays reads only kind 'po'; a lot moved between POs keeps its old pack date (23215 Max Sulfur, 146 d).
+- Correction to the entry above: the 3 unread refusals of 16 Oct on DLR-SN-TAN-008 are on lines delivered in full ('Shipped'); on nobody's list and nothing to do.
+- Still for Tahir to choose; nothing built. Next: his pick, or A18.
+
+## 22 Dec 2026, O2S, build 2026-12-22j: the little left of finished batches, 3 ages, 1 card for 1 stock, PO number (D-448 to D-451). Not pushed.
+
+- Module: O2S. Files: apps/o2s/o2s.html; notify-routes.js (alerts for the new job); tests/leftover1222j.test.js (new, 58 checks); tests changed to follow the build: closestock1217n, dailycomment29a, labdates30b, merge1222i, audit15g, stuckbatches; docs/System Documentation (decisions, tests, logic, formulas, flows, schema, RULES.txt R-066); O2S-PENDING-LIST.md (A17c ticked, A17d added) and the live Pending List doc; this file.
+- D-448 (Tahir: 'I recommend option 2', from 3 drawn options): a base batch, all made or closed, every lot cleared, 10% or less left, 7 days since last made, packed or cleared, is 1 job for the Production Manager (Finished batches with a little left): Close batch (reconcile sheet, close sheet, back to the list) or Keep as stock (batches[].leftKept). Until the answer it raises no Pack from base or Stuck at packing job, unless the base on the floor, leftovers included, is needed for and can finish an order line (plLineReady). The run still counts it; the Pack sheet and the Production screen still list it; Plant shows it under Stuck batches. Escalates to the Plant Manager after 3 days.
+- D-449: Ship counts a moved lot from the move; Produce counts from the last output of the line's own or shared batch; an UNFIT lot counts from its result.
+- D-450: on Today, closed-short stock is only on Closed short, packed stock still at VAN until Supply Chain answers. Shipments and Plant still show it.
+- D-451: a White Label or Distributor PO with no number is refused at Submit.
+- Live snapshot of 22 Dec, 22i against 22j: Stuck 26 to 15, Pack from base 30 to 19, Cleared by the lab 24 to 14, Ready to ship 16 to 9, all jobs 151 to 123; all 35 run quantities unchanged. The Production Manager holds packing.reconcile and batch.close in the live data.
+- Reviews: 2 independent reviewers said 'Do not push yet' on the first version; all serious findings fixed; the code reviewer checked twice more ('Push, but know this'); the last small fix (an old leftover must not make fresh base look late) was made after that and is tested. Left: all leftovers share 1 alert; Keep as stock can bring back late jobs; closed-short stock never escalates (A17d).
+- Suite: 201 files. The full run gave 19,106 passed, 5 failed: 3 date-bound (nl1215a 2, nl1215b 1) and 2 text pins (audit15g, stuckbatches), updated after it and passing on their own: 19,108 in all.
+- No migration. notify-routes.js is server code: it takes effect with the deploy. After the push: 'Reload O2S first. If you see only the old screen, wait for the newer-version banner.'
+- Not pushed. Next: Tahir pushes 22j; his answers on A17d; then A18.

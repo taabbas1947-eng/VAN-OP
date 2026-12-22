@@ -337,7 +337,7 @@ const prod = (id, received) => ({ id, po: 'P' + id, client: 'Maxim Co', received
 }
 
 /* ---------- the source: the wiring ---------- */
-{ const act = /const _clr=\(o\.lines\|\|\[\]\)\.filter\(l=>lineBucket\(o,l\)!=='Delivered' && lineCleared\(o,l\)>0\.5\);/;
+{ const act = /const _clr=\(o\.lines\|\|\[\]\)\.filter\(l=>lineBucket\(o,l\)!=='Delivered' && lineCleared\(o,l\)>0\.5 && !\(typeof scStockAsks==='function'&&scStockAsks\(o,l\)\)\);/;   /* 2026-12-22j (D-450): the job also waits for Supply Chain's answer on closed-short stock */
   ok('the Ship job in actionItems uses the same test as dcShipLines', act.test(html) && /function dcShipLines\(o,bs\)\{ return \(\(o&&o\.lines\)\|\|\[\]\)\.filter\(function\(l,i\)\{ var b=bs\?bs\[i\]:lineBucket\(o,l\); return b!=='Delivered' && lineCleared\(o,l\)>0\.5; \}\); \}/.test(html));
   ok('19d: the Ship card no longer has the Comment for today button', !/if\(one\.label==='Ship'&&one\.o\) h\+=dcBtnHTML\(one\.o\);/.test(html));
   ok('the Ship card shows the comments', /if\(one\.label==='Ship'&&one\.o\) h\+=dcCardHTML\(one\.o\);/.test(html));

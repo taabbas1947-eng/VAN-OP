@@ -1359,6 +1359,9 @@
     },
     {
      "note": "Escalation days are calendar days from the job's own clock (LG-12). 'none' means the label is not in the escalation table."
+    },
+    {
+     "note": "2026-12-22j (D-448, D-450): new job Leftover of a batch (Production Manager, 1 for all such batches). Ship leaves out a closed-short line while its stock question is open (scStockAsks)."
     }
    ]
   },
@@ -1684,6 +1687,9 @@
     },
     {
      "note": "2026-11-19d (F14, D-378): a Production job is asked why (and so can be paused) only when its run is behind its plan or late (jrPlanOf); the escalation table itself is unchanged."
+    },
+    {
+     "note": "2026-12-22j (D-448): Leftover of a batch escalates to the Plant Manager after 3 days."
     }
    ]
   },
@@ -1851,6 +1857,9 @@
     },
     {
      "p": "Today chips: green 'new today' at 0 days, amber 1 to 6 days, red from 7 days (07h)."
+    },
+    {
+     "note": "2026-12-22j (D-449): Ship counts a moved lot from the day it was moved; Open Production from the later of raw material and the last output or opening of the line's own or shared batch (lineLastOutput); Review of an UNFIT lot from the lab's result. Leftover of a batch: from the 7th day of the oldest one, never before 22 Dec 2026."
     }
    ]
   },
@@ -1978,6 +1987,9 @@
     },
     {
      "p": "Formula detail and worked example: formulas tab F-030 and F-031."
+    },
+    {
+     "note": "2026-12-22j (D-448): the little left of a finished batch (batchLeftover) raises no Pack from base job until it is kept as stock; the run for the rest still counts it as ready, and the Pack sheet still lists it."
     }
    ]
   },
@@ -2087,6 +2099,9 @@
     },
     {
      "note": "27a (D-332): a Stuck at packing job that Supply Chain leaves undecided for 3 days also shows on the COO's Today as escalated, and the alert server sends the COO an alert (ESC_TO in notify-routes.js). Supply Chain still decides it."
+    },
+    {
+     "note": "2026-12-22j (D-448): the little left of a finished batch raises no Stuck at packing job until it is kept as stock."
     }
    ]
   },

@@ -438,7 +438,7 @@ const WM = (until, extra) => Object.assign({ id: 'WC' + until, kind: 'wait', unt
 /* 8. Plant lists the lines waiting for the client; nothing written while drawing */
 {
   ok('Plant lists Waiting for client under Stuck', /if\(sel\.k==='stuck'\)\{ var WL=plWaitLines\(\);/.test(html) && /<h2>Waiting for client <span class="cnt">/.test(html));
-  ok('...it opens even with nothing stuck or held', /x\.k==='stuck'&&\(plHeldBatches\(\)\.length\|\|plWaitLines\(\)\.length(\|\|plNpBatches\(\)\.length)?\)/.test(H.grab('screenPlant')));
+  ok('...it opens even with nothing stuck or held', /x\.k==='stuck'&&\(plHeldBatches\(\)\.length\|\|plWaitLines\(\)\.length(\|\|plNpBatches\(\)\.length)?(\|\|leftoverList\(\)\.length)?\)/.test(H.grab('screenPlant')));
   ok('...Supply Chain and the COO get Change or end there', /openWaitEdit\(/.test(H.grab('screenPlant')) && /hardRole\(\['Supply Chain'\]\)/.test(H.grab('screenPlant')));
   ok('...it says how many times the date was set, amber from 3', /date set '\+x\.n\+' times since/.test(H.grab('screenPlant')) && /x\.n>=3\?'st-late'/.test(H.grab('screenPlant')));
   ok('...and says up front how many lines wait', /order line'\+\(_wn===1\?' is':'s are'\)\+' waiting for the client/.test(H.grab('screenPlant')));

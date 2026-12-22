@@ -23509,6 +23509,113 @@
      "p": "Know this: the same fault could bring back other removed text fields (a lab test's done mark after it was sent back; a cleared bag-month mark; catBase). The merge fix covers them from 22i on; records already changed before 22i are not scanned. Not confirmed: whether any lab test or bag-month mark in the live data came back this way (question for Tahir: scan them?)."
     }
    ]
+  },
+  {
+   "id": "D-448",
+   "title": "The little left of a finished batch is asked about before it raises packing jobs (2026-12-22j)",
+   "owner": "Tahir, 22 Dec 2026: 'I recommend option 2' (3 options drawn after the audit of the Needs-you list on the live data of 22 Dec)",
+   "rules": [
+    "R-066",
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn batchLeftover, leftoverList, leftoverItems, openLeftovers, leftoverClose, leftoverKeep",
+    "fn plBaseReady, plBasesReady (all=true: the Pack sheet)",
+    "fn plBatchClass (k 'left'), tdReadyBatches, mvReady, saveReconcile (thenClose), acEscalation",
+    "field batches[].leftKept {kg, by, user, role, at}",
+    "tests/leftover1222j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: 90 Kg left of batch GS10579 (10,000 Kg) raised 6 Stuck at packing jobs, 1 of them for 15,000 Kg; 3,525 Kg left over 8 Sulfur Coated Urea batches raised 3 more for 521,225 Kg."
+    },
+    {
+     "p": "The rule: a bulk base batch, all of it made (or closed), every lot cleared, partly packed, with 10% or less of what was made left, and 7 days since the last of: made, packed, cleared by the lab. 1 job on the Production Manager's Today lists them all. Close batch opens the reconcile sheet, then the close sheet, then the list again. Keep as stock writes who, when and the Kg on the batch (leftKept) and the base counts as ready again. It is asked again only when the Kg left change and 7 more days pass. 'Keep as bulk stock' on the reconcile sheet (stockKept) counts as an answer too."
+    },
+    {
+     "p": "Until the answer the base raises no Pack from base and no Stuck at packing job, except for an order line that all the base on the floor, leftovers included, can finish (plLineReady; the sheet names it), and is not on Cleared by the lab or the Morning view. The run card still counts it as ready, so nobody is asked to make base that is on the floor. The Pack sheet and the Production screen still list it, and Plant shows it under Stuck batches. No Kg change by themselves. A batch made for a PO, never packed, or with a written reason (Why not packed) is left as before. Escalation: 3 days, the Plant Manager, who chases; only the Production Manager and the COO hold the reconcile right."
+    },
+    {
+     "p": "Live data of 22 Dec, old against new: Stuck at packing 26 to 15, Pack from base 30 to 19, Cleared by the lab 24 to 14, 1 new job for 10 batches; all jobs of all roles 151 to 123 (with D-450)."
+    },
+    {
+     "p": "Not chosen: 1 card for each base (the leftovers stay open); Stuck only when 10% of the need is ready (large orders leave the list and nobody deals with the leftover)."
+    },
+    {
+     "p": "Independent reviews of 22 Dec (2, both 'Do not push yet' on the first version), all taken: a batch still being made was called finished; Kg with the lab or just cleared was hidden; the run asked for base already there (Enroot 1,830 became 3,430 Kg); the batches were on no Plant list; the list did not come back after a close. The run quantities of all 35 lines are now the same as before 22j."
+    },
+    {
+     "p": "Known, left: all leftovers are 1 job, so a batch that joins while an older one is unanswered sends no new phone alert; Keep as stock can bring back jobs that are already late."
+    }
+   ]
+  },
+  {
+   "id": "D-449",
+   "title": "3 job ages count from the right day (2026-12-22j)",
+   "owner": "Tahir, 22 Dec 2026: 'I recommend option 2' (3 options drawn after the audit of the Needs-you list on the live data of 22 Dec)",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn shipReadySince, lineLastOutput, acProduceStallDays, actTiming",
+    "fn actionItems (Review of an UNFIT lot: lotAt)",
+    "tests/leftover1222j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Ready to ship: a packed lot moved in from another PO waits from the day it was moved, not the day it was packed (Max Sulfur on 23215: 146 to 26 days). Its Mfg and pack dates do not change."
+    },
+    {
+     "p": "Produce: a line whose batch is shared by several POs, or made for its own PO, counts from the last output or opening of that batch when that is later than the raw material date (Basic on 711: 42 to 12 days). The escalation uses the same day."
+    },
+    {
+     "p": "UNFIT lot to decide: from the day the lab finished the result, not the day the batch opened (HG26057-L3: 15 to 0 days)."
+    }
+   ]
+  },
+  {
+   "id": "D-450",
+   "title": "Packed stock of a line closed short is on 1 card (2026-12-22j)",
+   "owner": "Tahir, 22 Dec 2026: 'I recommend option 2' (3 options drawn after the audit of the Needs-you list on the live data of 22 Dec)",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn scStockAsks, scStockItems, actionItems (Ship)",
+    "tests/leftover1222j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "On Today, the same bags were on Closed short, packed stock still at VAN and on Ready to ship (7 POs on 22 Dec). While Supply Chain has not said what happens to them, the line is only on the first. Once they say it will ship, and QA has passed it, only on Ready to ship. The Shipments screen lists it all the time and a truck can still be planned there; Plant keeps it under Not yet delivered. Ready to ship on Today: 16 to 9 on the live data."
+    },
+    {
+     "p": "Known, left: Closed short, packed stock still at VAN does not escalate (the Ship job escalated only to Supply Chain itself). Question for Tahir: after how many days, and to whom?"
+    }
+   ]
+  },
+  {
+   "id": "D-451",
+   "title": "A PO is refused at Submit with no client PO number (2026-12-22j)",
+   "owner": "Tahir, 22 Dec 2026: 'I recommend option 2' (3 options drawn after the audit of the Needs-you list on the live data of 22 Dec)",
+   "rules": [
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn submitPO, validate",
+    "tests/leftover1222j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A Lion Agro PO (Distributor, VL-Potash 1,500) was saved with an empty number on 17 Dec 2026. The form's check list asks for it, but Submit did not check it. Now Submit refuses a White Label or Distributor PO with none."
+    },
+    {
+     "p": "Not confirmed: the client's PO number for the saved Lion Agro PO (question for Tahir). No screen that adds a number to a saved PO was found; it needs a data fix once the number is known."
+    }
+   ]
   }
  ]
 }

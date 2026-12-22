@@ -1859,6 +1859,14 @@
         "saveReconcile"
        ],
        [
+        "leftKept",
+        "object",
+        "no",
+        "",
+        "The little left of a finished batch, kept as stock by the Production Manager: {kg, by, user, role, at} (2026-12-22j, D-448).",
+        "leftoverKeep"
+       ],
+       [
         "packReconcile, reconHistory[]",
         "object, list",
         "no",

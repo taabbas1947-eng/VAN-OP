@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "198 files with every check passed",
-        "19,050 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22i"
+        "199 files with every check passed",
+        "19,108 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22j"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "200",
+        "201",
         ""
        ]
       ]
@@ -1256,6 +1256,12 @@
         "The save merge (the real merge3): a text, number or true/false field another person removed stays removed, as an object did; this tab's own change is kept; with no baseline a missing field is kept. The live Tervalis record: the request of 11 Dec waits for the Plant Manager, approving clears the old refusal to null; a real refusal and a real reopen still count, and so does one stamped minutes before the request (device clocks); an old approval on a new request does not close the line; refusing clears an old read mark; Guide and D-447.",
         "R-008",
         "25 passed, 0 failed (fails 16 checks on the 21h code)"
+       ],
+       [
+        "leftover1222j.test.js",
+        "The whole app is loaded and the real jobs, sheets and buttons run: the little left of a finished batch (1 job, its limits, Keep as stock, Close batch through both sheets, who may answer, the Pack sheet still lists it); 3 job ages; closed-short stock on 1 card; a PO with no number refused; Guide and D-448 to D-451.",
+        "R-011",
+        "58 passed, 0 failed (on the 22i code: 1 passed, 4 failed, then it stops at the missing job)"
        ]
       ]
      }

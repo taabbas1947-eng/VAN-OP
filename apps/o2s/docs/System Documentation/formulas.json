@@ -1323,6 +1323,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): added the exceptions written in acEscalation (waitClient, moving, batchLinesWaiting)."
+    },
+    {
+     "note": "2026-12-22j (D-448): Leftover of a batch: 3 days, Plant Manager."
     }
    ]
   },
@@ -3594,6 +3597,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): rows added for the late-entry reason (6), PO ageing (3 days) and the minimum reasons found in the code (FO-45)."
+    },
+    {
+     "note": "2026-12-22j (D-448): leftover of a finished batch: 10% of the Kg made or less (LEFT_PCT), 7 days with nothing made, packed or cleared by the lab (LEFT_DAYS), jobs from 22 Dec 2026 (LEFT_SINCE)."
     }
    ]
   },

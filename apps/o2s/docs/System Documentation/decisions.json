@@ -23743,6 +23743,70 @@
      "p": "Independent review of 22 Dec ('Do not push yet' on the first version), taken: the Kg showed as waiting for QA; an order packed in full was left out of the rule; the DC and the gate pass disagreed; the small close hit a dead end; the wording stated a guess as a fact. Known, left: such Kg go on the next truck of the line with its first run, as before."
     }
    ]
+  },
+  {
+   "id": "D-456",
+   "title": "Supplied on the wrong PO: the 6th fix of a delivered DC (2026-12-22m)",
+   "owner": "Tahir, 22 Dec 2026: 'Option 3' (3 options drawn); 'No, new rate'",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn dcfWrongPoWhyNot, dcfWrongPoTargets, dcfRowLots, dcfRatesHTML",
+    "fn dcfProblems, dcfSig, dcfApply (kind wrongpo)",
+    "tests/wrongpo1222m.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: DC 5357 (8,160 Kg of Tervalis, 18 Dec) was recorded on RUD2682401 (Aug, old price) with the SO # of PO 710 (Nov, new price). Tahir: it was at the new rate. No screen could move a delivered part of a DC to another PO."
+    },
+    {
+     "p": "The rule: Supply Chain or the Warehouse asks, the Plant Manager approves, as for the other 5 fixes. 1 product of the DC goes, all its Kg/L, with its packing runs and QA records. Both POs must be the same customer, product, pack size and price printed on the bag; the invoice price may differ. The DC keeps its number and is printed again. The records are read again at approval, the prices included."
+    },
+    {
+     "p": "Prices show only to roles that see prices. They are not in the correction record or the must read and sign notice, which Production and the Warehouse read. The saved request holds them only inside its own check (sig), to see whether a price changed before the approval."
+    },
+    {
+     "p": "Not chosen: correct the DC only for 5357 by hand; the stop on the truck without a fix."
+    },
+    {
+     "p": "Independent reviews of 22 Dec, taken: both order histories name the move; changed dates are in the record; a wrong fix can be put back although the first PO was closed since; the sheet shows the SO # and warns when the PO was received after the truck left; the close sheet says a fix is waiting; the wording for Finance no longer says To invoice lists the DC (it lists only the day's trucks). Checked: 104 allowed moves on the live data of 22 Dec, each loaded again, with no Kg lost or doubled."
+    },
+    {
+     "p": "The SO # on the DC: it takes the new PO's when that is a real ERP number; zeros on a Cobo order never replace it; a fix put back restores the number the DC had."
+    },
+    {
+     "note": "Known, left: Finance gets no card on Today for this fix (Tahir's rule of 4 Dec: Finance does not sign DC fixes). A complaint keeps the PO it was raised on. A packing entry saved in the same seconds as the approval can leave the order line's packed total behind its runs, as with a stock move."
+    }
+   ]
+  },
+  {
+   "id": "D-457",
+   "title": "A truck cannot carry another PO's SO # (2026-12-22m)",
+   "owner": "Tahir, 22 Dec 2026: 'Option 3'",
+   "rules": [
+    "R-070"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn soOfOtherPO, soWarnHTML",
+    "fn saveDispatch, mpGo, mpCreate; Correct on a shipment",
+    "tests/wrongpo1222m.test.js",
+    "fn soOwners, soOtherPOs, soShipsNoMore",
+    "CORRECT_ENTITY.order erpSo"
+   ],
+   "blocks": [
+    {
+     "p": "The rule: when the SO # typed on a truck is a real ERP number (SAL-ORD-YYYY-NNNNN) that is on another order and not on this one, the truck is not saved and the screen names the right PO. The warning shows under the box as it is typed. An SO # on both POs is right for both; one that no order has, and a number that is not an ERP sales order (Cobo), is let through."
+    },
+    {
+     "p": "Live data of 22 Dec: 51 orders carry an SO #, none shared; of all trucks only DC 5357 would have been stopped."
+    },
+    {
+     "p": "After the reviews: an order that is closed, or closed short on every line with nothing left to ship, is not named; -1 numbers count with their first number; the message says the 3 things to do; the CFO and the COO can correct the ERP SO # of an order, because an order entered with a wrong one would have stopped the right truck with no way out. A number already on another order is refused there."
+    }
+   ]
   }
  ]
 }

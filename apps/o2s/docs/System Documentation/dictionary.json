@@ -3865,6 +3865,11 @@
         "DCF_KINDS.po"
        ],
        [
+        "Supplied on the wrong PO",
+        "A DC fix: the right bags went to the right customer under the wrong PO; that part of the DC, its packing runs and QA records go to the PO it belongs to",
+        "DCF_KINDS.wrongpo"
+       ],
+       [
         "Left off the DC",
         "A DC fix: bags went on the truck but were not on the DC; the opposite of Less went",
         "DCF_KINDS.missing"

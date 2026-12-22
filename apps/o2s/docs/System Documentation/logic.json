@@ -4090,7 +4090,7 @@
   },
   {
    "id": "LG-52",
-   "title": "Fix a delivered DC: the checks and what changes (2026-12-04b; 5 fixes since 2026-12-16f)",
+   "title": "Fix a delivered DC: the checks and what changes (2026-12-04b; 6 fixes since 2026-12-22m)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-059",
@@ -4104,7 +4104,10 @@
     "D-417",
     "D-419",
     "D-420",
-    "D-422"
+    "D-422",
+    "fn dcfWrongPoWhyNot, dcfWrongPoTargets, dcfRowLots",
+    "D-456",
+    "tests/wrongpo1222m.test.js"
    ],
    "blocks": [
     {
@@ -4143,6 +4146,10 @@
         "no product ticked; products of 2 POs; every part of the DC ticked (Truck came back); bags with no packing run; a run locked by a move; the ticked Kg/L of a line above what it has on trucks; the PO changed since the ask; the DC marked invoiced on that PO"
        ],
        [
+        "Supplied on the wrong PO",
+        "the PO it goes to: the same PO, another customer, product, pack size, printed price, or free against not free; closed, closed short or a close waiting; not acknowledged; no room (ordered less the higher of packed and dispatched). The first PO: fewer Kg/L packed, dispatched or delivered than the DC part. The runs: not on record for that PO and that Kg/L, moved by a stock move, in a Not lifted case, taken whole but also on another DC. The DC: Truck came back waiting, or marked invoiced on either PO"
+       ],
+       [
         "Pack warning",
         "never refused: Less went with Kg/L that are not whole packs shows Check before sending and Check before approving"
        ],
@@ -4155,6 +4162,12 @@
     },
     {
      "p": "Made figures (batch kind): shortfall = packed - made of the right batch after the move; made, yield and last lot go up by it; the wrong batch gives back up to its made - packed; variance = planned - made on a closed batch."
+    },
+    {
+     "p": "Supplied on the wrong PO, what changes: the DC row, its runs and their QA records take the new PO and line and keep poWas; a run or a QA record that also covers other bags is split; packed, produced, dispatched (and delivered) go down on one line and up on the other, with their dates; Production complete and QC pass are cleared on the first line when it is no longer full; the DC takes the new PO's SO # when it has one. A wrong fix can be put back: the closed and closed short checks are skipped for the PO the part last came from."
+    },
+    {
+     "note": "2026-12-22m (D-457, R-070): soOfOtherPO stops a truck, on both truck sheets and on Correct, when the SO # is a real ERP number on another order that can still ship and not on this one. The CFO and the COO can correct an order's ERP SO #."
     }
    ]
   },

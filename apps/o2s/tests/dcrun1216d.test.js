@@ -24,7 +24,7 @@ const opts = h => [...h.matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>
 const draw = f => { ctx.dcfForm = Object.assign({ dispId: DSP, kind: 'less', part: '', toBatchId: '', bagNo: '', srcLotId: '', toKey: '', kg: '', reasonCode: 'wrongrec', reason: '', proof: '' }, f); ctx.renderDcFix(); return el.modal.innerHTML; };
 
 let h = draw({});
-eq('the sheet offers the 5 fixes (16e added A whole PO did not go)', [...h.matchAll(/dcfSet\(\\?'kind\\?',\\?'(\w+)\\?',true\)">([^<]+)</g)].map(m => m[2]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go');
+eq('the sheet offers the 6 fixes (16e added A whole PO did not go, 22m Supplied on the wrong PO)', [...h.matchAll(/dcfSet\(\\?'kind\\?',\\?'(\w+)\\?',true\)">([^<]+)</g)].map(m => m[2]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go|Supplied on the wrong PO');
 const parts = opts(h).filter(o => o.v.indexOf(RID + '|') === 0);
 eq('Which part of this DC lists both runs on the row', parts.map(o => o.v.split('|')[1]).join(','), 'PK6859-cw57,PK6880-r0kx');
 ok('run 1 shows the day it was packed', / · packed 2026-11-19 · 2,960 Kg\/L$/.test(parts[0].t));

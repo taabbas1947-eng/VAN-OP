@@ -6888,7 +6888,8 @@
    "status": "confirmed",
    "src": [
     "fn submitDcFix, dcfApply, dcfNoticeSign",
-    "D-395"
+    "D-395",
+    "D-456"
    ],
    "blocks": [
     {
@@ -6989,6 +6990,22 @@
         "",
         "A whole PO did not go (2026-12-16f): the PO and its ticked parts (shipment ids). A 16e request has only .rowId.",
         "submitDcFix"
+       ],
+       [
+        ".fromPo, .toPo, .toLid",
+        "text",
+        "for wrongpo",
+        "",
+        "Supplied on the wrong PO (2026-12-22m, D-456): the PO the DC part was on, and the PO and order line it goes to.",
+        "submitDcFix"
+       ],
+       [
+        "shipments[], packingLog[], inspections[] .poWas",
+        "list",
+        "no",
+        "",
+        "2026-12-22m (D-456): each earlier PO: po, lid, fix, at (and so on a shipment). An inspection split by the fix has id INS + the fix id, and splitFrom.",
+        "dcfApply"
        ]
       ]
      }

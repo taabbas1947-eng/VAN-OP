@@ -234,7 +234,11 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
 - [x] A18. QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
 
-  Done 22 Dec 2026, build 2026-12-22l (D-455, rule R-069), not pushed. Tahir picked option 2: less than 1 bag is not stock. What is left on a line under 1 bag raises no Ship job and does not block a close; the close sheets say so and warn not to close if a bag can be seen. All screens count bags one way, to 2 decimals. On the live data 2 lines change: Tervalis RUD2682401 (15 Kg) and 710 (10 Kg), both 40 Kg bags; Ready to ship 9 to 7.
+  Done 22 Dec 2026, build 2026-12-22l (D-455, rule R-069), pushed 22 Dec (d399ae9). Tahir picked option 2: less than 1 bag is not stock. What is left on a line under 1 bag raises no Ship job and does not block a close; the close sheets say so and warn not to close if a bag can be seen. All screens count bags one way, to 2 decimals. On the live data 2 lines change: Tervalis RUD2682401 (15 Kg) and 710 (10 Kg), both 40 Kg bags; Ready to ship 9 to 7.
+
+- [x] A18b. A truck was recorded on the wrong PO (DC 5357, Rudolf, Tervalis 8,160 Kg: on RUD2682401, belongs to PO 710), and no screen could move it.
+
+  Done 22 Dec 2026, build 2026-12-22m (D-456, D-457, rule R-070), not pushed. Tahir picked option 3: a 6th fix in Fix a delivered DC, Supplied on the wrong PO, and a stop when a truck's SO # is on another PO. The CFO and the COO can now correct an order's ERP SO #. Still to do by the team after the push: Saad asks it for DC 5357, Fahim approves it, then the close of RUD2682401.
 
 - [ ] **A19. ← RESUME HERE.** Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
 

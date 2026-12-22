@@ -1475,7 +1475,8 @@
     "D-395",
     "D-417",
     "D-419",
-    "D-422"
+    "D-422",
+    "D-456"
    ],
    "blocks": [
     {
@@ -1489,7 +1490,7 @@
       "rows": [
        [
         "Warehouse / Supply Chain (ask)",
-        "fix: id, kind, dispId, dc, rowId, lotId, toBatchId, bagNo, srcLotId, toPo, toLid, po, rowIds (A whole PO did not go), kg, reasonCode, reason, proof, by, at, sig; status asked",
+        "fix: id, kind, dispId, dc, rowId, lotId, toBatchId, bagNo, srcLotId, toPo, toLid, fromPo (wrongpo), po, rowIds (A whole PO did not go), kg, reasonCode, reason, proof, by, at, sig; status asked",
         "dcFixes; actionLog",
         "submitDcFix"
        ],
@@ -1521,6 +1522,12 @@
         "Plant Manager (approve)",
         "A whole PO did not go: each ticked row voided, dispCounted false, removedFromDc (fix, at, by, askedBy, why); the other rows dcRevised; each run shipKg; each line dispatched and delivered, dates cleared or taken from the line's other trucks",
         "shipments; packingLog; orders[].lines[]",
+        "dcfApply"
+       ],
+       [
+        "Plant Manager (approve)",
+        "Supplied on the wrong PO: the DC row po, lid, so, poWas, dcRevised; its runs and QA records po, lid, poWas (split when they also cover other bags); both order lines packed, produced, dispatched, delivered, dates, prodComplete, qcPass",
+        "shipments; packingLog; inspections; orders[].lines[]",
         "dcfApply"
        ],
        [

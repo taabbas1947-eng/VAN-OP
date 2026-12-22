@@ -7,6 +7,7 @@ const modal = { innerHTML: '', classList: { add() {}, remove() {} } };
 let uid = 0;
 const sb = { console, toast: m => toasts.push(m), save: () => saves++, render() {}, closeModal() {}, logAction: m => logs.push(m), fmt: x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
   bpEsc: x => String(x == null ? '' : x), $: () => modal, may: () => true, denyRight: () => 'no', dcControlOn: () => true, truckDateGate: () => null /* 17j (A11): the date rule is tested in truckdate1217j */, qaRequiredOn: () => true, evStamp: () => ({}), _uid: p => p + (++uid),
+  soOfOtherPO: () => '' /* 22m (D-457): tested in wrongpo1222m */,
   TODAY: new Date('2026-10-10'), state: {}, renderDispatchModal() { } };
 vm.createContext(sb);
 vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lineCleared', 'fifoAlloc', 'dcLots', 'dcDefaultTake', 'dcTakeSum', 'dcManualAlloc', 'dcManualCheck', 'dcSharedLot', 'dcPickerBox', 'shipReadySince', 'nextDCNo', 'saveDispatch', 'dispOrderLine', 'dispLotTake', 'dispLotReset', 'dispQtyDone', 'mpCreate', 'mpSelLines', 'mpOrdersIncluded', 'mpLotLine', 'mpLotTake', 'mpLotReset', 'mpQtyDone', 'shortClient', 'truckVehicleRule'].map(grab).join('\n') + '\n' + H.bagSrc() + '\nvar dispForm=null, mpForm=null; function renderMPShip(){}' + (H.html.match(/var TRUCK_RULE_TXT=[^;]+;/) || [''])[0], sb);

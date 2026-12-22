@@ -29,7 +29,7 @@ const opts = h => [...h.matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>
 const draw = f => { ctx.dcfForm = Object.assign({ dispId: DSP, kind: 'po', part: '', toBatchId: '', bagNo: '', srcLotId: '', toKey: '', kg: '', reasonCode: 'wrongrec', reason: '', proof: '' }, f); ctx.renderDcFix(); return el.modal.innerHTML; };
 
 /* ===== the 5th fix ===== */
-eq('the 5th fix has its name, after the other 4', Object.keys(ctx.DCF_KINDS).map(k => ctx.DCF_KINDS[k]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go');
+eq('the 5th fix has its name, after the other 4', Object.keys(ctx.DCF_KINDS).map(k => ctx.DCF_KINDS[k]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go|Supplied on the wrong PO');
 eq('production and QA read and sign it too', ctx.dcfNoticeRoles('po').join(','), 'Warehouse,Supply Chain,Supply Chain Officer,Plant Manager,Production Manager,Production,QA Inspector');
 { const s = fresh(); eq('Green Phosphate off DC 5310 (it carries 2 parts): no problem', ctx.dcfProblems(s, qPo()).join('|'), '');
   ok('no PO picked: refused', ctx.dcfProblems(s, Object.assign(qPo(), { rowId: '' })).some(t => /^Pick the PO that did not go\.$/.test(t)));
@@ -107,7 +107,7 @@ ok('the Plant Manager sees the same warning before approving', /<b>Check before 
   eq('Shipments edit on that truck: only the part still on the DC (the removed PO is not edited or taken off again)', f && f.rows.map(r => r.s.id).join(), RID); }
 
 /* ===== the Guide, Fix this, the build ===== */
-ok('Fix this on a DC names the 5th fix', /nlDoor\('dcfix','The bags carried another batch, were repacked from other stock, some were left off the DC, less went than the DC shows, or a whole PO did not go'/.test(html));
+ok('Fix this on a DC names the 5th fix', /nlDoor\('dcfix','The bags carried another batch, were repacked from other stock, some were left off the DC, less went than the DC shows, a whole PO did not go,/.test(html));
 ok('the Guide rule says both', /When the Kg\/L entered are not whole packs \(bags or cans\), the sheet and the Plant Manager see a warning, and the fix can still go ahead/.test(html) && /<b>A whole PO did not go<\/b> takes that PO off the DC \(all its products on the DC are ticked; untick any that went; 1 request, 1 approval\)/.test(html));
 ok('the build is 2026-12-16e or later, with its change log entry', /var BUILD_ID='(2026-12-(16[e-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16e', date:'2026-12-16', title:"Fix a delivered DC: a whole PO; bag warning; Morning view items back"/.test(html));
 process.exitCode = report('Fix a delivered DC: a whole PO; the bag warning (2026-12-16e, D-419, D-420)') ? 1 : 0;

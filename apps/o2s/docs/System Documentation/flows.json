@@ -2859,7 +2859,7 @@
   },
   {
    "id": "PF-28",
-   "title": "Fix a delivered DC (2026-12-04b; 5 fixes since 2026-12-16f)",
+   "title": "Fix a delivered DC (2026-12-04b; 6 fixes since 2026-12-22m)",
    "owner": "Plant Manager (approves); Warehouse and Supply Chain (ask)",
    "rules": [
     "R-059",
@@ -2896,7 +2896,10 @@
     "tests/dcless1216c.test.js",
     "tests/dcrun1216d.test.js",
     "tests/dcpo1216e.test.js",
-    "tests/dctick1216f.test.js"
+    "tests/dctick1216f.test.js",
+    "fn dcfWrongPoTargets, dcfWrongPoWhyNot, dcfRowLots",
+    "D-456",
+    "tests/wrongpo1222m.test.js"
    ],
    "blocks": [
     {
@@ -2909,19 +2912,19 @@
       "steps": [
        {
         "role": "Warehouse / Supply Chain",
-        "text": "Fix this on the DC (Reports, Documents, or the order), then Fix a delivered DC, on a truck that has left. Pick what is wrong: wrong batch on the bags, repacked from other stock, left off the DC, less went than the DC shows (the part and its packing run, with its packing date, and the Kg/L that did not go), or a whole PO did not go (pick the PO; its products on the DC are ticked; untick what went). Write what happened. The sheet shows every figure before and after.",
+        "text": "Fix this on the DC (Reports, Documents, or the order), then Fix a delivered DC, on a truck that has left. Pick what is wrong: wrong batch on the bags, repacked from other stock, left off the DC, less went than the DC shows (the part and its packing run, with its packing date, and the Kg/L that did not go), a whole PO did not go (pick the PO; its products on the DC are ticked; untick what went), or supplied on the wrong PO (pick the product and the PO it belongs to). Write what happened. The sheet shows every figure before and after.",
         "kind": "start",
         "rule": "R-059"
        },
        {
         "role": "Warehouse / Supply Chain",
-        "text": "Every check passes (truck left, same product, approved COA, stock cleared by QA and not held, not a run moved by a stock move, Kg within the DC, the stock and the order), and no fix already waits on this DC? yes: saved, waits for the Plant Manager; no: refused with the reason. Less went: not the whole DC (Truck came back), not all of 1 product of a PO on the DC (for that, A whole PO did not go), not more than that run's bags on the DC or the line has on trucks, not a DC marked invoiced on that PO. A whole PO: something must stay on the DC (else Truck came back), at least 1 product ticked, 1 PO only, not marked invoiced. When the Kg/L are not whole packs, the sheet warns and the fix can still be sent; the Plant Manager sees the same warning.",
+        "text": "Every check passes (truck left, same product, approved COA, stock cleared by QA and not held, not a run moved by a stock move, Kg within the DC, the stock and the order), and no fix already waits on this DC? yes: saved, waits for the Plant Manager; no: refused with the reason. Less went: not the whole DC (Truck came back), not all of 1 product of a PO on the DC (for that, A whole PO did not go), not more than that run's bags on the DC or the line has on trucks, not a DC marked invoiced on that PO. A whole PO: something must stay on the DC (else Truck came back), at least 1 product ticked, 1 PO only, not marked invoiced. When the Kg/L are not whole packs, the sheet warns and the fix can still be sent; the Plant Manager sees the same warning. Wrong PO: the same customer, product, pack size, free or not, and price printed on the bag; the PO it goes to acknowledged, open and with room; all bags on record as packed for the first PO; not marked invoiced on either PO.",
         "kind": "decision",
         "rule": "R-059"
        },
        {
         "role": "Plant Manager",
-        "text": "Approve DC fix job opens the sheet: what happened, the proof, every figure before and after.",
+        "text": "Approve DC fix job opens the sheet: what happened, the proof, every figure before and after. For a wrong PO it also shows the invoice price of both POs.",
         "kind": "task",
         "rule": "R-011"
        },
@@ -2988,6 +2991,9 @@
     },
     {
      "note": "Since 16 Dec 2026: Less went than the DC shows (D-417) and A whole PO did not go (D-419, D-422) give the Kg/L back to their packing runs as stock cleared by QA; the line's shipped (and delivered, when the DC was delivered) goes down. A whole PO is kept as a record on the DC, marked removed, and no longer prints or shows on To invoice."
+    },
+    {
+     "note": "Since 22 Dec 2026: Supplied on the wrong PO (D-456) moves 1 product of the DC, all its Kg/L, with its packing runs and QA records, to the PO it belongs to. Nothing goes back to stock."
     }
    ]
   },

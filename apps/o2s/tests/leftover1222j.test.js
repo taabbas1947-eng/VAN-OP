@@ -120,7 +120,7 @@ const age = l => run("(function(){var x=actionItems().filter(function(x){return 
 
 /* 6. the same stock on 1 card (D-450) */
 { const sc = { requestedAt: ago(30) + 'T08:00:00.000Z', approvedAt: ago(29) + 'T08:00:00.000Z', reasonCode: 'customer_reduced' };
-  const s = { orders: [order('O1', 'P1', [line('L1', 'NPK', 'NPK', 100, 50, { dispatched: 48, delivered: 48, shortClose: sc })])], packingLog: [pack('PK', 'B', 'NPK', 'NPK', 'P1', 'L1', 50, ago(30), { shipKg: 48 })] };
+  const s = { orders: [order('O1', 'P1', [line('L1', 'NPK', 'NPK', 100, 50, { pack: 1, dispatched: 48, delivered: 48, shortClose: sc })])], packingLog: [pack('PK', 'B', 'NPK', 'NPK', 'P1', 'L1', 50, ago(30), { shipKg: 48 })] };
   load(s, 'Supply Chain', 'Saad Jamal'); ok('closed short, not answered: only the stock card', labels('Closed short, packed stock here') === 1 && labels('Ship') === 0);
   ok('review: Plant still shows that stock under Not yet delivered', run("plReadyNoTruck().filter(function(x){return x.po==='P1'&&x.kg===2}).length") === 1);
   run("state.orders[0].lines[0].shortClose.stock={choice:'ships',kg:2,at:new Date().toISOString(),by:'Saad Jamal'}");

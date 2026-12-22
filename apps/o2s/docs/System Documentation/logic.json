@@ -1365,6 +1365,9 @@
     },
     {
      "note": "2026-12-22k (D-452, D-453): new jobs Check new order (CFO; COO when the CFO entered it) before Acknowledge, and Approve stock not here (Plant Manager). Closed short, packed stock here also goes to the Warehouse from day 3."
+    },
+    {
+     "note": "2026-12-22l (D-455): Ship leaves out a line whose stock left is less than 1 bag (partBag in lineCleared)."
     }
    ]
   },

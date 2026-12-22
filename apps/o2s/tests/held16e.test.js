@@ -110,7 +110,7 @@ ok('the Production Manager gets the Correct & re-inspect button', /isQA\|\|isSC\
 ok('tracker "my work" filter skips a held order', /case 'myrole':return state\.role==='COO'\|\|\(BUCKET_META\[b\]\.owner===state\.role&&!orderCmpHeld\(o\)\)/.test(html));
 ok('QA screen: Held card from heldRuns, Issues count includes it', /issues:lotFail\.length\+heldR\.length/.test(html) && /Held, not for shipping/.test(grab('screenQA')));
 ok('Shipments Ready view lists held runs', /function renderShipToship\(rpos,ed\)\{ return renderShipToship0\(rpos,ed\)\+shipHeldHTML\(\); \}/.test(html));
-ok('Packed, waiting to ship report: Waiting = Ready + Waiting for QA + Held', /awaitqa:Math\.max\(0,w-rd-hd\),held:hd/.test(html) && /\{k:'held',l:'Held',t:'meas'\}/.test(html));
+ok('Packed, waiting to ship report: Waiting = Ready + Waiting for QA + Held', /awaitqa:Math\.max\(0,w-rd-hd-pb\),held:hd,partbag:pb/.test(html) && /\{k:'held',l:'Held',t:'meas'\}/.test(html));
 ok('dashboards name held Kg beside ready', (html.match(/Kg\/L held'\):''/g) || []).length >= 3);
 ok('order sheet: a held order opens the complaint, not QA', /openBtn=_h\?/.test(grab('openOrderSheet')));
 ok('stock move says held stock is not offered', /Held stock is not offered here/.test(grab('renderMoveStock')));

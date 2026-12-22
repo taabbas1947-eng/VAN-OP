@@ -226,12 +226,17 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
   22 Dec 2026: (3) is done, on the snapshot of 22 Dec: 390 lab certificates, all packing runs, close requests, voids and batches checked; nothing else came back. The lab test done mark is not in use yet. Only Tervalis and Green Sulfur, already known. (2) The number is not in O2S, on this computer or in Tahir's Drive; ask Muhammad Ismail, who entered the order. (1) Tahir suggests Shoaib; waiting for his yes on the details.
 
-  Answered and done 22 Dec 2026, build 2026-12-22k (D-452 to D-454), not pushed. (1) The Warehouse from day 3, the COO from day 7, and a third answer, The bags are not here. (2) PO-0138-1. Same build (Tahir: 'we have to stop this data entry level manual errors', option 2): Submit on New order reads the order back, risky orders are checked by the CFO before Supply Chain sees them, and a sent-back order is corrected, not entered again. The old fault that let the Lion Agro order through with no number is fixed.
+  Answered and done 22 Dec 2026, build 2026-12-22k (D-452 to D-454), pushed 22 Dec (b3127a9). (1) The Warehouse from day 3, the COO from day 7, and a third answer, The bags are not here. (2) PO-0138-1. Same build (Tahir: 'we have to stop this data entry level manual errors', option 2): Submit on New order reads the order back, risky orders are checked by the CFO before Supply Chain sees them, and a sent-back order is corrected, not entered again. The old fault that let the Lion Agro order through with no number is fixed.
 
-- [ ] A17e. Do Cobo orders ever get a real ERP SO #? No (Tahir, 22 Dec 2026): left out of the second check, in build 2026-12-22k. Still open: the packing side of entry errors: runs on the wrong PO and double entries are the most common corrections.
+- [x] A17e. Do Cobo orders ever get a real ERP SO #? No (Tahir, 22 Dec 2026): left out of the second check, in build 2026-12-22k. Still open: the packing side of entry errors: runs on the wrong PO and double entries are the most common corrections.
 
-- [ ] **A18. ← RESUME HERE.** QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
-- [ ] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
+  Checked 22 Dec 2026 on the live data, nothing built: packing entry mistakes are not a problem now. 299 packing records since 1 Oct: 2 on the wrong line (Max Sulfur 23214, 25 Nov), none since the whole-packs rule of 26 Nov (78 records). No double entry found; every batch opened and every order line received since 1 Oct agrees with its packing runs. The line above, that they are the most common corrections, was wrong: it counted changed fields, not mistakes.
+
+- [x] A18. QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
+
+  Done 22 Dec 2026, build 2026-12-22l (D-455, rule R-069), not pushed. Tahir picked option 2: less than 1 bag is not stock. What is left on a line under 1 bag raises no Ship job and does not block a close; the close sheets say so and warn not to close if a bag can be seen. All screens count bags one way, to 2 decimals. On the live data 2 lines change: Tervalis RUD2682401 (15 Kg) and 710 (10 Kg), both 40 Kg bags; Ready to ship 9 to 7.
+
+- [ ] **A19. ← RESUME HERE.** Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
 
 **Screens (UX/UI)**
 

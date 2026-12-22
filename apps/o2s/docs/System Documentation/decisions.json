@@ -23709,6 +23709,40 @@
      "p": "The order (VL-Potash, 500 packs of 3 L, SAL-ORD-2026-00369) replaces PO-0138, entered with a 1 L pack and closed on 17 Dec as a wrong entry. It was saved with no number. The fix touches only that order while its number is empty, and what was made or packed for it meanwhile. This answers the open question in D-451."
     }
    ]
+  },
+  {
+   "id": "D-455",
+   "title": "Less than 1 bag is not stock, and bags are counted one way (2026-12-22l)",
+   "owner": "Tahir, 22 Dec 2026: 'Option 2' (3 options drawn for A18)",
+   "rules": [
+    "R-069"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn partBag, partBagAt, partBagNote, lineCleared, scAtVanFree, scStillToShip",
+    "fn packsCount, packFmt (every screen, the DC, the reports)",
+    "tests/partbag1222l.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: RUD2682401 Tervalis (40 Kg bags) had 15 Kg on Ready to ship from September: 500 bags packed, and 2 DCs of 9,975 and 10,010 Kg. On 22 Dec the Plant Manager refused the close request because of it. 710 Tervalis had 10 Kg the same way (10,010 packed, 250 bags on the truck). That it is a weight difference on paper is inferred from the bag size, not from a count."
+    },
+    {
+     "p": "The rule: what is left at VAN on a line, over all its runs, when it is less than 1 bag of the line's pack size, is not ready to ship, not still to ship, and holds up no close, the small remainder close included. The Kg stay in the records; the report Packed, waiting to ship shows them as Less than 1 bag, not as waiting for QA. What QA has still to inspect, and what is on hold, stays there. The Warehouse page of the Morning view leaves them out. Not for a pack over 100 Kg/L (PART_BAG_MAX: a 1,000 L container can go part filled), and not for the last part bag of an order that is not whole bags. The sheets say it is probably a weight difference, and to count first if a bag can be seen."
+    },
+    {
+     "p": "Live data of 22 Dec: of 328 order lines only those 2 change; Ready to ship on Today 9 to 7."
+    },
+    {
+     "p": "Bags: screens rounded up or to the nearest. Screens and reports use packsCount now, exact to 2 decimals. Printed papers (DC, inspection report, gate pass) and the loading sheet count whole bags, so a reprint matches the paper already issued. The QA sample size keeps its own whole number (lotPacks)."
+    },
+    {
+     "p": "Not chosen: settle the 2 records only; whole bags typed at QA and on trucks (part bags on trucks: 3 of 429 rows, the last on 11 Sept; containers of 1,000 L left out). Known, left: QA can still type part of a bag."
+    },
+    {
+     "p": "Independent review of 22 Dec ('Do not push yet' on the first version), taken: the Kg showed as waiting for QA; an order packed in full was left out of the rule; the DC and the gate pass disagreed; the small close hit a dead end; the wording stated a guess as a fact. Known, left: such Kg go on the next truck of the line with its first run, as before."
+    }
+   ]
   }
  ]
 }

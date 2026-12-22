@@ -3609,6 +3609,9 @@
     },
     {
      "note": "2026-12-22k: PO_RISK_PCT 25%; closed-short card SC_ROUTE_WH 3 days, SC_ROUTE_COO 7 days, from SC_ROUTE_SINCE 22 Dec 2026."
+    },
+    {
+     "note": "2026-12-22l (D-455): PART_BAG_MAX 100 Kg/L: less than 1 bag left on a line is not stock, for packs up to this size."
     }
    ]
   },

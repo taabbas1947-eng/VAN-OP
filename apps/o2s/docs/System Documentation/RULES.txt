@@ -66,3 +66,4 @@ R-065	Marking a DC invoiced
 R-066	Finished batches with a little left
 R-067	New order: read it back, then a second check
 R-068	Closed short, packed stock still at VAN
+R-069	Less than 1 bag is not stock

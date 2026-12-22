@@ -43,9 +43,9 @@ const sb = { console, toasts: [], saved: 0,
   qsEsc: x => String(x == null ? '' : x), _pe: x => String(x == null ? '' : x), shortClient: x => x, may: () => true, denyRight: () => 'no', nlJ: x => x,
   scPackedConflictMsg: () => null, scArchive() {}, lotBrandNo: p => p.id, cmpTruckLeft: () => false };
 vm.createContext(sb);
-vm.runInContext(['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'lineRefusalOpen', 'shortCloseGap', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'scFreeze', 'scWho', '_scLine', 'scReason',
+vm.runInContext(['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'lineRefusalOpen', 'shortCloseGap', 'scOrderOf', 'scHeldKg', 'partBag', 'partBagCompletes', 'partBagAt', 'partBagNote', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'scFreeze', 'scWho', '_scLine', 'scReason',
   'approveShortClose', 'rejectShortClose', 'lotsFor', 'nlCases', 'nlOpenOnLine', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays', 'tinyRefusal', 'scLeft', 'scReopenNote'].map(g).join('\n') +
-  "\nvar SC_SHIPS_DAYS=30, _nlHM=null, NL_CODES={raise:'case.notlift_raise'}; var SHORTCLOSE_REASONS=[{code:'customer_cancelled',label:'Customer cancelled the balance',ours:false}];" +
+  "\nvar PART_BAG_MAX=100, SC_SHIPS_DAYS=30, _nlHM=null, NL_CODES={raise:'case.notlift_raise'}; var SHORTCLOSE_REASONS=[{code:'customer_cancelled',label:'Customer cancelled the balance',ours:false}];" +
   "\nfunction nlOpen(c){ return !!c.open; } function nlHoldMap(){ return {}; } function nlLotCase(){ return null; } function lineCleared(){ return 0; }", sb);
 const L = () => sb.state.orders[0].lines[0];
 L().shortClose = { requestedBy: 'Saad Jamal', requestedAt: '2026-12-11T07:15:22.648Z', reasonCode: 'customer_cancelled', reason: '80MT PO START', orderedAtClose: 50000, deliveredAtClose: 19985, packedAtClose: 20000, requestedUser: 'saad', requestedRole: 'Supply Chain',

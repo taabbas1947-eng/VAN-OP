@@ -11,7 +11,7 @@ const { ok, eq, report, grab, grabTopVar, html } = H;
 /* ---- the 4 small rules, run as written ---- */
 const b = { Math, String };
 vm.createContext(b);
-vm.runInContext(['lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf'].map(grab).join('\n') + '\nfunction lineCleared(o,l){ return +l._clr||0; }', b);
+vm.runInContext(['lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf'].map(grab).join('\n') + '\nfunction partBagWait(){ return 0; }\nfunction lineCleared(o,l){ return +l._clr||0; }', b);
 eq('left to ship = ordered minus shipped', b.rbShipLeftOf({}, { ordered: 1000, dispatched: 300, delivered: 100 }), 700);
 eq('a truck on the road counts as gone (delivered does not matter)', b.rbShipLeftOf({}, { ordered: 500, dispatched: 500, delivered: 0 }), 0);
 eq('a PO closed has nothing left', b.rbShipLeftOf({ closed: true }, { ordered: 1000, dispatched: 0 }), 0);
@@ -33,7 +33,7 @@ const sd = { console, Math, String, state: { orders: [
     { id: 'b', brand: 'Max Potash', pack: 20, ordered: 30000, packed: 30000, dispatched: 30000, delivered: 30000, _clr: 0 }] }] } };
 vm.createContext(sd);
 vm.runInContext(['evToday', 'localDateOf', 'calDays', '_rbClientMap', 'lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf', 'rbPackTxt', 'unitOf'].map(grab).join('\n')
-  + '\nfunction lineCleared(o,l){ return +l._clr||0; }\nfunction lineNetPrice(){ return 0; }\nfunction fedSplit(){ return {fed:0}; }\nfunction lineStage(){ return "Dispatched"; }\nvar RB_DATASETS=' + grabTopVar('RB_DATASETS', '{').replace(/^\s*var\s+RB_DATASETS\s*=\s*/, '') + ';\nthis.D=RB_DATASETS;', sd);
+  + '\nfunction partBagWait(){ return 0; }\nfunction lineCleared(o,l){ return +l._clr||0; }\nfunction lineNetPrice(){ return 0; }\nfunction fedSplit(){ return {fed:0}; }\nfunction lineStage(){ return "Dispatched"; }\nvar RB_DATASETS=' + grabTopVar('RB_DATASETS', '{').replace(/^\s*var\s+RB_DATASETS\s*=\s*/, '') + ';\nthis.D=RB_DATASETS;', sd);
 const rows = sd.D.orders.rows(); const en = rows.find(r => r.product === 'Enroot'), mp = rows.find(r => r.product === 'Max Potash');
 eq('Enroot: left to ship 14,000', en.shipleft, 14000);
 eq('Enroot: 400 bags left', en.bagsleft, 400);
@@ -110,7 +110,7 @@ ok('the link carries an index, never a customer name', /onclick="mvOpenCust\('\+
     { po: '21301', client: 'Maxim', lines: [{ id: 'l9', brand: 'Max Sulfur', ordered: 2000, packed: 2000, dispatched: 1000, shortClose: { approvedAt: '2026-10-01' }, _clr: 1000, _held: 0 }] },
     { po: '5', client: 'C', lines: [{ id: 'l5', brand: 'Z', ordered: 100, packed: 150, dispatched: 0, _clr: 150, _held: 0 }] }] } };
   vm.createContext(m);
-  vm.runInContext(['mvGroup', 'mvSum', 'mvUniq', 'mvDiff', 'lineShortClosed', 'rbShipLeftOf', 'mvWhLeft', 'mvWhStock'].map(grab).join('\n') + '\nfunction lineCleared(o,l){ return l._clr; }\nfunction lineHeld(o,l){ return {kg:l._held}; }\nvar RB_DATASETS={orders:{rows:function(){ return [{client:"A",po:"1",product:"X",shipleft:100,ready:40,_lid:"l1"},{client:"A",po:"2",product:"Y",shipleft:0.3,ready:0,_lid:"l2"},{client:"B",po:"3",product:"Z",shipleft:500,ready:0,_lid:"l3"}]; }}};', m);
+  vm.runInContext(['mvGroup', 'mvSum', 'mvUniq', 'mvDiff', 'lineShortClosed', 'rbShipLeftOf', 'mvWhLeft', 'mvWhStock'].map(grab).join('\n') + '\nfunction partBagWait(){ return 0; }\nfunction lineCleared(o,l){ return l._clr; }\nfunction lineHeld(o,l){ return {kg:l._held}; }\nvar RB_DATASETS={orders:{rows:function(){ return [{client:"A",po:"1",product:"X",shipleft:100,ready:40,_lid:"l1"},{client:"A",po:"2",product:"Y",shipleft:0.3,ready:0,_lid:"l2"},{client:"B",po:"3",product:"Z",shipleft:500,ready:0,_lid:"l3"}]; }}};', m);
   const L = m.mvWhLeft({ late: [{ lid: 'l3' }] });
   ok('left to ship by customer, biggest first, under 0.5 left out', L.length === 2 && L[0].c === 'B' && L[0].left === 500 && L[1].left === 100 && L[1].rows.length === 1);
   ok('a late line is counted on its customer (the same late lines as Plant)', L[0].late === 1 && L[1].late === 0);

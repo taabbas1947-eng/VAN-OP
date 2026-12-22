@@ -25,6 +25,7 @@ const box = (role, user) => {
     function packSizeTxt(l){ return l.pack?(l.pack+' '+unitOf(l.brand)+' pack'):''; }
     function lineCleared(o,l){ return +l.cleared||0; }
     function lineHeld(o,l){ return {kg:+l.held||0}; }
+    function partBagWait(o,l,rest){ return 0; }   /* 22l: no part bags in these fixtures; partbag1222l tests the real one */
     function lineOverdue(o,l){ return !!l.late; }
     function isOverdue(o){ return (o.lines||[]).some(function(l){ return l.late; }); }
     function daysOver(o){ return 5; }

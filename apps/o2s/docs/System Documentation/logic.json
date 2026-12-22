@@ -1362,6 +1362,9 @@
     },
     {
      "note": "2026-12-22j (D-448, D-450): new job Leftover of a batch (Production Manager, 1 for all such batches). Ship leaves out a closed-short line while its stock question is open (scStockAsks)."
+    },
+    {
+     "note": "2026-12-22k (D-452, D-453): new jobs Check new order (CFO; COO when the CFO entered it) before Acknowledge, and Approve stock not here (Plant Manager). Closed short, packed stock here also goes to the Warehouse from day 3."
     }
    ]
   },
@@ -1690,6 +1693,9 @@
     },
     {
      "note": "2026-12-22j (D-448): Leftover of a batch escalates to the Plant Manager after 3 days."
+    },
+    {
+     "note": "2026-12-22k: Check new order, 1 day, COO. Approve stock not here, 3 days, COO. Closed short, packed stock here: day 7, COO, by its own count of days (scRouteDays)."
     }
    ]
   },
@@ -1860,6 +1866,9 @@
     },
     {
      "note": "2026-12-22j (D-449): Ship counts a moved lot from the day it was moved; Open Production from the later of raw material and the last output or opening of the line's own or shared batch (lineLastOutput); Review of an UNFIT lot from the lab's result. Leftover of a batch: from the 7th day of the oldest one, never before 22 Dec 2026."
+    },
+    {
+     "note": "2026-12-22k: Check new order counts from the entry, or from the day it was sent on again."
     }
    ]
   },
@@ -2836,6 +2845,9 @@
     },
     {
      "note": "Jobs that come with the clock and escalations need at least 1 screen open somewhere (any person, any device) for the 15-minute check; with every screen closed, they alert at the next check after someone opens O2S."
+    },
+    {
+     "note": "2026-12-22k: alerts for Check new order and Approve stock not here; the Warehouse also hears of Closed short, packed stock here."
     }
    ]
   },

@@ -23592,7 +23592,7 @@
      "p": "On Today, the same bags were on Closed short, packed stock still at VAN and on Ready to ship (7 POs on 22 Dec). While Supply Chain has not said what happens to them, the line is only on the first. Once they say it will ship, and QA has passed it, only on Ready to ship. The Shipments screen lists it all the time and a truck can still be planned there; Plant keeps it under Not yet delivered. Ready to ship on Today: 16 to 9 on the live data."
     },
     {
-     "p": "Known, left: Closed short, packed stock still at VAN does not escalate (the Ship job escalated only to Supply Chain itself). Question for Tahir: after how many days, and to whom?"
+     "p": "Answered 22 Dec 2026: from day 3 the Warehouse, from day 7 the COO (D-453)."
     }
    ]
   },
@@ -23613,7 +23613,100 @@
      "p": "A Lion Agro PO (Distributor, VL-Potash 1,500) was saved with an empty number on 17 Dec 2026. The form's check list asks for it, but Submit did not check it. Now Submit refuses a White Label or Distributor PO with none."
     },
     {
-     "p": "Not confirmed: the client's PO number for the saved Lion Agro PO (question for Tahir). No screen that adds a number to a saved PO was found; it needs a data fix once the number is known."
+     "p": "Answered 22 Dec 2026: the saved Lion Agro PO is PO-0138-1 (D-454)."
+    }
+   ]
+  },
+  {
+   "id": "D-452",
+   "title": "A new order is read back, and a risky one is checked by a second person (2026-12-22k)",
+   "owner": "Tahir, 22 Dec 2026: 'we have to stop this data entry level manual errors', then 'Option 2' (3 options drawn)",
+   "rules": [
+    "R-067",
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn poRisk, openEntryRead, entryReadOk, poSayLine, submitPO",
+    "fn poCheckOpen, poCheckMay, openPoCheck, poCheckOk, poCheckBack, ackOrder",
+    "fn openEntryFix, entryFixing, entryFixBanner, openPoReturn, poReturnFixed",
+    "fields orders[].entryCheck, orders[].entryVersions",
+    "tests/entrycheck1222k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: 2 orders were closed as wrong entries (PO-0138: 1 L packs in place of 3 L; 712). On PO-0138 the 5% price warning fired at 39.8% and was passed with 'Special Price'; most price reasons only say 'New Prices'. 4 Cobo orders carry an ERP SO of zeros."
+    },
+    {
+     "p": "The rule: Submit reads the order back in packs and Kg/L and saves only after 'It matches'. An order is risky when it is the customer's first, a price is more than 25% (PO_RISK_PCT) off that customer's own last one, a pack size was never ordered before for that product, or the ERP SO # does not match ERP_SO_RE. A risky one goes to the CFO before Supply Chain can acknowledge it. Never the person who entered it: the COO checks one the CFO entered. After 1 day the COO is told."
+    },
+    {
+     "p": "Sent back: the person who entered it corrects the same order in the New order form, as long as it is not acknowledged and nothing was made or packed for it (poWorked). The id, the line ids and the number stay; each earlier version is kept in entryVersions, and the check sheet shows what changed. The latest records are asked for before it is saved, and leaving the New order screen ends the correction. The rule that the ordered quantity is never rewritten holds from the acknowledgement on. This changes the ruling of 3 Nov 2026 (R-011) that only the COO and the CFO correct a PO, for a new order sent back only."
+    },
+    {
+     "p": "Until it is checked, an order is held (poHeld): no raw material check, packing or packed stock can be entered for it, it is not on the Pack sheet's PO list, and Orders says With the CFO or Sent back. Supply Chain's waiting days start when the check is done."
+    },
+    {
+     "p": "Since 1 Nov 2026 the first form of the rule would have sent 9 of 29 orders to the check, both wrong ones among them (counted against the last price to anyone). Orders already in O2S are not checked."
+    },
+    {
+     "p": "Not covered: Add missing PO under Correct a record (the CFO's and the COO's own screen). Not chosen: read back only; every order checked."
+    },
+    {
+     "p": "Root cause of the empty number (D-451): in validate() a local variable had the name of the escape function, so the list Still needed before you can submit never showed when something was missing and Submit was not greyed out. Fixed in this build, for every new order."
+    },
+    {
+     "p": "Independent reviews of 22 Dec (2, both 'Do not push yet' on the first version): the serious findings were all taken. In a real browser the correction form opened without the number and with today's dates; a new order could replace the sent-back one; an open form could rewrite an acknowledged order; an unchecked order could be packed. A correction is not saved when the server cannot be asked. Known, left: an order the COO enters waits for the CFO, with no other checker; an order sent back after something was made or packed for it cannot be corrected in the form, by anyone."
+    }
+   ]
+  },
+  {
+   "id": "D-453",
+   "title": "Closed-short stock: the Warehouse from day 3, the COO from day 7, and 'The bags are not here' (2026-12-22k)",
+   "owner": "Tahir, 22 Dec 2026: 'Send the closed-short card to Shoaib on day 3, with a third answer'",
+   "rules": [
+    "R-068"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn scRouteDays, scStockItems, scStockOpen, scStockMay, acEscalation",
+    "fn scGoneAskOpen, scGoneAsk, scGoneDecideOpen, scGoneDecide, scGoneProblem",
+    "fields orders[].lines[].shortClose.gone[], packingLog[].notHere[]",
+    "tests/entrycheck1222k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Supply Chain gets the card; the Warehouse too from day 3; the COO from day 7. The days count from the close or the last answer, never before 22 Dec 2026 (SC_ROUTE_SINCE), so the 11 cards already there do not reach everyone on the first day. The Warehouse may now give every answer."
+    },
+    {
+     "p": "The third answer is a count per packing run, in bags of the run's pack size, who has the rest (this customer, or someone else or not found) and how they went. The Plant Manager or the COO approves it, never the person who counted; after 3 days the COO is told. While it waits, the line is on no other card. The stock is checked again at the approval: if it changed since the count, it must be counted again."
+    },
+    {
+     "p": "Approved: the missing Kg come off the run (kg, cleared Kg, packs) and off the line's packed Kg, with a correction entry each, and stay on the run in notHere. What trucks took does not change. The batch keeps its packed Kg, because the base was used; so a batch can show more packed than its runs add up to, by the notHere Kg. Batch trace shows them as Packed, counted as not here."
+    },
+    {
+     "p": "Bags this customer already has count as supplied: they do not add to what was closed short (scGotKg). The others do. If the COO reopens the line while a count waits, the count ends (status dropped)."
+    },
+    {
+     "p": "Known, left: there is no undo button for an approved count; packed Kg of past days go down in reports by the missing Kg, as with a part release; the Warehouse sees the card on Today from day 3, but no phone alert is sent for the day passing."
+    }
+   ]
+  },
+  {
+   "id": "D-454",
+   "title": "Lion Agro's order of 17 Dec is PO-0138-1 (2026-12-22k)",
+   "owner": "Tahir, 22 Dec 2026: 'PO-0138-1 add this to Lion order'",
+   "rules": [
+    "R-067"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn fixLionAgroPoV1 (runs once, in ensureState)",
+    "tests/entrycheck1222k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "The order (VL-Potash, 500 packs of 3 L, SAL-ORD-2026-00369) replaces PO-0138, entered with a 1 L pack and closed on 17 Dec as a wrong entry. It was saved with no number. The fix touches only that order while its number is empty, and what was made or packed for it meanwhile. This answers the open question in D-451."
     }
    ]
   }

@@ -210,7 +210,7 @@ function bpWorld(role, user) {
   b._uRole = () => ({ by: b.state.currentUser.name, user: b.state.currentUser.username, role: b.state.role });
   b.as = (r, u) => { b.state.role = r; b.state.currentUser = { name: u, username: u.toLowerCase() }; };
   vm.createContext(b);
-  vm.runInContext('var bpForm=null;\n' + ['bpEsc','bpId','bpReasonHTML','bpFacts','bpHistory','bpOwnerFromName','poReturnOpen','poOwner','poLinesHTML','poFactsHTML','openAckSheet','renderAckSheet','sendBackPO','openPoReturn','poReturnFixed','ackOrder',
+  vm.runInContext('var bpForm=null;\n' + ['bpEsc','bpId','bpReasonHTML','bpFacts','bpHistory','bpOwnerFromName','poReturnOpen','poOwner','poLinesHTML','poFactsHTML','openAckSheet','renderAckSheet','sendBackPO','openPoReturn','poReturnFixed','ackOrder','_poSendBack','poCheckOpen','poCheckRole','poWorked',
     'prRec','prArgs','prFactsHTML','openPRSheet','renderPRSheet','refusePR','openPRRefused','prAskAgain','prDrop','cfoApprovePR',
     'custReturnOpen','custFindByCode','custFactsHTML','openCustSheet','renderCustSheet','sendBackCustomer','openCustReturn','custReturnFixed','approveCustomer',
     'shipRowsOf','rejectDC','dcRejectNote','localDateOf','dcRejectWaitKg','dcRejectCovered','dcRejectJobs','dcRejectSeen'].map(grab).join('\n') + '\n' + H.signoffSrc(), b);   // 29a: rejectDC asks maySign

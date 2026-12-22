@@ -1184,6 +1184,9 @@
        ]
       ]
      }
+    },
+    {
+     "note": "2026-12-22k: Check new order alerts the CFO (the COO when the CFO entered it); Approve stock not here alerts the Plant Manager."
     }
    ]
   },

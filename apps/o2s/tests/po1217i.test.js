@@ -41,7 +41,7 @@ try {
   ok('the form shows entryAutoPO, not a second draw', /id="e_po" type="text" value="\$\{entryChannel\?\(entryAutoPO\(/.test(html) && !/value="\$\{entryChannel\?genPO\(/.test(html));
   ok('Submit saves entryAutoPO(recv)', /const po=isManualPO\(\)\?\$\('e_po'\)\.value\.trim\(\):entryAutoPO\(recv\);/.test(html));
   ok('after Submit the next PO gets its own number', /entryTerms='';entryErpSo='';entryPoNo=null;/.test(html));
-  ok('a change of the received date updates the number on the form (validate)', /_pe\.value=entryAutoPO\(_rv&&_rv\.value\)/.test(g('validate')));
+  ok('a change of the received date updates the number on the form (validate)', /_poEl\.value=entryAutoPO\(_rv&&_rv\.value\)/.test(g('validate')));
   ok('the label no longer says "auto on submit"', !/<span class="tag">auto on submit<\/span>/.test(html) && /<span class="tag">auto<\/span>/.test(html));
 
   /* 4. 2 people, the same number at the same moment */

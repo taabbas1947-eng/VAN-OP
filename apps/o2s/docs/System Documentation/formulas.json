@@ -582,6 +582,9 @@
     },
     {
      "p": "Worked example: last price 200: typed 205 needs no reason (+2.5%); 211 needs one (+5.5%); 189 needs one (-5.5%); 210 on an Inclusive order is 200 net, no reason."
+    },
+    {
+     "note": "2026-12-22k (D-452): more than 25% off the last price (PO_RISK_PCT) also sends the order to a second check."
     }
    ]
   },
@@ -1326,6 +1329,9 @@
     },
     {
      "note": "2026-12-22j (D-448): Leftover of a batch: 3 days, Plant Manager."
+    },
+    {
+     "note": "2026-12-22k: Check new order 1 day, COO. Approve stock not here 3 days, COO. Closed short, packed stock here 7 days, COO."
     }
    ]
   },
@@ -3600,6 +3606,9 @@
     },
     {
      "note": "2026-12-22j (D-448): leftover of a finished batch: 10% of the Kg made or less (LEFT_PCT), 7 days with nothing made, packed or cleared by the lab (LEFT_DAYS), jobs from 22 Dec 2026 (LEFT_SINCE)."
+    },
+    {
+     "note": "2026-12-22k: PO_RISK_PCT 25%; closed-short card SC_ROUTE_WH 3 days, SC_ROUTE_COO 7 days, from SC_ROUTE_SINCE 22 Dec 2026."
     }
    ]
   },

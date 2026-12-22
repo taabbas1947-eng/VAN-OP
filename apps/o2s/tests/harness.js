@@ -202,7 +202,7 @@ STATE = (function liveLikeState() {
 })();
 /* 2026-12-17n (A14): the close-short figure and the packed-stock question read these. Appended to a sandbox's own source, each one
    is defined only where the sandbox has none, so a test's own stub (lotsFor, nlLotHold...) is kept. */
-const SC_FNS = ['scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'lotsFor', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays'];
+const SC_FNS = ['scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'lotsFor', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays'];
 function scSrc() { return '\n' + SC_FNS.map(n => 'if(typeof ' + n + '==="undefined") globalThis.' + n + '=(' + grab(n) + ');').join('\n') +
   "\nif(typeof state==='undefined') globalThis.state={orders:[],packingLog:[],nlCases:[]}; if(typeof SC_SHIPS_DAYS==='undefined') globalThis.SC_SHIPS_DAYS=30; if(typeof NL_CODES==='undefined') globalThis.NL_CODES={raise:'case.notlift_raise'};\n"; }
 module.exports = { scSrc, SC_FNS, bagSrc, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,

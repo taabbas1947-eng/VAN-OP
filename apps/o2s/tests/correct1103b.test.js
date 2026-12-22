@@ -58,7 +58,7 @@ F.forEach(([t, k, who]) => ROLES.forEach(role => { const b = mk(role);
   if (s) ok(fn + ' does not look at the corrections switch', !/dfOn\(\)|dataFixEnabled/.test(s)); });
 ok('the CORRECT_ENTITY registry does not look at the switch', !/dfOn\(\)|dataFixEnabled/.test(grabTopVar('CORRECT_ENTITY', '{')));
 /* 6. wording follows */
-ok('a PO sent back says correcting a PO is the COO\'s or the CFO\'s', /correcting a PO is the COO’s or the CFO’s — ask them/.test(html) && !/Correct a record is the KAM’s/.test(html));
+ok('2026-12-22k (D-452): a new PO sent back before it is acknowledged is corrected by the person who entered it, in the New order form', /Correct the order<\/button>/.test(grab('openPoReturn')) && /openEntryFix/.test(grab('openPoReturn')) && !/Correct a record is the KAM’s/.test(html));
 ok('the shift and in-charge rule no longer names Production on the Correct button', !/its <b>Correct<\/b> button: Production, the Plant Manager or the COO/.test(html));
 ok('the month on the bag: Correct the month names the packing area', /<b>Correct the month<\/b> \(the COO, the Plant Manager or the Production Manager; the month only\)/.test(html));
 ok('Guide R-052 explains the Correct button by area and the switch', /The <b>Correct<\/b> button on a single record follows the same areas, and the switch does not stop it/.test(html));
@@ -94,7 +94,7 @@ ok('changelog 2026-11-03b is there', /\{ver:'2026-11-03b', date:'2026-11-03', ti
   const k = mk2('KAM'); k.openCorrect('orderLine', 'L1');
   ok('8f the KAM is refused, and the message keeps PO in capitals', !k.correctForm && k.log.toasts[0] === 'You do not have authority to correct a PO product line'); }
 /* 9. the PO sent back sheet says how a wrong quantity is fixed; the packing notes name the right people */
-ok('9a sent back: a wrong quantity is closed short or a new order', /A wrong quantity is not corrected: the ordered quantity is never rewritten\. Less than ordered: close the line short with a reason\. More: a new order\./.test(grab('openPoReturn')));
+ok('9a (22k): never once it is acknowledged, or anything was made or packed for it', /!o\.acknowledged&&poReturnOpen\(o\)&&!poWorked\(o\)/.test(grab('entryFixing')) && /The ordered quantity is never rewritten/.test(html));
 ok('9b Packed in 2 months no longer says Production corrects its month', !/Production corrects its month/.test(html) && /the COO, the Plant Manager or the Production Manager corrects its month/.test(html));
 ok('9c the packing price note asks the COO or the CFO, not the KAM', /ask the COO or the CFO to set it on the PO line \(its Correct button\)/.test(html) && !/ask the KAM to set it on the PO/.test(html));
 ok('9d the Guide says where each button is and that a shipment has none yet', /A shipment has no Correct button on any screen yet/.test(html) && /Nobody reverses a PO or a line: to end one, the COO closes it short with a reason/.test(html));
@@ -105,7 +105,7 @@ ok('9d the Guide says where each button is and that a shipment has none yet', /A
   ok('10c the older drawer asks the same thing, no dead REVERSE check', /correctCanAmend\('orderLine'\)\?` <button/.test(html) && !/correctAllowed\('orderLine','REVERSE'\)/.test(html));
   ok('10d the reverse notes say the COO closes, the CFO asks the COO', /the COO closes them short with <b>Close products\\u2026<\/b> on the order, with a reason; the CFO asks the COO/.test(html) && /the COO closes it short with <b>Close this line<\/b> on the order, with a reason; the CFO asks the COO/.test(html));
   ok('10e the Guide names the order sheet', /A PO line \(Orders, the order sheet: <b>Correct<\/b> on each product\)/.test(html));
-  ok('10f Finance\'s note: a PO is corrected by the CFO or the COO', /'Finance':'A PO or a new customer sent back to you shows the reason on your Today\. A customer you correct and send on again\. A PO is corrected by the CFO or the COO/.test(html)); }
+  ok('10f (22k) Finance\'s note: a new order sent back is corrected with Correct the order', /'Finance':'A PO or a new customer sent back to you shows the reason on your Today\. A customer you correct and send on again\. A new order sent back to you: press <b>Correct the order<\/b>/.test(html)); }
 /* 11. a Production person changing an existing batch number gets 1 clear message, not 2 */
 { const sb = (role, ok2) => { const log = []; const b = { console, state: { role, batches: [{ id: 'B1', batchNo: 'HG26001', openedDate: '2026-10-01' }] }, toast: m => log.push(m), log, opened: [],
     openCorrect: (t, id) => b.opened.push(t + ':' + id), TODAY: new Date('2026-11-03'), fyKey: () => '2026-27', batchOwnerInFY: () => false, batchNearGate: () => null, validateBatchNo: () => true };
@@ -185,7 +185,7 @@ ok('9d the Guide says where each button is and that a shipment has none yet', /A
     ok('13q 2 lines of the same brand: the refusal reads the run\'s own line (L2, 3500 gone)', b0.state.packingLog[0].reversed !== true && b0.log.toasts.some(t => /has already left the gate\. Reversing this run would leave packed at 0, below it\. The material was real: keep this run\./.test(t))); }
   { const { b } = tryRev(run(), null, [{ id: 'S5', dc: '79', po: 'P1', brand: 'X', kg: 4000, stage: 'loading', batches: [{ lotId: 'PK1', brand: 'VAN1', kg: 4000 }] }]);
     ok('13r a truck whose batch line names this run (lotId, no lotTake) blocks it', b.state.packingLog[0].reversed !== true && b.log.toasts.some(t => /Truck DC 79 took this run/.test(t))); }
-  ok('13s the PO sent back sheet says Correct the PO too; R-011 names the PO exception; the line note points to Batch trace', /Correct the PO'\+\(canFix\?' \(button below\)'/.test(grab('openPoReturn')) && />Correct the PO<\/button>/.test(grab('openPoReturn')) && /A PO sent back differs: only the COO and the CFO correct a PO, so anyone else who entered it asks them/.test(html) && /reverse that run instead \(Reports, Batch trace: pick the run, Correct\)/.test(html));
+  ok('13s (22k) R-011 names who corrects a new PO that was sent back; the line note points to Batch trace', /A new PO sent back before Supply Chain acknowledged it is corrected by the person who entered it, in the New order form/.test(html) && /reverse that run instead \(Reports, Batch trace: pick the run, Correct\)/.test(html));
   ok('13k the Today card for a PO sent back says Open it, not Fix it', /'PO sent back':\s*\{title:'PO sent back to you',\s*verb:'Open it'\}/.test(html));
   ok('13e a batch number fix waiting on a reversed run cannot be approved', /if\(p\.reversed\|\|p\.void\)\{ toast\('This packing run has been reversed or voided, so its number no longer needs fixing/.test(grab('bfxDecide')));
   ok('13f the Guide says what stops a reverse', /A run QA has cleared, a run a truck took, a run on QA hold, and a run whose reverse would leave the line\\u2019s packed below what has left the gate cannot be reversed: withdraw the inspection or settle the hold first/.test(html)); }

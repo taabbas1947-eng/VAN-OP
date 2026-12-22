@@ -127,7 +127,7 @@ const age = l => run("(function(){var x=actionItems().filter(function(x){return 
   ok('said it will ship: only Ready to ship', labels('Closed short, packed stock here') === 0 && labels('Ship') === 1); }
 
 /* 7. a PO with no number (D-451) */
-{ load({}, 'COO', 'Tahir Abbas'); const n = "entryChannel='Distributor'; entryClient='LION'; entryFOC=false; entryPrintOn='no'; entryTerms='Advance'; entryErpSo='SO1'; entryLines=[{brand:'VL-Potash',qty:'1500',pack:'10',inv:'100',invPack:'1000',priceReason:'new price'}]; submitPO();";
+{ load({}, 'COO', 'Tahir Abbas'); const n = "entryChannel='Distributor'; entryClient='LION'; entryFOC=false; entryPrintOn='no'; entryTerms='Advance'; entryErpSo='SO1'; entryLines=[{brand:'VL-Potash',qty:'1500',pack:'10',inv:'100',invPack:'1000',priceReason:'new price'}]; submitPO(); if(typeof openEntryRead==='function') entryReadOk();";
   w.document.getElementById('e_po').value = '  '; w.document.getElementById('e_recv').value = today; w.document.getElementById('e_prom').value = today;
   run(n); ok('no PO number: refused, no order saved', run('state.orders.length') === 0 && /PO number/.test(run("__t.join(' ')")));
   w.document.getElementById('e_po').value = 'LION-1'; run(n); ok('with a number the same form is saved', run("state.orders.length===1 && state.orders[0].po==='LION-1'")); }

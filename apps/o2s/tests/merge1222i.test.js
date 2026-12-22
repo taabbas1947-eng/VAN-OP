@@ -43,7 +43,7 @@ const sb = { console, toasts: [], saved: 0,
   qsEsc: x => String(x == null ? '' : x), _pe: x => String(x == null ? '' : x), shortClient: x => x, may: () => true, denyRight: () => 'no', nlJ: x => x,
   scPackedConflictMsg: () => null, scArchive() {}, lotBrandNo: p => p.id, cmpTruckLeft: () => false };
 vm.createContext(sb);
-vm.runInContext(['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'lineRefusalOpen', 'shortCloseGap', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'scFreeze', 'scWho', '_scLine', 'scReason',
+vm.runInContext(['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'lineRefusalOpen', 'shortCloseGap', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'scFreeze', 'scWho', '_scLine', 'scReason',
   'approveShortClose', 'rejectShortClose', 'lotsFor', 'nlCases', 'nlOpenOnLine', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays', 'tinyRefusal', 'scLeft', 'scReopenNote'].map(g).join('\n') +
   "\nvar SC_SHIPS_DAYS=30, _nlHM=null, NL_CODES={raise:'case.notlift_raise'}; var SHORTCLOSE_REASONS=[{code:'customer_cancelled',label:'Customer cancelled the balance',ours:false}];" +
   "\nfunction nlOpen(c){ return !!c.open; } function nlHoldMap(){ return {}; } function nlLotCase(){ return null; } function lineCleared(){ return 0; }", sb);

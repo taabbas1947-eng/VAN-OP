@@ -751,6 +751,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): the pick list references pointed at DD-03 (line stages); channel and payment terms are in DD-02."
+    },
+    {
+     "note": "2026-12-22k (D-452): entryCheck {why[], at, by, user, role, okAt, okBy, okUser, okRole}: the second check of a new order. entryVersions[] {id, at, by, was}: earlier versions of an order corrected before it was acknowledged."
     }
    ]
   },
@@ -1116,6 +1119,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): the reason list is DD-13; DD-15 is the in-charge list."
+    },
+    {
+     "note": "2026-12-22k (D-453): shortClose.gone[] {id, lots[{lotId, batch, atVan, counted, kg, pack}], kg, got (true: this customer has them), why, by, at, status asked/approved/refused/dropped, decidedAt, decidedBy, refuseWhy}."
     }
    ]
   },
@@ -2560,6 +2566,9 @@
     },
     {
      "note": "16b (16 Oct 2026): 1 batch number may carry 2 bag months (packed in 2 months); the Production Manager confirms it (twoMonthNotes, SC-38)."
+    },
+    {
+     "note": "2026-12-22k (D-453): notHere[] {id, kg, at, by, countedBy, why}: Kg taken off this run because they were not at VAN."
     }
    ]
   },

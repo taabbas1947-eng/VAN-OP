@@ -64,3 +64,5 @@ R-063	Fix this
 R-064	When a customer will not lift packed stock
 R-065	Marking a DC invoiced
 R-066	Finished batches with a little left
+R-067	New order: read it back, then a second check
+R-068	Closed short, packed stock still at VAN

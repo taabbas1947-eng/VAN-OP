@@ -25,8 +25,8 @@ ok('every order line in the order sheet has History', /lineFixOpen\(\\''\+qsEsc\
 /* no path raises l.packed without writing its record: every writer is a packing run, a reversal, the fix sheet (which only lowers it), or the one-time Rudolf repair */
 { const writers = []; const re = /l\.packed=/g; let m;
   while ((m = re.exec(html))) { const pre = html.slice(Math.max(0, m.index - 6000), m.index); const all = [...pre.matchAll(/(?:function\s+([A-Za-z0-9_]+)\s*\(|([A-Za-z0-9_]+):function\s*\()/g)]; const last = all[all.length - 1]; writers.push(last ? (last[1] || last[2]) : '?'); }
-  const allowed = ['dfSubmitPacking', 'submitDivert', 'submitProdQty', 'doPack', 'allocateStock', 'fixRudolfDupV1', 'lineFixCut', 'doReverse', 'nlApplyPart'];   /* 2026-12-15a: a part release only lowers it, as a reverse */
-  ok('every write to packed is a packing run, a reversal, the fix sheet or the one-time repair: ' + writers.join(', '), writers.length === 9 && writers.every(w => allowed.includes(w))); }
+  const allowed = ['dfSubmitPacking', 'submitDivert', 'submitProdQty', 'doPack', 'allocateStock', 'fixRudolfDupV1', 'lineFixCut', 'doReverse', 'nlApplyPart', 'scGoneDecide'];   /* 2026-12-22k: an approved count of bags that are not here only lowers it */ //   /* 2026-12-15a: a part release only lowers it, as a reverse */
+  ok('every write to packed is a packing run, a reversal, the fix sheet or the one-time repair: ' + writers.join(', '), writers.length === 10 && writers.every(w => allowed.includes(w))); }
 
 /* ---- the sheet, run ---- */
 const sb = { console, toasts: [], saved: 0, corr: [],

@@ -71,6 +71,9 @@ const risk = async f => { load(old(), 'ismail'); type(f); run('submitPO()'); con
 { const r = await risk({ client: 'COBO', po: 'N1', inv: 1321.9, why: '' }); ok('an ordinary order goes straight to Supply Chain', !r.o.entryCheck && jobs('Acknowledge').length === 1 && !/second check/.test(r.h)); }
 { const r = await risk({ client: 'COBO', po: 'N2', inv: 1600, why: 'New price' }); ok('21% off: a reason, no second check', !r.o.entryCheck); }
 { const r = await risk({ client: 'COBO', po: 'N3', inv: 1321.9, so: '0000000000' }); ok('an ERP SO of zeros is checked', /does not look like/.test(r.o.entryCheck.why[0])); }
+{ const base1 = "var o={id:'z',client:'COBO',erpSo:'0000000000',lines:[{brand:'VL-Potash',pack:1}]};"; load(old(), 'ismail');
+  ok('Cobo orders never get an ERP SO #: zeros there are not a risk, on any other channel they are', run('(function(){' + base1 + "o.channel='Cobo';return poRisk(o).length})()") === 0 && run('(function(){' + base1 + "o.channel='Dealer';return poRisk(o).length})()") === 1);
+  run("entryChannel='Cobo'"); ok('...nor is it warned about as it is typed', !/does not look like/.test(run("erpSoWarnHTML('0000000000')"))); run("entryChannel='Dealer'"); ok('...elsewhere it is', /does not look like/.test(run("erpSoWarnHTML('0000000000')"))); }
 { const r = await risk({ client: 'COBO', po: 'N4', inv: 1321.9, pack: 3, qty: 1500 }); ok('a pack size never ordered before is checked', /a pack of 3 L was never ordered before \(so far: 1, 20\)/.test(r.o.entryCheck.why[0])); }
 { const r = await risk({ client: 'COBO', po: 'N5', inv: 1321.9, pack: 20, qty: 510 }); ok('25.5 packs: the read-back says it is not whole packs', /not a whole number of packs/.test(r.h)); }
 { const r = await risk({ client: 'COBO', po: 'N8', inv: 1321.9, pack: 0.5, qty: 100 }); ok('a half litre pack reads as 0.5 L, never 1 L', /200 packs of 0\.5 L = 100 L/.test(r.h)); }

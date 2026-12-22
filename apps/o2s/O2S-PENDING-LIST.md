@@ -228,7 +228,7 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
   Answered and done 22 Dec 2026, build 2026-12-22k (D-452 to D-454), not pushed. (1) The Warehouse from day 3, the COO from day 7, and a third answer, The bags are not here. (2) PO-0138-1. Same build (Tahir: 'we have to stop this data entry level manual errors', option 2): Submit on New order reads the order back, risky orders are checked by the CFO before Supply Chain sees them, and a sent-back order is corrected, not entered again. The old fault that let the Lion Agro order through with no number is fixed.
 
-- [ ] A17e. For Tahir: do Cobo orders ever get a real ERP SO #? If not, leave them out of the second check (all 3 since Oct were typed as zeros). Then the packing side of entry errors: runs on the wrong PO and double entries are the most common corrections.
+- [ ] A17e. Do Cobo orders ever get a real ERP SO #? No (Tahir, 22 Dec 2026): left out of the second check, in build 2026-12-22k. Still open: the packing side of entry errors: runs on the wrong PO and double entries are the most common corrections.
 
 - [ ] **A18. ← RESUME HERE.** QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
 - [ ] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.

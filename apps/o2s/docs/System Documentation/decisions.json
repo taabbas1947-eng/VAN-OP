@@ -23468,6 +23468,47 @@
      "p": "Know this (review of 21 Dec 2026): the correction changes the print price for the whole PO line. Bags of that line packed earlier at the old price would then read as wrong on an inspection, a complaint or a move between POs. So correct only the line the new bags were packed for. On PO 4224000021 the new price is on its own line (Ferti Huma, 6,800 Kg); the COO corrected that line to 3,450 on 21 Dec 2026 and QA passed the lot the same day (seen in the snapshot of 21 Dec). The earlier line stays at 3,230."
     }
    ]
+  },
+  {
+   "id": "D-447",
+   "title": "A close-short request is no longer lost to an old refusal: a removed text field stays removed in the save merge (2026-12-22i)",
+   "owner": "Tahir, 22 Dec 2026: 'Fix the merge fault' (after the audit of the Needs-you list, 21 Dec 2026)",
+   "rules": [
+    "R-008",
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "Audit of 21 Dec 2026 on the live snapshot (van-data-snapshot-2026-12-21.json), read only; reproduction with the real requestShortClose, merge3 and lineShortRequested",
+    "fn merge3 (the object branch: a field the server lacks)",
+    "fn mergeSrvCopy (no baseline: base is this tab's own copy, loc)",
+    "fn lineShortRequested, lineShortRefused, lineShortClosed (a refusal or reopen dated before the request does not count)",
+    "fn approveShortClose (clears an earlier request's refusal or reopen to null), rejectShortClose (clears an old read mark)",
+    "fn pmvWhyNot, scGapOf, and 2 close-short checks in the year-end reset use the same reading",
+    "fn guideMyJob (New on 22 Dec, 2026-12-22i: Plant Manager, Supply Chain, COO)",
+    "tests/merge1222i.test.js; tests/merge1217d.test.js (its pin of the merge call accepts loc)",
+    "Related: D-008, D-194 (26a)"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: Saad asked to close RUD2682401 Tervalis short 6 times (30 Oct, 30 Nov twice, 1 Dec, 4 Dec, 11 Dec). Each new request came back within seconds carrying Fahim's refusal of 26 Sept ('order is active', read by Saad on 16 Oct). So it was read as refused and already read: Fahim never saw it, and Saad was not told. Earlier requests on DLR-SN-TAN-008-2608-3355 Green Sulfur and Maxim Old POs Max Compost were lost the same way; both lines are closed short correctly today."
+    },
+    {
+     "p": "Cause: the 3-way save merge (merge3) keeps a field another person removed only when it can tell a real baseline from none. It did that with 'bv!==lv', which works for an object but is always false for 2 equal texts, numbers or true/false. So a refusal's text fields, removed when the new request replaced the record, were put back by every other open tab, and that tab's next save wrote them back. In O2S since build 26a (26 Sept 2026)."
+    },
+    {
+     "p": "What changed: (1) merge3 asks a plain value's containing records instead: with a real baseline they are separate copies, with none (mergeSrvCopy before the first clean save) they are the same object, so a field the server lacks is then kept as 'not received yet', as before. (2) A refusal or reopen dated before the request it sits on belongs to an earlier request: lineShortRequested, lineShortRefused and lineShortClosed no longer count it, so a request already carrying one (Tervalis, 11 Dec) reaches the Plant Manager with no data change. Approving clears it to null (not deleted: a deletion is what the old merge undid); refusing clears an old read mark so the asker is told."
+    },
+    {
+     "p": "Review of 22i (2 independent reviewers, 'Push, but know this'), taken: (a) 'before' means more than 12 hours before the request, because device clocks differ by minutes and a refusal made a minute after a request on a slower clock must still count; (b) an approval dated more than 12 hours before the request is read the same way, so an old approval and reopen put back onto a new request do not make the line look closed short. Left, written down: the false refusals stay in the line's history (Tervalis 5, Green Sulfur 4, Max Compost 2; history is not re-read for decisions except the small-remainder close, which the real 26 Sept refusal blocks anyway); a few places still read the raw reopen date (dcfApply, the shortfall register) and C2M has its own copy of the rule (apps/c2m/c2m-o2s.js, another module); a flag removed by one person and set again by another at the same moment is lost, as in any 3-way merge; no phone alert goes to Fahim for Tervalis, so tell him."
+    },
+    {
+     "p": "Live data (snapshot of 21 Dec): only Tervalis changes; it moves from 'refused, read' to 'waiting for the Plant Manager'. All 66 lines closed short stay closed. Fahim still cannot approve it as asked: 15 Kg/L is packed and at VAN and the request does not say what happens to it, so he refuses with that reason and Saad asks again with the stock choice, or the 15 Kg/L ships first."
+    },
+    {
+     "p": "Know this: the same fault could bring back other removed text fields (a lab test's done mark after it was sent back; a cleared bag-month mark; catBase). The merge fix covers them from 22i on; records already changed before 22i are not scanned. Not confirmed: whether any lab test or bag-month mark in the live data came back this way (question for Tahir: scan them?)."
+    }
+   ]
   }
  ]
 }

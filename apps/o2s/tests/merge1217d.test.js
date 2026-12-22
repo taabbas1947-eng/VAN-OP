@@ -12,8 +12,8 @@ const C = o => JSON.parse(JSON.stringify(o));
 
 /* 1. one merge, one rule */
 const body = html.replace(/\nfunction merge3\([\s\S]*?\n\}\n/, '\n');
-eq('the 3-way merge of the server copy is written once (outside merge3 itself)', (body.match(/merge3\(base, dataOnly\(state\), j\.data\)/g) || []).length, 1);
-ok('...and it is in mergeSrvCopy', /merge3\(base, dataOnly\(state\), j\.data\)/.test(g('mergeSrvCopy')));
+eq('the 3-way merge of the server copy is written once (outside merge3 itself)', (body.match(/merge3\(base, (dataOnly\(state\)|loc), j\.data\)/g) || []).length, 1);   /* 22i (D-447): this tab's copy is taken once, as loc */
+ok('...and it is in mergeSrvCopy', /merge3\(base, (dataOnly\(state\)|loc), j\.data\)/.test(g('mergeSrvCopy')));
 ['saveNow', 'syncTick', 'tinyFresh', 'srvUpToDate'].forEach(f =>
   ok(f + ' merges through mergeSrvCopy and nothing else', /mergeSrvCopy\(j\);/.test(g(f)) && !/merge3\(/.test(g(f))));
 ['tinyFresh', 'srvUpToDate', 'syncTick'].forEach(f =>

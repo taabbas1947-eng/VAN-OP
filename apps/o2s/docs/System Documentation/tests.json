@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "197 files with every check passed",
-        "19,025 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-21h"
+        "198 files with every check passed",
+        "19,050 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22i"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "199",
+        "200",
         ""
        ]
       ]
@@ -1205,7 +1205,7 @@
        ],
        [
         "a15late1221b.test.js",
-        "2026-12-21b (A15, Tahir picked Option 1): on a line closed short the pack date decides on every packing screen. Pack… on a PO batch and Divert take bags packed on or before the close day and refuse a later day, a line closed as Supplied from stock outside O2S and a fully packed line; each writes line.latePacks, a log line and an audit row through latePackRecord, as the Pack sheet; an open or reopened line packs as before; Recycle is not held. The drawn Pack… box shows the close day; Divert offers the closed line only for such a date. The Guide, the changelog and D-439. After the independent review: Divert drops a line the date no longer allows and says to set the pack date when a closed line waits for it; Pack\u2026 warns at once on a date after the close and on a line nothing can go on; Supply Chain and the QA Inspector are told. Fails 36 checks on the 21a code.",
+        "2026-12-21b (A15, Tahir picked Option 1): on a line closed short the pack date decides on every packing screen. Pack… on a PO batch and Divert take bags packed on or before the close day and refuse a later day, a line closed as Supplied from stock outside O2S and a fully packed line; each writes line.latePacks, a log line and an audit row through latePackRecord, as the Pack sheet; an open or reopened line packs as before; Recycle is not held. The drawn Pack… box shows the close day; Divert offers the closed line only for such a date. The Guide, the changelog and D-439. After the independent review: Divert drops a line the date no longer allows and says to set the pack date when a closed line waits for it; Pack… warns at once on a date after the close and on a line nothing can go on; Supply Chain and the QA Inspector are told. Fails 36 checks on the 21a code.",
         "R-049 (D-439)",
         "56 passed, 0 failed (21 Dec 2026)"
        ],
@@ -1250,6 +1250,12 @@
         "The inspection screens (the real qcExpect): on a priced line, under the expected price, what to do when the bags carry the customer's new price; not on no-price or list-price lines, not on the printed sheet; on a packed lot only when the run was packed at another price; the single-lot check (mrpCheckHtml) and the amber box; Guide and D-446.",
         "R-049",
         "16 passed, 0 failed (fails 9 checks on the 21g code)"
+       ],
+       [
+        "merge1222i.test.js",
+        "The save merge (the real merge3): a text, number or true/false field another person removed stays removed, as an object did; this tab's own change is kept; with no baseline a missing field is kept. The live Tervalis record: the request of 11 Dec waits for the Plant Manager, approving clears the old refusal to null; a real refusal and a real reopen still count, and so does one stamped minutes before the request (device clocks); an old approval on a new request does not close the line; refusing clears an old read mark; Guide and D-447.",
+        "R-008",
+        "25 passed, 0 failed (fails 16 checks on the 21h code)"
        ]
       ]
      }

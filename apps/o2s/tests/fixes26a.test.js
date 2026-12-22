@@ -157,7 +157,7 @@ function labWorld(role, user) {
     save() {}, logAction(m) { b.logged.push(m); }, coaFSClose() {}, qcAudit2() {}, labCovers: () => false, renderCOAModal() {}, coaEsc: x => String(x == null ? '' : x) };
   b.toast = m => b.toasts.push(String(m));
   vm.createContext(b);
-  vm.runInContext("var coaForm={bid:'B1',lid:'L1'};\n" + ['coaCtx','sigStamp','labIsV2','coaOpenReturn','coaCloseReturn','coaSendBack','coaReturnBanner'].map(grab).join('\n') + '\n' + H.signoffSrc(), b);   // 29a: coaSendBack asks maySign
+  vm.runInContext("var coaForm={bid:'B1',lid:'L1'};\n" + ['localDateOf','coaCtx','sigStamp','labIsV2','coaOpenReturn','coaCloseReturn','coaSendBack','coaReturnBanner'].map(grab).join('\n') + '\n' + H.signoffSrc(), b);   // 29a: coaSendBack asks maySign
   b.coa = () => b.state.batches[0].lots[0].coa;
   b.as = (r, u) => { b.state.role = r; b.state.currentUser = { name: u, username: u.toLowerCase() }; };
   b.note = n => vm.runInContext('coaForm._sb={note:' + JSON.stringify(n) + '}', b);

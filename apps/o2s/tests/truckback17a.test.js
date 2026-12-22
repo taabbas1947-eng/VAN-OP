@@ -12,7 +12,7 @@ const FNS = ['cbMayAsk', 'cbMayDecide', 'cbRows', 'cbOpen', 'cbLeft', 'cbLine', 
 const SRC = 'var CB_CARRY_DAYS=2; var _cbBusy={};\n' + FNS.map(grab).join('\n');
 function box(role, user, st) {
   const s = { console, JSON, Object, Array, String, Math, Number, Date, isNaN, parseInt, state: Object.assign({ role, currentUser: { name: user, username: user }, seq: 1, corrections: [], audit: [] }, st),
-    TODAY: new Date('2026-10-17T07:00:00Z'), fmt: n => String(Math.round(n)), toast: m => { s.lastToast = m; }, save: () => {}, render: () => {}, closeModal: () => {}, logAction: () => {},
+    TODAY: new Date('2026-10-17T07:00:00Z'), fmt: n => String(Math.round(n)), packFmt: n => String(n), toast: m => { s.lastToast = m; }, save: () => {}, render: () => {}, closeModal: () => {}, logAction: () => {},
     shortClient: x => x, lotBagDates: () => ({}), bagMonthLabel: () => '', cmpLotHold: () => null, cmpOpen: c => !c.closed,
     recordCorrection: (op, type, id, label, changes, rc, reason, cascade) => { s.state.corrections.unshift({ op, type, id, reason, cascade }); } };
   s._uRole = () => ({ by: user, user: user, role });

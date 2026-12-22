@@ -15,7 +15,7 @@ const ok = (n, c, x) => c ? pass++ : (fail++, fails.push(n + (x ? '  [' + x + ']
 /* the Preview as block: from its comment to the end of pvxBandDraw */
 const A = html.indexOf('/* 2026-12-07 Preview as (Tahir, 7 Dec 2026');
 const Z = html.indexOf('function pvxBandDraw(');
-const BLOCK = A > 0 && Z > A ? html.slice(A, Z) + H.grab('pvxBandDraw') : '';
+const BLOCK = A > 0 && Z > A ? html.slice(A, Z) + H.grab('pvxBandDraw') + '\n' + H.grab('pktClock') : '';
 ok('the Preview as block is in o2s.html', BLOCK.length > 1000);
 
 function box(url, store, opt) {

@@ -10,7 +10,7 @@ const sb = { console, toast: m => toasts.push(m), save: () => saves++, render() 
   soOfOtherPO: () => '' /* 22m (D-457): tested in wrongpo1222m */,
   TODAY: new Date('2026-10-10'), state: {}, renderDispatchModal() { } };
 vm.createContext(sb);
-vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lineCleared', 'fifoAlloc', 'dcLots', 'dcDefaultTake', 'dcTakeSum', 'dcManualAlloc', 'dcManualCheck', 'dcSharedLot', 'dcPickerBox', 'shipReadySince', 'nextDCNo', 'saveDispatch', 'dispOrderLine', 'dispLotTake', 'dispLotReset', 'dispQtyDone', 'mpCreate', 'mpSelLines', 'mpOrdersIncluded', 'mpLotLine', 'mpLotTake', 'mpLotReset', 'mpQtyDone', 'shortClient', 'truckVehicleRule'].map(grab).join('\n') + '\n' + H.bagSrc() + '\nvar dispForm=null, mpForm=null; function renderMPShip(){}' + (H.html.match(/var TRUCK_RULE_TXT=[^;]+;/) || [''])[0], sb);
+vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lineCleared', 'fifoAlloc', 'exactKg', 'packFmt', 'lotTyped', 'lotById', 'dcLots', 'dcDefaultTake', 'dcTakeSum', 'dcManualAlloc', 'dcManualCheck', 'dcSharedLot', 'dcPickerBox', 'shipReadySince', 'nextDCNo', 'saveDispatch', 'dispOrderLine', 'dispLotTake', 'dispLotReset', 'dispQtyDone', 'mpCreate', 'mpSelLines', 'mpOrdersIncluded', 'mpLotLine', 'mpLotTake', 'mpLotReset', 'mpQtyDone', 'shortClient', 'truckVehicleRule'].map(grab).join('\n') + '\n' + H.bagSrc() + '\nvar dispForm=null, mpForm=null; function renderMPShip(){}' + (H.html.match(/var TRUCK_RULE_TXT=[^;]+;/) || [''])[0], sb);
 const run = s => vm.runInContext(s, sb);
 /* one product, three lots of the same Enrich: JE001 (older), JE002, and a held lot */
 const lot = (id, kg, ins, ship, no, date, o) => Object.assign({ id, baseBatchNo: 'HG26036', brand: 'Enrich', brandBatchNo: no, po: 'P-1', lid: 'L1', kg, insKg: ins, shipKg: ship, date, mfgDate: '2026-09-25' }, o || {});
@@ -64,7 +64,7 @@ mpFresh(); run('mpLotTake(0,0,"K2",9000)'); run('mpQtyDone(0,0)'); eq(run('mpFor
 
 /* whole Kg only */
 fresh(); run('dispLotTake(0,"K2",1234.7)'); eq(run('dispForm.lines[0].take.K2'), 1235, 'a typed quantity is rounded to whole Kg');
-ok('the box takes whole Kg', /step="1"/.test(box));
+ok('the box takes the ready Kg as shown, part Kg too (22o)', /step="any"/.test(box));
 /* two products offered the same packing run: a chosen split is refused */
 fresh(); sb.state.orders[0].lines.push({ id: 'L2', brand: 'Enrich', dispatched: 0 }); sb.state.packingLog.forEach(p => { delete p.lid; });
 run('dispForm.lines.push({lid:"L2",brand:"Enrich",rem:25000,qty:1000,on:true})'); run('dispLotTake(0,"K1",1000)'); toasts = []; run('saveDispatch()');

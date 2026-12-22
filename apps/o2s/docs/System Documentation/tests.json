@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "202 files with every check passed",
-        "19,317 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22n"
+        "203 files with every check passed",
+        "19,377 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22o"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "204",
+        "205",
         ""
        ]
       ]
@@ -1280,6 +1280,12 @@
         "The whole app is loaded: DC 5357 from Saad's ask to Fahim's approval, with every figure of both POs; a run and a QA record split; a truck still on the road; each refusal; the SO # stop on both truck sheets and on Correct; Guide, D-456, D-457.",
         "R-059, R-070",
         "82 passed, 0 failed (on the 22l code it stops at the first check: no such fix)"
+       ],
+       [
+        "small1222o.test.js",
+        "The whole app is loaded: truck batches with part Kg add up; Pakistan time, PO and Q.C. numbers with the device in Pakistan, New York and Tokyo; quantities under 0.5; boxes whose order went; D-459.",
+        "-",
+        "60 passed, 0 failed (the first 45 on the 22n code: 18 passed, 27 failed)"
        ]
       ]
      }

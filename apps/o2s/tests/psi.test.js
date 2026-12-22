@@ -29,7 +29,7 @@ const src = ['psiPackNo', 'psiDetailFor', 'psiLinesFor', 'psiCOAsFor', 'dispatch
 
 const sandbox = {
   console, state, Date,
-  fmt: n => String(n),
+  fmt: n => String(n), packFmt: n => String(n),
   shipClientFor: () => '',
   SEED: { brandMap: {} },
   _pe: x => String(x == null ? '' : x),
@@ -149,7 +149,7 @@ function renderSheet(stateObj, dispId) {
     console, state: stateObj, Date,
     window: win,
     toast: () => {},
-    fmt: n => String(n),
+    fmt: n => String(n), packFmt: n => String(n),
     _pe: x => String(x == null ? '' : x),
     _isRoleName: nm => ['coo', 'qcm', 'aqcm', 'lab rep', 'qa inspector', 'plant manager', 'administrator']
       .indexOf(String(nm || '').trim().toLowerCase()) > -1,
@@ -272,7 +272,7 @@ function docBox(stateObj) {
   const box = {
     console, state: stateObj, Date,
     window: { open: () => ({ document: { write: h => { html += h; }, close() {} }, focus() {} }) },
-    toast: () => {}, fmt: n => String(n),
+    toast: () => {}, fmt: n => String(n), packFmt: n => String(n),
     _pe: x => String(x == null ? '' : x),
     _at: x => String(x == null ? '' : x),
     _isRoleName: () => true,

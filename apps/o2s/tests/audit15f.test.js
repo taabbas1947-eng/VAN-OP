@@ -76,11 +76,11 @@ const { ok, eq, report, grab, grabTopVar, html } = H;
 {
   const mkBox = () => {
     const toasts = [], logs = [], corr = [];
-    const box = { console, toasts, logs, corr, toast: m => toasts.push(m), save() {}, render() {}, closeModal() {}, fmt: x => String(Math.round(x)), unitOf: () => 'Kg', tsEsc: x => String(x == null ? '' : x),
+    const box = { console, toasts, logs, corr, toast: m => toasts.push(m), save() {}, render() {}, closeModal() {}, packFmt: x => String(x), fmt: x => String(Math.round(x)), unitOf: () => 'Kg', tsEsc: x => String(x == null ? '' : x),
       logAction: m => logs.push(m), recordCorrection: (...a) => corr.push(a), denyRight: () => 'no right', may: c => c === 'shipment.load', qaRequiredOn: () => true, shipClientFor: () => '',
       _uRole: () => ({ by: 'Shoaib', user: 'shoaib', role: 'Warehouse' }), $: () => ({ innerHTML: '', classList: { add() {}, remove() {} } }), state: {} };
     vm.createContext(box);
-    ['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lotById', 'shipRowsOf', 'slCanChange', '_slLine', 'slCandidates', 'renderStartLoading', 'openStartLoading', 'truckSwapBatch'].forEach(f => vm.runInContext(grab(f), box));
+    ['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lotById', 'shipRowsOf', 'slCanChange', '_slLine', 'slCandidates', 'renderStartLoading', 'openStartLoading', 'truckSwapBatch', 'exactKg'].forEach(f => vm.runInContext(grab(f), box));
     vm.runInContext('var slForm=null;', box);
     const lot = (id, no, ins, ship, o) => Object.assign({ id, po: 'P1', lid: 'L1', brand: 'Enrich', kg: ins, insKg: ins, shipKg: ship, baseBatchNo: 'HG', brandBatchNo: no, date: '2026-10-0' + id.slice(-1) }, o || {});
     box.state = { role: 'Warehouse', batches: [], orders: [{ po: 'P1', lines: [{ id: 'L1', brand: 'Enrich' }, { id: 'L2', brand: 'Zinc' }] }],

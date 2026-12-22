@@ -3,7 +3,7 @@
    card only; it counts down with the header clock and the card leaves when the time is up. Run: node trleft1130k.test.js */
 const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, report, grab, html } = H;
 const c = { console, Date, Math, String }; vm.createContext(c);
-vm.runInContext('var TRUCK_REVIEW_HOURS=2; var TRUCK_REVIEW_SOON_MIN=30;\n' + ['truckReviewSince', 'truckReviewDue', 'trLeftTxt', 'trSoon', 'trLeftHTML'].map(grab).join('\n'), c);
+vm.runInContext('var TRUCK_REVIEW_HOURS=2; var TRUCK_REVIEW_SOON_MIN=30;\n' + ['pktClock', 'truckReviewSince', 'truckReviewDue', 'trLeftTxt', 'trSoon', 'trLeftHTML'].map(grab).join('\n'), c);
 const gp = '2026-11-30T09:15:00.000Z', due = c.truckReviewDue({ gatePassAt: gp });
 eq('due is 2 hours after the gate pass', due, '2026-11-30T11:15:00.000Z');
 eq('...or after a later QA pass', c.truckReviewDue({ gatePassAt: gp, qa: { recordedAt: '2026-11-30T09:45:00.000Z' } }), '2026-11-30T11:45:00.000Z');

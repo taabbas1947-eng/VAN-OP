@@ -23831,6 +23831,31 @@
      "p": "The card reads the DC as it is now: the present Kg when a later fix lowered it, not to invoice when the product is off the DC, and to follow the later card when it moved again. Later fixes of the other 5 kinds still send Finance nothing, so a card already signed is not renewed."
     }
    ]
+  },
+  {
+   "id": "D-459",
+   "title": "Batches add up, Pakistan time, small quantities, and boxes whose order went (2026-12-22o)",
+   "owner": "Tahir, 17 Dec 2026 (A19 of the Pending List): fix the audit's faults",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn fifoAlloc, exactKg, pktClock, fmt, goneSay",
+    "tests/small1222o.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Batches of a truck: the take from each packing run is exact. The same exact Kg are shown and written on the DC or inspection row, so the rows add up to the truck and a cancelled truck or a withdrawn inspection puts back exactly what was taken. A run with 0.5 Kg or less ready is not on the picker, so a truck does not take it. The truck itself is in whole Kg, so with part Kg the rows can differ from it by less than 1 Kg. A batch changed at loading (Bags show a different batch) keeps its exact Kg too. A typed quantity is whole Kg, except all that is ready on a run, which is taken as shown. The truck itself stays in whole Kg. On 22 Dec 1 of 572 runs held part of a Kg, and none with stock left."
+    },
+    {
+     "p": "Time: pktClock gives Pakistan time (UTC+5) for showing, on any device. Stamps are still stored in UTC. TODAY is already UTC+5, so months are read from it with the UTC getters; before, a PO number or Q.C. No. made after 7 pm on the last day of a month could take the next month. A wrong clock on the device itself is not corrected. After the review: the asked, sent and approved dates on the fix, move, DC and free sample sheets and the Action Log also follow Pakistan time, and fyKey (the financial year of a batch number) reads Pakistan's date."
+    },
+    {
+     "p": "fmt shows a quantity under 0.5 with 2 decimals at most; under 0.005 it is 0. Places that round before fmt still show 0; no order, batch or truck under 0.5 existed on 22 Dec."
+    },
+    {
+     "p": "If the order, product or batch is gone when a box is redrawn or saved, the box closes and says nothing was saved (goneSay): RM check, RM received, Pack, open a batch, an edit in place."
+    }
+   ]
   }
  ]
 }

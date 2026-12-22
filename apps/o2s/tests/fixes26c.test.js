@@ -115,7 +115,7 @@ function rwWorld(role, answer) {
   b.toast = m => b.toasts.push(String(m));
   b.$ = () => ({ set innerHTML(v) { b.html = v; }, classList: { add() {} } });
   vm.createContext(b);
-  vm.runInContext([grab('coaCtx'), grab('qcAudit2'), grab('coaRework'), grab('reworkOpen'), grab('openReworkLot'), grab('reworkDone')].join('\n'), b);
+  vm.runInContext([grab('localDateOf'), grab('coaCtx'), grab('qcAudit2'), grab('coaRework'), grab('reworkOpen'), grab('openReworkLot'), grab('reworkDone')].join('\n'), b);
   return b;
 }
 { const w = rwWorld('Plant Manager', ''); w.coaRework();

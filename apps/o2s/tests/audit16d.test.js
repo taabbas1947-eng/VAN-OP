@@ -25,7 +25,7 @@ function render(state) {
   const box = {
     console, state, Date, JSON, Object, Array, String, Set,
     window: { open: () => ({ document: { write: h => { html += h; }, close() {} }, focus() {} }) },
-    toast: () => {}, fmt: n => String(n), _pe: x => String(x == null ? '' : x),
+    toast: () => {}, fmt: n => String(n), packFmt: n => String(n), localDateOf: x => String(x || '').slice(0, 10), _pe: x => String(x == null ? '' : x),
     sigName: s => String((s && s.name) || ''), printPolicyOL: () => ({ mode: 'noprint' }),
     printDoc: (t, meta, body) => { html += meta + body; }, _docHead: () => '', VAN_LOGO_REAL: '', VAN_FOOTER: '',
     evLag: () => null, _tx: x => String(x || ''),
@@ -93,7 +93,7 @@ const req = t => (t.match(/Required on the pack[^]*?(?=Sample|Inspector|$)/g) ||
 /* mutation: the old line (first run for older records) must fail the first check */
 { const mut = src.replace(/var _new=runs\.some\(function\(p\)\{ return p\.bagMfg; \}\);/, 'var _new=runs.some(function(p){ return p.bagMfg; }); if(!_new) runs=[];');
   let html = ''; const box = { console, state: (() => { const s = base(); s.inspections = [insp(['RB'], '2026-08-13')]; return s; })(), Date, JSON, Object, Array, String, Set,
-    window: { open: () => ({ document: { write: h => { html += h; }, close() {} }, focus() {} }) }, toast: () => {}, fmt: n => String(n), _pe: x => String(x == null ? '' : x),
+    window: { open: () => ({ document: { write: h => { html += h; }, close() {} }, focus() {} }) }, toast: () => {}, fmt: n => String(n), packFmt: n => String(n), localDateOf: x => String(x || '').slice(0, 10), _pe: x => String(x == null ? '' : x),
     sigName: s => String((s && s.name) || ''), printPolicyOL: () => ({ mode: 'noprint' }), printDoc: (t, m, b) => { html += m + b; }, _docHead: () => '', evLag: () => null, _tx: x => String(x || '') };
   box.globalThis = box; vm.createContext(box); vm.runInContext(mut, box); try { box.printInspect('PO1'); } catch (e) {}
   ok('mutation check: the pre-16d behaviour is caught', mut !== src && /VAN6HE001/.test(html.replace(/<[^>]*>/g, ' '))); }

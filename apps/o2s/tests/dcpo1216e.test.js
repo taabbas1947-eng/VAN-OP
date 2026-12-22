@@ -16,7 +16,7 @@ const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   CORRECT_REASONS: [{ k: 'wrongrec', t: 'Wrong record' }], correctReasonText: k => k,
   printDC() {}, srvUpToDate: async () => true, _pmvSheetOpen: () => false,
   $: id => el[id] || (el[id] = { classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => null } };
-vm.createContext(ctx); vm.runInContext(src, ctx);
+vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src, ctx);
 const fresh = () => JSON.parse(FX);
 const DSP = 'DSPmwq8pk1dpw1uyb', AT = '2026-12-16T13:00:00.000Z', RID = 'SHmwq8pk1f5o4rxn', GID = 'SHmwq8pk1etaeaoq', PO = 'COBO-2611-9374', GLID = 'O84_6061-fvpnL0';
 const SHOAIB = { name: 'Shoaib', user: 'shoaib', role: 'Warehouse' }, PM = { name: 'Plant Mgr', user: 'pm1', role: 'Plant Manager' };

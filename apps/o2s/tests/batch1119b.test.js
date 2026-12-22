@@ -77,7 +77,7 @@ const base = () => { const c = { console, Math, String, JSON, Date, Object, Arra
     { id: 'VR-4', list: 'packingLog', how: 'x', why: '', by: 'System', at: '2026-11-19', row: { id: 'PK8', po: 'P2', brand: 'B', kg: 1 } } ] };
   const c = { console, Math, String, JSON, state: st, RegExp };
   vm.createContext(c);
-  vm.runInContext(['lineHistory', 'batchVoidedHTML'].map(grab).join('\n') + '\nfunction fmt(n){ return String(n); }\nfunction qsEsc(s){ return String(s==null?"":s).replace(/</g,"&lt;"); }'
+  vm.runInContext(['localDateOf', 'lineHistory', 'batchVoidedHTML'].map(grab).join('\n') + '\nfunction fmt(n){ return String(n); }\nfunction qsEsc(s){ return String(s==null?"":s).replace(/</g,"&lt;"); }'
     + '\nfunction lotBaseNo(p){ return p.baseBatchNo||""; }\nfunction lineFacts(){ return {sh:[]}; }\nfunction unitOf(){ return "Kg"; }\nfunction saleLeft(){ return false; }', c);
   const E = c.lineHistory({ po: 'P1', lines: [{ id: 'L1', brand: 'B' }] }, { id: 'L1', brand: 'B' }).map(e => e.txt).join(' | ');
   ok('F6: the order History shows a voided packing run with how and why', /Packing run 500 from batch VB1 kept as <b>voided<\/b>: Duplicate repair on load/.test(E));

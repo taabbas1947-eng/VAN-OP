@@ -6,10 +6,10 @@ const eq = (got, want, name) => ok(name, JSON.stringify(got) === JSON.stringify(
 const modal = { innerHTML: '', className: '', classList: { add() {}, remove() {} } };
 let toasts = [], saves = 0;
 const sb = { console, $: id => id === 'modal' ? modal : { classList: { add() {}, remove() {} } },
-  fmt: x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','), toast: m => toasts.push(m), save: () => saves++, closeModal() {}, render() {},
+  packFmt: x => String(x), fmt: x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','), toast: m => toasts.push(m), save: () => saves++, closeModal() {}, render() {},
   nid: p => p + Math.random().toString(36).slice(2, 6), correctTypeLabel: t => t, correctReasonText: k => k, _pe: x => String(x), hardRole: r => sb.state.role === 'COO' || r.includes(sb.state.role), state: {} };
 vm.createContext(sb);
-vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotById', 'recordCorrection', 'logAction', 'bpEsc', 'bpId', '_av', '_uRole', 'bfxMayRequest', 'bfxMayDecide', 'bfxFor', 'bfxPending', 'bfxRowHit', 'bfxImpact', 'bfxApply', 'bfxOpen', 'bfxRender', 'bfxSubmit', 'bfxJobs', 'bfxReview', 'bfxDecide', 'bfxCell', 'bfxChecks', 'bfxFollowBuild', 'bfxFollowText', 'bfxFollowMay', 'bfxFollowJobs', 'bfxFollowOpen', 'bfxFollowDone', 'bfxJs', 'fyKey', 'validateBatchNo'].map(grab).join('\n') + '\nvar bfxForm=null, bfxNote="", bfxFNote="";', sb);
+vm.runInContext(['localDateOf', 'lotBaseNo', 'lotBrandNo', 'lotById', 'recordCorrection', 'logAction', 'bpEsc', 'bpId', '_av', '_uRole', 'bfxMayRequest', 'bfxMayDecide', 'bfxFor', 'bfxPending', 'bfxRowHit', 'bfxImpact', 'bfxApply', 'bfxOpen', 'bfxRender', 'bfxSubmit', 'bfxJobs', 'bfxReview', 'bfxDecide', 'bfxCell', 'bfxChecks', 'bfxFollowBuild', 'bfxFollowText', 'bfxFollowMay', 'bfxFollowJobs', 'bfxFollowOpen', 'bfxFollowDone', 'bfxJs', 'fyKey', 'validateBatchNo'].map(grab).join('\n') + '\nvar bfxForm=null, bfxNote="", bfxFNote="";', sb);
 const fresh = () => { toasts = []; sb.state = { role: 'Production Manager', currentUser: { name: 'Majid', username: 'majid' },
   batches: [{ id: 'B1', batchNo: 'HG26036', openedDate: '2026-09-25' }],
   packingLog: [

@@ -18,7 +18,7 @@ const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   CORRECT_REASONS: [{ k: 'wrongrec', t: 'Wrong record' }], correctReasonText: k => k,
   srvUpToDate: async () => true, _pmvSheetOpen: () => false,
   $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => null }, state: {} };
-vm.createContext(ctx); vm.runInContext(src, ctx);
+vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src, ctx);
 const PO = 'VG-FM-2610-1371', AT = '2026-12-04T10:00:00.000Z';
 const fresh = () => ({
   batches: [

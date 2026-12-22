@@ -18,7 +18,7 @@ ok('D3: no toast names Data Fix, Users & Access or Master Data', !/toast\('You n
 ok('D3: FOC samples on Today and in the Guide', /title:'FOC sample to approve'/.test(html) && /return 'FOC samples'/.test(grab('acStageOf')) && !/title:'Free sample/.test(html));
 ok('D3: the QA screen is QA inspection', /\{id:'qa', name:'QA inspection'/.test(html) && /<h1>QA inspection<\/h1>/.test(html));
 ok('D3: report fields say Kg/L', /l:'Output Kg\/L'/.test(html) && !/l:'(Output|Packed|Planned|Produced|Disposed) kg'/.test(html));
-ok('D3: certificates keep Kg', /c\.quantity=fmt\(Math\.round\(\+lot\.qty\|\|0\)\)\+' Kg';/.test(html));
+ok('D3: certificates keep Kg', /c\.quantity=fmt\(\+lot\.qty\|\|0\)\+' Kg';/.test(html));
 /* D4 colours */
 ok('D4: a wait is amber 1-6 days, red from 7, on Today and Your people', /g\.days>=7\?'late':'warn'/.test(html) && /g\.days>=7\?' late':\(g\.days>0\?' warn':''\)/.test(html) && /worst>=7\?'st-over':\(worst>=1\?'st-late':'st-ok'\)/.test(html));
 ok('D4: the top bar is one line from 900px', /@media \(min-width:900px\)\{\.qs-nav\{grid-row:1;grid-column:2;justify-content:flex-end;flex-wrap:nowrap\}/.test(html));

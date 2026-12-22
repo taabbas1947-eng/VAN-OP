@@ -49,13 +49,14 @@ These need a person in the team to act or answer. Status since the date given is
 - [ ] **P11. The 2 old Vibrant lines still to ship:** COBO-2612-1658 (2,000 L) and DLR-PB-SHE-013-2612-8200 (200 L). They keep the name Vibrant when packed (15 Dec).
 - [ ] **P12. You: monthly client sales targets** in Sales & Budget, which the Morning view reads (21 Oct).
 - [ ] **P13. You: commit the handoff file.** The live-check line of build 2026-12-16i was written after your push; it goes with your next commit.
-- [ ] **N1. Must-read notes for the team, written at the end of this run of builds** (Tahir, 22 Dec: "a customized must read note for everyone relevant to them"; keep building first). Each person gets their own note when they sign in: what changed in their work, and what they must do. O2S already has the brief at sign-in that is read and signed, by role; it needs a text for each person. Tahir approves the texts first. Collected so far, builds 22i to 22n:
+- [ ] **N1. Must-read notes for the team, written at the end of this run of builds** (Tahir, 22 Dec: "a customized must read note for everyone relevant to them"; keep building first). Each person gets their own note when they sign in: what changed in their work, and what they must do. O2S already has the brief at sign-in that is read and signed, by role; it needs a text for each person. Tahir approves the texts first. Collected so far, builds 22i to 22o:
   - Saad: ask Supplied on the wrong PO for DC 5357, to PO 710. The SO # on a truck cannot be another PO's. Less than 1 bag is not stock. Closed-short stock: 3 answers. Mark Maxim's 6 Grain Set and Max Amino lines waiting for the client.
   - Shoaib and Zain: print DC 5357 again after the fix and file it. The bags are not here (count and where they went). Print DC 5310 again (P8). Which of the 6 DC fixes to pick.
   - Fahim: approve the DC 5357 fix first, then the close of RUD2682401. Approve or refuse The bags are not here.
   - Ismail and Basit: New order is read back before it is saved. Invoice DC 5357 on PO 710, and sign the card. Mark DCs invoiced (U2).
   - Yawar: risky new orders come to the CFO to check. Correct the PO now has the ERP SO #.
   - Majid and Production: pack Tervalis only on PO 710. Finished batches with a little left. Majid also: P3 and P4.
+  - Shoaib, Zain and Saad (22o): a batch may show part Kg, for example 5.5; that is right, do not round it by hand.
   - The KAMs and QA: collect at the end from the change log.
 
 ## 3. Built, but not yet used or confirmed by the real people
@@ -246,9 +247,11 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
 - [x] A18b. A truck was recorded on the wrong PO (DC 5357, Rudolf, Tervalis 8,160 Kg: on RUD2682401, belongs to PO 710), and no screen could move it.
 
-  Done 22 Dec 2026, build 2026-12-22m (D-456, D-457, rule R-070), not pushed. Tahir picked option 3: a 6th fix in Fix a delivered DC, Supplied on the wrong PO, and a stop when a truck's SO # is on another PO. The CFO and the COO can now correct an order's ERP SO #. Build 2026-12-22n (D-458, Tahir: yes, add it): Finance gets a card on Today for this fix. Still to do by the team after the push: Saad asks it for DC 5357, Fahim approves it, then the close of RUD2682401.
+  Done 22 Dec 2026, build 2026-12-22m (D-456, D-457, rule R-070), pushed 22 Dec. Tahir picked option 3: a 6th fix in Fix a delivered DC, Supplied on the wrong PO, and a stop when a truck's SO # is on another PO. The CFO and the COO can now correct an order's ERP SO #. Build 2026-12-22n (D-458, Tahir: yes, add it): Finance gets a card on Today for this fix. Still to do by the team after the push: Saad asks it for DC 5357, Fahim approves it, then the close of RUD2682401.
 
-- [ ] **A19. ← RESUME HERE.** Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
+- [x] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
+
+  Done 22 Dec 2026, build 2026-12-22o (D-459), not pushed. Batches of a truck keep their exact Kg; times and dates follow Pakistan time; a quantity under 0.5 shows; a box whose order is gone closes and says so. Reviewed twice. Next: section 7B, E1 and E2, on the option Tahir picks.
 
 **Screens (UX/UI)**
 
@@ -267,6 +270,45 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [ ] X13. Cancel shipment asks "Cancel this shipment?" first and only then says it is already delivered (cancelShip o2s.html:24495).
 - [ ] X14. On a phone, the keyboard can cover the Save button in a box (90vh, not 90dvh).
 - [ ] X15. Small: short forms not explained on job cards (COA, DC, PR, RM, Bilty); a card titled only "Run"; light grey text below contrast in 2 places; tables that scroll sideways give no hint; 4 stacked style layers in the CSS make look changes slow.
+
+## 7B. Wrong entries: Production and Supply Chain (audit of 22 Dec 2026)
+
+Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every task was opened and tried on a copy of the live data. Result: O2S stops too much quantity, but it does not help the person see which PO, batch, bag number or day. The full table is in the repo: apps/o2s/docs/ENTRY-RISK-AUDIT-2026-12-22.md. Worst first. A screen change waits for Tahir's pick of the drawn options.
+
+- [ ] E1. Pack: show the received date, the pack price and how far each PO is, and say which to fill first (no order holds a due date). 23 of the 52 open lines have a twin (same client, same product).
+- [ ] E2. Read back before saving, in Pack and on both truck sheets: PO, product, packs, batch, bag number, vehicle.
+- [ ] E3. Trucks: nothing ticked by itself when a customer has 2 or more POs ready; closed-short leftovers tagged and not ticked. 8 of the 14 POs on Ready to ship are such leftovers.
+- [ ] E4. Bag number: buttons with the brand's last numbers; a blank or a wrong shape refused; no warning on the right number.
+- [ ] E5. The same packing entered twice: stop until a note is written.
+- [ ] E6. SO # on a truck: when the PO has its own number, no other is accepted.
+- [ ] E7. Review truck: products grouped by PO, with its date and SO #; the planner cannot review their own truck.
+- [ ] E8. Refuse dates that cannot be true: packed before the batch was made; a truck dated before its packing.
+- [ ] E9. Open batch: leave out closed-short lines; check the batch letters and the plan against the product.
+- [ ] E10. Reconcile and Finished batches with a little left: no quantity filled in; a large write-off goes to the Plant Manager. The limit is Tahir's to set.
+- [ ] E11. RM check: nothing picked beforehand; a Partial with no amount refused.
+- [ ] E12. Edit a delivered truck: the DC number fixed; reason and approval for the rest.
+- [ ] E13. Whole bags on trucks and stock moves, except bulk packs.
+- [ ] E14. Vehicle and driver from a list of past ones; a warning when the same vehicle has a DC that day.
+- [ ] E15. Trucks, smaller: a reason on Cancel; bags counted at loading; destination required; 20 and 25 ton sizes.
+- [ ] E16. No batch picked beforehand on Recycle, Merge and Add missing production; Pack from this batch on the Run card keeps its PO.
+- [ ] E17. Records that look wrong today (section 6 of the audit): ask Saad, Ismail, Majid and Jawad, then correct.
+- [x] E18. The same walk for QA, Lab, Finance, KAM, CFO, Plant Manager and COO. Done 22 Dec 2026: E19 to E34.
+- [ ] E19. New order: compare the quantity with the customer's last orders, show the order value, send a big jump to the CFO. Today 10 times the quantity saves with no question.
+- [ ] E20. New order: a near copy of an order (same customer, products and quantities, or 1 digit changed in the PO number) must be confirmed.
+- [ ] E21. Correct the PO, price: limits, last price beside it, totals worked out again, Finance told. Today 0 and minus 5 are accepted.
+- [ ] E22. Invoiced tick: check the number's shape, stop a number already used, show the DC's value.
+- [ ] E23. Approval sheets show the comparison (truck release, purchase request, close short, acknowledge), so the approver can see a mistake.
+- [ ] E24. Correct a record, add missing PO: the same checks as New order.
+- [ ] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true.
+- [ ] E26. Finance reads back the prices it typed. Tahir decides, it is an access choice.
+- [ ] E27. COA: a result outside its spec cannot be marked FIT by hand. Real case: HG26043-L1 (humic acid and K2O swapped, both FIT, signed by all).
+- [ ] E28. COA: compare with the product's usual results and ask about one far away.
+- [ ] E29. COA: batch, lot, product and quantity come from the lot, not typed; a Q.C. No. used on another batch is pointed out.
+- [ ] E30. COA: a changed spec or a removed test needs a reason and the QCM, and does not become the product's standard by itself.
+- [ ] E31. Review and approve COA: what is odd is listed at the top.
+- [ ] E32. QA defects: at or over the reject number, no pass without the QCM; bags checked not more than the lot. Ask QA first what they type there.
+- [ ] E33. QA price and pack size compared with the PO; a difference must be answered.
+- [ ] E34. No inspection or test dated before the thing was made; dots are not a reason.
 
 ## 8. Parked by you, other modules and security
 

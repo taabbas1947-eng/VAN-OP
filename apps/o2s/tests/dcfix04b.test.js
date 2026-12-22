@@ -16,7 +16,7 @@ const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   CORRECT_REASONS: [{ k: 'wrongrec', t: 'Wrong record' }, { k: 'keying', t: 'Keying' }], correctReasonText: k => k,
   printDC() {}, srvUpToDate: async () => true, _pmvSheetOpen: () => false,
   $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => null }, state: {} };
-vm.createContext(ctx); vm.runInContext(src, ctx);
+vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src, ctx);
 const fresh = () => JSON.parse(FX);
 const pk = (s, id) => s.packingLog.find(p => p.id === id);
 const bt = (s, no) => s.batches.find(x => x.batchNo === no);

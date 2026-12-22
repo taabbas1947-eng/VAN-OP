@@ -2899,7 +2899,8 @@
     "tests/dctick1216f.test.js",
     "fn dcfWrongPoTargets, dcfWrongPoWhyNot, dcfRowLots",
     "D-456",
-    "tests/wrongpo1222m.test.js"
+    "tests/wrongpo1222m.test.js",
+    "D-458"
    ],
    "blocks": [
     {
@@ -2947,7 +2948,7 @@
        },
        {
         "role": "Roles touched",
-        "text": "Must read and sign card on Today: Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; for every kind also Production Manager, Production and QA Inspector (not the asker or the approver). Type your name as it shows, sign.",
+        "text": "Must read and sign card on Today: Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; for every kind also Production Manager, Production and QA Inspector; for Supplied on the wrong PO also Finance and the Finance Desk Officer, with what to invoice (not the asker or the approver). Type your name as it shows, sign.",
         "kind": "task",
         "rule": "R-036"
        },

@@ -49,6 +49,14 @@ These need a person in the team to act or answer. Status since the date given is
 - [ ] **P11. The 2 old Vibrant lines still to ship:** COBO-2612-1658 (2,000 L) and DLR-PB-SHE-013-2612-8200 (200 L). They keep the name Vibrant when packed (15 Dec).
 - [ ] **P12. You: monthly client sales targets** in Sales & Budget, which the Morning view reads (21 Oct).
 - [ ] **P13. You: commit the handoff file.** The live-check line of build 2026-12-16i was written after your push; it goes with your next commit.
+- [ ] **N1. Must-read notes for the team, written at the end of this run of builds** (Tahir, 22 Dec: "a customized must read note for everyone relevant to them"; keep building first). Each person gets their own note when they sign in: what changed in their work, and what they must do. O2S already has the brief at sign-in that is read and signed, by role; it needs a text for each person. Tahir approves the texts first. Collected so far, builds 22i to 22n:
+  - Saad: ask Supplied on the wrong PO for DC 5357, to PO 710. The SO # on a truck cannot be another PO's. Less than 1 bag is not stock. Closed-short stock: 3 answers. Mark Maxim's 6 Grain Set and Max Amino lines waiting for the client.
+  - Shoaib and Zain: print DC 5357 again after the fix and file it. The bags are not here (count and where they went). Print DC 5310 again (P8). Which of the 6 DC fixes to pick.
+  - Fahim: approve the DC 5357 fix first, then the close of RUD2682401. Approve or refuse The bags are not here.
+  - Ismail and Basit: New order is read back before it is saved. Invoice DC 5357 on PO 710, and sign the card. Mark DCs invoiced (U2).
+  - Yawar: risky new orders come to the CFO to check. Correct the PO now has the ERP SO #.
+  - Majid and Production: pack Tervalis only on PO 710. Finished batches with a little left. Majid also: P3 and P4.
+  - The KAMs and QA: collect at the end from the change log.
 
 ## 3. Built, but not yet used or confirmed by the real people
 
@@ -238,7 +246,7 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
 - [x] A18b. A truck was recorded on the wrong PO (DC 5357, Rudolf, Tervalis 8,160 Kg: on RUD2682401, belongs to PO 710), and no screen could move it.
 
-  Done 22 Dec 2026, build 2026-12-22m (D-456, D-457, rule R-070), not pushed. Tahir picked option 3: a 6th fix in Fix a delivered DC, Supplied on the wrong PO, and a stop when a truck's SO # is on another PO. The CFO and the COO can now correct an order's ERP SO #. Still to do by the team after the push: Saad asks it for DC 5357, Fahim approves it, then the close of RUD2682401.
+  Done 22 Dec 2026, build 2026-12-22m (D-456, D-457, rule R-070), not pushed. Tahir picked option 3: a 6th fix in Fix a delivered DC, Supplied on the wrong PO, and a stop when a truck's SO # is on another PO. The CFO and the COO can now correct an order's ERP SO #. Build 2026-12-22n (D-458, Tahir: yes, add it): Finance gets a card on Today for this fix. Still to do by the team after the push: Saad asks it for DC 5357, Fahim approves it, then the close of RUD2682401.
 
 - [ ] **A19. ← RESUME HERE.** Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
 

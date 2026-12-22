@@ -69,6 +69,13 @@ ok('...each record says where it was', row('57').poWas[0].po === 'RUD2682401' &&
 ok('...To invoice names 710 for that DC', run("invLines('D57')").map(x => x.po).join() === '710');
 { const c = run('state.corrections[0]'), n = run('state.fixNotices[0]'); ok('...the change is on record with who asked and who approved, and to be read and signed', c.op === 'FIX DC' && /Asked by Saad Jamal/.test(c.reason) && /Approved by Fahim/.test(c.reason) && n.fix === q.id && n.roles.indexOf('Warehouse') > -1);
   ok('...no price in the record or the notice', !/Rs \d|\b120\b/.test(JSON.stringify([c, n]))); }
+{ const card = (r, n, u) => { w.__r = r; w.__n = n; w.__u = u; run('state.role=__r; state.currentUser={name:__n,username:__u,role:__r}'); return run('dcfNoticeCard()').replace(/<[^>]+>/g, ' ').replace(/ +/g, ' '); };
+  const DO = 'What you do: invoice 8,160 Kg of Tervalis on DC 5357 on PO 710, at the price of PO 710. If it is already invoiced on PO RUD2682401 in the ERP, correct that invoice.';
+  ok('22n: Finance and the Finance Desk Officer get the card, with what to do', card('Finance', 'Muhammad Ismail', 'ismaeel').includes(DO) && card('Finance Desk Officer', 'Abdul Basit', 'basit').includes(DO));
+  card('Finance', 'Muhammad Ismail', 'ismaeel'); run("dcfSignTyped[state.fixNotices[0].id]='Muhammad Ismail'; dcfNoticeSign(state.fixNotices[0].id)");
+  ok('...signed once, it is gone for that person and stays for the other', card('Finance', 'Muhammad Ismail', 'ismaeel') === '' && card('Finance Desk Officer', 'Muhammad Ismail', 'ismaeel') === '' && card('Finance Desk Officer', 'Abdul Basit', 'basit').includes(DO));
+  ok('...the warehouse gets the card without that line; the CFO and the COO get none', /Must read and sign/.test(card('Warehouse', 'Muhammad Shoaib', 'shoaib')) && !/What you do/.test(card('Warehouse', 'Muhammad Shoaib', 'shoaib')) && card('CFO', 'Yawar', 'yawar') === '' && card('COO', 'Tahir', 'tahir') === '');
+  ok('...the other 5 fixes still do not go to Finance', ['batch', 'repack', 'missing', 'less', 'po'].every(k => run("dcfNoticeRoles('" + k + "')").indexOf('Finance') < 0)); as('fahim'); }
 ok('...the DC waits to be printed again', q.reprint && q.reprint.status === 'open');
 ok('...nothing is left to ship or inspect on either PO', run('state.orders.map(function(o){return readyLinesFor(o).length}).join()') === '0,0' && run('lineToInspectTotal(state.orders[1],state.orders[1].lines[0])') === 0);
 
@@ -79,6 +86,16 @@ run("state.orders[0].lines[0].shortClose={requestedAt:'2026-12-20T00:00:00Z',req
 ok('...a wrong fix can be put back, although a close waits on the first PO', run('state.dcFixes.length') === 2 && run('state.dcFixes[0].toPo') === 'RUD2682401');
 as('fahim'); run("openShortCloseReview('O1','A1')"); ok('...and the close sheet says to decide that fix first', /A fix to DC 5357 \(Supplied on the wrong PO\) is waiting/.test(text()));
 await run('approveDcFix(state.dcFixes[0].id)'); ok('...back as it was', fig(0) === '28160/28160/28145/28145' && fig(1) === '20010/20010/20000/20000' && row('57').po === 'RUD2682401');
+{ run("state.role='Finance Desk Officer'; state.currentUser={name:'Abdul Basit',username:'basit',role:state.role}"); const t = run('dcfNoticeCard()').replace(/<[^>]+>/g, ' ').replace(/ +/g, ' ');
+  ok('22n: put back: the new card says RUD2682401, the old one says it was changed again', /What you do: invoice 8,160 Kg of Tervalis on DC 5357 on PO RUD2682401/.test(t) && /Changed again: this product of DC 5357 is now on PO RUD2682401\. Follow the later card/.test(t) && !/invoice 8,160 Kg of Tervalis on DC 5357 on PO 710/.test(t)); }
+/* 22n, after the review: the card reads the DC as it is now */
+load(base(), 'saad'); ask('57'); run('submitDcFix()'); as('fahim'); await run('approveDcFix(state.dcFixes[0].id)');
+{ const fin = () => { run("state.role='Finance'; state.currentUser={name:'Muhammad Ismail',username:'ismaeel',role:state.role}"); return run('dcfNoticeCard()').replace(/<[^>]+>/g, ' ').replace(/ +/g, ' '); };
+  as('saad'); run("openDcFix('D57')"); run("dcfSet('kind','less',true)"); run("dcfSet('part','57|P2',true)"); run("dcfSet('kg','40')"); run("dcfSet('reason','1 bag stayed')"); run("state.shipments.push(Object.assign(JSON.parse(JSON.stringify(state.shipments[0])),{id:'58',brand:'Max Zinc',lid:'Z',po:'710',batches:[],kg:500}))"); run('submitDcFix()'); as('fahim'); await run('approveDcFix(state.dcFixes[0].id)');
+  ok('...40 Kg taken off later: the card says 8,120 and why', row('57').kg === 8120 && /invoice 8,120 Kg of Tervalis on DC 5357 on PO 710.*\(It was 8,160 Kg at this fix; the DC was corrected since\.\)/.test(fin()));
+  run("state.shipments.find(function(x){return x.id==='57'}).voided=true"); ok('...off the DC (a whole PO did not go, or the truck came back): do not invoice', /is no longer on DC 5357\. Do not invoice it/.test(fin()) && !/What you do/.test(fin()));
+  run("state.shipments.find(function(x){return x.id==='57'}).voided=false; (function(){ var q=state.dcFixes.find(function(x){return x.kind==='wrongpo'}); state.dcFixes.unshift(Object.assign({},q,{id:'LATER',approvedAt:'2099-01-01T00:00:00Z'})); })()");
+  ok('...moved there again: only the later card gives the instruction', /Changed again/.test(fin()) && !/What you do/.test(fin())); }
 
 /* 2. a run and an inspection that also cover other bags are split */
 load(mod(s => { s.packingLog[1] = lot('P2', 'RUD2682401', 'A1', 10000, { shipKg: 8160 }); s.orders[0].lines[0].packed = 30000; s.orders[0].lines[0].produced = 30000; s.inspections = [ins('I2', 'RUD2682401', 'A1', [['P1', 20000], ['P2', 10000]]), ins('I3', '710', 'B1', [['Q1', 20010]])]; }), 'saad');
@@ -154,6 +171,8 @@ ok('Correct on a shipment stops it too', run("(function(){ var h=''; for(var k i
 /* 6. Guide, change log, documentation */
 ok('Fix this on a DC names it', /or it went under the wrong PO','Fix a delivered DC'/.test(html));
 ok('the Guide: the fix, and the SO # rule', /<b>Supplied on the wrong PO<\/b>/.test(html) && /<h3>The SO # on a truck<\/h3>/.test(html) && /New on 22 Dec \(2026-12-22m\)/.test(html));
+ok('22n: the Guide says the same in How the app works', !/The COO, the QCM and Finance are not asked to sign/.test(H.grab('guideHow')) && /For the other 5 fixes Finance is not asked to sign/.test(html));
+ok('22n: change log, Guide and D-458', /ver:'2026-12-22n'/.test(html) && /New on 22 Dec \(2026-12-22n\)/.test(html) && html.indexOf('"id":"D-458"') > -1);
 ok('change log, D-456, D-457, R-070', /ver:'2026-12-22m'/.test(html) && html.indexOf('"id":"D-456"') > -1 && html.indexOf('"id":"D-457"') > -1 && /'The SO # on a truck':'R-070'/.test(html));
 report('Supplied on the wrong PO, and the SO # stop (2026-12-22m)');
 })().catch(e => { ok('ran to the end: ' + e.message + String(e.stack || '').slice(0, 300), false); report('Supplied on the wrong PO (2026-12-22m)'); });

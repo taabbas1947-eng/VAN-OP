@@ -21760,7 +21760,7 @@
      "p": "Every check runs again at approval on the records as they are then, after srvUpToDate; a change to the DC, the stock or the order lines since the ask (dcfSig) means refuse and ask again. The approval sheet shows every figure before and after, worked out on a copy (dcfPreview). The register row is CR + the fix id, so a fix is made once; audit AU, action log AL, notice FN carry the same id. Nothing is deleted; the DC keeps its number and is marked revised; Print DC again goes to the Warehouse (also Supply Chain and the Supply Chain Officer)."
     },
     {
-     "p": "Must read and sign (Tahir, 4 Dec 2026, panel): every fix goes to Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; a wrong batch, repacked or left-off fix also to Production Manager, Production and QA Inspector. Not the COO, the QCM or Finance (they see every fix in Checks and corrections). The asker and the approver are not asked to sign. It shows at the top of Today until the person types their name as it shows and signs (noticeSigns)."
+     "p": "Must read and sign (Tahir, 4 Dec 2026, panel): every fix goes to Warehouse, Supply Chain, Supply Chain Officer and the Plant Manager; a wrong batch, repacked or left-off fix also to Production Manager, Production and QA Inspector. Not the COO, the QCM or Finance (they see every fix in Checks and corrections). The asker and the approver are not asked to sign. It shows at the top of Today until the person types their name as it shows and signs (noticeSigns). (Changed by D-458 on 22 Dec 2026: Finance signs for Supplied on the wrong PO.)"
     },
     {
      "p": "Consequence of Q2: the COO covers the Plant Manager's jobs while he is away but does not hold dc.fix_approve, so a fix waits for his return; an Approve DC fix waiting 3 days is told to the COO. Test: dcfix04b.test.js (the DC 5310 records give the same figures as the hand fix of D-394)."
@@ -23777,7 +23777,7 @@
      "p": "The SO # on the DC: it takes the new PO's when that is a real ERP number; zeros on a Cobo order never replace it; a fix put back restores the number the DC had."
     },
     {
-     "note": "Known, left: Finance gets no card on Today for this fix (Tahir's rule of 4 Dec: Finance does not sign DC fixes). A complaint keeps the PO it was raised on. A packing entry saved in the same seconds as the approval can leave the order line's packed total behind its runs, as with a stock move."
+     "note": "Known, left: Finance gets a card since 2026-12-22n (D-458). A complaint keeps the PO it was raised on. A packing entry saved in the same seconds as the approval can leave the order line's packed total behind its runs, as with a stock move."
     }
    ]
   },
@@ -23805,6 +23805,30 @@
     },
     {
      "p": "After the reviews: an order that is closed, or closed short on every line with nothing left to ship, is not named; -1 numbers count with their first number; the message says the 3 things to do; the CFO and the COO can correct the ERP SO # of an order, because an order entered with a wrong one would have stopped the right truck with no way out. A number already on another order is refused there."
+    }
+   ]
+  },
+  {
+   "id": "D-458",
+   "title": "Finance reads and signs a DC that moved to another PO (2026-12-22n)",
+   "owner": "Tahir, 22 Dec 2026: 'Yes, add it'",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "DCF_NOTICE_ROLES.wrongpo, fn dcfFinanceTodo, dcfNoticeCard",
+    "tests/wrongpo1222m.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "The rule: when Supplied on the wrong PO is approved, Finance and the Finance Desk Officer get the Must read and sign card on Today, with what to do: invoice on the right PO at its price, or correct the ERP invoice. Each person signs for themself. This changes the rule of 4 Dec (Finance does not sign DC fixes) for this fix only, because the price can change."
+    },
+    {
+     "p": "The card names the PO whose price counts, not the price. The CFO is not on it."
+    },
+    {
+     "p": "The card reads the DC as it is now: the present Kg when a later fix lowered it, not to invoice when the product is off the DC, and to follow the later card when it moved again. Later fixes of the other 5 kinds still send Finance nothing, so a card already signed is not renewed."
     }
    ]
   }

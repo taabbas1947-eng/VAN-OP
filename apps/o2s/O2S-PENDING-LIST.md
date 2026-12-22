@@ -207,12 +207,14 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
   Done 21 Dec 2026, build 2026-12-21e (D-442). Tahir picked Option 1 (the Pack rules). Add missing packing now refuses a date after today (a Night shift may be dated tomorrow) and, on a line closed short, takes only bags packed on or before the close day, recorded as Packed after the close like the other packing screens. Still open (not A16): Add missing production and the Fix sheet's Record a packing run accept a date after today. Not pushed.
 
-  Follow-up done the same day, build 2026-12-21f (D-443), not pushed: Add missing production and the Fix sheet's Record a packing run also refuse a date after today (a Night shift may be dated tomorrow). Still open, for Tahir: the Correct button on a packing run can still set a future Mfg, expiry, date packed or bag month.
+  Follow-up done the same day, build 2026-12-21f (D-443), pushed 21 Dec (a647416): Add missing production and the Fix sheet's Record a packing run also refuse a date after today (a Night shift may be dated tomorrow). Still open, for Tahir: the Correct button on a packing run can still set a future Mfg, expiry, date packed or bag month.
 
-  Also done the same day, build 2026-12-21g (D-444), not pushed: the Correct button on a packing run takes no future date or bag month (Tahir: '1. Future only'); the printed month may be up to 3 months after the bag month, as on the Pack sheet (Tahir: 'Match the Pack sheet'); the expiry must come after the Mfg date.
+  Also done the same day, build 2026-12-21g (D-444), pushed 21 Dec (94b9d38): the Correct button on a packing run takes no future date or bag month (Tahir: '1. Future only'); the printed month may be up to 3 months after the bag month, as on the Pack sheet (Tahir: 'Match the Pack sheet'); the expiry must come after the Mfg date.
 
-- [ ] **A17. ← RESUME HERE.** Correct a record, Add shipment record: the delivered date is not checked; delivered before dispatch, or in the future, is accepted (o2s.html:7569).
-- [ ] A18. QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
+- [x] A17. Correct a record, Add shipment record: the delivered date is not checked; delivered before dispatch, or in the future, is accepted (o2s.html:7569).
+
+  Done 21 Dec 2026, build 2026-12-21h (D-445), not pushed. Tahir picked Option 1 (the Edit-truck rules). Add missing shipment now refuses a delivered date before the dispatch date or after today, with the words of Edit a truck; the delivered box opens empty, and empty means delivered the day the truck left. Same build (D-446, from QA's Ferti Huma report on PO 4224000021): the inspection screens now say what to do when the bags carry the customer's new price (do not mark Wrong price; the COO or CFO corrects the PO line's print price, then QA inspects again).
+- [ ] **A18. ← RESUME HERE.** QA and truck quantities allow part packs; 1,005 Kg of 10 Kg bags shows as about 101 bags on 3 screens counted 3 ways (o2s.html:23900, 24062, 24400, 14459).
 - [ ] A19. Small: the batch picker can show 11 when 10 is asked (rounding per run); some times use the device clock, not Pakistan time (COA time, lab noon cut-off); quantities under 0.5 show as 0; a few lookups fail if a refresh removed the order while a box was open.
 
 **Screens (UX/UI)**

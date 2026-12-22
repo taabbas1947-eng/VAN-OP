@@ -9018,3 +9018,14 @@ Start from A (people) and B (rulings) with Tahir, then build C1 a to c (design p
 - Pending List: line added under A16 (live doc and repo copy). A17 stays RESUME HERE.
 - No migration. After the push: "Reload O2S first. If you see only the old screen, wait for the newer-version banner."
 - Not pushed. Next: Tahir commits and pushes 21g; then A17.
+- Pushed by Tahir, 21 Dec 2026 (94b9d38); van-control-tower.onrender.com/o2s serves BUILD_ID 2026-12-21g. Next: A17.
+
+## 21 Dec 2026 (into 22 Dec), O2S, build 2026-12-21h: A17 (D-445) and the inspection price line (D-446). Not pushed.
+
+- Module: O2S. Files: apps/o2s/o2s.html; tests/delivdate1221h.test.js and tests/qaprice1221h.test.js (new); docs/System Documentation/decisions.json (D-445, D-446) and tests.json (2 rows, totals); O2S-PENDING-LIST.md (A17 ticked, 21f and 21g marked pushed, RESUME HERE on A18); this file.
+- A17 (Tahir: '1. Edit-truck rules'): Correct a record > Add missing shipment refuses a delivered date before the dispatch date or after today (saveShipEdit's words), before anything is written; the boxes' min and max say the same. After the review, the delivered box opens empty (dfStart), so a truck added for last week is no longer saved as delivered today.
+- D-446 (QA's report: Ferti Huma, PO 4224000021, expected 3,230, bags 3,450; Tahir: 'Yes, add the line'): not a fault, the expected price is the PO line's print price. The inspection screens now say: do not mark Wrong price, the COO or CFO corrects the PO line's print price, then inspect again. After the review: on the packed lot screen only when the run was packed at another price; also on the single-lot check (mrpCheckHtml); the packed lot amber box points to it. Guide warns COO and CFO that the correction changes the whole line. Live data (snapshot of 21 Dec): Tahir already corrected that line to 3,450 at 17:48 and QA passed the lot.
+- Tests: delivdate1221h 21 checks (15 fail on 21g), qaprice1221h 16 checks (9 fail on 21g). Suite: 199 files, 19,025 passed, 3 failed (date-bound nl1215a 2, nl1215b 1).
+- Independent review: 'Push, but know this'; findings 1 to 6 taken (above). Left: a date typed by keyboard may re-draw mid-typing (same as other date boxes in the app); the tests call dfSubmitShipment directly, not through the latest-records re-run (the code order is checked instead).
+- No migration. After the push: 'Reload O2S first. If you see only the old screen, wait for the newer-version banner.'
+- Not pushed. Next: Tahir pushes 21h. Tahir also asked (21 Dec) for an audit of the Needs-you list (138 items) and of Fahim's close-short approvals; that audit ran on the snapshot of 21 Dec, read only; its findings are in the next entry or the session report. Then A18.

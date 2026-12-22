@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "195 files with every check passed",
-        "18,988 checks passed (summed from each file's last count line), 21 Dec 2026, build 2026-12-21g"
+        "197 files with every check passed",
+        "19,025 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-21h"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "197",
+        "199",
         ""
        ]
       ]
@@ -1238,6 +1238,18 @@
         "The Correct button on a packing run (the real applyCorrect on CORRECT_ENTITY.packingLot): a Mfg date or date packed after today refused, a Night-shift run may carry tomorrow (an old Night run may not); a future bag month refused; the printed month up to 3 months after the bag month, as on the Pack sheet; expiry not empty, after Mfg; the 'Correct the month' route; an unrelated field still corrected on odd stored dates; a refusal saves nothing and puts the other fields back; the QA lock still wins; date box max (D-444).",
         "R-049",
         "38 passed, 0 failed (fails 26 checks on the 21f code)"
+       ],
+       [
+        "delivdate1221h.test.js",
+        "Correct a record, Add missing shipment (the real dfSubmitShipment and dfFormHtml): a delivered date before the dispatch date or after today is refused and nothing is written; the dispatch day, a later day and today are taken; empty still means delivered the day it left; the date boxes' min and max; the delivered box opens empty; Guide and D-445 (A17).",
+        "R-049",
+        "21 passed, 0 failed (fails 15 checks on the 21g code)"
+       ],
+       [
+        "qaprice1221h.test.js",
+        "The inspection screens (the real qcExpect): on a priced line, under the expected price, what to do when the bags carry the customer's new price; not on no-price or list-price lines, not on the printed sheet; on a packed lot only when the run was packed at another price; the single-lot check (mrpCheckHtml) and the amber box; Guide and D-446.",
+        "R-049",
+        "16 passed, 0 failed (fails 9 checks on the 21g code)"
        ]
       ]
      }

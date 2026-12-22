@@ -23407,6 +23407,67 @@
      "p": "After the independent review (21 Dec): Tahir ruled the printed month follows the Pack sheet ('Match the Pack sheet'; the other option, refusing a future printed month on Pack, Pack… and Divert too, was not taken); the Night allowance on the months and the Mfg date applies only to a run packed today or tomorrow, so an old Night run cannot take next month on a month's last day; the expiry cannot be emptied; the Guide note and rule sentence name the printed-month range, the Night allowance, and which roles change the Mfg date and expiry."
     }
    ]
+  },
+  {
+   "id": "D-445",
+   "title": "Add missing shipment checks the delivered date (2026-12-21h, A17)",
+   "owner": "Tahir, 21 Dec 2026: '1. Edit-truck rules' (O2S Pending List A17; 2 options shown)",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "O2S Pending List A17 (code audit of 17 Dec 2026)",
+    "fn dfSubmitShipment, dfFormHtml (shipment: date boxes min and max)",
+    "fn saveShipEdit (Edit a truck: the same 2 refusals)",
+    "fn guideMyJob (New on 21 Dec, 2026-12-21h), guideRules (Correct a record is by area)",
+    "tests/delivdate1221h.test.js",
+    "fn dfStart (shipment: the delivered box opens empty)"
+   ],
+   "blocks": [
+    {
+     "p": "What changed: Correct a record → Add missing shipment refuses a delivered date before the dispatch date ('Delivered date cannot be before the dispatch date') or after today ('Delivered date cannot be in the future'), the words of Edit a truck, before anything is written. An empty delivered date still means delivered the day the truck left. The dispatch box offers nothing after today; the delivered box nothing before the dispatch date or after today, with a line saying so."
+    },
+    {
+     "p": "Review of 21 Dec 2026: the delivered box used to open filled with today, so a truck added for last week was saved as delivered today unless the person also changed it. On Add missing shipment it now opens empty, which means delivered the day the truck left; the person types the real day only when it was later."
+    },
+    {
+     "p": "Option not taken: option 2, an empty delivered date meaning 'not delivered yet' (dispatched only). Not chosen; it would change what a backfill counts."
+    },
+    {
+     "p": "Not changed: the dispatch date rule (truckDateGate: 1 Jul 2026 to today); trucks already entered; who may add a missing shipment (COO, Plant Manager, Supply Chain). The old Record a shipment sheet (renderShipModal, saveShip) does not check its delivered date either, but nothing in the app opens it (checked 21 Dec 2026), so it was left alone."
+    }
+   ]
+  },
+  {
+   "id": "D-446",
+   "title": "The inspection screens say what to do when the bags carry the customer's new price (2026-12-21h)",
+   "owner": "Tahir, 21 Dec 2026: 'Yes, add the line' (after QA's report on Ferti Huma, PO 4224000021)",
+   "rules": [
+    "R-049"
+   ],
+   "status": "confirmed",
+   "src": [
+    "QA's report of 21 Dec 2026 (Ferti Huma 8 Kg, PO 4224000021, batch FH26010: expected PKR 3,230, bags Rs 3,450)",
+    "fn qcExpect (priced: the hint under the expected price), printPolicyOL (unchanged: the expected price is the PO line's printPrice)",
+    "fn guideMyJob (New on 21 Dec, 2026-12-21h, QA Inspector, COO, CFO)",
+    "tests/qaprice1221h.test.js",
+    "fn mrpCheckHtml (the single-lot check: the line under DOES NOT MATCH THE PO), renderPackInspect (the amber box)"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: not a fault. The expected price on the packed lot and truck inspection screens is the PO line's print price (printPolicyOL reads l.printPrice). The customer gave a new price of 3,450 and the bags were printed with it, but the PO line still said 3,230. The fix for that PO is a correction of the PO line's Print price by the COO or CFO (Correct on the line, logged with a reason); the screen then expects 3,450."
+    },
+    {
+     "p": "What changed: under the expected price on a priced line, the inspection screens now say: do not mark Wrong price; close the inspection, ask the COO or CFO to correct the PO line's print price, then inspect again. On the packed lot screen it shows only when the run was packed at a price other than the PO line's (and names that price); on the truck screen it shows on each priced line; on the single-lot check (opened from the QA queue) it shows under 'DOES NOT MATCH THE PO'. The packed lot screen's amber box, which says to fail a lot at a wrong price, now points at that line. Not on no-price or list-price lines; not on the printed inspection sheet, which prints the rule and not the figure."
+    },
+    {
+     "p": "Not changed: the invoice price per Kg on the line (a separate field; the CFO or COO sets it if the new price changes the invoice); the packing run's stored prices (the printed price the packer read stays the evidence; poPrintPrice keeps the figure the PO said at packing)."
+    },
+    {
+     "p": "Know this (review of 21 Dec 2026): the correction changes the print price for the whole PO line. Bags of that line packed earlier at the old price would then read as wrong on an inspection, a complaint or a move between POs. So correct only the line the new bags were packed for. On PO 4224000021 the new price is on its own line (Ferti Huma, 6,800 Kg); the COO corrected that line to 3,450 on 21 Dec 2026 and QA passed the lot the same day (seen in the snapshot of 21 Dec). The earlier line stays at 3,230."
+    }
+   ]
   }
  ]
 }

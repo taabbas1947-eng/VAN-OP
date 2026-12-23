@@ -23,7 +23,7 @@ const JOB_ROLES = {
   'Pack QC': ['QA Inspector'], 'Add reason': ['Plant Manager'], 'Ship': ['Supply Chain'], 'Approve customer': ['CFO'],
   'Customer sent back': null, 'Approve move': ['Plant Manager'], 'Move refused': null, 'Check after move': ['Supply Chain'],
   'Approve DC fix': ['Plant Manager'], 'DC fix refused': null, 'Print DC again': ['Warehouse', 'Supply Chain', 'Supply Chain Officer'],   /* 2026-12-04b (D-395) */
-  'Approve production fix': ['Plant Manager'], 'Check production fix': ['Production Manager'], 'Production fix refused': null, 'Allow bag number': ['Production Manager'], 'Bag number answered': null,   /* 2026-12-04d (D-396) */
+  'Approve production fix': ['Plant Manager'], 'Check production fix': ['Production Manager'], 'Production fix refused': null, 'Allow bag number': ['Production Manager'], 'Wrong PO: next step': ['Supply Chain', 'COO'], 'Bag number answered': null,   /* 2026-12-04d (D-396) */
   /* 2026-12-15a (D-402 to D-404): customer will not lift, and Fix this. Fix asked goes to the role that does the fix; Fix answered to the person who asked */
   'Withdraw inspection for a case': ['QA Inspector'], 'Release packed stock': ['Production Manager'], 'Approve part release': ['Plant Manager'],
   'Bags emptied or relabelled': ['Production'], 'Decide the short close': ['Supply Chain'], 'Closed short, packed stock here': ['Supply Chain', 'Warehouse'], 'Approve stock not here': ['Plant Manager'], 'Check new order': ['CFO', 'COO'],   /* 2026-12-22k */ 'Not lifted case raised': ['KAM', 'Production Manager', 'Plant Manager'],
@@ -76,7 +76,7 @@ const ESC_TO = {
   'Pack': 'Production Manager', 'Pack from base': 'Plant Manager', 'Stuck at packing': 'COO', 'Leftover of a batch': 'Plant Manager', 'Check new order': 'COO', 'Approve stock not here': 'COO', 'Closed short, packed stock here': 'COO', 'Check after move': 'Plant Manager',
   'Duplicate number': 'Plant Manager', 'Lab test': 'QCM',
   'Approve DC fix': 'COO', 'Print DC again': 'Plant Manager',   /* 2026-12-04b (D-395) */
-  'Approve production fix': 'COO', 'Check production fix': 'Plant Manager', 'Allow bag number': 'COO',   /* 2026-12-04d (D-396) */
+  'Approve production fix': 'COO', 'Check production fix': 'Plant Manager', 'Allow bag number': 'COO', 'Wrong PO: next step': 'COO',   /* 2026-12-04d (D-396) */
   'Withdraw inspection for a case': 'Plant Manager', 'Release packed stock': 'Plant Manager', 'Approve part release': 'COO',   /* 2026-12-15a: 2 working days (nlEscalation in o2s.html) */
   'Bags emptied or relabelled': 'Production Manager', 'Decide the short close': 'COO',
   'Fix asked': 'COO'   /* 2026-12-15b (D-408): Fix asked escalates to the COO after 2 working days */

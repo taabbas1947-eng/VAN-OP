@@ -1430,6 +1430,22 @@
         "reviewTruck, sendBackTruck, approveRelease"
        ],
        [
+        "cancelledAt, cancelledBy",
+        "date-time, text",
+        "no",
+        "",
+        "When and by whom the truck was cancelled (2026-12-23h).",
+        "cancelShip"
+       ],
+       [
+        "poNextDone",
+        "object {by, user, at, why}",
+        "no",
+        "",
+        "On a cancelled truck: the wrong PO was settled another way, in words (2026-12-23h).",
+        "poNextDone"
+       ],
+       [
         "sentBack, sentBackHistory",
         "object, list",
         "no",
@@ -3362,7 +3378,7 @@
         "text",
         "yes",
         "",
-        "From line and to line (same customer, product and price).",
+        "From line and to line (same customer, product, pack size and printed price; the invoice price may differ since 2026-12-23h).",
         "submitMoveStock"
        ],
        [
@@ -3388,6 +3404,14 @@
         "",
         "Plant Manager approval.",
         "approveMove"
+       ],
+       [
+        "priceDiff",
+        "true or absent",
+        "no",
+        "",
+        "The invoice price of the 2 lines was not the same at the approval; Finance got a notice (FN + move id). No price is stored.",
+        "pmvFinanceNotice"
        ],
        [
         "refusedBy, refusedAt, refusedWhy",

@@ -1138,6 +1138,13 @@
         "none"
        ],
        [
+        "Wrong PO: next step",
+        "Supply Chain (and the COO when the COO must decide)",
+        "a truck cancelled after it was sent back for its PO; until all its Kg is asked to move, or replaced by the right PO's own bags on a new truck (moved bags are counted once; 1 move is shared by 2 cancelled trucks, oldest first), or somebody writes what was done",
+        "-",
+        "1 d, COO"
+       ],
+       [
         "Check after move",
         "Supply Chain",
         "move done, raw material check not done",
@@ -1676,6 +1683,12 @@
         "3 (from the day the job came: the day the line turned stuck, never before 15 Oct 2026)",
         "COO",
         "27a, Tahir 27 Oct 2026 (D-332). A line waiting for the client has no job, so nothing escalates."
+       ],
+       [
+        "Wrong PO: next step",
+        "1",
+        "COO",
+        "D-468 (Tahir, 23 Dec 2026)"
        ],
        [
         "Check after move",
@@ -4204,7 +4217,7 @@
      "note": "2026-12-23f (D-466, R-070): orderOwnSo gives the order's ERP SO # when it has the ERP form and the order is not Cobo. dispSoSync and mpSoSync write it into the truck sheet when it is drawn, on Next and on save; then it is not typed. When the order loses its number, soSync empties the field. soNotOwn refuses any other number for the record type shipment."
     },
     {
-     "note": "2026-12-23g (D-467, R-076): shipPoTwins lists the other POs of the same customer where the product is still open (not closed short, shipped less than ordered), without the POs on the same truck; the planner’s read back and the review both use it. tsPoAsk groups them for each PO on the truck; tsPoOpen keeps reviewTruck from signing until each has an answer, and a new PO in the choice asks again. tsPoRoute asks pmvWhyNot for every open line of each product on the right PO, and compares the room there with the Kg on the truck, to say whether the packed stock can move. sentBack.poAsk marks a truck sent back for its PO; truckFixed then needs a note. truckNobodyLeft is true when every login that may review (not the COO) planned, loaded, passed out or fixed the truck or changed a batch on it; truckReviewLapsed then returns true at once."
+     "note": "2026-12-23g (D-467, R-076): shipPoTwins lists the other POs of the same customer where the product is still open (not closed short, shipped less than ordered), without the POs on the same truck; the planner’s read back and the review both use it. tsPoAsk groups them for each PO on the truck; tsPoOpen keeps reviewTruck from signing until each has an answer, and a new PO in the choice asks again. tsPoRoute works out the next step for each product (2026-12-23h, D-468): load the bags already packed for the right PO; else move the stock (pmvWhyNot, and the room there); else both; else who decides. pmvPriceDiff is true when the invoice price, the net price or the FED mode differs; it no longer refuses a move, and approveMove then makes the Finance notice (pmvFinanceNotice; its text is worked out when shown, pmvFinanceTodo). approveMove stops when a price changed after the sheet was opened (pmvPriceKey). poNextList finds trucks cancelled because of their PO; poNextCalc counts the Kg still to put right for each cancelled truck and product. poNextNote puts a warning on the Ship and closed-stock jobs and on the truck sheets of the old PO (shipTag, shipReadRows), not when the right PO has its own bags packed. sentBack.poAsk marks a truck sent back for its PO; truckFixed then needs a note. truckNobodyLeft is true when every login that may review (not the COO) planned, loaded, passed out or fixed the truck or changed a batch on it; truckReviewLapsed then returns true at once."
     }
    ]
   },

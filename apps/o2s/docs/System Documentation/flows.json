@@ -1297,7 +1297,7 @@
        },
        {
         "role": "Plant Manager",
-        "text": "Product also open on another PO of the customer? The reviewer says which PO the truck is for; another PO or Not sure sends the truck back (R-076). Then: PO wrong, cancel the truck, Supply Chain asks to move the packed stock and the Plant Manager approves, and a new truck is planned; when O2S refuses the move, the COO decides. PO right, the fixer writes how they know. Nobody left to review it, because Saad and Shoaib both worked on it? It goes to the Plant Manager at once. Not reviewed within 2 hours of the gate pass? yes: the Plant Manager may approve without the review and the DC says so; no: wait for the review.",
+        "text": "Product also open on another PO of the customer? The reviewer says which PO the truck is for; another PO or Not sure sends the truck back (R-076). Then: PO wrong, cancel the truck; Supply Chain gets the job Wrong PO: next step; then load the bags already packed for the right PO, or Supply Chain asks to move the packed stock and the Plant Manager approves (another invoice price is allowed); then a new truck. A closed line, another printed price or pack size: the COO decides. PO right, the fixer writes how they know. Nobody left to review it, because Saad and Shoaib both worked on it? It goes to the Plant Manager at once. Not reviewed within 2 hours of the gate pass? yes: the Plant Manager may approve without the review and the DC says so; no: wait for the review.",
         "kind": "decision"
        },
        {
@@ -1707,7 +1707,8 @@
       "roles": [
        "Supply Chain",
        "Plant Manager",
-       "Production"
+       "Production",
+       "Finance"
       ],
       "steps": [
        {
@@ -1718,7 +1719,7 @@
        },
        {
         "role": "Supply Chain",
-        "text": "Allowed only to a PO of the same customer, same product, same price, same price on the bag, stock not on a truck, room on the other PO, no move already waiting on either line? yes: the request is saved and waits for the Plant Manager; no: refused with the reason.",
+        "text": "Allowed only to a PO of the same customer, same product and pack size, same price printed on the bag, stock not on a truck, room on the other PO, that PO and line not closed (the invoice price may differ since 2026-12-23h), no move already waiting on either line? yes: the request is saved and waits for the Plant Manager; no: refused with the reason.",
         "kind": "decision",
         "rule": "R-007"
        },
@@ -1739,6 +1740,12 @@
         "text": "Move refused job to the person who asked: read why.",
         "kind": "sendback",
         "rule": "R-011"
+       },
+       {
+        "role": "Finance",
+        "text": "Only when the invoice price of the 2 POs differs: Finance and the Finance Desk Officer read and sign a card that says which PO to invoice.",
+        "kind": "task",
+        "rule": "R-007"
        },
        {
         "role": "Supply Chain",
@@ -2400,6 +2407,12 @@
         "Approve close short",
         "Plant Manager",
         "3 days",
+        "COO"
+       ],
+       [
+        "Wrong PO: next step",
+        "Supply Chain",
+        "1 day",
         "COO"
        ],
        [

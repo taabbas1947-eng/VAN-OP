@@ -33,7 +33,7 @@
        [
         "Passed",
         "211 files with every check passed",
-        "19,903 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23g"
+        "19,958 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23h"
        ],
        [
         "Failed",
@@ -647,9 +647,9 @@
        ],
        [
         "stockmove.test.js",
-        "Move packed stock to another PO: same customer, product, price and bag price; Supply Chain asks, Plant Manager approves, the asker cannot.",
+        "Move packed stock to another PO: same customer, product, pack size and bag price, the invoice price may differ (D-468: Finance card, closed short line); Supply Chain asks, Plant Manager approves, the asker cannot.",
         "R-007, R-003",
-        "45 passed, 0 failed"
+        "68 passed, 0 failed"
        ],
        [
         "stuckbatches.test.js",
@@ -1333,7 +1333,7 @@
         "truckpo1223g.test.js",
         "The whole app is loaded: DC 5357 as it was, the question which PO the truck is for, each answer, a new PO after the answer, when nothing is asked, several POs, the planner and the review, nobody left to review, the planner's name on both truck plans; the question only on the open review sheet, the steps after a wrong PO, the sent-back sheet; Guide, D-467.",
         "R-076",
-        "58 passed, 0 failed (on the 23f code it stops)"
+        "90 passed, 0 failed (on the 23f code it stops)"
        ]
       ]
      }

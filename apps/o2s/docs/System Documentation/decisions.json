@@ -12439,7 +12439,7 @@
        ],
        [
         "Decision",
-        "Supply Chain asks, the Plant Manager approves; the asker can never approve. Only to a PO of the same client, same product, same price and FED mode, same print policy and pack size, neither PO closed, target acknowledged and with room; only stock not on a truck. No automatic RM or PR change (Supply Chain adjusts)."
+        "Supply Chain asks, the Plant Manager approves; the asker can never approve. Only to a PO of the same client, same product, same price and FED mode (changed on 23 Dec 2026, D-468: these 2 may differ), same print policy and pack size, neither PO closed, target acknowledged and with room; only stock not on a truck. No automatic RM or PR change (Supply Chain adjusts)."
        ],
        [
         "Options seen",
@@ -24174,7 +24174,40 @@
      "p": "Evidence, copy of 23 Dec 2026: of 137 reviews with a usable time, half were signed within 1.6 minutes of the gate pass or the QA pass, and 46 within 1 minute. No planner reviewed their own truck in the 84 trucks reviewed since 1 Nov, judged by role. About 32 of those 84 left while another PO of the customer was open for the same product (an estimate from the order and shipment records); DC 5357, which went on RUD2682401 instead of 710, is one of them."
     },
     {
-     "note": "Known, left: trucks planned before this build carry only the role of the planner, so that planner is not barred. The live list of logins had 2 reviewers on 23 Dec 2026 (Saad, Shoaib); an old login in one of these roles would bring the 2 hours back. A PO whose stock is already loaded on another truck still counts as open until that truck is released. Question for Tahir: when the truck is still here, the PO is wrong and O2S refuses the move (another price or a line closed short, as for DC 5357), what should the team do? Until it is answered the sheet says ask the COO."
+     "note": "Known, left: trucks planned before this build carry only the role of the planner, so that planner is not barred. The live list of logins had 2 reviewers on 23 Dec 2026 (Saad, Shoaib); an old login in one of these roles would bring the 2 hours back. A PO whose stock is already loaded on another truck still counts as open until that truck is released. What to do when O2S refuses the move was answered the same day: D-468."
+    }
+   ]
+  },
+  {
+   "id": "D-468",
+   "title": "Wrong PO, truck still here: packed stock may move at another invoice price (2026-12-23h)",
+   "owner": "Tahir, 23 Dec 2026: 'Yes, build it'",
+   "rules": [
+    "R-007",
+    "R-076"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pmvWhyNot, pmvPriceDiff, pmvPriceNote, pmvFinanceNotice, approveMove, renderMoveStock, renderMoveApprove",
+    "fn tsPoRoute",
+    "tests/stockmove.test.js, tests/truckpo1223g.test.js",
+    "fn poNextRows, poNextOpen, poNextItems, openPoNext, poNextDone, poNextNote, pmvFinanceTodo"
+   ],
+   "blocks": [
+    {
+     "p": "What was found: a delivered DC could go to another PO at another invoice price (D-456, 22 Dec), but the same stock at our gate could not, because the move of 7 Oct asked for the same price. In 67 product and PO pairs of past trucks, 11 could move."
+    },
+    {
+     "p": "The rule: the invoice price, the net price and the FED mode may differ. Supply Chain asks and the Plant Manager approves, never the person who asked. Both sheets say that the price differs; the figures show only to roles that see prices. Finance and the Finance Desk Officer read and sign a card that says which PO to invoice; it holds no price. Stock may leave a line that is closed short, but not one closed as Supplied from stock outside O2S, nor while its close or a count of missing bags waits. This changes the ruling of 7 Oct on the price only."
+    },
+    {
+     "p": "Still refused: another customer, product or pack size, another price printed on the bag, a free order against a sold one, a PO or line that is closed (the COO reopens it), a PO not acknowledged, no room."
+    },
+    {
+     "p": "The sheet of a truck on the wrong PO: enough packed for the right PO, load those bags; else move the stock; else load what is there and move the rest; else it names who decides. No room on the right PO means its full quantity is packed, so the COO is not needed. After the cancel the advice went away and Today said to ship the bags on the old PO again (found in the review), so Supply Chain gets the job Wrong PO: next step until the bags are on their way to the right PO; the COO has it too when the COO must decide. It counts Kg, so a small move does not close it. Limit: the job needs the reviewer's answer on Review truck; a truck sent back at Release, a rejected DC, or a right PO that is not in the choice makes no job, and the Guide says so."
+    },
+    {
+     "p": "Not chosen: ask the COO every time; let the truck go and fix it after it has left."
     }
    ]
   }

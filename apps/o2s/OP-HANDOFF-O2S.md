@@ -9291,3 +9291,35 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **Question for Tahir:** the truck is still here, the PO is wrong, and O2S refuses the move (DC 5357: 145 against 175, and the old line closed short). What should the team do?
 
 **Next:** Tahir commits and pushes; check it live as Saad, then tick E7 in both lists. Then E8. DC 5357 itself is still on RUD2682401.
+
+## 23 Dec 2026, 18:30: 23g is live, checked read only. RESUME HERE
+
+**Module:** O2S. Commit `a6b4c7a`, pushed by Tahir. The live site serves 2026-12-23g.
+**Checked live as Tahir, saving blocked, in one tab only:** DC 5357 put back to review in that tab. As Saad: the question with RUD2682401 and 710, no signing without an answer, 710 opens Send back with the words. As Zain: the fix sheet with the next step and Cancel this truck. A fresh page afterwards shows DC 5357 unchanged (delivered, approved by Fahim).
+**Also seen live:** only `saad` and `shoaib` hold the review roles, so "nobody left" works at once. No truck is loading now, so no real review has used it yet.
+**Lists:** E7 ticked in the live doc and in `O2S-PENDING-LIST.md`. These 2 files are not committed.
+**Open for Tahir:** what to do when the truck is still here, the PO is wrong and O2S refuses to move the stock; DC 5357 is still on RUD2682401.
+**Next:** E8, refuse dates that cannot be true.
+
+## 23 Dec 2026, night: 2026-12-23h is built (D-468, R-007 and R-076): wrong PO, what to do. RESUME HERE
+
+**Module:** O2S. **Pushed:** no. Ready to push (not pushed), not committed. No migration. `notify-routes.js` (alerts) changed too and must go in the same commit.
+
+**Tahir, 23 Dec: "Yes, build it".** The rule:
+- Only the invoice price differs, also when the old PO's line is closed short: the stock moves. Supply Chain asks, the Plant Manager approves and sees both prices, Finance gets a card.
+- The right PO has enough packed: load its own bags. Some packed: load those, move only the rest.
+- The right PO's line is closed short: the COO reopens it, or ask the customer. Printed price or pack size differs: hold the bags, the COO decides.
+
+**Added after the reviews:**
+- Job **Wrong PO: next step** (Supply Chain; the COO at once when the COO must decide, else after 1 day). It starts when a truck sent back for its PO is cancelled. It counts Kg and closes by itself, or by hand with words. Until then the Ship card and the truck sheets of the old PO say not to ship those bags.
+- No move while a count of missing bags or a close waits. If a price changes while the Plant Manager has the sheet open, they must read it again.
+- The Finance card is worked out when it is shown (batch, customer, moved again, no price on record).
+
+**Checked:** 213 files, 19,958 passed, 3 failed (known, date-bound: nl1215a, nl1215b). The new checks fail on the 23g code. Walked in Chrome on a copy of the 23 Dec data with DC 5357: review, cancel, job, move, approval, Finance card; also half own bags and half moved, and phone pictures. 5 review rounds; every high and medium fault is fixed. The last 2 fixes (speed of Today, clock gap) came after the last round and were tested and timed, not reviewed again.
+
+**Known, left:**
+- The job needs the reviewer's answer on Review truck. No job when the truck is sent back at Release, the DC is rejected, or the right PO is not in the choice. The Guide says to tell Supply Chain.
+- With 2 cancelled trucks on 1 line: settling one by hand can take the Kg counted for it to the other, and own bags of the right PO can be counted for both. A move that is moved back later does not reopen the job.
+- Not tried: 2 real users saving at the same moment, a real phone.
+
+**Next:** Tahir commits and pushes; check live; then E8 (refuse dates that cannot be true), options drawn first. DC 5357 itself is still on RUD2682401: Saad uses Fix a delivered DC, Supplied on the wrong PO, 710; Fahim approves.

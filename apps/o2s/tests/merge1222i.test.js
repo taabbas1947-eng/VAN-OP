@@ -77,7 +77,7 @@ sb.rejectShortClose('O1', 'L1', 'order is active');
 ok('refusing it now: the asker sees the refusal on Today (the old read mark is cleared)', sb.lineRefusalOpen(L()) && L().shortClose.refusedAt > '2026-12');
 /* the move check names a waiting request carrying an old refusal */
 L().shortClose = { requestedBy: 'Saad Jamal', requestedAt: '2026-12-11T07:15:22.648Z', refusedAt: '2026-09-26T12:53:16.031Z' };
-ok('moving stock from that line still warns it has a close request open (pmvWhyNot asks lineShortRequested)', /lineShortRequested\(lA\)\|\|lineShortClosed\(lA\)/.test(g('pmvWhyNot')) && /lineShortRequested\(lB\)\|\|lineShortClosed\(lB\)/.test(g('pmvWhyNot')));
+ok('moving stock from that line still warns it has a close request open (pmvWhyNot asks lineShortRequested)', /lA\.shortClose&&lineShortRequested\(lA\)/.test(g('pmvWhyNot')) && /lB\.shortClose&&lineShortRequested\(lB\)/.test(g('pmvWhyNot')));
 
 /* 4. Guide, changelog, stamps */
 ok('BUILD_ID is 2026-12-22i or later', (html.match(/var BUILD_ID='([^']+)'/) || [])[1] >= '2026-12-22i');

@@ -20,14 +20,14 @@ const mk = () => ({
     { id: 'P4', po: '22867', lid: 'a', brand: 'Enroot', kg: 4165, insKg: 4165, shipKg: 0, brandBatchNo: 'MAXNP26008', date: '2026-10-02' }] });
 const sb = { console, seedPackForBrand: () => 0, toasts: [], saved: 0, role: 'Supply Chain', user: { name: 'Saad Jamal', username: 'saad' } };
 Object.assign(sb, { toast: m => sb.toasts.push(m), save: () => sb.saved++, render: () => {}, closeModal: () => {}, logAction: w => sb.state.actionLog.unshift({ what: w }),
-  fmt: n => Number(Math.round(n)).toLocaleString('en-US'), qsEsc: x => String(x), _tx: x => String(x || ''), denyRight: (c) => 'no right ' + c,
+  unitOf: () => 'Kg', fmt: n => Number(Math.round(n)).toLocaleString('en-US'), qsEsc: x => String(x), _tx: x => String(x || ''), denyRight: (c) => 'no right ' + c,
   $: () => ({ classList: { add() {} }, set innerHTML(v) { sb.html = v; } }), TODAY: new Date('2026-10-07T06:00:00Z'),
   lineNetPrice: (o, l) => +l.invoicePrice || 0, printPolicyOL: () => ({ mode: 'noprint', price: null }) });
 vm.createContext(sb);
 vm.runInContext(['nid', 'evToday', 'lotBaseNo', 'lotBrandNo', 'lotsFor', 'lotAvail', 'lotClearedKg', 'linePassedInsp', 'lineFacts', 'saleLeft',
-  'pmvWho', 'pmvSame', 'pmvLine', 'pmvLotFree', 'pmvLotCleared', 'pmvOpenOn', 'pmvRoom', 'pmvWhyNot', 'pmvTargets', 'pmvCanStart', 'moveStockButtonHTML',
+  'pmvWho', 'pmvSame', 'pmvLine', 'pmvLotFree', 'pmvLotCleared', 'pmvOpenOn', 'pmvRoom', 'pmvWhyNot', 'pmvPriceDiff', 'pmvPriceKey', 'pmvPriceNote', 'pmvFinanceNotice', 'pmvFinanceTodo', 'dcfFinanceTodo', 'scGoneOpen', 'soPoName', 'lineShortClosed', 'lineShortRequested', 'mayMoney', 'pmvTargets', 'pmvCanStart', 'moveStockButtonHTML',
   'openMoveStock', 'renderMoveStock', 'submitMoveStock', 'pmvById', 'pmvProblems', 'openMoveApprove', 'renderMoveApprove', 'approveMove', 'pmvApply', 'refuseMove', 'cancelMove', 'noteMoveRefusal', 'pmvActionItems', 'lotMoveLock', 'lotFamily', 'qcFull', 'srvUpToDate', 'pmvSig', 'pmvMovedInNote', '_pmvSheetOpen', 'localDateOf'].map(grab).join('\n')
-  + '\nvar pmvForm=null, pmvRefuseWhy="", _pmvBusy={};\nfunction may(c){ return c==="stock.move_request"?this.state.role==="Supply Chain"||this.state.role==="COO":c==="stock.move_approve"?this.state.role==="Plant Manager"||this.state.role==="COO":false; }'
+  + '\nvar MONEY_ROLES=["COO","CFO","Plant Manager","KAM"], INVOICE_ROLES=[], rpCur="", _pmvSeen={}, pmvForm=null, pmvRefuseWhy="", _pmvBusy={};\nfunction may(c){ return c==="stock.move_request"?this.state.role==="Supply Chain"||this.state.role==="COO":c==="stock.move_approve"?this.state.role==="Plant Manager"||this.state.role==="COO":false; }'
   + '\n' + grabTopVar('DF_AREAS', '{') + '\nvar CORRECT_ENTITY=' + grabTopVar('CORRECT_ENTITY', '{').replace(/^\s*var\s+CORRECT_ENTITY\s*=\s*/, '') + ';', sb);
 const S = () => sb.state, L = (po) => S().orders.find(o => o.po === po).lines[0], O = (po) => S().orders.find(o => o.po === po);
 const as = (role, name, user) => { S().role = role; S().currentUser = { name, username: user }; };
@@ -39,7 +39,7 @@ vm.runInContext('state=this.state', sb);
 ok('Supply Chain sees the button on 22868 Enroot (packed stock not on a truck, a PO to move to)', /Move packed stock to another PO/.test(sb.moveStockButtonHTML(O('22868'), L('22868'))));
 const tg = sb.pmvTargets(O('22868'), L('22868'));
 ok('targets: only the same customer and product (not OTHER CO)', tg.length === 2 && !tg.some(t => t.o.po === '30001'));
-ok('22999 is offered but blocked: a different price', tg.find(t => t.o.po === '22999').why.some(w => /different price/.test(w)));
+ok('23 Dec (D-468): 22999 is allowed too, only its invoice price differs', tg.find(t => t.o.po === '22999').why.length === 0);
 ok('22867 is allowed', tg.find(t => t.o.po === '22867').why.length === 0);
 as('Production', 'Floor', 'floor'); ok('Production does not get the button', sb.moveStockButtonHTML(O('22868'), L('22868')) === '');
 as('Supply Chain', 'Saad Jamal', 'saad');
@@ -114,5 +114,40 @@ ask({ P2: 500 }); const c = S().poMoves[0]; await sb.cancelMove(c.id); ok('the a
 /* stock on a planned truck */
 S().packingLog.find(p => p.id === 'P2').shipKg = 3000;
 ok('stock on a planned or loaded truck is not offered', /only 640 Kg\/L not shipped/.test(ask({ P2: 3640 })));
+
+/* 2026-12-23h (D-468): another invoice price */
+const fresh = (f) => { sb.state = mk(); if (f) f(sb.state); vm.runInContext('state=this.state', sb); as('Supply Chain', 'Saad Jamal', 'saad'); };
+const why = (f) => { fresh(f); return sb.pmvWhyNot(O('22868'), L('22868'), O('22999'), L('22999')); };
+eq('only the invoice price differs: allowed', why().length, 0);
+sb.printPolicyOL = (o) => ({ mode: 'priced', price: o.po === '22999' ? 3450 : 3230 }); ok('another price printed on the bag: still refused', /printed on the bag/.test(why().join())); sb.printPolicyOL = () => ({ mode: 'noprint', price: null });
+const sc = (x) => Object.assign({ requestedAt: '2026-10-05T05:00:00Z', approvedAt: '2026-10-05T06:00:00Z', reasonCode: 'client_cut' }, x);
+ok('another pack size: still refused', /pack size/.test(why(s => { s.orders[3].lines[0].pack = 25; }).join()));
+ok('the right line is closed short: the COO reopens it', /22999 · Enroot is closed short\. The COO can reopen it\./.test(why(s => { s.orders[3].lines[0].shortClose = sc(); }).join()));
+ok('the right PO is closed', /22999 is closed\. The COO/.test(why(s => { s.orders[3].closed = { at: 'x' }; }).join()));
+eq('stock may leave a line closed short', why(s => { s.orders[1].lines[0].shortClose = sc(); }).length, 0);
+ok('...not while its close waits', /close waiting/.test(why(s => { s.orders[1].lines[0].shortClose = sc({ approvedAt: '' }); }).join()));
+ok('...nor when closed as Supplied from stock outside O2S', /outside O2S/.test(why(s => { s.orders[1].lines[0].shortClose = sc({ reasonCode: 'outside_o2s' }); }).join()));
+fresh(s => { s.orders[1].lines[0].shortClose = sc(); });
+sb.openMoveStock('22868', 'b'); vm.runInContext('pmvForm.to="22999|x";renderMoveStock()', sb);
+ok('the asker reads that the price differs, without the figures', /invoice price is not the same/.test(sb.html) && !/Rs \d|Price a Kg/.test(sb.html));
+ask({ P2: 1000 }, 'Customer wants it on 22999', '22999|x'); const pd = S().poMoves[0];
+as('Plant Manager', 'Fahim Asghar', 'fahim'); sb.openMoveApprove(pd.id);
+ok('the Plant Manager sees both prices, and that nothing is made again', /22868 Rs 248, PO 22999 Rs 260/.test(sb.html) && /closed short: these Kg\/L are not made again/.test(sb.html) && !/made again\. Its RM Check/.test(sb.html));
+await sb.approveMove(pd.id); const fn = (S().fixNotices || [])[0];
+ok('approved: Finance and the Finance Desk Officer get 1 card, no price in it', pd.status === 'done' && pd.priceDiff === true && S().fixNotices.length === 1 && fn.id === 'FN' + pd.id && fn.roles.join() === 'Finance,Finance Desk Officer' && !/Rs \d|\b(248|260)\b/.test(JSON.stringify(fn)));
+ok('...no job to make it again for the closed line', !pd.scCheck);
+{ as('Finance', 'Desk', 'fin'); let t = sb.dcfFinanceTodo(fn);
+  ok('the card says which PO, customer, batch and price, no figures', /invoice every DC on PO 22999 \(MAXIM AGRI \(PVT\) LTD\) at the price of PO 22999/.test(t) && /1,000 Kg of Enroot, batch MAXNP26008/.test(t) && !/Rs \d/.test(t), t);
+  const k = S().packingLog.find(p => p.movedFrom && p.movedFrom.moveId === pd.id); k.movedOut = [{ moveId: 'MVback', kg: 1000, toPo: '22868' }]; ok('...moved on again: the old card says so', /Changed again:<\/b> this stock was moved on to PO 22868\. Invoice it there/.test(sb.dcfFinanceTodo(fn))); delete k.movedOut;
+  L('22999').invoicePrice = 0; ok('...no price on the PO: ask the CFO', /no price on record: ask the CFO/.test(sb.dcfFinanceTodo(fn))); L('22999').invoicePrice = 260;
+  as('Warehouse', 'W', 'w'); eq('...nothing for another role', sb.dcfFinanceTodo(fn), ''); as('Plant Manager', 'Fahim Asghar', 'fahim'); }
+sb.pmvFinanceNotice(pd); eq('...the same move never makes 2 cards', S().fixNotices.length, 1);
+eq('no Kg lost: packed still equals the packing records on both lines', facts('22868').gap + facts('22999').gap, 0);
+ok('bags counted as not here, the count waiting: refused (review)', /count of missing bags waiting/.test(why(s => { s.orders[1].lines[0].shortClose = sc({ gone: [{ status: 'asked', kg: 10 }] }); }).join()));
+eq('2 free orders with other prices: no price difference', (fresh(s => { s.orders[1].foc = true; s.orders[3].foc = true; }), sb.pmvPriceDiff(O('22868'), L('22868'), O('22999'), L('22999'))), false);
+fresh(); ask({ P2: 1000 }); { const q = S().poMoves[0]; as('Plant Manager', 'Fahim Asghar', 'fahim'); sb.openMoveApprove(q.id); L('22867').invoicePrice = 300; await sb.approveMove(q.id);
+  ok('a price changed while the sheet was open: not approved, the sheet shows it', q.status === 'asked' && /price changed after you opened/.test(sb.toasts[sb.toasts.length - 1]) && /Rs 300/.test(sb.html)); await sb.approveMove(q.id); eq('...read again, then approved', q.status, 'done'); }
+fresh(); ask({ P2: 1000 }); as('Plant Manager', 'Fahim Asghar', 'fahim'); await sb.approveMove(S().poMoves[0].id);
+ok('the same price: no card for Finance', S().poMoves[0].status === 'done' && !(S().fixNotices || []).length && !S().poMoves[0].priceDiff);
 process.exitCode = report('Move packed stock to another PO (07c)') ? 1 : 0;
 })();

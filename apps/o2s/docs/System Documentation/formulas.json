@@ -1306,6 +1306,11 @@
         "COO"
        ],
        [
+        "Wrong PO: next step",
+        "1",
+        "COO"
+       ],
+       [
         "Check after move",
         "3",
         "Plant Manager"
@@ -3111,6 +3116,15 @@
         "acEscalation TH",
         "R-030",
         "27a, D-332: told the COO"
+       ],
+       [
+        "F-026",
+        "Escalation: Wrong PO: next step",
+        "1",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-468"
        ],
        [
         "F-026",

@@ -1435,7 +1435,7 @@
        [
         "Plant Manager (approve)",
         "packed, produced, prodComplete, qcPass on both lines; before figures kept on the move",
-        "orders[].lines[]; poMoves (before, applied)",
+        "orders[].lines[]; poMoves (before, applied, priceDiff); fixNotices (FN+move id) when the invoice price differs",
         "pmvApply"
        ],
        [

@@ -2492,6 +2492,14 @@
         "doPack"
        ],
        [
+        "secondRun",
+        "text",
+        "no",
+        "",
+        "What the second run was, when the same PO line, base batch, quantity and day was already saved (2026-12-23e, R-075). A shift entry has the same field.",
+        "doPack; submitProdQty"
+       ],
+       [
         "poPrintPrice, printOnPack, priceSource",
         "number, yes/no, text",
         "yes",

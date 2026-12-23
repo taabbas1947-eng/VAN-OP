@@ -60,11 +60,11 @@ ok('...the packs, the PO, the customer, the bag number', /10 packs of 25 Kg = 25
 ok('...it warns that another PO is to be filled first', /6595010664 is the one to fill first \(already part packed\)/.test(text()));
 ok('...and that the base batch number is not what this brand carries (23b)', /is the base batch number\. Naya S Urea bags usually carry a number of their own/.test(text()), text().slice(0, 500));
 run('packForm.readSig=""; renderPackModal()'); eq('Go back keeps what was typed', run('[packForm.kg,packForm.shift,packForm.lid].join()'), '250,Morning,B3');
-run('doPack()'); run('state.orders[1].lines[0].packed=25'); run("doPack('read')"); ok('the line changed on another device: it is read back again, not saved', saved() === 0 && /Check it before/.test(sheet()));
+run('doPack()'); run('state.orders[1].lines[0].packed=25'); run("doPack('read')"); ok('the line changed on another device: it is read back again, not saved, and says so (23e)', saved() === 0 && /Check it before/.test(sheet()) && /The records changed a moment ago/.test(said()));
 run("doPack('read')"); eq('Yes, save it: saved once on the PO that was read', saved() + ' ' + run('state.packingLog[0].po+" "+state.packingLog[0].kg'), '1 6595010663 250');
 eq('...and the message names the packs and the PO', said(), 'Packed: 10 packs of Naya S Urea for PO 6595010663');
-run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('the same packing again: it says it is already saved', saved() === 1 && /The same packing is already saved/.test(text()) && /is the base batch number/.test(text()));   /* 23b: 1 base run among own numbers does not switch that question off */
-run("doPack('read')"); eq('...and can still be saved', saved(), 2);
+run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('the same packing again: O2S asks if it is the same one (23e)', saved() === 1 && /Is this the same packing\?/.test(text()));   /* 23b: 1 base run among own numbers does not switch that question off */
+run("packTwinPick('pack','two')"); ok('...packed 2 times: the rest of the read back is there', /is the base batch number/.test(text())); run("packForm.twinNote='Second run'; doPack('read')"); eq('...and with a note it can still be saved', saved(), 2);
 
 /* 2b. what the independent review found */
 load(base()); run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250, { price: '9900' }); run('doPack()');

@@ -9225,3 +9225,19 @@ Module O2S. 9e58cfa is pushed by Tahir; the served file is identical to the comm
 - Pack step 4 (23b, 23c) checked live on Naya S Urea from VU26210: the number choices show, a known number reads as known, and VU26209 is stopped as the number of another base batch, with the allow button for the Production Manager. Pack was not pressed.
 - DC 5357 is still on RUD2682401 and nobody has asked for the fix.
 - Next: watch the signed list for 2 to 3 days, no new screens; tick N1 when the team has signed; then E5 onward.
+
+## 23 Dec 2026: build 2026-12-23e, the same packing entered twice (E5). RESUME HERE
+
+Module O2S. 23d is live (9e58cfa). 23e is in the working tree, not committed, not pushed. No migration, no new data list; 1 new field on a packing run, secondRun.
+
+- Tahir, 23 Dec: "Option 2". D-465, new rule R-075. When the PO line, base batch, Kg and day match a saved run, Pack and Pack on a PO batch show both entries: It is the same one (nothing is saved), or It was packed 2 times (a note in words, kept on the run).
+- The note shows in the production and packing record, the Plant pulse and Batch trace.
+- A repeat that no longer fits the PO or the batch says it is already saved, and O2S still asks after the number is changed.
+- Before every packing save O2S asks the server for newer records (packFreshStart, tinyFresh). With no answer in 15 seconds it saves as before.
+- Older fault fixed: dedupePackingLots (runs on load and on a clash) could remove a real run. It now leaves a run with a note alone, and never takes runs of different PO lines or days for copies. On the data of 23 Dec it removes nothing, before or after.
+- Known, left: a repeat with another quantity, day or PO is not seen; 2 saves within a second or two can both land; Divert, Correct a record and Reconcile do not ask; after a clash the batch's packed Kg can still be too low (older fault).
+- Open question for Ali Raza or the Production Manager: PO 6595010646, Enrich, HG26049, 3,520 Kg twice on 16 Nov (18:09 and 18:11): 2 runs or 1 entered twice?
+- Reviews: 2 independent reviewers (1 said "do not push yet"), then a re-check of the fixed build ("push, but know this"). Its last points were fixed after that and tested, not reviewed again.
+- Tests: 211 files, 19,811 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). twice1223e: 68 checks, stops on 23d. Walked in Chrome on a copy of the data, also at phone size. Not tried: a real phone, 2 devices on the live server.
+- Files: o2s.html, tests/twice1223e.test.js (new), tests/readback1222p.test.js, tests/notes1127d.test.js, 6 documentation files, O2S-PENDING-LIST.md (also in the live doc).
+- Next: the team first reads and signs the notes of 23d. Then Tahir pushes; tick E5 when live; E6 onward.

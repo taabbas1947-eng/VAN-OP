@@ -963,6 +963,9 @@
     },
     {
      "note": "2026-12-22p (D-460, R-071): the packer taps the card of the PO, types the packs, and presses Pack. O2S reads the entry back; Yes, save it writes it, Go back and correct keeps what was typed."
+    },
+    {
+     "note": "2026-12-23e (D-465, R-075): when the same PO line, base batch, quantity and day is already saved, the read back shows both entries and asks Is this the same packing? It is the same one ends with nothing saved; It was packed 2 times goes on with a note."
     }
    ]
   },

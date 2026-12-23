@@ -3920,6 +3920,9 @@
     },
     {
      "note": "2026-12-22p (D-460, R-071): the last step before the write is packReadBack. doPack and submitProdQty write only when called with 'read' and the signature still matches."
+    },
+    {
+     "note": "2026-12-23e (D-465, R-075): packTwins finds saved runs of the same PO line, base batch, Kg (0.01) and day. With a match, packReadBack returns false only when twinPick is 'two' and the note passes packTwinNoteOk; packFreshStart asks /api/rev first and merges a newer copy; the note is tied to the entry and to the runs it was compared with, so a change asks again."
     }
    ]
   },

@@ -24056,15 +24056,49 @@
      "p": "After the sign the note stays on Guide, My job until 31 Jan 2027. The COO sees who has signed in Back Office and can read the note of each person; the CFO and the Plant Manager see the list only."
     },
     {
-     "p": "Changed from the approved draft, because the check against the app showed it was wrong: a KAM does not enter orders, so the KAM note is about With the CFO and Sent back; Accept as deviation is called Approve as deviation on the screen, and Rework is Send to rework; the reload line is left out, because the note itself shows only after the reload. From the 2 reviews: DC 5310 must show 2 batches of Vital Potash, not 1; the line on Closed short, sent all the same is for those who sign the truck, not QA; a lot whose reason is written is not asked for a COA; HG26043-L1 also has moisture outside its limit."},
-     {
-      "p": "Also fixed (an older fault): with 2 briefs unsigned and O2S open on 2 devices, the second brief could be saved as signed with the parts of the first."
+     "p": "Changed from the approved draft, because the check against the app showed it was wrong: a KAM does not enter orders, so the KAM note is about With the CFO and Sent back; Accept as deviation is called Approve as deviation on the screen, and Rework is Send to rework; the reload line is left out, because the note itself shows only after the reload. From the 2 reviews: DC 5310 must show 2 batches of Vital Potash, not 1; the line on Closed short, sent all the same is for those who sign the truck, not QA; a lot whose reason is written is not asked for a COA; HG26043-L1 also has moisture outside its limit."
+    },
+    {
+     "p": "Also fixed (an older fault): with 2 briefs unsigned and O2S open on 2 devices, the second brief could be saved as signed with the parts of the first."
     },
     {
      "p": "People (Tahir, 23 Dec): Muhammad Mursleen has left the lab. Muhammad Ismail issues the invoices, as Finance Desk Officer. Not confirmed: does Abdul Basit still use O2S? Last sign-in on 2 Nov 2026."
     },
     {
      "note": "10 lines end on 10 Jan 2027, because O2S cannot see that they are done: the paper of DC 5310, the 3 questions to the Production Manager on VP26020, VU26196 and HG26092, 2 packing reminders, 1 truck reminder, and the COAs of RUBS26005, HG26092 and FK26018, which may be right as they are (they leave earlier if the certificate is changed)."
+    }
+   ]
+  },
+  {
+   "id": "D-465",
+   "title": "The same packing entered twice: say which it is (2026-12-23e)",
+   "owner": "Tahir, 23 Dec 2026 (\"Option 2\"; E5 of the Pending List)",
+   "rules": [
+    "R-075",
+    "R-071"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn packTwins, packTwinKey, packTwinHTML, packTwinPick, packTwinNoteOk, packCapTwin, packFreshStart, packSecond, packReadBack; dedupePackingLots",
+    "fn doPack, submitProdQty, ppRows, plsHTML, bfxCell",
+    "docs/ENTRY-RISK-AUDIT-2026-12-22.md",
+    "tests/twice1223e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Why: the read back only warned that the same packing was already saved, and nothing recorded why a second one was real. A double entry shows bags that do not exist. In the copy of 23 Dec 1 pair matches: PO 6595010646, Enrich, 3,520 Kg on 16 Nov, typed 1 minute 22 seconds apart. Not confirmed: was it 2 runs or 1 entered twice? Question for Ali Raza or the Production Manager."
+    },
+    {
+     "p": "Options drawn: (1) write a note; (2) see both entries and say which it is; (3) the Production Manager allows it. Tahir took 2."
+    },
+    {
+     "p": "A match is the same PO line, base batch, quantity and day as a run that is not reversed or voided. Shift, in-charge and bag number are shown, not compared. A run that was partly moved to another PO is compared on the quantity that was typed. It is the same one saves nothing; It was packed 2 times needs a note in words (5 letters or more), and shows the other warnings above the note and the rest of the read back under it."
+    },
+    {
+     "p": "From the 2 independent reviews of 23 Dec, fixed before release: the duplicate repair on load (dedupePackingLots) could remove a real second run after 2 saves clashed, so a run with a note is never taken for a copy, nor are 2 runs of different PO lines or days; a repeat that no longer fits the PO or the batch was only told to change the number, so the message now names the saved packing and the quantity typed first is still compared; just before the save O2S asks the server if somebody else has saved the same packing, and goes on when the server does not answer (15 seconds at most)."
+    },
+    {
+     "note": "Known, left: a repeat with another quantity or day, or on another PO, is not seen; 2 saves within the same second or two, or with no answer from the server, can still both land; Divert, Correct a record and Reconcile do not ask; a run moved to another PO takes its note along."
     }
    ]
   }

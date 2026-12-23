@@ -18,7 +18,7 @@ const TODAY = '2026-10-12';
 const consts = (html.match(/var PL_STUCK_NO_OUTPUT_DAYS=[^;]+;/) || [''])[0];
 const FNS = ['calDays','lineShortClosed','_plPackedOf','plBatchMove','_plDay','plBatchFacts','_plLineOf','plLineWantsBase','plOpenLines','plOpenDemandKg','lineShortRequested','batchClearedKg','plBaseLabKg','plShareKey','plBaseShare','lineBases','_plLineOrder','_plAlloc','_plReadyOrder','plBasesReady','plLineReady','plLineLabKg','plLineTotals','_plFirstOk','_plM','plBaseReady','_plBaseReady0','plClientPOs','lineWaitMark','lineWaitClient','lineWaitOver','plLinePack','packLineOwes','_plCarrier','plBatchClass','_plRow','plStuckBatches','plHeldBatches','_plOpenBtn',
   'npMay','npAddDays','batchNpLast','batchNpMark','npShort','npLong','npClients','npLinkHTML','openNpMark','_npRow','saveNpMark','endNpMark','plNpBatches','itemWaiting','batchLinesWaiting',
-  'npTimes','packBasePickable','openPackBase','packBaseList','packPickBase','packBaseField','packPickPO','packQtyReset','packSizeOf','openPackFromBase',
+  'npTimes','packBasePickable','openPackBase','packBaseList','packPickBase','packBagReset','packBaseField','packPickPO','packQtyReset','packSizeOf','openPackFromBase',
   'tdReadyMay','tdReadyBatches','tdReadyLoose','tdReadyCount','tdReadyHTML','tdReadyCard','_tdEsc'];
 const SRC = consts + '\nvar NP_PROCESS_DAYS=7; var npForm=null; var packForm=null; var TD_READY_KEY=\'Cleared by the lab, ready to pack\';\n' + FNS.map(n => H.grab(n)).join('\n') + '\nvar _plMemo=null; function poReturnOpen(){ return false; }';
 
@@ -75,7 +75,7 @@ const two = () => ({ batches: [B(), B({ id: 'B2', batchNo: 'HG26041', packedKg: 
   ok('the batch box sits at the top of the sheet when the base batch can be changed', /\$\{packForm\.pickBase\?packBaseField\(_b0\):''\}\n     <div class="fld"><label>1 · Pack into brand/.test(pm));
   ok('Pack refuses with no batch picked', /if\(!b\)\{toast\('Pick the base batch you are packing from/.test(dp));
   ok('a sheet opened on 1 base batch starts on it and can be changed', /packForm\.pickBase=packBasePickable\(b\)/.test(op));
-  ok('the brand batch hint follows the pick', /blank = same as the base batch you pick/.test(pm));
+  ok('the bag numbers follow the pick (23b)', /bagPickHTML\(_b0,packForm\.packDate\)/.test(pm));
 }
 
 /* ---------- 1. Today: every cleared batch under the chip ---------- */

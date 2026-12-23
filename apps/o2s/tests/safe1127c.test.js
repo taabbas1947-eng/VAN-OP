@@ -9,7 +9,7 @@ const { ok, eq, report, grab, html } = H;
 const c = { console, Math, String, Date, JSON, Object, Array, isNaN, Infinity };
 vm.createContext(c);
 vm.runInContext('var fmt=function(n){ return Math.round(n).toLocaleString("en-US"); }; var PACK_FLAG_KG=10000;\n'
-  + ['slRoom','slOverTxt','_bnoKey','plsDoubles','slSig','slDups','slDupHTML','packFitHTML','packFormOf','packEntryCalc','packBbState','packBbHTML','packSimilarNos','bnoLookAlike','lotBrandNo','lotBaseNo','fyKey','batchOverPct','batchCeilingKg','qsEsc','ppDay','plsDay','mvLbl','prodTiles'].map(grab).join('\n'), c);
+  + ['slRoom','slOverTxt','_bnoKey','plsDoubles','slSig','slDups','slDupHTML','packFitHTML','packFormOf','packEntryCalc','packBbState','packBbHTML','bagClean','bagKey','bagShapeOk','bagBrand','bagKnown','bagTaken','bagFault','bagStop','bagOdd','bagOwnUsual','lotBrandNo','lotBaseNo','fyKey','batchOverPct','batchCeilingKg','qsEsc','ppDay','plsDay','mvLbl','prodTiles'].map(grab).join('\n'), c);
 vm.runInContext("var MV_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], MV_WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];", c);
 vm.runInContext(`
   var TODAY=new Date('2026-11-27T10:00:00Z');
@@ -83,17 +83,17 @@ ok('the packs box carries it', /'\+packFitHTML\(kind\)\+'<\/div>'; \}/.test(grab
 
 /* 4. brand batch # */
 const S = no => { vm.runInContext("packForm={bid:'g1',brand:'Max Sulfur',packDate:'2026-11-27',brandBatch:" + JSON.stringify(no) + "};", c); return c.packBbState(); };
-ok('blank: the bags carry the base number', /Blank: the bags carry the base batch number GS10460/.test(S('').t));
-eq('the base number itself', S('GS10460').k, 'ok');
+ok('blank: asks to pick (23b)', /Pick the number printed on the bag/.test(S('').t));
+ok('the base number itself, on a brand with its own: asked, not refused (23b)', S('GS10460').k === 'warn' && /usually carry a number of their own/.test(S('GS10460').t));
 eq('another base batch number this year: refused', S('VU26196').k, 'bad');
 ok('another brand\'s number this year: refused, naming the brand', S('VAN6KE003').k === 'bad' && /Enrich/.test(S('VAN6KE003').t));
 ok('already on this brand: adds to it', S('MAXS10460').k === 'info' && /adds to that batch/.test(S('MAXS10460').t));
-ok('1 letter different: Pack asks once', S('MAXT10460').k === 'warn' && /1 character different from MAXS10460/.test(S('MAXT10460').t));
+ok('1 letter different: Pack asks once', S('MAXT10460').k === 'warn' && /MAXT is new for Max Sulfur\. Its last number is MAXS10460/.test(S('MAXT10460').t));
 eq('the next number in the series is not a look-alike (the existing rule)', S('MAXS10461').k, 'ok');
 eq('new this year', S('MAXS20001').k, 'ok');
 ok('the text is escaped', !/<img/.test(c.packBbHTML.call(null) + (S('<img src=x>') && c.packBbHTML())));
-ok('the box checks as it is typed', /oninput="packForm\.brandBatch=this\.value;packBbCheck\(\)"/.test(html) && /\$\{packBbHTML\(\)\}/.test(grab('renderPackModal')));
-ok('Pack itself still runs its own checks', /baseClash/.test(grab('doPack')) && /otherBrandClash/.test(grab('doPack')) && /packSimilarNos\(brand,brandBatchNo,d\)/.test(grab('doPack')));
+ok('the box checks as it is typed', /oninput="packForm\.brandBatch=this\.value;packBbCheck\(\)"/.test(grab('bagPickHTML')) && /\$\{packBbHTML\(\)\}/.test(grab('renderPackModal')));
+ok('Pack itself still runs its own checks', /bagStop\(brandBatchNo,brand,b,d\)/.test(grab('doPack')) && /bagOdd\(brandBatchNo,brand\)/.test(grab('doPack')));
 
 /* review fixes, 27 Nov */
 vm.runInContext("state.batches.push({id:'b9',batchNo:'X9',kind:'bulk',plannedKg:1001,producedKg:0,status:'open'});", c);
@@ -104,7 +104,7 @@ eq('an earlier 0 Kg entry (nothing made) is not a run: no note asked', c.slDups(
 ok('Save matches: a 0 Kg entry is not a duplicate', /e\.incharge===shiftForm\.incharge && \(\+e\.kg\|\|0\)>0; \}\)\[0\];/.test(grab('submitShiftLog')));
 vm.runInContext("state.batches.push({id:'pool1',batchNo:'P1',plannedKg:250}); divForm={oid:'o1',lid:'l1',qty:'',poolId:'pool1'};", c);
 ok('Divert: the pool limits too, as Save refuses above it', /up to <b>250 packs<\/b>/.test(c.packFitHTML('div')) && /limited by what the pool holds/.test(c.packFitHTML('div')));
-ok('a brand batch # that differs only in capitals is named, not called new', S('maxs10460').k === 'warn' && /only capitals or spaces differ/.test(S('maxs10460').t));
+ok('a brand batch # that differs only in capitals is named, not called new', S('maxs10460').k === 'bad' && S('maxs10460').fix === 'MAXS10460'   /* 23b: the spelling in use is offered */);
 const two = [{kind:'Produced',date:'2026-11-25',batch:'V',brandBatch:'',po:'',shift:'M',inch:'A',kg:3500,at:'2026-11-25T21:53:34Z'},{kind:'Produced',date:'2026-11-25',batch:'V',brandBatch:'',po:'',shift:'M',inch:'A',kg:3500,at:'2026-11-25T21:54:03Z',secondRun:'second bed'}];
 c.plsDoubles(two);
 ok('a second run with its note is not marked as looking doubled', two[1]._dbl == null);

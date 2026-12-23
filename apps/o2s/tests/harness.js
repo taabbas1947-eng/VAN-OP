@@ -168,7 +168,10 @@ const BAG_FNS = ['bagMonthOf', 'bagAddMonths', 'bagMonthLabel', 'bagShelfMonths'
   'bagDatesPrint', 'bagFlagged', 'bagRunLines', 'bagRemarkGate', 'inspectorName', 'inspectorGate', 'inspectorRow', 'twoMonthMonth', 'twoMonthGroups', 'twoMonthNoteOf', 'twoMonthJobs'];
 function bagSrc() {
   return "if(typeof SHELF_DEFAULT_MONTHS==='undefined'){ var SHELF_DEFAULT_MONTHS=24, SHELF_MAX_MONTHS=36; }\n"
-    + grabTopVar('BAG_MON', '[') + '\n' + BAG_FNS.map(grab).join('\n'); }
+    + grabTopVar('BAG_MON', '[') + '\n' + BAG_FNS.map(grab).join('\n') + '\n' + bagNoSrc(); }
+/* 23b (D-462): the number on the bag, for any suite that runs doPack */
+const BAGNO_FNS = ['lotBaseNo', 'lotBrandNo', 'bagClean', 'bagKey', 'bagShapeOk', 'bagBrand', 'bagKnown', 'bagTaken', 'bagFault', 'bagStop', 'bagOdd', 'bagOwnUsual'];
+function bagNoSrc() { return BAGNO_FNS.map(grab).join('\n') + "\nif(typeof renderPackModal==='undefined'){ var renderPackModal=function(){}; }"; }
 /* 29a (D-358): the sign-off table and maySign, for any suite that runs a gate that saves a signature (coaReview,
    approveRelease, reviewTruck, lotQASubmit, ...). Those gates now ask maySign. TRUCK_REVIEW_ROLES is given only when
    the suite has not set its own; the gates' other helpers (hardRole, canEdit, labCovers) stay the suite's to load. */
@@ -205,7 +208,7 @@ STATE = (function liveLikeState() {
 const SC_FNS = ['partBag', 'partBagCompletes', 'partBagAt', 'partBagNote', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'lotsFor', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays'];
 function scSrc() { return '\n' + SC_FNS.map(n => 'if(typeof ' + n + '==="undefined") globalThis.' + n + '=(' + grab(n) + ');').join('\n') +
   "\nif(typeof state==='undefined') globalThis.state={orders:[],packingLog:[],nlCases:[]}; if(typeof SC_SHIPS_DAYS==='undefined') globalThis.SC_SHIPS_DAYS=30; if(typeof PART_BAG_MAX==='undefined') globalThis.PART_BAG_MAX=100; if(typeof NL_CODES==='undefined') globalThis.NL_CODES={raise:'case.notlift_raise'};\n"; }
-module.exports = { scSrc, SC_FNS, bagSrc, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
+module.exports = { scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
                    authModelSrc, AUTH_MODEL_FNS, APP, STATE, STATE_RAW, html, signoffSrc, dfSrc, correctEntitySrc };
 function report(label) {
   console.log('\n' + label + ': ' + pass + ' passed, ' + fail + ' failed');

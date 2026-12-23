@@ -9158,3 +9158,25 @@ Module O2S. 22p is committed (eee9a5f), pushed by Tahir and live (checked 23 Dec
 - Files: o2s.html, tests/coaread1223a.test.js (new), 4 older tests, 6 documentation files, O2S-PENDING-LIST.md. The live Pending List is updated (E27 to E31, N1).
 - For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. A typing mistake on an UNFIT COA: Send back to the analyst, not rework, not deviation.
 - Next: the rest of E1 to E34 (E32 to E34 for QA and Lab; ask QA first what they type as defects), then X1 to X15, N1 at the end.
+
+## 23 Dec 2026: build 2026-12-23b, the number on the bag is picked, not typed. RESUME HERE
+
+Module O2S. 23a is committed (623c1ca), pushed by Tahir and live (checked). 23b is in the working tree, not committed, not pushed. No migration.
+
+- Tahir, 23 Dec: "Option 1" (E4). D-462, rule R-073 "The number on the bag is written one way".
+- Pack, step 4: buttons for the brand's last 3 numbers, the next one, the base batch number; Another number opens a box. Nothing picked beforehand. bagFault (how it is written), bagTaken (who owns it), bagOdd (asked once), bagOwnUsual (base number on a brand with its own numbers: asked).
+- bagNext is not offered in a new month to a brand whose letters change (Enrich), because Tahir has not confirmed the month letters; the first number of a series is typed.
+- Also checked on Correct a record, Ask for a correction and Wrong batch on the bags. A dash can be taken out there, not put in.
+- Reviews: 2 independent reviewers, both "not ready" at first; then a re-check with no must-fix left. Fixed from them: a false "stop" when no base batch was picked; the base number no longer questioned on Naya S Urea; a wrong dash that blocked its own correction; the next number offered from an old series; spaces at the end stored by Correct a record. The dash rule was tightened after the re-check, with a test, not reviewed again.
+- Replay of the last 420 packing runs, each seeing only earlier runs: 359 were on a button, 61 typed. Walked in Chrome on HG26057, Enrich, on a copy.
+- Known, left: Wrong batch on the bags checks how the number is written, not who owns it; Pack on a PO batch and Divert record the base batch number without asking; when a new letter starts inside a month the old series is still offered. Not tried on a real phone.
+- Open for Tahir: bags that really carry the number of another base batch. Pack refuses them; 7 V-Germinator Pro runs (VG 26002) and VL-Boron (VB26003.) were saved with a space or a dot to get past that. That way is closed, and no other way exists yet.
+- Doubtful numbers in the copy of 22 Dec, not changed (someone must look at the bags or the papers):
+  - Second spelling: Enrich VAN6JEOO1 (PO 6595010522, 12 Oct, 304), VAN6KEOO4 (6595010646, 15 Dec, 4,288); VL-Micro Mix VLM26001. (DLR-PB-SHE-013-2612-8200, 16 Dec, 96); Enroot MAX-NP26009 (22867, 14 Oct, 2,590; and 22868, 0 Kg).
+  - To get past the refusal: V-Germinator Pro VG 26002 and VG  26002 (RUDP1026, 27 Oct to 1 Nov, 7 runs, bases VG26004 to VG26006); VL-Boron VB26003. (COBO-2611-9374, 11 Dec, 12, base VLB26003).
+  - Looks mistyped: Enrich VAAN6JE006 (6595010646, 13 Nov, 5,648) and VAN6JW001 (6595010522, 4 Oct, 1,632); Humi Cash UDLKH26009 (260800001, 11 Sep, 8,000; the others are UDPLKH); Humi Grow H26004 (COBO-2608-4613, 26 Aug, 1,600); V-Mg Essential M10419 (2 runs, 21 Aug, base MG10419).
+  - The base batch itself has the odd number: VP260016, NS260005, UKL226006, VMG10419, HKL26002, VANNS26005, VNS26005.
+- Tests: 208 files, 19,597 passed, 3 failed (nl1215a, nl1215b, date-bound). bagno1223b: 60 checks, stops on 23a.
+- Files: o2s.html, tests/bagno1223b.test.js (new), tests/harness.js and 15 older tests, 6 documentation files, O2S-PENDING-LIST.md (also in the live doc).
+- For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. Tap the number the bag shows, not the next number.
+- Next: E5 onward on the Pending List; draw options first for a screen change.

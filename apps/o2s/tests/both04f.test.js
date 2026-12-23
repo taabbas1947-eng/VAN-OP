@@ -83,7 +83,7 @@ if (SRC) {
     eq('review: output on the 2nd base starts the stall clock', s.baseStallStart(s.state.orders[2], s.state.orders[2].lines[0]), '2026-11-20'); }
 }
 /* 8. Pack sheet: both bases on the list, labelled, either may be picked */
-{ let src = ''; try { src = ['openPackBase', 'packBaseList', 'packPickBase', 'packBasePickable', 'plBasesReady', '_plReadyOrder', 'plBaseReady'].map(n => grab(n)).join('\n'); } catch (e) {}
+{ let src = ''; try { src = ['openPackBase', 'packBaseList', 'packPickBase', 'packBagReset', 'packBasePickable', 'plBasesReady', '_plReadyOrder', 'plBaseReady'].map(n => grab(n)).join('\n'); } catch (e) {}
   const s = box({ batches: [B('LBS26001', 'Liquid Bio Stimulant', 500, '2026-09-28'), B('AM9', 'Amino Acid', 50, '2026-08-01')] });
   Object.assign(s, { evToday: () => TODAY, renderPackModal() {}, $: () => ({ classList: { add() {} } }), _plM: () => ({ ready: {} }), _plBaseReady0: base => { const bs = s.state.batches.filter(b => b.base === base); return { batches: bs, kg: bs.reduce((a, b) => a + b.producedKg, 0), first: '' }; } });
   vm.runInContext(src.replace(/function _plBaseReady0[\s\S]*$/, '') + '\nvar packForm=null;', s);

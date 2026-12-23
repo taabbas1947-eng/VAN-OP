@@ -4089,9 +4089,9 @@
         "packEntryCalc cap, packFitHTML"
        ],
        [
-        "Pack: brand batch #",
-        "blank, base number, base batch number this year (refused), another brand's number this year (refused), already on this brand (adds), 1 character different (asked once), new",
-        "packBbState (the checks in doPack)"
+        "Pack: number on the bag",
+        "not picked (refused), cannot be right as typed (refused, with the right spelling), base batch number of this batch, number of another base batch this year (refused), another brand's number this year (refused), already on this brand (adds), does not follow the brand's own (asked once), new",
+        "packBbState, bagStop, bagOdd (the checks in doPack)"
        ]
       ]
      }

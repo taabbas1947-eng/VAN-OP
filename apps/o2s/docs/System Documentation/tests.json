@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "205 files with every check passed",
-        "19,540 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23a"
+        "206 files with every check passed",
+        "19,597 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23b"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "207",
+        "208",
         ""
        ]
       ]
@@ -1298,6 +1298,12 @@
         "The whole app is loaded: FIT follows the number, usual and swapped results, the decimal point, batch and quantity from the lot, the check page, the answers at every signer, a changed limit saved only with the QCM's tick, re-issue, a COA sent earlier; D-461.",
         "R-072",
         "99 passed, 0 failed (on the 22p code it stops: no such function)"
+       ],
+       [
+        "bagno1223b.test.js",
+        "The whole app is loaded: which numbers are buttons, how a number is written, what is refused and with which fix, what is asked once, a changed brand or batch, saving and the read back, the 3 other places a number is typed; D-462.",
+        "R-073",
+        "60 passed, 0 failed (on the 23a code it stops: no such function)"
        ]
       ]
      }

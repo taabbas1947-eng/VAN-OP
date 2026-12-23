@@ -70,3 +70,4 @@ R-069	Less than 1 bag is not stock
 R-070	The SO # on a truck
 R-071	Read it back before it is saved
 R-072	The number on a COA decides
+R-073	The number on the bag is written one way

@@ -52,18 +52,18 @@ ok('3 cards, 1 for each open PO, and no dropdown', cards().length === 3 && !/onc
 ok('the PO to fill first is on top and says why', /664<\/b>/.test(cards()[0] || '') && /Fill first: already part packed/.test(cards()[0] || '') && !/Fill first/.test((cards()[1] || '') + (cards()[2] || '')));
 ok('a card tells the POs apart: the price on the pack, how much is packed, what it needs, when it came', /25 Kg/.test(cards()[0] || '') && /PKR 8,800(\.00)? on the pack/.test(cards()[0] || '') && /50% packed · needs 4,000 packs = 100,000 Kg · received 20 Nov/.test(cards()[0] || ''));
 ok('nothing is picked by itself', !/aria-checked="true"/.test(sheet()) && !run('packForm.lid'));
-const fill = (kg, x) => { run("packPickPO('O3|B3')"); w.__x = Object.assign({ kg, shift: 'Morning', incharge: 'Faisal Nadeem', printedMfg: day.slice(0, 7), priceOk: true, packDate: day }, x || {}); run('Object.assign(packForm,__x); __t.length=0;'); };
+const fill = (kg, x) => { run("packPickPO('O3|B3')"); w.__x = Object.assign({ kg, brandBatch: 'VU26206', shift: 'Morning', incharge: 'Faisal Nadeem', printedMfg: day.slice(0, 7), priceOk: true, packDate: day }, x || {}); run('Object.assign(packForm,__x); __t.length=0;'); };
 const saved = () => run('state.packingLog.length') - 2;
 fill(250); ok('the picked card is marked', /class="pkc on"/.test(sheet()));
 run('doPack()'); ok('Pack does not save: it reads the entry back', saved() === 0 && /Check it before it is saved/.test(sheet()), said());
 ok('...the packs, the PO, the customer, the bag number', /10 packs of 25 Kg = 250 Kg/.test(text()) && /PO 6595010 ?663/.test(text()) && /Syngenta/.test(text()) && /VU26206/.test(text()));
 ok('...it warns that another PO is to be filled first', /6595010664 is the one to fill first \(already part packed\)/.test(text()));
-ok('...and that the bag number was left empty', /The bag number was left empty/.test(text()));
+ok('...and that the base batch number is not what this brand carries (23b)', /is the base batch number\. Naya S Urea bags usually carry a number of their own/.test(text()), text().slice(0, 500));
 run('packForm.readSig=""; renderPackModal()'); eq('Go back keeps what was typed', run('[packForm.kg,packForm.shift,packForm.lid].join()'), '250,Morning,B3');
 run('doPack()'); run('state.orders[1].lines[0].packed=25'); run("doPack('read')"); ok('the line changed on another device: it is read back again, not saved', saved() === 0 && /Check it before/.test(sheet()));
 run("doPack('read')"); eq('Yes, save it: saved once on the PO that was read', saved() + ' ' + run('state.packingLog[0].po+" "+state.packingLog[0].kg'), '1 6595010663 250');
 eq('...and the message names the packs and the PO', said(), 'Packed: 10 packs of Naya S Urea for PO 6595010663');
-run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250, { brandBatch: 'NEW9' }); run('doPack()'); ok('the same packing again: it says it is already saved', saved() === 1 && /The same packing is already saved/.test(text()) && !/bag number was left empty/.test(text()));
+run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('the same packing again: it says it is already saved', saved() === 1 && /The same packing is already saved/.test(text()) && /is the base batch number/.test(text()));   /* 23b: 1 base run among own numbers does not switch that question off */
 run("doPack('read')"); eq('...and can still be saved', saved(), 2);
 
 /* 2b. what the independent review found */
@@ -75,7 +75,7 @@ ok('the Mfg month reads as on the bag', new RegExp('Mfg month on the bag [A-Z][a
 load(mod(s => { Object.assign(s.batches[0], { kind: 'multi', allocations: [{ oid: 'O2', lid: 'B2', kg: 100 }, { oid: 'O3', lid: 'B3', kg: 100 }] }); s.orders[0].received = '2026-11-01'; })); run("openPack('V1'); packForm.brand='Naya S Urea'; renderPackModal()");
 ok('a batch made for 2 POs: both cards say so', cards().filter(x => /This batch was made for it/.test(x)).length === 1 && /662<\/b>[\s\S]*Fill first: the oldest order/.test(cards()[0]), cards().join('').replace(/<[^>]+>/g, ' ').slice(0, 300));
 fill(250); run('doPack()'); ok('...and packing for the second one is not questioned', /Check it before/.test(sheet()) && !/is the one to fill first/.test(text()));
-load(mod(s => { s.packingLog.forEach(p => { p.brandBatchNo = p.baseBatchNo; }); })); run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('a product that always carries the base number is not asked about it', /Check it before/.test(sheet()) && !/bag number was left empty/.test(text()));
+load(mod(s => { s.packingLog.forEach(p => { p.brandBatchNo = p.baseBatchNo; }); })); run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('a product that always carries the base number is not asked about it', /Check it before/.test(sheet()) && !/is the base batch number/.test(text()));
 
 /* 3. Pack on a PO batch */
 ok('a PO batch is read back too, before anything is written', (() => { const f = H.grab('submitProdQty'); return /function submitProdQty\(_rb\)/.test(f) && f.indexOf("packReadBack('pq',pqForm,_rb") > 0 && f.indexOf("packReadBack('pq'") < f.indexOf('b.packedKg=(b.packedKg||0)+q') && /toast\(packSavedSay\(o,l,q\)\)/.test(f); })());

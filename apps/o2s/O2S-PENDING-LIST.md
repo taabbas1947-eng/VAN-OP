@@ -63,6 +63,7 @@ These need a person in the team to act or answer. Status since the date given is
   - Lab analysts: reload first. When Submit opens a check page, look at the bench sheet; correct it, or press It is right and write how you know. Do not write "ok".
   - Masab and Himayat: read the box at the top of the COA before you sign; send it back if the answer does not convince you. Himayat: tick the limits box only if the next COAs should use the new limit.
   - Fahim: for a typing mistake on an UNFIT COA press Send back to the analyst, not rework and not deviation.
+  - Production (23b): reload first. Read a bag, then tap the same number in step 4 of Pack. Another number only when it is not there. Tap the next number only if the bag shows it. If O2S says the number belongs to another batch or brand, do not add a space or a dot: stop and tell Majid.
   - The KAMs and QA: collect at the end from the change log.
 
 ## 3. Built, but not yet used or confirmed by the real people
@@ -290,7 +291,9 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E3. Trucks: nothing ticked by itself when a customer has 2 or more POs ready; closed-short leftovers tagged and not ticked. 8 of the 14 POs on Ready to ship are such leftovers.
 
   Done 23 Dec 2026, build 2026-12-22p (D-460), pushed 23 Dec. Nothing is ticked by itself, on any truck. Closed short is marked, and needs a reason unless It will ship was answered for that stock; who signs the truck reads the reason.
-- [ ] E4. Bag number: buttons with the brand's last numbers; a blank or a wrong shape refused; no warning on the right number.
+- [x] E4. Bag number: buttons with the brand's last numbers; a blank or a wrong shape refused; no warning on the right number.
+
+  Done 23 Dec 2026, build 2026-12-23b (D-462, R-073), not pushed. The number is picked from the brand's last 3, the next one, or the base batch number; only another number is typed, and it is checked. Open: what the Production Manager does when bags really carry the number of another base batch (VB26003, VG26002). Old doubtful numbers are listed in the handoff of 23 Dec; they are not changed.
 - [ ] E5. The same packing entered twice: stop until a note is written.
 - [ ] E6. SO # on a truck: when the PO has its own number, no other is accepted.
 - [ ] E7. Review truck: products grouped by PO, with its date and SO #; the planner cannot review their own truck.
@@ -315,19 +318,19 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [ ] E26. Finance reads back the prices it typed. Tahir decides, it is an access choice.
 - [x] E27. COA: a result outside its spec cannot be marked FIT by hand. Real case: HG26043-L1 (humic acid and K2O swapped, both FIT, signed by all).
 
-  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), not pushed. A result outside its limit stays UNFIT. Nobody signs before the Plant Manager decides, who can now also send the COA back to the analyst for a typing mistake.
+  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. A result outside its limit stays UNFIT. Nobody signs before the Plant Manager decides, who can now also send the COA back to the analyst for a typing mistake.
 - [x] E28. COA: compare with the product's usual results and ask about one far away.
 
-  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), not pushed. Compared with the last 20 results of the product. Far from usual, swapped, or a slipped decimal point: the analyst corrects it or writes how they know. Under 3 results there is no usual yet.
+  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. Compared with the last 20 results of the product. Far from usual, swapped, or a slipped decimal point: the analyst corrects it or writes how they know. Under 3 results there is no usual yet.
 - [x] E29. COA: batch, lot, product and quantity come from the lot, not typed; a Q.C. No. used on another batch is pointed out.
 
-  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), not pushed. Batch number and quantity come from the lot. The product is a choice of its own names and brings its own limits; Kg or L stays the lab's choice. A Q.C. No. on another batch is asked.
+  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. Batch number and quantity come from the lot. The product is a choice of its own names and brings its own limits; Kg or L stays the lab's choice. A Q.C. No. on another batch is asked.
 - [x] E30. COA: a changed spec or a removed test needs a reason and the QCM, and does not become the product's standard by itself.
 
-  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), not pushed. A changed limit or a removed test needs an answer, and is used for the next COAs only when the QCM ticks it.
+  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. A changed limit or a removed test needs an answer, and is used for the next COAs only when the QCM ticks it.
 - [x] E31. Review and approve COA: what is odd is listed at the top.
 
-  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), not pushed. The points and the analyst's answers are at the top of the COA for the Plant Manager, the AQCM and the QCM. Not printed.
+  Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. The points and the analyst's answers are at the top of the COA for the Plant Manager, the AQCM and the QCM. Not printed.
 - [ ] E32. QA defects: at or over the reject number, no pass without the QCM; bags checked not more than the lot. Ask QA first what they type there.
 - [ ] E33. QA price and pack size compared with the PO; a difference must be answered.
 - [ ] E34. No inspection or test dated before the thing was made; dots are not a reason.

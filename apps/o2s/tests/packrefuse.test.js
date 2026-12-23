@@ -17,11 +17,12 @@ function box(brandBatch) {
     packForm: { bid: 'B', kg: 250, brand: 'Nitro Sulfur', oid: 'O', lid: 'L', brandBatch: brandBatch, packDate: '2026-09-26', shift: 'Morning', incharge: 'Faisal Nadeem', printedMfg: '2026-09' } };
   vm.createContext(sb); vm.runInContext(['packShiftIncGate', 'packFmt', 'packEntryCalc', 'packConfirmGate', 'packShiftTotal', 'packRowExtras'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + grab('doPack') + '\ndoPack();', sb); return sb; }
 { const sb = box('NS26009');
-  ok('the brand batch # is refused', /base batch number/.test(sb.toasts.join(' ')));
+  ok('the brand batch # is refused', /number of another base batch/.test(sb.toasts.join(' ')));
   eq('the batch did not move', sb.state.batches[0].packedKg, 2875);
   eq('the line did not move', sb.state.orders[0].lines[0].packed, 0);
   eq('no packing record', sb.state.packingLog.length, 0); }
-{ const sb = box('');
+{ const sb = box(''); eq('an empty bag number adds nothing (23b)', sb.state.packingLog.length + sb.state.batches[0].packedKg - 2875, 0); }
+{ const sb = box('NS26004');
   eq('a good pack still counts on the batch', sb.state.batches[0].packedKg, 3125);
   eq('...on the line', sb.state.orders[0].lines[0].packed, 250);
   eq('...and writes its record', sb.state.packingLog.length, 1); }

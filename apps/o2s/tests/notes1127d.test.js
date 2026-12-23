@@ -21,7 +21,7 @@ ok('.note.sg.warn is amber', /\.note\.sg\.warn\{background:var\(--amber-50\);bor
 ok('.note.sg.bad is red', /\.note\.sg\.bad\{background:var\(--red-50\);border-left-color:var\(--red\)\}/.test(html));
 
 /* 3. The named notes from the 27c finding carry their colour */
-ok('look-alike batch number note is amber', /class="note sg warn" style="margin-top:6px">'\+bpEsc\(no\)\+' is 1 character different/.test(html));
+ok('the bag number note takes its colour from the check (2026-12-23b; the look-alike note is gone)', /id="pkBb" class="note sg'\+\(st\.k==='info'\?'':' '\+st\.k\)/.test(html));
 ok('short close notes are amber', (html.match(/class="note sg warn" style="margin-(bottom|top):10px">(Refused before by|This line was closed short before|You asked for this close)/g) || []).length === 4);
 ok('KAM name note is amber and keeps its id', /id="kamNote" class="note sg warn" style="margin:10px 0">Your name, <b>/.test(html));
 
@@ -42,7 +42,7 @@ ok('packing run no longer in the records is red', /class="note sg bad" style="ma
 eq('no plain note sets its own text colour', (html.match(/class="note" style="[^"]*color:/g) || []).length, 0);
 
 /* 6. Counts: 26 amber and 13 red, each including the 1 phase C note of that colour; the Pack confirm note is counted in 5 */
-eq('amber notes', (html.match(/class="note sg warn"/g) || []).length, 44);   /* 2026-12-22p (D-460): + the 2 read-backs, Pack and the truck, and the closed-short reason on the sheets that sign a truck; 2026-12-22m (D-456, D-457): + the SO # warning on the truck, no other PO for the product, and a waiting DC fix on the close sheet; 2026-12-22k (D-452): + the read-back, the check, the correction banner and the PO sent back sheets; 2026-12-17n (A14): + the packed stock at VAN on the close sheets and the approval warning; 2026-12-15b (D-407): + the customer will not lift warning on the packing sheets; 2026-12-15c (D-412): + on the stock move sheets; 2026-12-16e (D-420): + the bag warning on the DC fix sheet and on its Plant Manager review */
+eq('amber notes', (html.match(/class="note sg warn"/g) || []).length, 43);   /* 2026-12-23b (D-462): - the look-alike note, now part of the bag number check; 2026-12-22p (D-460): + the 2 read-backs, Pack and the truck, and the closed-short reason on the sheets that sign a truck; 2026-12-22m (D-456, D-457): + the SO # warning on the truck, no other PO for the product, and a waiting DC fix on the close sheet; 2026-12-22k (D-452): + the read-back, the check, the correction banner and the PO sent back sheets; 2026-12-17n (A14): + the packed stock at VAN on the close sheets and the approval warning; 2026-12-15b (D-407): + the customer will not lift warning on the packing sheets; 2026-12-15c (D-412): + on the stock move sheets; 2026-12-16e (D-420): + the bag warning on the DC fix sheet and on its Plant Manager review */
 eq('red notes', (html.match(/class="note sg bad"/g) || []).length, 13);
 
 /* 7. Build and changelog */

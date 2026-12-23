@@ -35,7 +35,7 @@ function pack(bm, lineBase) {
     state: { currentUser: { name: 'J' }, packingLog: [],
       batches: [{ id: 'B', batchNo: 'HG26057', kind: 'bulk', base: 'Potassium Humate', producedKg: 20048, packedKg: 0 }],
       orders: [{ id: 'O', po: '4224000021', client: 'LCI PAKISTAN LIMITED', lines: [{ id: 'L', brand: 'Ferti Huma', base: lineBase, ordered: 6800, packed: 0, produced: 0 }] }] },
-    packForm: { bid: 'B', kg: 545, brand: 'Ferti Huma', oid: 'O', lid: 'L', brandBatch: '', packDate: '2026-12-21', shift: 'Morning', incharge: 'Faisal Nadeem', printedMfg: '2026-12' } };
+    packForm: { bid: 'B', kg: 545, brand: 'Ferti Huma', oid: 'O', lid: 'L', brandBatch: 'HG26057', packDate: '2026-12-21', shift: 'Morning', incharge: 'Faisal Nadeem', printedMfg: '2026-12' } };
   vm.createContext(sb);
   vm.runInContext(['packShiftIncGate', 'packFmt', 'packEntryCalc', 'packConfirmGate', 'packShiftTotal', 'packRowExtras', 'brandCanon', 'lineBases'].map(g).join('\n') + '\n' + H.bagSrc() + '\n' + g('doPack') + '\ndoPack();', sb);
   return sb; }

@@ -29,7 +29,7 @@ const GATE = ['packShiftIncGate', 'packFmt', 'packSizeOf', 'packEntryCalc', 'pac
 
 /* 1 - pack run (doPack) */
 function runPack(shift, inch) {
-  const sb = base({ packForm: { bid: 'B', kg: 500, brand: 'Enrich', oid: 'O', lid: 'L', brandBatch: '', packDate: '2026-10-15', shift, incharge: inch, printedMfg: '2026-10' } });
+  const sb = base({ packForm: { bid: 'B', kg: 500, brand: 'Enrich', oid: 'O', lid: 'L', brandBatch: 'HG26038', packDate: '2026-10-15', shift, incharge: inch, printedMfg: '2026-10' } });
   vm.runInContext(GATE + '\n' + grab('doPack') + '\ndoPack();', sb); return sb; }
 { const sb = runPack('', 'Faisal Nadeem'); ok('pack run without shift is refused', /shift/i.test(sb.toasts.join(' '))); eq('...and moves nothing', moved(sb), 0); }
 { const sb = runPack('Morning', ''); ok('pack run without in-charge is refused', /in-charge/i.test(sb.toasts.join(' '))); eq('...and moves nothing', moved(sb), 0); }

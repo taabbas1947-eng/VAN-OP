@@ -2408,7 +2408,7 @@
         "text",
         "yes",
         "",
-        "Batch number printed on the bag.",
+        "Number printed on the bag. Never empty from Pack since 2026-12-23b (R-073).",
         "doPack; Correct a record (Plant Manager, COO)"
        ],
        [

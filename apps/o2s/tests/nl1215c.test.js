@@ -147,13 +147,13 @@ const revSheet = c => { run(c, 'state=ensureState(state)'); raise(c); wd(c); as(
   run(c, 'state=ensureState(state); productNamesV2(state)');
   run(c, 'state.orders.push({id:"OV",po:"VIB1",client:"VAN",lines:[{id:"OVL1",brand:"Vibrant",base:"Potassium Humate Liquid",ordered:100,packed:40,dispatched:0,pack:20}]});'
     + 'state.packingLog.push({id:"PKV1",po:"VIB1",lid:"OVL1",brand:"Vibrant",base:"Potassium Humate Liquid",kg:40,date:"2026-12-10",brandBatchNo:"VAN6VB001"});');
-  run(c, 'packForm={bid:"",brand:' + JSON.stringify(NW) + ',oid:"OV",lid:"OVL1",brandBatch:"VAN6VB001",packDate:"2026-12-15"}');
+  run(c, 'state.batches.push({id:"BVB",batchNo:"KH26901",base:"Potassium Humate Liquid"}); packForm={bid:"BVB",brand:' + JSON.stringify(NW) + ',oid:"OV",lid:"OVL1",brandBatch:"VAN6VB001",packDate:"2026-12-15"}');
   eq('a brand batch number already on Vibrant is the same brand for the new name, not "a different brand"', run(c, 'packBbState().k'), 'info');
   run(c, 'packLineName()'); eq('packing onto an old Vibrant line records the line’s own name (Tahir, 15 Dec)', run(c, 'packForm.brand'), 'Vibrant');
   ok('...and the Pack sheet shows that name in its brand list', run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf('Vibrant') > -1 && run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf(NW) > -1);
   run(c, 'packForm={bid:"",brand:"",oid:"",lid:""}'); ok('...with no old line chosen, Pack offers the new name only', run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf('Vibrant') < 0);
   const BC = e => "(typeof brandCanon==='function'?brandCanon(" + e + "):" + e + ")";
-  ok('Pack and the look-alike check compare names through brandCanon', html.includes("fyKey(p.date||'')===_fy && " + BC('p.brand') + '!==' + BC('brand') + ');') && html.includes(BC('p.brand') + '!==' + BC('brand') + "||fyKey(p.date||'')!==fy) return;"));
+  ok('Pack and the bag number checks compare names through brandCanon (23b: bagBrand)', /brandCanon\(x\)/.test(H.grab('bagBrand')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagTaken')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagKnown')));
   ok('doPack and choosing a PO line both set the line’s own name', html.includes("function doPack(_rb){ if(typeof packLineName==='function') packLineName();") && html.includes("packForm.priceOk=false; if(typeof packLineName==='function') packLineName(); renderPackModal(); }"));
   run(c, 'state.orders.push({id:"OV2",po:"VIB2",client:"VAN",received:"2026-12-01",lines:[{id:"OV2L1",brand:"Vibrant",base:"Potassium Humate Liquid",ordered:100,invoicePrice:500,packed:0,dispatched:0}]})');
   const lp = run(c, 'entryLastPrice("VAN",' + JSON.stringify(NW) + ')');

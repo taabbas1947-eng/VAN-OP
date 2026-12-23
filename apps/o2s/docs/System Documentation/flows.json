@@ -854,7 +854,7 @@
     "fn packShiftIncGate",
     "fn packConfirmGate",
     "fn packPriceGate",
-    "fn packSimilarNos",
+    "fn bagStop, bagOdd",
     "fn packRowExtras (PACK_FLAG_KG=10000)",
     "fn bigPackJobs",
     "fn openBigPack",
@@ -895,13 +895,13 @@
        },
        {
         "role": "Production",
-        "text": "On the Pack sheet: the PO line (no packing without a PO), the date, the Shift and the In-charge of the packing run (both start empty), the brand batch #, the price on the pack, and the Mfg month printed on the bags, read off a bag (the box starts empty). Type the number of whole packs where the line has a pack size (O2S works out the Kg/L, 2026-11-26b); Kg/L where it has none. A Night shift may be dated tomorrow, the day it ends.",
+        "text": "On the Pack sheet: the PO line (no packing without a PO), the date, the Shift and the In-charge of the packing run (both start empty), the number printed on the bag (picked from buttons, 2026-12-23b, D-462), the price on the pack, and the Mfg month printed on the bags, read off a bag (the box starts empty). Type the number of whole packs where the line has a pack size (O2S works out the Kg/L, 2026-11-26b); Kg/L where it has none. A Night shift may be dated tomorrow, the day it ends.",
         "kind": "task",
         "rule": "R-004"
        },
        {
         "role": "Production",
-        "text": "Checks pass? where the line has a pack size the packer types whole packs (2026-11-26b, D-380): a part pack, or more than the batch has left or the line needs, is refused with the whole packs that fit; with no pack size, Kg over the limit is cut and the screen says which limit; brand batch # used by another brand or as a base batch this year: refused; 1 character from one already used for the brand: asked once more; more than 1 day late: reason asked.",
+        "text": "Checks pass? where the line has a pack size the packer types whole packs (2026-11-26b, D-380): a part pack, or more than the batch has left or the line needs, is refused with the whole packs that fit; with no pack size, Kg over the limit is cut and the screen says which limit; the number on the bag not picked, not written as a bag number, or used by another brand or base batch this year: refused; one that does not follow the brand's own: asked once more; more than 1 day late: reason asked.",
         "kind": "decision",
         "rule": "R-012"
        },

@@ -9216,3 +9216,12 @@ Module O2S. 23c is committed, pushed and live (7088145). 23d is in the working t
 - Tests: 210 files, 19,742 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). notes1223d: 62 checks, stops on 23c. The page was walked in Chrome as 16 people on a copy of today's data. Not tried: a real phone, 2 devices on the live server.
 - Files: o2s.html, tests/notes1223d.test.js (new), tests/audit16a.test.js, 7 documentation files, docs/TEAM-NOTES-2026-12-23.md (new), O2S-PENDING-LIST.md (also in the live doc).
 - Next: Tahir pushes; then look at the signed list each day for 2 to 3 days, no new screens; then E5 onward. Still to do: the read-only live check of Pack step 4.
+
+### 23 Dec 2026, 15:05: 23d is live, checked read only
+
+Module O2S. 9e58cfa is pushed by Tahir; the served file is identical to the commit. No app change since.
+
+- Checked in Chrome as COO, nothing saved: the signed list for 21 to 23 December (22 people, 1 signed: ehtisham at 15:04), Read the note (Saad), and the live jobs.
+- Pack step 4 (23b, 23c) checked live on Naya S Urea from VU26210: the number choices show, a known number reads as known, and VU26209 is stopped as the number of another base batch, with the allow button for the Production Manager. Pack was not pressed.
+- DC 5357 is still on RUD2682401 and nobody has asked for the fix.
+- Next: watch the signed list for 2 to 3 days, no new screens; tick N1 when the team has signed; then E5 onward.

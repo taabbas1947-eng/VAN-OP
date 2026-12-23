@@ -24142,6 +24142,41 @@
      "note": "Known, left: a DC already made keeps its number when the order is corrected later. Before the truck leaves it is cancelled and planned again; after it has left no screen can change its SO #. Question for Tahir: is such a screen needed? An order holds 1 SO #; 2 older POs (RUDPO0033, 06493) went out under several. Not confirmed: does Finance still make 2 sales orders for 1 PO? If so, the CFO empties the SO # of the order and it is typed again. RUD2682401 had no SO #, so this rule would not have stopped DC 5357; D-457 does."
     }
    ]
+  },
+  {
+   "id": "D-467",
+   "title": "Review truck: which PO is it for, and the planner does not review (2026-12-23g)",
+   "owner": "Tahir, 23 Dec 2026 (\"Option 2\"; E7 of the Pending List)",
+   "rules": [
+    "R-076",
+    "R-003"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn shipPoTwins, tsPoAsk, tsPoOpen, tsPoPick, tsPoAskHTML, tsPoHTML, tsReviewGo, tsSheetHTML, renderTruckSign, reviewTruck, truckMadeByMe, truckNobodyLeft, truckReviewLapsed, tsPoRoute, tsPoFixHTML, sendBackTruck, truckFixed, saveDispatch, mpCreate",
+    "docs/ENTRY-RISK-AUDIT-2026-12-22.md",
+    "tests/truckpo1223g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Asked by Tahir after 3 drawn options. The Review truck sheet listed the products without saying which PO each belongs to, and the planner of a truck could review it."
+    },
+    {
+     "p": "Now the truck sheet shows 1 block for each PO, with its received date and SO #. If the order has another SO # since, the sheet says so. When a product on the truck is also open on another PO of the same customer that is not on this truck, the reviewer answers which PO the truck is for. The POs stand in the order they were received, so the truck's own PO is not always first. Only the truck's own PO lets the review be signed; any other answer opens Send back with the words filled in. Cancelling returns the bags to the old PO, so the sheet also says whether O2S can move the stock (pmvWhyNot, without the prices), and the fixer cancels the truck there or writes how they know the PO is right. The Plant Manager reads the reviewer's answer. The answer is kept in scReview.poCheck. The planner's read back (D-460) uses the same test (shipPoTwins)."
+    },
+    {
+     "p": "Whoever planned the truck cannot review it or send it back from the review. New trucks carry plannedBy and plannedByUser. The COO is not barred, as before."
+    },
+    {
+     "p": "When everyone who may review a truck (the COO not counted) planned, loaded, passed out or fixed it, or changed a batch on it, it goes to the Plant Manager at once and says nobody is left to review it. Before, it waited 2 hours. If the list of logins has not loaded, the 2 hours stand."
+    },
+    {
+     "p": "Evidence, copy of 23 Dec 2026: of 137 reviews with a usable time, half were signed within 1.6 minutes of the gate pass or the QA pass, and 46 within 1 minute. No planner reviewed their own truck in the 84 trucks reviewed since 1 Nov, judged by role. About 32 of those 84 left while another PO of the customer was open for the same product (an estimate from the order and shipment records); DC 5357, which went on RUD2682401 instead of 710, is one of them."
+    },
+    {
+     "note": "Known, left: trucks planned before this build carry only the role of the planner, so that planner is not barred. The live list of logins had 2 reviewers on 23 Dec 2026 (Saad, Shoaib); an old login in one of these roles would bring the 2 hours back. A PO whose stock is already loaded on another truck still counts as open until that truck is released. Question for Tahir: when the truck is still here, the PO is wrong and O2S refuses the move (another price or a line closed short, as for DC 5357), what should the team do? Until it is answered the sheet says ask the COO."
+    }
+   ]
   }
  ]
 }

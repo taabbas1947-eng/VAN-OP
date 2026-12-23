@@ -542,13 +542,13 @@
        },
        {
         "role": "Supply Chain",
-        "text": "Review truck (Saad or Shoaib, never the loader, gate pass issuer or fixer). OK? yes: next; no: send back with a reason",
+        "text": "Review truck (Saad or Shoaib, never the planner, loader, gate pass issuer or fixer). OK? yes: next; no: send back with a reason",
         "rule": "R-003",
         "kind": "decision"
        },
        {
         "role": "Plant Manager",
-        "text": "Approve DC and release (after review, or 2 hours after the gate pass with no review). OK? yes: in transit; no: send back",
+        "text": "Approve DC and release (after review, or 2 hours after the gate pass with no review, or at once when nobody is left to review). OK? yes: in transit; no: send back",
         "kind": "decision"
        },
        {
@@ -606,7 +606,7 @@
         "loading + gate pass, review again"
        ],
        [
-        "loading + reviewed (or 2 hours lapsed)",
+        "loading + reviewed (or 2 hours lapsed, or nobody left to review)",
         "Plant Manager releases: DC approved, dispatched counted",
         "in_transit (Ex-factory: delivered at once)"
        ],
@@ -1258,15 +1258,15 @@
        ],
        [
         "Review truck",
-        "Supply Chain and Warehouse (never the loader, issuer or fixer)",
-        "gate pass, QA passed, not reviewed, 2 hours not lapsed",
+        "Supply Chain and Warehouse (never the planner, loader, issuer or fixer)",
+        "gate pass, QA passed, not reviewed, 2 hours not lapsed, somebody left to review; each PO question answered",
         "-",
         "1 d, Plant Manager"
        ],
        [
         "Release",
         "Plant Manager",
-        "gate pass, QA passed, reviewed or 2 hours lapsed",
+        "gate pass, QA passed, reviewed, or 2 hours lapsed, or nobody left to review",
         "-",
         "1 d, COO"
        ],
@@ -1851,7 +1851,7 @@
        ],
        [
         "Release",
-        "review time; with no review, 2 hours after the review became due",
+        "review time; with no review, 2 hours after the review became due, or that moment itself when nobody is left to review",
         "when no time"
        ],
        [
@@ -4202,6 +4202,9 @@
     },
     {
      "note": "2026-12-23f (D-466, R-070): orderOwnSo gives the order's ERP SO # when it has the ERP form and the order is not Cobo. dispSoSync and mpSoSync write it into the truck sheet when it is drawn, on Next and on save; then it is not typed. When the order loses its number, soSync empties the field. soNotOwn refuses any other number for the record type shipment."
+    },
+    {
+     "note": "2026-12-23g (D-467, R-076): shipPoTwins lists the other POs of the same customer where the product is still open (not closed short, shipped less than ordered), without the POs on the same truck; the planner’s read back and the review both use it. tsPoAsk groups them for each PO on the truck; tsPoOpen keeps reviewTruck from signing until each has an answer, and a new PO in the choice asks again. tsPoRoute asks pmvWhyNot for every open line of each product on the right PO, and compares the room there with the Kg on the truck, to say whether the packed stock can move. sentBack.poAsk marks a truck sent back for its PO; truckFixed then needs a note. truckNobodyLeft is true when every login that may review (not the COO) planned, loaded, passed out or fixed the truck or changed a batch on it; truckReviewLapsed then returns true at once."
     }
    ]
   },

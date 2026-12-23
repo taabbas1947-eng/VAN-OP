@@ -1194,7 +1194,7 @@
        ],
        [
         "Supply Chain or Warehouse",
-        "scReview (by, user, role, at)",
+        "scReview (by, user, role, at, poCheck)",
         "shipments",
         "reviewTruck"
        ],

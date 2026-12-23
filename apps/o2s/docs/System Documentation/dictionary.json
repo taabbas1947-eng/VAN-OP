@@ -372,7 +372,7 @@
        ],
        [
         "noScReview",
-        "true when the Plant Manager released without a review after 2 hours (TRUCK_REVIEW_HOURS)."
+        "true when the Plant Manager released without a review: after 2 hours (TRUCK_REVIEW_HOURS), or at once when nobody was left to review."
        ],
        [
         "lotExact",
@@ -2671,7 +2671,7 @@
        ],
        [
         "Review (truck review)",
-        "Saad or Shoaib checks the truck after the gate pass, never Zain and never the one who made it. After 2 hours with no review the Plant Manager may release without it.",
+        "Saad or Shoaib checks the truck after the gate pass, never Zain and never the one who made it. After 2 hours with no review, or at once when nobody is left to review, the Plant Manager may release without it.",
         "reviewTruck, TRUCK_REVIEW_HOURS"
        ],
        [

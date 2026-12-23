@@ -1279,7 +1279,7 @@
       "steps": [
        {
         "role": "Supply Chain",
-        "text": "Review truck job, shared with the Warehouse (Saad or Shoaib). It opens the truck, what is on it, who did what, the DC and gate pass. Never the person who loaded it, issued its gate pass, fixed it or changed a batch on it at loading (27a); never Zain.",
+        "text": "Review truck job, shared with the Warehouse (Saad or Shoaib). It opens the truck, what is on it, who did what, the DC and gate pass. Never the person who planned it, loaded it, issued its gate pass, fixed it or changed a batch on it at loading (27a); never Zain.",
         "kind": "start",
         "rule": "R-031"
        },
@@ -1291,13 +1291,13 @@
        },
        {
         "role": "Warehouse",
-        "text": "Sent back job: on the fix sheet correct the vehicle no., driver, phone, bilty, seal, carrier, focal person. A wrong quantity or batch means cancel and plan again. Changes go to the corrections register; the truck goes back to review.",
+        "text": "Sent back job: on the fix sheet correct the vehicle no., driver, phone, bilty, seal, carrier, focal person. A wrong PO, quantity or batch means cancel and plan again. Changes go to the corrections register; the truck goes back to review.",
         "kind": "sendback",
         "rule": "R-028"
        },
        {
         "role": "Plant Manager",
-        "text": "Not reviewed within 2 hours of the gate pass? yes: the Plant Manager may approve without the review and the DC says so; no: wait for the review.",
+        "text": "Product also open on another PO of the customer? The reviewer says which PO the truck is for; another PO or Not sure sends the truck back (R-076). Then: PO wrong, cancel the truck, Supply Chain asks to move the packed stock and the Plant Manager approves, and a new truck is planned; when O2S refuses the move, the COO decides. PO right, the fixer writes how they know. Nobody left to review it, because Saad and Shoaib both worked on it? It goes to the Plant Manager at once. Not reviewed within 2 hours of the gate pass? yes: the Plant Manager may approve without the review and the DC says so; no: wait for the review.",
         "kind": "decision"
        },
        {

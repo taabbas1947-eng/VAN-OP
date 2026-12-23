@@ -30,7 +30,7 @@ ok('a held-back redraw is tried again at the next tick', /_hold\(\)/.test(tick))
 ok('time up while held back: the line says so, never an old figure', /Time is up \\u00b7 now with the Plant Manager/.test(tick));
 ok('nothing is saved', !/save\(\)/.test(tick + grab('trLeftTxt') + grab('truckReviewDue')));
 ok('the FOC sample review card is not changed', !/Review sample/.test(card.match(/2026-11-30k[\s\S]{0,400}/)[0]));
-ok('the 2-hour rule is unchanged', /var TRUCK_REVIEW_HOURS=2;/.test(html) && /function truckReviewLapsed\(r\)\{ var t=truckReviewSince\(r\); if\(!t\) return false; return \(Date\.now\(\)-new Date\(t\)\.getTime\(\)\)>=TRUCK_REVIEW_HOURS\*3600000; \}/.test(html));
+ok('the 2-hour rule is unchanged', /var TRUCK_REVIEW_HOURS=2;/.test(html) && /function truckReviewLapsed\(r\)\{ var t=truckReviewSince\(r\); if\(!t\) return false; if\(typeof truckNobodyLeft==='function'&&truckNobodyLeft\(r\)\) return true; return \(Date\.now\(\)-new Date\(t\)\.getTime\(\)\)>=TRUCK_REVIEW_HOURS\*3600000; \}/.test(html));
 /* Guide, build, docs */
 ok('the Guide explains it', /<h2>Time left on the Review truck card<\/h2>/.test(grab('guideHow')));
 ok('BUILD_ID 2026-11-30k or later', /var BUILD_ID='2026-(11-30[k-z]|12-\d\d[a-z])';/.test(html));

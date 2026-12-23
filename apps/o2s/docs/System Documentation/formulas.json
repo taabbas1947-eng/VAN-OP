@@ -1450,7 +1450,7 @@
    ],
    "blocks": [
     {
-     "p": "Review due from the latest of gate pass time, QA record time and a sent-back fix. If not reviewed within 2 hours, the Plant Manager may release without it (the DC records noScReview). The same 2 hours applies to a free sample's review."
+     "p": "Review due from the latest of gate pass time, QA record time and a sent-back fix. If not reviewed within 2 hours, the Plant Manager may release without it (the DC records noScReview). When everyone who may review worked on the truck, it is his at once (2026-12-23g). The same 2 hours applies to a free sample's review."
     },
     {
      "table": {

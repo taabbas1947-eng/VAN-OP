@@ -73,3 +73,4 @@ R-072	The number on a COA decides
 R-073	The number on the bag is written one way
 R-074	A note lists the jobs that are really open
 R-075	When the same packing is entered twice
+R-076	Which PO the truck is for

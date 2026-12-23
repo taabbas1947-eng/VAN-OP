@@ -15,7 +15,7 @@ ok('the shortcuts sit right after Today, nothing else moves', /if\(id==='today'\
 ok('only the warehouse is listed', /var QS_ROLE_SHORTCUTS=\{'Warehouse':\[\['ship','Trucks'\],\['reports','Reports'\]\]\};/.test(html));
 /* late review refused */
 const rt = grab('reviewTruck');
-ok('a review after the 2 hours is refused, before anything is written', rt.indexOf("truckReviewLapsed(rows[0])){ toast('Time is up: the truck is now with the Plant Manager.')") > -1 && rt.indexOf('truckReviewLapsed') < rt.indexOf('s.scReview={'));
+ok('a review after the 2 hours is refused, before anything is written', /truckReviewLapsed\(rows\[0\]\)\)\{ toast\([^;]*'Time is up: the truck is now with the Plant Manager\.'\);/.test(rt) && rt.indexOf('truckReviewLapsed') < rt.indexOf('s.scReview={'));
 { const run = (lapsed) => { const c = { console, toasts: [], logs: [] }; vm.createContext(c); vm.runInContext(grab('reviewTruck'), c);
     const row = { dc: '9', stage: 'loading', gatePass: 'GP-1', qa: { pass: true } }; c.__rows = [row];
     Object.assign(c, { maySign: () => true, shipRowsOf: () => c.__rows, truckReadyForReview: () => true, truckSentBack: () => false, truckMadeByMe: () => false, truckReviewLapsed: () => lapsed,

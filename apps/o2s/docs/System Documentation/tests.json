@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "210 files with every check passed",
-        "19,845 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23f"
+        "211 files with every check passed",
+        "19,903 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23g"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "212",
+        "213",
         ""
        ]
       ]
@@ -1328,6 +1328,12 @@
         "The whole app is loaded: the order's own SO # on the truck for 1 PO and for several, shown and not typed, another number in the form replaced, the CFO corrects the order while the sheet is open, an order without a proper number and Cobo still typed, Correct on a shipment; Guide, D-466.",
         "R-070",
         "34 passed, 0 failed (on the 23e code it stops: no such function)"
+       ],
+       [
+        "truckpo1223g.test.js",
+        "The whole app is loaded: DC 5357 as it was, the question which PO the truck is for, each answer, a new PO after the answer, when nothing is asked, several POs, the planner and the review, nobody left to review, the planner's name on both truck plans; the question only on the open review sheet, the steps after a wrong PO, the sent-back sheet; Guide, D-467.",
+        "R-076",
+        "58 passed, 0 failed (on the 23f code it stops)"
        ]
       ]
      }

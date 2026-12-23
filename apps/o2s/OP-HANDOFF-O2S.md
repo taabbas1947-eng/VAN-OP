@@ -9265,3 +9265,29 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 - Tests: 212 files, 19,845 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). truckso1223f: 34 checks, stops on 23e. Walked in Chrome on a copy of the data of 23 Dec, also at phone size. Not tried: a real phone, a real save on the live server.
 - Files: o2s.html, tests/truckso1223f.test.js (new), tests/readback1222p.test.js, tests/neworder.test.js, 5 documentation files, O2S-PENDING-LIST.md (also in the live doc).
 - Next: Tahir pushes; tick E6 when live; E7 (Review truck), options drawn first.
+
+## 23 Dec 2026, 17:50: 23f is live, checked read only. RESUME HERE
+
+- Tahir committed and pushed 23f (893ba05). The served page equals the commit. Walked live in Chrome with saving blocked; nothing was saved.
+- The 7 ready POs: 23215, 6595010646 and 711 show the order's SO #; 6595010522, 22868, 22867 and COBO-2611-9374 are typed. The Cobo box opens empty and asks for the MAT-STE number. The several-PO sheet was opened with its button on Shipments (Syngenta).
+- Must-read note of 23d: 11 have signed. New: ismaeel, majid.
+- DC 5357 is still open. Shoaib asked by "Fix this" at 15:41 for it to go on PO 710. Saad marked that request done at 15:46, but the DC is still on RUD2682401. Needed: Fix a delivered DC, Supplied on the wrong PO, PO 710; Fahim approves.
+- E6 ticked in both lists. Next: E7 (Review truck), options drawn first.
+
+## 23 Dec 2026, evening: 2026-12-23g is built (E7, D-467, R-076): which PO is the truck for. RESUME HERE
+
+**Module:** O2S. **Pushed:** no. Ready to push (not pushed), not committed. No migration.
+
+**What it does (Tahir picked option 2):**
+- The truck sheets group the products by PO, with the received date and SO #.
+- Review truck asks "Which PO is this truck for?" only when the product is also open on another PO of the customer. The review cannot be signed without an answer. Another PO, or Not sure, opens Send back with the words filled in. The answer is kept (`scReview.poCheck`) and the Plant Manager reads it.
+- The planner (`plannedByUser`, stored from this build) cannot review their own truck. When everyone who may review worked on the truck, it goes to the Plant Manager at once.
+- A truck sent back for its PO (`sentBack.poAsk`): the sheet says cancel, move the packed stock, plan again; or ask the COO when O2S refuses the move; or write how you know the PO is right.
+
+**Checked:** 213 files, 19,903 passed, 3 failed (the known date-bound ones, nl1215a and nl1215b). New: `truckpo1223g.test.js`, 58 checks, stops on the 23f code. Walked in Chrome on a copy of the 23 Dec data with DC 5357 put back to review. 3 independent reviews: every fault marked medium or high is fixed. The last fixes came after the 3rd review; they were tested, and the move advice was compared with the move screen on 180 pairs (0 differences), but no 4th review ran.
+
+**Known, left:** trucks planned before this build have no planner login. Product also counts as open while its last Kg is loaded on another truck. An old third login in Supply Chain or Warehouse would bring the 2 hours back. On the 23 Dec data 155 of the 180 pairs cannot be moved, mostly for the price, so the COO will be asked often.
+
+**Question for Tahir:** the truck is still here, the PO is wrong, and O2S refuses the move (DC 5357: 145 against 175, and the old line closed short). What should the team do?
+
+**Next:** Tahir commits and pushes; check it live as Saad, then tick E7 in both lists. Then E8. DC 5357 itself is still on RUD2682401.

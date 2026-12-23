@@ -1414,11 +1414,19 @@
         "renumberGatePass"
        ],
        [
+        "plannedBy, plannedByUser",
+        "text, text",
+        "no",
+        "",
+        "Name and login of the person who planned the truck (2026-12-23g). Earlier trucks carry only the role, in by. The planner does not review the truck.",
+        "saveDispatch, mpCreate"
+       ],
+       [
         "scReview, scReviewPrev, noScReview",
         "object, object, yes/no",
         "no",
         "",
-        "Review by Saad or Shoaib {by, user, role, at}; the earlier review when sent back; released without review after 2 hours.",
+        "Review by Saad or Shoaib {by, user, role, at, poCheck}; poCheck lists {po, others} for each PO the reviewer confirmed while the product was also open on other POs (2026-12-23g, R-076); the earlier review when sent back; released without review, after 2 hours or because nobody was left to review.",
         "reviewTruck, sendBackTruck, approveRelease"
        ],
        [
@@ -1426,7 +1434,7 @@
         "object, list",
         "no",
         "",
-        "Send-back {by, user, role, at, why, step, fixedAt, fixedBy, fixedByUser, fixNote, fixChanges}; step is review or release.",
+        "Send-back {by, user, role, at, why, step, fixedAt, fixedBy, fixedByUser, fixNote, fixChanges, poAsk}; step is review or release. poAsk {po, said, others}: sent back because of its PO; said is empty when the reviewer was not sure (2026-12-23g).",
         "sendBackTruck, truckFixed"
        ],
        [

@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "203 files with every check passed",
-        "19,377 checks passed (summed from each file's last count line), 22 Dec 2026, build 2026-12-22o"
+        "204 files with every check passed",
+        "19,441 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-22p"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "205",
+        "206",
         ""
        ]
       ]
@@ -1286,6 +1286,12 @@
         "The whole app is loaded: truck batches with part Kg add up; Pakistan time, PO and Q.C. numbers with the device in Pakistan, New York and Tokyo; quantities under 0.5; boxes whose order went; D-459.",
         "-",
         "60 passed, 0 failed (the first 45 on the 22n code: 18 passed, 27 failed)"
+       ],
+       [
+        "readback1222p.test.js",
+        "The whole app is loaded: which PO is advised, the PO cards, the read back of Pack, Pack on a PO batch and both truck sheets, nothing ticked by itself, a closed-short product only with a reason, changed under the read back; D-460.",
+        "R-071",
+        "64 passed, 0 failed (on the 22o code it stops at the first check: no such advice)"
        ]
       ]
      }

@@ -57,6 +57,9 @@ These need a person in the team to act or answer. Status since the date given is
   - Yawar: risky new orders come to the CFO to check. Correct the PO now has the ERP SO #.
   - Majid and Production: pack Tervalis only on PO 710. Finished batches with a little left. Majid also: P3 and P4.
   - Shoaib, Zain and Saad (22o): a batch may show part Kg, for example 5.5; that is right, do not round it by hand.
+  - Production (22p): tap the card of the PO, then read the check page against a bag and press Yes, save it. Until then nothing is saved. Before they start, the sign-in slides still show the old last step.
+  - Zain, Shoaib and Saad (22p): tick what goes on the truck; nothing is ticked by itself. Closed-short stock needs a reason. Saad: answer It will ship on the 10 closed-short lines that are ready, so that Zain need not write a reason on each.
+  - Whoever inspects, reviews or releases a truck (22p): read the reason when it says Closed short, sent all the same.
   - The KAMs and QA: collect at the end from the change log.
 
 ## 3. Built, but not yet used or confirmed by the real people
@@ -275,9 +278,15 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 
 Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every task was opened and tried on a copy of the live data. Result: O2S stops too much quantity, but it does not help the person see which PO, batch, bag number or day. The full table is in the repo: apps/o2s/docs/ENTRY-RISK-AUDIT-2026-12-22.md. Worst first. A screen change waits for Tahir's pick of the drawn options.
 
-- [ ] E1. Pack: show the received date, the pack price and how far each PO is, and say which to fill first (no order holds a due date). 23 of the 52 open lines have a twin (same client, same product).
-- [ ] E2. Read back before saving, in Pack and on both truck sheets: PO, product, packs, batch, bag number, vehicle.
-- [ ] E3. Trucks: nothing ticked by itself when a customer has 2 or more POs ready; closed-short leftovers tagged and not ticked. 8 of the 14 POs on Ready to ship are such leftovers.
+- [x] E1. Pack: show the received date, the pack price and how far each PO is, and say which to fill first (no order holds a due date). 23 of the 52 open lines have a twin (same client, same product).
+
+  Done 23 Dec 2026, build 2026-12-22p (D-460), not pushed. Each PO is a card: last 3 digits, price on the pack, how much is packed, packs needed, date received. Fill first: the PO the batch was made for, then the one part packed, then the oldest. Divert keeps its old list.
+- [x] E2. Read back before saving, in Pack and on both truck sheets: PO, product, packs, batch, bag number, vehicle.
+
+  Done 23 Dec 2026, build 2026-12-22p (D-460, R-071), not pushed. Pack, Pack on a PO batch and both truck sheets are read back before they are saved. If anything changed after the read back, it is read again.
+- [x] E3. Trucks: nothing ticked by itself when a customer has 2 or more POs ready; closed-short leftovers tagged and not ticked. 8 of the 14 POs on Ready to ship are such leftovers.
+
+  Done 23 Dec 2026, build 2026-12-22p (D-460), not pushed. Nothing is ticked by itself, on any truck. Closed short is marked, and needs a reason unless It will ship was answered for that stock; who signs the truck reads the reason.
 - [ ] E4. Bag number: buttons with the brand's last numbers; a blank or a wrong shape refused; no warning on the right number.
 - [ ] E5. The same packing entered twice: stop until a note is written.
 - [ ] E6. SO # on a truck: when the PO has its own number, no other is accepted.

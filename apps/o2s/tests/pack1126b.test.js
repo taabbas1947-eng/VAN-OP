@@ -87,7 +87,8 @@ ok('Write the packing record refuses any excess over the gap and the batch on a 
 
 /* wired in */
 const pk = grab('renderPackModal');
-ok('the Pack sheet lists PO lines with packPoOptions and keeps the closed-short and linked notes', /packPoOptions\(poOpts,packForm\.oid,packForm\.lid,function\(x\)\{ return \(lineShortClosed\(x\.l\)/.test(pk) && /' · linked'/.test(pk));
+/* 2026-12-22p (D-460): the Pack sheet shows the PO lines as cards */
+ok('the Pack sheet lists PO lines as cards, and a card keeps the closed-short and made-for-it notes', /packPoCards\(poOpts,packForm\.oid,packForm\.lid,packLinked\(_b0\)\)/.test(pk) && /Closed short on /.test(grab('packPoCards')) && /this batch was made for it/.test(grab('packFirst')));
 ok('the Pack sheet quantity box is packQtyHTML', /packQtyHTML\('pack','packForm','kg','3 · Qty \(Kg\/L\)','3'/.test(pk));
 ok('Divert uses the same list and box', /packPoOptions\(poOpts,divForm\.oid,divForm\.lid[,)]/.test(html) && /packQtyHTML\('div','divForm','qty'/.test(html));
 ok('the run sheet, Add missing packing and Write the packing record use the box', /packQtyHTML\('pq','pqForm','qty'/.test(html) && /packQtyHTML\('df','dfForm','qty'/.test(html) && /packQtyHTML\('lf','lfForm','kg'/.test(html));

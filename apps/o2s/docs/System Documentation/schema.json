@@ -1294,6 +1294,14 @@
         "saveDispatch, mpCreate, truckSwapBatch"
        ],
        [
+        "shortWhy",
+        "text",
+        "no",
+        "",
+        "Why stock of a line closed short went on this truck, when nobody had answered that it will ship (2026-12-22p, R-071).",
+        "saveDispatch, mpCreate"
+       ],
+       [
         "dispatch",
         "date",
         "yes",

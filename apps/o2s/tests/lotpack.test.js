@@ -232,7 +232,7 @@ const B = c => run(c, 'state.batches[state.batches.length-1]');
     /* 2026-11-26b (3A, D-380): more packs than the batch has left are refused with the number that fits, never cut */
     const said0 = run(c2, 'toasts').join(' | ');
     ok('2026-11-26b: asking for more than the lab certified is refused, nothing packed', B(c2).packedKg === 0 && /whole packs can be packed here \(the batch has only 1,010/.test(said0), said0);
-    run(c2, 'packForm.kg=1010; toasts=[]; doPack();');
+    run(c2, 'packForm.kg=1010; toasts=[]; doPack(); doPack("read");');   /* 2026-12-22p: the entry is read back, then saved */
     const b = B(c2);
     const said = run(c2, 'toasts').join(' | ');
     if (b.packedKg > 0) {

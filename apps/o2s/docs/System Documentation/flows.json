@@ -956,6 +956,9 @@
     },
     {
      "note": "A wrong packing record is reversed by its Correct button (Reports, Batch trace: pick the run, Correct; CORRECT_ENTITY packingLot: COO, Plant Manager, Production Manager since 11-03b, the packing area; works with the switch OFF; not once QA has cleared it, while a truck has it or it is on QA hold: withdraw the inspection or settle the hold first; only a truck that took this run blocks it, Tahir 3 Nov; nor when it would leave the line's packed below what has left the gate) or voided under Correct a record (COO, Plant Manager, Production Manager, since 3 Nov 2026); the Guide names both. See PF-18."
+    },
+    {
+     "note": "2026-12-22p (D-460, R-071): the packer taps the card of the PO, types the packs, and presses Pack. O2S reads the entry back; Yes, save it writes it, Go back and correct keeps what was typed."
     }
    ]
   },
@@ -1216,6 +1219,9 @@
     },
     {
      "note": "Ship, Load and Gate Pass follow rights (shipment.plan, shipment.load, gatepass.issue), so the COO can give them to other roles: the warehouse also plans trucks and issues gate passes."
+    },
+    {
+     "note": "2026-12-22p (D-460, R-071): in Plan the truck nothing is ticked by itself. Tick what goes; closed-short stock needs a reason unless it is answered It will ship. O2S reads the truck back; Yes, save the plan writes it."
     }
    ]
   },

@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-17f",
+ "ver": "2026-12-22p",
  "date": "2026-12-17",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -23854,6 +23854,42 @@
     },
     {
      "p": "If the order, product or batch is gone when a box is redrawn or saved, the box closes and says nothing was saved (goneSay): RM check, RM received, Pack, open a batch, an edit in place."
+    }
+   ]
+  },
+  {
+   "id": "D-460",
+   "title": "Pick the right PO and read it back: Pack and both truck sheets (2026-12-22p)",
+   "owner": "Tahir, 22 Dec 2026 (\"Option 2 for both\"; E1, E2 and E3 of the Pending List)",
+   "rules": [
+    "R-071"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn packPoCards, packFirst, packKey, packLinked, packReadBack, packPriceSay, packSavedSay",
+    "fn shipShortAsk, shipShortOk, shipShortGate, shipShortLog, shipTakes, shipReadRows, shipReadFacts, dispReadBack, mpReadSig, mpReadGate, mpShortGate",
+    "fn doPack, submitProdQty, saveDispatch, mpCreate",
+    "docs/ENTRY-RISK-AUDIT-2026-12-22.md",
+    "tests/readback1222p.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Why: on 22 Dec 23 of the 52 open lines had a twin, the same customer and product on another PO. The PO list in Pack did not show what tells 2 POs apart, both truck sheets started with everything ticked, and DC 5357 went on the wrong PO."
+    },
+    {
+     "p": "Pack: each PO is a card (last 3 digits, price on the pack, % packed, packs needed, date received). Fill first is advice, in this order: the PO the batch was made for, the PO already part packed, the oldest received. A tie gives no advice. A line closed short, waiting for the client, or in a Not lifted case is never advised. No order in O2S holds a due date, so none is used."
+    },
+    {
+     "p": "Read back: Pack, Pack on a PO batch and both truck sheets show the entry as typed before it is saved (the price typed, not the PO's price). Each holds a signature of the entry and of the figures and batches it rests on; if any changed, also while O2S fetched the latest records, it is read back again and nothing is saved. Warnings on a read back ask; they do not stop."
+    },
+    {
+     "p": "Trucks: nothing is ticked by itself. A product closed short goes on a truck only if the stock is answered It will ship (30 days, and only for the Kg answered), or with a reason of 5 letters or more. The reason is on the DC row (shortWhy), on every sheet that checks or signs the truck, in the audit list and in the activity log. An empty SO # now stops the first step, not the last."
+    },
+    {
+     "note": "Divert keeps its PO list and is not read back in this build. The COA sheet (E27 to E31) is next."
+    },
+    {
+     "note": "Independent review of 23 Dec, fixed before release: the PO's price was shown in place of the price typed; a truck could be saved with a batch cleared after the read back; the closed-short reason was shown nowhere; every PO of a batch made for several says so. Known: Fill first follows part packed POs, and the floor chose another PO in 40 of the last 200 packings (22 of them Enrich), so it is advice, never a stop."
     }
    ]
   }

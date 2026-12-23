@@ -9121,3 +9121,19 @@ Module O2S. 22n (3706fb3) is pushed and live (checked: the live site serves 2026
 - For the team: Saad asks Supplied on the wrong PO for DC 5357 to PO 710; Fahim approves it, then the close of RUD2682401.
 
 - 22 Dec 2026, later: E18 is done; every role is walked. Pending List 7B now has E19 to E26 (Finance, KAM, CFO, Plant Manager, COO) and E27 to E34 (QA, Lab). Checked in the data: COA HG26043-L1 has humic acid 7.16% and K2O 40.71%, both FIT, swapped (L2 has the same results the right way round); batch shipped to Syngenta on DCs 5270 to 5273. Himayat to check which COA was sent and supersede it. Nothing of E is built; Tahir's pick of the drawn options comes first.
+
+
+## 23 Dec 2026: build 2026-12-22p, pick the right PO and read it back. RESUME HERE
+
+Module O2S. 22o is committed by Tahir (7d4f6d8), pushed and live (checked). 22p is in the working tree, not committed, not pushed. No migration.
+
+- Tahir, 22 Dec: "Option 2 for both" (E1, E2, E3). D-460, rule R-071.
+- Pack: PO cards (packPoCards) with Fill first (packFirst: made for it, part packed, oldest; a tie gives none). Pack and Pack on a PO batch are read back (packReadBack); doPack and submitProdQty write only on 'read' with the same signature.
+- Trucks: nothing ticked by itself on both sheets; closed-short stock needs a reason (shortWhy) unless It will ship was answered for that many Kg; Plan the truck is read back (dispReadBack), Start shipment on step 4 (mpReadSig, mpReadGate). The reason is on the sheets that sign the truck, in the audit list and the activity log.
+- Reviews: 2 independent reviewers, then a re-check. Fixed from them: the check page showed the PO's price, not the typed one; a batch cleared after the read back could go on the truck unseen; the reason was shown nowhere; pale rows; phone layout; warnings that would show too often. Re-check: safe to push; its 3 small points (a page with nothing to do on it, a removed PO as a blank card, 1 row too wide on a phone) are fixed after it, with tests, not reviewed again.
+- Old against new: 170 packings and 130 trucks give the same records.
+- Known, left: Divert (Pack to a PO) keeps its old list and has no read back; Fill first agreed with the floor in only 28 of the last 200 packings where 97 had a choice (40 differed, 22 of them Enrich), so it is advice only; the sign-in slides p1 and k1 show the old last step; It will ship covers a quantity, not particular bags; Correct a record can still add a truck of closed-short stock (it asks its own reason).
+- Tests: 206 files, 19,441 passed, 3 failed (nl1215a, nl1215b, date-bound). readback1222p: 64 checks, stops at the first on 22o.
+- Files: o2s.html, tests/readback1222p.test.js (new), 6 older tests, 6 documentation files, O2S-PENDING-LIST.md.
+- For the team: reload O2S first. Saad answers It will ship on the closed-short lines that are ready (10 of 18 lines today), or Zain writes a reason on each. Still open: DC 5357 to PO 710 (Saad asks, Fahim approves).
+- Next: the COA sheet, E27 to E31; draw options first.

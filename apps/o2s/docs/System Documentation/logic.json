@@ -655,6 +655,9 @@
     },
     {
      "note": "Dispatched only rises at the release (dispCounted). Pre-shipment inspection is required for trucks dated on or after 23 Sep 2026 (QA_GO_LIVE)."
+    },
+    {
+     "note": "2026-12-22p (D-460, R-071): lines start unticked. Order in saveDispatch: the field checks, the closed-short reason (shipShortGate), the read back (dispReadBack), the check for newer records (nlTkStart), then the write. In mpCreate the read back is step 4."
     }
    ]
   },
@@ -3892,6 +3895,9 @@
        ]
       ]
      }
+    },
+    {
+     "note": "2026-12-22p (D-460, R-071): the last step before the write is packReadBack. doPack and submitProdQty write only when called with 'read' and the signature still matches."
     }
    ]
   },

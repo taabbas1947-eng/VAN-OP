@@ -28,6 +28,6 @@ ok('checks: terms, ERP SO, reason', /'Payment terms'/.test(ch) && /'ERP SO #'/.t
 const sub = grab('submitPO');
 ok('submit refuses without terms, SO or reason', /Pick the payment terms/.test(sub) && /Enter the ERP SO #/.test(sub) && /write the reason under it/.test(sub));
 ok('the order keeps terms, ERP SO (as the DC SO #) and each line\'s price check', /ord\.paymentTerms=/.test(sub) && /ord\.so=ord\.erpSo/.test(sub) && /priceCheck:\(function\(\)/.test(sub));
-ok('the truck plan fills SO # from the order', /so:\(g\.o\.so\|\|g\.o\.erpSo\|\|''\)/.test(html));
+ok('the truck plan fills SO # from the order', /soStart\(g\.o\):\(g\.o\.so\|\|g\.o\.erpSo\|\|''\)/.test(html));
 ok('the customer master has a default payment term', /Default payment terms/.test(grab('custFormHTML')) && /paymentTerms:f\.paymentTerms/.test(grab('custSave')));
 process.exitCode = report('New order: price, terms, ERP SO (25d)') ? 1 : 0;

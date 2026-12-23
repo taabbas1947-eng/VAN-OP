@@ -1130,7 +1130,7 @@
        },
        {
         "role": "Supply Chain",
-        "text": "Truck details complete? SO #, transport type, vehicle no., driver name and driver phone are required, bilty is optional: missing: Save is refused and says which; complete: saved. A date before today asks why, and does not stop the truck.",
+        "text": "Truck details complete? SO # (shown from the order; typed only for Cobo and for an order without a proper number, D-466), transport type, vehicle no., driver name and driver phone are required, bilty is optional: missing: Save is refused and says which; complete: saved. A date before today asks why, and does not stop the truck.",
         "kind": "decision",
         "rule": "R-026"
        },

@@ -1346,7 +1346,7 @@
         "text",
         "yes",
         "order erpSo",
-        "SO number printed on the DC.",
+        "SO number printed on the DC. Taken from the order; typed only for Cobo and for an order without a proper number (2026-12-23f, D-466).",
         "saveDispatch, mpCreate; Correct a record"
        ],
        [

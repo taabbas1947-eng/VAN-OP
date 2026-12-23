@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "209 files with every check passed",
-        "19,811 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23e"
+        "210 files with every check passed",
+        "19,845 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23f"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "211",
+        "212",
         ""
        ]
       ]
@@ -1322,6 +1322,12 @@
         "The whole app is loaded, on the real pair of 16 Nov (Enrich, 3,520 Kg): the 2 entries side by side, the same one saves nothing, 2 times needs a note, the note tied to its entry, a first entry that arrives while the page is open, what is not a repeat, Pack on a PO batch, a repeat that no longer fits, the duplicate repair, a colleague saving meanwhile, no internet, where the note is read; D-465.",
         "R-075",
         "68 passed, 0 failed (on the 23d code it stops: no such function)"
+       ],
+       [
+        "truckso1223f.test.js",
+        "The whole app is loaded: the order's own SO # on the truck for 1 PO and for several, shown and not typed, another number in the form replaced, the CFO corrects the order while the sheet is open, an order without a proper number and Cobo still typed, Correct on a shipment; Guide, D-466.",
+        "R-070",
+        "34 passed, 0 failed (on the 23e code it stops: no such function)"
        ]
       ]
      }

@@ -24101,6 +24101,47 @@
      "note": "Known, left: a repeat with another quantity or day, or on another PO, is not seen; 2 saves within the same second or two, or with no answer from the server, can still both land; Divert, Correct a record and Reconcile do not ask; a run moved to another PO takes its note along."
     }
    ]
+  },
+  {
+   "id": "D-466",
+   "title": "The SO # on a truck comes from the order (2026-12-23f)",
+   "owner": "Tahir, 23 Dec 2026 (\"Option 1\"; E6 of the Pending List)",
+   "rules": [
+    "R-070"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn orderOwnSo, soSync, soStart, dispSoSync, mpSoSync, soNotOwn, renderDispatchModal, saveDispatch, renderMPShip, mpGo, mpCreate, shipReadRows",
+    "CORRECT_ENTITY shipment, field so",
+    "docs/ENTRY-RISK-AUDIT-2026-12-22.md",
+    "tests/truckso1223f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Asked by Tahir after 3 drawn options. The SO # on a truck was filled in from the order, but anyone could type over it; only a number that is on another open PO was stopped (D-457)."
+    },
+    {
+     "p": "Now an order whose ERP SO # has the form SAL-ORD-YYYY-NNNNN (a suffix such as -1 is fine) gives it to its trucks, on the truck for 1 PO and on the truck for several POs. It is shown, not typed. The number is read from the order again when the sheet is drawn and when it is saved, so a correction of the order counts at the next step. If the order has lost its number meanwhile, the old one is dropped and must be typed. If the number changed after the read back, the truck is read again."
+    },
+    {
+     "p": "If the number is wrong, the CFO or the COO corrects the order (Correct the PO). The record type shipment in Correct a record takes only the number of its order, but no screen opens it."
+    },
+    {
+     "p": "Still typed: Cobo trucks, which carry the stock entry number (MAT-STE), and an order without a proper SO #. The check of D-457 stays for those. The Cobo box is called Stock entry number (MAT-STE), and zeros on the order are not filled in: DCs 5234, 5240 and 5290 went out with zeros."
+    },
+    {
+     "p": "Evidence, copy of 23 Dec 2026: 88 truck entries (1 for each DC and PO) are for an order with something in its SO # box; 83 carry the same number. Of the 5 others, 3 are Cobo, 1 is the same number written short on the order (RUDP1026), and 1 is really different: DC 5258, PUR-ORD-2026-00690-1, SAL-ORD-2026-00325 on the truck and SAL-ORD-2026-00315 on the order."
+    },
+    {
+     "p": "Also changed: the check page of a Cobo truck no longer asks which SO # is right."
+    },
+    {
+     "note": "Not confirmed: which number is right for DC 5258. Question for Finance."
+    },
+    {
+     "note": "Known, left: a DC already made keeps its number when the order is corrected later. Before the truck leaves it is cancelled and planned again; after it has left no screen can change its SO #. Question for Tahir: is such a screen needed? An order holds 1 SO #; 2 older POs (RUDPO0033, 06493) went out under several. Not confirmed: does Finance still make 2 sales orders for 1 PO? If so, the CFO empties the SO # of the order and it is typed again. RUD2682401 had no SO #, so this rule would not have stopped DC 5357; D-457 does."
+    }
+   ]
   }
  ]
 }

@@ -90,7 +90,7 @@ run('saveDispatch()'); ok('...and nothing can be saved so', /Tick at least 1|Tic
 run('state.orders[2].erpSo="SAL-ORD-2026-00356"; dispLineToggle(0); Object.assign(dispForm,' + truck + '); dispForm.so="SAL-ORD-2026-00999"; __t.length=0; saveDispatch()');
 ok('the truck is read back before it is saved', run('state.shipments.length') === 0 && /Check the truck before it is saved/.test(sheet()), said());
 ok('...PO, packs, batch, vehicle, driver, place', /PO 6595010 ?664/.test(text()) && /400 packs of 25 Kg = 10,000 Kg/.test(text()) && /BB-P4 10,000 Kg/.test(text()) && /TLA-9/.test(text()) && /Akram · 0300/.test(text()) && /Sundar/.test(text()));
-ok('...the SO # is not the order’s own', /The SO # here is SAL-ORD-2026-00999 ?\. The order has SAL-ORD-2026-00356/.test(text()));
+ok('...the SO # is the order’s own, whatever was in the form (23f, D-466)', /SO # SAL-ORD-2026-00356/.test(text()) && !/SAL-ORD-2026-00999/.test(text()));
 ok('...the same product is open on other POs', /also open on PO 6595010662 ?, 6595010663/.test(text()));
 run('dispForm.lines[0].qty=5000; saveDispatch("read")'); ok('changed after the read back: read again', run('state.shipments.length') === 0 && /200 packs/.test(text()));
 run('__tk=0; saveDispatch("read")'); eq('Yes, save the plan: saved once, after the check for newer records', run('[state.shipments.length,state.shipments[0].po,state.shipments[0].kg,__tk].join()'), '1,6595010664,5000,1');

@@ -4199,6 +4199,9 @@
     },
     {
      "note": "2026-12-22m (D-457, R-070): soOfOtherPO stops a truck, on both truck sheets and on Correct, when the SO # is a real ERP number on another order that can still ship and not on this one. The CFO and the COO can correct an order's ERP SO #."
+    },
+    {
+     "note": "2026-12-23f (D-466, R-070): orderOwnSo gives the order's ERP SO # when it has the ERP form and the order is not Cobo. dispSoSync and mpSoSync write it into the truck sheet when it is drawn, on Next and on save; then it is not typed. When the order loses its number, soSync empties the field. soNotOwn refuses any other number for the record type shipment."
     }
    ]
   },

@@ -9241,3 +9241,27 @@ Module O2S. 23d is live (9e58cfa). 23e is in the working tree, not committed, no
 - Tests: 211 files, 19,811 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). twice1223e: 68 checks, stops on 23d. Walked in Chrome on a copy of the data, also at phone size. Not tried: a real phone, 2 devices on the live server.
 - Files: o2s.html, tests/twice1223e.test.js (new), tests/readback1222p.test.js, tests/notes1127d.test.js, 6 documentation files, O2S-PENDING-LIST.md (also in the live doc).
 - Next: the team first reads and signs the notes of 23d. Then Tahir pushes; tick E5 when live; E6 onward.
+
+### 23 Dec 2026, 17:15: 23e is live, checked read only
+
+Module O2S. 0a6f1de is pushed by Tahir; the served file is identical to the commit. No app change since.
+
+- Walked in Chrome as COO on the real 21 Dec run (PO 6595010646, Enrich, 9,600 Kg, HG26057): the question shows both entries, It is the same one closes the sheet, It was packed 2 times without a note is refused. Saving was switched off in that tab; the server still has 580 packing runs, none with a second-run note. The last step, a real save with its server check, was not done live.
+- Signed list of the 23d note: 9 of 22 (ehtisham, jawad.naseer, masab, zain, shoaib, saad, fahim, himayat, abdullah). Not yet: Abdul Majid, Ali Raza, Muhammad Ismail, the CFO, Abdul Basit, 4 KAMs, Awais Hameed, Mubeen Ahmed, Muhammad Mursleen, Muhammad Asif.
+- DC 5357 is still on RUD2682401 and no fix is asked, although Saad signed at 15:43.
+- E5 is ticked in both lists. Next: E6, options drawn first where a screen changes.
+
+## 23 Dec 2026: build 2026-12-23f, the SO # on a truck comes from the order (E6). RESUME HERE
+
+Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, not pushed. No migration, no new data field.
+
+- Tahir, 23 Dec: "Option 1". D-466, rule R-070 extended. An order with a proper ERP SO # (SAL-ORD-YYYY-NNNNN) gives it to its trucks, on the truck for 1 PO and for several. It is shown, not typed, and read from the order again at each step and at the save (orderOwnSo, soSync).
+- Wrong number: the CFO or the COO corrects the order (Correct the PO); close the truck sheet and open it again. If the order loses its number while a sheet is open, the old one is dropped and must be typed.
+- Still typed: an order without a proper number, and Cobo. The Cobo box is now called Stock entry number (MAT-STE) and zeros are no longer filled in (DCs 5234, 5240, 5290 went out with zeros).
+- Found by review: no screen opens a shipment correction, so a DC that has left cannot get another SO #. Before it leaves, cancel the truck and plan it again. The Guide, the change log and the wrong-PO preview now say so.
+- Questions for Tahir: is a screen needed to correct the SO # of a DC that has left? Does Finance still make 2 sales orders for 1 PO (RUDPO0033, 06493 went out under several)? Question for Finance: DC 5258 (BKK, PUR-ORD-2026-00690-1) has 00325, the order 00315: which is right?
+- Left on purpose: the must-read note of 23d that people have signed still says compare the SO # with the order; the new Guide note says with the ERP.
+- Reviews: 1 for code and data ("push, but know this"), 1 for screen and workflow ("do not push yet", then "push, but know this" after the fixes). Its last points were fixed after that; its own 13 break attempts pass on the final code. Not reviewed again.
+- Tests: 212 files, 19,845 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). truckso1223f: 34 checks, stops on 23e. Walked in Chrome on a copy of the data of 23 Dec, also at phone size. Not tried: a real phone, a real save on the live server.
+- Files: o2s.html, tests/truckso1223f.test.js (new), tests/readback1222p.test.js, tests/neworder.test.js, 5 documentation files, O2S-PENDING-LIST.md (also in the live doc).
+- Next: Tahir pushes; tick E6 when live; E7 (Review truck), options drawn first.

@@ -9137,3 +9137,24 @@ Module O2S. 22o is committed by Tahir (7d4f6d8), pushed and live (checked). 22p 
 - Files: o2s.html, tests/readback1222p.test.js (new), 6 older tests, 6 documentation files, O2S-PENDING-LIST.md.
 - For the team: reload O2S first. Saad answers It will ship on the closed-short lines that are ready (10 of 18 lines today), or Zain writes a reason on each. Still open: DC 5357 to PO 710 (Saad asks, Fahim approves).
 - Next: the COA sheet, E27 to E31; draw options first.
+
+
+## 23 Dec 2026: build 2026-12-23a, the COA is read before it is sent and signed. RESUME HERE
+
+Module O2S. 22p is committed (eee9a5f), pushed by Tahir and live (checked 23 Dec). 23a is in the working tree, not committed, not pushed. No migration.
+
+- Tahir, 23 Dec: "Option 2" for the COA sheet (E27 to E31). D-461, rule R-072 "The number on a COA decides".
+- Analyst: coaPoints lists what is odd; if something needs an answer, Submit opens a check page (coaChkOpen, coaChkSend). Correct it, or It is right with how they know. Kept in coa.odd, not printed. Nothing to ask: as before.
+- Usual (coaUsual): last 20 results of the product, highest and lowest left out from 5 up; under 3 there is no usual.
+- FIT follows the number (coaForce) where the limit reads one way. Batch number and quantity come from the lot (coaFromLot). The item name is a choice, not locked: 175 of 390 COAs carry a brand name; picking a name loads its own limits (coaItem).
+- Signers: the points and answers at the top (coaSignBox). coaSignStop: nobody signs past the Plant Manager. New: the Plant Manager can send an UNFIT COA back to the analyst; an UNFIT provisional lot sent back stays not cleared until the corrected COA is approved (prov.recheck).
+- Saved limits: changed only by the QCM's tick (coaStdSave); the first COA starts a list and may correct it until approved (masters.labSeed).
+- Reviews: 2 independent reviewers, 3 rounds, "do not push" twice. Fixed from them, the worst: wrong product's limits kept when a name was picked; signing a COA outside its limit marked FIT; an UNFIT provisional lot packable again after a send back; typed results dropped on a name change. Last verdict: push, but know this. 2 of its 3 small points fixed after it, with tests, not reviewed again.
+- Old against new: all 390 COAs open unchanged and print the same. Replay in time order: 27 of the last 100 COAs would have been asked something. The full path was walked in Chrome on HG26043-L1, on a copy.
+- Known, left: during a recheck the Plant Manager's job for the runs stays on Today, its sheet says to wait but the buttons still work; the lab can still edit limits in Back Office without the QCM; benchSave (v2, off) takes FIT by hand: fix before switching it on. Not tried: a real phone, 2 devices on the live server.
+- Correction: HG26043-L1 was UNFIT as a whole (moisture 18.81%) and accepted as a deviation, "Approved chemically fit"; only the humic acid and K2O rows were FIT.
+- For Tahir or the QCM: the certificate prints that result plus uncertainty decides; O2S compares the result alone (HG26055-L1: 39.52 +-0.65 against 40).
+- Tests: 207 files, 19,540 passed, 3 failed (nl1215a, nl1215b, date-bound). coaread1223a: 99 checks, stops on 22p.
+- Files: o2s.html, tests/coaread1223a.test.js (new), 4 older tests, 6 documentation files, O2S-PENDING-LIST.md. The live Pending List is updated (E27 to E31, N1).
+- For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. A typing mistake on an UNFIT COA: Send back to the analyst, not rework, not deviation.
+- Next: the rest of E1 to E34 (E32 to E34 for QA and Lab; ask QA first what they type as defects), then X1 to X15, N1 at the end.

@@ -2209,6 +2209,46 @@
         "coaSubmitAnalyst, benchSave"
        ],
        [
+        "odd",
+        "list",
+        "no",
+        "",
+        "What looked wrong when the COA was sent, 1 row each: id, sig (the test and value it belongs to), t and d (the words shown), why (the analyst's answer), by, user, at. Not printed. Not carried to a re-issue (2026-12-23a, R-072).",
+        "coaSubmitAnalyst"
+       ],
+       [
+        "reviewer.oddRead, approver.oddRead, deviationBy.oddRead",
+        "number",
+        "no",
+        "",
+        "How many points were on the sheet when this person signed (2026-12-23a).",
+        "coaReview, coaApprove, coaDeviation"
+       ],
+       [
+        "returns[].prevDeviation",
+        "object",
+        "no",
+        "",
+        "The Plant Manager's decision that ended when the COA was sent back to the analyst: note, by, at (2026-12-23a).",
+        "coaSendBack"
+       ],
+       [
+        "deviationBy.on",
+        "list",
+        "no",
+        "",
+        "The tests and results the Plant Manager's decision covers (2026-12-23a).",
+        "coaDeviation"
+       ],
+       [
+        "lot.prov.recheck",
+        "object",
+        "no",
+        "",
+        "An UNFIT provisional lot is with the lab for a check: at, by. It ends with the approval (2026-12-23a).",
+        "coaSendBack"
+       ],
+       [
         "approvedDate, certifiedKg",
         "date, number",
         "no",
@@ -4588,6 +4628,12 @@
         "map product: list {g, test, spec, method, mu}",
         "Tests per product for a new COA (33 in July).",
         "ensureMasters, labTpl* functions"
+       ],
+       [
+        "labSeed",
+        "map product: lot id",
+        "Which lot started that product's list, until its COA is approved: the same lot may still correct it (2026-12-23a, R-072).",
+        "coaStdSave, coaSaved"
        ],
        [
         "labParams",

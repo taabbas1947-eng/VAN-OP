@@ -201,7 +201,7 @@ ok('and logs nothing', sandbox.logs.length === 0 && sandbox.applied === 0);
     eq('a batch under the old spelling reads the correct name first', sb2.coaTemplate({ kind: 'po', brand: 'V Germinator Pro', base: 'Liquid Phosphrous' })[0].test, 'new'); }
   eq('an unrelated product still gets its own (empty) answer', sb.coaTemplate({ kind: 'po', brand: 'Enrich', base: 'Potassium Humate' }).length, 0);
 }
-ok('the lab saves a template under the correct name', /labTemplates\[brandCanon\(coaForm\.item\)\]=/.test(html));
+ok('the lab saves a template under the correct name', /k=brandCanon\(String\(c\.item\)\.trim\(\)\)/.test(H.grab('coaStdSave')) && /labTemplates\[k\]=/.test(H.grab('coaStdSave'))   /* 2026-12-23a: saved by coaStdSave */);
 
 /* ---- 5. the Product list screen refuses a second spelling ---- */
 {

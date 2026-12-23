@@ -3,7 +3,7 @@ const H = require('./harness.js');
 const vm = require('vm');
 const { ok, eq, report, grab } = H;
 const sb = { console, toasts: [], toast: m => sb.toasts.push(m), fmt: n => String(Math.round(n)), save: () => {}, render: () => {}, closeModal: () => {}, logAction: () => {}, coaFSClose: () => {}, qcAudit2: () => {},
-  TODAY: new Date('2026-10-07T06:00:00Z'), canEdit: () => true, hardRole: () => true, may: () => true, denyRight: c => c, sigStamp: () => ({ name: 'X' }), coaTS: () => 't', scWho: () => 'COO' };
+  TODAY: new Date('2026-10-07T06:00:00Z'), canEdit: () => true, hardRole: () => true, may: () => true, denyRight: c => c, sigStamp: () => ({ name: 'X' }), coaTS: () => 't', coaSignRead: () => 0 /* 2026-12-23a, tested in coaread1223a */, scWho: () => 'COO' };
 vm.createContext(sb);
 vm.runInContext(['nid', 'approveRMPR', 'coaDeviation', 'reopenShortClose', 'lineShortClosed'].map(grab).join('\n'), sb);
 const last = () => sb.toasts[sb.toasts.length - 1];

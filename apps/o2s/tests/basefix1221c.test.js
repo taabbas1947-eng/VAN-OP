@@ -103,7 +103,7 @@ function runDiv(date, l, mode) {
 
 /* ---- 4. the Guide, the changelog, the build ---- */
 const html = H.html;
-ok('BUILD_ID is 2026-12-21c or later', /var BUILD_ID='2026-12-2[1-9][c-z]'|var BUILD_ID='2026-12-3/.test(html) || /var BUILD_ID='2027-/.test(html));
+ok('BUILD_ID is 2026-12-21c or later', /var BUILD_ID='2026-12-(21[c-z]|2[2-9][a-z])'|var BUILD_ID='2026-12-3/.test(html) || /var BUILD_ID='2027-/.test(html));
 ok('the changelog has 2026-12-21c', /\{ver:'2026-12-21c'/.test(html));
 ok('the Guide (My job) tells the packers', /Fixed on 21 Dec \(2026-12-21c\)\.<\/b> The Pack sheet no longer refuses a brand from the base the product list gives it/.test(html));
 ok('the Guide rule names the 3 bases a line may be packed from', /A PO line may always be packed from its own base, from the base the product list gives its brand, and from the bases added here/.test(html));

@@ -351,7 +351,8 @@
     "R-003",
     "R-016",
     "R-006",
-    "R-011"
+    "R-011",
+    "R-072"
    ],
    "status": "confirmed",
    "src": [
@@ -438,6 +439,9 @@
     },
     {
      "note": "coaReject (an older path, AQCM or QCM, back to draft) is still in the file, but nothing in o2s.html calls it: the screens send back only through coaSendBack."
+    },
+    {
+     "note": "2026-12-23a (D-461, R-072): order in coaSubmitAnalyst: newer records, the required fields, coaForce (outside its limit is UNFIT), coaFromLot, coaPoints; the write only when every point is answered and the points are the same as those read. coaSignRead makes a signer read again if a new point came in while the sheet was open."
     }
    ]
   },

@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-22p",
- "date": "2026-12-17",
+ "ver": "2026-12-23a",
+ "date": "2026-12-23",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -23890,6 +23890,53 @@
     },
     {
      "note": "Independent review of 23 Dec, fixed before release: the PO's price was shown in place of the price typed; a truck could be saved with a batch cleared after the read back; the closed-short reason was shown nowhere; every PO of a batch made for several says so. Known: Fill first follows part packed POs, and the floor chose another PO in 40 of the last 200 packings (22 of them Enrich), so it is advice, never a stop."
+    }
+   ]
+  },
+  {
+   "id": "D-461",
+   "title": "The COA is read before it is sent and before it is signed (2026-12-23a)",
+   "owner": "Tahir, 23 Dec 2026 (\"Option 2\"; E27 to E31 of the Pending List)",
+   "rules": [
+    "R-072"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn coaPoints, coaPast, coaUsual, coaIn, coaHardSpec, coaOutside, coaForce",
+    "fn coaFromLot, coaUnit, coaItemChoices",
+    "fn coaStd, coaSaved, coaDiff, coaStdSave",
+    "fn coaChkOpen, coaChkYes, coaChkSend, coaChkHTML, coaSignPts, coaSignBox, coaSignRead",
+    "fn openBatchCOA, coaTest, coaSubmitAnalyst, coaReview, coaApprove, coaDeviation, renderCOAModal",
+    "docs/ENTRY-RISK-AUDIT-2026-12-22.md section 8",
+    "tests/coaread1223a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Why: on HG26043-L1 humic acid 7.16% and K2O 40.71% were swapped and marked FIT by hand; HG26092-L1 has nitrogen 42.43% where 32% is usual; RUBS26005-L3 and L4 name lots of another batch. The people who signed were shown none of it."
+    },
+    {
+     "p": "What is asked: a result far from usual, 2 results that look swapped, a result with no number, a limit with no sign marked FIT by hand, a changed limit, a removed test, a Q.C. No. on another batch, a test date before the lot was made. A test date still to come must be corrected. An UNFIT that is also far from usual is asked, because it is often a slip of the decimal point. A plain UNFIT or No Result is shown but not asked: in the replay about 6 of 10 COAs had one."
+    },
+    {
+     "p": "Usual: the last 20 results of the product under the same item name, or of all COAs of the same bulk when that name has fewer than 5; without the highest and the lowest from 5 results up. Far means outside that range by more than half its width or 15% of the middle value, whichever is more. Fewer than 3 results: no usual."
+    },
+    {
+     "p": "FIT follows the number only where the limit can be read one way: 1 sign with 1 number, or a range. A bare number such as 8% is judged as before, and FIT by hand against it is asked."
+    },
+    {
+     "p": "The batch number and quantity are the lot's. The item name is a choice, not locked: 175 of 390 COAs carry the brand name of a bulk batch. Kg or L stays the lab's choice. Picking another name loads that name's own saved limits (Tervalis Plus asks K2O 4.5%, its bulk 3.5%); limits changed by hand before that are left, and asked. No typed result is dropped: a test that is not on the new list is kept and named."
+    },
+    {
+     "p": "The saved list of tests and limits is no longer overwritten by every submit. A COA is compared with the list of the name on it, or of the bulk when that name has none. The first COA of a product starts the list, and the same lot may correct it until it is approved (masters.labSeed). After that a changed limit, a removed or an added test is saved only when the QCM ticks it on approval; the tick box names each change."
+    },
+    {
+     "p": "Nobody signs past the Plant Manager: the AQCM and the QCM cannot sign a COA with a result outside its limit, or none, until the Plant Manager has decided (coaSignStop). The Plant Manager can now send an UNFIT COA back to the analyst for a typing mistake. A send back to the analyst ends an earlier deviation and keeps it on the return (prevDeviation). A deviation covers only the results it was made on (deviationBy.on). An UNFIT provisional lot sent back stays not cleared to pack until the corrected COA is approved (lot.prov.recheck)."
+    },
+    {
+     "note": "Replay on 357 COAs of the copy of 22 Dec, each seeing only earlier COAs: 27 of the last 100 would have been asked something. Lab templates can still be edited in Back Office by the lab, as before. The bench-sheet flow (v2, switched off) has no check page; its signers see the points."
+    },
+    {
+     "note": "2 independent reviewers, 23 Dec: 17 findings, and a second round of 6, all fixed except as said here. Fixed: the points above, answers lost on Close, an answer under another person's name, a date O2S cannot read, a name saved with a space, litres turned to Kg after a production fix. Open: the certificate prints that a result plus its uncertainty decides, but the app compares the result alone; Tahir or the QCM rules."
     }
    ]
   }

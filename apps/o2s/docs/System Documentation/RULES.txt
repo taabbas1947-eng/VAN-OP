@@ -69,3 +69,4 @@ R-068	Closed short, packed stock still at VAN
 R-069	Less than 1 bag is not stock
 R-070	The SO # on a truck
 R-071	Read it back before it is saved
+R-072	The number on a COA decides

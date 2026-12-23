@@ -25,7 +25,7 @@ function make(role) {
   const s = { console, Date, Math, JSON, Object, Array, String, isNaN, toasts: [], logs: [], audits: [], saved: 0, modal: '', screen: '',
     fmt: n => Math.round(n).toLocaleString('en-US'), qsEsc: x => String(x == null ? '' : x).replace(/</g, '&lt;'), labRanATest: () => false, cmpAway: () => !!s.away, coaEsc: x => String(x == null ? '' : x), _pe: x => String(x == null ? '' : x), _av: x => String(x == null ? '' : x),
     localDateOf: d => String(d).slice(0, 10), evToday: () => TODAY, _plDay: d => String(d || ''), shortClient: c => c, lotBrandNo: p => p.brandBatchNo || '',
-    sigStamp: () => ({}), coaTS: () => TODAY, labCovers: () => false, labOnBehalf: () => null, coaFSClose: () => {}, coaPersistDraft: () => {}, closeModal: () => {}, render: () => {},
+    sigStamp: () => ({}), coaTS: () => TODAY, coaSignRead: () => 0 /* 2026-12-23a, tested in coaread1223a */, labCovers: () => false, labOnBehalf: () => null, coaFSClose: () => {}, coaPersistDraft: () => {}, closeModal: () => {}, render: () => {},
     qcAudit2: (b, f, v) => s.audits.push(f + ': ' + v), toast: m => s.toasts.push(m), logAction: m => s.logs.push(m), save: () => { s.saved++; },
     hardRole: roles => s.state.role === 'COO' || roles.includes(s.state.role), cmpBoss: () => s.state.role === 'COO', cmpMain: c => ({ st: c.st || 'raised' }),
     setScreen: x => { s.screen = x; }, prompt: () => s.promptAns || '', $: () => ({ classList: { add: () => {} }, set innerHTML(v) { s.modal = v; } }) };

@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "204 files with every check passed",
-        "19,441 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-22p"
+        "205 files with every check passed",
+        "19,540 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23a"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "206",
+        "207",
         ""
        ]
       ]
@@ -1292,6 +1292,12 @@
         "The whole app is loaded: which PO is advised, the PO cards, the read back of Pack, Pack on a PO batch and both truck sheets, nothing ticked by itself, a closed-short product only with a reason, changed under the read back; D-460.",
         "R-071",
         "64 passed, 0 failed (on the 22o code it stops at the first check: no such advice)"
+       ],
+       [
+        "coaread1223a.test.js",
+        "The whole app is loaded: FIT follows the number, usual and swapped results, the decimal point, batch and quantity from the lot, the check page, the answers at every signer, a changed limit saved only with the QCM's tick, re-issue, a COA sent earlier; D-461.",
+        "R-072",
+        "99 passed, 0 failed (on the 22p code it stops: no such function)"
        ]
       ]
      }

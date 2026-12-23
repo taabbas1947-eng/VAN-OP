@@ -597,7 +597,8 @@
     "R-016",
     "R-003",
     "R-011",
-    "R-006"
+    "R-006",
+    "R-072"
    ],
    "status": "not confirmed",
    "src": [
@@ -758,6 +759,9 @@
     },
     {
      "note": "The tested lot rule (1 lot tested for the whole batch) is off in code (LAB_REP_RULE=false, 13 Oct). Certificates copied before 13 Oct stay as they are."
+    },
+    {
+     "note": "2026-12-23a (D-461, R-072): between the draft and analysed or failed, a COA with something to ask opens a check page: correct it, or It is right with how the analyst knows. The Plant Manager, the AQCM and the QCM read the points and the answers at the top of the COA before they sign."
     }
    ]
   },

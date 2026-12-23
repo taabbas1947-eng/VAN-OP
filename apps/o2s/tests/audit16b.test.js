@@ -178,7 +178,7 @@ const run = (o) => Object.assign({ id: 'P' + Math.random().toString(36).slice(2,
 /* ---------- 9. the 3 old rules ---------- */
 { const calls = html.match(/syncPackBatchDates\(/g) || [];
   eq('9a levelling stopped: only the old function is left, nothing calls it', calls.length, 1);
-  const bf = ['fyKey', 'lotBaseNo', 'lotBrandNo', 'bfxChecks'].map(H.grab).join('\n');
+  const bf = ['fyKey', 'lotBaseNo', 'lotBrandNo', 'bagBrand', 'bagRows', 'bagSt', 'bagAnswerOf', 'bagAskOf', 'bagAllowed', 'bfxChecks'].map(H.grab).join('\n');
   const b = { state: { batches: [], packingLog: [{ id: 'x', brand: 'A', brandBatchNo: 'N1', date: '2026-10-02', mfgDate: '2026-10-01' }] } };
   try { vm.createContext(b); vm.runInContext(bf, b);
     const r = b.bfxChecks({ id: 'y', brand: 'A', date: '2026-10-05', mfgDate: '2026-09-01' }, 'N1');

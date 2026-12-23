@@ -2484,6 +2484,14 @@
         "packRowExtras, bigPackSeen"
        ],
        [
+        "bagAllowId",
+        "text",
+        "no",
+        "",
+        "The bagAllows row that allowed this bag number (2026-12-23c).",
+        "doPack"
+       ],
+       [
         "poPrintPrice, printOnPack, priceSource",
         "number, yes/no, text",
         "yes",
@@ -7452,6 +7460,131 @@
         "_wholeReplace",
         "{at, by, why}",
         "Set by the year-end reset (why: Year-end reset) and Import a snapshot (why: Import a snapshot) before they save; at is the device time and serves only to make each mark new. A save with far fewer orders is allowed only when its mark differs from the one the stored data holds."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-57",
+   "title": "bagAllows (new in 2026-12-23c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-073"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn packBagAsk, bagAllowDecide, bagAnswerSeen",
+    "D-463"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "bagAllows[]",
+        "list",
+        "no",
+        "none",
+        "1 entry for each time a packer asks to use the number of another base batch. Entries are never removed.",
+        "packBagAsk"
+       ],
+       [
+        ".id, .no, .brand",
+        "text",
+        "yes",
+        "",
+        "BGA id; the number as it will be saved; the brand of the bags.",
+        "packBagAsk"
+       ],
+       [
+        ".baseBatchId, .baseBatchNo, .base",
+        "text",
+        "yes",
+        "",
+        "The base batch the bags were packed from.",
+        "packBagAsk"
+       ],
+       [
+        ".ownerId, .ownerBase",
+        "text",
+        "yes",
+        "",
+        "The base batch the number belongs to, and its product.",
+        "packBagAsk"
+       ],
+       [
+        ".po, .oid, .lid",
+        "text",
+        "no",
+        "",
+        "The PO when it was asked, with its order and line id.",
+        "packBagAsk"
+       ],
+       [
+        ".by, .byUser, .byRole, .at",
+        "text",
+        "yes",
+        "",
+        "Who asked and when.",
+        "packBagAsk"
+       ],
+       [
+        ".status",
+        "text",
+        "yes",
+        "pending",
+        "pending, allowed or refused. A permission wins over any other row for the same number, brand and base batch.",
+        "packBagAsk, bagAllowDecide"
+       ],
+       [
+        ".decidedBy, .decidedRole, .decidedAt, .reason",
+        "text",
+        "when answered",
+        "",
+        "Who answered, when and why.",
+        "bagAllowDecide"
+       ],
+       [
+        ".seenAt",
+        "text",
+        "no",
+        "",
+        "The decidedAt of the answer the asker has read; a changed answer comes again.",
+        "bagAnswerSeen, bagAllowDecide"
+       ],
+       [
+        ".lotId",
+        "text",
+        "no",
+        "",
+        "The packing run, when it was asked from Ask for a correction.",
+        "packBagAsk"
+       ],
+       [
+        ".was",
+        "object",
+        "no",
+        "",
+        "by, at, reason of the permission that was taken back.",
+        "bagAllowDecide"
+       ],
+       [
+        ".gone",
+        "text",
+        "no",
+        "",
+        "When the person who asked took the ask back.",
+        "bagAskCancel"
        ]
       ]
      }

@@ -2805,6 +2805,11 @@
         "R-004"
        ],
        [
+        "Allow bag number",
+        "The Production Manager's answer when bags carry the number of another base batch: for 1 number, 1 brand and 1 base batch.",
+        "R-073"
+       ],
+       [
         "In-charge",
         "The person who ran the line in that shift or packing run, picked from the In-charge list; never the person typing.",
         "R-004"

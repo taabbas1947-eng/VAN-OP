@@ -153,7 +153,7 @@ const revSheet = c => { run(c, 'state=ensureState(state)'); raise(c); wd(c); as(
   ok('...and the Pack sheet shows that name in its brand list', run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf('Vibrant') > -1 && run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf(NW) > -1);
   run(c, 'packForm={bid:"",brand:"",oid:"",lid:""}'); ok('...with no old line chosen, Pack offers the new name only', run(c, 'packBrandOpts("Potassium Humate Liquid")').indexOf('Vibrant') < 0);
   const BC = e => "(typeof brandCanon==='function'?brandCanon(" + e + "):" + e + ")";
-  ok('Pack and the bag number checks compare names through brandCanon (23b: bagBrand)', /brandCanon\(x\)/.test(H.grab('bagBrand')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagTaken')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagKnown')));
+  ok('Pack and the bag number checks compare names through brandCanon (23b: bagBrand)', /brandCanon\(x\)/.test(H.grab('bagBrand')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagTakenBy')) && /bagBrand\(p\.brand\)!==c/.test(H.grab('bagKnown')));
   ok('doPack and choosing a PO line both set the line’s own name', html.includes("function doPack(_rb){ if(typeof packLineName==='function') packLineName();") && html.includes("packForm.priceOk=false; if(typeof packLineName==='function') packLineName(); renderPackModal(); }"));
   run(c, 'state.orders.push({id:"OV2",po:"VIB2",client:"VAN",received:"2026-12-01",lines:[{id:"OV2L1",brand:"Vibrant",base:"Potassium Humate Liquid",ordered:100,invoicePrice:500,packed:0,dispatched:0}]})');
   const lp = run(c, 'entryLastPrice("VAN",' + JSON.stringify(NW) + ')');

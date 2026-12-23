@@ -1124,6 +1124,20 @@
         "none"
        ],
        [
+        "Allow bag number",
+        "Production Manager",
+        "the packer asked for a bag number that belongs to another base batch (bagAllows, pending)",
+        "-",
+        "1 d, COO"
+       ],
+       [
+        "Bag number answered",
+        "the asker",
+        "the ask is answered, not read",
+        "-",
+        "none"
+       ],
+       [
         "Check after move",
         "Supply Chain",
         "move done, raw material check not done",
@@ -4090,7 +4104,7 @@
        ],
        [
         "Pack: number on the bag",
-        "not picked (refused), cannot be right as typed (refused, with the right spelling), base batch number of this batch, number of another base batch this year (refused), another brand's number this year (refused), already on this brand (adds), does not follow the brand's own (asked once), new",
+        "not picked (refused), cannot be right as typed (refused, with the right spelling), base batch number of this batch, number of another base batch this year (refused until the Production Manager allows it, 2026-12-23c), another brand's number this year (refused), already on this brand (adds), does not follow the brand's own (asked once), new",
         "packBbState, bagStop, bagOdd (the checks in doPack)"
        ]
       ]

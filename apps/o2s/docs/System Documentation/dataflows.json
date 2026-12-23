@@ -1887,6 +1887,12 @@
         "bfxSubmit; bfxDecide"
        ],
        [
+        "Whoever may pack; Production Manager or COO",
+        "a bag number of another base batch asked, then allowed or refused; the answer read",
+        "bagAllows; actionLog",
+        "packBagAsk; bagAllowDecide; bagAnswerSeen"
+       ],
+       [
         "COO (approve)",
         "new brand batch # on the run, its DC lines and inspection lines; reprint jobs",
         "packingLog; shipments; inspections; batchFixReqs (follow)",

@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-23b",
+ "ver": "2026-12-23c",
  "date": "2026-12-23",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -23974,6 +23974,55 @@
     },
     {
      "note": "Replay of the last 420 packing runs, each seeing only earlier runs: the number was on a button in 359, typed in 61. Old records are not changed. Not built, waiting for Tahir: offering the first number of a new month (VAN6LE001), because the month letter is not confirmed as VAN's rule. \"VG  26002\" was typed with spaces in October because VG26002 was refused as a base batch number: that way past is now closed."
+    },
+    {
+     "note": "2026-12-23c (D-463): a number of another base batch can now be allowed by the Production Manager."
+    }
+   ]
+  },
+  {
+   "id": "D-463",
+   "title": "Bags that carry another base batch's number: the Production Manager may allow it (2026-12-23c)",
+   "owner": "Tahir, 23 Dec 2026 (\"Production Manager\", then \"Option 1\")",
+   "rules": [
+    "R-073"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagTakenBy, bagTaken, bagRows, bagSt, bagAnswerOf, bagAskOf, bagAllowed, bagMayAllow, bagAskHTML",
+    "fn bagAskCtx, packBagAsk, bagAskCancel, bagAllowOpen, bagAllowDecide, bagAllowUndo, bagAllowJobs, bagAnswerOpen, bagAnswerSeen",
+    "fn bagStop, bagChoices, packBbState, doPack, bfxChecks, bfxCell, packMfgFor",
+    "public-routes.js buildIndex",
+    "notify-routes.js JOB_ROLES, ESC_TO",
+    "tests/bagallow1223c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Why: 9 packing runs with 3 numbers (VG 26002 on V-Germinator Pro, VB26003 on VL-Boron, NP26010 on Green Phosphate) carry the number of another base batch. O2S refused it, and people added a space or a dot to get past it. D-462 closed that way, and left no way to record such bags."
+    },
+    {
+     "p": "Options drawn: (1) the packer asks, the Production Manager allows it, then it is packed; (2) packed now, the stock on hold until the answer; (3) only the Production Manager packs it. Tahir took 1."
+    },
+    {
+     "p": "One answer covers 1 number, 1 brand and 1 base batch, for all later runs. The answer needs a reason of 10 characters. The COO may answer too, and is told after 1 day. The person who asked gets the answer on Today."
+    },
+    {
+     "p": "A number that another brand carries this year is still always refused. The base batch's own bags under its own number do not count as another brand when the number is allowed."
+    },
+    {
+     "p": "2 different products under 1 number keep their own production date in packMfgFor. For the same product (V-Germinator Pro, Green Phosphate) the oldest material still sets the date, as before."
+    },
+    {
+     "p": "The ask is also on Ask for a correction, because the base batches of the old VG 26002 runs are closed and cannot be opened in Pack. V Germinator Pro and V-Germinator Pro count as 1 brand there."
+    },
+    {
+     "p": "Batch trace of the number's own base batch names the other bags that carry it, and search shows both, so a recall by the number on the bag finds both."
+    },
+    {
+     "p": "1 answer closes the same ask from 2 packers. The packer can take back his own ask. The Production Manager can take a permission back from the Pack sheet or the correction sheet, with a reason; runs already saved keep the number."
+    },
+    {
+     "note": "Safe choice made in the build, for Tahir to confirm: the lab report check on van.com.pk goes by the printed number only, so for a number that 2 different products carry in 1 year it now answers as not found. Before, a VL-Boron bag printed VB26003 got the humate report."
     }
    ]
   }

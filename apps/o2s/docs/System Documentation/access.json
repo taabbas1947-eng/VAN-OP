@@ -836,6 +836,12 @@
         "-"
        ],
        [
+        "Allow or refuse a bag number of another base batch",
+        "bagAllowDecide",
+        "Production Manager; the COO too",
+        "Asked by whoever may pack; a reason of 10 characters"
+       ],
+       [
         "Confirm a batch number packed in 2 months",
         "twoMonthConfirm",
         "Production Manager only; not the COO",

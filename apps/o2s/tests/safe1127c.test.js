@@ -9,7 +9,7 @@ const { ok, eq, report, grab, html } = H;
 const c = { console, Math, String, Date, JSON, Object, Array, isNaN, Infinity };
 vm.createContext(c);
 vm.runInContext('var fmt=function(n){ return Math.round(n).toLocaleString("en-US"); }; var PACK_FLAG_KG=10000;\n'
-  + ['slRoom','slOverTxt','_bnoKey','plsDoubles','slSig','slDups','slDupHTML','packFitHTML','packFormOf','packEntryCalc','packBbState','packBbHTML','bagClean','bagKey','bagShapeOk','bagBrand','bagKnown','bagTaken','bagFault','bagStop','bagOdd','bagOwnUsual','lotBrandNo','lotBaseNo','fyKey','batchOverPct','batchCeilingKg','qsEsc','ppDay','plsDay','mvLbl','prodTiles'].map(grab).join('\n'), c);
+  + ['slRoom','slOverTxt','_bnoKey','plsDoubles','slSig','slDups','slDupHTML','packFitHTML','packFormOf','packEntryCalc','packBbState','packBbHTML','bagClean','bagKey','bagShapeOk','bagBrand','bagKnown','bagTakenBy','bagTaken','bagRows','bagSt','bagAnswerOf','bagAskOf','bagAllowed','bagMayAllow','bagFault','bagStop','bagOdd','bagOwnUsual','lotBrandNo','lotBaseNo','fyKey','batchOverPct','batchCeilingKg','qsEsc','ppDay','plsDay','mvLbl','prodTiles'].map(grab).join('\n'), c);
 vm.runInContext("var MV_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], MV_WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];", c);
 vm.runInContext(`
   var TODAY=new Date('2026-11-27T10:00:00Z');
@@ -17,6 +17,7 @@ vm.runInContext(`
   function _av(s){ return String(s==null?'':s).replace(/"/g,'&quot;'); }
   function localWhenOf(t){ var d=new Date(Date.parse(t)+5*3600000); return d.toISOString().slice(0,16).replace('T',' '); }
   function unitOf(b){ return 'Kg'; }
+  function hardRole(){ return false; } function bagAskHTML(){ return ''; }
   function batchPackableKg(b){ return +b.packable||0; }
   function seedPackForBrand(){ return 0; }
   function packSizeOf(l){ return +((l&&l.pack)||0); }

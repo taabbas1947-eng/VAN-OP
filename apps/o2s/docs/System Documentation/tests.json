@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "206 files with every check passed",
-        "19,597 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23b"
+        "207 files with every check passed",
+        "19,680 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23c"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "208",
+        "209",
         ""
        ]
       ]
@@ -1304,6 +1304,12 @@
         "The whole app is loaded: which numbers are buttons, how a number is written, what is refused and with which fix, what is asked once, a changed brand or batch, saving and the read back, the 3 other places a number is typed; D-462.",
         "R-073",
         "60 passed, 0 failed (on the 23a code it stops: no such function)"
+       ],
+       [
+        "bagallow1223c.test.js",
+        "The whole app is loaded: the ask from the Pack sheet, the answer with a reason, who may answer, Pack now, the button, what is not covered, a refusal, the Production Manager packing, dates of 2 products under 1 number, the correction, alerts; the ask from a correction, 2 packers, taking back, Batch trace, the website; D-463.",
+        "R-073",
+        "83 passed, 0 failed (on the 23b code it stops: no such function)"
        ]
       ]
      }

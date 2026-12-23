@@ -9180,3 +9180,21 @@ Module O2S. 23a is committed (623c1ca), pushed by Tahir and live (checked). 23b 
 - Files: o2s.html, tests/bagno1223b.test.js (new), tests/harness.js and 15 older tests, 6 documentation files, O2S-PENDING-LIST.md (also in the live doc).
 - For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. Tap the number the bag shows, not the next number.
 - Next: E5 onward on the Pending List; draw options first for a screen change.
+
+## 23 Dec 2026: build 2026-12-23c, bags that carry another base batch's number. RESUME HERE
+
+Module O2S. 23b is committed (9ff355e). 23c is in the working tree, not committed, not pushed. No migration.
+
+- Tahir, 23 Dec: "Production Manager", then "Option 1". D-463, extends R-073. New list state.bagAllows (schema SC-57).
+- Pack, step 4: a number of another base batch is refused with a button to ask. The Production Manager (or the COO, told after 1 day) allows or refuses it on Today with a reason. An allowed number is a button for that brand from that base batch only.
+- The same ask is on Ask for a correction, because VG26004 to VG26006 are closed. All 9 runs of 22 Dec can be corrected after an allowance (checked on a copy). Nothing was changed in the data.
+- The asker can take the ask back; the Production Manager can take a permission back (Pack or the correction sheet). Saved runs keep the number.
+- packMfgFor: 2 different products under 1 number keep their own date; the same product keeps the oldest date. No date of a saved run changes against 23b.
+- Search and Batch trace of the number now name the other bags too.
+- public-routes.js: a number that 2 different products carry in 1 year answers as not found. Today no number changes (184 before and after). Before this, a VL-Boron bag corrected to VB26003 would have got the humate report. TAHIR TO CONFIRM.
+- Reviews: 2 independent reviewers ("do not push yet"), then a third on the fixed build, twice; last verdict: no must fix. Its last 4 small points are fixed with tests, not reviewed again.
+- Known, left: a number another brand carries is still always refused. Not tried: a real phone, 2 devices on the live server.
+- Tests: 209 files, 19,680 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). bagallow1223c: 83 checks, stops on 23b. Both paths walked in Chrome on a copy (VB26003 on VL-Boron; PK5749 of V-Germinator Pro).
+- Files: o2s.html, notify-routes.js, public-routes.js, tests/bagallow1223c.test.js (new), tests/harness.js and 6 older tests, 8 documentation files, O2S-PENDING-LIST.md (also in the live doc).
+- For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. Press the ask button; never add a space or a dot.
+- Next: E5 onward on the Pending List; draw options first for a screen change. After the push: check Pack step 4 live, read only.

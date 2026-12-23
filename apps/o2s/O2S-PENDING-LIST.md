@@ -63,7 +63,7 @@ These need a person in the team to act or answer. Status since the date given is
   - Lab analysts: reload first. When Submit opens a check page, look at the bench sheet; correct it, or press It is right and write how you know. Do not write "ok".
   - Masab and Himayat: read the box at the top of the COA before you sign; send it back if the answer does not convince you. Himayat: tick the limits box only if the next COAs should use the new limit.
   - Fahim: for a typing mistake on an UNFIT COA press Send back to the analyst, not rework and not deviation.
-  - Production (23b): reload first. Read a bag, then tap the same number in step 4 of Pack. Another number only when it is not there. Tap the next number only if the bag shows it. If O2S says the number belongs to another batch or brand, do not add a space or a dot: stop and tell Majid.
+  - Production (23b): reload first. Read a bag, then tap the same number in step 4 of Pack. Another number only when it is not there. Tap the next number only if the bag shows it. If O2S says the number belongs to another base batch and the bag really shows it, press The bags really show it: ask the Production Manager, close the sheet, and pack after the answer on Today (23c). If it belongs to another brand, stop and tell Majid. Never add a space or a dot. Majid (23c): answer Allow bag number on Today after looking at a bag or a photo; allow it with the reason, or refuse it if the bags can still be relabelled.
   - The KAMs and QA: collect at the end from the change log.
 
 ## 3. Built, but not yet used or confirmed by the real people
@@ -293,7 +293,7 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
   Done 23 Dec 2026, build 2026-12-22p (D-460), pushed 23 Dec. Nothing is ticked by itself, on any truck. Closed short is marked, and needs a reason unless It will ship was answered for that stock; who signs the truck reads the reason.
 - [x] E4. Bag number: buttons with the brand's last numbers; a blank or a wrong shape refused; no warning on the right number.
 
-  Done 23 Dec 2026, build 2026-12-23b (D-462, R-073), not pushed. The number is picked from the brand's last 3, the next one, or the base batch number; only another number is typed, and it is checked. Open: what the Production Manager does when bags really carry the number of another base batch (VB26003, VG26002). Old doubtful numbers are listed in the handoff of 23 Dec; they are not changed.
+  Done 23 Dec 2026, build 2026-12-23b (D-462, R-073), not pushed. The number is picked from the brand's last 3, the next one, or the base batch number; only another number is typed, and it is checked. Bags that really carry the number of another base batch (VB26003, VG26002): done 23 Dec 2026, build 2026-12-23c (D-463), not pushed. The packer asks, the Production Manager or the COO allows it with a reason, then it is a button. Old runs: the same ask in Ask for a correction. For Tahir to confirm: van.com.pk shows no lab report for a number that 2 different products carry. Old doubtful numbers are listed in the handoff of 23 Dec; they are not changed.
 - [ ] E5. The same packing entered twice: stop until a note is written.
 - [ ] E6. SO # on a truck: when the PO has its own number, no other is accepted.
 - [ ] E7. Review truck: products grouped by PO, with its date and SO #; the planner cannot review their own truck.

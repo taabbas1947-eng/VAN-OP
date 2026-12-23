@@ -170,7 +170,7 @@ function bagSrc() {
   return "if(typeof SHELF_DEFAULT_MONTHS==='undefined'){ var SHELF_DEFAULT_MONTHS=24, SHELF_MAX_MONTHS=36; }\n"
     + grabTopVar('BAG_MON', '[') + '\n' + BAG_FNS.map(grab).join('\n') + '\n' + bagNoSrc(); }
 /* 23b (D-462): the number on the bag, for any suite that runs doPack */
-const BAGNO_FNS = ['lotBaseNo', 'lotBrandNo', 'bagClean', 'bagKey', 'bagShapeOk', 'bagBrand', 'bagKnown', 'bagTaken', 'bagFault', 'bagStop', 'bagOdd', 'bagOwnUsual'];
+const BAGNO_FNS = ['lotBaseNo', 'lotBrandNo', 'bagClean', 'bagKey', 'bagShapeOk', 'bagBrand', 'bagKnown', 'bagTakenBy', 'bagTaken', 'bagRows', 'bagSt', 'bagAnswerOf', 'bagAskOf', 'bagAllowed', 'bagFault', 'bagStop', 'bagOdd', 'bagOwnUsual'];
 function bagNoSrc() { return BAGNO_FNS.map(grab).join('\n') + "\nif(typeof renderPackModal==='undefined'){ var renderPackModal=function(){}; }"; }
 /* 29a (D-358): the sign-off table and maySign, for any suite that runs a gate that saves a signature (coaReview,
    approveRelease, reviewTruck, lotQASubmit, ...). Those gates now ask maySign. TRUCK_REVIEW_ROLES is given only when

@@ -16,6 +16,7 @@
  *     the sample, the analyst's and reviewer's names, and the "Deviation accepted by Plant Manager" line.
  *   - A report exists only when every production lot behind the number has an approved COA.
  *   - A number used in 2 financial years (July to June) answers with the newest year's batch.
+ *   - A number that 2 different products carry in 1 year answers as not found (2026-12-23c).
  *   - Several lots behind 1 number: UNDER DISCUSSION. Both are built; REPORT_LAYOUT picks one:
  *       per-lot  1 QC report per lot, as O2S issues them
  *       summary  (default) 1 QC report: the first FIT lot's, in production order (the first lot if
@@ -74,6 +75,9 @@ function buildIndex(d) {
   const index = new Map();
   groups.forEach((byFy, n) => {
     const rows = byFy.get(Math.max(...byFy.keys()));
+    // 2026-12-23c (D-463): 2 different products can carry 1 number (the Production Manager allows it). The number alone cannot
+    // tell the bags apart, so no report is shown rather than the report of the other product.
+    if (new Set(rows.map(p => batches.get(p.baseBatchId)).filter(Boolean).map(b => norm(b.base)).filter(Boolean)).size > 1) return;
     // Every lot of every production batch packed under this number, in production order.
     const lots = [...new Set(rows.map(p => p.baseBatchId))].map(id => batches.get(id)).filter(Boolean)
       .flatMap(b => b.lots || []).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));

@@ -2382,6 +2382,18 @@
         "-"
        ],
        [
+        "Allow bag number",
+        "Production Manager",
+        "1 day",
+        "COO"
+       ],
+       [
+        "Bag number answered",
+        "the asker",
+        "-",
+        "-"
+       ],
+       [
         "Approve close short",
         "Plant Manager",
         "3 days",

@@ -2673,7 +2673,8 @@
    "owner": "COO",
    "rules": [
     "R-011",
-    "R-019"
+    "R-019",
+    "R-074"
    ],
    "status": "confirmed",
    "src": [
@@ -2732,6 +2733,9 @@
     },
     {
      "p": "The page never opens on the built-in starting data (_rsSeed), for a role outside the 15, or with no orders loaded. Signed out while it is open, it closes."
+    },
+    {
+     "p": "From 2026-12-23d (D-464) a part may carry live jobs: doNow is 'live' for the role, and rsJobs(role, username) lists what this person really has open, from the same jobs Today shows (actionItems) and from the records named in the note. The list is worked out once when the page opens. If it cannot be worked out, the page says to open Today, and signing still works. The note of 23 Dec is 1 brief with 13 parts, 1 for each role, so each person reads only 1."
     }
    ]
   },

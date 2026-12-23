@@ -9198,3 +9198,21 @@ Module O2S. 23b is committed (9ff355e). 23c is in the working tree, not committe
 - Files: o2s.html, notify-routes.js, public-routes.js, tests/bagallow1223c.test.js (new), tests/harness.js and 6 older tests, 8 documentation files, O2S-PENDING-LIST.md (also in the live doc).
 - For the team: reload O2S first. If you see only the old screen, wait for the newer-version banner. Press the ask button; never add a space or a dot.
 - Next: E5 onward on the Pending List; draw options first for a screen change. After the push: check Pack step 4 live, read only.
+
+## 23 Dec 2026: build 2026-12-23d, a must-read note for each person at sign-in. RESUME HERE
+
+Module O2S. 23c is committed, pushed and live (7088145). 23d is in the working tree, not committed, not pushed. No migration, no new data list.
+
+- Tahir, 23 Dec: "Approve, build it". D-464, new rule R-074. RS_BRIEFS id 2026-12-23d: 13 parts, 1 for each role, never for the COO. The jobs come live from the records (rsJobs), so a job O2S can see is done is not on the note.
+- After the sign the note stays on Guide, My job until 31 Jan 2027 (RS_NOTE_UNTIL). The 10 lines O2S cannot check end on 10 Jan (RS_FIXED_UNTIL). If HG26092, FK26018 and RUBS26005 are still open then, they are no longer on a note.
+- Who has signed: Back Office, Read and signed: 21 to 23 December. The COO can read each person's note there.
+- docs/TEAM-NOTES-2026-12-23.md is the approved draft; the final texts are in O2S. Changed after the check against the app: the KAM note (KAMs do not enter orders), DC 5310 (the right paper shows VP26021 2,960 Kg and VP26020 40 Kg), QA's truck line (moved to Supply Chain and the Plant Manager), lots with a written reason, HG26043-L1 (moisture too), 2 button names.
+- Older fault fixed: with 2 briefs unsigned and 2 devices, the second brief could be saved as signed without being read.
+- People: Muhammad Mursleen has left the lab (Tahir). Muhammad Ismail is Finance Desk Officer. Abdul Basit last signed in on 2 Nov: not confirmed whether O2S is still used.
+- On 23 Dec RUD2682401 was closed short with DC 5357 still on it. The fix to PO 710 still works after the close (checked on a copy). Nobody has asked for it yet.
+- Open for Tahir: HG26043-L1 is approved UNFIT and part of the batch has shipped; decide whether the customers get the corrected COA.
+- Known, left: a second person on a shared login is not offered this note on the same device (no shared login is in use in the data); someone who changes role after signing sees the new role's note only in the Guide.
+- Reviews: 2 independent reviewers ("do not push yet"), then a re-check of the fixed build ("push but know this"); its last 3 wording points are fixed, not reviewed again.
+- Tests: 210 files, 19,742 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound). notes1223d: 62 checks, stops on 23c. The page was walked in Chrome as 16 people on a copy of today's data. Not tried: a real phone, 2 devices on the live server.
+- Files: o2s.html, tests/notes1223d.test.js (new), tests/audit16a.test.js, 7 documentation files, docs/TEAM-NOTES-2026-12-23.md (new), O2S-PENDING-LIST.md (also in the live doc).
+- Next: Tahir pushes; then look at the signed list each day for 2 to 3 days, no new screens; then E5 onward. Still to do: the read-only live check of Pack step 4.

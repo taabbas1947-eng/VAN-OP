@@ -842,6 +842,12 @@
         "Asked by whoever may pack; a reason of 10 characters"
        ],
        [
+        "Read the sign-in note of another person",
+        "rsNoteOpen",
+        "COO",
+        "From Back Office, Read and signed: 21 to 23 December. Everyone else sees only their own"
+       ],
+       [
         "Confirm a batch number packed in 2 months",
         "twoMonthConfirm",
         "Production Manager only; not the COO",

@@ -13,7 +13,7 @@ const topVar = (name) => { const m = new RegExp('var ' + name + '=([\\s\\S]*?);\
 
 /* ---------- 1. read and sign ---------- */
 const lineVar = (n) => { const m = new RegExp('\\nvar ' + n + '=[^\\n;]*;').exec(html); if (!m) throw new Error('no var ' + n); return m[0].trim(); };
-const RS_FNS = ['rsParts', 'rsQ', 'rsPicOf', 'rsWhat', 'rsWords', 'rsMinMs', 'rsUserKey', 'rsShared', 'rsDevice', 'rsSignOf', 'rsSignsOf', 'rsMySign', 'rsPending', 'rsNorm', 'rsNameOk',
+const RS_FNS = ['rsDoHTML', 'rsParts', 'rsQ', 'rsPicOf', 'rsWhat', 'rsWords', 'rsMinMs', 'rsUserKey', 'rsShared', 'rsDevice', 'rsSignOf', 'rsSignsOf', 'rsMySign', 'rsPending', 'rsNorm', 'rsNameOk',
   'rsProgKey', 'rsKeep', 'rsShuffle', 'rsSaved', 'rsSign', 'rsWaitSaved', 'rsDone', 'readSignRows', 'openReadSignList', 'rsListHTML'];
 const RS_SRC = ["var RS_BRIEF='" + /var RS_BRIEF='([^']+)'/.exec(html)[1] + "';", H.grabTopVar('RS_ALL', '['), H.grabTopVar('RS_PARTS', '['),
   lineVar('RS_REREAD_MS'), lineVar('RS_MS_PER_WORD'), lineVar('RS_SHARED_RE'), lineVar('_rsSeed'), lineVar('RS_SAVE_WAIT_MS'), lineVar('_rsListAsked')].join('\n')

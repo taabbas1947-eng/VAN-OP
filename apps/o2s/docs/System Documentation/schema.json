@@ -4127,6 +4127,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): RS_PARTS has 12 parts, p0 to p11 (audit16a.test.js: the COO reads all 12). rsNorm keeps spaces between words."
+    },
+    {
+     "p": "2026-12-23d: a new brief id, 2026-12-23d, with part ids t1 to t13, 1 for each role. No new field and no new list. The jobs shown on the note are not saved with the sign."
     }
    ]
   },

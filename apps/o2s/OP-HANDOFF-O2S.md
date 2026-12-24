@@ -9379,3 +9379,20 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **Live, not changed by me:** ask FA8697 (HG26059) waits on Majid. Output of HG26059 stops at 3,450 Kg until the plan is raised.
 
 **Next:** Tahir commits and pushes; check live, 23i too; then E9.
+
+## 24 Dec 2026: build 2026-12-24b, closed short but still open. RESUME HERE
+
+**Module:** O2S. 24a was committed (`8c8c46d`) and pushed by Tahir; the live page serves 24a. **24b: not committed, not pushed. Ready to push.** No migration; `notify-routes.js` did not change.
+
+**Saad Jamal, 24 Dec: cannot close PO 6595010522. Tahir: "Yes, build it".** D-471, R-068:
+- The PO was closed short on 7 Nov. 224 Kg (28 bags) are at VAN in the records: PK5816 160 Kg of VAN6JE003, PK5952 64 Kg of VAN6JE004. On 23 Dec Saad answered It will ship; that took the other 2 answers away for 30 days.
+- Now the order sheet says why the line is open and who said it will ship; **What happens to the packed stock?** opens the answers again, also from Fix this. It will ship cannot be pressed again while it holds. While a count waits: no other answer, no Not lifted case. A refusal shows with its reason on the sheet and the card; the Warehouse gets the card at once when the count was theirs.
+- A count takes the place of an It will ship that did not know of it: `shortClose.stock.counts` keeps the ids (new field), so 2 people at once or a wrong clock cannot hide a count.
+
+**Checked:** 215 files, 20,141 passed, 3 failed (known, date-bound: nl1215a, nl1215b). The new checks fail on 24a. Saad's path walked in Chrome on a copy to Closed short, with a phone picture. 1 independent review: 3 Major and 5 of 6 Minor fixed; those fixes were tested, not reviewed again.
+
+**Known, left:** stock already on a planned truck shows no note or button; take it off the truck first if the bags are missing.
+
+**Live, not changed by me:** the same state on 4 Maxim lines: 23215 Max Sulfur 70, 22868 NPK 16:18:18 120, 22867 Grain Set 19 and NPK 16:18:18 100 Kg/L.
+
+**Next:** Tahir commits and pushes; check 23i, 24a and 24b live; then E9.

@@ -24275,6 +24275,31 @@
      "note": "Nobody's rights changed. An ask is sent on by a person, not by O2S."
     }
    ]
+  },
+  {
+   "id": "D-471",
+   "title": "Closed short, packed stock at VAN: the answer can be changed (2026-12-24b)",
+   "owner": "Saad Jamal, 24 Dec 2026, PO 6595010522; Tahir: 'Yes, build it'",
+   "rules": [
+    "R-068"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn scStockNoteHTML, scStockCanOpen, scShipsSay, scShipsOk, scStockOpen, scStockShips, scStockItems",
+    "fn openOrderSheet, nlDoors",
+    "tests/entrycheck1222k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "PO 6595010522 (Enrich) was closed short on 7 Nov. 224 Kg (28 bags) are still at VAN in the records. On 23 Dec Saad Jamal answered It will ship. That answer took the card away for 30 days, and no screen led back to the other 2 answers, so the PO looked as if it could not be closed."
+    },
+    {
+     "p": "Now the order sheet says that the product is closed short, how much is at VAN and who said it will ship. What happens to the packed stock? opens the answers again; Fix this has the same choice. It will ship cannot be pressed again while it holds, so the 30 days do not start again. While a count waits, no other answer can be given, and no Not lifted case raised. A refusal and its reason show on the order sheet. When 2 people answer at once, the count holds."
+    },
+    {
+     "note": "Nobody's rights changed. The Plant Manager or the COO still approves a count, never the person who counted."
+    }
+   ]
   }
  ]
 }

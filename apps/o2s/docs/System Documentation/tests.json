@@ -33,7 +33,7 @@
        [
         "Passed",
         "213 files with every check passed",
-        "20,118 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24a"
+        "20,141 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24b"
        ],
        [
         "Failed",
@@ -1265,9 +1265,9 @@
        ],
        [
         "entrycheck1222k.test.js",
-        "The whole app is loaded and run as Ismail, Yawar, Saad, Shoaib, Fahim and Tahir: the read-back, the risky orders and their check, sending back and correcting the same order, the closed-short card on days 2, 3 and 7, the count, its refusal and approval and what changes in the records, and Lion Agro's number.",
+        "The whole app is loaded and run as Ismail, Yawar, Saad, Shoaib, Fahim and Tahir: the read-back, the risky orders and their check, sending back and correcting the same order, the closed-short card on days 2, 3 and 7, the count, its refusal and approval and what changes in the records, and Lion Agro's number. 24b (D-471): the answer about the packed stock changed from the order sheet, a refused count, 2 answers at once.",
         "R-067, R-068",
-        "90 passed, 0 failed (on the 22j code it stops at the first check: Submit saves with no read-back)"
+        "113 passed, 0 failed (on the 22j code it stops at the first check: Submit saves with no read-back; on the 24a code the 24b part fails)"
        ],
        [
         "partbag1222l.test.js",

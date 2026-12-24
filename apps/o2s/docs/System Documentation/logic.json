@@ -1403,6 +1403,9 @@
     },
     {
      "note": "2026-12-22l (D-455): Ship leaves out a line whose stock left is less than 1 bag (partBag in lineCleared)."
+    },
+    {
+     "note": "2026-12-24b (D-471): Closed short, packed stock here also comes back after a count that was asked after It will ship; its days then run from the day of that count. When the Warehouse made a count that was refused, the Warehouse has the card at once."
     }
    ]
   },

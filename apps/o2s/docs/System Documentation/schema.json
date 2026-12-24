@@ -1122,6 +1122,9 @@
     },
     {
      "note": "2026-12-22k (D-453): shortClose.gone[] {id, lots[{lotId, batch, atVan, counted, kg, pack}], kg, got (true: this customer has them), why, by, at, status asked/approved/refused/dropped, decidedAt, decidedBy, refuseWhy}."
+    },
+    {
+     "note": "2026-12-24b (D-471): shortClose.stock.counts[] holds the ids of the counts (gone[]) that the answer knew. A count not in it ends the It will ship answer (scNewCounts, scShipsOk). Answers from before 24b have no list: a later at decides. Nothing is deleted."
     }
    ]
   },

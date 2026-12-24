@@ -2540,7 +2540,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
   const body = H.grab('openBatch');
   ok('openBatch was found', !!body);
   ok('openBatch asks batch.open before it writes anything',
-     /^function openBatch\(kind\)\{[\s\S]{0,700}?if\(!may\('batch\.open'\)\)/.test(body),
+     /^function openBatch\(kind(?:,ok)?\)\{[\s\S]{0,700}?if\(!may\('batch\.open'\)\)/.test(body),
      body.slice(0, 260));
   /* and BEFORE the multi delegation. Moved below it, submitMultiBatch still asks
      the same right so the multi path looks fine — and the po and bulk paths are

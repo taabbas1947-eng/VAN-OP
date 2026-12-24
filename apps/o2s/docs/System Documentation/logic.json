@@ -238,7 +238,8 @@
    "rules": [
     "R-033",
     "R-008",
-    "R-022"
+    "R-022",
+    "R-078"
    ],
    "status": "confirmed",
    "src": [
@@ -340,6 +341,9 @@
     },
     {
      "p": "A reopened batch is not asked to be closed again as if nothing happened: its Close job reads 'Reopened, check first' with the reopen reason."
+    },
+    {
+     "note": "2026-12-24c (D-472): which lines Open batch offers (obLineOpen): made less than ordered, not closed short, order not delivered. A line whose product is packed from another base is not opened on the PO; the form names the base. A line with no raw material confirmed shows that at once. Yes, open the batch takes the latest records first (obYes); 2 batches that still get the same number are said when the saves meet (mergeDupNumbers). The reason is asked again if the questions change, and the page is read again if the entry or the records changed after the read back (obForm.sig)."
     }
    ]
   },

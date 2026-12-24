@@ -24300,6 +24300,34 @@
      "note": "Nobody's rights changed. The Plant Manager or the COO still approves a count, never the person who counted."
     }
    ]
+  },
+  {
+   "id": "D-472",
+   "title": "Open batch: the number is offered and the batch is read back (2026-12-24c)",
+   "owner": "Tahir, 24 Dec 2026, option 2 (E9 of the wrong-entry audit)",
+   "rules": [
+    "R-078"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn renderOpenBatch, openBatch, submitMultiBatch",
+    "fn obNext, obOwns, obAsks, obFault, obReadBack, obKept",
+    "tests/openbatch1224c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tried on a copy of the data of 23 Dec: 30 of the 47 POs in Open batch had only lines closed short, and a batch could be opened on one. A batch of Sulfur Coated Urea could be opened with the letters of Potassium Humate, which happened on 23 Nov (HG26092), and with any plan (HG26059 was opened for 3,000 instead of 30,000)."
+    },
+    {
+     "p": "Now closed-short lines are not offered. Products packed from another base are named with a button to make that base in bulk. The next number of the product is a button; another number is typed. The batch is read back before it is opened. Letters of another product, letters new for the product, a number that does not follow, and a plan more than 3 times the usual one or less than a third of it are asked about; a reason in words is needed to go on, and it is kept on the batch and in the action log."
+    },
+    {
+     "p": "Tahir chose this over a question only on saving (option 1) and over an approval by the Production Manager (option 3), because nobody waits. Tried on the 142 numbered batches opened from 1 Aug to 23 Dec: the button had the right number for 75 of the 115 where one could be offered; 40 batches would have been asked about."
+    },
+    {
+     "note": "Nobody's rights changed. Not confirmed: whether MAX-Z, VT, VZ, GS and MG numbers without the year (10507) are 1 counter shared by products. Until Tahir or the Production Manager says so, no next number is offered for them. Also not confirmed: whether numbers start again at 001 in January (VU27001) or go on (VU26214). From January both are offered."
+    }
+   ]
   }
  ]
 }

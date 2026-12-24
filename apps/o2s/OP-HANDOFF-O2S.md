@@ -9396,3 +9396,26 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **Live, not changed by me:** the same state on 4 Maxim lines: 23215 Max Sulfur 70, 22868 NPK 16:18:18 120, 22867 Grain Set 19 and NPK 16:18:18 100 Kg/L.
 
 **Next:** Tahir commits and pushes; check 23i, 24a and 24b live; then E9.
+
+## 24 Dec 2026: build 2026-12-24c, Open batch (E9). RESUME HERE
+
+**Module:** O2S. 24b was committed (`b4b378d`), pushed by Tahir and is live. 23i, 24a and 24b were checked live on 24 Dec, read only: all work. **24c: not committed, not pushed. Ready to push.** No migration; `notify-routes.js` did not change.
+
+**Tahir, 24 Dec: "Option 2".** D-472, R-078:
+- Closed-short lines are not offered (30 of 47 POs had only such lines) and are refused at the save. A product packed from another base is named with a button to make that base in bulk. No raw material confirmed is said at once.
+- The next number of the product is a button (`obNext`); another is typed. Spaces, dots and small letters are refused with a Use button.
+- The batch is read back. It asks, and needs a reason, for: letters of another product or new for this one, not 5 digits, a number that does not follow the last 5, a plan above 3 times the usual one or below a third (the middle one of the last 10; not asked when it is all that is left on the PO). Kept on the batch (`openAsks`, `openWhy`, `openWhyBy`: new fields) and shown in Batch trace.
+- Yes takes the latest records first (`obYes`). If 2 batches still get 1 number, it is said when the saves meet (`mergeDupNumbers`).
+
+**Checked:** see the test register (tests.json) for the totals; the 3 known date-bound checks fail (nl1215a, nl1215b). The new test (65 checks) stops on the 24b code. All 3 ways walked in Chrome on a copy, with phone pictures, also with the number taken by somebody else meanwhile. Tried on the 142 numbered batches since 1 Aug: the button had the right number for 75 of 115; 40 would have been asked about. 1 independent review: 3 Major faults fixed, and 8 of the 10 Minor ones; those fixes were tested, not reviewed again.
+
+**Known, left:**
+- Amino Acid and Liquid Bio Stimulant are both offered BS26003: each used BS once.
+- In Multiple POs on a phone, the Allocate box is off the screen until the table is moved sideways.
+- Call by-product, Set batch number and Correct a batch number still take a typed number without these questions.
+
+**Tahir or Majid to say:** do batch numbers start again at 001 in January (VU27001) or go on (VU26214)? From 1 January both are offered. Are MAX-Z, VT, VZ, GS and MG (10507, 10579) 1 counter? Until then no next number is offered for them.
+
+**Live, seen 24 Dec, not changed by me:** the plan of HG26059 is now 30,000 and NU26003 is open for Numeric Ultra (Majid's 2 cases are done). Saad had not yet changed the answer on PO 6595010522.
+
+**Next:** Tahir commits and pushes; check 24c live; then E10.

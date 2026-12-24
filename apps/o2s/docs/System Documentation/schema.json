@@ -1718,7 +1718,8 @@
     "R-022",
     "R-033",
     "R-032",
-    "R-012"
+    "R-012",
+    "R-078"
    ],
    "status": "confirmed",
    "src": [
@@ -1986,6 +1987,14 @@
         "",
         "Voided fragment, consolidated pool, legacy batch, seed import, Data Fix entry.",
         "dedupeByproductV1, consolidateByproductV1, ensureProductionModel, dfSubmitProduction"
+       ],
+       [
+        "openAsks, openWhy, openWhyBy",
+        "list of text, text, name",
+        "no",
+        "",
+        "What O2S asked before the batch was opened, the reason written, and who wrote it (2026-12-24c, R-078). Only on batches that were asked about.",
+        "openBatch, submitMultiBatch (obKept)"
        ]
       ]
      }

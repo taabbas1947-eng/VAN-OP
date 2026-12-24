@@ -22,7 +22,7 @@ const w = app(), run = x => vm.runInContext(x, w), sheet = () => els.modal.inner
 const said = () => run('__t.splice(0).join(" // ")');
 const day = run('evToday()'), fy = run('fyKey(evToday())');
 const pk = (id, base, no, kg, x) => Object.assign({ id, baseBatchId: base, baseBatchNo: { B189: 'VU26189', B190: 'VU26190', HG: 'HG26059' }[base], brandBatchNo: no, brand: 'Nutrivant Urea', base: 'Sulfur Coated Urea', kg, date: day, po: '0254', lid: 'N1' }, x || {});
-const world = () => ({ orders: [{ id: 'O1', po: '261200001', client: 'United', acknowledged: true, received: day, lines: [{ id: 'L1', brand: 'Numeric Ultra', base: 'Numeric Ultra', pack: 25, ordered: 25000, produced: 5000, packed: 0, dispatched: 0, delivered: 0 }] }],
+const world = () => ({ orders: [{ id: 'O1', po: '261200001', client: 'United', acknowledged: true, received: day, lines: [{ id: 'L1', brand: 'Numeric Ultra', base: 'Numeric Ultra', pack: 25, ordered: 25000, produced: 5000, rmStatus: 'full', packed: 0, dispatched: 0, delivered: 0 }] }],
   batches: [{ id: 'HG', batchNo: 'HG26059', kind: 'bulk', base: 'Potassium Humate', plannedKg: 3000, producedKg: 1200, packedKg: 0, status: 'open', openedDate: day, lots: [{ id: 'T1', lotNo: 'HG26059-L1', qty: 1200, date: day, shift: 'Morning', incharge: 'Bilal' }] },
     { id: 'HG60', batchNo: 'HG26060', kind: 'bulk', base: 'Potassium Humate', plannedKg: 1, producedKg: 0, status: 'open', openedDate: day, lots: [] },
     { id: 'NU1', batchNo: 'NU26001', kind: 'po', po: '261200001', lineId: 'L1', base: 'Numeric Ultra', brand: 'Numeric Ultra', plannedKg: 5000, producedKg: 5000, status: 'open', openedDate: day, lots: [] },

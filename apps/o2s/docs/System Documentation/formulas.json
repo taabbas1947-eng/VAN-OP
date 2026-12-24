@@ -2681,7 +2681,8 @@
     "R-022",
     "R-024",
     "R-030",
-    "R-033"
+    "R-033",
+    "R-078"
    ],
    "status": "confirmed",
    "src": [
@@ -3644,6 +3645,9 @@
     },
     {
      "note": "2026-12-22l (D-455): PART_BAG_MAX 100 Kg/L: less than 1 bag left on a line is not stock, for packs up to this size."
+    },
+    {
+     "note": "2026-12-24c (D-472, R-078), Open batch: plan asked about above 3 x the usual plan of the product or below a third of it; the usual is the middle one of its last 10 batches, from 3 batches on (obRange); not asked when the plan is all that is left on the PO line; number asked about when it is more than 5 away from each of the last 5 of the same letters, for numbers that carry the year; letters belong to a product when no other product uses them more, or from its 2nd batch when it has at least a fifth of the other product's (obOwns). A series is offered when it was opened last or has 2 batches or more, at most 3."
     }
    ]
   },

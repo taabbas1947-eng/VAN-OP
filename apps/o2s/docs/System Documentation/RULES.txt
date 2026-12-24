@@ -75,3 +75,4 @@ R-074	A note lists the jobs that are really open
 R-075	When the same packing is entered twice
 R-076	Which PO the truck is for
 R-077	Dates that cannot be true
+R-078	Opening a batch: the number and the plan

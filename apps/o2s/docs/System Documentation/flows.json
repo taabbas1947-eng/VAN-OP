@@ -452,7 +452,8 @@
     "R-032",
     "R-025",
     "R-022",
-    "R-008"
+    "R-008",
+    "R-078"
    ],
    "status": "confirmed",
    "src": [
@@ -589,6 +590,9 @@
     },
     {
      "note": "2026-12-24a (D-470, R-032): a number already used this financial year is refused with the product, the day and the next free number. It can be used on a production batch or only on bags."
+    },
+    {
+     "note": "2026-12-24c (D-472, R-078): Open batch offers only lines still to be made. The product is picked, then its next number (or another is typed), then the plan. The batch is read back; what looks wrong is asked about and needs a reason. Yes, open the batch saves it."
     }
    ]
   },

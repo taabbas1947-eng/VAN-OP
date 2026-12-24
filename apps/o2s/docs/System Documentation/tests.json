@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "213 files with every check passed",
-        "20,141 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24b"
+        "214 files with every check passed",
+        "20,206 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24c"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "215",
+        "216",
         ""
        ]
       ]
@@ -1346,6 +1346,12 @@
         "The whole app is loaded, on Majid's 2 cases: the used number (product, day, next free), Batch trace on a number on bags, who gets a Fix this ask, the ask sent on, the values a person cannot change; D-470.",
         "R-032, R-063",
         "52 passed, 0 failed (on the 23i code it stops)"
+       ],
+       [
+        "openbatch1224c.test.js",
+        "The whole app is loaded: the lines offered, the next number of each product, letters of another product, the plan against earlier batches, the read back and the reason, all 3 ways to open a batch, a closed-short line refused at the save; D-472.",
+        "R-078",
+        "65 passed, 0 failed (on the 24b code it stops)"
        ]
       ]
      }

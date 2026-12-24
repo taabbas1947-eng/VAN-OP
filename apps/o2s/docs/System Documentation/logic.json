@@ -922,7 +922,8 @@
     "R-023",
     "R-024",
     "R-030",
-    "R-031"
+    "R-031",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -1421,6 +1422,9 @@
     },
     {
      "note": "2026-12-24b (D-471): Closed short, packed stock here also comes back after a count that was asked after It will ship; its days then run from the day of that count. When the Warehouse made a count that was refused, the Warehouse has the card at once."
+    },
+    {
+     "note": "2026-12-24e (D-474): RM Check cards of all new orders are 1 card and open the sheet by material. Material check (Supply Chain) is the Monday question, a truck or purchase that was due, an approved purchase with no day, or a material production did not find. When an RM Check card is open, the weekly card is not shown beside it: 1 sheet answers both."
     }
    ]
   },
@@ -4586,6 +4590,101 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "LG-58",
+   "title": "Raw material: need, share and when O2S asks again",
+   "owner": "Supply Chain",
+   "rules": [
+    "R-080"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn rmPlan, rmRecipe, rmPending, rmMadeNow, rmLoad",
+    "fn openMatCheck, matSave, matProblem",
+    "fn openMatPlan, matFlag, matJobs",
+    "tests/rawmat1224e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Which lines",
+        "Acknowledged, not closed or cancelled, with something left to pack. A by-product (masters.byproductRules) needs none."
+       ],
+       [
+        "Which recipe",
+        "The C2M recipe of the same product name (or its other names) for that client; if C2M says this client has none, none; else the VAN brand; then the pack size. If 2 different recipes are left, or only another client has one, none is used and the line is answered by order."
+       ],
+       [
+        "Left to make",
+        "Left to pack, less bulk already made, given to the earliest promised date first, less what waits for a request made for the order before (rmPR)."
+       ],
+       [
+        "Main or small",
+        "The 12 materials with the most Kg are main; the rest are 1 answer, except one that was said to be missing, is reported, or has a request: it is asked on its own."
+       ],
+       [
+        "What is left of an answer",
+        "The Kg said, less what each batch made since × its recipe. Rework, by-product and voided batches are not counted."
+       ],
+       [
+        "Share",
+        "Earliest promised date first. A line gets the Kg its scarcest material allows."
+       ],
+       [
+        "State of a line",
+        "can run; part can run; waits; bulk is already made; waits for a request made for the order before; by-product; no recipe; not answered yet."
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "O2S asks again when",
+       "For"
+      ],
+      "rows": [
+       [
+        "It is a new week (from Monday)",
+        "every material"
+       ],
+       [
+        "The orders need more than is left of an answer Enough, or more than was needed when the answer was given",
+        "that material"
+       ],
+       [
+        "The day of a truck, or of an approved purchase, has come",
+        "that material"
+       ],
+       [
+        "Production says it is not here",
+        "that material"
+       ],
+       [
+        "The CFO approved a purchase and no day is known",
+        "only the day, or that it is ordered and the day is not known, for that material"
+       ],
+       [
+        "No open order needs the material any more",
+        "nothing: the next Save closes the question"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A later answer may raise a line that was cleared by this sheet; it never lowers or stops one."
+    },
+    {
+     "p": "A gap of up to 0.5% of the need counts as enough everywhere: it is not asked about, not bought, and no order waits for it (rmTol). The answer None is never enough. Material confirmed on a request made for 1 order is added to what is here (rmGot)."
     }
    ]
   }

@@ -1468,3 +1468,8 @@ To correct a mistake: a price not yet in force is withdrawn or sent back; a rate
 - Run migration 022 before the COO's year-end reset in O2S: until it runs, C2M refuses the reset pull rather than lose last year.
 - Same day, Tahir's answers to D-241 (a) to (d): a last PO price from last year is marked "last year"; (b) to (d) need no change.
 - Tests: routes-241 (35 checks after the review; 29 fail on the code before) and page-241 (13 checks on the real screens); routes-241 (36) and (37) and page-241 (12) and (13) added for (a); routes-audit17 checks 26 and 27 changed to the new reset rule. Whole suite 1939 pass, 0 fail (1889 + 37 + 13). Team: reload C2M first. Files: c2m-o2s.js, c2m-routes.js, c2m.js, migrations 022, tests.
+
+## 24 Dec 2026 (D-242): recipes for O2S
+- Added: GET /api/c2m/recipes-for-o2s, read only: approved recipes with material, grade and quantity, no costs. For O2S's raw material screen, which is built next.
+- No C2M screen changes, so there is no change list entry in c2m.js. No migration.
+- Tests: routes-242 (24 checks, throwaway database; 14 fail on the code before).

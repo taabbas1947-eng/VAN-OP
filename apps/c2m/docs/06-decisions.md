@@ -725,3 +725,13 @@ Tahir answered the 3 open questions of D-240 on 21 Dec 2026:
 - A snapshot mark keeps nothing: it is a rollback in O2S.
 - Owner: Tahir. Rule R-241. Migration 022.
 - After the independent review (21 Dec 2026): past months never move, so a FED start day is this month at the earliest and never in a locked month; a FED request waiting from before this change has no start day and starts on the day it is approved. Kept rows keep the price they had (they are not priced again). Tahir ruled on the 4 questions on 21 Dec 2026 (asked in this session, he chose the recommended answer each time): (a) a pack with no PO this year shows last year's PO price as its last PO price, marked "last year" on the product card, in the pack's detail, on Approved, waiting for their date, in Price now, in the product's GP line and in the propose warning (the last 3 added after the independent review); a PO this year always wins (built the same day). Margin, exposure and the late-price list count that price as the pack's price, as they always counted a last PO price when no approved price exists. (b) A PO received between 1 July and a late reset is kept with last year, and the pull names those trucks; the team must not enter them again in O2S (no change). (c) To change only a FED start day, enter the rate again with the right day; it waits for the COO's approval as usual (no change). (d) A snapshot older than the reset, imported after it, is not handled in C2M: the Guide tells the COO not to do it (no change). Kept rows never expire.
+
+## D-242 (24 Dec 2026): O2S takes its recipes only from C2M (Tahir)
+- Tahir weighed 2 ways on 24 Dec 2026: O2S's own recipes first with C2M as the fallback, or C2M alone. Ruling: "Yes, C2M only".
+- Why: 2 lists drift apart. On 24 Dec, of 27 products with orders still to pack, 13 had a different recipe in O2S and in C2M.
+- Built here: 1 read-only address, GET /api/c2m/recipes-for-o2s, with materials and quantities only.
+- Next, in O2S (its own change): read it, close O2S's Recipes card for editing and keep it as history, show "no recipe" where C2M has none, never fall back silently to the old O2S recipe.
+- Later (Tahir, 24 Dec 2026): all master data moves to the platform. O2S reads recipes through this 1 address, so only the address changes then.
+- Nitro Sulfur is a by-product of Sulfur Coated Urea: O2S does not ask for its material, though C2M holds a recipe for its cost.
+- Readers: the O2S roles that work with raw material. Not KAM, QA, the lab, Warehouse, Finance or Finance Desk Officer.
+- Owner: Tahir. No migration.

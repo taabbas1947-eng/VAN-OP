@@ -52,7 +52,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   /* ---- 2. the stop note ---- */
   const top = (html.match(/\nvar _stopNote=null;/) || [''])[0] + (html.match(/\nvar STOP_CODES=\{[^}]*\};/) || [''])[0];
   const parts = ['authStopFrom', 'stopSession', 'stopNoteHTML', 'setSession', 'qsEsc'].map(grab);
-  const SRC = top && parts.every(Boolean) ? top + '\n' + parts.join('\n') : '';
+  const SRC = top && parts.every(Boolean) ? top + '\nfunction rmForget(){}\n' + parts.join('\n') : '';
   ok('the stop note code is in o2s.html', !!SRC);
   const box = () => {
     const store = { van_token: 'tok' };

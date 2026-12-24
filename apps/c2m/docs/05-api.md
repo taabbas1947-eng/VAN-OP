@@ -535,3 +535,11 @@ No route added or removed.
 - POST /api/c2m/settings {changes, fedFrom}: fedFrom (YYYY-MM-DD) with a fed_pct change, default today; 400 when after today or before the last FED change. FED takes at most 3 decimals.
 - GET /api/c2m/state: fedRates [{from, pct, by, why}] for see.settings (null before migration 022); sales prices are each truck's own.
 - fedFrom: blank means today; before this month or in a locked month, 400 (also checked on approval). A year-end reset seen before migration 022: refused (400). The settings save's pending counts settings only.
+
+## 24 Dec 2026 (D-242)
+- GET /api/c2m/recipes-for-o2s. Who: signed in with the O2S role COO, CFO, Supply Chain, Supply Chain Officer, Production Manager, Production or Plant Manager; no C2M role needed; others 403. No parameters.
+- Answer: {source: 'C2M', recipes: [{productId, brand, brandNames[], packs[], client, clientNames[], clientOutOfUse, vanBrand, base, per ('kg' or 'L'), recipeId, version, recipe, isDefault, followsProductId, since, checked, lines: [{material, grade, unit, qty}]}], missing: [the same names, why]}.
+- qty: the quantity of the material, in its own unit, per 1 kg or 1 L of product made. Process loss is already in it: do not add loss again.
+- packs: 2 products of 1 client may share a name and differ by pack; match on client, name and pack. base is C2M's product type, not always O2S's base: do not match on it alone.
+- checked: false while the recipe is only as loaded from the sheet of 19 Oct 2026, with no later step. since: the date of its last step.
+- 503: C2M or its database cannot answer; the reader keeps its last copy.

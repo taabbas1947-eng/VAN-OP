@@ -764,7 +764,8 @@
     "R-008",
     "R-010",
     "R-024",
-    "R-025"
+    "R-025",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -993,6 +994,30 @@
         "",
         "Read by lineStage. No writer found.",
         "none found"
+       ],
+       [
+        "rmBy",
+        "text",
+        "no",
+        "",
+        "mat: the line was cleared from the sheet by material; order: from the sheet of 1 order (2026-12-24e).",
+        "matSave, rmSubmit"
+       ],
+       [
+        "rmWait[]",
+        "list",
+        "no",
+        "",
+        "Materials the line waited for at the last answer (2026-12-24e).",
+        "matSave"
+       ],
+       [
+        "rmGot[]",
+        "list",
+        "no",
+        "",
+        "{id, at, kg}: what came on a request made for this order (2026-12-24e); the raw material plan counts it as here.",
+        "rmReceiveSubmit"
        ]
       ]
      }
@@ -3755,7 +3780,8 @@
   {
    "owner": "Supply Chain raises; CFO approves",
    "rules": [
-    "R-011"
+    "R-011",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -3855,12 +3881,71 @@
         "",
         "Dropped after refusal.",
         "prDrop"
+       ],
+       [
+        "src",
+        "text",
+        "no",
+        "",
+        "mat: raised from the sheet by material (2026-12-24e).",
+        "matSave"
+       ],
+       [
+        "need",
+        "text",
+        "no",
+        "",
+        "The orders that need the material, for the CFO to read.",
+        "matSave"
+       ],
+       [
+        "at",
+        "time",
+        "no",
+        "",
+        "When it was raised (src mat).",
+        "matSave"
+       ],
+       [
+        "cfoAt, cfoQty",
+        "time, number",
+        "no",
+        "",
+        "When the CFO approved, and the quantity approved (2026-12-24e).",
+        "cfoApprovePR"
+       ],
+       [
+        "dueDt, dueSaid",
+        "date, time",
+        "no",
+        "",
+        "The day an approved purchase comes, and when Supply Chain said so.",
+        "matSave"
+       ],
+       [
+        "leftKg",
+        "number, Kg/L",
+        "no",
+        "",
+        "Still to come after a part came.",
+        "matSave"
+       ],
+       [
+        "rep",
+        "yes/no",
+        "no",
+        "",
+        "Closed because a newer answer replaced it. If the CFO approved it at the same moment, the approval counts and the material is asked again; until then the CFO cannot approve the newer one.",
+        "matSave"
        ]
       ]
      }
     },
     {
      "p": "Live count is 0. The current RM check writes the request on the line (rmPR, SC-04)."
+    },
+    {
+     "p": "2026-12-24e (D-474): in use again, 1 open request per material. A request not yet approved is closed and replaced by the next answer, never edited; an approved one stays until Supply Chain says it has come or no more is coming. The id is PRM-, the material and a number, so 2 people saving at once make 1 request."
     }
    ]
   },
@@ -7788,6 +7873,140 @@
         "",
         "The person who asked has read the answer",
         "lossSeen"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-59",
+   "title": "rmChecks (new in 2026-12-24e)",
+   "owner": "Supply Chain",
+   "rules": [
+    "R-080"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn matSave, rmChecks, rmPlan"
+   ],
+   "blocks": [
+    {
+     "p": "1 row for each Save of the sheet. The newest answer for a material counts. It is what a person said, not a stock."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id, at, by, byUser, byRole",
+        "text",
+        "yes",
+        "",
+        "Who answered, and when",
+        "matSave"
+       ],
+       [
+        "recipesAt",
+        "time",
+        "yes",
+        "",
+        "When the recipes used were read from C2M",
+        "matSave"
+       ],
+       [
+        "mats[]",
+        "list",
+        "yes",
+        "[]",
+        "{m, k, kg, need, nKg, nDt}: material; all, part or none; Kg here; Kg needed then; truck Kg and day",
+        "matSave"
+       ],
+       [
+        "made",
+        "object",
+        "yes",
+        "",
+        "What each batch had made at that moment (batches open, or opened in the last 60 days), to take off what is used after",
+        "matSave"
+       ],
+       [
+        "gone[]",
+        "list",
+        "no",
+        "[]",
+        "Materials with an open question that no open order needs any more: this Save closed the question",
+        "matSave"
+       ],
+       [
+        "flags[]",
+        "list",
+        "no",
+        "[]",
+        "The reports (SC-60) this sheet showed; only these are closed by the answer",
+        "matSave"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-60",
+   "title": "rmFlags (new in 2026-12-24e)",
+   "owner": "Production, Production Manager, Plant Manager",
+   "rules": [
+    "R-080"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn matFlag, rmFlagsOpen"
+   ],
+   "blocks": [
+    {
+     "p": "1 row each time production says a material is not here. It is open until an answer from a sheet that showed it."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id, at, by, byUser, role",
+        "text",
+        "yes",
+        "",
+        "Who said it, and when",
+        "matFlag"
+       ],
+       [
+        "mat",
+        "text",
+        "yes",
+        "",
+        "The material, as named in C2M",
+        "matFlag"
+       ],
+       [
+        "note",
+        "text",
+        "yes",
+        "",
+        "What was found",
+        "matFlag"
        ]
       ]
      }

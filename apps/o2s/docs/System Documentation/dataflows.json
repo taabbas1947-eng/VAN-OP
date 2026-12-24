@@ -363,7 +363,8 @@
    "title": "Level 1: raw material check, purchase request, receive",
    "owner": "Supply Chain",
    "rules": [
-    "R-011"
+    "R-011",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -424,6 +425,24 @@
         "audit row (module RM Check, RM PR, RM Received) and a log line",
         "audit; actionLog",
         "the same functions"
+       ],
+       [
+        "C2M",
+        "approved recipes, read only (GET /api/c2m/recipes-for-o2s); the last copy stays in the browser until sign-out",
+        "the raw material sheet",
+        "rmLoad, rmForget"
+       ],
+       [
+        "Supply Chain (by material)",
+        "the answer for each material, what production had made then; lines cleared (rmStatus, canMakeKg, rmWait); 1 request per material",
+        "rmChecks; orders[].lines[]; prs (src mat)",
+        "matSave"
+       ],
+       [
+        "Production, Production Manager, Plant Manager",
+        "material not here, with what was found",
+        "rmFlags",
+        "matFlag"
        ]
       ]
      }

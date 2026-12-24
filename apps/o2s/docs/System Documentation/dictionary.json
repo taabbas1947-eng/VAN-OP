@@ -2540,7 +2540,8 @@
     "R-022",
     "R-023",
     "R-024",
-    "R-025"
+    "R-025",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -2993,6 +2994,16 @@
         "Correct… (a packing run)",
         "Picker under the packing run table in Batch trace, beside Correct the month (11-03b): pick a live run and open its full Correct sheet: correct a value or reverse it, with a reason (the COO, the Plant Manager, the Production Manager). Not stopped by the corrections switch. A run QA has cleared, a run a truck took, or a run on QA hold cannot be reversed.",
         "btRunPicker, btRunMay"
+       ],
+       [
+        "Main raw material",
+        "1 of the 12 materials the open orders need most Kg of. It is asked on its own; the rest are 1 answer.",
+        "RM_MAIN, R-080"
+       ],
+       [
+        "Answer (raw material)",
+        "What Supply Chain said is here: enough, only some, or none. An estimate for planning, not a stock.",
+        "rmChecks (SC-59)"
        ]
       ]
      }

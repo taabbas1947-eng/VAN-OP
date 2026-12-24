@@ -287,7 +287,8 @@
    "title": "Raw material check, purchase request (raise, approve, refuse) and receive",
    "owner": "Supply Chain",
    "rules": [
-    "R-011"
+    "R-011",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -380,6 +381,9 @@
     },
     {
      "note": "Found in code: Ask the CFO again (prAskAgain) and Drop (prDrop) check no role or right; only the PR refused job, addressed to the raiser's role, leads a person there."
+    },
+    {
+     "note": "2026-12-24e (D-474, R-080): this path is now used only for a product with no recipe in C2M, or when C2M cannot be read, and for the requests raised on a line before. The normal path is PF-33. On this sheet nothing is chosen beforehand, and Partial needs an amount."
     }
    ]
   },
@@ -598,6 +602,9 @@
     },
     {
      "note": "2026-12-24d (D-473): a loss of more than 100 Kg/L and more than 5% of the batch is not written at once. It waits for the Plant Manager (Approve write-off on Today; COO after 2 days). Approve makes the whole reconcile as it was asked; Send back or Take it back moves nothing. The answer goes to the person who asked."
+    },
+    {
+     "note": "2026-12-24e (D-474): the button Raw material on the Production screen shows what can run, what can run in part and which material an order waits for (PF-33)."
     }
    ]
   },
@@ -3417,6 +3424,91 @@
     },
     {
      "note": "A DC marked invoiced cannot be fixed by Less went than the DC shows or A whole PO did not go until the mark is undone (D-417, D-419)."
+    }
+   ]
+  },
+  {
+   "id": "PF-33",
+   "title": "Raw material, asked by material",
+   "owner": "Supply Chain",
+   "rules": [
+    "R-080",
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn rmPlan, rmRecipe, rmPending, rmMadeNow, rmLoad",
+    "fn openMatCheck, matSave, matProblem",
+    "fn openMatPlan, matFlag, matJobs",
+    "tests/rawmat1224e.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Supply Chain",
+       "CFO",
+       "Production, Production Manager",
+       "Plant Manager"
+      ],
+      "steps": [
+       {
+        "role": "Supply Chain",
+        "text": "A card on Today: every Monday, when a new order needs more than was said, when a truck was due, when the CFO approved a purchase, or when production says a material is not here. New orders are 1 card. It opens 1 sheet.",
+        "kind": "start"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "For each main material: Enough (with the Kg if known, so that new orders are taken from it), Only some (Kg here now) or None. If a truck is already ordered: its Kg and its day. If the CFO approved a purchase before: has it come (all, part, not yet, no more)? The small materials are 1 answer.",
+        "kind": "task",
+        "rule": "R-080"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "All answered? no: Save says which one is missing, and nothing is saved. yes: Save.",
+        "kind": "decision"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "In the same press: order lines are cleared by the earliest promised date (full, or the Kg that can be made); 1 purchase request is raised for each short material, less the truck and what the CFO approved.",
+        "kind": "task",
+        "rule": "R-080"
+       },
+       {
+        "role": "CFO",
+        "text": "Approve PR shows the material, the Kg and the orders that need it. Approve, or refuse with a reason. A refusal is shown on the sheet; asking again needs what changed.",
+        "kind": "decision",
+        "rule": "R-011"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "After the approval: a card to order it and write the day it comes. On that day O2S asks if it has come.",
+        "kind": "task",
+        "rule": "R-080"
+       },
+       {
+        "role": "Production, Production Manager",
+        "text": "Production screen, Raw material: can run, part can run, waits for which material and its truck, bulk is already made.",
+        "kind": "task"
+       },
+       {
+        "role": "Production, Production Manager",
+        "text": "Is a material not in the store? Choose it, write what was found, press Tell Supply Chain. It goes back to the first step.",
+        "kind": "sendback"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "A card waiting 3 days reaches the Plant Manager.",
+        "kind": "task",
+        "rule": "R-030"
+       },
+       {
+        "role": "Production, Production Manager",
+        "text": "Open the batch (PF-05). What the batch makes is taken off the answer by the recipe; nobody types usage.",
+        "kind": "end"
+       }
+      ]
+     }
     }
    ]
   }

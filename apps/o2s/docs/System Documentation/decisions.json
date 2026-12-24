@@ -24356,6 +24356,51 @@
     },
     {
      "p": "Reconcile fills in no quantity. Batch numbers start again at 001 each January (Tahir, 24 Dec: VU27001, HG27001, VP27001). Numbers without the year (GS, VT, VZ, MG) come from 1 register and are typed (Tahir, 24 Dec); O2S offers none."
+    },
+    {
+     "p": "Tahir, 24 Dec 2026 (\"No, loss only\"): the limit counts loss only. Kg put under by-product, rework or another product are not counted."
+    }
+   ]
+  },
+  {
+   "id": "D-474",
+   "title": "Raw material is asked by material, every Monday; recipes come from C2M only (2026-12-24e)",
+   "owner": "Tahir, 24 Dec 2026, option 2 (E11), \"Yes, C2M only\" and \"monday\"",
+   "rules": [
+    "R-080",
+    "R-011"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn rmPlan, rmRecipe, rmPending, rmMadeNow, rmLoad",
+    "fn openMatCheck, matSave, matProblem",
+    "fn openMatPlan, matFlag, matJobs",
+    "tests/rawmat1224e.test.js",
+    "fn rmSubmit, openRMCheck",
+    "fn recipeSave, recipeMasterCard",
+    "apps/c2m/c2m-routes.js GET /api/c2m/recipes-for-o2s (D-242 in C2M)"
+   ],
+   "blocks": [
+    {
+     "p": "The plan needs raw material, but O2S keeps no raw material stock (Tahir: no inventory in this system, keep it light and linked to production). Before, Supply Chain answered each order line; the answer In stock was chosen beforehand, and 231 of 264 checks said full."
+    },
+    {
+     "p": "Now O2S works out what all open orders need, from the recipes, and asks by material: enough, only some (with the Kg) or none. In the data of 23 Dec, 40 open lines needed 42 materials and the 12 largest were about 98% of the weight; so 12 are asked 1 by 1 and the rest are 1 answer. The day is Monday (Tahir)."
+    },
+    {
+     "p": "Recipes are read from C2M only, through 1 address. If C2M does not answer, the last copy is used and its date is shown. A product with no recipe in C2M is answered order by order; the old O2S recipe is never used in its place. The recipe list in O2S is closed for editing and kept for reading. Promised dates, the dashboard loss value and 2 reports still read that list; they move over 1 at a time."
+    },
+    {
+     "p": "A line cleared before is never stopped by a later answer: O2S only says to check the store. Reason: the answer is an estimate, and stopping a batch on an estimate would do more harm than a wrong plan."
+    },
+    {
+     "p": "Not taken: a raw material stock with receipts, issue slips and month-end count (option 3), and only fixing the sheet of 1 order (option 1)."
+    },
+    {
+     "p": "Set after the independent review of 24 Dec: a request waiting for the CFO is never edited, it is closed and a new one made, so what the CFO approved is what was asked. Part of an order that waits for a request made for that order before is not counted, so nothing is bought twice. A recipe of another client is never used. A material said to be missing is never cleared by the answer All are here."
+    },
+    {
+     "note": "Not confirmed: whether these names in C2M are 1 material or 2: POP and Plaster of Paris; Urea and Urea N-46%; MAP and MAP 11-52-0. Until it is answered each name is asked on its own. Question for the Production Manager and the CFO."
     }
    ]
   }

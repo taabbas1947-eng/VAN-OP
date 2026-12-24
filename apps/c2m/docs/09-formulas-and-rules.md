@@ -336,3 +336,6 @@ A pack takes 1 labour rate and 1 FOH rate, each the first match of these levels:
 ## 21 Dec 2026 (D-241)
 - R-241: the year-end reset keeps last year in C2M as history; a pull that finds under half the PO lines or trucks C2M holds (20 or more) is refused like an empty list, unless the COO pulls anyway with a reason; each truck's sales price is worked out at the FED in force on its truck date (c2m_fed_rate). F-10 is changed by this.
 - R-241 (review): a FED start day is in the current month at the earliest and never in a locked month.
+
+## 24 Dec 2026 (D-242)
+- R-242: O2S takes recipes only from C2M. Raw material needed = quantity still to make x qty of each line (per 1 kg or L made, process loss included). Owner: Tahir.

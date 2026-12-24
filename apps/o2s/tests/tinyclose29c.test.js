@@ -291,7 +291,7 @@ ok('and the window and the notice carry none either', (() => {
 
 /* review fix: Cancel really cancels. The window is closed or replaced while the latest figures are being checked */
 {
-  ok('closeModal puts the small remainder form away', /function closeModal\(\)\{[^\n]*try\{tcForm=null;\}catch\(e\)\{\} try\{rcForm=null;\}catch\(e\)\{\} \}/.test(html));
+  ok('closeModal puts the small remainder form away', /function closeModal\(\)\{[^\n]*try\{tcForm=null;\}catch\(e\)\{\} try\{rcForm=null;\}catch\(e\)\{\} /.test(html));
   ok('a tap outside the window and Cancel both go through closeModal', /<button class="ghost" onclick="closeModal\(\)">Cancel<\/button><button class="green"/.test(html));
 }
 

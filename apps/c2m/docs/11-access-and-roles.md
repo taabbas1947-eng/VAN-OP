@@ -365,3 +365,8 @@ No new action: each list uses the right that adds to it. Delete, Take out of use
 
 ## 11.44 21 Dec 2026: Pull anyway (D-241)
 - No new action. Pull anyway needs o2s.sync and the administrator (the COO, D-89); the CFO and others get 400 "Only the COO can pull anyway". The FED start day goes with settings.edit and settings.approve as before.
+
+## 11.45 24 Dec 2026: recipes for O2S (D-242)
+- GET /api/c2m/recipes-for-o2s is the only signed-in C2M address that asks for an O2S role and not a C2M role. Every O2S role that held the raw material check on 23 Dec 2026 (COO, Supply Chain, Plant Manager) is on the list.
+- The list is by role name (RECIPE_READERS in c2m-routes.js): a new O2S role that checks raw material must be added there.
+- A System Administrator previewing another person reads it with their own O2S role.

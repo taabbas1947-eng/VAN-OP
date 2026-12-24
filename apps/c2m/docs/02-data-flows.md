@@ -27,7 +27,7 @@ flowchart LR
   C2M -- price list PDFs, prices only --> U[Clients, distributors, dealers, website, KAMs]
   C2M -- nothing --> O
 ```
-C2M writes to no other system (D-12). O2S holds no recipes; C2M is the recipe master; other apps may read C2M recipes later (14 Oct). The loader and the import pack stay in the C2M App folder on Tahir's PC, outside apps/c2m; they never go to the public repo.
+C2M writes to no other system (D-12). C2M is the recipe master and the only source of recipes (Tahir, 24 Dec 2026, D-242). O2S reads them from C2M by GET /api/c2m/recipes-for-o2s (2.43). Corrected 24 Dec 2026: this line said O2S holds no recipes; O2S holds a recipe list of its own, which its next change closes for editing and keeps as history. The loader and the import pack stay in the C2M App folder on Tahir's PC, outside apps/c2m; they never go to the public repo.
 
 ## 2.2 Level 1: O2S pull (owner: Yawar or Tahir; D-21; code c2m-o2s.js)
 
@@ -365,3 +365,8 @@ Built 10 Nov 2026, not pushed. Migration 015.
 - Year-end reset: the first pull that sees O2S's fresh "Year-end reset" mark sets kept_at and kept_tag on every c2m_o2s_po_line, c2m_o2s_truck and c2m_o2s_production row O2S no longer holds (open_kg 0 on PO lines) instead of removing them. No pull removes a kept row. A kept row O2S holds again (same id) is current again.
 - Who reads kept rows: month figures, sales and margin on the state, truck impact, Month end (they are history). Open orders read open_kg > 0 only; the PO screens read the current financial year only.
 - FED: c2m_fed_rate (from_date, pct) is written when a FED change is saved or approved, with the day it starts. Each pull writes c2m_o2s_truck.net_price at the FED on the truck's date; month figures, the state's sales and truck impact read COALESCE(truck price, PO line price). c2m_o2s_po_line.net_price stays at today's FED (open orders, the PO checks).
+
+## 2.43 Recipes to O2S (owner: Tahir; D-242, 24 Dec 2026)
+- c2m_client_product, c2m_customer, c2m_client_pack, the approved Default recipe version and its lines, c2m_raw_material and c2m_material_grade → GET /api/c2m/recipes-for-o2s → O2S (raw material needed for open orders). Read only; C2M stores nothing about the read.
+- Never sent: rates, costs, prices, margins, notes, people.
+- O2S side (reading it, keeping a last copy, the raw material screen): not built yet; it is O2S's own change.

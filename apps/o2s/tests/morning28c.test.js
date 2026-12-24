@@ -72,7 +72,7 @@ ok('the tabs reuse the existing segmented control look, no new global CSS', /cla
 ok('no new right was created: the sample tab is offered only to whoever already holds sample.request', /may\('sample\.request'\)/.test(grab('tdEntryChoices')) && !/sample\.request.*=.*true/.test(grab('tdEntryChoices')));
 
 /* ---- 2. the link ---- */
-const ts = grab('tdStarts');
+const ts = grab('tdStarts') + '\nfunction rmReader(){ return false; }';   /* 24e: the Raw material button is tested in rawmat1224e */
 ok('the FOC samples link on Today shows for every role that may open the list', /if\(smpListOK\(\)\) b\.push\(\['samples'/.test(ts) && !/boVisible/.test(ts));
 { const s2 = { state: { role: 'Supply Chain' }, _tdEsc: x => String(x), canView: () => true, may: () => false, smpListOK: () => true, boVisible: () => true, tdEntryChoices: () => [] }; vm.createContext(s2); vm.runInContext(ts, s2);
   ok('Supply Chain (has Back Office) now has the link on Today', /FOC samples/.test(s2.tdStarts()));

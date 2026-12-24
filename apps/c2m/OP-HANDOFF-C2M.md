@@ -2630,3 +2630,16 @@ Open for the next session, in this order
 - Docs: 06 D-241, 07, 08, 12.
 - Not pushed. No new migration.
 - Next: nothing open in D-241. The O2S and PLATFORM findings of the 17 Dec audit still wait for their own module.
+
+## 24 Dec 2026, MODULE: C2M, recipes for O2S (D-242). RESUME HERE
+- Asked by Tahir, 24 Dec 2026: raw material planning in O2S with no raw material stock kept there; recipes from C2M only ("Yes, C2M only").
+- Built: GET /api/c2m/recipes-for-o2s (docs 05 and 11). Files: c2m-routes.js, tests/routes-242.test.js (new), docs 02, 03, 05 to 12. No migration, no screen change.
+- Independent review (code, data safety, access): 2 major and the smaller findings fixed; the fixes are tested, not reviewed again.
+- For Majid to check in C2M, recipes only as loaded from the sheet, with open orders: Naya S Urea, Enrich, Vital Potash, Humi Cash, Humi Grow, Green Sulfur, Crop Force. Not found in C2M under the same name: Ferti Huma, Fusion Potash, Vibrant.
+- Not pushed. Next: MODULE O2S, the raw material screen (E11, option 2: ask Supply Chain by material), reading this address; then the other places O2S uses its own recipes, one at a time.
+- Tests, 24 Dec 2026: whole suite on the final code 1963 checks, throwaway database only. In the run of 5 parts at once 1960 passed and 3 of page-10l failed; page-10l alone passes 22 of 22 (3 times): it depends on time and fails when the computer is busy. Run it alone.
+
+## 24 Dec 2026, MODULE: C2M, correction to the D-242 entry. RESUME HERE
+- The entry above says Ferti Huma, Fusion Potash and Vibrant are not in C2M. That is wrong: it matched names only. Read on live, 24 Dec 2026: they are Ferti Huma-Powder (LCI), Fusion Potash Powder and Humi Grow Plus (Vibrant), all with an approved recipe. So Majid has 7 recipes to check, not 10: Naya S Urea, Enrich, Vital Potash, Humi Cash, Humi Grow, Green Sulfur, Crop Force.
+- Doc 12 corrected. No code change.
+- O2S 2026-12-24e (D-474) is built on this address. Push C2M and O2S together. Neither is committed yet.

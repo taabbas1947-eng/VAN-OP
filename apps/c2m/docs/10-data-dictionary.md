@@ -483,3 +483,6 @@ Changed in 0.3.0 and 0.3.1: rs_per_kg fixed (1 rate of 1 kind, labour or FOH). A
 | Truck price | The truck's sales price per kg at the FED on its date | c2m_o2s_truck.net_price |
 | FED from | The day a FED rate starts, for trucks | c2m_fed_rate.from_date |
 | Pull anyway | The COO's pull after a refused pull, with his reason | issues of the sync run; c2m_audit action "pull anyway" |
+
+## 10.37 24 Dec 2026 (D-242)
+- No new table or column. The fields GET /api/c2m/recipes-for-o2s sends are listed in doc 05, 24 Dec 2026.

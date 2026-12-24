@@ -312,3 +312,6 @@ New job "Set a printed MRP" (CFO, COO; list.revise) replaces "Give a VAN brand p
 - Pull anyway is on Setup, From O2S, under Pull O2S now. A refused pull by anyone else also tells the COO.
 - A pack with no PO this year shows last year's PO price, marked "last year" (Tahir, 21 Dec 2026, D-241 a).
 - After the year-end reset, do not import an O2S snapshot older than the reset: the trucks between them would stay counted in C2M and count twice if entered again (D-241 d).
+
+## 24 Dec 2026 (D-242)
+- The approved Default recipe in C2M is the one O2S will use to work out raw material for open orders. Nothing changes on a C2M screen. To correct a material or a quantity, start a new version in C2M and send it as usual; do not change recipes in O2S.

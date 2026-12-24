@@ -979,6 +979,41 @@
      }
     }
    ]
+  },
+  {
+   "id": "API-19",
+   "title": "GET /api/c2m/recipes-for-o2s: read the approved recipes (2026-12-24e)",
+   "owner": "Production Manager (in C2M)",
+   "rules": [
+    "R-080"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn rmLoad",
+    "apps/c2m/c2m-routes.js",
+    "apps/c2m/docs/05-api.md"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Address",
+       "Who",
+       "What it does"
+      ],
+      "rows": [
+       [
+        "GET /api/c2m/recipes-for-o2s",
+        "COO, CFO, Supply Chain, Supply Chain Officer, Production Manager, Production, Plant Manager (others: 403)",
+        "Answers { recipes: [ product, names, packs, client, lines: { material, unit, qty per 1 Kg or L made } ], missing: [ product, why ] }. No cost and no price. C2M cannot answer: 503, or no answer in 15 seconds; O2S then uses its last copy."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "O2S reads it when the raw material sheet or list is opened, at most once in 5 minutes. The copy in the browser is removed at sign-out and when the server refuses the reader."
+    }
+   ]
   }
  ]
 }

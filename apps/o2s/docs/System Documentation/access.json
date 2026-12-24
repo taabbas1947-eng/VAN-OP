@@ -384,7 +384,8 @@
     "R-003",
     "R-005",
     "R-007",
-    "R-024"
+    "R-024",
+    "R-080"
    ],
    "status": "not confirmed",
    "src": [
@@ -666,6 +667,9 @@
     },
     {
      "note": "Kind A jobs still on old checks, not in the catalogue: approving a purchase requisition uses canEdit(['CFO']) (the CFO, or a matrix Edit on the screen the person stands on); waiting for client marks are Supply Chain or COO (hardRole); a batch number correction is asked by Production, Production Manager or Plant Manager and decided by the COO (bfxMayRequest, bfxMayDecide)."
+    },
+    {
+     "note": "2026-12-24e (D-474): rm.check also answers for raw material by material. The list Raw material is read by the COO, CFO, Supply Chain, Supply Chain Officer, Production, Production Manager and Plant Manager. Tell Supply Chain: whoever may open a batch, enter production or do RM Check. Recipes are changed by nobody in O2S."
     }
    ]
   },

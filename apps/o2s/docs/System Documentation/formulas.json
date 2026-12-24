@@ -2683,7 +2683,8 @@
     "R-030",
     "R-033",
     "R-078",
-    "R-079"
+    "R-079",
+    "R-080"
    ],
    "status": "confirmed",
    "src": [
@@ -3649,6 +3650,42 @@
         "lossUsual",
         "R-079",
         "2026-12-24d"
+       ],
+       [
+        "F-055",
+        "Main raw materials asked 1 by 1",
+        "12",
+        "materials",
+        "RM_MAIN",
+        "R-080",
+        "24 Dec 2026, D-474"
+       ],
+       [
+        "F-055",
+        "Raw material asked again",
+        "every Monday",
+        "day",
+        "rmMonday",
+        "R-080",
+        "24 Dec 2026, D-474"
+       ],
+       [
+        "F-026",
+        "Escalation: Material check",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "as RM Check"
+       ],
+       [
+        "F-055",
+        "Gap that counts as enough",
+        "0.5% of the need; never after None",
+        "Kg/L",
+        "rmTol",
+        "R-080",
+        "24 Dec 2026, D-474"
        ]
       ]
      }
@@ -3790,6 +3827,59 @@
     },
     {
      "p": "Worked example (from dcpo1216e.test.js): 30 Kg off a part of 3,000 Kg in 20 Kg packs: 30 ÷ 20 = 1.5, not whole, so the warning shows. The DC will show (3,000 − 30) ÷ 20 = 148.5, rounded to 149 packs against 2,970 Kg. On 16 Dec 2026 the warning was also seen live on DC 5347, with 30 Kg off 20 Kg packs."
+    }
+   ]
+  },
+  {
+   "id": "FO-55",
+   "title": "F-055 · Raw material need, by material",
+   "owner": "Supply Chain",
+   "rules": [
+    "R-080"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn rmPlan, matGap, rmGap"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Figure",
+       "Formula",
+       "Unit"
+      ],
+      "rows": [
+       [
+        "Left to make",
+        "(ordered − packed) − bulk made and not packed, not below 0",
+        "Kg/L"
+       ],
+       [
+        "Need of a material",
+        "sum over the lines of left to make × quantity in the recipe",
+        "Kg/L"
+       ],
+       [
+        "Left of the answer",
+        "Kg said − (made since the answer, batch by batch × quantity in the recipe) + (come since for 1 order × quantity in the recipe), not below 0",
+        "Kg/L"
+       ],
+       [
+        "Line can make",
+        "the smallest of (left of the material ÷ quantity in the recipe) over its materials, plus bulk already made",
+        "Kg/L"
+       ],
+       [
+        "Purchase request",
+        "need − here now − truck ordered − approved and still to come; less if Supply Chain asks for less after a refusal; whole Kg from 10 Kg up",
+        "Kg/L"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Worked example (from rawmat1224e.test.js, invented recipe): 2 lines of 10,000 Kg with 0.7 Urea need 14,000 Kg. Supply Chain says 9,100 Kg. The first line takes 7,000 Kg and can run; the second gets 2,100 Kg and can make 2,100 ÷ 0.7 = 3,000 Kg. Short 4,900 Kg; a truck brings 2,000 Kg; the CFO is asked for 2,900 Kg."
     }
    ]
   }

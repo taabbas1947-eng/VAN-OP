@@ -9440,3 +9440,39 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **For Majid:** what happened to the 19,104 Kg of HG26025 and the 13,992 Kg of HG26031 (reason Other)?
 
 **Next:** Tahir commits and pushes before 1 January; check 24c and 24d live; then E11.
+
+## 24 Dec 2026: Tahir on write-offs: loss only. RESUME HERE
+
+**Module:** O2S. No code change. 24d is committed as `6e75a4a`. This note and the Pending List line are not committed.
+
+Tahir was asked if a large by-product or rework quantity should also go to the Plant Manager. Answer: "No, loss only". This closes the open point in the 24d entry above. The app and the Guide already work and read this way (D-473, R-079). Put the answer into D-473 in `decisions.json` with the next build.
+
+**Live, 24 Dec:** Tahir pushed `6e75a4a`. The live page is the same as the committed file. Walked in Chrome with saving blocked: a loss of 3,082 Kg on VT10507 asked as Majid and approved as Fahim, and Open batch (VU26214 offered; 700,000 Kg questioned). Nothing was saved. The January numbers can only be seen live from 1 January.
+
+**Next:** E11, options drawn first.
+
+## 24 Dec 2026, 2026-12-24e: raw material asked by material, every Monday (D-474, R-080, E11). RESUME HERE
+
+**Module:** O2S. Not committed, not pushed. **It needs the C2M change of the same day** (`GET /api/c2m/recipes-for-o2s`, D-242), also not committed. Without it O2S says "C2M does not answer now" and raw material is answered order by order. No migration.
+
+**Tahir's rulings:** option 2 (ask by material, not by order); no raw material inventory in O2S; recipes from C2M only; Saad answers for about 12 main materials every Monday; write-offs: loss only (now also in D-473).
+
+**Built:**
+- Sheet "What raw material is here?" (`openMatCheck`): need of each material = open lines, less bulk already made, x the C2M recipe. 12 main ones 1 by 1, the small ones 1 answer. Save clears the orders by the earliest promised date and raises 1 purchase request for each short material (`state.prs`, `src:'mat'`).
+- After the CFO approves: a card to write the day it comes; on the day, "Has it come?". A refusal is shown and asking again needs what changed.
+- List "Raw material: what can run" (`openMatPlan`), button on Production and on Today; "Tell Supply Chain" when a material is not in the store (`state.rmFlags`).
+- `state.rmChecks`: 1 row for each Save. What batches make after it is taken off by the recipe.
+- The sheet of 1 order: nothing chosen beforehand, Partial needs an amount. It stays for products with no recipe in C2M.
+- O2S recipes are closed for editing. Promised dates, the dashboard loss value and 2 reports still read them.
+- A line cleared before is never stopped. Open requests made for 1 order (Basic 711, Crop Force on COBO-2612-1658, V-Transfarm) stay as they are and are not bought twice.
+
+**Checked:** full suite 218 files, 20,424 passed, the 3 known date-bound checks fail (nl1215a, nl1215b). After it 1 word filter was corrected (the note "Not counted below" also before the first answer) and 15 related tests were run again. New test `rawmat1224e.test.js`, 142 checks, stops on the 24d code. Walked in Chrome on the data of 23 Dec with the real recipe names, as Saad, Majid and Yawar. 2 independent reviewers: 2 rounds for workflow and screens, 3 for code and data. Everything serious was fixed and tested; the last 4 fixes were not reviewed again.
+
+**Known, left:**
+- An order already cleared and then made bigger gives no card before Monday (the list shows it).
+- The recipe copy stays in the browser after a sign-out from the launcher; it is not used for another person.
+- The first Monday card appears on the first day after the push, whatever the day, because nobody has answered yet.
+
+**Questions:** may Zain (Supply Chain Officer) answer when Saad is away? Today he can only read; the Plant Manager and the COO can answer. For Majid and Yawar: are POP and Plaster of Paris, Urea and Urea N-46%, MAP and MAP 11-52-0 the same materials in C2M?
+
+**Next:** the small C2M note correction; Tahir commits C2M and O2S separately and pushes both; check live; then E12, options drawn first.

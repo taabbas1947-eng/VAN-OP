@@ -544,6 +544,36 @@ module.exports = function mountC2mRoutes(app, deps) {
   app.get('/api/public/c2m-prices/trade/:code', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok ? Promise.all(PUB.trade.map(pubList)).then(lists => { res.set('Cache-Control', 'no-store'); res.json({ kind: 'trade', lists }); }) : res.status(404).json({ error: 'This price link is not in use. Ask VAN for the current link.' })).catch(pubFail(res)));
   app.get('/api/public/c2m-prices/trade/:code/pdf/:aud', pubLimit, (req, res) => codeOk(req.params.code).then(ok => ok && PUB.trade.includes(req.params.aud) ? pubPdf(req.params.aud, res, req.query.download === '1') : res.status(404).json({ error: 'This price link is not in use. Ask VAN for the current link.' })).catch(pubFail(res)));
 
+  /* The recipes C2M gives to O2S (Tahir, 24 Dec 2026, "Yes, C2M only"; D-242). O2S works out raw material from them and keeps no recipe of
+     its own. 1 row per product in use: the approved version that sets its cost (its Default recipe; a product that follows another takes
+     that one's), each line's material, grade and quantity per 1 kg or L made. Never a rate, a cost, a price, a note or a person.
+     It sits before the C2M role check on purpose: Supply Chain and the plant hold an O2S role and need no C2M role. */
+  const RECIPE_READERS = ['COO', 'CFO', 'Supply Chain', 'Supply Chain Officer', 'Production Manager', 'Production', 'Plant Manager'];
+  app.get('/api/c2m/recipes-for-o2s', auth, async (req, res) => {
+    try {
+      const [[r]] = await q("SELECT role FROM user_module_roles WHERE username=? AND module='o2s'", [req.user.u]);
+      if (!r || !RECIPE_READERS.includes(String(r.role))) return res.status(403).json({ error: 'Your O2S role does not work with raw material, so it cannot read recipes.' });
+      const wrong = await checkDates(); if (wrong) return res.status(503).json({ error: wrong });
+      const D = await engine.loadAll(q); const recipes = [], missing = [], base = new Map(D.productTypes.map(t => [Number(t.id), t.name])), packs = new Map();
+      for (const p of D.packs) packs.set(p.client_product_id, [...(packs.get(p.client_product_id) || []), Number(p.pack_size)]);
+      const names = x => String(x || '').split('|').map(y => y.trim()).filter(Boolean);
+      const whoIs = (cp, cu) => ({ productId: Number(cp.id), brand: cp.brand, brandNames: [...new Set([...names(cp.o2s_brand), cp.brand])], packs: packs.get(cp.id) || [], client: cu.name || '', clientNames: names(cu.o2s_names), // packs: 2 products of a client may share a name and differ by pack
+        clientOutOfUse: cu.active != null && !Number(cu.active) || D.outOfUse.has('customer:' + Number(cu.id)), vanBrand: !!engine.isVanBrand(cp), base: base.get(Number(cp.base_product_id)) || '', per: cp.sold_per === 'L' ? 'L' : 'kg' });
+      for (const cp of D.cps) {
+        const cu = D.custById.get(cp.customer_id) || {}, v = engine.approvedVersion(D, cp.id);
+        const who = whoIs(cp, cu);
+        if (!v || !v.lines.length) { missing.push({ ...who, why: v ? 'The approved recipe has no materials' : 'No approved recipe' }); continue; }
+        const st = v.steps || [];
+        recipes.push({ ...who, recipeId: Number(v.id), version: Number(v.version_no), recipe: v.rname || engine.MAIN, isDefault: (v.rname || engine.MAIN) === engine.defaultName(D, cp.id), followsProductId: engine.recipeOwner(D, cp.id) !== cp.id ? Number(engine.recipeOwner(D, cp.id)) : null,
+          since: st.length ? String(st[st.length - 1].at).slice(0, 10) : null, checked: st.some(x => x.action !== 'imported'), // checked: a person has worked on it since Yawar's sheet was loaded
+          lines: engine.priceRecipe(D, v).lines.map(l => ({ material: l.name, grade: l.grade, unit: l.unit, qty: l.qty })) });
+      }
+      const [offs] = await q('SELECT * FROM c2m_client_product WHERE active=0 ORDER BY customer_id, brand');
+      for (const cp of offs) missing.push({ ...whoIs(cp, D.custById.get(cp.customer_id) || {}), why: 'Out of use in C2M' });
+      res.set('Cache-Control', 'private, no-cache'); res.set('Vary', 'Authorization'); res.json({ source: 'C2M', recipes, missing });
+    } catch (e) { console.error('[c2m] recipes for O2S', e.message); res.status(503).json({ error: 'C2M cannot give the recipes now. Try again in a minute.' }); }
+  });
+
   app.use('/api/c2m', (req, res, next) => checkDates().then(f => f ? res.status(503).json({ error: f }) : next(), () => res.status(503).json({ error: 'C2M cannot reach the database. Try again in a minute.' })), auth, c2mAuth);
 
   /** A viewer type role (a KAM): sees only the lists and clients granted to him. The same test build() uses. */

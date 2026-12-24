@@ -18,7 +18,7 @@ const crypto = require('crypto');
    any O2S role: its role is set when the job is made (the person who asked, the analyst named, the sample step). */
 const JOB_ROLES = {
   'Acknowledge': ['Supply Chain'], 'PO sent back': null, 'Approve close short': ['Plant Manager'], 'Refused': null,
-  'RM Check': ['Supply Chain'], 'PR refused': null, 'Approve PR': ['CFO'], 'Receive': ['Supply Chain'],
+  'RM Check': ['Supply Chain'], 'Material check': ['Supply Chain'], 'PR refused': null, 'Approve PR': ['CFO'], 'Receive': ['Supply Chain'],
   'Stuck at packing': ['Supply Chain'], 'Pack from base': ['Production'], 'Open Production': ['Production'],
   'Pack QC': ['QA Inspector'], 'Add reason': ['Plant Manager'], 'Ship': ['Supply Chain'], 'Approve customer': ['CFO'],
   'Customer sent back': null, 'Approve move': ['Plant Manager'], 'Move refused': null, 'Check after move': ['Supply Chain'],
@@ -67,7 +67,7 @@ const SIGNOFF_JOBS = {
 };
 /* Escalations: job name -> the only role it may escalate to (acEscalation in o2s.html). Lab test escalates to the QCM by the clock. */
 const ESC_TO = {
-  'Acknowledge': 'Plant Manager', 'RM Check': 'Plant Manager', 'Receive': 'Plant Manager',   /* 2026-11-03a (D-364): as acEscalation in o2s.html */
+  'Acknowledge': 'Plant Manager', 'RM Check': 'Plant Manager', 'Material check': 'Plant Manager', 'Receive': 'Plant Manager',   /* 2026-11-03a (D-364): as acEscalation in o2s.html */
   'Lab QC': 'Plant Manager', 'Correct COA': 'QCM',
   'Assign sample': 'Plant Manager', 'Review': 'Plant Manager', 'Approve': 'Plant Manager', 'Pack QC': 'Plant Manager',
   'Inspect': 'Plant Manager', 'Ship': 'Supply Chain', 'Open Production': 'Plant Manager', 'Approve PR': 'COO',

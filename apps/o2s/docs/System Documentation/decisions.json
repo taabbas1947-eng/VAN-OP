@@ -24248,6 +24248,33 @@
      "note": "Known, left: the 2 old records stay until Abdul Majid confirms the right days. Bags swapped onto a truck at loading are not held against the truck date, because a truck planned one day and loaded after midnight keeps its planned date."
     }
    ]
+  },
+  {
+   "id": "D-470",
+   "title": "A used batch number says where, and a wrong plan goes to who can change it (2026-12-24a)",
+   "owner": "Abdul Majid, 24 Dec 2026, 2 cases; Tahir: 'Yes, build it'",
+   "rules": [
+    "R-032",
+    "R-063"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn batchUsedSay, batchNextFree",
+    "fn btBags, btBagsSay, rpBatchTraceHTML",
+    "fn nlDoors, nlFixAskOpen, nlFixPass, correctMayField, correctNotMine",
+    "tests/whocan1224a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Case 1: HG26059 was planned at 3,000 Kg instead of 30,000. Jawad Naseer used Fix this. O2S sent it to the Production Manager, who may only change the opened date (the plan is for the Plant Manager and the COO: Tahir, 21 Aug and 3 Nov). Now the ask goes to the Plant Manager, and an ask that reached the wrong role can be sent on."
+    },
+    {
+     "p": "Case 2: NU26002 was refused as already used, and Batch trace did not know it. It is on 10,000 Kg of Nutrivant Urea bags of 26 Aug (VU26189, VU26190). Numeric Ultra uses the same letters. Now the message names the product, the day and the next free number, and Batch trace finds a number that is only on bags."
+    },
+    {
+     "note": "Nobody's rights changed. An ask is sent on by a person, not by O2S."
+    }
+   ]
   }
  ]
 }

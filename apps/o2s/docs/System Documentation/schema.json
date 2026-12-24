@@ -5713,6 +5713,9 @@
     },
     {
      "note": "Corrected 16 Oct 2026 (independent check against the code): dfSubmitPacking makes packing ids with _uid(PK) and dfSubmitPO makes order ids with nid(O); both were missing."
+    },
+    {
+     "note": "2026-12-24a (D-470): batchNextFree gives the next free number of a series (letters, 2 digits of the year, 3 digits): the one after the batch of these letters that was opened last, free on batches and on bags, spaces and capitals ignored; it stops at 999. Letters with no batch follow the number typed. Numbers without the year in them (10504) get none."
     }
    ],
    "ask": "Which batch number format is the rule for the soft warning? A) 2 to 5 letters, 3 to 9 digits, 5 to 14 long (the code) B) 2 to 4 letters, 3 to 9 digits, 5 to 11 long (the comment) C) Something else"
@@ -7350,6 +7353,14 @@
         "[] (ensureState)",
         "1 entry per Fix asked: id, at, by, type, recId, x, recLabel, door, doorKey, what, toRole, words, done (how, note, at, by), seenAt.",
         "nlFixAsk, nlFixAnswer, nlFixAskSeen"
+       ],
+       [
+        "fixAsks[].passed[]",
+        "list",
+        "no",
+        "absent",
+        "Sent on to the role that can make the fix: from, to, at, by. toRole, doorKey and what then hold the new ask, and the 2 working days count from here (2026-12-24a).",
+        "nlFixPass"
        ],
        [
         "packingLog[] .partReversed[]",

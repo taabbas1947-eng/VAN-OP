@@ -9360,3 +9360,22 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **The 2 old records are not changed.** Majid says the right days: FK 26018 (made 3 Nov, or about 30 Oct?) and VU26199 (Night packing 28 or 29 Nov?).
 
 **Next:** Tahir commits and pushes; check live; then E9.
+
+## 24 Dec 2026: build 2026-12-24a, Majid's 2 cases. RESUME HERE
+
+**Module:** O2S. Build 23i was committed and pushed by Tahir (`ac6ba72`). **24a: not committed, not pushed. Ready to push.** No migration; `notify-routes.js` did not change.
+
+**Tahir, 24 Dec: "Yes, build it".** D-470:
+- **HG26059** was planned at 3,000 Kg instead of 30,000. Fix this had sent it to the Production Manager, who may only change the opened date. Now a wrong number, plan or total Kg made on a batch, and a wrong number, Mfg or expiry date on a packing run, go to the Plant Manager. An ask that reached the wrong role has the button Send it to; the 2 working days start again. Correct a record names what this person cannot change and who can. No right changed.
+- **NU26002** is on Nutrivant Urea bags of 26 Aug (VU26189, VU26190). The refusal now names the product, the day and the next free number (the one after the last batch opened with these letters). Batch trace finds a number on bags, also reversed, and says when a batch was voided.
+
+**Checked:** 215 files, 20,118 passed, 3 failed (known, date-bound: nl1215a, nl1215b). The new test stops on the 23i code. Both cases walked in Chrome on a copy, with phone pictures. Next free tried on every real batch number: none is already in use. 1 independent review; all 5 Major faults and all but 1 Minor are fixed. Those fixes were tested, not reviewed again.
+
+**Known, left:**
+- While an old ask waits on the wrong role, the asker cannot ask again; somebody must send it on.
+- The total Kg made of a batch for several POs cannot be corrected by anybody (not new).
+- Numbers without the year in them (10504 and so on) get no next free number. Not confirmed: is that 1 counter for all these products?
+
+**Live, not changed by me:** ask FA8697 (HG26059) waits on Majid. Output of HG26059 stops at 3,450 Kg until the plan is raised.
+
+**Next:** Tahir commits and pushes; check live, 23i too; then E9.

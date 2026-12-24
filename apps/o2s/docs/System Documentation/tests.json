@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "212 files with every check passed",
-        "20,066 checks passed (summed from each file's last count line), 23 Dec 2026, build 2026-12-23i"
+        "213 files with every check passed",
+        "20,118 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24a"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "214",
+        "215",
         ""
        ]
       ]
@@ -1340,6 +1340,12 @@
         "The whole app is loaded, on the 2 real cases (FK 26018, VU26199): the question, the packing date picked again, the batch date saved and approved, who approves, refused, the other screens, corrections, the truck date on every sheet, Night shifts, batches that are not judged; D-469.",
         "R-077",
         "108 passed, 0 failed (on the 23h code it stops)"
+       ],
+       [
+        "whocan1224a.test.js",
+        "The whole app is loaded, on Majid's 2 cases: the used number (product, day, next free), Batch trace on a number on bags, who gets a Fix this ask, the ask sent on, the values a person cannot change; D-470.",
+        "R-032, R-063",
+        "52 passed, 0 failed (on the 23i code it stops)"
        ]
       ]
      }

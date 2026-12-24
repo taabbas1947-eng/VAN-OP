@@ -200,7 +200,7 @@ const raise = (c, words, mode, until) => { run(c, 'nlRaiseOpen(' + JSON.stringif
   eq('...Saad holds the case, the stock move ask and the short close ask; not the packed fix or the line price', D.doors.filter(d => d.right).map(d => d.k).join(), 'notlift,move,short');
   eq('...and the runs of the line are listed', D.more.length, 3 - 1);
   ['run|' + A, 'batch|B5021-z2r6', 'dc|' + FX.shipments[0].dispId, 'inspection|INS24NOV'].forEach(x => { const [t, id] = x.split('|'); ok('Fix this opens on a ' + t, !!run(c, 'nlDoors(' + JSON.stringify(t) + ',' + JSON.stringify(id) + ')')); });
-  eq('the run: correct, reverse, the case, move, withdraw', run(c, 'nlDoors("run","' + B + '")').doors.map(d => d.k).join(), 'value,reverse,notlift,move,insp');
+  eq('the run: correct, reverse, the case, move, withdraw', run(c, 'nlDoors("run","' + B + '")').doors.map(d => d.k).join(), 'value,number,reverse,notlift,move,insp');
   eq('the inspection: withdraw, the case', run(c, 'nlDoors("inspection","INS24NOV")').doors.map(d => d.k).join(), 'withdraw,notlift');
   ok('the DC: fix a delivered DC, came back (no truck correction: it changed 1 row only, review 15 Dec)', run(c, 'nlDoors("dc","' + FX.shipments[0].dispId + '")').doors.map(d => d.k).join() === 'dcfix,back');
   /* not yours: send it with your words */

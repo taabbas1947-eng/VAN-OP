@@ -4025,6 +4025,9 @@
        ]
       ]
      }
+    },
+    {
+     "note": "2026-12-24a (D-470): Batch trace also takes a number that is only on bags (packingLog.brandBatchNo): it says the product, the Kg and the days, and shows the production batches behind it (btBags). Reversed runs are shown only when there is no other run. A voided batch is said to be voided."
     }
    ]
   },

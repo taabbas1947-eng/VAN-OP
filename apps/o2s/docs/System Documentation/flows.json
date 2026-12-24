@@ -586,6 +586,9 @@
     },
     {
      "note": "Reconcile does not close the batch, and closing does not close the order: what is still owed stays on What to make until another batch is made or the line is closed short (guideHow, Produced)."
+    },
+    {
+     "note": "2026-12-24a (D-470, R-032): a number already used this financial year is refused with the product, the day and the next free number. It can be used on a production batch or only on bags."
     }
    ]
   },
@@ -3276,7 +3279,9 @@
     "fn nlFixAsk",
     "fn nlFixAnswer",
     "D-408",
-    "D-409"
+    "D-409",
+    "D-470",
+    "fn nlFixPass, correctNotMine"
    ],
    "blocks": [
     {
@@ -3315,6 +3320,9 @@
     },
     {
      "p": "2026-12-15b (D-408, D-409): a Fix asked not answered in 2 working days escalates to the COO. The people who may raise a case see every case and Fix ask in 1 list (Cases and Fix asks). Fix this is also in the Morning view order panel."
+    },
+    {
+     "p": "2026-12-24a (D-470): the ask goes to the role that can make the change. Batch: the number, the plan or the total Kg made to the Plant Manager; the opened date to the Production Manager. Packing run: the number on the bag, the Mfg and the expiry date to the Plant Manager; the packing date, the month and the price on the bag to the Production Manager. An ask that sits with a role that cannot make the change has the button Send it to the right one; the answer still goes to the person who asked, and the 2 working days start again. An ask written before 24a shows both ways, because its words covered both. A number on a run that is locked (cleared or shipped) cannot be asked for: the reason is shown. Correct a record names the values this person cannot change, and who can."
     }
    ]
   },

@@ -78,7 +78,7 @@ fill(250); run('doPack()'); ok('...and packing for the second one is not questio
 load(mod(s => { s.packingLog.forEach(p => { p.brandBatchNo = p.baseBatchNo; }); })); run("openPack('V1'); packForm.brand='Naya S Urea'"); fill(250); run('doPack()'); ok('a product that always carries the base number is not asked about it', /Check it before/.test(sheet()) && !/is the base batch number/.test(text()));
 
 /* 3. Pack on a PO batch */
-ok('a PO batch is read back too, before anything is written', (() => { const f = H.grab('submitProdQty'); return /function submitProdQty\(_rb\)/.test(f) && f.indexOf("packReadBack('pq',pqForm,_rb") > 0 && f.indexOf("packReadBack('pq'") < f.indexOf('b.packedKg=(b.packedKg||0)+q') && /toast\(packSavedSay\(o,l,q\)\)/.test(f); })());
+ok('a PO batch is read back too, before anything is written', (() => { const f = H.grab('submitProdQty'); return /function submitProdQty\(_rb\)/.test(f) && f.indexOf("packReadBack('pq',pqForm,_rb") > 0 && f.indexOf("packReadBack('pq'") < f.indexOf('b.packedKg=(b.packedKg||0)+q') && /toast\(packSavedSay\(o,l,q\)\+/.test(f); })());
 load(base()); run("pqForm={qty:300,shift:'Morning',incharge:'F',printedMfg:'2026-12'}"); w.__r = run("packReadBack('pq',pqForm,undefined,{o:state.orders[1],l:state.orders[1].lines[0],b:state.batches[0],kg:250,bag:'VU26206',d:evToday()})");
 ok('...a quantity cut to what fits is said', w.__r === true && /You typed 300 Kg\. Only 250 Kg fits, so 250 Kg is saved\./.test(text()));
 ok('...its buttons go to its own sheet', /submitProdQty\('read'\)/.test(sheet()) && /renderProdQty\(\)/.test(sheet()));

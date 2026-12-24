@@ -39,7 +39,7 @@ const run = f => { const sb = sandbox(f); vm.runInContext('dfSubmitProduction()'
 { const sb = sandbox({ date: '2026-12-21' }); const h = vm.runInContext("dfFormHtml('production')", sb) || '';
   ok('Add missing production: the date box offers tomorrow at most', /type="date" value="2026-12-21" max="2026-12-22"/.test(h)); }
 ok('Record a packing run (Fix sheet): the date box offers tomorrow at most', /<label>Date it was packed<\/label><input type="date" value="'\+e\(lfForm\.date\)\+'" max="'\+evTomorrow\(\)\+'"/.test(html));
-ok('Record a packing run: the date is checked before anything is written', /var d=lfForm\.date\|\|evToday\(\); \{ var _df=dfDateRefusal21e\(d,lfForm\.shift\); if\(_df\) return toast\(_df\); \}/.test(g('lineFixRecord')));
+ok('Record a packing run: the date is checked before anything is written', /var d=lfForm\.date\|\|evToday\(\); \{ var _df=dfDateRefusal21e\(d,lfForm\.shift\)\|\|[^;]*packDayRefusal[^;]*; if\(_df\) return toast\(_df\); \}/.test(g('lineFixRecord')));
 
 /* build, changelog, Guide, docs */
 const bid = (html.match(/var BUILD_ID='([^']+)'/) || [])[1] || '';

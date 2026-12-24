@@ -840,7 +840,8 @@
     "R-009",
     "R-001",
     "R-022",
-    "R-038"
+    "R-038",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -869,7 +870,9 @@
     "tests/audit15g.test.js",
     "OP-HANDOFF-O2S.md 15 Oct (1) and (2)",
     "fn packDatesBlock, packBagFields, twoMonthJobs (16b)",
-    "tests/audit16b.test.js"
+    "tests/audit16b.test.js",
+    "fn packDayCheck, packDayAsk, packDayGo, packDaySave",
+    "tests/daytrue1223i.test.js"
    ],
    "blocks": [
     {
@@ -966,6 +969,9 @@
     },
     {
      "note": "2026-12-23e (D-465, R-075): when the same PO line, base batch, quantity and day is already saved, the read back shows both entries and asks Is this the same packing? It is the same one ends with nothing saved; It was packed 2 times goes on with a note."
+    },
+    {
+     "note": "2026-12-23i (D-469, R-077): after the same-packing question, the packing date is held against the batch. More packed by a day than was made by that day: Which date is wrong? The packing date: the right day is picked and the entry goes on. The batch date: the day it was made is typed, the packing is saved, and a production fix (kind meta, fromPack) goes to the Production Manager, or to the Plant Manager when the Production Manager packed it. Approved: the shift, its shift entry and its production-log row take the new day, and the packing its new production date. 2 shifts with a wrong date: asked one after the other, 1 fix each. Refused: the packer is told, and the Production Manager gets the job Correct a packing date, which stays until the 2 dates fit."
     }
    ]
   },
@@ -1078,7 +1084,8 @@
     "R-017",
     "R-012",
     "R-030",
-    "R-001"
+    "R-001",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -1229,6 +1236,9 @@
     },
     {
      "note": "2026-12-22p (D-460, R-071): in Plan the truck nothing is ticked by itself. Tick what goes; closed-short stock needs a reason unless it is answered It will ship. O2S reads the truck back; Yes, save the plan writes it."
+    },
+    {
+     "note": "2026-12-23i (D-469, R-077): the truck date cannot be before its newest bags were packed (a Night shift: the evening before). Both truck sheets, Add missing shipment and Edit shipment refuse it and offer the right day in 1 button."
     }
    ]
   },
@@ -2386,6 +2396,12 @@
         "Plant Manager"
        ],
        [
+        "Correct a packing date",
+        "Production Manager",
+        "3 days",
+        "Plant Manager"
+       ],
+       [
         "Production fix refused",
         "the asker",
         "-",
@@ -3044,7 +3060,8 @@
     "R-060",
     "R-003",
     "R-033",
-    "R-036"
+    "R-036",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -3152,6 +3169,9 @@
     },
     {
      "note": "Nothing is deleted. The COO does not ask or approve (Tahir, 4 Dec 2026). A batch made for several POs is not fixed here yet."
+    },
+    {
+     "note": "2026-12-23i (D-469): a batch date asked for from the packing sheet is always decided by the Production Manager, although the lab has the lot; when the Production Manager asked, by the Plant Manager. The person who asked cannot cancel it, because the packing is saved. When its packing is reversed or gets another date meanwhile, the request no longer counts: the job goes and it cannot be approved. On a batch made for several POs the Fix button works for the shift, the in-charge and the date; for Kg or batch, tell the COO."
     }
    ]
   },

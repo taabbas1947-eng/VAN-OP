@@ -7123,7 +7123,8 @@
    "owner": "COO (Tahir)",
    "rules": [
     "R-060",
-    "R-036"
+    "R-036",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -7148,7 +7149,7 @@
         "no",
         "absent",
         "1 entry per fix to a shift's output.",
-        "submitPfx"
+        "submitPfx, packDaySave"
        ],
        [
         ".id, .kind, .batchId, .lotId, .batchNo, .lotNo",
@@ -7189,6 +7190,14 @@
         "asked",
         "asked, done, refused or cancelled; direct when the Production Manager made a small fix himself.",
         "submitPfx, approvePfx, refusePfx, cancelPfx"
+       ],
+       [
+        ".fromPack",
+        "text",
+        "no",
+        "",
+        "The packing entry (PK id) that asked for this batch date (2026-12-23i, R-077).",
+        "packDaySave"
        ],
        [
         ".approvedBy/.approvedAt, .refusedBy/.refusedAt/.refusedWhy, .refusalSeenAt, .cancelledAt",

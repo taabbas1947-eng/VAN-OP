@@ -22,11 +22,11 @@ try {
   const sd = g('saveDispatch'), mp = g('mpCreate'), se = html;
   ok('Plan the truck (one PO) checks the date before anything is written', /const _tg=truckDateGate\(dispForm\.date\|\|evToday\(\)\); if\(_tg\)\{ toast\(_tg\); return; \}/.test(sd) && sd.indexOf('truckDateGate') < sd.indexOf('nextDCNo()'));
   ok('Plan a truck (several POs) checks the date before anything is written', /var _tg=truckDateGate\(f\.date\|\|TODAY\.toISOString\(\)\.slice\(0,10\)\); if\(_tg\)\{ toast\(_tg\); return; \}/.test(mp) && mp.indexOf('truckDateGate') < mp.indexOf('nextDCNo()'));
-  ok('the several-POs date box offers only go-live to today', /type="date" min="'\+DC_GO_LIVE\+'" max="'\+TODAY\.toISOString\(\)\.slice\(0,10\)\+'" value="'\+f\.date\+'" onchange="mpSet\(\\'date\\',this\.value\)"/.test(html));
-  ok('editing a truck: a changed dispatch date follows the same rule; an unchanged one is left alone', /if\(f\.date!==\(\(f\.rows\[0\]&&f\.rows\[0\]\.s&&f\.rows\[0\]\.s\.dispatch\)\|\|''\)\)\{ var _tg=truckDateGate\(f\.date\); if\(_tg\)\{ toast\(_tg\); return; \} \}/.test(se));
+  ok('the several-POs date box offers only go-live to today', /type="date" min="'\+DC_GO_LIVE\+'" max="'\+TODAY\.toISOString\(\)\.slice\(0,10\)\+'" value="'\+f\.date\+'" onchange="mpSet\(\\'date\\',this\.value\);renderMPShip\(\)"/.test(html));
+  ok('editing a truck: a changed dispatch date follows the same rule; an unchanged one is left alone', /if\(f\.date!==\(\(f\.rows\[0\]&&f\.rows\[0\]\.s&&f\.rows\[0\]\.s\.dispatch\)\|\|''\)\)\{ var _tg=truckDateGate\(f\.date\); if\(_tg\)\{ toast\(_tg\); return; \} if\([^\n]*truckDayStop\('se'\)\) return; \}/.test(se));
   ok('a cleared date on the one-PO sheet is read as today, as the box shows', /truckDateGate\(dispForm\.date\|\|evToday\(\)\)/.test(sd));
   const df = g('dfSubmitShipment');
   ok('Add shipment record (backfill) checks the date before anything is written', /const _tg=truckDateGate\(dd\); if\(_tg\)\{ toast\(_tg\); return; \}/.test(df) && df.indexOf('truckDateGate') < df.indexOf('state.shipments'));
-  ok('the truck edit date box offers only go-live to today', /type="date" min="\$\{DC_GO_LIVE\}" max="\$\{TODAY\.toISOString\(\)\.slice\(0,10\)\}" value="\$\{_av\(f\.date\)\}" onchange="shipEditForm\.date=this\.value"/.test(html));
+  ok('the truck edit date box offers only go-live to today', /type="date" min="\$\{DC_GO_LIVE\}" max="\$\{TODAY\.toISOString\(\)\.slice\(0,10\)\}" value="\$\{_av\(f\.date\)\}" onchange="shipEditForm\.date=this\.value;renderShipEdit\(\)"/.test(html));
 } catch (e) { ok('the checks ran to the end (stopped: ' + e.message + ')', false); }
 process.exitCode = report('A truck date before go-live or in the future is refused (2026-12-17j, A11)') ? 1 : 0;

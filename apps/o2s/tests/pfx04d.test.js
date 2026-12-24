@@ -9,7 +9,7 @@ const a = html.indexOf('/* ===== FIX PRODUCTION'), z = html.indexOf('/* ===== FI
 ok('the module is in o2s.html, before the DC fix', a > 0 && z > a);
 const line1 = n => { const i = html.indexOf('function ' + n + '('); return html.slice(i, html.indexOf('\n', i)); };
 const src = (a > 0 && z > a ? html.slice(a, z) : '') + '\n' + ['pmvWho', 'pmvSame', 'batchCeilingKg', 'batchOverPct', 'batchPackableKg'].map(line1).join('\n')
-  + '\n' + H.grab('batchClearedKg') + '\n' + H.grab('dcfChangesHTML');
+  + '\n' + H.grab('batchClearedKg') + '\n' + ['pfxFromPack', 'pfxDayProblem', 'dayStill', 'packDayCheck', 'dayAdd23i', 'dayLots23i', 'dayRuns23i', 'daySum23i', 'isoOk23i', 'pkDay23i', 'tinyDay', 'packFmt'].map(n => H.grab(n)).join('\n') + '\n' + H.grab('dcfChangesHTML');
 let N = 0; const log = []; const toasts = [];
 const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   fmt: n => Math.round(n).toLocaleString(), qsEsc: x => String(x == null ? '' : x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), _tx: x => String(x || ''),

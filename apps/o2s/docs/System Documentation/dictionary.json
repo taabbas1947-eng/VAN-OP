@@ -1207,7 +1207,7 @@
        ],
        [
         "prodFixes.kind: meta",
-        "Wrong shift, in-charge or date."
+        "Wrong shift, in-charge or date. With fromPack: a batch date asked for from packing."
        ],
        [
         "prodFixes.route: pm / plant",

@@ -9323,3 +9323,40 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 - Not tried: 2 real users saving at the same moment, a real phone.
 
 **Next:** Tahir commits and pushes; check live; then E8 (refuse dates that cannot be true), options drawn first. DC 5357 itself is still on RUD2682401: Saad uses Fix a delivered DC, Supplied on the wrong PO, 710; Fahim approves.
+
+## 23 Dec 2026, 22:45: 23h is live, checked read only. RESUME HERE
+
+**Module:** O2S. Commit `b92ca25`, pushed by Tahir. The served page equals the commit byte for byte.
+**Checked live as Tahir, saving blocked, in one tab only:** DC 5357 put back to review in that tab. Saad: choose 710, Send back. Zain: Cancel this truck. Saad: 1 job Wrong PO: next step on Today, Move packed stock (no prices shown), the job closes. Fahim: sees Rs 145 and Rs 175, approves. Finance and Finance Desk Officer: 1 card. A fresh page afterwards shows DC 5357 unchanged and no move or card.
+**Also seen live:** 1 real truck is loading, DC 5364 (Enrich 8,000, PO 6595010646, no gate pass yet). The PO question will not show on it: no other open PO of the customer has the product.
+**Lists:** E7 updated in the live doc and in `O2S-PENDING-LIST.md`. These 2 files are not committed.
+**Open for Tahir:** send the team the reload message; DC 5357 is still on RUD2682401 (Saad: Fix a delivered DC, Supplied on the wrong PO, 710; Fahim approves).
+**Next:** E8, refuse dates that cannot be true: count the cases in the data, then draw options.
+
+## 23 Dec 2026, late: build 2026-12-23i, dates that cannot be true (E8). RESUME HERE
+
+**Module:** O2S. **Pushed:** no. Ready to push (not pushed), not committed. No migration. `notify-routes.js` (alerts) changed too and must go in the same commit.
+
+**Tahir, 23 Dec: "Option 2".** D-469, R-077:
+- Pack sheets: more packed by a day than was made by then: **Which date is wrong?** The packing date: pick the right day. The batch date: type the day it was made; the packing is saved and the date goes to the Production Manager (to the Plant Manager when the Production Manager packed it).
+- A truck dated before its newest bags is refused, with the right day in 1 button. A Night shift counts from the evening before.
+- The same checks run on Add missing packing, Add missing shipment, Edit shipment, Correct a packing run and Fix on a shift.
+
+**Added after the reviews:**
+- 2 shifts with a wrong date: asked one after the other.
+- New job **Correct a packing date** (Production Manager; after 3 days the Plant Manager), when the batch date was refused or cancelled and a packing still cannot be true. It stays until the dates fit. If the packing date is locked (stock move, or its truck left earlier) it opens Fix on the shift.
+- A request whose packing was reversed or re-dated no longer counts.
+- Fix on a shift works for a batch made for several POs: shift, in-charge and date only.
+- An approved batch date moves the production date and expiry of the batch's packings that QA has not cleared. A corrected packing date now also changes the day in every list.
+
+**Checked:** 214 files, 20,066 passed, 3 failed (known, date-bound: nl1215a, nl1215b). The new test stops on the 23h code. Both real cases walked in Chrome on a copy of the data, with phone pictures. All real packings and trucks since 11 Oct: only FK 26018 and VU26199 are flagged, 0 trucks. 3 reviews; every Major fault is fixed. The fixes of the last review were tested, also on the 26 real shifts of batches for several POs, but not reviewed again.
+
+**Known, left:**
+- Change batch at loading can still put newer bags on an older truck. Tahir decides: refuse, or offer today's date.
+- A production Kg cut or a lot moved to another batch, and Fix a delivered DC, are not checked for dates.
+- When 2 packings used the batch, the sheet shows the earlier ones, but only the Production Manager can correct those.
+- Not tried: 2 real users saving at the same moment, a real phone.
+
+**The 2 old records are not changed.** Majid says the right days: FK 26018 (made 3 Nov, or about 30 Oct?) and VU26199 (Night packing 28 or 29 Nov?).
+
+**Next:** Tahir commits and pushes; check live; then E9.

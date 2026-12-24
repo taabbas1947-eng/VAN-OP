@@ -1286,6 +1286,11 @@
         "Plant Manager"
        ],
        [
+        "Correct a packing date",
+        "3",
+        "Plant Manager"
+       ],
+       [
         "Approve close short",
         "3",
         "COO"
@@ -1713,7 +1718,8 @@
    "title": "F-035 · Late entry allowances (back-dating)",
    "owner": "COO",
    "rules": [
-    "R-001"
+    "R-001",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -1759,6 +1765,9 @@
     },
     {
      "note": "16b (16 Oct 2026): a Night shift is dated the day it ends, so a form with a shift may be dated tomorrow, and only when the shift is Night: packing and Log shift output (D-288). Any later date is refused (evDateGate, evTomorrow)."
+    },
+    {
+     "note": "2026-12-23i (D-469, R-077): packed up to a day (this packing included) must be at most made up to that day + 0.5 Kg/L (packDayCheck). Truck date: at least the packing day of its newest bags; a Night shift, 1 day less (truckDayBad). A batch date typed at packing may be at most 180 days before the packing (DAY_BACK_23i)."
     }
    ]
   },
@@ -3071,6 +3080,15 @@
         "acEscalation TH",
         "R-030",
         "D-396"
+       ],
+       [
+        "F-026",
+        "Escalation: Correct a packing date",
+        "3",
+        "days",
+        "acEscalation TH",
+        "R-030",
+        "D-469"
        ],
        [
         "-",

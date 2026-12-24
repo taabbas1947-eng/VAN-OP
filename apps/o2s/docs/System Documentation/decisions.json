@@ -24210,6 +24210,44 @@
      "p": "Not chosen: ask the COO every time; let the truck go and fix it after it has left."
     }
    ]
+  },
+  {
+   "id": "D-469",
+   "title": "Dates that cannot be true: packed before made, a truck before its bags (2026-12-23i)",
+   "owner": "Tahir, 23 Dec 2026: 'Option 2'",
+   "rules": [
+    "R-077",
+    "R-001",
+    "R-060"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn packDayCheck, packDaySay, packDayRefusal, packDayAsk, packDayDraw, packDayGo, packDaySave, divDayRefusal",
+    "fn pfxFromPack, pfxBig, pfxSig, pfxProblems, pfxDayProblem, pfxApply",
+    "fn truckDayBad, truckDayOf, truckDayNote, truckDayStop, pkDayFixRefusal",
+    "tests/daytrue1223i.test.js",
+    "fn dayStill, dayStuck, pfxMoot, pfxActionItems (Correct a packing date)"
+   ],
+   "blocks": [
+    {
+     "p": "What was found (copy of 23 Dec 2026, since 11 Oct): 2 of 243 packings cannot be true. FK 26018: 25 Kg packed on 30 Oct, made on 3 Nov, while the lab received the sample on 31 Oct. VU26199: 6,575 Kg packed on 28 Nov, when 3,500 Kg was made. 0 of 117 trucks were dated before their bags were packed."
+    },
+    {
+     "p": "The rule: the packing sheet asks which of the 2 dates is wrong. The packing date is picked again on the spot. The batch date is typed, the packing is saved, and the Production Manager approves the date on Today. When the Production Manager packed it, the Plant Manager approves, so nobody approves his own. A truck date before the newest bags is refused, with the right day in 1 button. Corrections of these dates follow the same check."
+    },
+    {
+     "p": "A date fix asked with Fix on the shift still goes to the Plant Manager once the lab has the lot. Only a batch date that comes from packing goes to the Production Manager."
+    },
+    {
+     "p": "After 2 independent reviews, the same day: 2 shifts with a wrong date can both be corrected; every packing of the batch that cannot be true is found from the dates, not only the one that asked; a refused date gives the Production Manager the job Correct a packing date until the 2 dates fit (also when an ordinary Fix is cancelled); when the packing date is locked by a stock move or an earlier truck, that job opens Fix on the shift; a request whose packing was reversed or re-dated no longer counts; Fix on a shift works for a batch made for several POs (shift, in-charge and date); a corrected packing date also changes the day in the lists."
+    },
+    {
+     "p": "Not chosen: only refuse; or warn and let it be saved."
+    },
+    {
+     "note": "Known, left: the 2 old records stay until Abdul Majid confirms the right days. Bags swapped onto a truck at loading are not held against the truck date, because a truck planned one day and loaded after midnight keeps its planned date."
+    }
+   ]
   }
  ]
 }

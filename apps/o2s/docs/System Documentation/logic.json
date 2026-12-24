@@ -1117,6 +1117,13 @@
         "3 d, Plant Manager"
        ],
        [
+        "Correct a packing date",
+        "Production Manager",
+        "a batch date asked for from packing was refused, and the packing still has an impossible date",
+        "-",
+        "3 d, Plant Manager"
+       ],
+       [
         "Production fix refused",
         "the asker",
         "production fix refused, not read",
@@ -1659,6 +1666,12 @@
         "3",
         "Plant Manager",
         "D-396"
+       ],
+       [
+        "Correct a packing date",
+        "3",
+        "Plant Manager",
+        "D-469"
        ],
        [
         "Approve close short",
@@ -4228,7 +4241,8 @@
    "rules": [
     "R-060",
     "R-009",
-    "R-033"
+    "R-033",
+    "R-077"
    ],
    "status": "confirmed",
    "src": [
@@ -4261,7 +4275,7 @@
        ],
        [
         "Shift, in-charge, date",
-        "nothing changed, or a date not yet passed"
+        "nothing changed, a date not yet passed, or a later date by which more was packed than was made (pfxDayProblem, 2026-12-23i)"
        ],
        [
         "At approval",
@@ -4283,7 +4297,7 @@
        ],
        [
         "The lab has the lot",
-        "COA past draft"
+        "COA past draft (not for a batch date asked for from packing, 2026-12-23i)"
        ],
        [
         "Above the PO",
@@ -4298,6 +4312,9 @@
     },
     {
      "p": "Going up on a PO batch: the line takes min(Kg, ordered - produced); the rest is aboveOrderKg. Coming down: off aboveOrderKg first, then the line, never below 0. Made, yield and last-close variance (planned - made) follow."
+    },
+    {
+     "note": "2026-12-23i (D-469, R-077): packDayCheck holds a packing against the batch. For its own day and every later packing day before the last shift: packed up to that day + this one must not be more than the Kg of the shifts made up to that day + 0.5. A shift with a waiting earlier date (prodFixes asked, kind meta) counts from that date, so the next packing is not asked again; the check page says that it rests on a date that waits. Which packings rest on a date is worked out from the dates each time (dayStill), never stored. An approved date also moves the production date and expiry of the batch's packings that QA has not cleared (packMfgFor). A pool, a batch with a shift without a date, or with Kg outside its shifts is not judged. packDayRefusal gives the same answer as a refusal for the other screens; divDayRefusal compares diverted material with the first shift of its source batches. pfxSig of such a fix covers only the shift, because more packing from the batch does not change the decision. truckDayBad compares the truck date with the newest bags (bagLeast23i: a Night shift counts from the evening before). Not judged: bags swapped onto a truck at loading."
     }
    ]
   },

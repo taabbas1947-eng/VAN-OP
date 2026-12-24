@@ -97,7 +97,7 @@ function tuWorld() {
 { const w = tuWorld(); w.b.allocations[3].credited = 400; w.orders[0].lines[0].produced = 400;
   w.run(w.b); eq('with the recorded credit (26a on), it uses that: 400 credited, 300 packed → 300', w.orders[0].lines[0].produced, 300); }
 { const w = tuWorld(); w.b.kind = 'po'; eq('a single-order batch is left alone', w.run(w.b).length, 0); }
-ok('the close, each pack and each reconcile run the guarded true-up', /multiTrueUpIfPlaced\(b\)/.test(grab('doCloseBatch')) && /multiTrueUpIfPlaced\(b\)/.test(grab('doPack')) && /multiTrueUpIfPlaced\(b\)/.test(grab('saveReconcile')));
+ok('the close, each pack and each reconcile run the guarded true-up', /multiTrueUpIfPlaced\(b\)/.test(grab('doCloseBatch')) && /multiTrueUpIfPlaced\(b\)/.test(grab('doPack')) && /multiTrueUpIfPlaced\(b\)/.test(grab('recApply')) && /recApply\(b,/.test(grab('saveReconcile')));
 ok('...and every change goes to the audit', /Made so far brought to what was packed/.test(grab('multiTrueUpIfPlaced')));
 { /* MAXKL26005 on live, 26 Sep: open, 2,036 made, 982 packed. Closing it must not take 22868 from 1,000 to 0 while 1,054 still waits to be packed. */
   const mk = (status, packedKg) => { const w = tuWorld(); w.b.status = status; w.b.packedKg = packedKg; w.b.disposedKg = 0;
@@ -268,13 +268,14 @@ function rcWorld() {
     may: c => ['packing.reconcile', 'byproduct.call'].indexOf(c) > -1, denyRight: (c, w) => 'no ' + w, fyKey: () => '2026-27', batchOwnerInFY: () => false, batchNearGate: () => '', validateBatchNo: () => true, SEED: {} };
   b.toast = m => b.toasts.push(String(m)); b.$ = () => ({ set innerHTML(v) { b.html = v; }, classList: { add() {} } });
   vm.createContext(b);
-  vm.runInContext("var recForm=null, callBpForm=null, _seq=100; function nid(p){ return p+(++_seq); }\n" + ['prodSkin','prodTiles','batchRemainderKg','divertCapKg','recAllocated','recItem','recSetKg','allBasesForRecon','openReconcile','renderReconcile','saveReconcile','consumeDivertSources','callBpTargets','openCallBp','renderCallBp','submitCallBp'].map(grab).join('\n'), b);
+  vm.runInContext("var recForm=null, callBpForm=null, _seq=100; function nid(p){ return p+(++_seq); }\n" + ['prodSkin','prodTiles','batchRemainderKg','divertCapKg','recAllocated','recItem','recSetKg','allBasesForRecon','openReconcile','renderReconcile','saveReconcile','recApply','consumeDivertSources','callBpTargets','openCallBp','renderCallBp','submitCallBp'].map(grab).join('\n'), b);
   b.B = () => b.state.batches.find(x => x.id === 'B1');
   return b; }
 { const w = rcWorld();
   w.openReconcile('B1');
-  const it = vm.runInContext('recForm.items', w)[0];
-  ok('Sulfur Coated Urea: the whole 550 Kg leftover is suggested as by-product to Nitro Sulfur', it.type === 'byproduct' && it.base === 'Nitro Sulfur' && +it.kg === 550);
+  eq('no quantity is filled in (2026-12-24d, D-473; 26a suggested the whole 550 Kg as by-product)', vm.runInContext('recForm.items.length+"/"+recForm.loss', w), '0/');
+  vm.runInContext("recSetKg('byproduct','550')", w); const it = vm.runInContext('recForm.items', w)[0];
+  ok('Sulfur Coated Urea: the by-product rule still picks Nitro Sulfur', it.type === 'byproduct' && it.base === 'Nitro Sulfur' && +it.kg === 550);
   ok('...the sheet offers Keep as bulk stock', /Keep as bulk stock/.test(w.html));
   vm.runInContext("recSetKg('byproduct','400'); recForm.loss='100'; recForm.lossReason='Wastage'; recSetKg('stock','50');", w);
   w.saveReconcile();
@@ -302,7 +303,7 @@ function rcWorld() {
   ok('...a new Sulfur Coated Urea batch VU26191 from the pool, traced to VU26185', vu && vu.base === 'Sulfur Coated Urea' && vu.sourcePoolBase === 'Nitro Sulfur' && vu.fromSources[0].sourceBatchNo === 'VU26185');
   eq('...the pool is empty', +pool.plannedKg, 0); }
 ok('the loss reasons include material, weight, moisture and packing loss', /\['Material loss','Weight loss','Moisture loss','Packing loss'\]/.test(grab('renderReconcile')));
-ok('Ready to pack: Packing finished for the Production Manager (packing.reconcile)', /edRecon&&rem>0\.5&&st!=='producing'&&st!=='qc'/.test(grab('prodStageList')) && /Packing finished · reconcile \/ move<\/button>/.test(grab('prodStageList')) && /edClose&&b\.status==='open'&&st==='pack'/.test(grab('prodStageList')));
+ok('Ready to pack: Packing finished for the Production Manager (packing.reconcile)', /edRecon&&rem>0\.5&&st!=='producing'&&st!=='qc'/.test(grab('prodStageList')) && /Packing finished · reconcile \/ move'\)\+'<\/button>/.test(grab('prodStageList')) && /edClose&&b\.status==='open'&&st==='pack'/.test(grab('prodStageList')));
 ok('the batch passport offers it too, closed batches included', /Packing finished — account for/.test(grab('_pcLifeAction')) && /Packing finished — account for the rest/.test(grab('_pcLifeAction')));
 
 process.exitCode = report('26a fixes') ? 1 : 0;

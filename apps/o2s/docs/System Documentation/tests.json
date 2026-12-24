@@ -32,8 +32,8 @@
       "rows": [
        [
         "Passed",
-        "214 files with every check passed",
-        "20,206 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24c"
+        "215 files with every check passed",
+        "20,278 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24d"
        ],
        [
         "Failed",
@@ -42,7 +42,7 @@
        ],
        [
         "All files",
-        "216",
+        "217",
         ""
        ]
       ]
@@ -1352,6 +1352,12 @@
         "The whole app is loaded: the lines offered, the next number of each product, letters of another product, the plan against earlier batches, the read back and the reason, all 3 ways to open a batch, a closed-short line refused at the save; D-472.",
         "R-078",
         "65 passed, 0 failed (on the 24b code it stops)"
+       ],
+       [
+        "writeoff1224d.test.js",
+        "The whole app is loaded: the limit, the ask, the answer, sent back, taken back, a batch changed meanwhile, the Kg that cannot be packed, the COO, the leftover list, and the first batch number of January; D-473.",
+        "R-079",
+        "71 passed, 0 failed (on the 24c code it stops)"
        ]
       ]
      }

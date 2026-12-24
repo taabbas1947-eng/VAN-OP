@@ -453,7 +453,8 @@
     "R-025",
     "R-022",
     "R-008",
-    "R-078"
+    "R-078",
+    "R-079"
    ],
    "status": "confirmed",
    "src": [
@@ -481,7 +482,8 @@
     "tests/audit15g.test.js",
     "OP-HANDOFF-O2S.md 15 Oct (11) 15g",
     "fn acProduceStallDays ; fn baseStallStart ; fn evDateGate (EV_DEFAULT_THRESHOLD) ; fn batchNearGate (2 minute second press)",
-    "fn tdLogShift, shiftPickRows (16b)"
+    "fn tdLogShift, shiftPickRows (16b)",
+    "fn lossAsk, lossDecide (2026-12-24d)"
    ],
    "blocks": [
     {
@@ -593,6 +595,9 @@
     },
     {
      "note": "2026-12-24c (D-472, R-078): Open batch offers only lines still to be made. The product is picked, then its next number (or another is typed), then the plan. The batch is read back; what looks wrong is asked about and needs a reason. Yes, open the batch saves it."
+    },
+    {
+     "note": "2026-12-24d (D-473): a loss of more than 100 Kg/L and more than 5% of the batch is not written at once. It waits for the Plant Manager (Approve write-off on Today; COO after 2 days). Approve makes the whole reconcile as it was asked; Send back or Take it back moves nothing. The answer goes to the person who asked."
     }
    ]
   },
@@ -2416,6 +2421,12 @@
         "the asker",
         "-",
         "-"
+       ],
+       [
+        "Approve write-off",
+        "Plant Manager",
+        "Write-off answered",
+        ""
        ],
        [
         "Allow bag number",

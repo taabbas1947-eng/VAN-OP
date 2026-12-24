@@ -2805,6 +2805,11 @@
         "R-004"
        ],
        [
+        "Approve write-off",
+        "Today job of the Plant Manager: a loss of more than 100 Kg/L and more than 5% of the batch waits for an answer (2026-12-24d).",
+        "R-079"
+       ],
+       [
         "Allow bag number",
         "The Production Manager's answer when bags carry the number of another base batch: for 1 number, 1 brand and 1 base batch.",
         "R-073"

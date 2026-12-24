@@ -9419,3 +9419,24 @@ Module O2S. 23e is live (0a6f1de). 23f is in the working tree, not committed, no
 **Live, seen 24 Dec, not changed by me:** the plan of HG26059 is now 30,000 and NU26003 is open for Numeric Ultra (Majid's 2 cases are done). Saad had not yet changed the answer on PO 6595010522.
 
 **Next:** Tahir commits and pushes; check 24c live; then E10.
+
+## 24 Dec 2026: build 2026-12-24d, large write-offs (E10). RESUME HERE
+
+**Module:** O2S. 24c was committed (`9ceb4b1`), pushed by Tahir and is live (build number read from the live page, 24 Dec; its screens were not walked live). **24d: not committed, not pushed. Ready to push.** No migration. `notify-routes.js` changed: 2 job names.
+
+**Tahir, 24 Dec: "Option 1", limit over 100 Kg and over 5% of the batch.** D-473, R-079:
+- A loss above both limits is not written off at once. It waits in `state.lossAsks` (new) with what happened in words, as Approve write-off on the Plant Manager's Today; the COO after 2 days. Approve makes the whole reconcile as it was asked (`recApply`, split out of `saveReconcile`); Send back or Take it back moves nothing. The answer goes to the person who asked.
+- All Kg written off on the batch and not approved before count (`b.lossOkKg`: approved so far). Until the answer the Kg asked for are out of `batchPackableKg` but stay in the remainder. Every Reconcile button reads Write-off waiting.
+- The Plant Manager's or the COO's own large loss is written at once, with the words.
+- Reconcile fills in no quantity. This ends the 26a suggestion of the whole leftover as by-product; the by-product rule still picks the product. The usual loss (middle one of the last 10) is shown.
+- Batch numbers start again at 001 each January (VU27001), and last year's count is questioned. Numbers without the year (GS, VT, VZ, MG) come from 1 register (Tahir) and are never offered.
+
+**Checked:** 217 files, 20,278 passed, 3 known date-bound checks fail (nl1215a, nl1215b). The new test (71 checks) stops on the 24c code. The path of Majid and Fahim was walked in Chrome on a copy of the data of 23 Dec with HG26025 put back to before its loss, with phone pictures of both sheets. In that data 13 of 54 write-offs were over the limit, 3 of them Potassium Humate. 1 independent review: 1 Major and 9 Minor; the 9 Minor were fixed and tested, not reviewed again.
+
+**For Tahir to decide (the Major):** only Loss is asked about. A large quantity put under by-product or rework is saved at once with no question, so half a batch can still be cleared that way. The Guide says so.
+
+**Known, left:** if the server cannot be reached while 2 people answer, both answers can be saved; the sheet then shows what is written on the batch. O2S refuses a repeated batch number per financial year only, so VU27005 typed in both February and August 2027 is questioned (does not follow), not refused.
+
+**For Majid:** what happened to the 19,104 Kg of HG26025 and the 13,992 Kg of HG26031 (reason Other)?
+
+**Next:** Tahir commits and pushes before 1 January; check 24c and 24d live; then E11.

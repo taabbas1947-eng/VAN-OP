@@ -67,13 +67,13 @@ ok('HG on Sulfur Coated Urea', / HG is used for Potassium Humate\. Sulfur Coated
 ok('letters new for the product', /ZP is new for Vital Potash\. It uses VP\./.test(ask('Vital Potash', 'ZP26001', 2000))); eq('the first batch of a product, letters nobody uses: nothing', ask('Compost', 'CP26001', 500), '');
 ok('VU26094 after VU26213', new RegExp(P('VU26094') + ' does not follow ' + P('VU26213')).test(ask('Sulfur Coated Urea', 'VU26094', 7000)));
 ok('6 digits', /does not look like a batch number: letters, then 5 digits, for example VP/.test(ask('Vital Potash', 'VP260016', 2000)));
-ok('the year of another year', /This year.s VP numbers look like/.test(J('obAsks({product:"Vital Potash",no:"VP11023",plan:2000})').join(' '))); eq('GS10611 is not held against GS10579', ask('Sulfur 70%', 'GS10611', 5000), '');
+ok('the year of another year', /This year.s VP numbers start with VP\d\d/.test(J('obAsks({product:"Vital Potash",no:"VP11023",plan:2000})').join(' '))); eq('GS10611 is not held against GS10579', ask('Sulfur 70%', 'GS10611', 5000), '');
 ok('3,000 for 30,000', /3,000 Kg\/L is far below the usual Potassium Humate batch, about 20,000/.test(ask('Potassium Humate', 'HG26059', 3000))); ok('400,000 for 40,000', /400,000 Kg\/L is far above the usual Potassium Humate batch, about 20,000/.test(ask('Potassium Humate', 'HG26059', 400000)));
 eq('at the limits: nothing', [ask('Potassium Humate', 'HG26059', 60000), ask('Potassium Humate', 'HG26059', 7000)], ['', '']);
 load(s => s.batches.unshift(B('HG' + y + '059', 'Potassium Humate', 3000, 0))); ok('1 odd batch does not switch the question off', /far below the usual/.test(ask('Potassium Humate', 'HG26060', 3000)));
 load(s => { s.batches = s.batches.filter(b => !/^VU/.test(b.batchNo)); s.batches.push(B('VU' + y + '094', 'Sulfur Coated Urea', 7000, 1), B('VU' + y + '191', 'Sulfur Coated Urea', 7000, 4), B('VU' + y + '190', 'Sulfur Coated Urea', 7000, 5)); }); eq('after a slip both places are offered, the right one is not questioned', [nx('Sulfur Coated Urea'), ask('Sulfur Coated Urea', 'VU26192', 7000)], [[P('VU26095'), P('VU26192')], '']);
 /* a new year */
-load(); run("var __ev=evToday; evToday=function(){ return '20" + (+y + 1) + "-01-04'; }"); eq('January: the next one and the first of the new year', nx('Sulfur Coated Urea'), [P('VU26214'), 'VU' + (+y + 1) + '001']); eq('...and the new year is not questioned', J('obAsks({product:"Sulfur Coated Urea",no:"VU' + (+y + 1) + '001",plan:7000})'), []); run('evToday=__ev');
+load(); run("var __ev=evToday; evToday=function(){ return '20" + (+y + 1) + "-01-04'; }"); eq('January: only the first of the new year (Tahir, 24 Dec; D-473)', nx('Sulfur Coated Urea'), ['VU' + (+y + 1) + '001']); eq('...and the new year is not questioned', J('obAsks({product:"Sulfur Coated Urea",no:"VU' + (+y + 1) + '001",plan:7000})'), []); run('evToday=__ev');
 
 /* 4. bulk: picked, read back, opened */
 load(); let k = n(); run("prodMode='stock';openBatchModal();obBulk('Sulfur Coated Urea')"); run("openBatch('bulk')"); ok('no number: not opened', /Pick or type a batch number/.test(said()) && n() === k);

@@ -2682,7 +2682,8 @@
     "R-024",
     "R-030",
     "R-033",
-    "R-078"
+    "R-078",
+    "R-079"
    ],
    "status": "confirmed",
    "src": [
@@ -3630,6 +3631,24 @@
         "NEAR_EXPIRY_MONTHS, nearExpiryJobs",
         "-",
         "D-374"
+       ],
+       [
+        "F-005",
+        "Loss that waits for the Plant Manager",
+        "> 100 and > 5% of what the batch made",
+        "Kg/L",
+        "lossBig (LOSS_KG, LOSS_PCT): lossKg + this loss - lossOkKg (approved before)",
+        "R-079",
+        "24 Dec 2026, 2026-12-24d"
+       ],
+       [
+        "F-005",
+        "Usual loss shown in Reconcile",
+        "middle one of the last 10 batches of the product with a loss, from 3 on",
+        "% of made",
+        "lossUsual",
+        "R-079",
+        "2026-12-24d"
        ]
       ]
      }

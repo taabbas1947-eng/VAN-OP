@@ -1893,6 +1893,12 @@
         "packBagAsk; bagAllowDecide; bagAnswerSeen"
        ],
        [
+        "Whoever may reconcile; Plant Manager or COO",
+        "a large write-off asked, then approved or sent back; the answer read",
+        "lossAsks; batches; actionLog",
+        "lossAsk; lossDecide; recApply; lossSeen"
+       ],
+       [
         "COO (approve)",
         "new brand batch # on the run, its DC lines and inspection lines; reprint jobs",
         "packingLog; shipments; inspections; batchFixReqs (follow)",

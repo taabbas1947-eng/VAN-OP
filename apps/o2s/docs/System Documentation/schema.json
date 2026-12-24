@@ -1719,7 +1719,8 @@
     "R-033",
     "R-032",
     "R-012",
-    "R-078"
+    "R-078",
+    "R-079"
    ],
    "status": "confirmed",
    "src": [
@@ -1995,6 +1996,14 @@
         "",
         "What O2S asked before the batch was opened, the reason written, and who wrote it (2026-12-24c, R-078). Only on batches that were asked about.",
         "openBatch, submitMultiBatch (obKept)"
+       ],
+       [
+        "lossOkKg",
+        "number",
+        "no",
+        "",
+        "Kg/L of lossKg already approved as a large write-off (2026-12-24d); reconHistory rows also carry words and okBy",
+        "recApply"
        ]
       ]
      }
@@ -7660,6 +7669,125 @@
         "",
         "When the person who asked took the ask back.",
         "bagAskCancel"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-58",
+   "title": "lossAsks (new in 2026-12-24d)",
+   "owner": "Production Manager asks; Plant Manager answers",
+   "rules": [
+    "R-079"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn lossAsk, lossDecide, lossCancel, lossSeen"
+   ],
+   "blocks": [
+    {
+     "p": "1 row for each large write-off asked for. Rows are never removed. On approval the reconcile is written on the batch (reconHistory id RC- and the row id)."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "LSA...",
+        "Record id",
+        "lossAsk"
+       ],
+       [
+        "bid, batchNo, base, made",
+        "text, number",
+        "yes",
+        "",
+        "The batch, and what it had made when asked",
+        "lossAsk"
+       ],
+       [
+        "loss, lossReason, words",
+        "number, text",
+        "yes",
+        "",
+        "The Kg/L to write off, the reason picked and what happened",
+        "lossAsk"
+       ],
+       [
+        "items[]",
+        "list",
+        "yes",
+        "[]",
+        "By-product, diverted and rework parts of the same reconcile: {type, base, kg, ready}",
+        "lossAsk"
+       ],
+       [
+        "totalKg, pct",
+        "number",
+        "yes",
+        "",
+        "Everything written off and not approved before, with this; its % of what the batch made",
+        "lossAsk"
+       ],
+       [
+        "thenClose",
+        "yes/no",
+        "no",
+        "",
+        "Asked from Finished batches with a little left",
+        "lossAsk"
+       ],
+       [
+        "by, byUser, byRole, at",
+        "text",
+        "yes",
+        "",
+        "Who asked, and when",
+        "lossAsk"
+       ],
+       [
+        "status",
+        "text",
+        "yes",
+        "pending",
+        "pending, approved, sentback; pending with gone is taken back",
+        "lossDecide"
+       ],
+       [
+        "gone",
+        "time",
+        "no",
+        "",
+        "Taken back by the person who asked",
+        "lossCancel"
+       ],
+       [
+        "decidedBy, decidedRole, decidedAt, why",
+        "text",
+        "no",
+        "",
+        "Who answered, when, and the note",
+        "lossDecide"
+       ],
+       [
+        "seenAt",
+        "time",
+        "no",
+        "",
+        "The person who asked has read the answer",
+        "lossSeen"
        ]
       ]
      }

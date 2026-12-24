@@ -24325,7 +24325,37 @@
      "p": "Tahir chose this over a question only on saving (option 1) and over an approval by the Production Manager (option 3), because nobody waits. Tried on the 142 numbered batches opened from 1 Aug to 23 Dec: the button had the right number for 75 of the 115 where one could be offered; 40 batches would have been asked about."
     },
     {
-     "note": "Nobody's rights changed. Not confirmed: whether MAX-Z, VT, VZ, GS and MG numbers without the year (10507) are 1 counter shared by products. Until Tahir or the Production Manager says so, no next number is offered for them. Also not confirmed: whether numbers start again at 001 in January (VU27001) or go on (VU26214). From January both are offered."
+     "note": "Nobody's rights changed. Not confirmed: whether MAX-Z, VT, VZ, GS and MG numbers without the year (10507) are 1 counter shared by products. Until Tahir or the Production Manager says so, no next number is offered for them. Answered 24 Dec in D-473: they start again at 001 each January."
+    }
+   ]
+  },
+  {
+   "id": "D-473",
+   "title": "A large write-off goes to the Plant Manager first (2026-12-24d)",
+   "owner": "Tahir, 24 Dec 2026, option 1 (E10 of the wrong-entry audit)",
+   "rules": [
+    "R-079",
+    "R-078"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn lossBig, lossAsk, lossOpen, lossDecide, lossJobs, lossWaitKg",
+    "fn saveReconcile, recApply, renderReconcile",
+    "fn obNext",
+    "tests/writeoff1224d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "In the data of 23 Dec, 54 reconciles wrote off 61,076 Kg/L and nobody else was asked. HG26025 lost 19,104 of 38,800 Kg and HG26031 13,992 of 40,000, both with the reason Other."
+    },
+    {
+     "p": "Now a loss of more than 100 Kg/L and more than 5% of what the batch made waits for the Plant Manager, with what happened in words. Both limits must be passed: Potassium Humate normally loses 2% to 4%, 400 to 1,300 Kg, so Kg alone would ask on almost every batch. In the data 13 of the 54 would have been asked about, 3 of them Potassium Humate. Everything written off on the batch and not approved before is counted. Until the answer nothing moves and those Kg cannot be packed. After 2 days the COO is told and may answer."
+    },
+    {
+     "p": "Tahir chose this over a check afterwards (option 2) and over a reason only (option 3)."
+    },
+    {
+     "p": "Reconcile fills in no quantity. Batch numbers start again at 001 each January (Tahir, 24 Dec: VU27001, HG27001, VP27001). Numbers without the year (GS, VT, VZ, MG) come from 1 register and are typed (Tahir, 24 Dec); O2S offers none."
     }
    ]
   }

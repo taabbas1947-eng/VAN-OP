@@ -88,7 +88,7 @@ ok('the status filter says Waiting for a grant', /k==='requested'\?'Waiting for 
 /* rights, maps, alerts */
 as('QCM', 'qcm'); ok('the QCM may open a sample', b.smpMayView());
 ok('Today titles', /'Grant lab sample':\{title:'Lab grade sample to grant'/.test(html) && /'Send lab sample': \{title:'Lab grade sample to send'/.test(html));
-ok('the sign-off lists carry the 2 jobs', /'QCM':\['Approve','Send lab sample'\]/.test(html) && /'Approve close short','Grant lab sample'\]/.test(html));
+ok('the sign-off lists carry the 2 jobs', /'QCM':\['Approve','Send lab sample'\]/.test(html) && /'Approve close short','Grant lab sample'[,\]]/.test(html));
 ok('both jobs count as FOC samples, never Production', /Grant lab sample\|Send lab sample\)\$\/\.test\(lb\|\|''\)\) return 'FOC samples'/.test(html));
 const NR = require('../notify-routes.js');
 eq('alert: Grant lab sample to the Plant Manager', JSON.stringify(NR.JOB_ROLES['Grant lab sample']), '["Plant Manager"]');

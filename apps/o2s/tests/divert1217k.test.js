@@ -13,7 +13,7 @@ try {
     Object.assign(sb, { toast: m => sb.toasts.push(m), may: () => true, denyRight: () => 'no', save: () => sb.saves++, closeModal() {}, render() {}, logAction() {},
       fmt: x => String(Math.round(x)), nid: p => p + 'new' + (++n), coaItemOf: b => b.base, multiTrueUpIfPlaced() {}, lotProvActive: l => !!(l && l.prov) });
     vm.createContext(sb);
-    vm.runInContext(['batchRemainderKg', 'divertCapKg', 'recAllocated', 'saveReconcile'].map(g).join('\n'), sb);
+    vm.runInContext(['batchRemainderKg', 'divertCapKg', 'recAllocated', 'saveReconcile', 'recApply'].map(g).join('\n'), sb);
     return sb;
   };
   const run = (batch, items, loss) => { const sb = mk(); sb.state = { batches: [batch], orders: [], audit: [], masters: {} };

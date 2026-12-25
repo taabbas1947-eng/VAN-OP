@@ -202,7 +202,7 @@ const raise = (c, words, mode, until) => { run(c, 'nlRaiseOpen(' + JSON.stringif
   ['run|' + A, 'batch|B5021-z2r6', 'dc|' + FX.shipments[0].dispId, 'inspection|INS24NOV'].forEach(x => { const [t, id] = x.split('|'); ok('Fix this opens on a ' + t, !!run(c, 'nlDoors(' + JSON.stringify(t) + ',' + JSON.stringify(id) + ')')); });
   eq('the run: correct, reverse, the case, move, withdraw', run(c, 'nlDoors("run","' + B + '")').doors.map(d => d.k).join(), 'value,number,reverse,notlift,move,insp');
   eq('the inspection: withdraw, the case', run(c, 'nlDoors("inspection","INS24NOV")').doors.map(d => d.k).join(), 'withdraw,notlift');
-  ok('the DC: fix a delivered DC, came back (no truck correction: it changed 1 row only, review 15 Dec)', run(c, 'nlDoors("dc","' + FX.shipments[0].dispId + '")').doors.map(d => d.k).join() === 'dcfix,back');
+  ok('the DC: fix a delivered DC, correct the truck (25a: the whole truck, not 1 row), came back', run(c, 'nlDoors("dc","' + FX.shipments[0].dispId + '")').doors.map(d => d.k).join() === 'dcfix,details,back');
   /* not yours: send it with your words */
   run(c, 'nlFixOpen("line","' + LID + '","' + OID + '"); _nlFix.ask="value"; nlFixWords="short"; nlFixAsk("value")'); ok('a fix asked needs real words', run(c, 'state.fixAsks.length') === 0);
   run(c, 'nlFixWords="The price on the line should be 1,250, not 1,520 (PO copy of 2 Dec)"; nlFixAsk("value")');

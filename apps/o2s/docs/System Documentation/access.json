@@ -1,8 +1,8 @@
 {
  "tab": "access",
  "title": "Access and roles matrix",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Who may open each screen, who may do each job, which sign-offs are fixed by role, and what no role may ever do. The code's defaults are shown; where the live setting can differ, the item says so.",
  "items": [
@@ -1787,6 +1787,88 @@
        [
         "Every other role",
         "Open the sheet from the Morning view and see what is marked; nothing else. The Documents button is shown only to the 3 roles."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "AC-23",
+   "title": "What changed: who sees what (2026-12-24f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-081"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "Every role except the COO",
+        "See and read the notes of their own role"
+       ],
+       [
+        "The COO, and other roles that open Back Office",
+        "See who has read and done it, and what each role is told"
+       ],
+       [
+        "Nobody",
+        "Mark a note as read for another person"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "AC-24",
+   "title": "Correcting a truck that has left: who may (2026-12-25a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Who",
+       "May"
+      ],
+      "rows": [
+       [
+        "Supply Chain, Supply Chain Officer, Warehouse, COO (the right to plan a truck)",
+        "Correct the details saved at once; ask for the others"
+       ],
+       [
+        "Plant Manager (the right to approve a DC fix)",
+        "Approve or refuse, not their own request"
+       ],
+       [
+        "COO",
+        "Correct the DC number"
        ]
       ]
      }

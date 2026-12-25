@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -3505,6 +3505,128 @@
        {
         "role": "Production, Production Manager",
         "text": "Open the batch (PF-05). What the batch makes is taken off the answer by the recipe; nobody types usage.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-34",
+   "title": "How a change is told to the team",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-081",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Builder",
+       "Each person",
+       "COO"
+      ],
+      "steps": [
+       {
+        "role": "Builder",
+        "text": "Every build writes its note in the same change: for each role what is different, what to do now, and the help lines for the job. A build with nothing to tell says why.",
+        "kind": "start",
+        "rule": "R-081"
+       },
+       {
+        "role": "Each person",
+        "text": "O2S loads the new version by itself when nothing is open, half typed or not saved.",
+        "kind": "task"
+       },
+       {
+        "role": "Each person",
+        "text": "First sign-in of the day: is something changed for this role and not read? no: O2S opens as usual. yes: 1 note, with the open jobs it touches. Press Read, open my Today.",
+        "kind": "decision",
+        "rule": "R-081"
+       },
+       {
+        "role": "Each person",
+        "text": "Left without Read: the note stays on top of Today. Not read by 2 pm the next day: 1 alert on the phone, if alerts are on.",
+        "kind": "sendback"
+       },
+       {
+        "role": "Each person",
+        "text": "The first time on the changed card or sheet: 2 or 3 lines say what to choose. They go away after it is done once.",
+        "kind": "task",
+        "rule": "R-081"
+       },
+       {
+        "role": "COO",
+        "text": "Back Office, What changed: who knows: who has read it and who has done it on the job.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-35",
+   "title": "Correcting a truck that has left",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Supply Chain or Warehouse",
+       "Plant Manager",
+       "Warehouse"
+      ],
+      "steps": [
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Shipments, Edit on the truck (or Fix this on the DC, Correct the truck). Change what is wrong and write why.",
+        "kind": "start",
+        "rule": "R-082"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Is it the vehicle, the driver, the seal, a date, or delivered or not? no: saved at once. yes: sent to the Plant Manager; the old value stays until then.",
+        "kind": "decision",
+        "rule": "R-082"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "Today, A fix to a delivered DC: reads the old and new value and the reason. Approve, or refuse with a reason.",
+        "kind": "decision",
+        "rule": "R-082"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Refused: the person who asked reads why, and can ask again.",
+        "kind": "sendback"
+       },
+       {
+        "role": "Warehouse",
+        "text": "If the change is printed on the DC: Print DC again, file it with the old one. While another change to the DC waits, this waits too.",
         "kind": "end"
        }
       ]

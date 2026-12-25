@@ -78,3 +78,5 @@ R-077	Dates that cannot be true
 R-078	Opening a batch: the number and the plan
 R-079	Writing off a loss
 R-080	Raw material: what is here
+R-081	How a change is told
+R-082	Correcting a truck that has left

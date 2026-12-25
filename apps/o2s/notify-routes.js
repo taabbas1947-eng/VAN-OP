@@ -18,7 +18,8 @@ const crypto = require('crypto');
    any O2S role: its role is set when the job is made (the person who asked, the analyst named, the sample step). */
 const JOB_ROLES = {
   'Acknowledge': ['Supply Chain'], 'PO sent back': null, 'Approve close short': ['Plant Manager'], 'Refused': null,
-  'RM Check': ['Supply Chain'], 'Material check': ['Supply Chain'], 'PR refused': null, 'Approve PR': ['CFO'], 'Receive': ['Supply Chain'],
+  'RM Check': ['Supply Chain'], 'Material check': ['Supply Chain'], 'Read what changed': null,   /* 2026-12-24f: addressed to 1 person */
+  'PR refused': null, 'Approve PR': ['CFO'], 'Receive': ['Supply Chain'],
   'Stuck at packing': ['Supply Chain'], 'Pack from base': ['Production'], 'Open Production': ['Production'],
   'Pack QC': ['QA Inspector'], 'Add reason': ['Plant Manager'], 'Ship': ['Supply Chain'], 'Approve customer': ['CFO'],
   'Customer sent back': null, 'Approve move': ['Plant Manager'], 'Move refused': null, 'Check after move': ['Supply Chain'],
@@ -134,6 +135,7 @@ function alertText(data, j, fromName) {
   if (batchNo) parts.push('batch ' + clip(batchNo, 30));
   if (fromName) parts.push('from ' + clip(fromName, 40));
   const title = (j.esc ? 'Escalated to you: ' : '') + j.l;
+  if (j.l === 'Read what changed') return { title: 'O2S changed for your job', body: 'Open O2S and read the note. It is short.' };   /* 24f */
   return { title: clip(title, 80), body: clip(parts.join(' · ') || 'Open Today to see it.', 200) };
 }
 

@@ -1,8 +1,8 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-16h",
- "date": "2026-12-16",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
  "items": [
@@ -2372,6 +2372,128 @@
         "marked or not, the sales tax invoice number",
         "To invoice and Not invoiced from earlier days on the Finance page; the DC row in Reports, Documents; the DC fix checks",
         "invNow, invLines, invEarlier, dcfProblems"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-20",
+   "title": "Level 1: what changed, told to each person (2026-12-24f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-081"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "CHANGE_NOTES (part of the build)",
+        "the notes of the role, last 30 days",
+        "the note, the Today card, the help lines, Guide, My job",
+        "cnNotes, openChangeNote, cnHelpOf, cnGuide"
+       ],
+       [
+        "The person (Read)",
+        "note, user, name, role, readAt",
+        "changeSeen",
+        "cnRead, cnMark"
+       ],
+       [
+        "Each action log line",
+        "note, user, usedAt, when the line matches",
+        "changeSeen",
+        "logAction, cnUse"
+       ],
+       [
+        "changeSeen, the people list",
+        "who has not read it",
+        "the alert list (15 minutes)",
+        "cnReminders, pushJobsNow"
+       ],
+       [
+        "changeSeen, the people list",
+        "read and done, by person",
+        "Back Office",
+        "cnPeople, openChangeList"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-21",
+   "title": "Level 1: correcting a truck that has left (2026-12-25a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Supply Chain, Warehouse, COO",
+        "details saved at once, and why",
+        "shipments, corrections, audit, actionLog",
+        "saveShipEdit, dtApply"
+       ],
+       [
+        "Supply Chain, Warehouse, COO",
+        "details for approval, and why",
+        "dcFixes (asked)",
+        "saveShipEdit"
+       ],
+       [
+        "Plant Manager",
+        "approve",
+        "shipments, order line dates and delivered, corrections, fixNotices",
+        "approveDcFix, dtApply"
+       ],
+       [
+        "Plant Manager",
+        "refuse, and why",
+        "dcFixes, Today of the person who asked",
+        "refuseDcFix"
+       ],
+       [
+        "dcFixes.reprint",
+        "the DC to print again",
+        "Today of the Warehouse",
+        "dcfActionItems"
        ]
       ]
      }

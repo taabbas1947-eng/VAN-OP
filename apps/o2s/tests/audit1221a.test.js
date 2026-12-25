@@ -44,43 +44,8 @@ const C = o => JSON.parse(JSON.stringify(o));
   eq('#4 the audit example: the lot added on another device survives the removal of the only lot', JSON.stringify(m(base, mine, theirs).batches[0].lots), JSON.stringify([{ id: 'L2', kg: 50 }]));
 }
 
-/* ---------------- #3 Edit shipment after a merge ---------------- */
-{
-  function box() {
-    const toasts = [], logs = [];
-    const ctx = { console, JSON, Math, Object, Array, String, Date, toasts, logs,
-      may: () => true, denyRight: () => 'no', toast: m => toasts.push(m), truckDateGate: () => '', TODAY: new Date('2026-12-21T09:00:00Z'), DC_GO_LIVE: '2026-07-01',
-      logAction: m => logs.push(m), recordCorrection() {}, save() { ctx.saved = (ctx.saved || 0) + 1; }, closeModal() {}, render() {}, renderShipEdit() {}, confirm: () => true,
-      $: () => ({ classList: { add() {} } }) };
-    ctx.state = { orders: [{ id: 'O1', po: 'PO-1', lines: [{ id: 'L1', brand: 'Vital Urea', ordered: 1000, dispatched: 400, delivered: 0 }] }],
-      shipments: [{ id: 'S1', dispId: 'D1', po: 'PO-1', lid: 'L1', brand: 'Vital Urea', kg: 400, dispatch: '2026-12-20', destination: 'Multan', carrier: 'TCS', vehicle: 'LES-1', dc: '5400', bilty: '', delivered: null, stage: 'released', dispCounted: true, qa: { pass: true } }],
-      audit: [], actionLog: [] };
-    vm.createContext(ctx);
-    vm.runInContext('let shipEditForm=null;\n' + ['_av', 'shipRowsByKey', 'openShipEdit', 'saveShipEdit'].concat(/\nfunction shipEditSig\(/.test(html) ? ['shipEditSig', 'shipEditFresh'] : []).map(grab).join('\n') + '\nglobalThis.form=()=>shipEditForm;', ctx);
-    return ctx;
-  }
-  { const b = box(); b.openShipEdit('D1'); b.form().vehicle = 'LES-2';
-    b.state = C(b.state);   /* a save clash merged while the box was open: every record is a new copy */
-    b.saveShipEdit();
-    eq('#3 after a merge, Save changes writes to the truck in the records', b.state.shipments[0].vehicle, 'LES-2');
-    eq('#3 the line totals are those of the record in the records', b.state.orders[0].lines[0].dispatched, 400);
-    ok('#3 it is saved and said', b.saved === 1 && b.toasts.indexOf('Shipment updated') > -1, JSON.stringify(b.toasts)); }
-  { const b = box(); b.openShipEdit('D1'); b.form().vehicle = 'LES-2';
-    b.state = C(b.state); b.state.shipments[0].vehicle = 'LES-9';   /* someone else changed the truck meanwhile */
-    b.saveShipEdit();
-    eq('#3 a truck someone else changed meanwhile is not overwritten', b.state.shipments[0].vehicle, 'LES-9');
-    ok('#3 and it says so, and nothing is saved', !b.saved && b.toasts.some(t => /Someone changed this truck while this box was open/.test(t)), JSON.stringify(b.toasts)); }
-  { const b = box(); b.openShipEdit('D1'); b.form().vehicle = 'LES-2';
-    b.state = C(b.state); b.state.shipments = [];   /* the truck was cancelled meanwhile */
-    b.saveShipEdit();
-    ok('#3 a truck no longer in the records: refused, nothing saved', !b.saved && b.toasts.some(t => /no longer in the records/.test(t)), JSON.stringify(b.toasts)); }
-  { const b = box(); b.openShipEdit('D1'); b.form().vehicle = 'LES-2';
-    b.state = C(b.state); b.state.shipments.push({ id: 'S2', dispId: 'D1', po: 'PO-1', lid: 'L1', brand: 'Vital Urea', kg: 100, vehicle: 'LES-1', dc: '5400' });
-    b.saveShipEdit();
-    ok('#3 review: a PO added to the truck meanwhile: refused, nothing saved', !b.saved && b.toasts.some(t => /added a PO to this truck/.test(t)) && b.state.shipments[0].vehicle === 'LES-1', JSON.stringify(b.toasts)); }
-  { const b = box(); b.openShipEdit('D1'); b.form().dc = '5401'; b.saveShipEdit();
-    eq('#3 with no merge in between, the edit is saved as before', b.state.shipments[0].dc, '5401'); }
-}
+/* ---------------- #3 Edit shipment after a merge: the 5 cases run on the whole app in truckfix1225a.test.js (25a, D-476) ---------------- */
+ok('#3 saving looks the truck up again first', /_fr=shipEditFresh\(f0\); if\(typeof _fr==='string'\)\{ toast\(_fr\); return; \}/.test(grab('saveShipEdit')));
 
 /* ---------------- #10 and #11 saving ---------------- */
 function world(opt) {

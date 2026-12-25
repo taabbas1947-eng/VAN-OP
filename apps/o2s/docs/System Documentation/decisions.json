@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-23d",
- "date": "2026-12-23",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -24401,6 +24401,75 @@
     },
     {
      "note": "Not confirmed: whether these names in C2M are 1 material or 2: POP and Plaster of Paris; Urea and Urea N-46%; MAP and MAP 11-52-0. Until it is answered each name is asked on its own. Question for the Production Manager and the CFO."
+    }
+   ]
+  },
+  {
+   "id": "D-475",
+   "title": "What changed is told inside O2S, to each person (2026-12-24f)",
+   "owner": "Tahir, 24 Dec 2026, option 3",
+   "rules": [
+    "R-081",
+    "R-036"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir cannot send texts to the team after every push. He asked for a personalized plan through the app."
+    },
+    {
+     "p": "Before: at sign-in everyone got the same list of every change, whatever their job, and the personal note of 23 Dec was written by hand, once."
+    },
+    {
+     "p": "Decided: 1 note a day with only what changed for the role and what to do now; help lines on the job until it is done once; 1 phone reminder the next day; 1 list for the COO; O2S loads its new version by itself. Not chosen: help on the job only (a person who does not open that job hears nothing), and the daily note only (forgotten by the time of the job)."
+    },
+    {
+     "p": "Each build must carry its note: a test fails when it is missing. The list for everyone moved to the Guide. Reading and signing by name (D-464) stays for serious changes."
+    },
+    {
+     "p": "The first notes cover the builds 23e to 23i in 1 note, and the 5 builds of 24 Dec: correcting a batch, closed short, opening a batch, writing off a loss, raw material."
+    }
+   ]
+  },
+  {
+   "id": "D-476",
+   "title": "A truck that has left is corrected with a reason, and the Plant Manager approves what matters (2026-12-25a)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: anyone who plans trucks could change every detail of a truck that had left, the DC number too, at once, with no reason and no approval. Nobody was told to print the DC again. In the data copy of 23 Dec it was used once (5 Oct 2026, a DC number)."
+    },
+    {
+     "p": "Decided (option 2): the DC number is fixed and only the COO corrects it. Destination, carrier, bilty, focal person and the phones are saved at once with a reason. The vehicle, the driver, the seal, the dispatch date, the delivered date and delivered or not wait for the Plant Manager. The driver, the driver's phone and the seal were added the same day (Tahir: yes, add them). That the driver and the seal need approval and the phone alone does not was chosen by Claude, by the same reasoning as the vehicle: they say who took the goods and that the load was closed. When the driver and the phone change together, both wait, so a refusal leaves both as they were."
+    },
+    {
+     "p": "Not chosen: every change approved (the Plant Manager would approve a bilty number), and no editing after delivery (the Plant Manager would type the change, with no second check)."
+    },
+    {
+     "p": "Correct a record could change the same details with no approval, on 1 product row of the truck only (the Plant Manager, Supply Chain, the COO). Nobody had used it. Those 5 details are closed there."
+    },
+    {
+     "p": "The same rule holds for a truck in transit: it has left the gate too. The COO keeps the right to use the sheet, and also needs the Plant Manager for the second group."
     }
    ]
   }

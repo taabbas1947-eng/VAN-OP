@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-17e",
- "date": "2026-12-17",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -4685,6 +4685,198 @@
     },
     {
      "p": "A gap of up to 0.5% of the need counts as enough everywhere: it is not asked about, not bought, and no order waits for it (rmTol). The answer None is never enough. Material confirmed on a request made for 1 order is added to what is here (rmGot)."
+    }
+   ]
+  },
+  {
+   "id": "LG-59",
+   "title": "The daily note, the help lines, the reminder and the new version",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-081"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn cnBusy, formsKept, buildFree, buildAuto, buildBack, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Who gets a note",
+        "The roles named in the note. The COO gets none. A new person skips notes from before the day they joined. A preview shows none."
+       ],
+       [
+        "1 a day",
+        "A person who read a note today gets the next one tomorrow. The help lines of the newer change show at once."
+       ],
+       [
+        "How long",
+        "A note that was read stays in the Guide for 30 days. A person who has not read it is told for 120 days, and stays on the list of the COO. Another role on the same login has its own notes."
+       ],
+       [
+        "Do today",
+        "A line shows only while 1 of the Today jobs it names is open for the role. It is also in the Guide after reading. Until the end of the note has been on the screen, the button only scrolls down; then it reads."
+       ],
+       [
+        "Help lines",
+        "On the first Today card of that job, or on the sheet, until an action log line of the person matches the note (used)."
+       ],
+       [
+        "Reminder",
+        "From 2 pm of the day after the note went live (changeLive: the day somebody first did anything on that build). 1 alert for each new note, never repeated for the same one."
+       ],
+       [
+        "Old screen",
+        "A screen of an older version shows no note, because it cannot save. Opening another screen there no longer asks for a save."
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "O2S loads its new version by itself when all are true",
+       ""
+      ],
+      "rows": [
+       [
+        "A newer version was found on the server",
+        "checked every 10 minutes, as before"
+       ],
+       [
+        "Nothing is open",
+        "no sheet, drawer, COA or brief"
+       ],
+       [
+        "Nothing is typed or kept",
+        "no box in use; no new order, returned PO, complaint, customer, product, recipe, sample, budget, COA reasons or raw material answers begun and kept while another screen is in front (formsKept)"
+       ],
+       [
+        "Nothing waits to be saved",
+        "no save waiting, on its way or failed, no Not saved note"
+       ],
+       [
+        "The screen is free",
+        "not touched for 10 minutes, or for 1 minute when another tab is in front"
+       ],
+       [
+        "The server answers",
+        "asked just before"
+       ],
+       [
+        "Once for each version",
+        "if it did not bring the new version, the banner stays and the person presses Refresh now. The same person comes back to the same screen"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-60",
+   "title": "What can be corrected on a truck that has left",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Detail",
+       "How",
+       "Printed on the DC"
+      ],
+      "rows": [
+       [
+        "Destination, bilty, focal person, focal person phone, driver's phone (when the driver does not change)",
+        "Saved at once, with a reason",
+        "yes"
+       ],
+       [
+        "Carrier",
+        "Saved at once, with a reason",
+        "no"
+       ],
+       [
+        "Vehicle, driver, seal, dispatch date, and the driver's phone when the driver changes too",
+        "The Plant Manager approves",
+        "yes"
+       ],
+       [
+        "Delivered date, delivered or not",
+        "The Plant Manager approves",
+        "no"
+       ],
+       [
+        "DC number",
+        "Only the COO, saved at once with a reason; not a number any truck has used, not above the next number, not while a fix waits",
+        "yes"
+       ],
+       [
+        "Kg, batch, PO",
+        "Not here: Fix a delivered DC",
+        "yes"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Check",
+       "When it stops"
+      ],
+      "rows": [
+       [
+        "Reason",
+        "Less than 5 letters"
+       ],
+       [
+        "Dispatch date",
+        "Before 1 July 2026, in the future, before the bags were packed, or after the delivered date"
+       ],
+       [
+        "Delivered date",
+        "Before the truck left, or in the future"
+       ],
+       [
+        "Back to in transit",
+        "The DC is marked invoiced, the PO is closed, the line is closed short, or a complaint is open on the DC"
+       ],
+       [
+        "The truck",
+        "It has not left, it came back and waits, or another fix to the DC waits (for the second group; also for the driver's phone while a change of the driver waits)"
+       ],
+       [
+        "At approval",
+        "Every check again; and the value changed since it was asked"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The dispatch date also moves the first truck date of the order line when it came from this truck; the delivered date moves the last delivery date in the same way. Back to in transit takes the Kg/L off delivered of the line, and off its delivery date when nothing else is delivered. A second correction before the DC was printed keeps 1 print job. The latest records are fetched before a correction is saved and before a request is cancelled (saveShipEditNow, cancelDcFix); if the truck changed or the request was decided meanwhile, nothing is saved."
     }
    ]
   }

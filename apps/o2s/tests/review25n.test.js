@@ -40,7 +40,7 @@ ok('allocations, the split total and How are we doing skip it', /budgetKeyLive\(
   ok('the dispatcher can', mk('Warehouse', 'shoaib', false).deliveryMayConfirm('D'));
   ok('the opener and the writer both use it', /deliveryMayConfirm\(dispId\)/.test(grab('openDeliveryConfirm')) && /deliveryMayConfirm\(delivForm\.dispId\)/.test(grab('confirmDelivery'))); }
 ok('one inspection per truck; not on a voided or gone truck', /filter\(function\(s\)\{ return s&&!s\.voided; \}\)/.test(grab('dispQASubmit')) && /already been inspected, or has left the gate/.test(grab('dispQASubmit')));
-ok('an old DC waiting approval or inspection is not edited', /r\.s\.dcStatus==='pending'\|\|r\.s\.qa===null/.test(grab('saveShipEdit')) && /before:_before/.test(grab('saveShipEdit')));
+ok('an old DC waiting approval or inspection is not edited', /s\.dcStatus==='pending'\|\|s\.qa===null/.test(grab('dtNotLeft')) && /dtNotLeft\(/.test(grab('saveShipEdit')) && /before:c\.before/.test(grab('dtApply')));
 ok('only a DC still waiting can be rejected', /Only a DC still waiting for approval can be rejected/.test(grab('rejectDC')));
 ok('the Plant Manager does not cancel trucks; a truck out of the gate is the COO’s', /state\.role!=='Plant Manager'/.test(grab('cancelShip')) && /Only the COO can cancel it now/.test(grab('cancelShip')));
 ok('the gate pass job waits for QA; an old truck in transit gets its delivery job', /st==='loading' && !g\.gatePass && g\.qa!=='pending' && g\.qa!=='fail'/.test(grab('actionItems')) && /stN==='in_transit' && !g\.delivered/.test(grab('actionItems')));

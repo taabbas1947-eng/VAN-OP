@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-17e",
- "date": "2026-12-17",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -3977,6 +3977,101 @@
         "Whole-data replace",
         "The COO's year-end reset or Import a snapshot: the 2 saves allowed to hold far fewer orders.",
         "_wholeReplace, startNewYearClean, importSnapshotApply"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-43",
+   "title": "What changed: the words (2026-12-24f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-081"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Note",
+        "What a build changed for 1 role, in 1 or 2 sentences.",
+        "CHANGE_NOTES"
+       ],
+       [
+        "Help lines",
+        "\"New for you\": 2 or 3 lines on a card or sheet that say what to choose.",
+        "cnHelpOf"
+       ],
+       [
+        "Read",
+        "The person pressed Read, open my Today.",
+        "changeSeen.readAt"
+       ],
+       [
+        "Done on the job",
+        "The person has done the new thing once.",
+        "changeSeen.usedAt"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-44",
+   "title": "Correcting a truck: the words (2026-12-25a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Truck details",
+        "The kind of a DC fix that changes the vehicle, a date, the address or the like, and no Kg.",
+        "dcFixes.kind: details"
+       ],
+       [
+        "Not delivered yet",
+        "A truck marked delivered by mistake; after approval it is in transit again.",
+        "set.delivered.to empty"
+       ],
+       [
+        "Revised",
+        "The DC was corrected after it was printed. The number is the same.",
+        "shipments[].dcRevised"
        ]
       ]
      }

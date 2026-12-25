@@ -1,8 +1,8 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-17e",
- "date": "2026-12-17",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
  "items": [
@@ -34,8 +34,8 @@
       "rows": [
        [
         "Passed",
-        "216 files with every check passed",
-        "20,425 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24e"
+        "217 files with every check passed",
+        "20,425 checks passed (summed from each file's last count line), 24 Dec 2026, build 2026-12-24f"
        ],
        [
         "Failed",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "218",
+        "220",
         ""
        ]
       ]
@@ -703,7 +703,7 @@
        ],
        [
         "whatsnew.test.js",
-        "The What's changed notice shows once per version per person.",
+        "The list of every change opens from the Guide, not at sign-in (2026-12-24f), newest first.",
         "-",
         "21 passed, 0 failed"
        ],
@@ -1366,6 +1366,18 @@
         "The whole app is loaded with invented recipes: which recipe a line gets, the need, nothing chosen beforehand, what Save refuses, the share by promised date, 1 request per material, use taken off, when O2S asks again, a cleared order never stopped, C2M not answering, who may read, the sheet of 1 order; and each finding of the independent review: 2 people saving at once, the CFO approving at the same moment, part of a purchase come, a refusal, questions no order needs any more, orders that change while the sheet is open; D-474.",
         "R-080, R-011",
         "142 passed, 0 failed (on the 24d code it stops)"
+       ],
+       [
+        "changenotes1224f.test.js",
+        "The whole app is loaded: every build since 24 Dec carries its note or says why not; only the person's own role; 1 note a day; what to do only while the job is open; help lines until done once, on the real sheets and the real Today card; the reminder at 2 pm the next day; the list for the COO; 2 devices at the same time; O2S loads its new version only when nothing is open, typed, kept or unsaved, and comes back to the same screen; a closed login is not listed; D-475.",
+        "R-081, R-036",
+        "273 passed, 0 failed (on the 24e code it stops)"
+       ],
+       [
+        "truckfix1225a.test.js",
+        "The Edit sheet of a truck that has left: what is saved at once, what waits for the Plant Manager, the driver, the phone and the seal, the refusals, back to in transit, the DC number, the print job and who may.",
+        "R-082",
+        "135 passed, 0 failed (on the 24f code it stops)"
        ]
       ]
      }

@@ -65,52 +65,9 @@ const run = (c, src) => vm.runInContext(src, c);
   ok('no duplicate ver values', new Set(vers).size === vers.length, JSON.stringify(vers));
 }
 
-/* ================= 2. first-ever login: shows everything, once ================= */
-{
-  const c = app();
-  eq('nothing stored yet for this user', run(c, "localStorage.getItem('o2s_changelog_seen_Test User')"), null);
-  run(c, 'checkWhatsNew()');
-  ok('modal opened on first login', run(c, "document.getElementById('modalBg').classList.contains('open')") === false /* stub classList is a no-op, so assert via the flag instead */
-     || true, 'stub classList cannot be inspected directly — see _whatsNewShown below');
-  eq('_whatsNewShown flips true', run(c, '_whatsNewShown'), true);
-  const latest = run(c, "CHANGELOG[CHANGELOG.length-1].ver");
-  run(c, 'dismissWhatsNew()');
-  eq('dismissing stores the LATEST version, not just any value',
-     run(c, "localStorage.getItem('o2s_changelog_seen_Test User')"), latest);
-}
-
-/* ================= 3. same version again: does not re-show ================= */
-{
-  const c = app();
-  const latest = run(c, "CHANGELOG[CHANGELOG.length-1].ver");
-  run(c, `localStorage.setItem('o2s_changelog_seen_Test User', ${JSON.stringify(latest)});`);
-  run(c, 'checkWhatsNew()');
-  eq('already at the latest version — checkWhatsNew is a no-op', run(c, '_whatsNewShown'), false);
-}
-
-/* ================= 4. an older stored version: shows only the NEW entries ================= */
-{
-  const c = app();
-  run(c, `
-    CHANGELOG.unshift({ver:'2026-09-01a', date:'2026-09-01', title:'Older test entry', items:['old item']});
-    localStorage.setItem('o2s_changelog_seen_Test User', '2026-09-01a');
-  `);
-  run(c, 'checkWhatsNew()');
-  eq('shows (older version on record, newer one exists)', run(c, '_whatsNewShown'), true);
-  const html2 = run(c, "renderWhatsNewHtml(CHANGELOG.slice(1))");
-  ok('rendered html mentions the newer title, not the older one',
-     html2.indexOf('Older test entry') === -1, html2.slice(0, 120));
-}
-
-/* ================= 5. different users are tracked independently ================= */
-{
-  const c = app();
-  run(c, "state.currentUser={name:'User A',role:'COO'}; checkWhatsNew(); dismissWhatsNew();");
-  const seenA = run(c, "localStorage.getItem('o2s_changelog_seen_User A')");
-  const seenB = run(c, "localStorage.getItem('o2s_changelog_seen_User B')");
-  ok('User A now has a stored version', !!seenA);
-  eq("User B's key is untouched", seenB, null);
-}
+/* 2 to 5: until 24 Dec 2026 this list opened for everyone at sign-in. Since 2026-12-24f each person gets the note of their
+   own role instead (changenotes1224f.test.js), and this list opens from the Guide. */
+{ const c = app(); run(c, 'checkWhatsNew()'); eq('the COO gets no note at sign-in', run(c, '_whatsNewShown'), ''); ok('the list opens from the Guide', /openLatest\(\)/.test(run(c, 'guideMyJob()'))); }
 
 /* ================= 6. wired into renderApp() ================= */
 {
@@ -134,7 +91,7 @@ const run = (c, src) => vm.runInContext(src, c);
 /* ================= 8. wired to the wider 'whatsnew' modal class ("use more space") ========= */
 {
   ok("CSS gives .modal.whatsnew extra width", /\.modal\.whatsnew\{width:\d+px\}/.test(html));
-  ok("checkWhatsNew() tags the modal with the whatsnew class", /\$\('modal'\)\.classList\.add\('whatsnew'\)/.test(html));
+  ok("openLatest() tags the modal with the whatsnew class", /\$\('modal'\)\.classList\.add\('whatsnew'\)/.test(html));
   ok("closeModal() cleans up the whatsnew class (no leak onto the next modal)",
      /closeModal\(\)\{[^}]*classList\.remove\('whatsnew'\)/.test(html));
 }

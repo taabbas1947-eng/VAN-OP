@@ -1,8 +1,8 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-17e",
- "date": "2026-12-17",
+ "ver": "2026-12-25a",
+ "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
  "items": [
@@ -8007,6 +8007,145 @@
         "",
         "What was found",
         "matFlag"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-61",
+   "title": "changeSeen (new in 2026-12-24f)",
+   "owner": "Each person, their own row",
+   "rules": [
+    "R-081"
+   ],
+   "status": "confirmed",
+   "src": [
+    "var CHANGE_NOTES, CN_NONE",
+    "fn cnNotes, cnDue, cnMark, cnUse",
+    "fn openChangeNote, cnRead, cnTodayCard, cnHelp, cnCard",
+    "fn cnReminders, pushJobsNow",
+    "fn openChangeList, cnPeople",
+    "fn buildFree, buildAuto, cnTick",
+    "tests/changenotes1224f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "1 row for each person and note. No row: not read and not done. 2 devices at the same time: both fields are kept. Beside it, changeLive holds the day each newest note went live (note: day), written by cnLive with the first action on the build."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "",
+        "CN|note|login|role",
+        "cnMark"
+       ],
+       [
+        "note",
+        "text",
+        "yes",
+        "",
+        "The build, for example 2026-12-24e",
+        "cnMark"
+       ],
+       [
+        "user, name, role",
+        "text",
+        "yes",
+        "",
+        "The person",
+        "cnMark"
+       ],
+       [
+        "readAt",
+        "time",
+        "no",
+        "",
+        "When Read was pressed",
+        "cnRead"
+       ],
+       [
+        "usedAt",
+        "time",
+        "no",
+        "",
+        "When the person did the new thing for the first time",
+        "cnUse"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-62",
+   "title": "dcFixes of kind details, and shipments[].undelivered (new in 2026-12-25a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-082"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn openShipEdit, renderShipEdit, saveShipEdit",
+    "fn dtMake, dtProblems, dtWarnings, dtApply",
+    "var DT_FIELDS",
+    "fn dcfApply, approveDcFix",
+    "tests/truckfix1225a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "shipments[].dcWas (new) keeps the DC numbers a truck had before the COO corrected them. nextDCNo and the check on a typed number count them, so a printed number is never used twice."
+    },
+    {
+     "p": "A correction of truck details is a row in dcFixes with kind details. The fields below are new; the rest is as in the other fixes. A correction saved at once that is not printed on the DC (carrier) has no row here, only in corrections."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "set",
+        "object",
+        "yes",
+        "",
+        "1 entry for each detail: { from, to }. Keys: vehicle, driver, seal, driverContact, dispatch, delivered, destination, carrier, bilty, focalPerson, focalPhone, dc",
+        "saveShipEdit"
+       ],
+       [
+        "direct",
+        "true",
+        "no",
+        "",
+        "Saved at once, no approval; status is done from the start",
+        "saveShipEdit"
+       ],
+       [
+        "shipments[].undelivered",
+        "object",
+        "no",
+        "",
+        "What the delivery said before it was taken back: was, via, note, issue, fix, at, by",
+        "dtApply"
        ]
       ]
      }

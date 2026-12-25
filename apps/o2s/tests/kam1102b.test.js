@@ -93,11 +93,7 @@ function mk(role, name) {
   ok('a new person is not stopped by a brief written before he joined', c.rsPending() === true && c.used[0] === '2026-11-05x');
   c.RS_BRIEFS.pop(); c.used = []; ok('with only old briefs: nothing to sign', c.rsPending() === false);
   c.nf = ''; ok('someone not new still has to sign it', c.rsPending() === true); }
-{ const cw = grab('checkWhatsNew'); const store = {}; const c = { state: { currentUser: { name: 'Muhammad Ali' } }, shown: null, nf: '2026-11-02', personNewSince: () => c.nf,
-    CHANGELOG: [{ ver: 'a', date: '2026-10-01' }, { ver: 'b', date: '2026-11-02' }], localStorage: { getItem: k => store[k] || '', setItem: (k, v) => { store[k] = v; } },
-    $: () => ({ classList: { add() {} }, set innerHTML(v) { c.shown = v; } }), renderWhatsNewHtml: e => e.map(x => x.ver).join(','), _whatsNewShown: false };
-  vm.createContext(c); vm.runInContext(cw.replace(/^function checkWhatsNew/, 'var _whatsNewShown=false;function checkWhatsNew'), c); c.checkWhatsNew();
-  eq('a new person sees only the change notes from the day he joined', c.shown, 'b'); }
+/* 24f: the change notes a new person skips are checked in changenotes1224f.test.js */
 /* nothing narrow ever leaves the page */
 { const b = mk('KAM', 'Muhammad Ali'); vm.runInContext(grab('dataOnly') + "\nvar SESSION_KEYS=['currentUser','role','screen','expanded'];", b); let out = null, outside = null;
   b.kamRun(() => { out = b.dataOnly(b.state); }); outside = b.dataOnly(b.state);

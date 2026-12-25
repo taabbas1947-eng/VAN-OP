@@ -29,7 +29,7 @@ const opts = h => [...h.matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>
 const draw = f => { ctx.dcfForm = Object.assign({ dispId: DSP, kind: 'po', part: '', toBatchId: '', bagNo: '', srcLotId: '', toKey: '', kg: '', reasonCode: 'wrongrec', reason: '', proof: '' }, f); ctx.renderDcFix(); return el.modal.innerHTML; };
 
 /* ===== the 5th fix ===== */
-eq('the 5th fix has its name, after the other 4', Object.keys(ctx.DCF_KINDS).map(k => ctx.DCF_KINDS[k]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go|Supplied on the wrong PO');
+eq('the 5th fix has its name, after the other 4', Object.keys(ctx.DCF_KINDS).map(k => ctx.DCF_KINDS[k]).join('|'), 'Wrong batch on the bags|Repacked from other stock|Left off the DC|Less went than the DC shows|A whole PO did not go|Supplied on the wrong PO|Truck details');   /* 25a: the last has its own sheet */
 eq('production and QA read and sign it too', ctx.dcfNoticeRoles('po').join(','), 'Warehouse,Supply Chain,Supply Chain Officer,Plant Manager,Production Manager,Production,QA Inspector');
 { const s = fresh(); eq('Green Phosphate off DC 5310 (it carries 2 parts): no problem', ctx.dcfProblems(s, qPo()).join('|'), '');
   ok('no PO picked: refused', ctx.dcfProblems(s, Object.assign(qPo(), { rowId: '' })).some(t => /^Pick the PO that did not go\.$/.test(t)));
@@ -101,7 +101,7 @@ ok('the Plant Manager sees the same warning before approving', /<b>Check before 
   const c2 = { console, JSON, Math, Object, Array, String, state: s, may: () => true, toast() {}, denyRight: (a, b) => b, render() {},
     $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => ({ classList: { add() {} }, innerHTML: '' }) } };
   vm.createContext(c2); /* 2026-12-21a (D-438): openShipEdit keeps each truck's signature (shipEditSig), so the sandbox needs it too */
-  vm.runInContext(H.grab('shipRowsByKey') + '\n' + H.grab('shipEditSig') + '\n' + H.grab('openShipEdit') + '\nvar shipEditForm=null; function renderShipEdit(){} function _av(x){ return String(x); }', c2);
+  vm.runInContext(H.grab('shipRowsByKey') + '\n' + H.grab('shipEditSig') + '\n' + H.grab('openShipEdit') + '\nvar shipEditForm=null; function renderShipEdit(){} function dtNotLeft(){ return false; } function dtVals(){ return {}; } function _av(x){ return String(x); }', c2);
   try { vm.runInContext('openShipEdit(' + JSON.stringify(DSP) + ')', c2); } catch (e) {}
   const f = vm.runInContext('shipEditForm', c2);
   eq('Shipments edit on that truck: only the part still on the DC (the removed PO is not edited or taken off again)', f && f.rows.map(r => r.s.id).join(), RID); }

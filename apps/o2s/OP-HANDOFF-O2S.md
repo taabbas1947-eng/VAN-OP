@@ -9476,3 +9476,82 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 **Questions:** may Zain (Supply Chain Officer) answer when Saad is away? Today he can only read; the Plant Manager and the COO can answer. For Majid and Yawar: are POP and Plaster of Paris, Urea and Urea N-46%, MAP and MAP 11-52-0 the same materials in C2M?
 
 **Next:** the small C2M note correction; Tahir commits C2M and O2S separately and pushes both; check live; then E12, options drawn first.
+
+## 25 Dec 2026, 2026-12-24f: what changed is told inside O2S, to each person (D-475, R-081). RESUME HERE
+
+**Module:** O2S. Not committed, not pushed. No migration. `notify-routes.js` has 1 new alert job.
+
+**Live, 24 Dec:** 24e and the C2M recipe address were pushed together (`d6cb801`) and checked live (read only).
+
+**Tahir's ruling:** no texts to the team after a push; the app tells each person. Option 3: a daily note and help on the job.
+
+**Built:**
+- `CHANGE_NOTES` (o2s.html): each build writes its note, by role. A build with nothing to tell goes in `CN_NONE` with the reason. `changenotes1224f.test.js` fails when both are missing. **Every next build must add its note.**
+- 1 note a day at the first sign-in: only the person's own role, and "Do today" only for jobs that are open. Until the end was on the screen the button only scrolls. Left without reading: a card on Today. Read again in Guide, My job.
+- Help lines (`cnHelp` on a sheet, `cnCard` on the first Today card) until the person has done it once (an action log line matches `used`).
+- Phone alert "Read what changed" from 2 pm of the day after the build went live, 1 for each new note.
+- Back Office, "What changed: who knows": who has not read, who is away or has no phone alerts, and what is done on the job.
+- O2S loads its new version by itself: nothing open, half typed, kept or unsaved, and 10 minutes without a touch (1 minute behind another tab). It comes back to the same screen. **A new form that keeps typed work after its screen or sheet is left must be added to `formsKept`.**
+- State: `changeSeen` (`CN|note|login|role`: readAt, usedAt) and `changeLive` (note: day).
+- The list of every change no longer opens at sign-in; it is in the Guide. Reading and signing by name stays for serious changes.
+- The first notes cover 23e to 23i (1 note) and 24a to 24e.
+
+**Checked:** 219 files, 20,690 passed, the 3 known date-bound checks fail (nl1215a, nl1215b). The new test (273 checks) stops on the 24e code. 2 independent reviewers, 2 rounds each. Round 1 said do not push: the self-refresh could wipe a half-typed order or complaint, and Saad's note missed the raw material job. Round 2 said push, but know this. All 8 points of round 2 were fixed and tested, not reviewed again. Phone pictures were taken of the notes of Saad and Majid and of the list. The alert was not tried on a real phone, and a real self-refresh was not watched.
+
+**Known, left:**
+- The self-refresh works from the build after this one: a screen open on an older version still shows the banner once.
+- On a shared login the first reader reads for all (last used in October in the data copy).
+- A search box without `data-view` left filled on another screen holds the refresh; the banner shows.
+- If the alerts list does not answer in 3 seconds, closed logins can show in the list of the COO.
+
+**Next:** Tahir commits and pushes; check live (read only); tick N1 on the Pending List. Then E12, options drawn first.
+
+## 25 Dec 2026, 2026-12-25a: a truck that has left is corrected with a reason (E12, D-476, R-082). RESUME HERE
+
+**Module:** O2S. Not committed, not pushed. No migration. It sits in the same working tree as 2026-12-24f, which was also not committed, so the two go out together.
+
+**Tahir's choice:** option 2 of 3.
+
+**Built:**
+- **Edit** on a truck in transit or delivered (Shipments), or Fix this on the DC, "Correct the truck". A reason is always needed.
+- Destination, carrier, bilty, focal person and phone are saved at once. Vehicle, dispatch date, delivered date and delivered or not wait for the Plant Manager.
+- The DC number is fixed. Only the COO corrects it. A number that was printed is never used again (`shipments[].dcWas`).
+- When something printed on the DC changes, the DC says revised and the Warehouse gets Print DC again. All open print jobs of 1 DC are 1 card and 1 sheet (`dcfPrintJobs`), and it waits while another change to that DC waits (`dcfPrintWaits`).
+- It is a fix of kind `details` in `dcFixes`, with the same request, refusal and notice as the other DC fixes. The work is in `dtApply`.
+- Correct a record no longer changes the 5 truck details: it did so with no approval and on 1 product row only. Nobody had used it.
+- On a phone the buttons of a truck card now wrap, and Edit in the By PO view stands next to DC. Before, they ran off the screen.
+- Notes at sign-in for Supply Chain, the Supply Chain Officer, the Warehouse and the Plant Manager; Guide (How, Rules); System documentation.
+
+**Checked:** 220 files, 20,813 passed, the 3 known date-bound checks fail (nl1215a, nl1215b). New test `truckfix1225a.test.js`, 104 checks, stops on the 24f code. Walked on real DC 5363 in the data copy of 23 Dec as Saad, Zain, Shoaib, Fahim and the COO, with phone pictures. 2 independent reviewers. The workflow reviewer said do not push (Edit off the screen on a phone, a DC printed as revised while a change waited, a refusal that did not say what was refused): fixed, not seen again by that reviewer. The code reviewer looked twice and said push, but know this: a newer print job dropped the older one's gate pass instruction. That was fixed and tested, not reviewed again.
+
+**Known, left:**
+- About 1 delivered truck in 3 (93 of 266 in the data copy) cannot go back to "not delivered yet", because its line is closed short (92) or its PO is closed (1). The COO reopens the line first.
+- A changed dispatch date does not move the sales month: sales count the day the truck was released. The sheet says so.
+- The driver, the driver's phone and the seal cannot be corrected after the truck left. The sheet says so. Tahir may want them added.
+- Finance does not sign these corrections. If the DC is marked invoiced, the sheet only says to tell Finance.
+- A print job that waited keeps its first date, so it can come back already late.
+- A screen still on the old version can save the old Edit without a reason until it reloads.
+
+**Next:** Tahir commits and pushes 24f and 25a together; check live (read only); tick N1. Then E13.
+
+## 25 Dec 2026, 2026-12-25a, second part: the driver, the driver's phone and the seal (E12, D-476, R-082). RESUME HERE
+
+**Module:** O2S. Not committed, not pushed. No migration. Same build number as the entry above, because nothing was committed yet: 24f and all of 25a go out in 1 push.
+
+**Tahir, 25 Dec:** yes, add them. This replaces the line above that says they cannot be corrected.
+
+**Built:**
+- The Edit sheet has Driver, Seal and Driver's phone. The driver and the seal wait for the Plant Manager, as the vehicle does. The phone alone is saved at once. If the driver and the phone change together, both wait, and the phone is closed while a change of the driver waits. Which of the 3 need approval was chosen by Claude, not by Tahir.
+- The button now fetches the latest records before it saves (`saveShipEditNow`), and so does Cancel the request (`cancelDcFix`). If the truck changed, the request was decided, or something was typed during the check, nothing is saved and the person is told.
+- Closed boxes look closed. Print DC again has a Print gate pass button, and says when the inspection report has to be printed again too.
+
+**Checked:** 220 files, 20,844 passed after the count in `srvwait1217h.test.js` was raised from 12 to 14 for the 2 new sheets (the full run gave 20,843 and that 1 failure; the file was run again alone). The 3 known date-bound checks fail (nl1215a, nl1215b). `truckfix1225a.test.js` has 135 checks. Walked on real DC 5363 in the data copy of 23 Dec as Saad, Fahim and Shoaib: driver, phone and seal reach the DC and the gate pass. 2 independent reviewers. The workflow reviewer: push, but know this. The code reviewer looked 3 times: push but know this, do not push yet (half-typed text saved during the check; cancel closed another sheet), then safe to push.
+
+**Known, left:**
+- When the server cannot be reached, the correction is saved without the check (the rule of the whole app).
+- Cancel the request: if a newer copy arrives while something else changed on that screen, it goes ahead unchecked. If the same truck is opened during the check, that sheet closes. Both very narrow.
+- A phone-only correction on a delivered truck also asks to print the DC again.
+- When the Plant Manager is away, nobody else can approve; the COO is told after 3 days. The same holds for every DC fix.
+- When only the delivered date or status is approved, the person who asked gets no notice.
+
+**Next:** Tahir commits and pushes 24f and 25a together; check live (read only); tick N1. Then E13.

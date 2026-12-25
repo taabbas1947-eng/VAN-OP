@@ -114,7 +114,7 @@ ok('the changelog tells people', /ver:'2026-09-24q'[\s\S]{0,900}(Finance|litre|L
   ok('the newest update comes first', out.indexOf('Title 12') > -1 && out.indexOf('Title 12') < out.indexOf('Title 11'), out.slice(0, 200));
   ok('only the 5 newest are listed', /Title 8</.test(out) && !/Title 7</.test(out));
   ok('the rest are counted on one line', /7 earlier updates/.test(out));
-  ok('the header still counts every update', /12 updates since your last visit/.test(out));
+  ok('the header says it is for everyone (24f: opened from the Guide)', /Latest updates to O2S/.test(out) && /Guide, My job/.test(out));
   const one = box.renderWhatsNewHtml([E[0]]);
   ok('a single update has no "earlier" line', !/earlier update/.test(one) && /Title 1</.test(one));
 }

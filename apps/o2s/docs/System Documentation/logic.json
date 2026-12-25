@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -595,7 +595,7 @@
        ],
        [
         "loading",
-        "Warehouse issues the gate pass (QA must have passed)",
+        "Warehouse counts the bags and issues the gate pass (QA must have passed)",
         "loading + gate pass"
        ],
        [
@@ -625,7 +625,7 @@
        ],
        [
         "any stage before delivery",
-        "Supply Chain or Warehouse cancels; after the gate only the COO",
+        "Supply Chain or Warehouse cancels, with a reason; after the gate only the COO",
         "cancelled (voided), material back to Ready to ship"
        ],
        [
@@ -5026,6 +5026,73 @@
     },
     {
      "p": "Cancelled trucks are not counted: a vehicle whose only DC was cancelled is typed again. The lists use the trucks in the records of all customers; the last 5 are of this customer only."
+    }
+   ]
+  },
+  {
+   "id": "LG-64",
+   "title": "The bag count, the cancel reason, the truck size and the destination",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-086",
+    "R-087"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bcWant, bcNum, bcNote, bcStop, bcApply, bcSeen",
+    "fn issueGatePass, cancelShip, ctGo",
+    "fn dsHTML, dsBad, truckFit",
+    "tests/bagcount1225e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Bags on the DC",
+        "The Kg of the product on the truck divided by its pack. A part-full last bag is 1 bag; a rest of 0.5 Kg or less (at most 1/20 of a pack) is none."
+       ],
+       [
+        "What can be written",
+        "A whole number, or cartons: 300 x 16, also with + between parts."
+       ],
+       [
+        "Fewer",
+        "Every product that differs is shown at once and asked again, then Still and the number. For packs under 5 Kg or in litres, when half or less was written, O2S asks if cartons were counted. The Kg off = Kg on the DC less the bags counted x pack. They come off the batch pressed; with 1 batch number it is not asked. When a number is 2 packing runs, the last run on the truck gives first."
+       ],
+       [
+        "None of a product",
+        "The product comes off the truck. If nothing at all is on the truck, no gate pass: cancel the truck."
+       ],
+       [
+        "More",
+        "No gate pass."
+       ],
+       [
+        "The QA pass",
+        "Stays: the same batches, fewer bags."
+       ],
+       [
+        "Cancel",
+        "1 of 5 reasons, or words. Without it nothing is cancelled."
+       ],
+       [
+        "Truck size",
+        "200 Kg, 1, 5, 10, 20 and 25 ton. The smallest that holds the load is marked. A load over the size is said, never stopped. Asked on Start shipment only."
+       ],
+       [
+        "Destination",
+        "The 5 most used places of the customer, each once (capitals, spaces and commas do not count), or another in writing. The most used is pressed at the start. It cannot be empty."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A product with no pack size on the truck is not counted. The latest records are fetched before bags go back to a run; when the server cannot be reached, nothing is saved. Trucks that already have a gate pass are not asked. The counts stay when the sheet is closed and opened again by the same person, while nothing on the truck changed. The gate pass sheet does not show the number on the DC until a count is different, but the loading sheet and the DC itself do."
     }
    ]
   }

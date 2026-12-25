@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -309,7 +309,7 @@
        ],
        [
         "loading",
-        "Loading started by the warehouse (Shoaib or Zain); gate pass issued here after QA passes; Saad or Shoaib reviews.",
+        "Loading started by the warehouse (Shoaib or Zain); after QA passes the bags are counted and the gate pass is issued here; Saad or Shoaib reviews.",
         "startLoading"
        ],
        [
@@ -352,7 +352,7 @@
        ],
        [
         "truckSize",
-        "parcel (Small parcel, 200), 1t (Small truck 1 ton, 1,000), 5t (Medium truck 5 ton, 5,000), 10t (Large truck 10 ton, 10,000). The number is the capacity in Kg/L."
+        "parcel (Small parcel, 200), 1t (Small truck 1 ton, 1,000), 5t (Medium truck 5 ton, 5,000), 10t (Large truck 10 ton, 10,000), 20t (Extra large truck 20 ton, 20,000), 25t (Trailer 25 ton, 25,000). The number is the capacity in Kg/L."
        ],
        [
         "deliveredVia",
@@ -4070,7 +4070,7 @@
        ],
        [
         "Revised",
-        "The DC was corrected after it was printed. The number is the same.",
+        "The DC was corrected: a batch changed at loading, fewer bags counted before the gate pass, or a fix after the truck left. The number is the same.",
         "shipments[].dcRevised"
        ]
       ]
@@ -4194,6 +4194,50 @@
         "No vehicle number",
         "The goods leave with no vehicle number; N/A is saved.",
         "vhMode"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-48",
+   "title": "Bag count and cancelled trucks: the words (2026-12-25e)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-086",
+    "R-087"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bcWant, bcNum, bcNote, bcStop, bcApply, bcSeen",
+    "fn issueGatePass, cancelShip, ctGo",
+    "fn dsHTML, dsBad, truckFit",
+    "tests/bagcount1225e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Bags counted",
+        "What the gate pass issuer wrote for a product on the truck.",
+        "shipments loadCount"
+       ],
+       [
+        "DC corrected before the gate pass",
+        "Fewer bags were counted, twice; the DC says the count and is marked revised.",
+        "shipments loadShort"
+       ],
+       [
+        "Why a truck was cancelled",
+        "plan: the customer changed the plan. nocome: the truck did not come. wrong: wrong PO, product or quantity. twice: entered twice. other: in words. count: none of the product was on the truck at the count.",
+        "shipments cancelWhy"
        ]
       ]
      }

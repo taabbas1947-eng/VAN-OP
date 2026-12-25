@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2645,6 +2645,66 @@
     },
     {
      "p": "No new field is stored, and no list of vehicles is kept."
+    }
+   ]
+  },
+  {
+   "id": "DF-25",
+   "title": "Level 1: the bag count and the cancel reason (2026-12-25e)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-086",
+    "R-087"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bcWant, bcNum, bcNote, bcStop, bcApply, bcSeen",
+    "fn issueGatePass, cancelShip, ctGo",
+    "fn dsHTML, dsBad, truckFit",
+    "tests/bagcount1225e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Gate pass issuer",
+        "bags counted for each product; the batch they are missing from",
+        "The gate pass sheet",
+        "bcType, bcStill, bcFrom"
+       ],
+       [
+        "The gate pass sheet",
+        "loadCount, loadShort, batches, kg, dcRevised",
+        "shipments",
+        "bcApply"
+       ],
+       [
+        "The gate pass sheet",
+        "shipKg less the missing Kg",
+        "packingLog",
+        "bcApply"
+       ],
+       [
+        "The gate pass sheet",
+        "the change, before and after",
+        "corrections, actionLog",
+        "recordCorrection, logAction"
+       ],
+       [
+        "Supply Chain or Warehouse",
+        "the reason",
+        "shipments cancelWhy",
+        "ctGo, cancelShip"
+       ]
+      ]
+     }
     }
    ]
   }

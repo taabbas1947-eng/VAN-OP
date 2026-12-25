@@ -10,7 +10,7 @@ const sb = { console, toast: m => toasts.push(m), save: () => saves++, render() 
   soOfOtherPO: () => '' /* 22m (D-457): tested in wrongpo1222m */,
   TODAY: new Date('2026-10-10'), state: {}, renderDispatchModal() { } };
 vm.createContext(sb);
-vm.runInContext('function vhBad(){ return ""; }',sb);
+vm.runInContext('function vhBad(){ return ""; } function dsBad(){ return ""; }',sb);
 vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lineCleared', 'fifoAlloc', 'exactKg', 'packFmt', 'lotTyped', 'lotById', 'dcLots', 'dcDefaultTake', 'dcTakeSum', 'dcManualAlloc', 'dcManualCheck', 'dcSharedLot', 'dcPickerBox', 'shipReadySince', 'nextDCNo', 'saveDispatch', 'dispOrderLine', 'dispLotTake', 'dispLotReset', 'dispQtyDone', 'mpCreate', 'mpSelLines', 'mpOrdersIncluded', 'mpLotLine', 'mpLotTake', 'mpLotReset', 'mpQtyDone', 'shortClient', 'truckVehicleRule'].map(grab).join('\n') + '\n' + H.bagSrc() + '\nvar dispForm=null, mpForm=null; function renderMPShip(){}' + (H.html.match(/var TRUCK_RULE_TXT=[^;]+;/) || [''])[0], sb);
 const run = s => vm.runInContext(s, sb);
 /* one product, three lots of the same Enrich: JE001 (older), JE002, and a held lot */

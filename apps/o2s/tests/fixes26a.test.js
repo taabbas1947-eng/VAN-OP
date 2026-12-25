@@ -116,7 +116,7 @@ ok('shift output on a multi batch records what each order was credited', /al\.cr
 { const sh = grab('tsSheetHTML');
   ok('the sheet shows the DC and the gate pass themselves', /printDC\(/.test(sh) && /printGatePass\(/.test(sh));
   ok('...who loaded, the inspection, who issued the gate pass, who reviewed', /Loaded by/.test(sh) && /Inspection/.test(sh) && /Gate pass by/.test(sh) && /Reviewed by/.test(sh));
-  ok('...customer, vehicle, driver, products and quantities', /Customer/.test(sh) && /Vehicle/.test(sh) && /Driver/.test(sh) && /tsPoHTML\(rows,live\)/.test(sh) && /packs of /.test(grab('tsPoHTML'))); }
+  ok('...customer, vehicle, driver, products and quantities', /Customer/.test(sh) && /Vehicle/.test(sh) && /Driver/.test(sh) && /tsPoHTML\(rows,live,hide\)/.test(sh) && /packs of /.test(grab('tsPoHTML'))); }
 { const T = new Function(H.matchBlock(html.indexOf('var TS_STEP='), 'TS_STEP').replace('var TS_STEP=', 'return '))();
   ok('Confirm calls the same sign-off as before (its checks unchanged)', T.release.fn === 'approveRelease' && T.review.fn === 'reviewTruck' && T.gatepass.fn === 'issueGatePass' && T.approvedc.fn === 'approveDC');
   ok('send back on review and release only (Tahir)', T.review.back && T.release.back && !T.gatepass.back && !T.approvedc.back); }

@@ -83,3 +83,5 @@ R-082	Correcting a truck that has left
 R-083	Whole bags on trucks and stock moves
 R-084	How much of a packed lot was inspected
 R-085	Picking the vehicle and the driver
+R-086	Bags counted before the gate pass
+R-087	Cancelling a truck

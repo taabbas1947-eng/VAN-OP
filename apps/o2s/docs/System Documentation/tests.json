@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "223",
+        "224",
         ""
        ]
       ]
@@ -1396,6 +1396,12 @@
         "Vehicle and driver on both truck sheets: the lists, a new vehicle, a number close to a known one, the phone, no vehicle number, and what is saved.",
         "R-085",
         "117 passed, 0 failed (on the 25c code it stops)"
+       ],
+       [
+        "bagcount1225e.test.js",
+        "The bag count before the gate pass (same, fewer, more, none, 2 batches, 400 random orders), the cancel reasons, the truck sizes and the destination.",
+        "R-086, R-087",
+        "90 passed, 0 failed (on the 25d code it stops)"
        ]
       ]
      }

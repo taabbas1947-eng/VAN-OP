@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -1197,7 +1197,7 @@
        },
        {
         "role": "Warehouse",
-        "text": "Gate Pass job, only after loading started and QA passed: the next gate pass number (1 book with FOC samples), issuer recorded.",
+        "text": "Gate Pass job, only after loading started and QA passed: the bags of each product are counted first (PF-39), then the next gate pass number (1 book with FOC samples), issuer recorded.",
         "kind": "task"
        },
        {
@@ -1462,7 +1462,7 @@
        },
        {
         "role": "Supply Chain",
-        "text": "Which case? cancel: Supply Chain or the warehouse cancels (never the Plant Manager), material back to Ready to ship; DC reject: only a DC still pending, Supply Chain or Plant Manager, reason of 5 characters or more.",
+        "text": "Which case? cancel: Supply Chain or the warehouse cancels (never the Plant Manager), with a reason, material back to Ready to ship; DC reject: only a DC still pending, Supply Chain or Plant Manager, reason of 5 characters or more.",
         "kind": "decision"
        },
        {
@@ -3780,6 +3780,62 @@
        {
         "role": "Supply Chain or Warehouse",
         "text": "Read the truck back and save. Vehicle and driver go on the DC as before.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-39",
+   "title": "Counting the bags and issuing the gate pass",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-086"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bcWant, bcNum, bcNote, bcStop, bcApply, bcSeen",
+    "fn issueGatePass, cancelShip, ctGo",
+    "fn dsHTML, dsBad, truckFit",
+    "tests/bagcount1225e.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Supply Chain or Warehouse",
+       "O2S"
+      ],
+      "steps": [
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "QA has passed the truck: Today, Gate Pass. Count the bags and write the number for each product.",
+        "kind": "start",
+        "rule": "R-086"
+       },
+       {
+        "role": "O2S",
+        "text": "The same as the DC? yes: the gate pass is issued. no: O2S shows the number on the DC and asks to count again.",
+        "kind": "decision",
+        "rule": "R-086"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Still fewer? yes: press Still and the number, and the batch when the product has more than 1. more than the DC: take them off, or cancel the truck and plan it again.",
+        "kind": "decision",
+        "rule": "R-086"
+       },
+       {
+        "role": "O2S",
+        "text": "Issue gate pass: the DC is corrected and marked revised, the missing bags go back to their packing run, the gate pass is issued.",
+        "kind": "task",
+        "rule": "R-086"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "The reviewer and then the Plant Manager see who counted and any correction.",
         "kind": "end"
        }
       ]

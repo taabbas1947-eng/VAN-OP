@@ -9659,3 +9659,26 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - Not seen on a real phone, nor live.
 
 **Next:** Tahir commits and pushes; check live (read only). Then E15 (trucks, smaller), options drawn first.
+
+**Checked live, 25 Dec, read only, nothing saved:** the live build is 2026-12-25d. Start shipment, step 2, drew the vehicles from the live records (CAA 363 on DC 5365 first, then the last 5 of the customer). No truck was waiting. 2 part inspections are saved on the 25c sheet (PO 707, Pulsate, 300 and 100 Kg, Ehtisham). Change notes used: Jawad (24c), Zain (25b), Ehtisham (25c).
+
+## 25 Dec 2026: O2S 2026-12-25e, bags counted before the gate pass, and 3 smaller truck fixes (E15). RESUME HERE
+
+**Module:** O2S. Built, not committed, not pushed. No migration.
+
+**Tahir, 25 Dec:** option 2: write the count.
+
+**Built (`o2s.html`, blocks BAGS COUNTED, WHY A TRUCK IS CANCELLED, WHERE THE TRUCK GOES):**
+- Issue gate pass asks for the bags of each product. The number of the DC shows only when the count differs. Fewer: count again, Still, the batch if there is more than 1; the DC is corrected and marked revised, the bags go back to their packing run, the QA pass stays. More: no gate pass. The reviewer and the Plant Manager see the count.
+- Cancel asks 1 of 5 reasons. Start shipment has 20 and 25 ton and marks the size that fits. The destination is pressed or written, never empty.
+- New fields on the shipment row: loadCount, loadShort, cancelWhy. Change notes for Supply Chain, Supply Chain Officer, Warehouse and Plant Manager. Guide, changelog and documentation: D-480, R-086, R-087, PF-39, LG-64, DF-25, DD-48.
+
+**Checked:** 224 files, 21,299 passed; the 3 known date-bound checks fail (nl1215a, nl1215b). New `bagcount1225e.test.js`, 90 checks with 400 random orders; it stops on 25d. 9 older tests got a destination, a reason or a count. Walked on the data copy of 23 Dec with DC 5349 as Zain, Saad and Fahim. 2 independent reviews (one replayed 266 real trucks: no Kg lost); what they found was fixed and tested, but the fixes were not reviewed again.
+
+**Known, left:**
+- Bags going back at the gate pass while another person changes the same truck or run in the same seconds can leave Kg wrong (the older "mine wins" merge; the latest records are fetched first). cancelShip itself does not fetch them.
+- The cancel reason shows in the action log and on the wrong PO job, not on a truck screen.
+- A product with no pack size is not counted (none in 454 rows). Plan the truck does not ask the size. QA's count tick is unchanged.
+- Not seen on a real phone, nor live.
+
+**Next:** Tahir commits and pushes; check live (read only). Then E16 (no batch picked beforehand on Recycle, Merge, Add missing production), options drawn first.

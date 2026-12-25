@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -1434,6 +1434,30 @@
         "issueGatePass, renumberGatePass"
        ],
        [
+        "loadCount",
+        "object",
+        "no",
+        "",
+        "Bags counted before the gate pass: { n counted, dc on the DC, at, by, user } (2026-12-25e).",
+        "bcApply"
+       ],
+       [
+        "loadShort[]",
+        "list",
+        "no",
+        "",
+        "Fewer bags than the DC: { id, at, by, user, role, brand, dcPacks, packs, kg, from[]: { lotId, batch, kg } } (2026-12-25e).",
+        "bcApply"
+       ],
+       [
+        "cancelWhy",
+        "object",
+        "no",
+        "",
+        "Why the truck, or a product on it, was cancelled: { k: plan, nocome, wrong, twice, other or count, t: the words } (2026-12-25e).",
+        "cancelShip, bcApply"
+       ],
+       [
         "gatePassWas",
         "text",
         "no",
@@ -1526,8 +1550,8 @@
         "yes/no",
         "no",
         "",
-        "DC prints revised after a batch change at loading.",
-        "truckSwapBatch"
+        "DC prints revised after a batch change at loading, or after fewer bags were counted before the gate pass.",
+        "truckSwapBatch, bcApply"
        ],
        [
         "voided, reversed",

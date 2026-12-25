@@ -48,7 +48,7 @@ function run(qa){
     console, rows,
     may: () => true, denyRight: () => 'denied',
     shipRowsOf: () => rows,
-    nextGatePassNo: () => 'GP-0007',
+    nextGatePassNo: () => 'GP-0007', bcStop: () => false, bcApply: () => '', closeModal: () => {}, tsForm: null,   /* 2026-12-25e: the count has its own test, bagcount1225e */
     logAction: () => {}, save: () => {}, render: () => {},
     toasts: [], state: { shipments: rows }
   };

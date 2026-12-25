@@ -171,7 +171,7 @@ const one = c => run(c, 'state.orders[0].lines=state.orders[0].lines.filter(func
 /* ===== 7. a truck sheet is saved on the latest records (D-410) ===== */
 const online = (c, srv) => { run(c, '_token="test"; authHdr=function(){ return {}; }; _rev=1; _baseSnapshot=JSON.parse(JSON.stringify(dataOnly(state)));');
   c.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ rev: 2, data: srv() }) }); };
-const plan = c => { run(c, 'state=ensureState(state); mpStart(state.orders[0].client); mpForm.orders.forEach(function(o){ o.lines.forEach(function(r){ r.on=(r.lid===' + JSON.stringify(LID) + '); }); }); mpForm.transportType="VAN-delivered"; mpForm.truckSize="Mazda"; mpForm.vehicle="LES-1234"; mpForm.driver="Akram"; mpForm.driverContact="03001234567"; mpForm.orders.forEach(function(o){ o.so=o.so||"SO-1"; })'); };
+const plan = c => { run(c, 'state=ensureState(state); mpStart(state.orders[0].client); mpForm.orders.forEach(function(o){ o.lines.forEach(function(r){ r.on=(r.lid===' + JSON.stringify(LID) + '); }); }); mpForm.dest="Multan"; mpForm.transportType="VAN-delivered"; mpForm.truckSize="Mazda"; mpForm.vehicle="LES-1234"; mpForm.driver="Akram"; mpForm.driverContact="03001234567"; mpForm.orders.forEach(function(o){ o.so=o.so||"SO-1"; })'); };
 const ships = c => run(c, '(state.shipments||[]).filter(function(s){ return !s.voided; }).length');
 { /* nothing changed on the server: the truck is made */
   const c = app(); as(c, 'saad'); plan(c); const n0 = ships(c); online(c, () => JSON.parse(run(c, 'JSON.stringify(dataOnly(state))')));

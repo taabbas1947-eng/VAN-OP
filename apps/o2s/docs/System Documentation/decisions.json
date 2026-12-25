@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25d",
+ "ver": "2026-12-25e",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24555,6 +24555,36 @@
     },
     {
      "p": "The same vehicle on a second DC that day is shown, not warned about: 105 of the 266 trucks shared vehicle and day with another DC, nearly all 1 truck with several DCs."
+    }
+   ]
+  },
+  {
+   "id": "D-480",
+   "title": "The bags are counted before the gate pass; a truck is cancelled with a reason (2026-12-25e)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-086",
+    "R-087"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bcWant, bcNum, bcNote, bcStop, bcApply, bcSeen",
+    "fn issueGatePass, cancelShip, ctGo",
+    "fn dsHTML, dsBad, truckFit",
+    "tests/bagcount1225e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: nothing asked how many bags were loaded. QA ticks Net weight / count verified; in the data copy of 23 Dec 2026 it was passed on all 144 trucks that have it, DC 5349 included, which left with 2 bags fewer than its DC."
+    },
+    {
+     "p": "Decided (option 2): whoever issues the gate pass writes the count for each product, and does not see the number of the DC before it. Fewer bags correct the DC before the truck leaves."
+    },
+    {
+     "p": "Not chosen: pressing All are on the truck (becomes a habit like the tick), and a count by QA (a second person, but a wrong count would hold the truck). On 139 of 145 trucks the same person planned, loaded and issued the gate pass, so the count is not a second pair of eyes; the reviewer and the Plant Manager see it."
+    },
+    {
+     "p": "In the same build: a reason for every cancelled truck (16 cancels in the log, none with one); 20 and 25 ton (37 of 175 trucks marked 10 ton carried more, up to 25,842 Kg); the destination is pressed and cannot be empty (no truck had it empty)."
     }
    ]
   }

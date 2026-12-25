@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2497,6 +2497,56 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "DF-22",
+   "title": "Level 1: the whole-bag check (2026-12-25b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-083"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wbOdd, wbNear, wbParts, wbCheck, wbFill, wbNote, wbGate",
+    "fn saveDispatch, mpShortGate",
+    "fn pmvWbCheck, submitMoveStock, pmvProblems",
+    "tests/wholebags1225b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Order line",
+        "pack size, ordered, packed",
+        "The check",
+        "wbCheck, pmvWbCheck"
+       ],
+       [
+        "Packing runs",
+        "Kg ready, or not shipped, for each batch",
+        "The check",
+        "wbCheck, pmvWbRows"
+       ],
+       [
+        "Truck sheets, Move packed stock",
+        "Kg typed",
+        "Shipment or stock move, only when it is whole bags",
+        "saveDispatch, mpCreate, submitMoveStock"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "No new field is stored."
     }
    ]
   }

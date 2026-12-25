@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24470,6 +24470,35 @@
     },
     {
      "p": "The same rule holds for a truck in transit: it has left the gate too. The COO keeps the right to use the sheet, and also needs the Plant Manager for the second group."
+    }
+   ]
+  },
+  {
+   "id": "D-477",
+   "title": "Trucks and stock moves carry whole bags (2026-12-25b)",
+   "owner": "Tahir, 25 Dec 2026, option 1",
+   "rules": [
+    "R-083"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wbOdd, wbNear, wbParts, wbCheck, wbFill, wbNote, wbGate",
+    "fn saveDispatch, mpShortGate",
+    "fn pmvWbCheck, submitMoveStock, pmvProblems",
+    "tests/wholebags1225b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: the Kg typed for a truck or a stock move could be a part bag. The truck sheet said so on the read back and did not stop it; the move sheet said nothing. In the data copy of 23 Dec 2026, 3 of 430 truck rows had a part bag (1 of them an order that is not whole bags), and no stock move had."
+    },
+    {
+     "p": "Decided (option 1): the Kg is typed as before; when it is not whole bags O2S stops it and offers the nearest whole bags on 2 buttons. The Plant Manager's approval of a move checks it again."
+    },
+    {
+     "p": "Left out: a pack over 100 Kg or L, and the last part bag of an order that is not whole bags."
+    },
+    {
+     "p": "Not in this change: the Kg the QA Inspector types when a packed lot is inspected can still be a part bag. It is on the O2S Pending List as its own item."
     }
    ]
   }

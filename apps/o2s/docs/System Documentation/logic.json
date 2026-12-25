@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -4877,6 +4877,52 @@
     },
     {
      "p": "The dispatch date also moves the first truck date of the order line when it came from this truck; the delivered date moves the last delivery date in the same way. Back to in transit takes the Kg/L off delivered of the line, and off its delivery date when nothing else is delivered. A second correction before the DC was printed keeps 1 print job. The latest records are fetched before a correction is saved and before a request is cancelled (saveShipEditNow, cancelDcFix); if the truck changed or the request was decided meanwhile, nothing is saved."
+    }
+   ]
+  },
+  {
+   "id": "LG-61",
+   "title": "Whole bags: when a quantity is stopped",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-083"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wbOdd, wbNear, wbParts, wbCheck, wbFill, wbNote, wbGate",
+    "fn saveDispatch, mpShortGate",
+    "fn pmvWbCheck, submitMoveStock, pmvProblems",
+    "tests/wholebags1225b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Case",
+       "What is checked"
+      ],
+      "rows": [
+       [
+        "Oldest first (O2S picks the batches)",
+        "The Kg that would go: the smaller of the Kg typed and the Kg ready"
+       ],
+       [
+        "Batches chosen by hand, and a stock move",
+        "Each batch is whole bags or all that is left of it (within 0.5 Kg), and the total is whole bags"
+       ],
+       [
+        "Pack over 100 Kg or L, or no pack size",
+        "Not checked"
+       ],
+       [
+        "An order that is not whole bags, packed in full",
+        "All of the line still at VAN can go together, part bag included. Not to a PO that is in whole bags (stock move)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Whole means within 0.5 Kg or 1/20 of a bag, whichever is smaller, because old records carry part Kg. The 2 buttons are the whole bags below and above. A button is left out when it is 0, more than what is ready, or more than the room on the other PO. When a batch chosen by hand has less than 1 bag, a button takes nothing from it."
     }
    ]
   }

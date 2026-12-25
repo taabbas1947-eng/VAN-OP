@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4072,6 +4072,44 @@
         "Revised",
         "The DC was corrected after it was printed. The number is the same.",
         "shipments[].dcRevised"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-45",
+   "title": "Whole bags: the words (2026-12-25b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-083"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wbOdd, wbNear, wbParts, wbCheck, wbFill, wbNote, wbGate",
+    "fn saveDispatch, mpShortGate",
+    "fn pmvWbCheck, submitMoveStock, pmvProblems",
+    "tests/wholebags1225b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Whole bags",
+        "A quantity that is a whole number of the order line's pack size.",
+        "orders.lines.pack"
+       ],
+       [
+        "Part bag",
+        "What is left over when a quantity is not whole bags.",
+        "wbOdd"
        ]
       ]
      }

@@ -9555,3 +9555,38 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - When only the delivered date or status is approved, the person who asked gets no notice.
 
 **Next:** Tahir commits and pushes 24f and 25a together; check live (read only); tick N1. Then E13.
+
+## 25 Dec 2026: 2026-12-24f and 2026-12-25a are live. RESUME HERE
+
+**Module:** O2S. Tahir pushed `7c98d61` (28 files, all O2S). Only this entry and `O2S-PENDING-LIST.md` changed after it: not committed, they go with the next build.
+
+**Checked live, read only, nothing saved:** the served page is identical to the repo file; the build is 2026-12-25a; no save error. Every role has its own notes waiting, and the list "What changed: who knows" shows all 10 people at 0 read, minutes after the push. The Edit sheet opens on DC 5364 with the driver, the phone and the seal, and says "Send to the Plant Manager" when the driver changes.
+
+**Not seen live:** the note itself opening for a member of the team, a phone alert, and a first real correction.
+
+**Next:** E13, whole bags on trucks and stock moves, options drawn first. In a day or 2: look at "who knows", and at the first real truck correction.
+
+## 25 Dec 2026, 2026-12-25b: whole bags on trucks and stock moves (E13, D-477, R-083). RESUME HERE
+
+**Module:** O2S. Not committed, not pushed. No migration, no new field.
+
+**Tahir, 25 Dec:** option 1. The Kg is typed as before; a part bag is stopped and the nearest whole bags are offered on buttons.
+
+**Built (`o2s.html`, block WHOLE BAGS, `wb...` functions):**
+- Plan the truck, Start shipment (step 1) and Move packed stock: a red line names the product or the batch, with the nearest whole bags on buttons. The save stops until it is right. The Plant Manager's approval of a move checks again.
+- The truck sheets start with whole bags, and say so when a few Kg are left out. After a refusal the refill is whole bags too.
+- Left out: a pack over 100 Kg or L, and the last part bag of an order that is not whole bags, only when all of the line still at VAN goes together. That part bag cannot be moved to a PO in whole bags.
+- By hand, each batch is whole bags or all that is left of it, and the total is always whole bags. When 2 packings carry 1 bag number, the packing date is said.
+- Plan the truck: the product list no longer scrolls in its own small box; on a phone it hid the buttons.
+- Change notes for Supply Chain, Supply Chain Officer, Warehouse and Plant Manager. Guide, changelog and documentation: D-477, PF-36, LG-61, DF-22, DD-45.
+
+**Checked:** 221 files, 20,955 passed; the 3 known date-bound checks fail (nl1215a, nl1215b). New `wholebags1225b.test.js`, 86 checks, fails on 25a. Walked on PO 6595010646 (Enrich, 8 Kg, 14,416 Kg ready) in the data copy of 23 Dec: 1 PO, several POs, a move, and Fahim. 2 independent reviewers: push, but know this. The code reviewer read the second version; the 2 small points left were then fixed and tested, not reviewed again.
+
+**Known, left:**
+- If the records say less than the bags that are there (750 Kg in the records, 94 bags of 8 Kg on the floor), the last bag waits until the packing or the DC is corrected. No line is like that in the data copy.
+- A bag that really is part full stays at VAN. The Guide says: tell the Plant Manager. Chosen by Claude, not by Tahir.
+- QA can still clear part of a bag: item E13a on the Pending List.
+- Older: a move of a 0.5 Kg pack is rounded to whole Kg. Add shipment record (Correct a record) has no whole-bag check.
+- Not seen on a real phone, nor live.
+
+**Next:** Tahir commits and pushes; check live (read only); tick N1. Then E13a or E14.

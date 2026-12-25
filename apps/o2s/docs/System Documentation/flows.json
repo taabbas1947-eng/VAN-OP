@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -3628,6 +3628,56 @@
         "role": "Warehouse",
         "text": "If the change is printed on the DC: Print DC again, file it with the old one. While another change to the DC waits, this waits too.",
         "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-36",
+   "title": "Whole bags: planning a truck or asking for a stock move",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-083"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wbOdd, wbNear, wbParts, wbCheck, wbFill, wbNote, wbGate",
+    "fn saveDispatch, mpShortGate",
+    "fn pmvWbCheck, submitMoveStock, pmvProblems",
+    "tests/wholebags1225b.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Supply Chain or Warehouse",
+       "Plant Manager"
+      ],
+      "steps": [
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Tick the product and type the Kg. The sheet starts with all that is ready, in whole bags.",
+        "kind": "start",
+        "rule": "R-083"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Is it whole bags? yes: go on. no: the line turns red and shows the nearest whole bags on buttons; press the right one. A bag that really is part full: leave it out and tell the Plant Manager.",
+        "kind": "decision",
+        "rule": "R-083"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "Read it back and save the truck, or send the stock move.",
+        "kind": "task"
+       },
+       {
+        "role": "Plant Manager",
+        "text": "A stock move only: O2S checks whole bags again. A part bag cannot be approved; refuse it with a reason.",
+        "kind": "end",
+        "rule": "R-083"
        }
       ]
      }

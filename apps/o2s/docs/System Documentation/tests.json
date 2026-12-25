@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-25a",
+ "ver": "2026-12-25b",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "220",
+        "221",
         ""
        ]
       ]
@@ -1378,6 +1378,12 @@
         "The Edit sheet of a truck that has left: what is saved at once, what waits for the Plant Manager, the driver, the phone and the seal, the refusals, back to in transit, the DC number, the print job and who may.",
         "R-082",
         "135 passed, 0 failed (on the 24f code it stops)"
+       ],
+       [
+        "wholebags1225b.test.js",
+        "Whole bags on Plan the truck, Start shipment and Move packed stock: the red line, the 2 buttons, the stop at the save, the approval, and what is left out.",
+        "R-083",
+        "86 passed, 0 failed (on the 25a code it stops)"
        ]
       ]
      }

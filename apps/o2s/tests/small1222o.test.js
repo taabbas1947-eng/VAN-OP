@@ -42,7 +42,7 @@ eq([t.kg, sum(t.batches.map(b => b.kg))], [10, 10], 'the truck and its batches s
 eq(run('state.packingLog.map(function(p){return p.shipKg})'), [5.5, 4.5], 'nothing is left behind on either batch');
 load([L('1', 6), L('2', 4)]); t = truck(); eq(t.batches.map(b => b.kg), [6, 4], 'whole Kg: exactly as before');
 let bad = 0, back = 0; for (let i = 0; i < 300; i++) { const a = Array.from({ length: 2 + i % 4 }, (_, k) => (5 + (i * 37 + k * 91) % 397) / 10), tot = Math.floor(sum(a) * (i % 2 ? 1 : 0.7));
-  load(a.map((x, k) => L('' + (k + 1), x))); run("dispForm={oid:'O1',date:evToday(),dest:'Lahore',transportType:'Ex-factory',bilty:'B1',vehicle:'TLA-9',driver:'Akram',driverContact:'03001234567',so:'0',inTransit:true,lines:[{lid:'L1',brand:'Enrich',pack:5,rem:" + tot + ",qty:" + tot + ",on:true}]}; saveDispatch(true)");
+  load(a.map((x, k) => L('' + (k + 1), x))); run('state.orders[0].lines[0].pack=1');   /* 25b (D-477): a truck takes whole bags, so the size here is 1 Kg */ run("dispForm={oid:'O1',date:evToday(),dest:'Lahore',transportType:'Ex-factory',bilty:'B1',vehicle:'TLA-9',driver:'Akram',driverContact:'03001234567',so:'0',inTransit:true,lines:[{lid:'L1',brand:'Enrich',pack:5,rem:" + tot + ",qty:" + tot + ",on:true}]}; saveDispatch(true)");
   t = run('state.shipments[0]'); if (!t || Math.abs(sum(t.batches.map(b => b.kg)) - t.kg) > 0.002 || t.kg !== tot) bad++;
   run('_releaseShip(' + O + ',state.shipments[0].batches)'); if (run('state.packingLog.some(function(p){return Math.abs(p.shipKg)>0.0011})')) back++; }
 eq([bad, back], [0, 0], '300 trucks of batches with part Kg: the batches add up to the truck, and a cancelled truck puts back exactly what was taken');

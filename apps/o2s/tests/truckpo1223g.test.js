@@ -164,9 +164,9 @@ st([row('RUD2682401', { loadedByUser: 'shoaib' })], [R]); ok('only Shoaib worked
 
 /* 6. the plan keeps the name */
 load(mod(s => { s.orders[2].erpSo = 'SAL-ORD-2026-00315'; })); as('zain', 'Supply Chain Officer');
-run("openDispatch('O4'); dispLineToggle(0); Object.assign(dispForm,{transportType:'VAN-delivered',vehicle:'TLA-9',driver:'Akram',driverContact:'0300',dest:'Sundar',date:evToday()}); saveDispatch(); saveDispatch('read')");
+run("openDispatch('O4'); dispLineToggle(0); Object.assign(dispForm,{transportType:'VAN-delivered',vehicle:'TLA 90',driver:'Akram',driverContact:'0300-1234567',dest:'Sundar',date:evToday()}); saveDispatch(); saveDispatch('read')");
 eq('truck for 1 PO: the planner by name and login', run("[state.shipments.length,state.shipments[0].plannedBy,state.shipments[0].plannedByUser,state.shipments[0].by].join('|')"), '1|ZAIN|zain|Supply Chain Officer');
-load(mod(s => { s.orders[2].erpSo = 'SAL-ORD-2026-00315'; })); as('zain', 'Supply Chain Officer'); run("mpStart('Syngenta'); mpLineToggle(mpForm.orders.findIndex(function(o){return o.po==='6595010664';}),0); mpGo(2); Object.assign(mpForm,{transportType:'VAN-delivered',vehicle:'TLA-9',driver:'Akram',driverContact:'0300',dest:'Sundar',date:evToday(),truckSize:TRUCK_SIZES[3].k}); mpGo(3); mpGo(4); mpCreate()");
+load(mod(s => { s.orders[2].erpSo = 'SAL-ORD-2026-00315'; })); as('zain', 'Supply Chain Officer'); run("mpStart('Syngenta'); mpLineToggle(mpForm.orders.findIndex(function(o){return o.po==='6595010664';}),0); mpGo(2); Object.assign(mpForm,{transportType:'VAN-delivered',vehicle:'TLA 90',driver:'Akram',driverContact:'0300-1234567',dest:'Sundar',date:evToday(),truckSize:TRUCK_SIZES[3].k}); mpGo(3); mpGo(4); mpCreate()");
 eq('truck for several POs: the same', run("[state.shipments.length,(state.shipments[0]||{}).plannedByUser].join('|')"), '1|zain');
 
 /* 7. records */

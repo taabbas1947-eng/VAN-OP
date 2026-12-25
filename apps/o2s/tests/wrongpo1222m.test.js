@@ -143,11 +143,11 @@ ok('the price changed after the ask: it is not approved on old figures', run('st
 /* 5. the stop on the truck */
 const so = 'SAL-ORD-2026-00343', MSG = 'SO # SAL-ORD-2026-00343 is on PO 710, not on PO RUD2682401. If the bags are for PO 710, plan the truck on PO 710.';
 const ready = () => { const s = base(); s.packingLog.push(lot('P9', 'RUD2682401', 'A1', 4000, { shipKg: 0 })); s.orders[0].lines[0].packed += 4000; return s; };
-load(ready(), 'saad'); run("openDispatch('O1')"); run("Object.assign(dispForm,{so:'" + so + "',transportType:'VAN-delivered',vehicle:'LES-1',driver:'A',driverContact:'03001234567',dest:'Lahore'})"); run('dispForm.lines[0].on=true; renderDispatchModal()');   /* 2026-12-22p: nothing is ticked by itself */
+load(ready(), 'saad'); run("openDispatch('O1')"); run("Object.assign(dispForm,{so:'" + so + "',transportType:'VAN-delivered',vehicle:'LES 10',driver:'Akram',driverContact:'03001234567',dest:'Lahore'})"); run('dispForm.lines[0].on=true; renderDispatchModal()');   /* 2026-12-22p: nothing is ticked by itself */
 ok('1 PO truck: the sheet says it under the SO # box', text().includes(MSG)); const n0 = run('state.shipments.length');
 run('__t.length=0; saveDispatch(true)'); ok('...and the truck is not saved', run('state.shipments.length') === n0 && run('__t.join()').includes(MSG));
 run("dispForm.so='SAL-ORD-2026-00152'"); run('saveDispatch(true)'); ok('...with its own SO # it is saved', run('state.shipments.length') === n0 + 1 && run('state.shipments[0].so') === 'SAL-ORD-2026-00152');
-load(ready(), 'saad'); w.__f = 0; run("mpForm={step:1,client:'RUDOLF',date:evToday(),dest:'Lahore',truckSize:TRUCK_SIZES[0].k,transportType:'VAN-delivered',vehicle:'LES-1',driver:'A',driverContact:'03001234567',carrier:'',bilty:'',seal:'',remarks:'',orders:[{oid:'O1',po:'RUD2682401',so:'" + so + "',lines:[{lid:'A1',brand:'Tervalis',base:'Potassium Humate',pack:40,rem:4000,qty:4000,on:true}]}]}"); run('renderMPShip()');
+load(ready(), 'saad'); w.__f = 0; run("mpForm={step:1,client:'RUDOLF',date:evToday(),dest:'Lahore',truckSize:TRUCK_SIZES[0].k,transportType:'VAN-delivered',vehicle:'LES 10',driver:'Akram',driverContact:'03001234567',carrier:'',bilty:'',seal:'',remarks:'',orders:[{oid:'O1',po:'RUD2682401',so:'" + so + "',lines:[{lid:'A1',brand:'Tervalis',base:'Potassium Humate',pack:40,rem:4000,qty:4000,on:true}]}]}"); run('renderMPShip()');
 ok('truck planner: the sheet says it on that order', text().includes(MSG));
 run('__t.length=0; mpGo(2)'); ok('...Next does not go on', run('mpForm.step') === 1 && run('__t.join()').includes(MSG));
 run('mpForm.step=4; __t.length=0; mpCreate(true)'); ok('...and Create shipment does not save', run('state.shipments.length') === 3 && run('__t.join()').includes(MSG));

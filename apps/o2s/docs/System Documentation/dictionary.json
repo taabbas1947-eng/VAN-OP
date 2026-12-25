@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25c",
+ "ver": "2026-12-25d",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4152,6 +4152,48 @@
         "Not now",
         "The run is not in this inspection and stays to be inspected.",
         "piPick"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-47",
+   "title": "Vehicle and driver: the words (2026-12-25d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-085"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn vhTrucks, vhAll, vhNear, vhVehBad, vhDrvBad, vhVehHTML, vhDrvHTML",
+    "fn mpGo, mpCreate, saveDispatch",
+    "tests/vehicle1225d.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "On a DC today",
+        "The vehicle is on a truck with the same dispatch date.",
+        "vhVehHTML"
+       ],
+       [
+        "Find another",
+        "Looks through every vehicle by number, driver or phone.",
+        "vhFound"
+       ],
+       [
+        "No vehicle number",
+        "The goods leave with no vehicle number; N/A is saved.",
+        "vhMode"
        ]
       ]
      }

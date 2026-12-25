@@ -10,6 +10,7 @@ const sb = { console, toast: m => toasts.push(m), save: () => saves++, render() 
   soOfOtherPO: () => '' /* 22m (D-457): tested in wrongpo1222m */,
   TODAY: new Date('2026-10-10'), state: {}, renderDispatchModal() { } };
 vm.createContext(sb);
+vm.runInContext('function vhBad(){ return ""; }',sb);
 vm.runInContext(['lotBaseNo', 'lotBrandNo', 'lotHasBatch', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lotsFor', 'lineCleared', 'fifoAlloc', 'exactKg', 'packFmt', 'lotTyped', 'lotById', 'dcLots', 'dcDefaultTake', 'dcTakeSum', 'dcManualAlloc', 'dcManualCheck', 'dcSharedLot', 'dcPickerBox', 'shipReadySince', 'nextDCNo', 'saveDispatch', 'dispOrderLine', 'dispLotTake', 'dispLotReset', 'dispQtyDone', 'mpCreate', 'mpSelLines', 'mpOrdersIncluded', 'mpLotLine', 'mpLotTake', 'mpLotReset', 'mpQtyDone', 'shortClient', 'truckVehicleRule'].map(grab).join('\n') + '\n' + H.bagSrc() + '\nvar dispForm=null, mpForm=null; function renderMPShip(){}' + (H.html.match(/var TRUCK_RULE_TXT=[^;]+;/) || [''])[0], sb);
 const run = s => vm.runInContext(s, sb);
 /* one product, three lots of the same Enrich: JE001 (older), JE002, and a held lot */
@@ -17,7 +18,7 @@ const lot = (id, kg, ins, ship, no, date, o) => Object.assign({ id, baseBatchNo:
 const fresh = () => { toasts = []; logs = []; saves = 0; sb.state = { role: 'Supply Chain', shipSerial: 0, shipments: [],
   orders: [{ id: 'O1', po: 'P-1', client: 'Maxim', lines: [{ id: 'L1', brand: 'Enrich', dispatched: 0 }] }],
   packingLog: [lot('K1', 10000, 10000, 0, 'VAN6JE001', '2026-10-01'), lot('K2', 10000, 10000, 0, 'VAN6JE002', '2026-10-02'), lot('K3', 5000, 5000, 0, 'VAN6JE003', '2026-10-03')] };
-  run('dispForm={oid:"O1",date:"2026-10-10",dest:"Lahore",transportType:"Ex-factory",bilty:"B1",vehicle:"TLA-9",driver:"Akram",driverContact:"0300-1234567",so:"SO1",lines:[{lid:"L1",brand:"Enrich",rem:25000,qty:12000,on:true}]}'); };
+  run('dispForm={oid:"O1",date:"2026-10-10",dest:"Lahore",transportType:"Ex-factory",bilty:"B1",vehicle:"TLA 90",driver:"Akram",driverContact:"0300-1234567",so:"SO1",lines:[{lid:"L1",brand:"Enrich",rem:25000,qty:12000,on:true}]}'); };
 /* rules for what may ship */
 fresh(); eq(run('lineCleared(state.orders[0],state.orders[0].lines[0])'), 25000, 'all 3 lots ready: 25,000');
 sb.state.packingLog[2].qaHold = true; eq(run('lineCleared(state.orders[0],state.orders[0].lines[0])'), 20000, 'a lot on QA hold does not count as ready');
@@ -54,7 +55,7 @@ ok('the picker names each batch on the bag, the dates and what is ready', /VAN6J
 ok('oldest first is said to be filled in', /Oldest first is filled in/.test(box));
 
 /* the multi-PO truck planner: the same choice, saved the same way */
-const mpFresh = () => { fresh(); run('mpForm={client:"Maxim",date:"2026-10-10",dest:"Lahore",transportType:"Ex-factory",truckSize:"10t",vehicle:"TLA-1",driver:"D",driverContact:"0300",orders:[{oid:"O1",po:"P-1",so:"SO1",lines:[{lid:"L1",brand:"Enrich",rem:25000,qty:12000,on:true}]}]}'); };
+const mpFresh = () => { fresh(); run('mpForm={client:"Maxim",date:"2026-10-10",dest:"Lahore",transportType:"Ex-factory",truckSize:"10t",vehicle:"TLA 10",driver:"Akram",driverContact:"0300-1234567",orders:[{oid:"O1",po:"P-1",so:"SO1",lines:[{lid:"L1",brand:"Enrich",rem:25000,qty:12000,on:true}]}]}'); };
 mpFresh(); run('mpCreate()'); let ms = sb.state.shipments;
 eq(ms.map(x => x.batches.map(b => b.lotId + ':' + b.kg).join('+')), ['K1:10000+K2:2000'], 'multi-PO untouched: oldest first as before'); ok('multi-PO untouched is not marked as chosen', ms[0].lotChosen === false);
 mpFresh(); run('mpLotTake(0,0,"K2",9000)'); run('mpLotTake(0,0,"K1",0)'); run('mpLotTake(0,0,"K3",3000)'); eq(run('mpForm.orders[0].lines[0].qty'), 12000, 'multi-PO: quantity is the sum of the takes');

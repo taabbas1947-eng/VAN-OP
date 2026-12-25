@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25c",
+ "ver": "2026-12-25d",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24527,6 +24527,34 @@
     },
     {
      "p": "The answers were kept by the place of the batch in the list. They are now kept by packing run, and the latest records are fetched before the save: a run that changed while the sheet was open stops it."
+    }
+   ]
+  },
+  {
+   "id": "D-479",
+   "title": "The vehicle and the driver of a truck are pressed, not typed (2026-12-25d)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-085"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn vhTrucks, vhAll, vhNear, vhVehBad, vhDrvBad, vhVehHTML, vhDrvHTML",
+    "fn mpGo, mpCreate, saveDispatch",
+    "tests/vehicle1225d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: vehicle, driver and phone were open boxes that took anything. In the data copy of 23 Dec 2026 (266 trucks), 12 vehicles were written in 2 ways, 3 more look like slips, 1 driver's name was written 6 ways and 3 phones had a number too many."
+    },
+    {
+     "p": "Decided (option 2): press the vehicle, then the driver. On the same data, of 139 trucks whose vehicle had come before, 111 had it in the list of that day or in the last 5 of the customer."
+    },
+    {
+     "p": "Not chosen: a list while typing (the same slips stay possible), and a register of vehicles that somebody keeps (about half of the vehicles came once)."
+    },
+    {
+     "p": "The same vehicle on a second DC that day is shown, not warned about: 105 of the 266 trucks shared vehicle and day with another DC, nearly all 1 truck with several DCs."
     }
    ]
   }

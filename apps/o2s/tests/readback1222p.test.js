@@ -84,12 +84,12 @@ ok('...a quantity cut to what fits is said', w.__r === true && /You typed 300 Kg
 ok('...its buttons go to its own sheet', /submitProdQty\('read'\)/.test(sheet()) && /renderProdQty\(\)/.test(sheet()));
 
 /* 4. truck, 1 PO */
-const truck = "{transportType:'VAN-delivered',vehicle:'TLA-9',driver:'Akram',driverContact:'0300',dest:'Sundar',date:evToday()}";
+const truck = "{transportType:'VAN-delivered',vehicle:'TLA 90',driver:'Akram',driverContact:'0300-1234567',dest:'Sundar',date:evToday()}";
 load(base()); run("openDispatch('O4')"); eq('nothing is ticked by itself', run('dispForm.lines.map(function(r){return r.on}).join()'), 'false');
 run('saveDispatch()'); ok('...and nothing can be saved so', /Tick at least 1|Tick at least one/.test(said()) && run('state.shipments.length') === 0);
 run('state.orders[2].erpSo="SAL-ORD-2026-00356"; dispLineToggle(0); Object.assign(dispForm,' + truck + '); dispForm.so="SAL-ORD-2026-00999"; __t.length=0; saveDispatch()');
 ok('the truck is read back before it is saved', run('state.shipments.length') === 0 && /Check the truck before it is saved/.test(sheet()), said());
-ok('...PO, packs, batch, vehicle, driver, place', /PO 6595010 ?664/.test(text()) && /400 packs of 25 Kg = 10,000 Kg/.test(text()) && /BB-P4 10,000 Kg/.test(text()) && /TLA-9/.test(text()) && /Akram · 0300/.test(text()) && /Sundar/.test(text()));
+ok('...PO, packs, batch, vehicle, driver, place', /PO 6595010 ?664/.test(text()) && /400 packs of 25 Kg = 10,000 Kg/.test(text()) && /BB-P4 10,000 Kg/.test(text()) && /TLA 90/.test(text()) && /Akram · 0300/.test(text()) && /Sundar/.test(text()));
 ok('...the SO # is the order’s own, whatever was in the form (23f, D-466)', /SO # SAL-ORD-2026-00356/.test(text()) && !/SAL-ORD-2026-00999/.test(text()));
 ok('...the same product is open on other POs', /also open on PO 6595010662 ?, 6595010663/.test(text()));
 run('dispForm.lines[0].qty=5000; saveDispatch("read")'); ok('changed after the read back: read again', run('state.shipments.length') === 0 && /200 packs/.test(text()));
@@ -118,7 +118,7 @@ eq('nothing is ticked, and the oldest PO is first', run('mpForm.orders.map(funct
 run('mpLineToggle(0,0); mpForm.orders[0].so="SO-5"; __t.length=0; mpGo(2)'); ok('closed short without a reason: Next does not go on', run('mpForm.step') === 1 && /is closed short\. Write why/.test(said()));
 run('mpLineToggle(0,0); mpLineToggle(1,0); mpForm.orders[1].so=""; mpGo(2)'); ok('no SO #: Next does not go on, and it names the PO', run('mpForm.step') === 1 && /SO # is required for order 6595010664/.test(said()));
 run('mpForm.orders[1].so="SO-4"; mpGo(2); Object.assign(mpForm,' + truck + ',{truckSize:TRUCK_SIZES[3].k}); mpGo(3); mpGo(4)');
-ok('the last step reads the whole truck back', run('mpForm.step') === 4 && /400 packs of 25 Kg = 10,000 Kg/.test(text()) && /SO # SO-4/.test(text()) && /TLA-9/.test(text()) && /Yes, save the plan/.test(text()), said());
+ok('the last step reads the whole truck back', run('mpForm.step') === 4 && /400 packs of 25 Kg = 10,000 Kg/.test(text()) && /SO # SO-4/.test(text()) && /TLA 90/.test(text()) && /Yes, save the plan/.test(text()), said());
 run('__t.length=0; state.packingLog.push(Object.assign({},state.packingLog[0],{id:"P0",date:"2026-11-01",brandBatchNo:"OLD1",kg:75,insKg:75})); mpCreate(true)'); ok('...an older run cleared meanwhile: read again, not saved', run('state.shipments.length') === 0 && /OLD1 75 Kg/.test(text()) && /changed after you read it/.test(said()));
 run('mpCreate()'); eq('...and it saves only what was ticked', run('state.shipments.map(function(s){return s.po+" "+s.kg}).join()'), '6595010664 10000');
 

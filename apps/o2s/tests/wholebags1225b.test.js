@@ -34,7 +34,7 @@ const btns = h => (h.match(/<div class="note sg bad wbn"[\s\S]*?<\/div><\/div>/)
 const names = h => btns(h).map(b => plain(b).trim());
 const press = (h, n) => { w.__c = (btns(h)[n].match(/onclick="([^"]*)"/) || [])[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'); run(w.__c); };
 const plan = kg => { run("openDispatch('O1'); dispLineToggle(0)"); if (kg != null) { w.__k = String(kg); run('dispLineQty(0,__k); dispQtyDone(0)'); } };
-const fillD = () => run("Object.assign(dispForm,{dest:'Lahore',transportType:'Ex-factory',vehicle:'ABC-1',driver:'Akram',driverContact:'03001234567',so:'SO-1',dc:'900'})");
+const fillD = () => run("Object.assign(dispForm,{dest:'Lahore',transportType:'Ex-factory',vehicle:'ABC 10',driver:'Akram',driverContact:'03001234567',so:'SO-1',dc:'900'})");
 const LN = () => J('dispForm.lines[0]');
 (async () => {
 if (!run("typeof wbCheck==='function'")) { ok('a truck and a stock move take whole bags', false); report(NAME); return; }
@@ -71,7 +71,7 @@ run("dispLotTake(0,'PK2','0')"); eq('1 of them alone is not', names(sheet()), ['
 /* 2. several POs */
 world([[2000]]); run("mpStart('Client A')"); ok('Start shipment opens', !!J('mpForm')); run("mpForm.orders[0].lines[0].on=true; mpLineQty(0,0,'1250'); mpQtyDone(0,0)"); h = sheet(); eq('the same 2 buttons', names(h), ['156 bags, 1,248 Kg', '157 bags, 1,256 Kg']);
 said(); run('mpGo(2)'); ok('Next stops', /not whole bags/.test(said())); eq('still on step 1', J('mpForm.step'), 1); press(sheet(), 0); eq('1,248', J('mpForm.orders[0].lines[0].qty'), 1248); ok('and it says how many bags', /156 bags/.test(plain(sheet()))); run('mpGo(2)'); eq('Next goes on', J('mpForm.step'), 2);
-run("Object.assign(mpForm,{truckSize:'5t',transportType:'Ex-factory',vehicle:'ABC-1',driver:'Akram',driverContact:'03001234567',dest:'Lahore',step:4}); renderMPShip(); mpForm.orders[0].lines[0].qty=1250; mpForm.readSig=mpReadSig(); mpCreate()"); ok('the save checks again', /not whole bags/.test(said())); eq('no truck', J('state.shipments').length, 0); eq('back on step 1', J('mpForm.step'), 1);
+run("Object.assign(mpForm,{truckSize:'5t',transportType:'Ex-factory',vehicle:'ABC 10',driver:'Akram',driverContact:'0300-1234567',dest:'Lahore',step:4}); renderMPShip(); mpForm.orders[0].lines[0].qty=1250; mpForm.readSig=mpReadSig(); mpCreate()"); ok('the save checks again', /not whole bags/.test(said())); eq('no truck', J('state.shipments').length, 0); eq('back on step 1', J('mpForm.step'), 1);
 world([[2004]]); run("mpStart('Client A')"); eq('several POs: starts in whole bags', J('mpForm.orders[0].lines[0].qty'), 2000);
 /* 3. Move packed stock */
 const mv = kg => { run("openMoveStock('PO-1','L1')"); w.__kg = kg; run("pmvForm.to='PO-2|L2'; pmvForm.reason='Packed on the wrong PO'; pmvForm.kg=__kg; renderMoveStock()"); };

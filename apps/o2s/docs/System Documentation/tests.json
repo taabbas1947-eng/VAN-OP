@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-25c",
+ "ver": "2026-12-25d",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "222",
+        "223",
         ""
        ]
       ]
@@ -1390,6 +1390,12 @@
         "Packed lot inspection: All of it, Part of it or Not now for each batch, the bags of a part, the stops, a run that changed meanwhile, and what is saved.",
         "R-084",
         "86 passed, 0 failed (on the 25b code it stops)"
+       ],
+       [
+        "vehicle1225d.test.js",
+        "Vehicle and driver on both truck sheets: the lists, a new vehicle, a number close to a known one, the phone, no vehicle number, and what is saved.",
+        "R-085",
+        "117 passed, 0 failed (on the 25c code it stops)"
        ]
       ]
      }

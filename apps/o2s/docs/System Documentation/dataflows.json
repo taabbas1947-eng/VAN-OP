@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25c",
+ "ver": "2026-12-25d",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2596,6 +2596,55 @@
     },
     {
      "p": "No new field is stored."
+    }
+   ]
+  },
+  {
+   "id": "DF-24",
+   "title": "Level 1: the vehicle and the driver of a truck (2026-12-25d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-085"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn vhTrucks, vhAll, vhNear, vhVehBad, vhDrvBad, vhVehHTML, vhDrvHTML",
+    "fn mpGo, mpCreate, saveDispatch",
+    "tests/vehicle1225d.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Shipments",
+        "vehicle, driver, driverContact, dispatch, dc, client, destination",
+        "The lists",
+        "vhTrucks, vhAll"
+       ],
+       [
+        "The person planning",
+        "the press, or a new number, name or phone",
+        "The truck sheet",
+        "vhPick, vhDrv, vhType"
+       ],
+       [
+        "The truck sheet",
+        "vehicle, driver, driverContact",
+        "shipments",
+        "saveDispatch, mpCreate"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "No new field is stored, and no list of vehicles is kept."
     }
    ]
   }

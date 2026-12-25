@@ -9624,3 +9624,38 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - Not seen on a real phone, nor live.
 
 **Next:** Tahir commits and pushes; check live (read only). Then E14 (vehicle and driver from a list), options drawn first.
+
+## 25 Dec 2026: 2026-12-25c is live. RESUME HERE
+
+**Module:** O2S. Tahir pushed `c44a564`. Only this entry and `O2S-PENDING-LIST.md` changed after it: not committed, they go with the next build.
+
+**Checked live, 25 Dec 17:52, read only, nothing saved:** the served page is identical to the repo file; the build is 2026-12-25c. Packed lot inspection opened on PO 707 (Pulsate, 20 Kg, 60 bags waiting): nothing picked beforehand, Submit without an answer names the batch, 2.5 and 61 bags are refused, 40 bags shows 800 Kg. 2 lots wait for QA: PO 707 and COBO-2612-1658 (V-Transfarm, 57 Kg).
+
+**Change notes:** the first ones are read: Jawad 4, Zain 3. No truck correction (25a) has been made yet.
+
+**Not seen live:** a saved inspection with the new sheet, a real phone.
+
+**Next:** E14 (vehicle and driver from a list of past ones), options drawn first.
+
+## 25 Dec 2026: O2S 2026-12-25d, vehicle and driver pressed, not typed (E14). RESUME HERE
+
+**Module:** O2S. Built, not committed, not pushed. No migration.
+
+**Tahir, 25 Dec:** option 2: press the vehicle.
+
+**Built (`o2s.html`, block VEHICLE AND DRIVER, `vh...` functions), on Start shipment and Plan the truck:**
+- The vehicles on a DC of that day first (with that DC), then the last 5 of the customer, Find another, New vehicle, No vehicle number (N/A). Then the driver, name and phone together, or Another driver.
+- A new number 1 letter or number away from a known one is asked about. A phone needs 11 numbers (a landline can have 10).
+- The same vehicle on a second DC that day is shown, never stopped.
+- The lists are read from the trucks in the records. No register is kept, no new field, old records are not changed.
+- Change notes for Supply Chain, Supply Chain Officer and Warehouse. Guide, changelog and documentation: D-479, R-085, PF-38, LG-63, DF-24, DD-47.
+
+**Checked:** 223 files, 21,184 passed; the 3 known date-bound checks fail (nl1215a, nl1215b). New `vehicle1225d.test.js`, 117 checks with 500 random orders of presses, fails on 25c. 7 older tests got full vehicle numbers and phones, because the sheets now refuse short ones. Walked in the data copy of 23 Dec as Zain, to a saved truck: PTO 685 is asked about, PT 0685 with Lateef saved. 3 independent reviews; the last said do not push yet (the sheet could show 1 driver and save another). That and its smaller points were then fixed and tested, not reviewed again.
+
+**Known, left:**
+- A driver with no phone, a foreign phone, or a plate with no letters cannot be planned. In 266 trucks: 3 had N/A as the phone, none had such a plate.
+- Sent-back trucks and Edit a truck that left still take any typed vehicle or phone.
+- TAL 766 and TAL 786 look like 1 vehicle (3 trucks); nobody has said which is right.
+- Not seen on a real phone, nor live.
+
+**Next:** Tahir commits and pushes; check live (read only). Then E15 (trucks, smaller), options drawn first.

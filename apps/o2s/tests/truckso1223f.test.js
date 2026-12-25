@@ -37,7 +37,7 @@ const mod = f => { const s = base(); f(s); return s; };
 const first = (f, linked) => { load(mod(f || (() => {}))); w.__lk = linked; const r = run("packFirst(poLinesForBrand('Naya S Urea'),__lk)"); return r ? r.o.po + ' ' + r.why : ''; };
 
 const SO4 = 'SAL-ORD-2026-00315', BAD = 'SAL-ORD-2026-00325', LOCK = 'From the order. Is it wrong? Do not send the truck: ask the CFO or the COO to correct the order.';
-const truck = "{transportType:'VAN-delivered',vehicle:'TLA-9',driver:'Akram',driverContact:'0300',dest:'Sundar',date:evToday()}";
+const truck = "{transportType:'VAN-delivered',vehicle:'TLA 90',driver:'Akram',driverContact:'0300-1234567',dest:'Sundar',date:evToday()}";
 const W = (so, x) => mod(s => { s.orders[2].erpSo = s.orders[2].so = so; Object.assign(s.orders[2], x || {}); });
 const open1 = (so, x) => { load(W(so, x)); run("openDispatch('O4'); dispLineToggle(0); Object.assign(dispForm," + truck + ')'); };
 const typed = () => /<input type="text" value="[^"]*" oninput="(dispSet\('so'|mpOrderSet\(\d+,'so')/.test(sheet());

@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25c",
+ "ver": "2026-12-25d",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -4973,6 +4973,59 @@
     },
     {
      "p": "A run with no batch number has no buttons. Part of it is not shown when the run has less than about 2 bags. A part that would leave 0.5 Kg or L or less is refused, because a job opens only above that. If every bag is typed, a difference of up to 0.5 Kg (at most 1/20 of a pack) is cleared with it. The checks against the record show after a batch is picked, and are asked again when other batches are picked. The Kg and batch numbers of a run are kept as the sheet showed them; the latest records are fetched before the save, and if it is different then, the answer is taken away and nothing is saved. When the server cannot be reached, the save goes on without this check, unless an earlier save of the same browser has failed: then nothing is saved until that one is in. After 45 seconds with no full answer, nothing is saved and the inspector submits again. A failed inspection puts the whole of every picked run on hold, also when a part was inspected. The rest of the sheet (bags to open, checks, pass or fail) is not changed."
+    }
+   ]
+  },
+  {
+   "id": "LG-63",
+   "title": "How O2S knows a vehicle and a driver",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-085"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn vhTrucks, vhAll, vhNear, vhVehBad, vhDrvBad, vhVehHTML, vhDrvHTML",
+    "fn mpGo, mpCreate, saveDispatch",
+    "tests/vehicle1225d.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Same vehicle",
+        "Letters and numbers are the same; spaces, hyphens and small letters do not count. The spelling used most is shown."
+       ],
+       [
+        "Close to a known one",
+        "1 letter or number different, missing or extra, or 2 beside each other swapped; both have 4 or more."
+       ],
+       [
+        "An old slip",
+        "A number that came once or twice, is close to one that came more often, and had the same driver's phone. It is left out of the last 5 of the customer, and asked about when it is typed. It keeps its own number everywhere else."
+       ],
+       [
+        "Drivers of a vehicle",
+        "1 for each phone with 11 numbers, newest first, 3 at most. The name used most is shown."
+       ],
+       [
+        "Vehicle number",
+        "Letters and at least 2 numbers, 3 to 12 in all. N/A only by the button."
+       ],
+       [
+        "Phone",
+        "11 numbers, starting with 0; a landline can have 10. 92 in front is changed to 0. A mobile is written 03xx-xxxxxxx."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Cancelled trucks are not counted: a vehicle whose only DC was cancelled is typed again. The lists use the trucks in the records of all customers; the last 5 are of this customer only."
     }
    ]
   }

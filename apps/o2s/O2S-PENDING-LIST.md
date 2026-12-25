@@ -306,8 +306,8 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E11. RM check: nothing picked beforehand; a Partial with no amount refused. Built 24 Dec, 2026-12-24e (D-474, R-080), option 2, live since 24 Dec: raw material is asked by material, every Monday, from the recipes in C2M; no raw material stock in O2S. Needs the C2M recipe address (D-242) pushed too.
 - [x] E12. Edit a delivered truck: the DC number fixed; reason and approval for the rest. Built 25 Dec, 2026-12-25a (D-476, R-082), option 2; the driver, the driver's phone and the seal added the same day. Live since 25 Dec, checked.
 - [x] E13. Whole bags on trucks and stock moves, except bulk packs. Built 25 Dec, 2026-12-25b (D-477, R-083), option 1: a part bag is stopped and the nearest whole bags are offered on buttons. Live since 25 Dec, checked.
-- [x] E13a. The same whole-bag check where QA types the inspected Kg of a packed lot. Built 25 Dec, 2026-12-25c (D-478, R-084), option 2: QA presses All of it, Part of it or Not now for each batch, and types bags for a part. Not pushed.
-- [ ] E14. Vehicle and driver from a list of past ones; a warning when the same vehicle has a DC that day.
+- [x] E13a. The same whole-bag check where QA types the inspected Kg of a packed lot. Built 25 Dec, 2026-12-25c (D-478, R-084), option 2: QA presses All of it, Part of it or Not now for each batch, and types bags for a part. Live since 25 Dec, checked.
+- [x] E14. Vehicle and driver from a list of past ones; a warning when the same vehicle has a DC that day. Built 25 Dec, 2026-12-25d (D-479, R-085), option 2: the vehicle and the driver are pressed; a second DC that day is shown, not warned about. Not pushed.
 - [ ] E15. Trucks, smaller: a reason on Cancel; bags counted at loading; destination required; 20 and 25 ton sizes.
 - [ ] E16. No batch picked beforehand on Recycle, Merge and Add missing production; Pack from this batch on the Run card keeps its PO.
 - [ ] E17. Records that look wrong today (section 6 of the audit): ask Saad, Ismail, Majid and Jawad, then correct.

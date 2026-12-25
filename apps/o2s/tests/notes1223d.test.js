@@ -64,21 +64,18 @@ ok('the lab: the lot by its number', /1 lot waits for a COA: RUP26001-L8\./.test
 ok('the sample goes to its own KAM only, escaped', /Zheng&lt;b&gt;bang/.test(jobs('KAM', 'ali').join()) && !jobs('KAM', 'irfan').length);
 ok('nothing waiting is said plainly', /nothing is waiting for you/.test(run('rsNoteHTML("CFO","yawar")')));
 eq('a repeated line is counted', run('rsFew(["738 V","738 V","2 B"]).join()'), '738 V (2 lines),2 B'); ok('a long list is cut with a count', /<li>and 2 more<\/li><\/ul>$/.test(run('rsRows(["1","2","3","4","5","6","7","8"].map(function(x){return "a"+x}))')));
-/* a COA that was put right leaves the note */
+/* 25g: a record question is named on the note; the Tell Tahir lines are gone (the questions: recq1225g.test.js) */
 const coa = (st, r, no) => ({ coa: { status: st, batchNo: no, tests: [{ test: 'HA', result: r }] } });
-load({ batches: [{ id: 'B1', batchNo: 'HG26043', lots: [coa('approved', '7.16%')] }, { id: 'B2', batchNo: 'RUBS26005', lots: [{}, {}, coa('approved', '9', 'RUBS26006-L1')] }] });
-ok('Himayat: HG26043-L1; Masab: RUBS26005', /HG26043-L1/.test(txt(jobs('QCM'))) && /RUBS26005/.test(txt(jobs('AQCM'))));
-load({ batches: [{ id: 'B1', batchNo: 'HG26043', lots: [coa('approved', '40.71%')] }, { id: 'B2', batchNo: 'RUBS26005', lots: [{}, {}, coa('approved', '9', 'RUBS26005-L3')] }] });
-ok('put right: both leave', !/HG26043/.test(txt(jobs('QCM'))) && !/RUBS26005/.test(txt(jobs('AQCM'))));
+load({}, [{ role: 'QCM', label: 'Record question', rq: 'coa-hg26043', what: '' }, { role: 'CFO', label: 'Correct the record', rq: 'so-690-1', what: '' }]);
+ok('Himayat and Yawar: their question by its name', /Answer 1 question about a record that looks wrong\. It is on your Today:COA of HG26043-L1/.test(txt(jobs('QCM'))) && /Sales order number of PO/.test(txt(jobs('CFO'))) && !jobs('AQCM').length);
+load({}, []); ok('no question: no line', !jobs('QCM').length);
 /* the reviews of 23 Dec: wrong or impossible instructions */
-load({}, []); ok('DC 5310 shows 2 batches', /VP26021, 2,960 Kg and VP26020, 40 Kg/.test(txt(jobs('Warehouse'))) && !/not VP26021/.test(txt(jobs('Warehouse'))));
 ok('QA is not sent to a line only truck signers see; those who sign it are', brief.parts.every(p => /sent all the same/.test(p.what.join()) === (['t1', 't4'].indexOf(p.id) >= 0)));
 load({}, [{ role: 'Lab Rep', label: 'Lab QC', what: 'Lab COA \u2014 Pulsate RUP26001-L8' }, { role: 'Lab Rep', label: 'Lab QC', what: 'Lab COA \u2014 Pulsate RUP26001-L9', has: 1 }]);
 run('__jr=jrOf; jrOf=function(x){ return x.has?{}:null; }'); ok('a lot with a reason is not asked for a COA', /1 lot waits for a COA: RUP26001-L8\. Do not make a COA for a lot you have not tested/.test(txt(jobs('Lab Rep')))); run('jrOf=__jr');
 load({}, [{ role: 'AQCM', alsoRoles: ['QCM'], label: 'Review', what: 'Review COA \u2014 X HG26058-L3' }, { role: 'QCM', alsoRoles: ['AQCM'], label: 'Approve', what: 'Approve COA \u2014 X HG26058-L1' }]);
 ok('the AQCM reviews, the QCM approves', /Review or send back: HG26058-L3\./.test(txt(jobs('AQCM'))) && /Approve or send back: HG26058-L1\./.test(txt(jobs('QCM'))));
-load({}, []); run('TODAY=new Date("2027-01-11T07:00:00Z")');
-load({ batches: [{ id: 'B1', batchNo: 'HG26092', lots: [coa('approved', '42.43%')] }, { id: 'B2', batchNo: 'RUBS26005', lots: [{}, {}, coa('approved', '9', 'RUBS26006-L1')] }] }); ok('no Tell Tahir line is left after 10 Jan', brief.roles.every(r => !/tell Tahir/i.test(txt(jobs(r))))); load({}, []);
+load({}, []); load({ batches: [{ id: 'B1', batchNo: 'HG26092', lots: [coa('approved', '42.43%')] }, { id: 'B2', batchNo: 'RUBS26005', lots: [{}, {}, coa('approved', '9', 'RUBS26006-L1')] }] }); ok('no Tell Tahir line is left', brief.roles.every(r => !/tell Tahir/i.test(txt(jobs(r))))); load({}, []); run('TODAY=new Date("2027-01-11T07:00:00Z")');
 ok('lines O2S cannot check end on 10 Jan', ['Warehouse', 'Production', 'Production Manager', 'Supply Chain Officer'].every(r => !jobs(r).length)); run('TODAY=new Date("2026-12-24T07:00:00Z")');
 /* 2 briefs unsigned, 2 devices: the second is never signed with the parts of the first */
 load({}, []); as('KAM', 'ali', 'Muhammad Ali'); run('RS_BRIEFS.forEach(function(b){ if(["2026-12-23d","2026-12-15c"].indexOf(b.id)<0) state.readSigns.push({brief:b.id,user:"ali",id:b.id}); }); authed=function(){ return true; }; __tick=null; setInterval=function(f){ __tick=f; return 1; }; rsPending(); openReadSign();');
@@ -90,8 +87,8 @@ run('__ai=actionItems; actionItems=function(){ throw new Error("x"); }'); as('Su
 ok('a fault: the page still draws and sends them to Today', /open Today\. Your jobs are there/.test(els.rsPage.innerHTML)); run('actionItems=__ai; closeReadSign()');
 /* the note again, and who may read others */
 load({}, []); as('Supply Chain', 'saad'); run('els=0; __m=document.getElementById("modal"); __m.innerHTML=""; rsNoteOpen("Production Manager","majid","Abdul Majid")'); eq('nobody but the COO opens the note of another person', els.modal.innerHTML, '');
-as('COO', 'tahir'); run('rsNoteOpen("Production Manager","majid","Abdul Majid")'); ok('the COO does', /The note of Abdul Majid/.test(els.modal.innerHTML) && /VP26020/.test(els.modal.innerHTML));
-as('Warehouse', 'shoaib'); ok('Guide, My job keeps the note', /Your note of 21 to 23 December/.test(run('guideMyJob()')) && /DC 5310/.test(run('guideMyJob()')));
+as('COO', 'tahir'); run('rsNoteOpen("Production Manager","majid","Abdul Majid")'); ok('the COO does', /The note of Abdul Majid/.test(els.modal.innerHTML) && !/Tell Tahir/i.test(els.modal.innerHTML));
+as('Warehouse', 'shoaib'); ok('Guide, My job keeps the note', /Your note of 21 to 23 December/.test(run('guideMyJob()')) && !/Tell Tahir/i.test(run('guideMyJob()')));
 run('TODAY=new Date("2027-02-01T07:00:00Z")'); ok('until 31 Jan 2027', !/Your note of 21 to 23 December/.test(run('guideMyJob()')));
 /* older briefs still show their own text */
 ok('an older brief keeps its fixed text', run("rsDoHTML({id:'z',doNow:{'QCM':'Do x'}},'QCM','h')") === '<div class="rs-do"><b>What you do now:</b> Do x</div>');

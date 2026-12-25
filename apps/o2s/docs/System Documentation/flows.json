@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -3897,6 +3897,62 @@
        {
         "role": "Lab",
         "text": "Tests the new lot, or the output logged later.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-41",
+   "title": "A record that looks wrong is asked about",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-089"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn RQ, rqState, rqJobs",
+    "fn rqOpen, rqRender, rqSave",
+    "fn rqCardHTML",
+    "tests/recq1225g.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "O2S",
+       "The person who knows",
+       "The person who corrects",
+       "COO"
+      ],
+      "steps": [
+       {
+        "role": "O2S",
+        "text": "The record still looks as it did: a card on Today, Is this record right?",
+        "kind": "start"
+       },
+       {
+        "role": "The person who knows",
+        "text": "Looks at the paper or the bags. It is wrong: next step. It is right: writes how they know, and the question closes. I need to check: it comes back tomorrow at 7 in the morning.",
+        "kind": "decision",
+        "rule": "R-089"
+       },
+       {
+        "role": "The person who corrects",
+        "text": "The same person, or the one who has the right (A record to correct on Today). O2S opens the existing correction; its approvals stay as they are.",
+        "kind": "task",
+        "rule": "R-089"
+       },
+       {
+        "role": "O2S",
+        "text": "The record has changed: the question closes. A COA signed again with the same figure comes back.",
+        "kind": "task"
+       },
+       {
+        "role": "COO",
+        "text": "Reads Record questions on Today: how many are answered, who has not, and what each person said.",
         "kind": "end"
        }
       ]

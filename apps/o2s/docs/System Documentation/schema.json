@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -8170,6 +8170,80 @@
         "",
         "What the delivery said before it was taken back: was, via, note, issue, fix, at, by",
         "dtApply"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-63",
+   "title": "recAnswers (new in 2026-12-25g)",
+   "owner": "The person asked",
+   "rules": [
+    "R-089"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn RQ, rqState, rqJobs",
+    "fn rqOpen, rqRender, rqSave",
+    "fn rqCardHTML",
+    "tests/recq1225g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "1 row for each answer to a record question. Rows are never removed or changed; the newest answer of a question counts. I need to check never hides the answer that another person gave, and 2 different answers are both shown to the COO."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "RQ...",
+        "Record id",
+        "rqSave"
+       ],
+       [
+        "q, name",
+        "text",
+        "yes",
+        "",
+        "The question and its name when answered",
+        "rqSave"
+       ],
+       [
+        "how",
+        "text",
+        "yes",
+        "",
+        "wrong, right, check or done (printed and filed)",
+        "rqSave"
+       ],
+       [
+        "words",
+        "text",
+        "no",
+        "",
+        "What the person wrote",
+        "rqSave"
+       ],
+       [
+        "at, by",
+        "text, object",
+        "yes",
+        "",
+        "When, and who: {name, user, role}",
+        "rqSave"
        ]
       ]
      }

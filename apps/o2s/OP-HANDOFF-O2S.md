@@ -9708,3 +9708,58 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - Not seen on a real phone, nor live.
 
 **Next:** Tahir commits and pushes; check live (read only). Then E17 (records that look wrong today).
+
+**E16 pushed by Tahir (commit 2c20d83), 25 Dec:** the served page is identical to the repo file, build 2026-12-25f. The new screens were not looked at on the live data: Claude in Chrome was not connected and the built-in browser is not signed in. Still to do, read only.
+
+### 25 Dec 2026: E17, the records checked (nothing built, nothing changed in O2S)
+
+MODULE: O2S. Read only, on the data copy of 23 Dec 2026, 14:26. Claude in Chrome was not connected, so today's records were not seen.
+
+**Answered by the records, nothing to correct**
+- COAs RUBS26005-L3 and L4 (named RUBS26006-L1 and L2): they match the bags. 10,000 Kg went into bags numbered RUBS26005 and 8,600 Kg into bags numbered RUBS26006; the shift note splits lot 2 as 4,900 and 2,900.
+- HG26092, VU26093, VU26094 (Sulfur Coated Urea): VU26192, VU26193 and VU26194 mistyped. Q.C. numbers PQ0818, 0819 and 0820 follow each other and no VU26192 to 26194 exists. Shipped, so the numbers are locked and stay. The bags carry the customer's own numbers.
+- UKL226006, VP260016, NS260005, "FK 26018", "VLM 26001", "VLNPK26004.": shipped or used, so they stay. The numbers without the slip are other batches already in use.
+- PK6200 packed 30 Oct is right (Majid's own reason; the lab had the sample on 31 Oct). The batch dates of 2 and 3 Nov are late entries. FK 26018 and FK26018 are 1 batch (same Q.C. No. and same sample).
+- 4224000021 at 3,230: right for the 24,200 Kg packed on that line. Yawar wrote on 21 Dec that 3,450 also applies to this PO; 1,000 Kg of that line is still unpacked at 3,230.
+- 711 Basic 100,000: fits the other new Rudolf orders of 10 Nov; raw material for 70,000 Kg was CFO approved on 27 Nov.
+- 7 packing runs on DCs for more than they held: the extra equals the runs that are on no DC, PO by PO. DC 122: likely all HG26032. Enroot DCs 5228 and 5243: same batch and bag number. DC 79: likely HG26025, same bag number. DCs 88 and 89: the 8,000 Kg missing is HG26026, and which later truck took it is not known.
+
+**Still needs a person**
+- Himayat: COA HG26043-L1 (humic acid and K2O swapped; L2 has them the right way round), COA FK26018-L1 (59.83%; the 8 other results are 50.26 to 50.83), COA HG26092-L1 (42.43%; the 41 others are 32.13 to 32.54). All shipped, so a corrected COA must reach the customer. On his note since 23 Dec.
+- Ismail: PUR-ORD-2026-00690-1, SO 00315 on the order, 00325 on DC 5258. 00315-1 is Maxim 22868, and the 3 other BKK orders of that day are 00326 to 00328, so 00325 is very likely right.
+- Yawar: VL-Boron on VG-VC-2607-1160, 19 Kg at 0.001. Other Vgreen VL-Boron orders: 1,419 to 1,476.
+- Jawad: PK6869, 10,010 Kg in 40 Kg bags. 10,000 went on DC 5309; 10 Kg are left on the record.
+- Saad: DC 5357 to PO 710 (known).
+
+**New, seen on the way:** 2 Max Phos runs of 22867 (PK4928 5,121 Kg, PK4926 569 Kg) are part bags; together 5,690 Kg, 569 whole bags. COA HG26055-L1 shows the sample received on 15 Oct for a batch made on 19 Nov.
+
+**Next:** Tahir picks how the people are asked (3 options drawn 25 Dec; option 2, a question card on the person's Today, recommended). Not pushed, not committed.
+
+### 25 Dec 2026: E17 built, O2S asks the person who knows (2026-12-25g, D-482, R-089)
+
+MODULE: O2S. Tahir picked option 2. Not pushed, not committed.
+
+**What it does**
+- A record that looks wrong is a question on the Today of the person who knows, with its figures and 3 answers: wrong, right, I need to check. Wrong opens the correction that already exists; if that person may not correct it, the answer goes to the one who may, as A record to correct. Right needs how they know. Check returns the next morning at 7.
+- 8 questions: 3 COAs (Himayat), 1 sales order number (Ismail, corrected by Yawar), 1 price (Yawar), 10 Kg of RUKH26008 (Jawad or Ali), Kg made of VP26020 (Majid), paper of DC 5310 (Shoaib). To add one: 1 row in `RQ`.
+- Tahir's Today: Record questions, n of m answered, who has not, how often it was put off, and 2 different answers side by side.
+- The Tell Tahir lines are off the 23 Dec note. Answers are in `state.recAnswers`; no record is changed by an answer. No migration.
+- Also: a corrected invoice price now carries the price per pack and the totals of the order. Before, the printed PO kept the old total.
+
+**Review: 2 independent readers, 24 findings, each checked.** Fixed: the question on HG26043-L1 never closed after a right correction (7.16% is the right K2O); the sheet said Signed as FIT, the COA is UNFIT accepted by Fahim; "Supply Chain answers for the 10 Kg later" was untrue; order totals; an answer given meanwhile by a colleague was hidden; an alert at midnight; a bare "Done."; the cover of the QCM saw nothing; button names that did not say they save; VP26020 now shows the 200 Kg of the shift and can be answered with less.
+
+**Correction to the entry above (RUBS26005):** the 2 COAs named RUBS26006 cover 5,700 Kg, but 8,600 Kg went into bags numbered RUBS26006. The other 2,900 Kg came from lot 2, whose COA is named RUBS26005-L2 (Q.C. No. TP0643). A customer who matches the bag number to the COA finds 2,900 Kg without one. Nobody is asked about it yet. Also, the reason for the number HG26092 is a strong inference, not confirmed by a person.
+
+**Known, left**
+- No tool takes the 10 Kg off PK6869; the answer is only recorded and shown to the COO.
+- Nobody gets a job to send the customer the corrected COA; the sheet and the COO's card say it. Who sends COAs to customers was not asked.
+- The sales order number printed on DC 5258 does not change.
+- The questions do not escalate; the COO's card counts the days.
+- Orders whose price was corrected before this build keep their old total until the next price correction.
+- The 8 records were read on the data copy of 23 Dec. A record corrected since then closes its question by itself. Not seen live or on a real phone.
+
+**Tests:** recq1225g 69 passed (fails on 25f); full suite 226 files, 21,503 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Walked on the data copy: all 8 questions, every answer, up to the corrected record.
+
+**Files:** o2s.html, notify-routes.js, tests (recq1225g new; notes1223d, certremove), System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only (E16 too). Then E19.

@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "225",
+        "226",
         ""
        ]
       ]
@@ -1408,6 +1408,12 @@
         "Recycle, rework and missing production ask for the batch; a finished batch is asked about; the new lot; Pack from this batch keeps its PO.",
         "R-088",
         "74 passed, 0 failed (fails on 25e)"
+       ],
+       [
+        "recq1225g.test.js",
+        "A question about a record: who is asked, the 3 answers, the correction opens, the COO's card.",
+        "R-089",
+        "69 passed, 0 failed (fails on 25f)"
        ]
       ]
      }

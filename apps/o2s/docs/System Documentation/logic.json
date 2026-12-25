@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1143,6 +1143,20 @@
         "Approve write-off",
         "Plant Manager",
         "a loss of more than 100 Kg/L and more than 5% of the batch was asked for (lossAsks, pending); COO after 2 days",
+        "",
+        ""
+       ],
+       [
+        "Record question",
+        "The role that knows",
+        "a record still looks wrong and there is no answer (RQ, recAnswers); no escalation, the COO sees a card",
+        "",
+        ""
+       ],
+       [
+        "Correct the record",
+        "The role that corrects",
+        "the answer was: it is wrong",
         "",
         ""
        ],
@@ -5148,6 +5162,68 @@
     },
     {
      "p": "Missing production has no fixed limit. O2S asks once before saving when the batch would pass 115% of its plan, when the date is before the batch was opened, or when a lot of the same date, shift and in-charge is already on it. Rework or diverted material on a batch made for POs is refused above what those POs still need. When the batch was closed by someone else in the meantime, nothing is saved."
+    }
+   ]
+  },
+  {
+   "id": "LG-66",
+   "title": "Record questions: when they open and close",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-089"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn RQ, rqState, rqJobs",
+    "fn rqOpen, rqRender, rqSave",
+    "fn rqCardHTML",
+    "tests/recq1225g.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "State",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "No question",
+        "The record is not found."
+       ],
+       [
+        "Open",
+        "The record still has the figure that looked wrong, and there is no answer; or the answer was I need to check and it is past 7 in the morning of the next day."
+       ],
+       [
+        "Check",
+        "I need to check was pressed. It lasts until 7 in the morning of the next day. It never hides the answer that another person gave."
+       ],
+       [
+        "Wrong",
+        "The newest answer is wrong and a correction exists: the job A record to correct goes to the role that corrects. While a production fix waits for the Plant Manager, nobody is asked."
+       ],
+       [
+        "Told",
+        "The newest answer is wrong and O2S has nothing to correct it with. The COO reads it on Today."
+       ],
+       [
+        "Right",
+        "The newest answer is right. The record stays."
+       ],
+       [
+        "Fixed",
+        "The figure has changed, or the paper was marked printed and filed. A COA is judged by the test by name."
+       ],
+       [
+        "With the lab",
+        "The COA was superseded and is not signed again yet. It is not counted as answered."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The COO can answer any question; the answer carries the COO's name. The jobs cannot be deferred, are not asked for a reason and do not escalate: the COO's card shows how many days each has waited. The card stays 14 days after the last answer."
     }
    ]
   }

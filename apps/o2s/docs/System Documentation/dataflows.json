@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2750,6 +2750,59 @@
         "the same, with batchNo",
         "productionLog (recon), corrections",
         "dfSubmitProduction, recordBackfill"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-27",
+   "title": "Level 1: questions about records (2026-12-25g)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-089"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn RQ, rqState, rqJobs",
+    "fn rqOpen, rqRender, rqSave",
+    "fn rqCardHTML",
+    "tests/recq1225g.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "batches (lots, COA), orders, shipments, packingLog",
+        "the figures of the record and of others like it, read only",
+        "the question sheet",
+        "RQ facts, rqOthers"
+       ],
+       [
+        "The person asked",
+        "answer, words, time",
+        "recAnswers, actionLog",
+        "rqSave"
+       ],
+       [
+        "The person asked, or who corrects",
+        "the correction itself",
+        "the record, corrections",
+        "openCorrect, openPfx (unchanged)"
+       ],
+       [
+        "recAnswers",
+        "how many answered, who has not",
+        "COO, Today",
+        "rqCardHTML"
        ]
       ]
      }

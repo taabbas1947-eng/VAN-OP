@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25f",
+ "ver": "2026-12-25g",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24612,6 +24612,47 @@
     },
     {
      "p": "Not chosen: only emptying the list (it does not warn about a finished batch), and taking bulk off Add missing production (a closed batch would have to be reopened for every late entry). In the same build: Pack from this batch and Pack from base in What to make keep their PO."
+    }
+   ]
+  },
+  {
+   "id": "D-482",
+   "title": "O2S asks the person who knows about a record that looks wrong (2026-12-25g)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-089"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn RQ, rqState, rqJobs",
+    "fn rqOpen, rqRender, rqSave",
+    "fn rqCardHTML",
+    "tests/recq1225g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: 15 records that looked wrong were on a list. Some were lines on the sign-in note of 23 December that ended with Tell Tahir, so people had to send him messages, and nobody saw who had answered. Checked on the data copy of 23 Dec 2026: 7 of them needed a person."
+    },
+    {
+     "p": "Decided (option 2): each record is a question on the Today of the person who knows, with its figures and 3 answers. The answer changes no record: a mistake opens the correction that already exists, with its own rights and approvals. The COO sees on Today how many are answered and who has not answered."
+    },
+    {
+     "p": "8 questions in this build: COA of HG26043-L1, FK26018-L1 and HG26092-L1 (QCM); the sales order number of PUR-ORD-2026-00690-1 (Finance Desk, corrected by the CFO); the invoice price of VL-Boron on VG-VC-2607-1160 (CFO); 10 Kg of RUKH26008 (Production); the Kg made of VP26020 (Production Manager); the paper of DC 5310 (Warehouse)."
+    },
+    {
+     "p": "Taken off the note without a question, because the records answer them: the 2 entries of 3,500 Kg on VU26196 are 2 runs (2 beds, 2 lab samples with different results, and 6,425 Kg were packed, more than 1 run); HG26092 is VU26192 written with the wrong letters (it has left VAN, so it stays); the COAs of RUBS26005 lots 3 and 4 match the numbers on the bags."
+    },
+    {
+     "p": "Left: O2S has no way to take the 10 Kg of RUKH26008 off its packing. If they are not there, Supply Chain answers The bags are not here when PO 710 is closed."
+    },
+    {
+     "p": "After the review of 25 Dec: a COA is judged by the test by name (7.16% is wrong for humic acid and right for K2O); a superseded COA stays on the COO's card until it is signed again; an answer given on a sheet that somebody else answered meanwhile is not saved, and the person is told; the question returns at 7 in the morning, so no phone rings at midnight; the person who covers the QCM's leave can answer, and the QCM corrects."
+    },
+    {
+     "p": "In the same build: when the invoice price of an order line is corrected, the price per pack and the subtotal, FED and total of the order follow, worked out as on New PO. Before, the printed PO kept the old total."
+    },
+    {
+     "p": "Not covered: nobody gets a job to send the customer the new COA (the sheet and the COO's card say it); O2S has no way to take the 10 Kg of RUKH26008 off its packing."
     }
    ]
   }

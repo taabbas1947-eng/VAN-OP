@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -20944,7 +20944,7 @@
        ],
        [
         "What it is",
-        "1 report in Reports, Production, beside Production by shift: every production entry (Log shift output, and Add missing production under Correct a record, shown as Produced and marked as a correction by the role that typed it, with no batch number and no time) and every packing entry, with Kind (Produced or Packed), date, shift, in-charge, batch, product, PO and client, Kg/L, packs, who typed it and the date and time it was typed, and a mark."
+        "1 report in Reports, Production, beside Production by shift: every production entry (Log shift output, and Add missing production under Correct a record, shown as Produced and marked as a correction by the role that typed it, with no batch number (bulk has one since 2026-12-25f, D-481) and no time) and every packing entry, with Kind (Produced or Packed), date, shift, in-charge, batch, product, PO and client, Kg/L, packs, who typed it and the date and time it was typed, and a mark."
        ],
        [
         "Views",
@@ -20996,7 +20996,7 @@
        ],
        [
         "Known, left as it is",
-        "An Add missing production backfill does not record which batch it went into (dfSubmitProduction raises an open bulk batch of that base, or makes a new one with no number), so it stands as its own row in By batch; the batch's own row does not include it in Produced, but its Left to pack now does. The row is marked as a correction. A Night shift dated tomorrow shows from tomorrow, as on Production by shift."
+        "An Add missing production backfill does not record which batch it went into (dfSubmitProduction raises an open bulk batch of that base, or makes a new one with no number; since 2026-12-25f the batch is asked and written, see D-481), so it stands as its own row in By batch; the batch's own row does not include it in Produced, but its Left to pack now does. The row is marked as a correction. A Night shift dated tomorrow shows from tomorrow, as on Production by shift."
        ]
       ]
      }
@@ -24585,6 +24585,33 @@
     },
     {
      "p": "In the same build: a reason for every cancelled truck (16 cancels in the log, none with one); 20 and 25 ton (37 of 175 trucks marked 10 ton carried more, up to 25,842 Kg); the destination is pressed and cannot be empty (no truck had it empty)."
+    }
+   ]
+  },
+  {
+   "id": "D-481",
+   "title": "O2S never picks the batch (2026-12-25f)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-088"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bpBtn, bpSub, bpAsk, bpStop",
+    "fn submitDivert, submitRework",
+    "fn dfProdBatch, dfProdLot, dfSubmitProduction",
+    "fn openPackOnLine",
+    "tests/batchpick1225f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: Recycle and Merge opened with the first open batch picked and all the Kg filled in. Add missing production added to the first open batch of the base without saying which, a rework pool included, and made no lot, so the lab could not test it. In the data copy of 23 Dec 2026 none of the 3 had ever been used; 3,970 Kg of NP 6.32 rework waited, with NP26010 (24,000 of 24,000 Kg made) picked for it."
+    },
+    {
+     "p": "Decided (option 2): the batch is pressed from buttons that show its state; a finished batch is asked about once; the Kg starts empty; missing production makes a lot for the lab. After 2 independent reviews on 25 Dec 2026: the questions on 115%, the date and the same shift; the limit for a batch made for a PO; and the added lot kept apart from logged shift entries."
+    },
+    {
+     "p": "Not chosen: only emptying the list (it does not warn about a finished batch), and taking bulk off Add missing production (a closed batch would have to be reopened for every late entry). In the same build: Pack from this batch and Pack from base in What to make keep their PO."
     }
    ]
   }

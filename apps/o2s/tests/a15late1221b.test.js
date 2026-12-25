@@ -70,7 +70,7 @@ function runDiv(date, l, mode) {
   const sb = base({ divForm: { poolId: 'P', mode: mode || 'pack', qty: 200, bid: 'B2', brand: 'Enrich', oid: 'O', lid: 'L', price: '', priceOk: false, shift: 'Morning', incharge: 'Faisal Nadeem', date, printedMfg: '2026-12' } }, l);
   sb.state.batches.push({ id: 'P', base: 'Potassium Humate', plannedKg: 400, pool: true, sources: [{ batch: 'B', batchNo: 'HG26038', kg: 400 }] });
   sb.state.batches.push({ id: 'B2', batchNo: 'HG26040', base: 'Potassium Humate', plannedKg: 1000, status: 'open' });
-  vm.runInContext(g('consumeDivertSources') + '\n' + g('submitDivert') + '\nsubmitDivert();', sb); return sb; }
+  vm.runInContext(['bpDone','bpName','bpStop','bpPoStop','divTargets'].map(g).join('\n') + '\n' + g('consumeDivertSources') + '\n' + g('submitDivert') + '\nsubmitDivert();', sb); return sb; }
 { const sb = runDiv('2026-12-08');
   eq('Divert: bags packed before the close day are taken', L0(sb).packed, 600);
   eq('...the pool gives them up', sb.state.batches[1].plannedKg, 200);

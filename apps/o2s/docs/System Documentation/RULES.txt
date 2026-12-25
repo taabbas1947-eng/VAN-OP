@@ -85,3 +85,4 @@ R-084	How much of a packed lot was inspected
 R-085	Picking the vehicle and the driver
 R-086	Bags counted before the gate pass
 R-087	Cancelling a truck
+R-088	Which batch material goes into

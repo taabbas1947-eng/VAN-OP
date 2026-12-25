@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4238,6 +4238,50 @@
         "Why a truck was cancelled",
         "plan: the customer changed the plan. nocome: the truck did not come. wrong: wrong PO, product or quantity. twice: entered twice. other: in words. count: none of the product was on the truck at the count.",
         "shipments cancelWhy"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-49",
+   "title": "Into a batch: the words (2026-12-25f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-088"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bpBtn, bpSub, bpAsk, bpStop",
+    "fn submitDivert, submitRework",
+    "fn dfProdBatch, dfProdLot, dfSubmitProduction",
+    "fn openPackOnLine",
+    "tests/batchpick1225f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Finished batch",
+        "An open batch with its whole plan made.",
+        "batches producedKg, plannedKg"
+       ],
+       [
+        "Not packed yet",
+        "Kg made less Kg packed and Kg written off. Not the same as cleared to pack.",
+        "batches producedKg, packedKg"
+       ],
+       [
+        "Missing production",
+        "Bulk made but never entered; on the production record it is marked as a correction, with its batch number since 2026-12-25f.",
+        "productionLog recon"
        ]
       ]
      }

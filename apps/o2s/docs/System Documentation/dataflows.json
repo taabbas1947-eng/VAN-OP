@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2702,6 +2702,54 @@
         "the reason",
         "shipments cancelWhy",
         "ctGo, cancelShip"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-26",
+   "title": "Level 1: material into a batch (2026-12-25f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-088"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bpBtn, bpSub, bpAsk, bpStop",
+    "fn submitDivert, submitRework",
+    "fn dfProdBatch, dfProdLot, dfSubmitProduction",
+    "fn openPackOnLine",
+    "tests/batchpick1225f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Rework or divert pool",
+        "Kg by source batch",
+        "batches reworkInputKg, reworkedFrom, recycledInputKg, recycledFrom, plannedKg",
+        "submitRework, submitDivert"
+       ],
+       [
+        "Production Manager or Plant Manager",
+        "Kg, date, shift, in-charge, batch",
+        "batches producedKg, lots[]",
+        "dfSubmitProduction, dfProdLot"
+       ],
+       [
+        "Production Manager or Plant Manager",
+        "the same, with batchNo",
+        "productionLog (recon), corrections",
+        "dfSubmitProduction, recordBackfill"
        ]
       ]
      }

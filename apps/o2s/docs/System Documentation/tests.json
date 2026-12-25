@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "224",
+        "225",
         ""
        ]
       ]
@@ -1402,6 +1402,12 @@
         "The bag count before the gate pass (same, fewer, more, none, 2 batches, 400 random orders), the cancel reasons, the truck sizes and the destination.",
         "R-086, R-087",
         "90 passed, 0 failed (on the 25d code it stops)"
+       ],
+       [
+        "batchpick1225f.test.js",
+        "Recycle, rework and missing production ask for the batch; a finished batch is asked about; the new lot; Pack from this batch keeps its PO.",
+        "R-088",
+        "74 passed, 0 failed (fails on 25e)"
        ]
       ]
      }

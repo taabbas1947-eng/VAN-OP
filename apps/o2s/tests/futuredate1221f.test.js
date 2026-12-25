@@ -7,16 +7,17 @@ const H = require('./harness.js');
 const vm = require('vm');
 const { ok, eq, report, grab, html } = H;
 const g = n => { try { return grab(n); } catch (e) { return ''; } };
-const REAL = ['evToday', 'evTomorrow', 'dfDateRefusal21e', 'dfSubmitProduction', 'dfFormHtml', '_pe'].map(g).join('\n');
+const REAL = ['evToday', 'evTomorrow', 'dfDateRefusal21e', 'dfSubmitProduction', 'dfProdBatch', 'dfProdBatches', 'dfProdBatchHTML', 'dfProdLot', 'bpDone', 'bpName', 'bpSub', 'bpSort', 'bpBtn', 'bpAsk', 'bpStop', '_bnoKey', 'fyKey', 'dfFormHtml', '_pe'].map(g).join('\n');
 
 function sandbox(form) {
   const sb = { console, toasts: [], _n: 0, TODAY: new Date('2026-12-21T05:00:00Z'), fmt: String, DF_OFF_MSG: 'off', BULK_BASES: ['Potassium Humate'],
     dfOn: () => true, dfMay: () => true, dfReasonOk: () => true, screenEditOK: () => true, dfWho: () => '',
     recordBackfill: () => { sb.backfilled = (sb.backfilled || 0) + 1; }, save: () => { sb.saved = 1; }, dfBack: () => {}, render: () => {},
     nid: p => p + (++sb._n), _uid: p => p + (++sb._n), dfHead: t => '<h3>' + t + '</h3>', dfPOSelect: () => '', dfLineSelect: () => '', dfReasonField: () => '',
-    dfForm: Object.assign({ kind: 'bulk', base: 'Potassium Humate', qty: 500, shift: 'Morning', incharge: 'Faisal Nadeem', reason: 'missed entry' }, form),
+    dfForm: Object.assign({ kind: 'bulk', base: 'Potassium Humate', qty: 500, shift: 'Morning', incharge: 'Faisal Nadeem', reason: 'missed entry', pbNew: true, pbNo: 'HG26001' /* 2026-12-25f: the batch is asked */ }, form),
     state: { role: 'Plant Manager', currentUser: { name: 'Fahim' }, masters: { shifts: ['Morning', 'Evening', 'Night'], incharges: ['Faisal Nadeem'] },
       productionLog: [], batches: [], orders: [{ id: 'O', po: 'P1', lines: [{ id: 'L', brand: 'Enrich', base: 'Potassium Humate', ordered: 1000, produced: 0, packed: 0 }] }] } };
+  Object.assign(sb, { qsEsc: String, tinyDay: String, batchOwnerInFY: () => null, batchNearGate: () => '', validateBatchNo: () => true });
   sb.toast = m => { sb.toasts.push(m); return undefined; };
   vm.createContext(sb); vm.runInContext(REAL, sb); return sb; }
 const run = f => { const sb = sandbox(f); vm.runInContext('dfSubmitProduction()', sb); return sb; };

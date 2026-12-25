@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -3836,6 +3836,67 @@
        {
         "role": "Supply Chain or Warehouse",
         "text": "The reviewer and then the Plant Manager see who counted and any correction.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-40",
+   "title": "Material goes into a batch: rework, diverted, or missing production",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-088"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bpBtn, bpSub, bpAsk, bpStop",
+    "fn submitDivert, submitRework",
+    "fn dfProdBatch, dfProdLot, dfSubmitProduction",
+    "fn openPackOnLine",
+    "tests/batchpick1225f.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Production Manager",
+       "O2S",
+       "Lab"
+      ],
+      "steps": [
+       {
+        "role": "Production Manager",
+        "text": "Material pools: Call material or Recycle. Or Correct a record, Production, Bulk base, for production never entered.",
+        "kind": "start"
+       },
+       {
+        "role": "Production Manager",
+        "text": "Which batch? an open batch: press it; its own number (rework) or a batch O2S does not have (missing production): write the number.",
+        "kind": "decision",
+        "rule": "R-088"
+       },
+       {
+        "role": "O2S",
+        "text": "Batch made in full? yes: asks once more; no: goes on.",
+        "kind": "decision",
+        "rule": "R-088"
+       },
+       {
+        "role": "Production Manager",
+        "text": "Writes the Kg and saves.",
+        "kind": "task"
+       },
+       {
+        "role": "O2S",
+        "text": "Rework or diverted: the plan of the batch goes up by the Kg and the pool goes down. Missing production: the Kg made go up, with a new lot.",
+        "kind": "task"
+       },
+       {
+        "role": "Lab",
+        "text": "Tests the new lot, or the output logged later.",
         "kind": "end"
        }
       ]

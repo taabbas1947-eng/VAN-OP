@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25e",
+ "ver": "2026-12-25f",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -3823,7 +3823,7 @@
        ],
        [
         "Produced row from a backfill",
-        "Correct a record > Add missing production writes only to productionLog (recon:true): each such row with Kg above 0 is a Produced row marked Correction by (the role it saved), no batch number, no time; it stands as its own row in By batch and joins its base product in By product",
+        "Correct a record > Add missing production writes to productionLog (recon:true), and for bulk to its batch (a lot, since 2026-12-25f): each such row with Kg above 0 is a Produced row marked Correction by (the role it saved), with its batch number for bulk since 2026-12-25f, no time; it stands as its own row in By batch and joins its base product in By product",
         "productionLog (recon)"
        ],
        [
@@ -5093,6 +5093,61 @@
     },
     {
      "p": "A product with no pack size on the truck is not counted. The latest records are fetched before bags go back to a run; when the server cannot be reached, nothing is saved. Trucks that already have a gate pass are not asked. The counts stay when the sheet is closed and opened again by the same person, while nothing on the truck changed. The gate pass sheet does not show the number on the DC until a count is different, but the loading sheet and the DC itself do."
+    }
+   ]
+  },
+  {
+   "id": "LG-65",
+   "title": "Which batch: what is offered, asked and refused",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-088"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bpBtn, bpSub, bpAsk, bpStop",
+    "fn submitDivert, submitRework",
+    "fn dfProdBatch, dfProdLot, dfSubmitProduction",
+    "fn openPackOnLine",
+    "tests/batchpick1225f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Offered for rework and diverted material",
+        "Open batches of the same base that are not a pool, a by-product or voided. Still being made first, then finished, the newest first."
+       ],
+       [
+        "Offered for missing production",
+        "Open bulk batches of that base, a reopened reconciled one too (it is then no longer reconciled; what was written off stays). A batch made for a PO is not offered: Log output on that batch is used, with the day it was made."
+       ],
+       [
+        "Finished",
+        "Kg made is the plan or more (0.5 Kg allowed). Yes must be pressed for that batch; pressing another batch asks again."
+       ],
+       [
+        "A number written for missing production",
+        "Of an open batch: it is pressed in the list. Of a closed batch: refused, the Plant Manager reopens it. A batch of the same base is found whatever its financial year. Of another product or a PO batch: refused. Used on bags this financial year: refused. New: a closed batch with that number is made."
+       ],
+       [
+        "The new lot",
+        "The next lot number of the batch, with no lab report yet. An old batch with Kg made and no lots gets no lot; its 1 lab report stays for the Kg made before, so the added Kg are not cleared to pack. The lot carries recon: Fix production and Remove never match it to a logged shift entry, nor a logged lot to its record."
+       ],
+       [
+        "Pack from this batch",
+        "Opens on the PO line of the run card, when that line still needs packing and the batch is not made only for other POs. Otherwise the button says Pack for another PO and no PO is picked. Batch, PO and product can be changed."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Missing production has no fixed limit. O2S asks once before saving when the batch would pass 115% of its plan, when the date is before the batch was opened, or when a lot of the same date, shift and in-charge is already on it. Rework or diverted material on a batch made for POs is refused above what those POs still need. When the batch was closed by someone else in the meantime, nothing is saved."
     }
    ]
   }

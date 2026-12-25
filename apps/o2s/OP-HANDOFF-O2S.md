@@ -9682,3 +9682,29 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - Not seen on a real phone, nor live.
 
 **Next:** Tahir commits and pushes; check live (read only). Then E16 (no batch picked beforehand on Recycle, Merge, Add missing production), options drawn first.
+
+**E15 pushed by Tahir (commit c0b0961) and checked live, 25 Dec, read only, nothing saved:** the served page is identical to the repo file, build 2026-12-25e. No truck was waiting, so DC 5365 was set back to loading in the checking tab only: the count sheet, "The DC says 1,000 bags. Count again.", the 5 cancel reasons, 20 and 25 ton and the destination buttons all show. Not seen yet: a real count by the team, a real phone.
+
+## 25 Dec 2026: O2S 2026-12-25f, O2S no longer picks the batch (E16). RESUME HERE
+
+**Module:** O2S. Built, not committed, not pushed. No migration.
+
+**Tahir, 25 Dec:** option 2: press the batch.
+
+**Built (`o2s.html`, block WHICH BATCH, `bp...` functions; `dfProd...` for missing production):**
+- Call material (rework), Recycle and Add missing production (bulk) ask which batch. Nothing is pressed beforehand, the Kg starts empty, a finished batch is asked about once.
+- Rework or diverted material on a batch made for a PO: only up to what the PO still needs.
+- Missing production makes a new lot for the lab and writes the batch number on the production record. Another batch: write its number. A closed batch is reopened by the Plant Manager first (a reconciled one too). O2S asks once when the batch would pass 115% of its plan, when the date is before the batch was opened, or when the same shift is already on it.
+- The added lot carries `recon`. Fix production and Remove never match it to a logged shift entry, nor the other way round.
+- Pack from this batch on the Run card, and Pack from base in What to make, keep the PO and the product. When the line needs nothing more, or the batch is made only for other POs, the button says Pack for another PO.
+- Change notes for Production, Production Manager and Plant Manager. Guide, changelog and documentation: D-481, R-088, PF-40, LG-65, DF-26, DD-49.
+
+**Checked:** 225 files, 21,392 passed; the 3 known date-bound checks fail (nl1215a, nl1215b). New `batchpick1225f.test.js`, 74 checks; it does not pass on 25e. 3 older tests changed: 2 load the new helpers, `shell.test.js` looks for the new Pack button. Walked on the data copy of 23 Dec as Majid: the NP 6.32 pool of 3,970 Kg, NP26010 asked about, saved after Yes; missing production lists the 4 open Potassium Humate batches; Pack opened on its own PO. 2 independent reviews found 2 ways to change a logged shift's entry by mistake, a loop on reconciled batches and smaller points; these were fixed and tested, and the reviewer's own fault scripts are clean, but the fixes were not reviewed again.
+
+**Known, left:**
+- Refusing a closed batch makes no job for the Plant Manager; the form is lost when the screen is left.
+- Add missing production, Against a PO, still adds to the order only, not to a batch (as before).
+- The old words Call material, Call rework and RECONCILE are unchanged.
+- Not seen on a real phone, nor live.
+
+**Next:** Tahir commits and pushes; check live (read only). Then E17 (records that look wrong today).

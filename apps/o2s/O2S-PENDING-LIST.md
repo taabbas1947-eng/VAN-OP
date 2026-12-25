@@ -309,7 +309,7 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E13a. The same whole-bag check where QA types the inspected Kg of a packed lot. Built 25 Dec, 2026-12-25c (D-478, R-084), option 2: QA presses All of it, Part of it or Not now for each batch, and types bags for a part. Live since 25 Dec, checked.
 - [x] E14. Vehicle and driver from a list of past ones; a warning when the same vehicle has a DC that day. Built 25 Dec, 2026-12-25d (D-479, R-085), option 2: the vehicle and the driver are pressed; a second DC that day is shown, not warned about. Not pushed.
 - [x] E15. Trucks, smaller: a reason on Cancel; bags counted at loading; destination required; 20 and 25 ton sizes. Built 25 Dec, 2026-12-25e (D-480, R-086, R-087), option 2: the count is written before the gate pass; fewer bags correct the DC. Not pushed.
-- [ ] E16. No batch picked beforehand on Recycle, Merge and Add missing production; Pack from this batch on the Run card keeps its PO.
+- [x] E16. No batch picked beforehand on Recycle, Merge and Add missing production; Pack from this batch on the Run card keeps its PO. Built 25 Dec, 2026-12-25f (D-481, R-088), option 2: the batch is pressed, a finished batch is asked about, the Kg starts empty. Not pushed.
 - [ ] E17. Records that look wrong today (section 6 of the audit): ask Saad, Ismail, Majid and Jawad, then correct.
 - [x] E18. The same walk for QA, Lab, Finance, KAM, CFO, Plant Manager and COO. Done 22 Dec 2026: E19 to E34.
 - [ ] E19. New order: compare the quantity with the customer's last orders, show the order value, send a big jump to the CFO. Today 10 times the quantity saves with no question.

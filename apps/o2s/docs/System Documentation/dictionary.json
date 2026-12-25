@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25b",
+ "ver": "2026-12-25c",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4110,6 +4110,48 @@
         "Part bag",
         "What is left over when a quantity is not whole bags.",
         "wbOdd"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-46",
+   "title": "Packed lot inspection: the words (2026-12-25c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-084"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn piPick, piBags, piPartBad, piKg, piGate, piLotsHTML",
+    "fn renderPackInspect, savePackInspect",
+    "tests/qapart1225c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "All of it",
+        "Everything of the run that QA has not inspected yet.",
+        "piKg"
+       ],
+       [
+        "Part of it",
+        "A number of whole bags of the run.",
+        "piKg"
+       ],
+       [
+        "Not now",
+        "The run is not in this inspection and stays to be inspected.",
+        "piPick"
        ]
       ]
      }

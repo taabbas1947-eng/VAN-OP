@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25b",
+ "ver": "2026-12-25c",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -1041,7 +1041,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "Packed lot inspection: give Kg to the batches inspected; answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; price on the pack; bags opened and defective bags against the sampling plan.",
+        "text": "Packed lot inspection: for each batch All of it, Part of it or Not now (PF-37); answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; price on the pack; bags opened and defective bags against the sampling plan.",
         "kind": "task",
         "rule": "R-015"
        },
@@ -3678,6 +3678,55 @@
         "text": "A stock move only: O2S checks whole bags again. A part bag cannot be approved; refuse it with a reason.",
         "kind": "end",
         "rule": "R-083"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-37",
+   "title": "Inspecting packed bags: how much",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-084"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn piPick, piBags, piPartBad, piKg, piGate, piLotsHTML",
+    "fn renderPackInspect, savePackInspect",
+    "tests/qapart1225c.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "QA Inspector",
+       "Supply Chain or Warehouse"
+      ],
+      "steps": [
+       {
+        "role": "QA Inspector",
+        "text": "Today, Inspect packed. Read each batch: its bags, Kg and packing day.",
+        "kind": "start",
+        "rule": "R-084"
+       },
+       {
+        "role": "QA Inspector",
+        "text": "How much of this batch did you inspect? all: All of it. some: Part of it, and write the bags. none: Not now.",
+        "kind": "decision",
+        "rule": "R-084"
+       },
+       {
+        "role": "QA Inspector",
+        "text": "Open the number of bags O2S asks for, answer the checks, submit. O2S fetches the latest records first; if a batch changed meanwhile, nothing is saved; look again.",
+        "kind": "task",
+        "rule": "R-084"
+       },
+       {
+        "role": "Supply Chain or Warehouse",
+        "text": "What passed is on Ready to ship. A batch marked Not now stays with QA.",
+        "kind": "end"
        }
       ]
      }

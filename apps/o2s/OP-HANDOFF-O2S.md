@@ -9590,3 +9590,37 @@ Tahir was asked if a large by-product or rework quantity should also go to the P
 - Not seen on a real phone, nor live.
 
 **Next:** Tahir commits and pushes; check live (read only); tick N1. Then E13a or E14.
+
+## 25 Dec 2026: 2026-12-25b is live. RESUME HERE
+
+**Module:** O2S. Tahir pushed `bd33749` (14 files, all O2S). Only this entry and `O2S-PENDING-LIST.md` changed after it: not committed, they go with the next build.
+
+**Checked live, 25 Dec 17:14, read only, nothing saved:** the served page is identical to the repo file; the build is 2026-12-25b. All 10 lines ready to ship start in whole bags. Plan the truck on PO 23215 (Max Sulfur, 10 Kg): 21 Kg is stopped with "Nothing was saved", the buttons give 20 and 30 Kg, and with 20 Kg the read back opens. No stock move waits for approval.
+
+**Not seen live:** Start shipment and Move packed stock, a real phone, a first real use. Nobody has read a change note yet (0 rows in `changeSeen`), and no truck correction (25a) has been made.
+
+**Next:** Tahir chooses E13a (the same check where QA types the inspected Kg) or E14 (vehicle and driver from a list), options drawn first. In a day or 2: look at "who knows" again.
+
+## 25 Dec 2026: O2S 2026-12-25c, how much of a packed lot was inspected (E13a). RESUME HERE
+
+**Module:** O2S. Built, not committed, not pushed. No migration.
+
+**Tahir, 25 Dec:** option 2: press, do not type.
+
+**Built (`o2s.html`, block PACKED LOT INSPECTION, `pi...` functions):**
+- For each batch QA presses All of it, Part of it or Not now; nothing is picked beforehand. Part of it asks for whole bags and shows the Kg. A pack over 100 Kg or L, or with no pack size, asks Kg or L.
+- The save stops when a batch has no answer, and marks that batch. A part that would leave less than 1 bag, or 0.5 Kg or less, is refused.
+- The latest records are fetched before the save (`piFresh`). If a batch changed meanwhile (Kg or numbers), nothing is saved.
+- The record checks and the price seen show after a batch is picked, and are asked again when other batches are picked.
+- The sheet now says that a failed inspection puts all of every picked batch on hold, also when a part was inspected. The hold itself is as before.
+- Change note for the QA Inspector. Guide, changelog and documentation: D-478, R-084, PF-37, LG-62, DF-23, DD-46; PF-09 corrected.
+
+**Checked:** 222 files, 21,048 passed; the 3 known date-bound checks fail (nl1215a, nl1215b). New `qapart1225c.test.js`, 86 checks, fails on 25b. Walked on PO 6595010646 (Enrich) in the data copy of 23 Dec, with 2 of its batches set back to not inspected: all of 994 bags and 500 of 1,200 bags, 11,952 Kg then ready for Saad. 3 independent reviews; the last said push, but know this. Its small points were then fixed and tested, not reviewed again.
+
+**Known, left:**
+- A pack over 100 Kg or L can still be part cleared with 1 Kg left, by a slip.
+- When the server cannot be reached the inspection saves without the check on the latest records; after a failed save, the next one waits.
+- Older: a run of 0.5 Kg or L in all cannot be opened for inspection.
+- Not seen on a real phone, nor live.
+
+**Next:** Tahir commits and pushes; check live (read only). Then E14 (vehicle and driver from a list), options drawn first.

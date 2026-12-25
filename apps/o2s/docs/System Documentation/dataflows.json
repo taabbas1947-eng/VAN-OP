@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25b",
+ "ver": "2026-12-25c",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2541,6 +2541,55 @@
         "Kg typed",
         "Shipment or stock move, only when it is whole bags",
         "saveDispatch, mpCreate, submitMoveStock"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "No new field is stored."
+    }
+   ]
+  },
+  {
+   "id": "DF-23",
+   "title": "Level 1: how much of a packed lot was inspected (2026-12-25c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-084"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn piPick, piBags, piPartBad, piKg, piGate, piLotsHTML",
+    "fn renderPackInspect, savePackInspect",
+    "tests/qapart1225c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "Packing runs",
+        "Kg packed and not yet inspected",
+        "The sheet",
+        "piLots, piLotsHTML"
+       ],
+       [
+        "QA Inspector",
+        "the answer, and the bags of a part",
+        "The sheet",
+        "piPick, piBags"
+       ],
+       [
+        "The sheet",
+        "Kg for each run",
+        "packingLog.insKg or qaHold, inspections.batches",
+        "piFresh, savePackInspect"
        ]
       ]
      }

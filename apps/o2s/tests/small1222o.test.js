@@ -46,7 +46,7 @@ let bad = 0, back = 0; for (let i = 0; i < 300; i++) { const a = Array.from({ le
   t = run('state.shipments[0]'); if (!t || Math.abs(sum(t.batches.map(b => b.kg)) - t.kg) > 0.002 || t.kg !== tot) bad++;
   run('_releaseShip(' + O + ',state.shipments[0].batches)'); if (run('state.packingLog.some(function(p){return Math.abs(p.shipKg)>0.0011})')) back++; }
 eq([bad, back], [0, 0], '300 trucks of batches with part Kg: the batches add up to the truck, and a cancelled truck puts back exactly what was taken');
-load([L('1', 5.5, { insKg: 0 }), L('2', 4.5, { insKg: 0 })]); run('openPackInspect("O1","L1")'); eq(vals(sheet()).slice(1, 3), [5.5, 4.5], 'Inspect packed lot shows 5.5 + 4.5 as well');
+load([L('1', 5.5, { insKg: 0 }), L('2', 4.5, { insKg: 0 })]); run('openPackInspect("O1","L1")'); ok('Inspect packed lot shows 5.5 + 4.5 as well', /5\.5 Kg/.test(sheet()) && /4\.5 Kg/.test(sheet()));   /* 25c (D-478): text, no boxes */
 /* 2. Pakistan time on any device */
 const cp = require('child_process'); const zone = z => { const o = cp.spawnSync(process.execPath, [__filename, 'tz'], { env: Object.assign({}, process.env, { TZ: z }), encoding: 'utf8' }); const m = /@@(.*)@@/.exec(o.stdout || ''); return m ? JSON.parse(m[1]) : { err: (o.stderr || '').slice(0, 300) }; };
 const want = { fy: '2026-27', fy2: '2025-26', coa: '2027-01-01 00:30', noon: 0, fmt: 'Tue 22 Dec 12:05', po: '2701', qc: '0127', mfg: '1226', blank: '' };

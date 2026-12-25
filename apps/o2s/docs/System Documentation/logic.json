@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1157,6 +1157,13 @@
         "Correct the record",
         "The role that corrects",
         "the answer was: it is wrong",
+        "",
+        ""
+       ],
+       [
+        "Send corrected COA",
+        "Supply Chain",
+        "a COA was signed again and bags of the batch had left VAN; after 3 days also the COO",
         "",
         ""
        ],
@@ -5224,6 +5231,57 @@
     },
     {
      "p": "The COO can answer any question; the answer carries the COO's name. The jobs cannot be deferred, are not asked for a reason and do not escalate: the COO's card shows how many days each has waited. The card stays 14 days after the last answer."
+    }
+   ]
+  },
+  {
+   "id": "LG-67",
+   "title": "A corrected COA to the customer: when the job opens and closes",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Which COA",
+        "The COA of the lot is approved, and an earlier COA of the lot was superseded, also when a rework came in between and the revision numbers started again. While the new one is not signed there is no job, but the COO's card shows it."
+       ],
+       [
+        "Which customer",
+        "Each customer with a DC that carries bags of this batch and left on or before the day the COA was signed again. The day the truck was released counts, or else the date of the DC. An older DC that does not name the packing is found by its order and its batch or bag number; when no DC is known, the customer counts by the order and the sheet says that the DC is not known. Every lot of the batch counts, because O2S does not keep which lot went into which bag. So a customer can also be named for a lot made after its last truck."
+       ],
+       [
+        "Closed",
+        "A row in coaSends has the same batch, lot, number of earlier COAs and customer. A later correction opens the job again."
+       ],
+       [
+        "The day sent",
+        "Typed by the person, never filled in. Not later than today, and not before the day the COA was signed again."
+       ],
+       [
+        "Pressed by mistake",
+        "Not sent after all, on Today for 14 days: every row of that COA and customer stays, with who took it back, and the job returns."
+       ],
+       [
+        "Escalation",
+        "After 3 days, to the COO, counted from the COA that waited longest. COAs signed before 26 Dec 2026 count from that day. The job cannot be deferred."
+       ]
+      ]
+     }
     }
    ]
   }

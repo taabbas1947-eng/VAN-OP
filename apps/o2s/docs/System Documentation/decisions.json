@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24653,6 +24653,38 @@
     },
     {
      "p": "Not covered: nobody gets a job to send the customer the new COA (the sheet and the COO's card say it); O2S has no way to take the 10 Kg of RUKH26008 off its packing."
+    },
+    {
+     "p": "Replaced in part by D-483 (2026-12-25h): Supply Chain gets a job to send the corrected COA."
+    }
+   ]
+  },
+  {
+   "id": "D-483",
+   "title": "Supply Chain sends a corrected COA to the customer (2026-12-25h)",
+   "owner": "Tahir, 25 Dec 2026, option 2",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: a COA could be superseded and signed again after bags had left VAN. O2S said that the customer needs the new one, but nobody had that job. On 23 Dec 2026 the QCM corrected 3 such COAs."
+    },
+    {
+     "p": "Decided by Tahir on 25 Dec 2026: Saad (Supply Chain) sends it. Option 2 of 3: 1 job for each customer with every COA it needs, not 1 job for each COA, and no second step where the customer confirms."
+    },
+    {
+     "p": "It is sent outside O2S, as before. O2S keeps the day, the name and the revision. The COO sees what is not sent, and gets the job after 3 days. The job says when the new COA is UNFIT. Free samples are not covered."
+    },
+    {
+     "p": "Correction to D-482: bags numbered RUBS26006 are covered. The public lab report check matches by production batch, so the number on the bag leads to all 4 approved lots of RUBS26005 (rule of 3 Oct 2026)."
     }
    ]
   }

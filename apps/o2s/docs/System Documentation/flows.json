@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -3953,6 +3953,57 @@
        {
         "role": "COO",
         "text": "Reads Record questions on Today: how many are answered, who has not, and what each person said.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-42",
+   "title": "A corrected COA goes to the customer",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "QCM",
+       "O2S",
+       "Supply Chain",
+       "COO"
+      ],
+      "steps": [
+       {
+        "role": "QCM",
+        "text": "Supersedes the COA; the lab corrects it; it is reviewed and signed again.",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "Had bags of this batch left VAN on or before that day? No: nothing more. Yes: 1 job for each customer who got them.",
+        "kind": "decision",
+        "rule": "R-090"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "Opens Send a corrected COA on Today, prints each new COA, sends them as now, writes the day, presses that they are sent. A COA not sent yet is unticked and stays.",
+        "kind": "task",
+        "rule": "R-090"
+       },
+       {
+        "role": "COO",
+        "text": "Reads Corrected COAs to customers on Today. After 3 days an open job comes to the COO too.",
         "kind": "end"
        }
       ]

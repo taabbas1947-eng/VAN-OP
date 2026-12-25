@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2803,6 +2803,59 @@
         "how many answered, who has not",
         "COO, Today",
         "rqCardHTML"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-28",
+   "title": "Level 1: corrected COAs to customers (2026-12-25h)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "batches (lots, COA, coaHistory)",
+        "the COAs of revision 1 or higher that are signed, and what changed",
+        "the job and the sheet",
+        "csAll, csChanged"
+       ],
+       [
+        "packingLog, shipments, orders",
+        "the customers who got bags of the batch by then, the bag numbers and the DCs",
+        "the job and the sheet",
+        "csClients"
+       ],
+       [
+        "Supply Chain",
+        "the day it was sent",
+        "coaSends, actionLog",
+        "csSave"
+       ],
+       [
+        "coaSends",
+        "what is sent and what is not",
+        "COO, Today; the COA page",
+        "csCardHTML, csOnCoa"
        ]
       ]
      }

@@ -9763,3 +9763,31 @@ MODULE: O2S. Tahir picked option 2. Not pushed, not committed.
 **Files:** o2s.html, notify-routes.js, tests (recq1225g new; notes1223d, certremove), System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only (E16 too). Then E19.
+
+### 25 Dec 2026: Supply Chain sends a corrected COA to the customer (2026-12-25h, D-483, R-090)
+
+MODULE: O2S. Tahir: "Saad sends it", then option 2 of 3 drawn. 25g is live (commit 3f56ea7). Not pushed, not committed.
+
+**What it does**
+- A COA was superseded and signed again, and bags of that batch had left VAN by then: Supply Chain gets 1 job on Today for each customer, Send a corrected COA. The sheet shows each COA with the bag numbers, the DCs, the revision, what changed against the COA the customer holds, and whether the new one is UNFIT. Print, send as now, write the day (never filled in), press.
+- Not sent after all, on Today for 14 days, brings the job back. Rows stay in `state.coaSends`. No migration.
+- The COO's Today: Corrected COAs to customers, not sent, sent, and those still being corrected in the lab. After 3 days the job comes to the COO too, counted from the COA that waited longest. Phone alert to Supply Chain, then to the COO.
+- On the data copy, with the 3 COAs corrected as they are live: Syngenta gets HG26043-L1 (Enrich, VAN6JE004, DCs 5270 to 5273) and HG26092-L1 (Naya S Urea, VAN6LU001, DC 5332); Vgreen gets FK26018-L1 (Fusion Potash, DC 5288).
+- Fixed: Record questions said of a COA corrected before the question that it was changed after it was asked about.
+
+**Review: 2 independent readers, 19 findings (4 found by both), each checked.** Fixed: the days started again with each new correction; no job after UNFIT, rework and a new COA; a second correction hid what the first one changed; UNFIT not said; the short name Abdul stood for 2 customers; 1 press marked all as sent today; a COA marked by 2 people could not be put back; the COO saw nothing while the lab had the COA; the COO's phone alert was missing (the full test run found it too); a deferred job hid a new COA; the day the truck really left; DCs missing on older trucks; no reason shown when no result changed; the Guide's owner list.
+
+**Correction to 2 entries above (RUBS26005 and RUBS26006):** the bags numbered RUBS26006 are covered. The lab report check on van.com.pk goes by production batch (rule of 3 Oct 2026): run on the data copy, RUBS26005 and RUBS26006 each lead to all 4 lots, approved and FIT. "2,900 Kg without a COA" is true only for a person who compares the printed COA number by eye. No record needs a change.
+
+**Known, left**
+- A customer can be asked for although its last truck left before that lot was made: O2S does not keep which lot went into which bag (16 of 601 lot and customer pairs on the data copy).
+- VAN's own name is a customer on 75 shipment rows and Vgreen on 35: a job then says to send VAN its own COA. Who got those bags afterwards is not in O2S.
+- Free samples sent with a COA are not covered.
+- O2S does not send anything itself and has no proof that the customer got it; the day is what the person writes.
+- Not seen live or on a real phone.
+
+**Tests:** coasend1225h 49 passed (fails on 25g); full suite 227 files, 21,566 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Walked on the data copy: the 3 COAs superseded, corrected, signed, sent, put back; errors none.
+
+**Files:** o2s.html, notify-routes.js, tests (coasend1225h new; recq1225g), System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only. Then E19.

@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4325,6 +4325,49 @@
         "Others (on a COA question)",
         "The lowest and highest result of the same test on the other approved COAs of that base product.",
         "rqOthers"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-51",
+   "title": "Corrected COAs: the words (2026-12-25h)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Send a corrected COA",
+        "The job on Today of Supply Chain, 1 for each customer.",
+        "csJobs"
+       ],
+       [
+        "Signed again",
+        "The day the new revision was approved.",
+        "csSigned"
+       ],
+       [
+        "Changed",
+        "Each result, date, quantity or item that differs between the new COA and the one the customer holds: the last one sent, or else the one in force when the first truck left.",
+        "csChanged"
        ]
       ]
      }

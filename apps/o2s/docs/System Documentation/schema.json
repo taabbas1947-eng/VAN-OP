@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-25g",
+ "ver": "2026-12-25h",
  "date": "2026-12-25",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -8244,6 +8244,104 @@
         "",
         "When, and who: {name, user, role}",
         "rqSave"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-64",
+   "title": "coaSends (new in 2026-12-25h)",
+   "owner": "Supply Chain",
+   "rules": [
+    "R-090"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn csClients, csAll, csJobs",
+    "fn csOpenSheet, csRender, csSave, csBack",
+    "fn csCardHTML, csOnCoa",
+    "tests/coasend1225h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "1 row for each corrected COA sent to 1 customer. Rows are never removed; a row pressed by mistake gets back."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "CS...",
+        "Record id",
+        "csSave"
+       ],
+       [
+        "key",
+        "text",
+        "yes",
+        "",
+        "batch id, lot id, n and customer",
+        "csSave"
+       ],
+       [
+        "n",
+        "number",
+        "yes",
+        "",
+        "How many earlier COAs the lot had when this one was signed",
+        "csSave"
+       ],
+       [
+        "bid, lid, rev, lot",
+        "text, number",
+        "yes",
+        "",
+        "The batch, the lot, the revision and the number on the COA",
+        "csSave"
+       ],
+       [
+        "client",
+        "text",
+        "yes",
+        "",
+        "The customer",
+        "csSave"
+       ],
+       [
+        "on",
+        "date",
+        "yes",
+        "today",
+        "The day it was sent",
+        "csSave"
+       ],
+       [
+        "at, by",
+        "text, object",
+        "yes",
+        "",
+        "When it was marked, and who: {name, user, role}",
+        "csSave"
+       ],
+       [
+        "back",
+        "object",
+        "no",
+        "",
+        "Marked by mistake: {at, by}",
+        "csBack"
        ]
       ]
      }

@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-26c",
+ "ver": "2026-12-26d",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24778,6 +24778,36 @@
     },
     {
      "p": "After review, 26 Dec 2026: the page Correct a record had its own box for the invoice price, which skipped all of this; the box is now a button that opens the price sheet. The answer drawn as Invoice corrected is now Invoice is at the new price, because an invoice can have been right already. The reason of an answer is not in the activity log, because it can name a price."
+    }
+   ]
+  },
+  {
+   "id": "D-487",
+   "title": "To invoice: 1 list on Today, and a check on each sales tax invoice number (2026-12-26d)",
+   "owner": "Tahir, 26 Dec 2026, option 2",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invTodo, invJobs, invListOpen, invListSave",
+    "fn invProb, invUsed, invNorm, invPut",
+    "fn invTick, invUndo, invNow, invLines, invEarlier",
+    "var INV_LIST_FROM, INV_COUNT_FROM",
+    "tests/invlist1226d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: a DC was marked invoiced 1 at a time, from the Morning view or Reports, Documents. In the 10 days since 16 Dec 2026 nobody marked a DC, while 16 DC and PO lines left. The box took any text, also abc, the DC number or a number already used."
+    },
+    {
+     "p": "Decided by Tahir on 26 Dec 2026, option 2 of 3: 1 job on Today with all open DCs and their value, the numbers typed in 1 go, and checks on each number. Not chosen: only the checks on the sheet of 1 DC (nobody opens it), and typing the invoice amount too (it catches a wrong price, but doubles the typing; possible later)."
+    },
+    {
+     "p": "The list starts on 16 Dec 2026 and is late only for DCs from 1 Jan 2027, because Tahir ruled on 16 Dec that the mark applies from that day and is counted from 1 Jan 2027 (D-415)."
+    },
+    {
+     "p": "After review, 26 Dec 2026: a number on a DC of another customer is asked about, not refused, so that a wrong mark of another person never blocks a right one; the CFO had no button on the job after 3 days, also not on a corrected price (26c), and now has it; a new day of DCs gives a new phone alert. Chosen while building: the ERP invoice number is asked about, not refused, because it is not known if VAN prints it as the sales tax invoice number; the CFO gets the job after 3 days, as for a corrected price. Not confirmed: whether 1 invoice may cover 2 DCs, and what a real sales tax invoice number looks like. Question for Tahir and Muhammad Ismail."
     }
    ]
   }

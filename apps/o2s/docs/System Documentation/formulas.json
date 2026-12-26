@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-16h",
+ "ver": "2026-12-26d",
  "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
@@ -3825,7 +3825,9 @@
     "fn dcfWarnings",
     "var INV_COUNT_FROM",
     "D-415",
-    "D-420"
+    "D-420",
+    "var INV_LIST_FROM",
+    "D-487"
    ],
    "blocks": [
     {
@@ -3852,7 +3854,7 @@
         "packs"
        ],
        [
-        "Invoiced count from",
+        "Invoiced count from (late, and the earlier days list)",
         "2027-01-01 (INV_COUNT_FROM)",
         "date"
        ],
@@ -3860,6 +3862,11 @@
         "Undo reason",
         "5 characters or more",
         "characters"
+       ],
+       [
+        "To invoice list from",
+        "2026-12-16 (INV_LIST_FROM), the day the mark went live",
+        "date"
        ]
       ]
      }
@@ -4007,6 +4014,50 @@
     },
     {
      "p": "Worked example: 10,000 Kg from PKR 475 to 465, Exclusive: 4,882,500 less 4,987,500 = PKR 105,000 less."
+    }
+   ]
+  },
+  {
+   "id": "FO-58",
+   "title": "The value of a DC on the list To invoice",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn invTodo, invJobs, invListOpen, invListSave",
+    "fn invProb, invUsed, invNorm, invPut",
+    "fn invTick, invUndo, invNow, invLines, invEarlier",
+    "var INV_LIST_FROM, INV_COUNT_FROM",
+    "tests/invlist1226d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Value = Kg on the DC x the net price of the PO line now, plus 5% FED when the order carries FED (Exclusive or Inclusive). 1 sum for each PO on the DC, rounded to 1 rupee on the screen. A voided part does not count. Sales tax is not added."
+    },
+    {
+     "table": {
+      "head": [
+       "Unit",
+       "Rounding",
+       "Where in code",
+       "Ruling",
+       "Test that proves it"
+      ],
+      "rows": [
+       [
+        "PKR",
+        "1 rupee",
+        "invLines, mvGross, lineNetPrice",
+        "Tahir, 26 Dec 2026, 2026-12-26d",
+        "tests/invlist1226d.test.js"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Worked example: 1,000 Kg at PKR 200, FED Exclusive: 200,000 plus 5% = PKR 210,000 with FED."
     }
    ]
   }

@@ -22,7 +22,7 @@ Each of these waits for your decision before anything is built or changed.
 - [ ] **R5. Who is told about each kind of DC fix.** The notice roles per fix kind are marked "not confirmed" in D-395 (4 Dec).
 - [ ] **R6. Refuse a batch with no approved COA, and refuse bags that match no cleared run.** You answered "refuse" on 27 Oct, but the panel text changed the same day. The final ruling is not confirmed.
 - [ ] **R7. Who may withdraw an inspection.** Majid (Production Manager) cannot; only the QA Inspector, Plant Manager and COO can. The QA officers' menu also has no QA inspection link (found 11 Dec).
-- [ ] **R8. The same sales tax invoice number on 2 DCs.** O2S does not check it today. Should it warn? (16 Dec)
+- [x] **R8. The same sales tax invoice number on 2 DCs.** O2S does not check it today. Should it warn? (16 Dec) Built 26 Dec with E22: it asks.
 - [ ] **R9. Sign-out after 30 days.** A sign-in older than 30 days still leaves an open sheet over the sign-in page. Do you want the same tidy-up as the password stop? (7 Dec)
 - [ ] **R10. Phase E asks.** Today in 2 columns; the urgency order on Today; money in the plant pulse, which conflicts with your phase B ruling of no money (27 Nov).
 - [ ] **R11. Top bar for the next role.** Warehouse is done; the next role is not chosen (27 Nov).
@@ -314,8 +314,8 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E18. The same walk for QA, Lab, Finance, KAM, CFO, Plant Manager and COO. Done 22 Dec 2026: E19 to E34.
 - [x] E19. New order: compare the quantity with the customer's last orders, show the order value, send a big jump to the CFO. Today 10 times the quantity saves with no question. Built 26 Dec, 2026-12-26a (D-484, R-067), option 2: more than 3 times the biggest order before is asked about; from PKR 500,000 the CFO checks it first; the order value is shown. Live since 26 Dec.
 - [x] E20. New order: a near copy of an order (same customer, products and quantities, or 1 digit changed in the PO number) must be confirmed. Built 26 Dec, 2026-12-26b (D-485, R-091), option 2: both orders are shown and Finance says if it is the same one; a second order needs a note. A PO number 1 digit away is not asked about by itself. Live since 26 Dec.
-- [x] E21. Correct the PO, price: limits, last price beside it, totals worked out again, Finance told. Today 0 and minus 5 are accepted. Built 26 Dec, 2026-12-26c (D-486, R-092), option 2: the sheet shows the last price, the new total and the DCs that already left; then Finance answers for each DC what happened to its invoice. Not pushed.
-- [ ] E22. Invoiced tick: check the number's shape, stop a number already used, show the DC's value.
+- [x] E21. Correct the PO, price: limits, last price beside it, totals worked out again, Finance told. Today 0 and minus 5 are accepted. Built 26 Dec, 2026-12-26c (D-486, R-092), option 2: the sheet shows the last price, the new total and the DCs that already left; then Finance answers for each DC what happened to its invoice. Live since 26 Dec.
+- [x] E22. Invoiced tick: check the number's shape, stop a number already used, show the DC's value. Built 26 Dec, 2026-12-26d (D-487), option 2: 1 list on Today with every DC since 16 Dec that is not marked, its value, and a check on each number. Waits for 1 or 2 real sales tax invoice numbers to check the shape. Not pushed.
 - [ ] E23. Approval sheets show the comparison (truck release, purchase request, close short, acknowledge), so the approver can see a mistake.
 - [ ] E24. Correct a record, add missing PO: the same checks as New order.
 - [ ] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true.

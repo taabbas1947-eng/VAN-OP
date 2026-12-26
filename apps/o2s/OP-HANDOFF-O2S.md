@@ -9876,3 +9876,36 @@ MODULE: O2S. Tahir picked option 2 of 3 drawn. 26b is live (commit de2fd8e): see
 **Files:** o2s.html, notify-routes.js, tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only. Then E22 (Invoiced tick).
+
+### 26 Dec 2026: E22, the list To invoice and a check on each invoice number (2026-12-26d, D-487, R-065)
+
+MODULE: O2S. Tahir picked option 2 of 3 drawn. 26c is live (commit b165e5b): seen on the live page, read only. 26d is not pushed, not committed.
+
+**Why:** in the 10 days since 16 Dec nobody marked a DC invoiced (0 marks live; 16 DC and PO lines left). It was only on the Morning view and in Reports, Documents.
+
+**What it does**
+- New job on Today of the Finance Desk Officer, **To invoice**: every DC and PO that left since 16 Dec 2026 and is not marked, oldest first, with the value with FED. The sales tax invoice numbers are typed in 1 go; empty boxes stay on the list. What is typed is kept when the list is closed, and the card says so.
+- Refused: the number of the DC, the PO (longer than 4 digits) or a sales order, the value, 0, no digit.
+- Asked: already on another DC (One invoice for both DCs), on a DC of another customer (This one is right), the number of another DC or PO on the list, a number that looks like the ERP invoice (until the first such number is saved), a DC with a correction that waits, a date like 23 Dec. This answers R8.
+- The same checks and the value are on the sheet of 1 DC.
+- Late only for DCs that left from 1 Jan 2027 (Tahir, 16 Dec): after 3 days to the CFO too, with the button to do it. It cannot be deferred or put off with a reason.
+- The amounts show only to the COO, the CFO and Finance. The phone alert has no amount; a new day of DCs gives a new alert.
+- The list shows what was marked in the last 14 days, with Open to undo. The search in Documents finds an invoice number.
+- Saved on the latest records only. No server: not saved, and it says so.
+- No migration. A row of `invoiceTicks` can now carry `same` and `other`.
+- 26c corrected here: a corrected price that waits 3 days gave the CFO no button.
+
+**Review: 2 independent readers, 22 findings.** Fixed, the main ones: the CFO had no button; 12/1 and 1/21 counted as the same number; a wrong mark of another person blocked a right number; "new today" on old DCs; only 1 phone alert for as long as 1 DC stayed open; a wrong number was hard to find again; questions jumped up while typing. The first reader looked at the fixes again: 3 small faults, fixed (a number like 12MARKET refused as a date; typed numbers kept after another person marked the DC; the CFO alerted again for the same late DC).
+
+**Known, left**
+- The shape of a real sales tax invoice number is not checked: O2S has no example. Ask Tahir or Muhammad Ismail for 1 or 2 real numbers, and if 1 invoice may cover 2 DCs.
+- O2S does not read the invoice or its amount (option 3, possible later).
+- On the first day the list is long: every DC since 16 Dec.
+- The sheet of 1 DC does not keep a typed number when it is closed.
+- Not seen live, on a real phone, or on Muhammad Ismail's login.
+
+**Tests:** invlist1226d 91 passed (fails on 26c); full suite 231 files, 21,915 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Changed: inv1216a (a test number without a digit). Walked on the data copy of 23 Dec: 13 lines, PKR 21,281,058 with FED; and on 6 Jan 2027 as the CFO.
+
+**Files:** o2s.html, notify-routes.js, tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only. Then E23.

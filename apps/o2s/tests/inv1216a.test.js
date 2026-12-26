@@ -128,7 +128,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   undo(c, 'D1', 0, 'device clock was ahead');
   eq('a mark stamped ahead of this device\'s clock: the undo is stamped after it, so it takes effect', run(c, 'invNow("D1","P-100")'), null);
   eq('...stamped 1 ms after the mark', run(c, 'state.invoiceTicks[1].at'), '2099-01-01T10:00:00.001Z');
-  as(c, 'basit'); tick(c, 'D1', 0, 'STI-G'); eq('...and a new mark after that also takes effect', run(c, 'invNow("D1","P-100").taxInv'), 'STI-G');
+  as(c, 'basit'); tick(c, 'D1', 0, 'STI-G1'); eq('...and a new mark after that also takes effect', run(c, 'invNow("D1","P-100").taxInv'), 'STI-G1');
   eq('...stamped after the undo', run(c, 'state.invoiceTicks[2].at'), '2099-01-01T10:00:00.002Z'); }
 
 /* ===== the Morning view, Finance Desk Officer page ===== */

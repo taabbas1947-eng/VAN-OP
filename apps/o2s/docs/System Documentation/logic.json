@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-26c",
+ "ver": "2026-12-26d",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1173,6 +1173,13 @@
         "the invoice price of a PO was corrected (priceFixes) and a DC has no answer, or nobody read it",
         "",
         "3 d, CFO"
+       ],
+       [
+        "To invoice",
+        "Finance Desk Officer",
+        "a PO on a DC left since 16 Dec 2026, is not free of charge and is not marked invoiced; 1 job for all",
+        "",
+        "3 d, CFO (DCs from 1 Jan 2027)"
        ],
        [
         "Allow bag number",
@@ -4581,16 +4588,20 @@
   },
   {
    "id": "LG-57",
-   "title": "Is a DC invoiced, and Not invoiced from earlier days (2026-12-16a)",
+   "title": "Is a DC invoiced, the job To invoice, and Not invoiced from earlier days (2026-12-16a, 2026-12-26d)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-065"
    ],
    "status": "confirmed",
    "src": [
-    "fn invNow, invEarlier, invLines",
-    "var INV_COUNT_FROM",
-    "D-415"
+    "fn invTodo, invJobs, invListOpen, invListSave",
+    "fn invProb, invUsed, invNorm, invPut",
+    "fn invTick, invUndo, invNow, invLines, invEarlier",
+    "var INV_LIST_FROM, INV_COUNT_FROM",
+    "tests/invlist1226d.test.js",
+    "D-415",
+    "D-487"
    ],
    "blocks": [
     {
@@ -4615,6 +4626,50 @@
        [
         "Fixes",
         "Less went and A whole PO did not go are refused on a DC marked invoiced on that PO until the mark is undone"
+       ],
+       [
+        "Which DCs the job lists",
+        "every PO on a DC whose truck left on or after 16 Dec 2026 (INV_LIST_FROM), not free of charge, not voided, with no mark; oldest first"
+       ],
+       [
+        "When the job is late",
+        "3 days, then the CFO too. Counted from the oldest DC that left on or after 1 Jan 2027; DCs from December stay on the list and are never late. It cannot be deferred, or put off with a reason. The CFO has the button to do it"
+       ],
+       [
+        "Who sees the value",
+        "Finance, the Finance Desk Officer, the CFO and the COO. For others the text of the job has no amount"
+       ],
+       [
+        "The same number",
+        "compared by letters and digits only, capital or small, without zeros in front: STI-0051, sti 51 and STI/051 are 1 number. A sign between 2 groups of digits counts: 12/1 is not 1/21"
+       ],
+       [
+        "A number that is refused",
+        "the number of this DC, this PO (unless it has 4 digits or less: then it is asked), a sales order (this one, or any that starts with SAL-ORD), the value of this DC, 0, or a number without a digit"
+       ],
+       [
+        "A number that is asked about",
+        "already on another DC, or another PO of this DC (One invoice for both DCs); on a DC of another customer (This one is right); the number of another DC or PO that waits on the list; looks like an ERP invoice number (ACC-SINV), until the first such number is saved; a DC with a correction that waits; a date such as 23 Dec. The number is checked when the person leaves the box, and again on save"
+       ],
+       [
+        "1 wrong number on the list",
+        "nothing is saved; the box is shown"
+       ],
+       [
+        "Before saving",
+        "the latest records are read. No server, or a DC that changed or was marked meanwhile: nothing is saved and what was typed stays"
+       ],
+       [
+        "A mark that no longer counts as used",
+        "undone, or the DC was voided or no longer carries that PO"
+       ],
+       [
+        "A correction of the DC waits for approval",
+        "the list and the sheet say so, and a typed number is asked about: Is it already invoiced?"
+       ],
+       [
+        "Not covered",
+        "the shape of a real sales tax invoice number is not checked: O2S has no example yet. Not confirmed; question for Tahir and Muhammad Ismail. O2S does not read the invoice or its amount"
        ]
       ]
      }

@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-26c",
+ "ver": "2026-12-26d",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -3380,15 +3380,20 @@
   },
   {
    "id": "PF-32",
-   "title": "Mark a DC invoiced (2026-12-16a)",
+   "title": "Mark a DC invoiced (2026-12-16a, 2026-12-26d)",
    "owner": "Finance, Finance Desk Officer, CFO",
    "rules": [
     "R-065"
    ],
    "status": "confirmed",
    "src": [
-    "fn invOpen, invRender, invTick, invUndo, invNow, invEarlier",
+    "fn invTodo, invJobs, invListOpen, invListSave",
+    "fn invProb, invUsed, invNorm, invPut",
+    "fn invTick, invUndo, invNow, invLines, invEarlier",
+    "var INV_LIST_FROM, INV_COUNT_FROM",
+    "tests/invlist1226d.test.js",
     "D-415",
+    "D-487",
     "tests/inv1216a.test.js"
    ],
    "blocks": [
@@ -3401,19 +3406,19 @@
       "steps": [
        {
         "role": "Finance / Finance Desk Officer / CFO",
-        "text": "To invoice on the Morning view (Finance page), or the DC row in Reports, Documents: Mark invoiced beside a PO on a DC whose truck has left the gate.",
+        "text": "Opens the job To invoice on Today (Finance Desk Officer): every DC that left since 16 Dec 2026 and is not marked, with its value. Or: Mark invoiced on the Morning view (Finance page), or on the DC row in Reports, Documents.",
         "kind": "start",
         "rule": "R-065"
        },
        {
         "role": "Finance / Finance Desk Officer / CFO",
-        "text": "Type the sales tax invoice number (required) and mark. A DC that carries 2 POs is 2 marks, 1 for each PO.",
+        "text": "Types the sales tax invoice number of each DC that is invoiced and leaves the others empty, then saves. A DC that carries 2 POs is 2 marks, 1 for each PO.",
         "kind": "task",
         "rule": "R-065"
        },
        {
         "role": "O2S",
-        "text": "Truck left the gate, not free of charge, not already marked, a number typed? yes: a tick row is saved (who, role, when) and the action log written; no: refused with the reason.",
+        "text": "Truck left the gate, not free of charge, not already marked? Is the number not the DC, PO or a sales order number, and not the value? yes: a tick row is saved on the latest records (who, role, when) and the action log written; no: refused with the reason. Already on another DC: One invoice for both DCs (or This one is right, for another customer), or I typed it wrong.",
         "kind": "decision",
         "rule": "R-065"
        },

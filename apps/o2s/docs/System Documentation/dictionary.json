@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-26c",
+ "ver": "2026-12-26d",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -3874,7 +3874,8 @@
     "D-419",
     "D-420",
     "D-421",
-    "D-422"
+    "D-422",
+    "D-487"
    ],
    "blocks": [
     {
@@ -3939,6 +3940,16 @@
         "No comment today",
         "A PO waiting 15 days or more for a truck whose daily comment is not yet written",
         "mvbComments"
+       ],
+       [
+        "To invoice (Today)",
+        "The job of the Finance Desk Officer: 1 list of the DCs that left and are not marked invoiced",
+        "invJobs, invListOpen"
+       ],
+       [
+        "One invoice for both DCs",
+        "The answer when 1 sales tax invoice covers 2 DCs of the same customer",
+        "invProb, invYes"
        ]
       ]
      }

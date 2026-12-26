@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-26c",
+ "ver": "2026-12-26d",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2335,15 +2335,20 @@
   },
   {
    "id": "DF-19",
-   "title": "Level 1: marking a DC invoiced (2026-12-16a)",
+   "title": "Level 1: marking a DC invoiced (2026-12-16a, 2026-12-26d)",
    "owner": "Finance, Finance Desk Officer, CFO",
    "rules": [
     "R-065"
    ],
    "status": "confirmed",
    "src": [
+    "fn invTodo, invJobs, invListOpen, invListSave",
+    "fn invProb, invUsed, invNorm, invPut",
     "fn invTick, invUndo, invNow, invLines, invEarlier",
-    "D-415"
+    "var INV_LIST_FROM, INV_COUNT_FROM",
+    "tests/invlist1226d.test.js",
+    "D-415",
+    "D-487"
    ],
    "blocks": [
     {
@@ -2356,10 +2361,22 @@
       ],
       "rows": [
        [
+        "shipments, orders, invoiceTicks",
+        "the DCs that left and are not marked, with Kg and value",
+        "the job To invoice and its list",
+        "invLines, invTodo, invJobs, invListDraw"
+       ],
+       [
+        "invoiceTicks, shipments, orders",
+        "the numbers already used, and DC, PO and sales order numbers",
+        "the check on a typed number",
+        "invProb, invUsed"
+       ],
+       [
         "Finance / Finance Desk Officer / CFO (mark)",
         "id, key (disp|po), disp, dc, po, kind tick, taxInv, by, user, role, at",
         "invoiceTicks; actionLog",
-        "invTick"
+        "invTick, invListSave, invPut"
        ],
        [
         "The same person (undo)",

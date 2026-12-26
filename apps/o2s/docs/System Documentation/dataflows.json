@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2856,6 +2856,65 @@
         "what is sent and what is not",
         "COO, Today; the COA page",
         "csCardHTML, csOnCoa"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-29",
+   "title": "Level 1: corrected prices and invoices (2026-12-26c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "orders, shipments",
+        "the last price, the order total, the DCs that left",
+        "the sheet Correct a record",
+        "prNote, prTrucks"
+       ],
+       [
+        "COO or CFO",
+        "the new price and the reason",
+        "orders[].lines[], corrections, priceFixes",
+        "applyCorrect, prAdd"
+       ],
+       [
+        "priceFixes, priceAnswers, shipments, invoiceTicks",
+        "what waits for an answer",
+        "the job and the sheet",
+        "prLine, prJobs, prRender"
+       ],
+       [
+        "Finance",
+        "1 answer for each DC",
+        "priceAnswers, actionLog",
+        "prSave, prBack"
+       ],
+       [
+        "priceAnswers",
+        "what waits and what was answered",
+        "COO, CFO and Finance, Today",
+        "prCardHTML"
        ]
       ]
      }

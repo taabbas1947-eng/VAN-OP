@@ -70,7 +70,7 @@ ok('changelog 2026-11-03b is there', /\{ver:'2026-11-03b', date:'2026-11-03', ti
   ['Production Manager', 'Plant Manager', 'COO'].forEach(r => { const c = mk(r); vm.runInContext("var BT_MONTH_FIELDS=['bagMfg','printedMfg'];\n" + grab('btMonthMay'), c);
     ok(r + ' sees Correct the month', c.btMonthMay()); }); }
 /* 8. the real sheet and save (review 1: test the save, not only the text) */
-{ const SRC2 = H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
+{ const SRC2 = 'var prNote=function(){return "";}, prCheckFirst=function(){return false;}, prOrder=function(){return null;}, prAdd=function(){return "";};\n' + H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
   const mk2 = role => { const log = { toasts: [], reg: [], html: '' };
     const modal = { classList: { add() {}, remove() {} }, set innerHTML(v) { log.html = v; }, get innerHTML() { return log.html; } };
     const st = { role, currentUser: { name: 'T' }, orders: [{ id: 'O1', po: 'P1', client: 'A', priority: 'Normal', lines: [{ id: 'L1', brand: 'X', ordered: 1000, committed: '2026-11-20', printPrice: 50, invoicePrice: 100 }] }], packingLog: [], shipments: [], batches: [], inspections: [] };

@@ -9848,3 +9848,31 @@ MODULE: O2S. Tahir picked option 2 of 3 drawn. 26a is live (commit b521ae3): see
 **Files:** o2s.html, tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only. Then E21 (Correct the PO, price).
+
+### 26 Dec 2026: E21, a corrected price and its invoices (2026-12-26c, D-486, R-092)
+
+MODULE: O2S. Tahir picked option 2 of 3 drawn. 26b is live (commit de2fd8e): seen on the live page, read only; a third Syngenta order 6595010665 was asked about, both answers worked, nothing saved. 26c is not pushed, not committed.
+
+**What it does**
+- The invoice price of a PO line is corrected on 1 sheet (COO, CFO). Under the box: the last price to this customer, the new order total, the DCs that already left and the difference in PKR. 0 or less is refused. Less than half or more than double the last price needs a second yes.
+- Finance Desk Officer gets the job "Corrected price": for each DC, Not invoiced yet, Invoice is at the new price, or Invoice stays as it is (with why). After 3 days it goes to the CFO too. It cannot be deferred. No price in the job text.
+- The COO, the CFO and Finance see the answers on Today for 14 days. The CFO and Finance can press Answer again.
+- Corrected twice: each DC is compared with the price its own invoice is at. If all DCs left the PO before the answer, the job names them.
+- A new price and an answer are saved on the latest records only. No server: not saved, and it says so.
+- New state lists `priceFixes` and `priceAnswers`. No migration.
+- The order total has followed a corrected price since 25g; new here is that it is shown before saving.
+
+**Review: 2 independent readers, 21 findings, 3 found by both.** Fixed, the main ones: the page Correct a record had its own price box that skipped everything (it is now a button that opens the sheet; a minus print price is refused there too); no true answer when the invoice was already right; an answered job came back when the DC was later voided; 2 people answering the same DC; a device clock that is behind; a price typed over during the check; the preview was wrong after a slip; a job was promised that was not made; the job could be deferred.
+
+**Known, left**
+- 2 people who correct 2 lines of the same PO within the same seconds: both prices are kept, the order total can be of one of them.
+- A first price typed on Sales & Budget for a line without a price makes no job for Finance, even when a truck has left.
+- O2S does not change an invoice; that is done in the ERP. Sales & Budget counts a DC at the PO price, also when its invoice stays at the old one.
+- Maxim Old POs has a saved total of 325,658 while its lines give 7,727,632: a price correction there would work the total out again.
+- Not seen live or on a real phone.
+
+**Tests:** pricefix1226c 76 passed (fails on 26b); full suite 230 files, 21,804 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Changed: area1103a (no price box on the page), correct1103b, notes1127d, ordertwin1226b. Walked on the data copy with PO 711 and PO 4224000120.
+
+**Files:** o2s.html, notify-routes.js, tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only. Then E22 (Invoiced tick).

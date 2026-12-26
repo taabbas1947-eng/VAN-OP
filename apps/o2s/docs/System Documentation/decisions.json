@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24749,6 +24749,35 @@
     },
     {
      "p": "After review, 26 Dec 2026: when the order already saved is the repeat, Finance says so in the correction and it goes to Supply Chain to close (repeatOf), with the new close-short reason Entered twice by mistake, not counted against us; the Plant Manager approves as for every close. Until then it cannot be acknowledged, made or packed, and it does not go to the CFO."
+    }
+   ]
+  },
+  {
+   "id": "D-486",
+   "title": "A corrected invoice price: limits, what changes, and an answer for each DC that left (2026-12-26c)",
+   "owner": "Tahir, 26 Dec 2026, option 2",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: Correct a record took 0 and a minus price, did not show the last price, and nobody in Finance was told. Since 2026-12-25g the order total followed the new price, but an invoice already made did not."
+    },
+    {
+     "p": "Decided by Tahir on 26 Dec 2026, option 2 of 3: the sheet shows the last price, the new total and the DCs that already left; then Finance answers for each DC. Not chosen: only a note to Finance (nobody has to say what happened to the invoices), and a second person who approves each price (heavy for something this rare: 1 invoice price corrected from 1 Sep to 23 Dec 2026)."
+    },
+    {
+     "p": "Added while building: a price under half or over double the last one is asked about once more, because 4.65 for 465 passed with only a red line. Without the server the price is not saved, because a truck may have left in the meantime. The job shows no price, because others can read the list of jobs."
+    },
+    {
+     "p": "After review, 26 Dec 2026: the page Correct a record had its own box for the invoice price, which skipped all of this; the box is now a button that opens the price sheet. The answer drawn as Invoice corrected is now Invoice is at the new price, because an invoice can have been right already. The reason of an answer is not in the activity log, because it can name a price."
     }
    ]
   }

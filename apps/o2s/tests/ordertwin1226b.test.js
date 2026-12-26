@@ -111,6 +111,6 @@ const sent = (x, more) => { load({ orders: [order('F1', '6595010662', 'SYN', [L(
 ok('entered twice is not counted against us', run("scReason('entered_twice').ours") === false);
 
 /* names */
-ok('build, Guide, rule, documentation', /BUILD_ID='2026-12-26b'/.test(html) && /<h3>When the same order is entered twice<\/h3>/.test(html) && /'When the same order is entered twice':'R-091'/.test(html) && html.includes('"id":"D-485"'));
+ok('build, Guide, rule, documentation', /\{ver:'2026-12-26b'/.test(html) && /<h3>When the same order is entered twice<\/h3>/.test(html) && /'When the same order is entered twice':'R-091'/.test(html) && html.includes('"id":"D-485"'));
 ok('the people who are told', run("['Finance Desk Officer','CFO','Supply Chain'].every(function(r){ return CHANGE_NOTES.filter(function(n){return n.id==='2026-12-26b'})[0].to[r]; })"));
 report(NAME); } catch (e) { console.log(e); process.exit(1); } })();

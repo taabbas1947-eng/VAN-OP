@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "229",
+        "230",
         ""
        ]
       ]
@@ -1432,6 +1432,12 @@
         "The same order entered twice: what is asked, both answers, the note, who reads it.",
         "R-091",
         "79 passed, 0 failed (fails on 26a)"
+       ],
+       [
+        "pricefix1226c.test.js",
+        "A corrected invoice price: limits, what the sheet shows, 1 answer for each DC, corrected twice, the latest records.",
+        "R-092",
+        "76 passed, 0 failed (fails on 26b)"
        ]
       ]
      }

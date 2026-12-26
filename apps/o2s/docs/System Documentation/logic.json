@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -1166,6 +1166,13 @@
         "a COA was signed again and bags of the batch had left VAN; after 3 days also the COO",
         "",
         ""
+       ],
+       [
+        "Corrected price",
+        "Finance Desk Officer",
+        "the invoice price of a PO was corrected (priceFixes) and a DC has no answer, or nobody read it",
+        "",
+        "3 d, CFO"
        ],
        [
         "Allow bag number",
@@ -5279,6 +5286,77 @@
        [
         "Escalation",
         "After 3 days, to the COO, counted from the COA that waited longest. COAs signed before 26 Dec 2026 count from that day. The job cannot be deferred."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-68",
+   "title": "A corrected price: when Finance is asked, and when it closes",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Which DCs",
+        "Every DC of this PO that carries the product and had left the gate when the price was corrected. When all of them are later voided, sent back or moved to another PO with no answer, the job names them and is read: an invoice may still exist. DCs that were answered before do not come back."
+       ],
+       [
+        "Which old price",
+        "The price the invoice of that DC is at. Not answered, or stays as it is: the price before. Not invoiced yet, or corrected: the price of that correction. So 2 corrections before an answer make 1 question, against the first price; back to that price, nothing is asked."
+       ],
+       [
+        "The difference",
+        "Kg on the DC x new price less Kg x old price, with FED as on the order (5% on top, already in the price, or none), rounded to 1 rupee."
+       ],
+       [
+        "Not invoiced yet",
+        "Not offered when the DC is marked invoiced on this PO."
+       ],
+       [
+        "Invoice stays as it is",
+        "Needs a reason of 5 letters or more. Sales & Budget still counts the DC at the price on the PO."
+       ],
+       [
+        "No truck had left",
+        "1 job to read. A price that is back at the last one read asks nothing."
+       ],
+       [
+        "Closed",
+        "Every DC has an answer. Answer again, on Today for 14 days, brings it back, and the 3 days start again; the first answer stays on file."
+       ],
+       [
+        "Escalation",
+        "After 3 days, to the CFO, counted from the correction. The job cannot be deferred."
+       ],
+       [
+        "Who sees it",
+        "The COO, the CFO, Finance and the Finance Desk Officer. The job text shows no price, because other people can read the list of jobs."
+       ],
+       [
+        "Two people at once",
+        "A new price and an answer are saved on the latest records. A sheet that changed meanwhile is shown again and nothing is saved. The name and reason shown are of the correction whose price stands. A row is never dated before the row it follows, also when the clock of a device is behind."
+       ],
+       [
+        "Not covered",
+        "A price typed on a line that had none (first price). A price changed by Finance on an order sent back before it is acknowledged. Two people who correct 2 lines of the same PO within the same seconds: both prices are kept, but the order total can be of one of them until a price is corrected again."
        ]
       ]
      }

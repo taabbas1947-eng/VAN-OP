@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4373,6 +4373,59 @@
         "Changed",
         "Each result, date, quantity or item that differs between the new COA and the one the customer holds: the last one sent, or else the one in force when the first truck left.",
         "csChanged"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-52",
+   "title": "Corrected prices: the words (2026-12-26c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "A corrected price",
+        "The job on Today of the Finance Desk Officer, 1 for each PO.",
+        "prJobs"
+       ],
+       [
+        "Last price",
+        "The newest net price of the product on another order of this customer; if there is none, of any customer.",
+        "entryLastPrice"
+       ],
+       [
+        "Not invoiced yet",
+        "No invoice was made for this DC. It is invoiced at the new price.",
+        "prSave"
+       ],
+       [
+        "Invoice is at the new price",
+        "The invoice of this DC shows the new price: it was right already, or it was corrected in the ERP.",
+        "prSave"
+       ],
+       [
+        "Invoice stays as it is",
+        "The invoice of this DC stays at the old price, with the reason.",
+        "prSave"
        ]
       ]
      }

@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -4031,6 +4031,63 @@
        {
         "role": "COO",
         "text": "Reads Corrected COAs to customers on Today. After 3 days an open job comes to the COO too.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-43",
+   "title": "A price is corrected, and Finance answers for the invoices",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "COO or CFO",
+       "O2S",
+       "Finance Desk Officer",
+       "CFO"
+      ],
+      "steps": [
+       {
+        "role": "COO or CFO",
+        "text": "Opens Correct a record on the PO line and types the new invoice price. The sheet shows the last price, the new order total and the DCs that already left.",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "0 or less? Refused. Under half or over double the last price? Asked once more. Looks at the latest records, then saves.",
+        "kind": "decision",
+        "rule": "R-092"
+       },
+       {
+        "role": "O2S",
+        "text": "Had DCs left with this product? Yes: a job with 1 answer for each DC. No: a job to read.",
+        "kind": "decision",
+        "rule": "R-092"
+       },
+       {
+        "role": "Finance Desk Officer",
+        "text": "Looks up each invoice, corrects it in the ERP if needed, then presses Not invoiced yet, Invoice is at the new price or Invoice stays as it is (with the reason).",
+        "kind": "task",
+        "rule": "R-092"
+       },
+       {
+        "role": "CFO",
+        "text": "Reads the answers on Today. After 3 days an open job comes to the CFO too.",
         "kind": "end"
        }
       ]

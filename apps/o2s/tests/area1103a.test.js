@@ -66,14 +66,14 @@ function correctRun(role) {
     recordCorrection: (op, t, id, label, chg) => rec.push(...chg.map(c => c.field)), save() {}, dfBack() {}, fmt: x => String(x), shortClient: x => x });
   vm.runInContext(grab('dfSubmitCorrect'), b); b.dfSubmitCorrect(); return { o, rec, toasts: b.toasts }; }
 { const c = correctRun('CFO');
-  eq('CFO: customer changed', c.o.client, 'B'); eq('CFO: invoice price changed', c.o.lines[0].invoicePrice, 200); eq('CFO: print decision changed', c.o.printDecision, 'no');
+  eq('CFO: customer changed', c.o.client, 'B'); eq('CFO: invoice price not here: it has its own sheet (26c)', c.o.lines[0].invoicePrice, 100); eq('CFO: print decision changed', c.o.printDecision, 'no');
   eq('CFO: Produced NOT changed', c.o.lines[0].produced, 10); ok('CFO: no Produced row in the register', c.rec.indexOf('produced') < 0); }
 { const c = correctRun('Production Manager');
   eq('Production Manager: Produced changed', c.o.lines[0].produced, 20); eq('Production Manager: customer NOT changed', c.o.client, 'A');
   eq('Production Manager: prices NOT changed', c.o.lines[0].invoicePrice + '/' + c.o.lines[0].printPrice, '100/50'); eq('Production Manager: promised NOT changed', c.o.promised, '2026-10-10');
   eq('Production Manager: no committed date cascade', c.o.lines[0].committed, '2026-10-20'); eq('Production Manager: only Produced in the register', c.rec.join(','), 'produced'); }
 { const c = correctRun('Supply Chain'); eq('Supply Chain is refused Correct values', c.o.client + c.o.lines[0].produced, 'A10'); ok('...with a message', c.toasts.length > 0); }
-{ const c = correctRun('COO'); eq('COO changes all', [c.o.client, c.o.lines[0].produced, c.o.lines[0].invoicePrice].join('/'), 'B/20/200'); }
+{ const c = correctRun('COO'); eq('COO changes all but the invoice price', [c.o.client, c.o.lines[0].produced, c.o.lines[0].invoicePrice].join('/'), 'B/20/100'); }
 /* 7. the form disables what is not yours; the cards show who does a part */
 { const f = (html.match(/if\(op==='correct'\)\{[\s\S]*?if\(op==='po'\)\{/) || [''])[0];
   ok('Correct form: header fields carry ${dis}', /id="co_client"[^>]*\$\{dis\}/.test(f) && /id="co_promised"[^>]*\$\{dis\}/.test(f) && /id="co_printDecision"[^>]*\$\{dis\}/.test(f));

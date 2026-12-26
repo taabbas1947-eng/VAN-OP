@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-26b",
+ "ver": "2026-12-26c",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -8359,6 +8359,136 @@
         "",
         "Marked by mistake: {at, by}",
         "csBack"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-65",
+   "title": "priceFixes and priceAnswers (new in 2026-12-26c)",
+   "owner": "Finance Desk Officer",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prNote, prFar, prTrucks, prMoney",
+    "fn prCheckFirst, prFresh, prAdd",
+    "fn prLine, prJobs, prOpen, prSave, prBack, prCardHTML",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "priceFixes: 1 row for each correction of an invoice price. priceAnswers: 1 row for each answer. Rows are never removed; for each fid and disp the last answer counts."
+    },
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "priceFixes[].id",
+        "text",
+        "yes",
+        "PF...",
+        "Record id",
+        "prAdd"
+       ],
+       [
+        "oid, lid, po, brand",
+        "text",
+        "yes",
+        "",
+        "The order, the line, the PO number and the product",
+        "prAdd"
+       ],
+       [
+        "from, to",
+        "number, PKR per Kg/L",
+        "yes",
+        "",
+        "The price before and after, as typed on the order",
+        "prAdd"
+       ],
+       [
+        "at, by",
+        "text, object",
+        "yes",
+        "",
+        "When, and who: {name, user, role}",
+        "prAdd"
+       ],
+       [
+        "code, reason",
+        "text",
+        "yes",
+        "",
+        "The reason of the correction",
+        "prAdd"
+       ],
+       [
+        "dcs",
+        "array of {disp, dc}",
+        "yes",
+        "[]",
+        "The DCs that had left with this product",
+        "prAdd"
+       ],
+       [
+        "priceAnswers[].id",
+        "text",
+        "yes",
+        "PA...",
+        "Record id",
+        "prSave"
+       ],
+       [
+        "fid, disp",
+        "text",
+        "yes",
+        "",
+        "The correction, and the DC (empty: the note was read)",
+        "prSave"
+       ],
+       [
+        "a",
+        "none, fixed, stay, read, back",
+        "yes",
+        "",
+        "Not invoiced yet; Invoice is at the new price; Invoice stays as it is; read; answer again",
+        "prSave; prBack"
+       ],
+       [
+        "price",
+        "number, PKR per Kg/L",
+        "yes",
+        "",
+        "The price on the PO when it was answered",
+        "prSave"
+       ],
+       [
+        "why",
+        "text",
+        "for stay",
+        "''",
+        "Why the invoice stays at the old price",
+        "prSave"
+       ],
+       [
+        "at, by",
+        "text, object",
+        "yes",
+        "",
+        "When, and who",
+        "prSave; prBack"
        ]
       ]
      }

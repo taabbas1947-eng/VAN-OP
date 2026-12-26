@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-26a",
+ "ver": "2026-12-26b",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -1348,6 +1348,11 @@
        [
         "outside_o2s",
         "Supplied from stock outside O2S",
+        "no"
+       ],
+       [
+        "entered_twice",
+        "Entered twice by mistake",
         "no"
        ],
        [

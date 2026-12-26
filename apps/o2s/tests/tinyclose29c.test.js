@@ -351,7 +351,7 @@ function heldWorld() { let release; const gate = new Promise(r => { release = r;
      !/delivery performance/.test(w) && !/already packed still ships/.test(w) && /Only the COO can reopen it\./.test(w) && !/Undo button/.test(w) && !/cannot be undone/.test(w));
   ok('it says what the report will do with the reason', /(not )?listed as ours in the Closed short report/.test((() => { const x = world({ line: tiny, rights: ['po.shortclose_small'] }); x.openTinyClose('O1', 'L1'); vm.runInContext("tcForm.reasonCode='our_shortfall'; renderTinyClose();", x); return x.shown[x.shown.length - 1]; })()));
   ok('it offers the same reasons as the normal close',
-     b.eval ? true : (w.match(/<option value="/g) || []).length === 9 /* the empty choice + 8 reasons */, String((w.match(/<option value="/g) || []).length));
+     b.eval ? true : (w.match(/<option value="/g) || []).length === 10 /* the empty choice + 9 reasons */, String((w.match(/<option value="/g) || []).length));
   ok('and a button that names the quantity and calls the checked route, never the bare close',
      /Close 40 Kg\/L short now/.test(w) && /onclick="tinyConfirm\(\)"/.test(w) && !/onclick="tinyShortClose/.test(w));
   const big2 = world({ line: big, rights: ['po.shortclose_small'] });

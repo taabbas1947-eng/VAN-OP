@@ -9819,3 +9819,32 @@ MODULE: O2S. Tahir picked option 2 of 3 drawn. 25h is live (commit 0c0df65): see
 **Files:** o2s.html, tests (orderjump1226a new; notes1127d), System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only. Then E20 (a near copy of an order must be confirmed).
+
+### 26 Dec 2026: E20, the same order entered twice (2026-12-26b, D-485, R-091)
+
+MODULE: O2S. Tahir picked option 2 of 3 drawn. 26a is live (commit b521ae3): seen on the live page, read only; 1,000,000 Kg of Basic for Rudolf goes to the check, 100,000 Kg does not, because PO 711 is itself 100,000 Kg. No order since 17 Dec. 26b is not pushed, not committed.
+
+**What it does**
+- Before the read-back, a new order is compared with the saved ones (`poTwins`): the same customer with the same products and quantities (received within 60 days, `PO_TWIN_DAYS`, or still open); the same PO number written another way (712 and 0712); the same ERP SO # (a -1 at the end counts as the same). The 2 orders stand side by side; the characters that differ are marked.
+- It is the same order: nothing is saved, the form stays until it is cleared. It is a second order: a note on why (`secondOrder` on the order). Supply Chain reads it on the Acknowledge sheet; the CFO when the order goes to the check. With more than 1 look-alike the person says which one. Exactly the same number: only the same order, or correct the number.
+- An order that was sent back is asked about again. If the saved order is the repeat, it goes to Supply Chain (`repeatOf`) to close: it cannot be acknowledged, made or packed, and does not go to the CFO. New close reason: Entered twice by mistake, not counted against us. The Plant Manager approves the close, as always.
+- Before a new order is saved, O2S fetches the latest records (another person's order in the meantime). No answer: it saves and says so.
+- No migration, no new job name.
+- Fixed on the way: the price column on the Acknowledge sheet was always empty; on a phone the heading of a table covered the buttons of a sheet.
+
+**Measured on the data copy of 23 Dec:** 6 of 67 orders with a typed PO number are asked about; 0 of the 45 Cobo, Vgreen, dealer and farmer orders. With every number 1 digit away it would be 23. The ERP SO # box already warned about a number in use (D-373), but nobody had to answer.
+
+**Review: 2 independent readers, 23 findings, 3 of them found by both.** Fixed, the main ones: after a late question the order was saved with no read-back; a corrected order kept an old answer; a repeat was left on nobody; the sheet promised corrections that the CFO and the COO cannot make; the same number offered an answer that was then refused; the first look-alike was named when it was another one; the note was lost when the question changed; year-only and N/A numbers counted as an ERP SO #.
+
+**Known, left**
+- A repeat with another quantity, or with 1 product more or less, is not seen. A wrong digit in the PO number of a really new order is not seen.
+- Any 5 letters pass as a note. On a phone the order being entered is below the first screen.
+- 2 ERP SO numbers in 1 box, and PO numbers with extra words (PO-0138 rev), are not matched.
+- To check with Finance: Syngenta 6595010662 and 6595010663, 200,000 Kg of Naya S Urea each, both 20 Nov, nothing packed on 23 Dec, different ERP SO #.
+- Not seen live or on a real phone.
+
+**Tests:** ordertwin1226b 79 passed (fails on 26a); full suite 229 files, 21,709 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Changed for the new question: orderjump1226a, entrycheck1222k, fixes26a, notes1127d, srvwait1217h, tinyclose29c. Walked on the data copy with the Syngenta pair.
+
+**Files:** o2s.html, tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only. Then E21 (Correct the PO, price).

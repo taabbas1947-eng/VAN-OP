@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-26a",
+ "ver": "2026-12-26b",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -14,7 +14,8 @@
     "R-010",
     "R-011",
     "R-008",
-    "R-067"
+    "R-067",
+    "R-091"
    ],
    "status": "confirmed",
    "src": [
@@ -76,7 +77,13 @@
        },
        {
         "role": "Finance",
-        "text": "Submit. O2S reads the order back: order value, packs, pack size, prices, and a question when a product is more than 3 times the biggest order of it before. Go back and correct, or press It matches the customer's PO. A PO number already used is refused. The order is saved with the name of the person who entered it.",
+        "text": "Submit. Does the order look like one already saved (same customer, products and quantities; the same PO number written another way; or the same ERP SO #)? yes: O2S shows both. The same order: nothing is saved. A second order: write why, then go on. no: go on.",
+        "kind": "decision",
+        "rule": "R-091"
+       },
+       {
+        "role": "Finance",
+        "text": "O2S reads the order back: order value, packs, pack size, prices, and a question when a product is more than 3 times the biggest order of it before. Go back and correct, or press It matches the customer's PO. A PO number already used is refused. The order is saved with the name of the person who entered it.",
         "kind": "task",
         "rule": "R-067"
        },
@@ -110,6 +117,12 @@
         "kind": "task"
        },
        {
+        "role": "Supply Chain",
+        "text": "Finance said in the correction that this order is a repeat of another one? yes: Close it as a repeat (reason Entered twice by mistake); the Plant Manager approves. It cannot be acknowledged. no: go on.",
+        "kind": "decision",
+        "rule": "R-091"
+       },
+       {
         "role": "Plant Manager",
         "text": "An Acknowledge job waiting 3 days or more also shows on the Plant Manager's Today as escalated.",
         "kind": "task"
@@ -140,6 +153,11 @@
         "sent back (ackReturn open)",
         "entering person fixes it",
         "entered, fixed (Acknowledge job again)"
+       ],
+       [
+        "sent back (ackReturn open)",
+        "entering person says it is a repeat of another order",
+        "repeat (repeatOf): Supply Chain asks to close it"
        ]
       ]
      }

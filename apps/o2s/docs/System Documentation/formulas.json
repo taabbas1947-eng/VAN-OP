@@ -2685,7 +2685,8 @@
     "R-078",
     "R-079",
     "R-080",
-    "R-067"
+    "R-067",
+    "R-091"
    ],
    "status": "confirmed",
    "src": [
@@ -2805,6 +2806,15 @@
         "QTY_RISK_PKR",
         "R-067",
         "26 Dec 2026, 2026-12-26a"
+       ],
+       [
+        "",
+        "The same products and quantities: how far back a finished order counts",
+        "60",
+        "days between the 2 received dates",
+        "PO_TWIN_DAYS",
+        "R-091",
+        "26 Dec 2026, 2026-12-26b"
        ],
        [
         "F-018",

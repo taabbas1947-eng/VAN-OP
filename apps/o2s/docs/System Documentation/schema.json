@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-26a",
+ "ver": "2026-12-26b",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -454,7 +454,8 @@
    "rules": [
     "R-010",
     "R-011",
-    "R-008"
+    "R-008",
+    "R-091"
    ],
    "status": "confirmed",
    "src": [
@@ -677,6 +678,22 @@
         "submitPO (sigStamp)"
        ],
        [
+        "secondOrder",
+        "object {note, by, user, role, at, of[]}",
+        "no",
+        "",
+        "The order looked like one already saved, and the person said it is another order: why, and which orders (of[]: id, po, why) (2026-12-26b, R-091).",
+        "submitPO"
+       ],
+       [
+        "repeatOf",
+        "object {id, po, by, user, at}",
+        "no",
+        "",
+        "This order is a repeat of that one, said by Finance after it was sent back. Supply Chain closes it. Emptied when Supply Chain sends it back again (2026-12-26b, R-091).",
+        "entryTwinRepeat; _poSendBack"
+       ],
+       [
         "acknowledged, ackDate, ackBy",
         "yes/no, date, role",
         "no",
@@ -753,7 +770,7 @@
      "note": "Corrected 16 Oct 2026 (independent check against the code): the pick list references pointed at DD-03 (line stages); channel and payment terms are in DD-02."
     },
     {
-     "note": "2026-12-22k (D-452): entryCheck {why[], at, by, user, role, okAt, okBy, okUser, okRole}: the second check of a new order. entryVersions[] {id, at, by, was}: earlier versions of an order corrected before it was acknowledged. 2026-12-26a (D-484): a product of more than 3 times the biggest order before, from PKR 500,000, is a reason too."
+     "note": "2026-12-22k (D-452): entryCheck {why[], at, by, user, role, okAt, okBy, okUser, okRole}: the second check of a new order. entryVersions[] {id, at, by, was}: earlier versions of an order corrected before it was acknowledged. 2026-12-26a (D-484): a product of more than 3 times the biggest order before, from PKR 500,000, is a reason too. 2026-12-26b (D-485): secondOrder {note, by, user, role, at, of[] {id, po, why}}: the person said that this order is not the same as the ones in of[]."
     }
    ]
   },

@@ -88,3 +88,4 @@ R-087	Cancelling a truck
 R-088	Which batch material goes into
 R-089	A question about a record
 R-090	A corrected COA goes to the customer
+R-091	When the same order is entered twice

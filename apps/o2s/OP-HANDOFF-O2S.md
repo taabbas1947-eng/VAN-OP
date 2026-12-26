@@ -9791,3 +9791,31 @@ MODULE: O2S. Tahir: "Saad sends it", then option 2 of 3 drawn. 25g is live (comm
 **Files:** o2s.html, notify-routes.js, tests (coasend1225h new; recq1225g), System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only. Then E19.
+
+### 26 Dec 2026: E19, a new order far bigger than before (2026-12-26a, D-484, R-067)
+
+MODULE: O2S. Tahir picked option 2 of 3 drawn. 25h is live (commit 0c0df65): seen on the live data, read only, Saad has 2 jobs (Syngenta 2 COAs, Vgreen 1), none marked as sent. Not pushed, not committed.
+
+**What it does**
+- The read-back of a new order (D-452) compares each product with the biggest order of it before: this customer's, or any customer's if this one never bought it. More than 3 times: the question Is the quantity right? stands at the top. Worth PKR 500,000 or more for that product: the CFO checks the order first, by the check that already existed.
+- The read-back and the CFO's sheet show the order value and the value of each line.
+- What counts: the lines of 1 product together; a line closed short counts for what was sent; free samples and orders not checked yet do not count as before; a dealer is known by the code before the |. Worth is before FED, at the typed price or the last one, whichever is higher.
+- If an order goes to the CFO for any reason, the CFO reads about a smaller jump too.
+- Limits: `QTY_RISK_TIMES`, `QTY_RISK_PKR`. Code: `poQtyJumps`. No migration, no new job, no new form.
+- Fixed on the way: a row whose product was taken off again was still counted in the order total that is saved. PF-01 in the documentation now has the read-back and the CFO's check (missing since 22k).
+
+**Measured on the data copy of 23 Dec** (48 orders since 1 Oct): 6 go to the CFO by this rule, 4 of them for another reason anyway; 5 more are only asked about. Each line multiplied by 10: 71 of 117 stopped, 6 more asked about. The first figure given to Tahir (4 orders) was a rough estimate.
+
+**Review: 2 independent readers, 12 findings (1 by both), each checked.** Fixed: a slip partly sent and closed short hid the next one; the question stood below the facts on a phone; the CFO was not told about a smaller jump; a price typed too low hid a big one; a renamed dealer lost the history; the lines of 1 product were added without saying so; before or with FED; the words this customer before; the order total; the documentation date; the Guide step Received; PF-01.
+
+**Known, left**
+- A product the customer never bought is compared with the biggest buyer, so a slip there can pass (example: 30,000 Kg of Fusion Potash for a small customer). A customer's first order goes to the CFO anyway.
+- A quantity typed far too small is not asked about.
+- An order added by the COO as PO added (backfill) does not pass this check, as before.
+- Not seen live or on a real phone.
+
+**Tests:** orderjump1226a 32 passed (fails on 25h); full suite 228 files, 21,611 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Walked on the data copy: PO 711 typed again as Ismail, checked as Yawar, then with Supply Chain.
+
+**Files:** o2s.html, tests (orderjump1226a new; notes1127d), System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at it live, read only. Then E20 (a near copy of an order must be confirmed).

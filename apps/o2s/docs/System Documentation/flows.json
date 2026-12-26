@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-25h",
- "date": "2026-12-25",
+ "ver": "2026-12-26a",
+ "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -13,7 +13,8 @@
    "rules": [
     "R-010",
     "R-011",
-    "R-008"
+    "R-008",
+    "R-067"
    ],
    "status": "confirmed",
    "src": [
@@ -46,6 +47,7 @@
      "lanes": {
       "roles": [
        "Finance",
+       "CFO",
        "Supply Chain",
        "Plant Manager"
       ],
@@ -74,8 +76,15 @@
        },
        {
         "role": "Finance",
-        "text": "Confirm the per-pack prices match the client PO and submit. A PO number already used is refused. The order is saved with the name of the person who entered it.",
-        "kind": "task"
+        "text": "Submit. O2S reads the order back: order value, packs, pack size, prices, and a question when a product is more than 3 times the biggest order of it before. Go back and correct, or press It matches the customer's PO. A PO number already used is refused. The order is saved with the name of the person who entered it.",
+        "kind": "task",
+        "rule": "R-067"
+       },
+       {
+        "role": "CFO",
+        "text": "Risky order (first order, price more than 25% off, new pack size, unusual ERP SO #, or a quantity far above before worth PKR 500,000 or more)? yes: checks it against the customer's PO first (the COO, if the CFO entered it), Correct or Send back; after 1 day the COO is told. no: straight to Supply Chain.",
+        "kind": "decision",
+        "rule": "R-067"
        },
        {
         "role": "Supply Chain",
@@ -97,7 +106,7 @@
        },
        {
         "role": "Finance",
-        "text": "Open PO sent back, correct the order, then press Fixed, send to Supply Chain (a note of what was fixed is optional). Changing the order itself needs Correct, which is the COO's or the CFO's since 11-03b; Finance asks them. A wrong quantity is not corrected: less is a close short, more a new order (the sheet says so). The Acknowledge job comes back to Supply Chain saying who fixed it.",
+        "text": "Open PO sent back and press Correct the order: the same order opens in the New order form, and all of it can be corrected, because nothing was made for it yet; or Nothing to correct, with a reason. It goes to the CFO again when it was checked or is risky, else to Supply Chain. After Supply Chain acknowledges it, the quantity is never rewritten: less is a close short, more a new order.",
         "kind": "task"
        },
        {

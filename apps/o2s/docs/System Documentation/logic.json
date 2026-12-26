@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-25h",
- "date": "2026-12-25",
+ "ver": "2026-12-26a",
+ "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -1436,7 +1436,7 @@
      "note": "2026-12-22j (D-448, D-450): new job Leftover of a batch (Production Manager, 1 for all such batches). Ship leaves out a closed-short line while its stock question is open (scStockAsks)."
     },
     {
-     "note": "2026-12-22k (D-452, D-453): new jobs Check new order (CFO; COO when the CFO entered it) before Acknowledge, and Approve stock not here (Plant Manager). Closed short, packed stock here also goes to the Warehouse from day 3."
+     "note": "2026-12-22k (D-452, D-453): new jobs Check new order (CFO; COO when the CFO entered it) before Acknowledge, and Approve stock not here (Plant Manager). Closed short, packed stock here also goes to the Warehouse from day 3. 2026-12-26a (D-484): a product of more than 3 times the biggest order before, from PKR 500,000, is a reason too."
     },
     {
      "note": "2026-12-22l (D-455): Ship leaves out a line whose stock left is less than 1 bag (partBag in lineCleared)."

@@ -2684,7 +2684,8 @@
     "R-033",
     "R-078",
     "R-079",
-    "R-080"
+    "R-080",
+    "R-067"
    ],
    "status": "confirmed",
    "src": [
@@ -2786,6 +2787,24 @@
         "PRICE_BAND",
         "R-010",
         "24 Sep 2026, 2026-09-25d"
+       ],
+       [
+        "F-056",
+        "Product far above before",
+        "> 3",
+        "times the biggest order before",
+        "QTY_RISK_TIMES",
+        "R-067",
+        "26 Dec 2026, 2026-12-26a"
+       ],
+       [
+        "F-056",
+        "...and checked by the CFO from",
+        "500,000",
+        "PKR for that product",
+        "QTY_RISK_PKR",
+        "R-067",
+        "26 Dec 2026, 2026-12-26a"
        ],
        [
         "F-018",
@@ -3880,6 +3899,51 @@
     },
     {
      "p": "Worked example (from rawmat1224e.test.js, invented recipe): 2 lines of 10,000 Kg with 0.7 Urea need 14,000 Kg. Supply Chain says 9,100 Kg. The first line takes 7,000 Kg and can run; the second gets 2,100 Kg and can make 2,100 ÷ 0.7 = 3,000 Kg. Short 4,900 Kg; a truck brings 2,000 Kg; the CFO is asked for 2,900 Kg."
+    }
+   ]
+  },
+  {
+   "id": "FO-56",
+   "title": "A product ordered far above before (3 times, PKR 500,000)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-067"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn poQtyJumps, poRisk, poValueTxt",
+    "fn openEntryRead, renderPoCheck",
+    "tests/orderjump1226a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Times = quantity of the product on the new order (all its lines) / the biggest quantity of that product on 1 earlier order. The earlier orders of this customer count (a dealer is known by the code before the |); if there are none, those of any customer. Asked about when times > 3. Checked by the CFO when the product is also worth PKR 500,000 or more: quantity x the higher of the typed price before FED and the last net price of the product. An order that goes to the check for another reason carries the smaller ones too."
+    },
+    {
+     "p": "Not counted as earlier: free samples, cancelled orders, orders waiting for the check or sent back. A line closed short counts for what was sent, not for what was ordered."
+    },
+    {
+     "table": {
+      "head": [
+       "Unit",
+       "Rounding",
+       "Where in code",
+       "Ruling",
+       "Test that proves it"
+      ],
+      "rows": [
+       [
+        "times; PKR",
+        "shown to 1 decimal, cut off; from 10 as a whole number",
+        "QTY_RISK_TIMES=3, QTY_RISK_PKR=500000, poQtyJumps",
+        "Tahir, 26 Dec 2026, 2026-12-26a",
+        "tests/orderjump1226a.test.js"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Worked example: biggest before 9,000; an order of 27,000 is not asked about (3 times), 27,001 is. At PKR 10 it is worth 270,010 and only asked about; at PKR 100 the CFO checks it."
     }
    ]
   }

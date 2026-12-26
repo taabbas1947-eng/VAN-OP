@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-25h",
- "date": "2026-12-25",
+ "ver": "2026-12-26a",
+ "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -23657,6 +23657,9 @@
     },
     {
      "p": "Independent reviews of 22 Dec (2, both 'Do not push yet' on the first version): the serious findings were all taken. In a real browser the correction form opened without the number and with today's dates; a new order could replace the sent-back one; an open form could rewrite an acknowledged order; an unchecked order could be packed. A correction is not saved when the server cannot be asked. Known, left: an order the COO enters waits for the CFO, with no other checker; an order sent back after something was made or packed for it cannot be corrected in the form, by anyone."
+    },
+    {
+     "p": "Extended by D-484 (2026-12-26a): a quantity far above before is a reason too."
     }
    ]
   },
@@ -24685,6 +24688,31 @@
     },
     {
      "p": "Correction to D-482: bags numbered RUBS26006 are covered. The public lab report check matches by production batch, so the number on the bag leads to all 4 approved lots of RUBS26005 (rule of 3 Oct 2026)."
+    }
+   ]
+  },
+  {
+   "id": "D-484",
+   "title": "A new order far bigger than before is asked about, and the CFO checks it (2026-12-26a)",
+   "owner": "Tahir, 26 Dec 2026, option 2",
+   "rules": [
+    "R-067"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn poQtyJumps, poRisk, poValueTxt",
+    "fn openEntryRead, renderPoCheck",
+    "tests/orderjump1226a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before: an order with 10 times the usual quantity was saved with no question. The read-back of 22 Dec 2026 (D-452) looked at the price, the pack size, a first order and the ERP SO #, not at the quantity, and it did not show the order value."
+    },
+    {
+     "p": "Decided by Tahir on 26 Dec 2026, option 2 of 3: the read-back shows the order value and asks about a product ordered for more than 3 times the biggest order of it before; from PKR 500,000 for that product the CFO checks the order first. Not chosen: a warning only (the person who typed it can pass it), and every order of PKR 10 million or more to the CFO (normal large orders would come too)."
+    },
+    {
+     "p": "Measured on the data copy of 23 Dec 2026, for the 48 orders received since 1 Oct: this rule sends 6 to the CFO, and 4 of them would go for another reason anyway; 5 more are only asked about. With the quantity of each line multiplied by 10, as a slip would do, it stops 71 of 117 lines and asks about 6 more; the others have no earlier order or follow a very large one. A product the customer never bought is compared with the biggest buyer, so a slip there can pass."
     }
    ]
   }

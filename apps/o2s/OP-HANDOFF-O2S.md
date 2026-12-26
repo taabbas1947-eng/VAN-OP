@@ -9909,3 +9909,29 @@ MODULE: O2S. Tahir picked option 2 of 3 drawn. 26c is live (commit b165e5b): see
 **Files:** o2s.html, notify-routes.js, tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at it live, read only. Then E23.
+
+### 26 Dec 2026: the sales tax invoice number is 1 running number (2026-12-26e, D-488, R-065)
+
+MODULE: O2S. 26d (commit f011aff) is live. Looked at on the live page, read only: 1 job To invoice, 16 DCs, PKR 26,276,344 with FED, nothing marked yet. 26e is not pushed, not committed.
+
+**Why:** Tahir sent a real invoice: number 3635, DC 5351, left 16 Dec. "This is serial we are continuing for Sales Tax Invoices.. it never repeat even after the year". This closes the open point of E22. The value on the invoice with FED is the same as in O2S, to the rupee.
+
+**What changed**
+- Asked: a number that is not digits only, and a number far from the running number, for example 36350 or 4635. "Yes, it is right" lets it through.
+- Near means: within 50, plus 5 for each day between, of the marked DCs that left closest to it; upwards also of the marked DCs that left last, because an invoice can come weeks after the DC. 1 wrong number that was allowed changes nothing.
+- Refused now: the ERP invoice number (ACC-SINV), which was asked about in 26d.
+- 3635 on a DC other than 5351 is asked about. 3,640 is saved as 3640. A value that can also be the running number is asked about, not refused.
+- No migration, no new field.
+
+**Review: 1 independent reader, 5 findings, and 2 more on the second look, all fixed.** The main one: the first version compared with every mark ever made, so after a year it would have let almost everything through. A test now plays 2 years of marks.
+
+**Known, left**
+- 2 digits changed over near the end (3653 for 3635) are not seen.
+- Not known: whether 1 invoice may cover 2 DCs. O2S asks, as in 26d.
+- Not seen on a real phone or on Muhammad Ismail's login.
+
+**Tests:** invlist1226d 126 passed (fails on 26c and 26d); full suite 231 files, 21,951 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Changed: inv1216a and mvb1216b (invented numbers such as STI-1 are now digits only). Walked on the data copy of 23 Dec with 3635 on DC 5351 and 3636 on DC 5352.
+
+**Files:** o2s.html, 3 tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look at To invoice live, read only. Then E23.

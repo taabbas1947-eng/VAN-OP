@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-26d",
+ "ver": "2026-12-26e",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -1441,9 +1441,9 @@
        ],
        [
         "invlist1226d.test.js",
-        "The list To invoice: which DCs, the value, each refused number, 1 invoice for 2 DCs, 2 people at once, the CFO from January.",
+        "The list To invoice: which DCs, the value, each refused number, digits only, the running number over 2 years, 1 invoice for 2 DCs, 2 people at once, the CFO from January.",
         "R-065",
-        "91 passed, 0 failed (fails on 26c)"
+        "126 passed, 0 failed (fails on 26c and on 26d)"
        ]
       ]
      }

@@ -76,16 +76,16 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   ok('the sheet: the DC, the client, both POs, a box for each sales tax invoice number', /Invoiced: DC 6001/.test(m) && /Rudolf/i.test(m) && /PO P-100/.test(m) && /PO P-200/.test(m) && (m.match(/Sales tax invoice number <span/g) || []).length === 2);
   ok('...it opened', run(c, 'document.getElementById("modalBg")._cls.open') === 1);
   tick(c, 'D1', 0, '   '); eq('no number: refused', last(c), 'Type the sales tax invoice number.'); eq('...nothing written', T(c).length, 0);
-  tick(c, 'D1', 0, '  STI   0001 '); const t = T(c);
+  tick(c, 'D1', 0, '  3601 '); const t = T(c);
   eq('marked: 1 row', t.length, 1);
-  ok('...the row: an id, the key, the DC, the PO, tick, the number (spaces made single), who, role, when', /^INV/.test(t[0].id) && t[0].key === 'D1|P-100' && t[0].dc === '6001' && t[0].po === 'P-100' && t[0].kind === 'tick' && t[0].taxInv === 'STI 0001' && t[0].user === 'ismaeel' && t[0].by === 'Ismaeel' && t[0].role === 'Finance Desk Officer' && /^\d{4}-\d\d-\d\dT/.test(t[0].at));
-  eq('...the action log says it', run(c, 'state.actionLog[0].what'), 'Marked invoiced: DC 6001, PO P-100, sales tax invoice STI 0001');
+  ok('...the row: an id, the key, the DC, the PO, tick, the number (no spaces around it), who, role, when', /^INV/.test(t[0].id) && t[0].key === 'D1|P-100' && t[0].dc === '6001' && t[0].po === 'P-100' && t[0].kind === 'tick' && t[0].taxInv === '3601' && t[0].user === 'ismaeel' && t[0].by === 'Ismaeel' && t[0].role === 'Finance Desk Officer' && /^\d{4}-\d\d-\d\dT/.test(t[0].at));
+  eq('...the action log says it', run(c, 'state.actionLog[0].what'), 'Marked invoiced: DC 6001, PO P-100, sales tax invoice 3601');
   eq('...saved', run(c, 'saves'), 1); eq('...told', last(c), 'Marked invoiced');
   eq('...the PO is marked, the other PO on the DC is not', [!!run(c, 'invNow("D1","P-100")'), !!run(c, 'invNow("D1","P-200")')].join(), 'true,false');
-  ok('...the sheet now shows it marked, with no box for it', /Invoiced\.<\/b> Sales tax invoice <b>STI 0001<\/b>, marked by Ismaeel/.test(modal(c)) && (modal(c).match(/Sales tax invoice number <span/g) || []).length === 1);
-  tick(c, 'D1', 0, 'STI-9'); eq('marking it again: refused', last(c), 'This PO is already marked invoiced.'); eq('...nothing written', T(c).length, 1);
-  as(c, 'basit'); tick(c, 'D1', 1, 'STI-0002'); ok('Finance marks the second PO', T(c).length === 2 && T(c)[1].user === 'basit' && T(c)[1].role === 'Finance');
-  as(c, 'yawar'); tick(c, 'D2', 0, 'STI-0003'); ok('the CFO marks', T(c).length === 3 && T(c)[2].role === 'CFO'); }
+  ok('...the sheet now shows it marked, with no box for it', /Invoiced\.<\/b> Sales tax invoice <b>3601<\/b>, marked by Ismaeel/.test(modal(c)) && (modal(c).match(/Sales tax invoice number <span/g) || []).length === 1);
+  tick(c, 'D1', 0, '3609'); eq('marking it again: refused', last(c), 'This PO is already marked invoiced.'); eq('...nothing written', T(c).length, 1);
+  as(c, 'basit'); tick(c, 'D1', 1, '3602'); ok('Finance marks the second PO', T(c).length === 2 && T(c)[1].user === 'basit' && T(c)[1].role === 'Finance');
+  as(c, 'yawar'); tick(c, 'D2', 0, '3603'); ok('the CFO marks', T(c).length === 3 && T(c)[2].role === 'CFO'); }
 { const c = app();
   ['tahir', 'ali', 'saad'].forEach(u => { as(c, u); tick(c, 'D2', 0, 'X-1'); eq(u + ' cannot mark', last(c), 'Only Finance, the Finance Desk Officer and the CFO mark a DC invoiced.'); });
   eq('...nothing written', T(c).length, 0);
@@ -97,7 +97,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   eq('...nothing written', T(c).length, 0); }
 
 /* ===== undo: the same person, with a reason ===== */
-{ const c = app(); tick(c, 'D1', 0, 'STI-0001');
+{ const c = app(); tick(c, 'D1', 0, '3601');
   as(c, 'yawar'); run(c, 'invOpen("D1")'); ok('another person sees who can undo it, and no undo box', /Only Ismaeel can undo it\./.test(modal(c)) && !/invUndo/.test(modal(c)));
   undo(c, 'D1', 0, 'wrong number typed'); eq('...and is refused', last(c), 'Only Ismaeel can undo it.'); eq('...nothing written', T(c).length, 1);
   as(c, 'tahir'); undo(c, 'D1', 0, 'wrong number typed'); eq('the COO is refused too', last(c), 'Only Finance, the Finance Desk Officer and the CFO mark a DC invoiced.');
@@ -105,12 +105,12 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   undo(c, 'D1', 0, ''); eq('no reason: refused', last(c), 'Write why it is undone.');
   undo(c, 'D1', 0, ' abc '); eq('a reason under 5 characters: refused', last(c), 'Write why it is undone.'); eq('...nothing written', T(c).length, 1);
   undo(c, 'D1', 0, 'wrong number typed'); const t = T(c);
-  ok('undone: a second row, untick, the number it undid and the reason; the first row is kept', t.length === 2 && t[0].kind === 'tick' && t[1].kind === 'untick' && t[1].taxInv === 'STI-0001' && t[1].reason === 'wrong number typed' && t[1].key === 'D1|P-100' && t[1].user === 'ismaeel');
+  ok('undone: a second row, untick, the number it undid and the reason; the first row is kept', t.length === 2 && t[0].kind === 'tick' && t[1].kind === 'untick' && t[1].taxInv === '3601' && t[1].reason === 'wrong number typed' && t[1].key === 'D1|P-100' && t[1].user === 'ismaeel');
   eq('...the PO is no longer marked', run(c, 'invNow("D1","P-100")'), null);
-  eq('...the action log says it', run(c, 'state.actionLog[0].what'), 'Undid invoiced: DC 6001, PO P-100, sales tax invoice STI-0001. Reason: wrong number typed');
-  ok('...the sheet keeps the history', /marked invoiced, sales tax invoice STI-0001, by Ismaeel/.test(modal(c)) && /invoiced undone \(wrong number typed\), by Ismaeel/.test(modal(c)));
+  eq('...the action log says it', run(c, 'state.actionLog[0].what'), 'Undid invoiced: DC 6001, PO P-100, sales tax invoice 3601. Reason: wrong number typed');
+  ok('...the sheet keeps the history', /marked invoiced, sales tax invoice 3601, by Ismaeel/.test(modal(c)) && /invoiced undone \(wrong number typed\), by Ismaeel/.test(modal(c)));
   undo(c, 'D1', 0, 'again and again'); eq('undoing what is not marked: refused', last(c), 'This PO is not marked invoiced.');
-  as(c, 'basit'); tick(c, 'D1', 0, 'STI-0011'); eq('marked again, by another person, with the right number', run(c, 'invNow("D1","P-100").taxInv'), 'STI-0011'); eq('...3 rows kept', T(c).length, 3); }
+  as(c, 'basit'); tick(c, 'D1', 0, '3611'); eq('marked again, by another person, with the right number', run(c, 'invNow("D1","P-100").taxInv'), '3611'); eq('...3 rows kept', T(c).length, 3); }
 
 /* ===== the latest row decides; rows from 2 sides merge ===== */
 { const c = app();
@@ -128,7 +128,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   undo(c, 'D1', 0, 'device clock was ahead');
   eq('a mark stamped ahead of this device\'s clock: the undo is stamped after it, so it takes effect', run(c, 'invNow("D1","P-100")'), null);
   eq('...stamped 1 ms after the mark', run(c, 'state.invoiceTicks[1].at'), '2099-01-01T10:00:00.001Z');
-  as(c, 'basit'); tick(c, 'D1', 0, 'STI-G1'); eq('...and a new mark after that also takes effect', run(c, 'invNow("D1","P-100").taxInv'), 'STI-G1');
+  as(c, 'basit'); tick(c, 'D1', 0, '3620'); eq('...and a new mark after that also takes effect', run(c, 'invNow("D1","P-100").taxInv'), '3620');
   eq('...stamped after the undo', run(c, 'state.invoiceTicks[2].at'), '2099-01-01T10:00:00.002Z'); }
 
 /* ===== the Morning view, Finance Desk Officer page ===== */
@@ -140,19 +140,19 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   ok('earlier days: 2 DCs not marked invoiced, oldest first (6006 on 2 Jan, then 6002 on 3 Jan)', /2 DCs from earlier days not marked invoiced/.test(h) && h.indexOf('>6006<') > -1 && h.indexOf('>6006<') < h.indexOf('>6002<'));
   ok('...not the DC from 10 Dec 2026 (before 1 Jan 2027), not the free of charge DC, not the truck still loading', !/>6003</.test(h) && !/>6004</.test(h) && !/>6005</.test(h));
   ok('...the part title says it', /To invoice: DCs released on 5 Jan, and earlier DCs not marked invoiced/.test(h));
-  tick(c, 'D1', 0, 'STI-1'); h = page(c);
-  ok('1 of 2 lines marked: its number shows, the other line still to mark; the DC still to invoice', /<b>STI-1<\/b> <a href="#" onclick="invOpen\('D1'\);return false">Open<\/a>/.test(h) && (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 1 && /1 DC to invoice from/.test(h));
-  tick(c, 'D1', 1, 'STI-2'); h = page(c);
+  tick(c, 'D1', 0, '3601'); h = page(c);
+  ok('1 of 2 lines marked: its number shows, the other line still to mark; the DC still to invoice', /<b>3601<\/b> <a href="#" onclick="invOpen\('D1'\);return false">Open<\/a>/.test(h) && (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 1 && /1 DC to invoice from/.test(h));
+  tick(c, 'D1', 1, '3602'); h = page(c);
   ok('both marked: the headline says every DC is marked, and Do today no longer asks', /Every DC from .* is marked invoiced/.test(h) && !/Invoice 1 DC released/.test(h));
-  tick(c, 'D6', 0, 'STI-3'); h = page(c);
+  tick(c, 'D6', 0, '3603'); h = page(c);
   ok('an earlier DC marked: it leaves the list, 1 left', /1 DC from earlier days not marked invoiced/.test(h) && !/>6006</.test(h) && />6002</.test(h));
-  tick(c, 'D2', 0, 'STI-4'); h = page(c);
+  tick(c, 'D2', 0, '3604'); h = page(c);
   ok('all marked: no earlier list, the line says none is waiting', !/from earlier days not marked invoiced/.test(h) && /No DC from earlier days is waiting to be marked invoiced \(counted from 1 Jan 2027\)\./.test(h));
   ok('what this page cannot show: payments only', /Payments received are not recorded in O2S/.test(h) && !/Invoices sent/.test(h)); }
 { const c = app('2026-12-17'); run(c, 'state.shipments.push(' + JSON.stringify(sh('S9', 'D9', '6009', 'P-100', 'L1', 300, '2026-12-16')) + ')');
   const h = page(c);
   ok('before 1 Jan 2027: no earlier list, even with a DC from 10 Dec not marked; the line says when it starts', !/from earlier days not marked invoiced/.test(h) && /From 1 Jan 2027 this list also shows DCs from earlier days that are not marked invoiced\./.test(h) && /1 DC to invoice from/.test(h));
-  tick(c, 'D9', 0, 'STI-50'); eq('...the mark works from today', run(c, 'invNow("D9","P-100").taxInv'), 'STI-50'); }
+  tick(c, 'D9', 0, '3650'); eq('...the mark works from today', run(c, 'invNow("D9","P-100").taxInv'), '3650'); }
 { const c = app('2027-01-06'); run(c, 'state.shipments.push(' + JSON.stringify(sh('S8', 'D8', '6001', 'P-300', 'L1', 100, '2027-01-05')) + '); state.shipments[state.shipments.length-1].po="P-100"');
   const h = page(c); ok('2 trucks given the same DC number (6001) stay 2 lines, each opening its own truck', (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 2 && (h.match(/invOpen\('D8'\);return false">Mark invoiced/g) || []).length === 1); }
 { const c = app('2027-01-06'); run(c, 'state.shipments=state.shipments.filter(function(s){ return s.dispId!=="D1"; })');
@@ -163,8 +163,8 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
 /* ===== Reports > Documents ===== */
 { const c = app();
   eq('the 3 roles see Mark invoiced on a DC whose truck has left', run(c, 'invDocBtn({dispId:"D1"})'), ' <button class="sm ghost" onclick="invOpen(\'D1\')">Mark invoiced</button>');
-  tick(c, 'D1', 0, 'STI-1'); ok('...1 of its 2 POs marked: Invoiced in part', /Invoiced in part</.test(run(c, 'invDocBtn({dispId:"D1"})')));
-  tick(c, 'D1', 1, 'STI-2'); ok('...both: Invoiced', />Invoiced</.test(run(c, 'invDocBtn({dispId:"D1"})')));
+  tick(c, 'D1', 0, '3601'); ok('...1 of its 2 POs marked: Invoiced in part', /Invoiced in part</.test(run(c, 'invDocBtn({dispId:"D1"})')));
+  tick(c, 'D1', 1, '3602'); ok('...both: Invoiced', />Invoiced</.test(run(c, 'invDocBtn({dispId:"D1"})')));
   eq('...no button on a truck not yet out', run(c, 'invDocBtn({dispId:"D5"})'), '');
   eq('...no button on a free of charge DC', run(c, 'invDocBtn({dispId:"D4"})'), '');
   as(c, 'ali'); eq('a KAM sees no button', run(c, 'invDocBtn({dispId:"D1"})'), '');

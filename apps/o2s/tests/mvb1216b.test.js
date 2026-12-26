@@ -91,8 +91,8 @@ const asRole = (c, r) => run(c, 'state.role=' + JSON.stringify(r) + '; state.cur
   ok('to invoice from yesterday: 1 DC (DC 6001, 2 POs)', /<div class="mvb-lab">To invoice from yesterday<\/div><div class="mvb-num">1 DC<\/div>/.test(h));
   ok('the table: 2 lines for DC 6001, each with Mark invoiced', (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 2 && /<th>Invoiced<\/th>/.test(h));
   ok('not invoiced from earlier days: 2 DCs, the oldest from 2 Jan, listed under To invoice, oldest first', /<div class="mvb-num">2 DCs<\/div><div class="mvb-sub">the oldest from 2 Jan<\/div>/.test(h) && /<b>Not invoiced from earlier days<\/b>/.test(h) && h.indexOf('DC 6006') < h.indexOf('DC 6002') && !/DC 6003/.test(h) && !/DC 6004/.test(h));
-  tick(c, 'D1', 0, 'STI-1'); tick(c, 'D1', 1, 'STI-2'); h = page(c, 'ismaeel');
-  ok('both marked: 0 DCs to invoice, every DC from 5 Jan is marked, the numbers show', /<div class="mvb-num">0 DCs<\/div><div class="mvb-sub">every DC from 5 Jan is marked invoiced<\/div>/.test(h) && /<b>STI-1<\/b>/.test(h) && /<b>STI-2<\/b>/.test(h));
+  tick(c, 'D1', 0, '3661'); tick(c, 'D1', 1, '3662'); h = page(c, 'ismaeel');
+  ok('both marked: 0 DCs to invoice, every DC from 5 Jan is marked, the numbers show', /<div class="mvb-num">0 DCs<\/div><div class="mvb-sub">every DC from 5 Jan is marked invoiced<\/div>/.test(h) && /<b>3661<\/b>/.test(h) && /<b>3662<\/b>/.test(h));
   ok('text columns are left aligned (sl)', /<th class="l">Client and PO<\/th>/.test(h) && /<td class="s l" data-l="Client and PO">/.test(h)); }
 { const c = app('2026-12-17'); asRole(c, 'Finance Desk Officer'); const h = page(c, 'ismaeel');
   ok('before 1 Jan 2027: the earlier tile says when the count starts', /<div class="mvb-num">From 1 Jan<\/div><div class="mvb-sub">counted from DCs that leave the gate on or after 1 Jan 2027<\/div>/.test(h)); }

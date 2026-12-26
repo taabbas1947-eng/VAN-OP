@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-26d",
+ "ver": "2026-12-26e",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -4588,7 +4588,7 @@
   },
   {
    "id": "LG-57",
-   "title": "Is a DC invoiced, the job To invoice, and Not invoiced from earlier days (2026-12-16a, 2026-12-26d)",
+   "title": "Is a DC invoiced, the job To invoice, and Not invoiced from earlier days (2026-12-16a, 2026-12-26d, 2026-12-26e)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-065"
@@ -4645,11 +4645,15 @@
        ],
        [
         "A number that is refused",
-        "the number of this DC, this PO (unless it has 4 digits or less: then it is asked), a sales order (this one, or any that starts with SAL-ORD), the value of this DC, 0, or a number without a digit"
+        "the number of this DC, this PO (unless it has 4 digits or less: then it is asked), a sales order (this one, or any that starts with SAL-ORD), the ERP invoice number (ACC-SINV), the value of this DC (asked, when it has 5 digits or less), 0, or a number without a digit"
        ],
        [
         "A number that is asked about",
-        "already on another DC, or another PO of this DC (One invoice for both DCs); on a DC of another customer (This one is right); the number of another DC or PO that waits on the list; looks like an ERP invoice number (ACC-SINV), until the first such number is saved; a DC with a correction that waits; a date such as 23 Dec. The number is checked when the person leaves the box, and again on save"
+        "already on another DC, or another PO of this DC (One invoice for both DCs); on a DC of another customer (This one is right); the number of another DC or PO that waits on the list; not digits only, for example a date; far from the running number; a DC with a correction that waits. The number is checked when the person leaves the box, and again on save"
+       ],
+       [
+        "The running number",
+        "1 serial, digits only, that never starts again, also not in a new year (Tahir, 26 Dec 2026). The first known number is 3635, DC 5351, left on 16 Dec 2026 (INV_SERIAL). Lower limit: the middle number of the 5 marked DCs that left closest to this one, minus 50 and 5 for each day between. Upper limit: that number plus the same room, or the middle number of the 5 marked DCs that left last plus 50 and 5 for each day since, whichever is higher, because an invoice can be made weeks after the DC. Within 50 of 1 of those numbers is near too. A known number counts only when another one is near it, so 1 wrong number that was allowed changes nothing. Outside the limits O2S asks and names the closest DC. 3635 typed on another DC is asked about"
        ],
        [
         "1 wrong number on the list",
@@ -4669,7 +4673,7 @@
        ],
        [
         "Not covered",
-        "the shape of a real sales tax invoice number is not checked: O2S has no example yet. Not confirmed; question for Tahir and Muhammad Ismail. O2S does not read the invoice or its amount"
+        "2 digits changed over near the end, 3653 for 3635, are not seen: the number is still near. O2S does not read the invoice or its amount. Not confirmed: whether 1 invoice may cover 2 DCs"
        ]
       ]
      }

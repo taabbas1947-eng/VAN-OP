@@ -216,7 +216,9 @@ function scSrc() { return '\n' + SC_FNS.map(n => 'if(typeof ' + n + '==="undefin
   "\nif(typeof state==='undefined') globalThis.state={orders:[],packingLog:[],nlCases:[]}; if(typeof SC_SHIPS_DAYS==='undefined') globalThis.SC_SHIPS_DAYS=30; if(typeof PART_BAG_MAX==='undefined') globalThis.PART_BAG_MAX=100; if(typeof NL_CODES==='undefined') globalThis.NL_CODES={raise:'case.notlift_raise'};\n"; }
 /* 2026-12-27f: bad bags in a lot, for tests that load only pieces of the page */
 function badBagSrc() { const a = html.indexOf('/* ===== BAD BAGS IN THE LOT, AND POUCHES WASTED'), b = html.indexOf('var _piBusy=0;', a); if (a < 0 || b < 0) throw new Error('bad bags block not found'); return html.slice(a, b); }
-module.exports = { badBagSrc, trueSrc, scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
+/* 27h: QA read the right price and pack size off the bag (run inside the page, the packed lot sheet open) */
+const FILL_BAG = "(function(){ var c=brCtx(); if(!c||!c.L.length) return; var w=brWant(c.o,c.l,c.L), b=packInspForm.bag=brNew(); b.none=w.price===0; b.price=w.price>0?String(w.price):w.price===null?'1':''; if(w.price===0) b.price=''; if(w.price===null) b.hand='pass'; b.size=String(w.size||1); })();";
+module.exports = { FILL_BAG, badBagSrc, trueSrc, scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
                    authModelSrc, AUTH_MODEL_FNS, APP, STATE, STATE_RAW, html, signoffSrc, dfSrc, correctEntitySrc };
 function report(label) {
   console.log('\n' + label + ': ' + pass + ' passed, ' + fail + ' failed');

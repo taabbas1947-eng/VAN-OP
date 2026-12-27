@@ -5,7 +5,7 @@ let toasts = [], rejects = [], logs = [];
 const modal = { innerHTML: '', classList: { add() {}, remove() {} } };
 const sb = { console, toast: m => toasts.push(m), save() {}, render() {}, closeModal() {}, fmt: x => String(Math.round(x)), _pe: x => String(x), _av: x => String(x), _tx: x => String(x || ''),
   $: () => modal, canEdit: () => true, evToday: () => '2026-10-10', evDateGate: () => null, evStamp: () => ({}), logAction: m => logs.push(m), dcRejectNote: (r, w, k) => rejects.push({ w, k }), _releaseShip() {},
-  qcVerifyGate: () => null, qcAskSeen: () => false, dispRuns: () => [], qcNaGate: () => null, qcVerifyRecord: v => [{ key: 'price', result: v[0] }, { key: 'batch', result: v[1] }, { key: 'dates', result: v[2] }],
+  qcVerifyGate: () => null, qcAskSeen: () => false, qcSeenWant: () => ({}), qcSeenGate: () => '', dispRuns: () => [], qcNaGate: () => null, qcVerifyRecord: v => [{ key: 'price', result: v[0] }, { key: 'batch', result: v[1] }, { key: 'dates', result: v[2] }],
   QC_CHECKLIST: ['a', 'b'], qcPackGate: () => '', qcPackRecord: () => [], qcChecklistRecord: (c, f) => f.marks.map(m => ({ item: 'x', result: m })), qcVerifyFailed: v => (v || []).some(x => x === 'fail'), state: {}, renderDispatchQA() {} };
 vm.createContext(sb);
 vm.runInContext(['lotById', 'dispRowsFor', 'dcBatchLines', 'dispQAPallet', 'dispPalletBlock', 'dispQASubmit'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + H.signoffSrc() + '\nvar dispQAForm={};\nfunction renderDispatchQA(){}', sb);

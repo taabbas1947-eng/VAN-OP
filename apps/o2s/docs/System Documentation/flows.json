@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -282,7 +282,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "At the packed-lot and truck inspection, Price on the pack is checked against the answer. List price: write the price read off the bag, for each product on a truck. No price: a price on the bag is a failure. N/A is allowed only on Price on the pack, with a reason in Remarks (R-014).",
+        "text": "At the packed-lot and truck inspection, Price on the pack is checked against the answer. On a packed lot QA writes the price and the pack size off the bag before O2S shows them, and answers a difference (since 2026-12-27h, R-099). On a truck: the list price is written for each product and compared with the packing record; no price: a price on the bag is a failure; N/A is allowed with a reason in Remarks (R-014).",
         "kind": "task",
         "rule": "R-017"
        },
@@ -1068,7 +1068,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "Packed lot inspection: for each batch All of it, Part of it or Not now (PF-37); answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; price on the pack; bags opened and bad bags in the finished lot against the sampling plan; pouches wasted during packing in their own boxes, by fault (since 2026-12-27f).",
+        "text": "Packed lot inspection: for each batch All of it, Part of it or Not now (PF-37); answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; the price and the pack size read off the bag (since 2026-12-27h); bags opened and bad bags in the finished lot against the sampling plan; pouches wasted during packing in their own boxes, by fault (since 2026-12-27f).",
         "kind": "task",
         "rule": "R-015"
        },
@@ -1080,7 +1080,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "N/A is offered only on Price on the pack and needs a reason in Remarks. Fewer bags checked than the plan asks: reason in Remarks. Inspection entered on a later day: reason asked.",
+        "text": "N/A is offered only on Price on the pack of a truck and needs a reason in Remarks. Fewer bags checked than the plan asks: reason in Remarks. Inspection entered on a later day: reason asked.",
         "kind": "task",
         "rule": "R-014"
        },
@@ -4274,6 +4274,62 @@
        {
         "role": "QA Inspector",
         "text": "The packed lot and the truck inspection say which price the bags packed before must carry. Checks the bag against it.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-47",
+   "title": "A price on the bag that is not the price of the PO (2026-12-27h)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "QA Inspector",
+       "O2S",
+       "CFO",
+       "Production Manager"
+      ],
+      "steps": [
+       {
+        "role": "QA Inspector",
+        "text": "Packed lot inspection: writes the price and the pack size off the bag.",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "The same as the PO, or the packing record for the list price? yes: the check passes. no: says both numbers and asks.",
+        "kind": "decision"
+       },
+       {
+        "role": "QA Inspector",
+        "text": "Written wrong: writes it again. The bag really shows it: fails the lot with a remark, or asks the CFO if the customer changed the price."
+       },
+       {
+        "role": "CFO",
+        "text": "Today, Price on a packed bag: corrects the PO, or says the price is wrong and why. For the list price, says if it is right. After 2 days the COO is told."
+       },
+       {
+        "role": "QA Inspector",
+        "text": "The batches are back on the list with the answer: inspects them again."
+       },
+       {
+        "role": "Production Manager",
+        "text": "A failed lot: reads what the bag shows and what it should be, and fixes it.",
         "kind": "end"
        }
       ]

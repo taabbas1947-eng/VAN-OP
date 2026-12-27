@@ -27,7 +27,7 @@ ok('KAM name note is amber and keeps its id', /id="kamNote" class="note sg warn"
 
 /* 4. Red notes stay red, and keep their red text where they had it */
 ok('tiny close note is red with red text', /class="note sg bad" style="margin-bottom:10px;color:var\(--red\)">'\+_pe\(tcForm\.note\)/.test(html));
-ok('complaint hold on Start loading is red', /class="note sg bad"><b>On complaint hold\.<\/b>/.test(html));
+ok('complaint hold on Start loading is red', /class="note sg bad"><b>'\+\(\/complaint hold\/\.test\(_ch\)\?'On complaint hold\.'/.test(html));
 ok('complaint hold on the truck sheet is red', /class="note sg bad" style="margin-top:8px"><b>On complaint hold\.<\/b>/.test(html));
 ok('held stock on Move stock is red', /class="note sg bad" style="margin-bottom:10px">'\+qsEsc\(lineHeldText/.test(html));
 ok('role with no department is red (was --over)', /class="note sg bad" style="margin-top:10px">This role is not in the roles list/.test(html));

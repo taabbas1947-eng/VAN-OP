@@ -125,8 +125,8 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
 
 /* ---- Inspect packed on a closed line ---- */
 { const ai = grab('actionItems');
-  ok('a closed line still raises Pack QC for bags not yet inspected, then nothing else', /if\(lineShortClosed\(l\)\)\{ if\(l\.shortClose\.reasonCode!=='outside_o2s' && lineToInspect\(o,l\)>0\.5\) items\.push\(\{role:(?:'QA Inspector'|soRole\('inspection'\),alsoRoles:soAlso\('inspection'\)),o,l,what:'Inspect packed '\+l\.brand\+' \\u2014 '\+o\.po,act:`openPackInspect\('\$\{o\.id\}','\$\{l\.id\}'\)`,label:'Pack QC'\}\); return; \}/.test(ai));
-  ok('the Pack QC job for an open line is unchanged', /if\(lineToInspect\(o,l\)>0\.5\) items\.push\(\{role:(?:'QA Inspector'|soRole\('inspection'\),alsoRoles:soAlso\('inspection'\)),o,l,what:'Inspect packed '/.test(ai.slice(ai.indexOf("if(lineShortClosed(l)){ if(l.shortClose.reasonCode!=='outside_o2s'") + 60))); }
+  ok('a closed line still raises Pack QC for bags not yet inspected, then nothing else', /if\(lineShortClosed\(l\)\)\{ if\(l\.shortClose\.reasonCode!=='outside_o2s' && lineToInspect\(o,l\)>0\.5 && !paAll\(o,l\)\) items\.push\(\{role:(?:'QA Inspector'|soRole\('inspection'\),alsoRoles:soAlso\('inspection'\)),o,l,what:'Inspect packed '\+l\.brand\+' \\u2014 '\+o\.po\+paNoSay\(o,l\),act:`openPackInspect\('\$\{o\.id\}','\$\{l\.id\}'\)`,label:'Pack QC'\}\); return; \}/.test(ai));
+  ok('the Pack QC job for an open line is unchanged', /if\(lineToInspect\(o,l\)>0\.5&&!paAll\(o,l\)\) items\.push\(\{role:(?:'QA Inspector'|soRole\('inspection'\),alsoRoles:soAlso\('inspection'\)),o,l,what:'Inspect packed '/.test(ai.slice(ai.indexOf("if(lineShortClosed(l)){ if(l.shortClose.reasonCode!=='outside_o2s'") + 60))); }
 
 /* ---- review round 1 (30 Oct): the fixes, each run, not read ---- */
 { /* finding 1: a real Pack job carries labAt; it must still wait from the reopen day */

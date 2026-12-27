@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -3183,6 +3183,59 @@
         "inspections[].sampling",
         "bad bags and wasted pouches by fault",
         "Reports, Packing and lot QA; the inspection log"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-35",
+   "title": "The price on the bag: from the inspection to the CFO and back",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "What",
+       "To"
+      ],
+      "rows": [
+       [
+        "Packed lot inspection",
+        "price, pack size, what they should be, the wrong readings",
+        "inspections[].verify, row bagRead"
+       ],
+       [
+        "Ask the CFO",
+        "batches, price seen, price expected, why",
+        "priceAsks[]; the job Price on the bag"
+       ],
+       [
+        "The CFO's answer",
+        "right or wrong, who, when, why",
+        "priceAsks[].done, the action log and the audit list"
+       ],
+       [
+        "Correct the PO",
+        "print price and the price on packed bags",
+        "orders[].lines[]; the question closes"
+       ],
+       [
+        "Truck inspection",
+        "a price written again",
+        "shipments[].qa.verify, row wroteFirst"
        ]
       ]
      }

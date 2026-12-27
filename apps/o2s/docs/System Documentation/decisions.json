@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -25066,6 +25066,35 @@
     },
     {
      "note": "Not confirmed: the day a closed year moves to the store (suggested: 1 October). Question for Tahir."
+    }
+   ]
+  },
+  {
+   "id": "D-497",
+   "title": "QA writes the price and the pack size off the bag, and a difference must be answered (2026-12-27h)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 27 Dec 2026: option 2 of 3 drawn (QA writes what the bag shows, on every packed lot). Not chosen: compare only the list price QA already writes; and the same 2 boxes again on the truck."
+    },
+    {
+     "p": "Why: on the copy of 23 Dec 2026, QA was shown the PO's price and ticked it on 134 lots. Where QA wrote the price (list price), 7 of 140 differed from the packing record and all 7 passed (3 lots, 4 trucks). Pack size was not asked. The records do not say which of the 7 were typing mistakes."
+    },
+    {
+     "p": "Chosen while building: the CFO is asked only from a difference in price, never in pack size; the COO is told after 2 days; a difference up to half a rupee is the same price; 500 written for 0.5 L is the same size; batches that must carry different prices are inspected one at a time; the CFO's Yes on a list price does not change the packing record; on a truck only the list price QA already wrote there is compared, and N/A is refused when a price is written; the pack size is not named on the job, the list or the sheet before QA writes it, but the sheet still shows the number of bags and the Kg; the printed reports show no price."
+    },
+    {
+     "p": "It replaces, for the packed lot, the N/A on Price on the pack (a tick, No price on this bag) and the list price box of 21 Aug 2026."
     }
    ]
   }

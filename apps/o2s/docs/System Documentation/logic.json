@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5962,6 +5962,95 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "LG-77",
+   "title": "The price and pack size read off the bag",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "The bags of the batch",
+       "The price they must carry"
+      ],
+      "rows": [
+       [
+        "An answer was given when the price of the PO was corrected after packing (R-095)",
+        "The price of that answer"
+       ],
+       [
+        "The PO has its own price",
+        "The print price on the PO line"
+       ],
+       [
+        "The PO says no price",
+        "None: the box No price on this bag must be ticked"
+       ],
+       [
+        "The list price",
+        "The price the CFO said is right for this batch; else the price on the packing record"
+       ],
+       [
+        "No price is known (not set on the PO, or nobody wrote it at packing)",
+        "Nothing to compare: QA says It is right or It is wrong"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "What QA wrote",
+       "What QA can do",
+       "Result"
+      ],
+      "rows": [
+       [
+        "The same (up to half a rupee; pack size up to 0.001, or 500 for 0.5 L)",
+        "Go on",
+        "The check passes"
+       ],
+       [
+        "Different",
+        "I wrote it wrong",
+        "The box is empty again; the first number is kept"
+       ],
+       [
+        "Different",
+        "The bag really shows it, Remarks, Submit",
+        "The lot fails: on QA hold, with both numbers for the Production Manager"
+       ],
+       [
+        "Another price",
+        "The bag really shows it, Ask the CFO",
+        "No inspection is saved; the batches wait and leave the list of QA"
+       ],
+       [
+        "Nothing, 0 or less",
+        "",
+        "Refused"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "A question is open while a batch of it still waits for QA on that line and its price still differs. So it closes by itself when the PO is corrected, the packing is reversed, or the bags are cleared or held. After the CFO says the price is wrong, the same price cannot be asked again for that batch, and QA cannot say it is right. While a question is open, or after a No until QA has inspected again, no part of the batch can go on a truck or be moved, also a part cleared before; a truck that already carries it cannot be loaded, given a gate pass or released (paStop, paTruck). The same holds for a truck whose batch QA failed for its price or pack size, until the Production Manager says what was corrected. A hold for another reason does not stop a planned truck, as before. An answer goes with a part that is split off or moved later. A Yes is taken back only by a later No about the same price."
+    },
+    {
+     "p": "On a truck: a list price that is not the price of any batch of that product on the truck stops Correct price. When 1 of the batches has no price written, it is not compared. N/A is refused when a price is written."
     }
    ]
   }

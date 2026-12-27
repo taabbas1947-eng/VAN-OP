@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -3114,8 +3114,8 @@
         "list",
         "yes",
         "",
-        "Price, batch, dates and price seen on the bag.",
-        "qcVerifyRecord"
+        "Price, batch, dates and price seen on the bag. Since 2026-12-27h also size (pack size, pass or fail) and bagRead {price, size, wantPrice, wantSize, wrote[]}.",
+        "brRecord (qcVerifyRecord before)"
        ],
        [
         "sampling",
@@ -8542,6 +8542,117 @@
         "",
         "When, and who",
         "prSave; prBack"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-66",
+   "title": "priceAsks (new in 2026-12-27h)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "PA + time + random",
+        "The question.",
+        "brAskSave"
+       ],
+       [
+        "oid, lid",
+        "text",
+        "yes",
+        "",
+        "The order and its line.",
+        "brAskSave"
+       ],
+       [
+        "lots[]",
+        "list",
+        "yes",
+        "",
+        "The packing runs that wait.",
+        "brAskSave"
+       ],
+       [
+        "seen",
+        "number",
+        "yes",
+        "",
+        "The price on the bag; 0 is no price.",
+        "brAskSave"
+       ],
+       [
+        "exp",
+        "number or empty",
+        "yes",
+        "",
+        "The price it should be; empty when O2S has none.",
+        "brAskSave"
+       ],
+       [
+        "list",
+        "yes/no",
+        "yes",
+        "",
+        "The bags carry the list price.",
+        "brAskSave"
+       ],
+       [
+        "why, by, user, at",
+        "text",
+        "yes",
+        "",
+        "What QA wrote, who and when.",
+        "brAskSave"
+       ],
+       [
+        "st",
+        "text",
+        "yes",
+        "asked",
+        "asked, yes, no, back or met.",
+        "brAskSave, paSave, paBack, savePackInspect"
+       ],
+       [
+        "done",
+        "object",
+        "no",
+        "",
+        "{at, by, user, role, why}: the answer, or who took it back.",
+        "paSave, paBack"
+       ],
+       [
+        "met[]",
+        "list",
+        "no",
+        "",
+        "The batches of it that QA inspected since; the others go on waiting.",
+        "savePackInspect"
        ]
       ]
      }

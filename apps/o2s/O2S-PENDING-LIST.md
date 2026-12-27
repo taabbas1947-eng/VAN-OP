@@ -336,7 +336,7 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 
   Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. The points and the analyst's answers are at the top of the COA for the Plant Manager, the AQCM and the QCM. Not printed.
 - [x] E32. QA defects: at or over the reject number, no pass without the QCM; bags checked not more than the lot. Ask QA first what they type there. Read 27 Dec in the copy of 23 Dec: 31 inspections at or over the reject number, all passed; 17 remarks say the pouches were wasted or repacked during packing. BUILT 27 Dec (2026-12-27f, option 2): wasted pouches have their own boxes, by fault; at the reject number QA fails the lot or sends it to the QCM.
-- [ ] E33. QA price and pack size compared with the PO; a difference must be answered.
+- [x] E33. QA price and pack size compared with the PO; a difference must be answered. BUILT 27 Dec (2026-12-27h, option 2): QA writes both off the bag, O2S compares; a price that may be right goes to the CFO, and the bags wait.
 - [ ] E34. No inspection or test dated before the thing was made; dots are not a reason.
 
 ## 8. Parked by you, other modules and security

@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-27f",
+ "ver": "2026-12-27h",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4620,6 +4620,54 @@
         "asked, passed, failed, back",
         "The state of a lot sent to the QCM: waiting; passed; failed; sent back to QA.",
         "inspections[].qcm.st"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-57",
+   "title": "The price and pack size on the bag: the words (2026-12-27h)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brWant, brRun, brDiff, brGate, brFail, brRecord",
+    "fn brAskSave, paJobs, paOpen, paSave, paBack, paRuns",
+    "fn qcSeenWant, qcSeenGate",
+    "tests/bagread1227h.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning",
+       "Where"
+      ],
+      "rows": [
+       [
+        "Price printed on the bag",
+        "What QA reads. 0 means no price on the bag.",
+        "verify row bagRead, price; priceSeen"
+       ],
+       [
+        "Pack size printed on the bag",
+        "Kg or L of 1 pack, as QA reads it.",
+        "verify row bagRead, size"
+       ],
+       [
+        "I wrote it wrong",
+        "QA made a typing mistake. The first number is kept.",
+        "verify row bagRead, wrote[]"
+       ],
+       [
+        "asked, yes, no, back, met",
+        "The state of a question to the CFO: waiting; the price is right; it is wrong; taken back by QA; closed because QA inspected the batch.",
+        "priceAsks[].st"
        ]
       ]
      }

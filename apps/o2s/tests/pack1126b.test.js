@@ -95,7 +95,7 @@ ok('the run sheet, Add missing packing and Write the packing record use the box'
 ok('the old tick text is gone from the packs line', !/Tick this box to continue/.test(grab('packConfirmInner')) && !/tick below/.test(grab('packConfirmInner')));
 ok('Add missing packing shows the size on the product and the note on the PO', /\$\{l\.brand\}\$\{packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\}/.test(grab('dfLineSelect')) && /packNoteTxt\(o\)/.test(grab('dfPOSelect')));
 ok('the Today Pack from base card names the pack size', /what:'Pack '\+l\.brand\+\(packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\)\+' from base — '\+o\.po/.test(html));
-ok('QA Awaiting, Cleared, the row and the inspection sheet name the pack size', (grab('screenQA').match(/packSizeTxt\(/g) || []).length >= 6 && /<b>\$\{l\.brand\}<\/b>\$\{packSizeTxt\(l\)/.test(grab('renderPackInspect')));
+ok('QA Awaiting, Cleared and the row name the pack size; the inspection sheet does not (27h: QA reads it off the bag)', (grab('screenQA').match(/packSizeTxt\(/g) || []).length >= 6 && !/packSizeTxt\(/.test(grab('renderPackInspect')));
 ok('Guide rule R-004 says whole packs', /you type the <b>number of whole packs<\/b> packed/.test(grab('guideRules')) && !/the box must be ticked again/.test(html));
 ok('My job note for Production, Production Manager, Plant Manager, QA Inspector, COO', /New on 26 Nov \(2026-11-26b\)/.test(grab('guideMyJob')));
 ok('change log 2026-11-26b says it', /ver:'2026-11-26b'/.test(html) && /Pack size on every pick, and whole packs only/.test(html));

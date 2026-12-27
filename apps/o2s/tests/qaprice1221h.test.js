@@ -29,9 +29,9 @@ ok('Review: a run packed at the PO line\u2019s price does not carry the line', !
   const m = vm.runInContext('mrpCheckHtml({mode:"priced",price:3230},3450)', sb2);
   ok('Review: the single-lot check (openLotQA) carries the line on a mismatch', /DOES NOT MATCH THE PO/.test(m) && /Do not fail the lot\. Close this, ask the COO or CFO to correct the PO line/.test(m));
   ok('Review: ...and not when the lot matches', !/new price/.test(vm.runInContext('mrpCheckHtml({mode:"priced",price:3450},3450)', sb2))); }
-ok('Review: the packed-lot amber box points at the line instead of contradicting it', /a wrong price, or any price at all where the PO says none\. If the bags carry the customer\\u2019s new price, the PO is out of date/.test(html));
+ok('27h: the packed lot offers the CFO instead of a fail when the customer changed the price', /Did the customer change the price\?<\/b>'\)\+' Then do not fail the lot\. Ask the CFO\./.test(html));
 ok('Review: Guide warns the COO and CFO that the correction changes the whole line', /the correction changes the price for the whole line, so correct only the line these bags were packed for/.test(html));
-ok('Guide (My job): QA Inspector, COO and CFO, with the right and the wrong choice', /\['QA Inspector','COO','CFO'\]\.indexOf\(role\)>-1\) h\+='[^']*The expected price on an inspection is the <b>print price on the PO line<\/b>[^']*Wrong: marking Wrong price on bags that carry the new price\./.test(html));
+ok('Guide (My job): QA Inspector, COO and CFO, with the right and the wrong choice', /\['QA Inspector','COO','CFO'\]\.indexOf\(role\)>-1\) h\+='[^']*The expected price on an inspection is the <b>print price on the PO line<\/b>[^']*Wrong: failing bags that carry the new price\./.test(html));
 const D = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'System Documentation', 'decisions.json'), 'utf8'));
 ok('System documentation: D-446 is recorded', D.items.some(x => x.id === 'D-446'));
 report('qaprice1221h');

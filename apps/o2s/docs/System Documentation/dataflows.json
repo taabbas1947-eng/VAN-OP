@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-27b",
+ "ver": "2026-12-27c",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -3095,6 +3095,49 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "DF-33",
+   "title": "Level 1: the prices of an order (2026-12-27c)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-096"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn poPriceSee, poPricesHTML",
+    "fn openOrderSheet, openOrder, openPoReturn",
+    "tests/readprice1227c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "orders[].lines[] (invoicePrice, invoicePack, printPrice, pack, ordered)",
+        "the price per Kg/L and per pack, the printed price",
+        "the order sheet, the order panel, the sent-back sheet",
+        "poPricesHTML"
+       ],
+       [
+        "orders[] (printDecision, fedMode, foc, grandTotal)",
+        "which price goes on the pack, FED, the saved total",
+        "the same 3 places",
+        "poPricesHTML"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Nothing is written."
     }
    ]
   }

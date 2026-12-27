@@ -1,8 +1,8 @@
 {
  "tab": "access",
  "title": "Access and roles matrix",
- "ver": "2026-12-25a",
- "date": "2026-12-25",
+ "ver": "2026-12-27c",
+ "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Who may open each screen, who may do each job, which sign-offs are fixed by role, and what no role may ever do. The code's defaults are shown; where the live setting can differ, the item says so.",
  "items": [
@@ -362,7 +362,7 @@
         "budget",
         "COO, CFO, Plant Manager, KAM",
         "CFO, Plant Manager, KAM view; others none",
-        "Money figures: COO, CFO, Plant Manager, KAM only (MONEY_ROLES). Since 3 Nov 2026 (D-363) Finance, Supply Chain and the Production Manager may look at this page (BUDGET_VIEW_ROLES), with no Set the budget or Set invoice prices; money stays hidden for them everywhere else."
+        "Money figures: COO, CFO, Plant Manager, KAM only (MONEY_ROLES). Since 3 Nov 2026 (D-363) Finance, Supply Chain and the Production Manager may look at this page (BUDGET_VIEW_ROLES), with no Set the budget or Set invoice prices; money stays hidden for them everywhere else, except that Finance and the Finance Desk Officer also read the prices of an order since 27 Dec 2026 (D-492, poPriceSee)."
        ]
       ]
      }
@@ -935,7 +935,7 @@
        ],
        [
         "Every role but COO, CFO, Plant Manager, KAM",
-        "See money figures (Finance sees them on the Invoicing report only)."
+        "See money figures. Exceptions: Finance and the Finance Desk Officer read the Invoicing sheet, the value of each DC on To invoice and, since 27 Dec 2026, the prices of an order (D-492); Finance, Supply Chain and the Production Manager look at Sales & Budget (D-363)."
        ],
        [
         "Anyone",

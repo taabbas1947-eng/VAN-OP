@@ -209,6 +209,7 @@ function bpWorld(role, user) {
   b.denyRight = (c, w) => 'no ' + w; b._pe = x => String(x == null ? '' : x);
   b._uRole = () => ({ by: b.state.currentUser.name, user: b.state.currentUser.username, role: b.state.role });
   b.as = (r, u) => { b.state.role = r; b.state.currentUser = { name: u, username: u.toLowerCase() }; };
+  b.poPriceSee = () => false; b.poPricesHTML = () => '';   // 2026-12-27c: tested in readprice1227c.test.js
   b.apOpen = () => {}; b.apHTML = () => ''; b.apBeforeHTML = () => ''; b.prCompareHTML = () => ''; b.apGo = (k, x, y, draw, go) => { b.closeModal(); go(); };   // 2026-12-26f: tested in lookfirst1226f.test.js
   vm.createContext(b);
   vm.runInContext('var bpForm=null;\n' + ['bpEsc','bpId','bpReasonHTML','bpFacts','bpHistory','bpOwnerFromName','poReturnOpen','poOwner','poLinesHTML','poLateHTML','poSecondHTML','poRepeat','poFactsHTML','openAckSheet','renderAckSheet','sendBackPO','openPoReturn','poReturnFixed','ackOrder','_poSendBack','poCheckOpen','poCheckRole','poWorked',

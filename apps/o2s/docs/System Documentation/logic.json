@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27b",
+ "ver": "2026-12-27c",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5625,6 +5625,64 @@
     },
     {
      "p": "A print price changed after packing: O2S counts the packs already packed, shows the price the records say, and asks which price is on them. The answer keeps the packing runs it covers. When it does not agree with the records, the sheet says to look at a bag first. A wrong answer is changed on the same sheet without touching the price, with a reason, in Corrections (bagReSave). The answer is asked again when a bag is packed or the price changes before the save. The latest records are read first. QA: the packed lot inspection, the truck inspection and the printed inspection expect the answered price for those runs, and the price on the PO for runs packed later (qcExpect). The answer no longer stands when the print price changes again, when the PO turns to no price or the list price, or when all its runs are reversed."
+    }
+   ]
+  },
+  {
+   "id": "LG-72",
+   "title": "Who reads the prices of an order",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-096"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn poPriceSee, poPricesHTML",
+    "fn openOrderSheet, openOrder, openPoReturn",
+    "tests/readprice1227c.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Role",
+       "Order sheet, order panel, sent-back sheet",
+       "Printed PO"
+      ],
+      "rows": [
+       [
+        "Finance, Finance Desk Officer",
+        "Prices, to read",
+        "No"
+       ],
+       [
+        "CFO, COO",
+        "Prices; both correct them with Correct",
+        "Yes"
+       ],
+       [
+        "Plant Manager",
+        "Prices, to read",
+        "Yes"
+       ],
+       [
+        "KAM",
+        "Prices of the orders of own clients, to read",
+        "Yes"
+       ],
+       [
+        "Every other role",
+        "Nothing about prices",
+        "No"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The part shows for each product the price per Kg/L (up to 4 decimals, as it was typed), the price per pack, and what is printed on the pack; then the order total, worked out from the products with FED. If the total saved with the order differs by more than PKR 1, both are shown. A product closed short is marked, and a corrected price shows the day and the price before (priceFixes, since 26 Dec 2026). When a session ends, an open sheet loses its prices (poPricesClear). A free of charge order says that it carries no price."
+    },
+    {
+     "p": "After an order is saved, only the CFO or the COO corrects a price. The exception is an order sent back to Finance, which Finance corrects in the New order form."
     }
    ]
   }

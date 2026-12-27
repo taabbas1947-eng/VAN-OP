@@ -93,3 +93,4 @@ R-092	When a price is corrected
 R-093	Look at this first
 R-094	A PO that was never entered
 R-095	Dates and printed prices that cannot be true
+R-096	Who reads the prices of an order

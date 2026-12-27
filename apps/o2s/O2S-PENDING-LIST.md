@@ -318,8 +318,8 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E22. Invoiced tick: check the number's shape, stop a number already used, show the DC's value. Built 26 Dec, 2026-12-26d (D-487), option 2: 1 list on Today with every DC since 16 Dec that is not marked, its value, and a check on each number. Pushed 26 Dec. Tahir sent a real number, 3635: 26e (D-488) checks digits only and the running number. 1 invoice can cover 2 DCs (Tahir): O2S asks. 26e pushed and live 26 Dec.
 - [x] E23. Approval sheets show the comparison (truck release, purchase request, close short, acknowledge), so the approver can see a mistake. Built 26 Dec, 2026-12-26f (D-489), option 2: what is unusual stands at the top and is looked at before the approval. Pushed, live 27 Dec.
 - [x] E24. Correct a record, add missing PO: the same checks as New order. Built 27 Dec, 2026-12-27a (D-490), option 2: the card opens New order, marked as entered late. Pushed, live 27 Dec.
-- [x] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true. Built 27 Dec, 2026-12-27b (D-491), option 2: also asks which price is on the bags already packed. Not pushed.
-- [ ] E26. Finance reads back the prices it typed. Tahir decides, it is an access choice.
+- [x] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true. Built 27 Dec, 2026-12-27b (D-491), option 2: also asks which price is on the bags already packed. Pushed, live 27 Dec.
+- [x] E26. Finance reads back the prices it typed. Tahir decides, it is an access choice. Built 27 Dec, 2026-12-27c (D-492), option 2: Finance reads the prices on the order sheet and cannot change them. Not pushed.
 - [x] E27. COA: a result outside its spec cannot be marked FIT by hand. Real case: HG26043-L1 (humic acid and K2O swapped, both FIT, signed by all).
 
   Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. A result outside its limit stays UNFIT. Nobody signs before the Plant Manager decides, who can now also send the COA back to the analyst for a typing mistake.

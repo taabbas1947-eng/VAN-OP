@@ -8,7 +8,7 @@ const { ok, eq, report, grab, grabTopVar, html } = H;
 
 /* 1. The order sheet's Papers: each paper under the rule it already has */
 const sb = { console, qsEsc: x => String(x), money: true, role: 'Supply Chain', coaRoles: ['QCM', 'Plant Manager', 'COO'], qaView: false,
-  mayMoney: () => sb.money, canView: (r, id) => id === 'qa' ? sb.qaView : true,
+  INVOICE_ROLES: ['Finance', 'Finance Desk Officer'], mayMoney: () => sb.money, canView: (r, id) => id === 'qa' ? sb.qaView : true,
   rpDef: id => ({ id }), rpMay: c => sb.coaRoles.indexOf(sb.state.role) > -1,
   psiDetailFor: g => g.dispId === 'D1', state: { role: 'Supply Chain', batches: [], shipments: [], inspections: [] } };
 vm.createContext(sb);

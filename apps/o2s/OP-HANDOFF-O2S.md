@@ -10015,3 +10015,27 @@ MODULE: O2S. 27a (commit 221764e) is pushed and live: main = origin/main and the
 **Tests:** truevals1227b 140 passed (new; fails on 27a). Changed: harness (trueSrc), area1103a, correct1103b, datafix-bulkprice, psi, qaprice1221h, notes1127d, and promised dates of 2099 in entrycheck1222k, latepo1227a, orderjump1226a, ordertwin1226b. Full suite: 234 files, 22,297 passed, only the 3 known date-bound failures (nl1215a 2, nl1215b 1). Walked on the data copy of 23 Dec: New order, both correction screens, PO 4224000021, the packed lot and the truck of DC 5362.
 
 **Next:** Tahir commits and pushes; look live, read only, at the print price sheet. Then E26 (Tahir's choice about who reads prices back).
+
+### 27 Dec 2026: Finance reads the prices of an order (2026-12-27c, D-492, R-096, E26)
+
+MODULE: O2S. 27b (commit 91139c8) is pushed and live: the live page is identical to the repo, and none of the 112 live orders breaks its limits, checked read only 27 Dec. 27c is not pushed, not committed. No migration, no new field.
+
+**Why:** Finance types the prices of a new order and invoices every DC, but could not read them on the order after it was saved, not even when it came back for a wrong price. Checked by role on the copy of 23 Dec. The line E26 in the Pending List ("Finance reads back the prices it typed") was read the wrong way round once: it was the wish, not what O2S did. Tahir picked option 2 of 3.
+
+**What changed**
+- A Prices part (poPricesHTML) on the order sheet, the order panel and the sent-back sheet: price per Kg/L and per pack, printed price, order total worked out from the products, closed short, the price before a correction. For Finance, Finance Desk Officer, CFO, COO, Plant Manager, and the KAM on own clients. To read only. mayMoney is unchanged.
+- A saved total that is not what the products make is said. 2 orders on the copy: EXCL826001 (4,500,000 saved, 4,725,000 from the products) and Maxim Old POs (325,658 and 7,727,633).
+- Found in review and closed: while the Invoicing sheet was on screen, Finance could print the PO from an order sheet; prices on an open sheet stayed on screen when a session ended.
+
+**Review:** 2 independent readers (code and data; the finance officer's path). Their points are fixed, except those under Known, left. The fixes were checked by tests, by role in a real browser on the copy, and in pictures; not reviewed again.
+
+**Known, left**
+- Nobody can correct a saved order total by itself; it is worked out again only when a price is corrected. The CFO can only answer which one is right.
+- To invoice does not link to the order; Finance opens it at Plant, All orders.
+- Only corrections since 26 Dec 2026 show the price before.
+- Not seen on a real phone or on Ismail's or Yawar's login.
+- Open for Tahir, from 27b: when a PO changes from a price on this PO to no price or list price after packing, should O2S ask about the packed bags? Recommended: yes.
+
+**Tests:** readprice1227c 76 passed (new; fails on 27b). Changed: findcopy, signin1205a, fixes26a, correct1103b, notes1127d. Full suite: 235 files, 22,392 passed, only the 3 known date-bound failures (nl1215a 2, nl1215b 1).
+
+**Next:** Tahir commits and pushes; look live, read only, at the Prices part. Then E32 to E34 (ask QA first what they type as defects).

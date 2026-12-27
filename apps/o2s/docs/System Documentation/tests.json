@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "231",
+        "232",
         ""
        ]
       ]
@@ -1444,6 +1444,12 @@
         "The list To invoice: which DCs, the value, each refused number, digits only, the running number over 2 years, 1 invoice for 2 DCs, 2 people at once, the CFO from January.",
         "R-065",
         "126 passed, 0 failed (fails on 26c and on 26d)"
+       ],
+       [
+        "lookfirst1226f.test.js",
+        "Look at this first: each point on the 4 approval sheets, no approval before each is looked at, a new point asks again, nothing odd needs no extra press, no price on the tables.",
+        "R-093",
+        "72 passed, 0 failed (fails on 26e)"
        ]
       ]
      }

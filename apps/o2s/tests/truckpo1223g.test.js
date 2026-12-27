@@ -142,7 +142,7 @@ eq('...only the PO with a doubt asks: Basic is also on 711', btns().join('|'), '
 { const o = Object.assign(O('RUD2682401', '2026-08-29'), { erpSo: 'SAL-ORD-2026-00399' }); st(null, [o]); ok('the order was corrected since: the sheet says so', /The order has SO # SAL-ORD-2026-00399 now\. Which is right\?/.test(open())); }
 { const o = Object.assign(O('RUD2682401', '2026-08-29'), { channel: 'Cobo' }); st([row('RUD2682401', { so: 'MAT-STE-2026-1' })], [o]); ok('Cobo: Stock entry, no SO # question', /Stock entry MAT-STE-2026-1/.test(open()) && !/Which is right/.test(text())); }
 st([row("A&B'1\"<x>")], [O("A&B'1\"<x>", '2026-08-29'), O("C'2", '2026-09-01')]); open(); eq('a PO with odd characters: the buttons still work', pick("C'2".slice(0, 1)) + ' ' + /reviewer says C'2/.test(run('tsForm.why')), 'ok true');
-st(); as('fahim', 'Plant Manager'); t = open('release'); ok('release: told of the other PO, not asked', /Tervalis is also open on PO 710\./.test(t) && !/Which PO is this truck for/.test(t));
+st(); as('fahim', 'Plant Manager'); t = open('release'); ok('release: told of the other PO, not asked', /also open on PO 710 of 10 Nov 2026 \(Tervalis, [\d,]+ Kg to send\)\./.test(t) && !/Which PO is this truck for/.test(t));
 
 /* 4. the planner */
 st([row('RUD2682401', { plannedByUser: 'saad', plannedBy: 'Saad Jamal' })], [R]); as('saad', 'Supply Chain'); run("reviewTruck('D1')");

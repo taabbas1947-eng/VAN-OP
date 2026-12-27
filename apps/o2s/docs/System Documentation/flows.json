@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -4093,6 +4093,61 @@
        {
         "role": "CFO",
         "text": "Reads the answers on Today. After 3 days an open job comes to the CFO too.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-44",
+   "title": "Approving on 1 of the 4 sheets (2026-12-26f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "Plant Manager, Supply Chain or CFO",
+       "O2S"
+      ],
+      "steps": [
+       {
+        "role": "Plant Manager, Supply Chain or CFO",
+        "text": "Opens the sheet from Today: Close short or Release truck (Plant Manager), Acknowledge PO (Supply Chain), Purchase request (CFO).",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "Is something unusual? Yes: a yellow box for each point, at the top. No: the sheet as before.",
+        "kind": "decision",
+        "rule": "R-093"
+       },
+       {
+        "role": "Plant Manager, Supply Chain or CFO",
+        "text": "Reads each point and presses I have looked at it. If it is wrong, presses Refuse or Send back.",
+        "kind": "task",
+        "rule": "R-093"
+       },
+       {
+        "role": "O2S",
+        "text": "On Approve, works the points out again. 1 not looked at, or a new one? Refused, and the sheet goes to it.",
+        "kind": "decision",
+        "rule": "R-093"
+       },
+       {
+        "role": "O2S",
+        "text": "Approves as before. The action log keeps the points that were looked at.",
         "kind": "end"
        }
       ]

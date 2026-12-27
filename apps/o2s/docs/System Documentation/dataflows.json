@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -2932,6 +2932,65 @@
         "what waits and what was answered",
         "COO, CFO and Finance, Today",
         "prCardHTML"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-30",
+   "title": "Level 1: the numbers to compare on the approval sheets (2026-12-26f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "orders, shipments",
+        "ordered, sent before, other trucks not released yet, this truck, left after it",
+        "Release truck",
+        "apTruckLines"
+       ],
+       [
+        "orders",
+        "other open POs of the customer; the biggest order and the packs before",
+        "Close short, Release truck, Acknowledge PO",
+        "apTwins, apBefore"
+       ],
+       [
+        "orders (shortClose, shortCloseHistory), prs (refusals)",
+        "earlier refusals",
+        "Close short, Purchase request",
+        "apRefusals"
+       ],
+       [
+        "rmChecks",
+        "the last answer: need, at the plant, on a truck",
+        "Purchase request",
+        "prCompareHTML"
+       ],
+       [
+        "the sheet",
+        "the points that were looked at",
+        "actionLog",
+        "apGo"
        ]
       ]
      }

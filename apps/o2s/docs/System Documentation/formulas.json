@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
@@ -4058,6 +4058,29 @@
     },
     {
      "p": "Worked example: 1,000 Kg at PKR 200, FED Exclusive: 200,000 plus 5% = PKR 210,000 with FED."
+    }
+   ]
+  },
+  {
+   "id": "FO-59",
+   "title": "Left on the PO after this truck",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Left after it = ordered on the PO line less sent before less other trucks not released yet less this truck. Sent before = dispatched on the PO line, less the Kg of this truck when it is already counted. A line closed short has 0 left. Below 0 the sheet says how much is too much."
+    },
+    {
+     "p": "Purchase request: missing = need less at the plant less on a truck less approved and still to come, by the last answer on the Monday sheet. The request is asked about when it is above the missing amount by more than 1% of the need (at least 1 Kg/L)."
     }
    ]
   }

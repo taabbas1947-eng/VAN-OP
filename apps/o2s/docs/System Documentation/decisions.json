@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24807,7 +24807,7 @@
      "p": "The list starts on 16 Dec 2026 and is late only for DCs from 1 Jan 2027, because Tahir ruled on 16 Dec that the mark applies from that day and is counted from 1 Jan 2027 (D-415)."
     },
     {
-     "p": "After review, 26 Dec 2026: a number on a DC of another customer is asked about, not refused, so that a wrong mark of another person never blocks a right one; the CFO had no button on the job after 3 days, also not on a corrected price (26c), and now has it; a new day of DCs gives a new phone alert. Chosen while building: the ERP invoice number is asked about, not refused, because it is not known if VAN prints it as the sales tax invoice number; the CFO gets the job after 3 days, as for a corrected price. Not confirmed: whether 1 invoice may cover 2 DCs. Question for Tahir and Muhammad Ismail. What a real sales tax invoice number looks like was answered the same day: D-488."
+     "p": "After review, 26 Dec 2026: a number on a DC of another customer is asked about, not refused, so that a wrong mark of another person never blocks a right one; the CFO had no button on the job after 3 days, also not on a corrected price (26c), and now has it; a new day of DCs gives a new phone alert. Chosen while building: the ERP invoice number is asked about, not refused, because it is not known if VAN prints it as the sales tax invoice number; the CFO gets the job after 3 days, as for a corrected price. 1 invoice can cover 2 DCs: confirmed by Tahir on 26 Dec 2026, so the same number on 2 DCs of 1 customer is asked about, not refused. What a real sales tax invoice number looks like was answered the same day: D-488."
     }
    ]
   },
@@ -24833,6 +24833,35 @@
     },
     {
      "p": "Chosen while building: near means within 50, plus 5 for each day between, of the marked DCs that left closest to it in time. After review, 26 Dec 2026: the first version compared with every mark ever made, so the check would have grown weak within months; now it is the same after 2 years (simulated: 2 DCs a day, invoiced up to 20 days late, 1 number in 60 wrong). In 2026 about 45 to 65 DC and PO lines left in a normal month, about 2 a day. 2 digits changed over near the end (3653 for 3635) are not seen."
+    }
+   ]
+  },
+  {
+   "id": "D-489",
+   "title": "What is unusual stands at the top of the 4 approval sheets, and is looked at first (2026-12-26f)",
+   "owner": "Tahir, 26 Dec 2026",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir picked option 2 of 3 on 26 Dec 2026, for all 4 sheets: Close short, Release truck, Acknowledge PO and Purchase request. Options not taken: only show the numbers beside each other; type a number again before the approval."
+    },
+    {
+     "p": "Why: 36 of 81 approved close short requests were approved within 2 minutes (data copy of 23 Dec 2026). With this rule about 8 of the 81 would have had an extra press."
+    },
+    {
+     "p": "Chosen while building: a product new to the customer and a late promised date are not asked about, because they are common. A stock count is old after 7 days. A new pack size is asked about only when the customer ordered the product before. All other open POs are 1 point, not 1 for each product. When the reviewer of a truck has said which PO it is for, the answer is shown and needs no press: 80 of 266 trucks would have had this point."
+    },
+    {
+     "p": "Supply Chain and the Plant Manager see no price on the new tables, as before."
     }
    ]
   }

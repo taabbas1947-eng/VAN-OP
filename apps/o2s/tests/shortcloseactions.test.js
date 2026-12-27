@@ -177,7 +177,7 @@ const rv = grab('openShortCloseReview');
 ok('the review modal works out whether the viewer is the requester',
    /requestedBy\|\|''\)===String\(scWho\(\)\)/.test(rv));
 ok('it hides Approve from the person who asked',
-   /mine\?'':'<button[^']*approveShortClose/.test(rv));
+   /mine\?'':'<button class=\"green\"[\s\S]{0,300}?approveShortClose/.test(rv));
 ok('it always offers Refuse, which asks for the reason first (26a)',  /openShortCloseRefuse\(/.test(rv) && !/rejectShortClose\(/.test(rv));
 ok('26a: the refuse form needs the reason', /rejectShortClose\(scRefuseForm\.oid,scRefuseForm\.lid,scRefuseForm\.why\)/.test(grab('openShortCloseRefuse')));
 ok('26a: a refusal goes back to the asker on Today', /lineRefusalOpen\(l\)/.test(ac) && /openRefusal\(/.test(ac) && /label:'Refused'/.test(ac) && /who:_as\.user/.test(ac));

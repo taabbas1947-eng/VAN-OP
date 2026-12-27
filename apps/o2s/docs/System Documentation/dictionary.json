@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4437,6 +4437,54 @@
         "Invoice stays as it is",
         "The invoice of this DC stays at the old price, with the reason.",
         "prSave"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-53",
+   "title": "Look at this first: the words (2026-12-26f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Look at this first",
+        "The top of an approval sheet when something is unusual.",
+        "apPts"
+       ],
+       [
+        "I have looked at it",
+        "The person has read this point. It is not an approval.",
+        "apLook"
+       ],
+       [
+        "What is left on the PO",
+        "Ordered, sent before, other trucks not released yet, this truck and left after it, for each PO line on the truck.",
+        "apTruckLines"
+       ],
+       [
+        "What this customer ordered before",
+        "The biggest order of the product, sent or still open and received no later than this one, and the pack sizes.",
+        "apBefore"
        ]
       ]
      }

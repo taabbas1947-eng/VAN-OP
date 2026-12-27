@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-26e",
+ "ver": "2026-12-26f",
  "date": "2026-12-26",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -4649,7 +4649,7 @@
        ],
        [
         "A number that is asked about",
-        "already on another DC, or another PO of this DC (One invoice for both DCs); on a DC of another customer (This one is right); the number of another DC or PO that waits on the list; not digits only, for example a date; far from the running number; a DC with a correction that waits. The number is checked when the person leaves the box, and again on save"
+        "already on another DC, or another PO of this DC (One invoice for both DCs: Tahir confirmed on 26 Dec 2026 that 1 invoice can cover 2 DCs); on a DC of another customer (This one is right); the number of another DC or PO that waits on the list; not digits only, for example a date; far from the running number; a DC with a correction that waits. The number is checked when the person leaves the box, and again on save"
        ],
        [
         "The running number",
@@ -4673,7 +4673,7 @@
        ],
        [
         "Not covered",
-        "2 digits changed over near the end, 3653 for 3635, are not seen: the number is still near. O2S does not read the invoice or its amount. Not confirmed: whether 1 invoice may cover 2 DCs"
+        "2 digits changed over near the end, 3653 for 3635, are not seen: the number is still near. O2S does not read the invoice or its amount"
        ]
       ]
      }
@@ -5416,6 +5416,75 @@
        [
         "Not covered",
         "A price typed on a line that had none (first price). A price changed by Finance on an order sent back before it is acknowledged. Two people who correct 2 lines of the same PO within the same seconds: both prices are kept, but the order total can be of one of them until a price is corrected again."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-69",
+   "title": "Look at this first: what is unusual on an approval sheet",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-093"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn apPts, apTwins, apBefore, apRefusals, apTruckLines",
+    "fn apHTML, apLook, apGo",
+    "fn tsLeftHTML, apBeforeHTML, prCompareHTML",
+    "tests/lookfirst1226f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Sheet",
+       "Asked about"
+      ],
+      "rows": [
+       [
+        "Close short",
+        "The request was refused before: each refusal once, with day, name and reason. The product is also open on another PO of the customer"
+       ],
+       [
+        "Release truck, Approve DC",
+        "The product is also open on another PO of the customer that is not on this truck; 1 point for all other POs. When the reviewer answered which PO the truck is for, the answer is shown and needs no press, unless a PO came after the review. With this truck and the other trucks not released yet, more is sent than ordered"
+       ],
+       [
+        "Acknowledge PO",
+        "More than 3 times the biggest order (the same check as in R-067). A pack size this customer never ordered of this product; a line closed with nothing sent and an order received later do not count. The product is also open on another PO"
+       ],
+       [
+        "Purchase request",
+        "Refused before, with the answer. From the Monday sheet: more than what is missing by the last count (1% or 1 Kg/L is allowed), or a count older than 7 days. For 1 PO line: more than the line"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Another open PO",
+        "Same customer (the code before the |), same product, not closed, not cancelled, not held as a repeat, more than 0.5 Kg/L still to send. Oldest first, at most 3 are named"
+       ],
+       [
+        "The press",
+        "I have looked at it on each point. Approve is refused while 1 point is not looked at, and the sheet goes to it. The points are worked out again when Approve is pressed, so a new fact is asked about"
+       ],
+       [
+        "How long it counts",
+        "For this person and this opening of the sheet. Opened again, it asks again. It is not stored, only the action log keeps the points, when the approval was really given. If O2S refuses the approval for another reason, the points stay looked at until the request is made again or the truck is sent back or reviewed again"
+       ],
+       [
+        "Nothing unusual",
+        "No box and no extra press"
        ]
       ]
      }

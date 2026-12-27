@@ -9912,7 +9912,7 @@ MODULE: O2S. Tahir picked option 2 of 3 drawn. 26c is live (commit b165e5b): see
 
 ### 26 Dec 2026: the sales tax invoice number is 1 running number (2026-12-26e, D-488, R-065)
 
-MODULE: O2S. 26d (commit f011aff) is live. Looked at on the live page, read only: 1 job To invoice, 16 DCs, PKR 26,276,344 with FED, nothing marked yet. 26e is not pushed, not committed.
+MODULE: O2S. 26d (commit f011aff) is live. Looked at on the live page, read only: 1 job To invoice, 16 DCs, PKR 26,276,344 with FED, nothing marked yet. 26e was pushed by Tahir the same evening (commit 669eab5) and is live.
 
 **Why:** Tahir sent a real invoice: number 3635, DC 5351, left 16 Dec. "This is serial we are continuing for Sales Tax Invoices.. it never repeat even after the year". This closes the open point of E22. The value on the invoice with FED is the same as in O2S, to the rupee.
 
@@ -9927,7 +9927,7 @@ MODULE: O2S. 26d (commit f011aff) is live. Looked at on the live page, read only
 
 **Known, left**
 - 2 digits changed over near the end (3653 for 3635) are not seen.
-- Not known: whether 1 invoice may cover 2 DCs. O2S asks, as in 26d.
+- 1 invoice can cover 2 DCs (Tahir, 26 Dec: "YES POSSIBLE"). So O2S asks and does not refuse, as in 26d. Nothing to change.
 - Not seen on a real phone or on Muhammad Ismail's login.
 
 **Tests:** invlist1226d 126 passed (fails on 26c and 26d); full suite 231 files, 21,951 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Changed: inv1216a and mvb1216b (invented numbers such as STI-1 are now digits only). Walked on the data copy of 23 Dec with 3635 on DC 5351 and 3636 on DC 5352.
@@ -9935,3 +9935,30 @@ MODULE: O2S. 26d (commit f011aff) is live. Looked at on the live page, read only
 **Files:** o2s.html, 3 tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look at To invoice live, read only. Then E23.
+
+### 26 Dec 2026: "Look at this first" on the 4 approval sheets (2026-12-26f, D-489, R-093, E23)
+
+MODULE: O2S. 26e (commit 669eab5) is pushed and live. 26f is not pushed, not committed. No migration, no new field.
+
+**Why:** 36 of 81 close short requests were approved within 2 minutes. Tahir picked option 2 of 3 for all 4 sheets.
+
+**What changed**
+- Close short, Release truck (and Approve DC), Acknowledge PO, Purchase request: what is unusual stands at the top, with what to check. The person presses "I have looked at it" on each point; only then Approve works. Nothing unusual: no extra press.
+- Points: refused before (each refusal once); the same product open on another PO of the customer; more sent than ordered; more than 3 times the biggest order; a pack size never ordered; a purchase request above what is missing or above its PO line; a stock count older than 7 days.
+- Numbers to compare: the truck sheet shows ordered, sent before, other trucks not released yet, this truck, left. Acknowledge shows what the customer ordered before. Purchase request shows need, stock, truck, still missing. No price for Supply Chain or the Plant Manager.
+- The action log keeps the points, only when the approval was really given.
+
+**Decided while building:** when the reviewer has said which PO the truck is for, the answer stands at the top and needs no press; else the same box would come on 80 of 266 trucks. To be confirmed by Tahir.
+
+**Review: 2 independent readers, then a second look at the fixes.** Fixed: 1 box for all other POs (was 1 per product); a wrong entry closed with nothing sent was read as an earlier order (PO-0138); a closed short line showed Kg left; other loading trucks were not counted; the log line stood also when O2S refused the approval; "To buy" was the asked Kg.
+The second look found 2 more, both fixed and tested: a PO that came after the review was shown under the reviewer's name; a press was kept for a new request or a truck that was sent back and fixed.
+
+**Known, left**
+- The Monday raw material sheet has no real request yet (first Monday 28 Dec), so the Purchase request sheet was tested on an invented one.
+- Not seen on a real phone or on Fahim's, Saad's or Yawar's login.
+
+**Tests:** lookfirst1226f 72 passed (new; fails on 26e). Changed: fixes26a, shortcloseactions, truckpo1223g, invlist1226d. Full suite 232 files, 22,042 passed, 3 failed (the known date-bound ones in nl1215a and nl1215b). Walked on the data copy of 23 Dec: RUD2682401, DC 5357, PO 711, PO-0138-1.
+
+**Files:** o2s.html, 5 tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look live, read only, at the first approval with a yellow box. Then E24.

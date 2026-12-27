@@ -94,7 +94,7 @@ function correctRun(role) {
   ok('the switch button is still the COO\'s only', /const toggle = isCOO/.test(sd));
   ok('dfStart refuses a part outside your area', /function dfStart\(op\)\{ if\(!dfMayOp\(op\)\)/.test(grab('dfStart'))); }
 /* 9. COO-only console controls */
-['toggleDataFix', 'importGoLivePOs', 'exportStateJSON', 'startNewYearClean', 'importSnapshotStart', 'importSnapshotApply'].forEach(fn =>
+['toggleDataFix', 'importGoLivePOs', 'exportStateJSON', 'importSnapshotStart', 'importSnapshotApply'].forEach(fn =>
   ok(fn + ' is the COO\'s only', /if\(state\.role!=='COO'\)\{ toast\(/.test(grab(fn).slice(0, 200))));
 /* 10. Sales & Budget */
 { ok('MONEY_ROLES unchanged (R6)', /var MONEY_ROLES=\['COO','CFO','Plant Manager','KAM'\];/.test(html));

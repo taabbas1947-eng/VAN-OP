@@ -1893,3 +1893,68 @@ Update, same day: point (a) under "Left" is done by the O2S session (its D-438):
 - What is published is `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`, byte for byte. Checked before publishing: 7 tabs, 28 diagrams drawn, 0 sideways scroll. The page was not opened again at its public address.
 - Next: Tahir holds the review with the CTO (tab People and teams, 5 questions) and gives the answers; then stage 1 of the access model may start (ruling of 8 Dec). Open for Tahir: HR link, self-service page, the 12 services.
 - Files changed: the draft, `docs/SECURITY-REGISTER.md` (S-32), this file.
+
+## 27 Dec 2026 (thirteenth entry), MODULE: PLATFORM: SESSION CLOSE. RESUME HERE (REPO NOT PUSHED SINCE `1045298`)
+
+Tahir asked for a full handoff because he will close and delete this chat. This entry is enough to start from; the 12 entries above hold the detail.
+
+**1. What we are building, in Tahir's words and rulings**
+- The platform is the backbone of all VAN apps, and in the end VAN's own full ERP and accounting: general ledger, reporting, budgeting, auditing, approvals, purchase, sale, stock, BOM and production, with HR's salaries, advances, loans, deductions and tax ending there as entries. "No hurry"; take the long-term view.
+- It is also to be a self-service door for staff. A manager adds team members and gives access inside set limits.
+
+**2. Done today after the twelfth entry**
+- The CTO's "Master Data List" page added to the design page as the 8th tab (`#lists`), his text word for word (checked by script), with a note on top: lists 5, 7, 8 and 9 stay in C2M; the rest is open. Asked by Tahir, who had already shared the link, so the link is the same.
+- Published: https://claude.ai/artifact/9mnagdQqnbrNyZaymNDgoC, slug `4709ecdf-f5e0-4dae-9b4f-8274428a3323`, version `1798394426-00ee` (replaces `1798392012-21ae`). Public. On a phone the tab bar no longer stays on top.
+- Checked before publishing on the local copy: 8 tabs, 29 of 29 diagrams drawn, no sideways scroll at 1024 px, and none on the new tab at 375 px. No independent review of the new tab. The public address was not opened.
+- The CTO's own page (https://claude.ai/artifact/Jt8SaSxTret54jDAXYvwJU, version `1798093742-1698`, 24 Dec) was not changed and is still up. Its text now lives in the tab; new comments and changes belong in the tab.
+- Written: `docs/PLATFORM-RESEARCH-2026-12-27.md` (all research, with sources and what was not read).
+- Seen in the folder: the O2S change that keeps every year (build 2026-12-27g, O2S's own session) was there, not committed.
+
+**3. Rulings in force (Tahir)**
+| Date | Ruling |
+|---|---|
+| 8 Dec | The platform holds every app's rights, roles and assignments (B). VAN builds its own ERP in its own code. Stage 1 waits for the CTO's review and Tahir's word |
+| 8 Dec | Master data option C: the platform is the 1 door, in 4 stages |
+| 27 Dec | Recipes, price lists, rates and assay stay in C2M; the platform serves them |
+| 27 Dec | Several finance apps on 1 common core |
+| 27 Dec | Stock costing method is a setting. A sale counts when the truck leaves. The CFO approves the list of accounts, 1 named Finance person prepares it |
+| 27 Dec | O2S keeps every past year |
+| 27 Dec | A manager gives ordinary access from a set list; sensitive access needs a second yes |
+
+**4. Not ruled; do not treat as decided**
+- The 12 shared services as the backbone (asked twice, no direct answer).
+- HR: suggested, HRMS stays, uses the platform's sign-in and sends a list of people without pay or private facts.
+- Self-service page: suggested, the platform is the first door; leave and attendance stay in HRMS.
+- The CTO's 9 lists for the platform, and a 14th, places. What a customer is. Who owns each list.
+- The 9 limits on a manager, stand-ins, what is sensitive, review every 6 months, which managers get a list.
+- Purchase, Stores and Finance as the new apps; VAN and VGreen as 1 system with 2 sets of books; starting costing method; loss; stock below 0.
+- The Finance person's name; whether "fincation manager" means Finance Manager.
+
+**5. Next, in the order suggested to Tahir (his choice, nothing started)**
+1. The 1-page rules for new apps, before the next app joins. Dates in our records: C2L on the launcher 27 Dec 2026, Nigehbaan 22 Jan 2027; not checked again.
+2. Read-only comparison of products between O2S and C2M (stage 0).
+3. The CTO's review: tab People and teams (5 questions) and tab Access control. Tahir shares the page with him. Before touching the page, read the live version and all comments; he may have changed it.
+4. Record his answers here and in `docs/ACCESS-MODEL.md`; then, on Tahir's word, stage 1: `docs/IAM-DESIGN.md` and migration P005, local first.
+
+**6. Carried over for other apps (their own sessions)**
+- **O2S yearly store, stage 2, planned and not built.** Kept here because the plan was only in a chat's notes folder. It needs Tahir's yes to 1 new table and 1 new server part.
+  1. Number marks: O2S remembers the highest DC, gate pass, sample and complaint number, before anything moves.
+  2. Table `o2s_year_store` (migration O003, adds only): year, kind, record id, record, moved_at, rev; unique on kind and id.
+  3. `apps/o2s/yearstore-routes.js`: signed-in reading and the yearly move, never an edit; mounted by 1 guarded line.
+  4. The move, for a year closed at least 3 months, in 1 transaction on a known rev: copy, read back, compare, then take out of `app_state`. Only finished orders whose trucks, batches, packing runs and lab reports nothing open still uses. `o2s-statesafe.js` must know the move, and an old open tab must not bring records back.
+  5. Readers: past-year screen, batch trace, old complaints, reprints, "PO already entered", used batch numbers. 6. Logs older than 90 days go the same way.
+  - Test with it: C2M's pull deletes PO lines, trucks and production O2S no longer holds (`c2m-o2s.js` lines 175, 188, 189), so C2M changes first; the lab report check on van.com.pk reads 1 year at a time. First move about 1 Oct 2027 (day not confirmed). The 25 MB save limit is reached about mid-2028 (estimate).
+- **O2S:** company and plant on each record, and fixed product numbers, can start before any finance app.
+- **C2M:** D-242 needs a dated note pointing to the ruling "Stay in C2M".
+- **HRMS (another developer):** a named line manager for each person, a leaving date, real moves, a list of positions.
+
+**7. How to work on the design page again**
+- Read the live page and its comments first. Edit `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html` directly (it has mixed line endings; keep them), test every tab, then publish to the same slug with the live version as base. The build scripts were temporary and are not needed.
+- 1 page with tabs, never a new page. It is public: no security findings, no findings from the current ERP, no private facts.
+- **If the online page is deleted:** open the local file in a browser (diagrams need the internet), or publish it again. A new page gets a new link, so the CTO must be sent it.
+
+**8. Not kept in this repo**
+- The current ERP's analysis: private folder `ERP/`, on this computer only. Start at `ERP/README.md`.
+- The chat itself, the helpers' full reports and the downloaded pages: findings and links are in the research file; the raw copies go when the chat and its temporary folder are deleted.
+
+**Files changed since the twelfth entry:** the draft page, `docs/PLATFORM-RESEARCH-2026-12-27.md` (new), `docs/PLATFORM-DESIGN.md`, `OP-HANDOFF.md` (pointer), this file. No code, no migration. READY TO PUSH (NOT PUSHED).

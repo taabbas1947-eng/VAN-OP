@@ -3,7 +3,7 @@
    1. The Data Fix writers had no permission check. dfSubmitCorrect had none at
       all; neither did the four backfill writers or the snapshot export. (The
       five functions that DID carry a check are the console controls -
-      toggleDataFix, importGoLivePOs, startNewYearClean, importSnapshotStart and
+      toggleDataFix, importGoLivePOs, importSnapshotStart and
       importSnapshotApply. The first version of this file claimed they were
       dfSubmitCorrect's siblings. They are not, and the claim is corrected here
       and in the app's own comment.)
@@ -47,7 +47,7 @@ const SCREENS_SRC = (function () {
        body ? 'gate not found in ' + fn : fn + ' not found at all');
   });
   /* And the console controls keep theirs. */
-  ['toggleDataFix', 'importGoLivePOs', 'startNewYearClean',
+  ['toggleDataFix', 'importGoLivePOs',
    'importSnapshotStart', 'importSnapshotApply'].forEach(fn => {
     ok('GUARD: console control ' + fn + ' still gated',
        /screenEditOK\('datafix'\)/.test(H.grab(fn)));

@@ -3991,7 +3991,7 @@
        ],
        [
         "Whole-data replace",
-        "The COO's year-end reset or Import a snapshot: the 2 saves allowed to hold far fewer orders.",
+        "The COO's Import a snapshot: the 1 save allowed to hold far fewer orders. Since 2026-12-27g (D-496) the year-end reset is gone and its mark is refused.",
         "_wholeReplace, startNewYearClean, importSnapshotApply"
        ]
       ]

@@ -372,8 +372,8 @@ ok('a browser that remembered All actions or the Dashboard lands on Today', /if\
   const df = grab('screenDataFix');
   ok('Correct a record keeps only the on/off switch; the snapshot, import and new-year buttons left it', !/exportStateJSON\(\)/.test(df) && !/importGoLivePOs\(\)/.test(df) && !/startNewYearClean\(\)/.test(df) && !/importSnapshotStart\(\)/.test(df) && /toggleDataFix\(\)/.test(df));
   const dg = grab('boDangerHTML');
-  ok('they live on the Back Office hub, COO only, under Backups and resets', /if\(state\.role!=='COO'\) return ''/.test(dg) && /Backups and resets/.test(dg) && /exportStateJSON\(\)/.test(dg) && /importGoLivePOs\(\)/.test(dg) && /importSnapshotStart\(\)/.test(dg) && /startNewYearClean\(\)/.test(dg) && /boDangerHTML\(\)/.test(grab('screenBackOffice')));
-  ok('the reset is named for what it does', /zero every number/.test(dg));
+  ok('they live on the Back Office hub, COO only, under Backups and resets', /if\(state\.role!=='COO'\) return ''/.test(dg) && /Backups and resets/.test(dg) && /exportStateJSON\(\)/.test(dg) && /importGoLivePOs\(\)/.test(dg) && /importSnapshotStart\(\)/.test(dg) && !/onclick="startNewYearClean/.test(html) && /boDangerHTML\(\)/.test(grab('screenBackOffice')));
+  ok('the new-year reset is gone; the hub says a new year needs no button', !/zero every number/.test(dg) && /needs no button/.test(dg));
   ok('BUILD_ID is 2026-09-24h or later', /var BUILD_ID='2026-(09-(24[h-z]|2[5-9][a-z]|3[0-1][a-z])|1[0-2]-[0-3][0-9][a-z])'/.test(html));
 }
 

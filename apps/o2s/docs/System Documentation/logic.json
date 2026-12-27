@@ -2670,7 +2670,7 @@
       "21a: refresh, close or sign out while a change is pending or out asks first (beforeunload, saveUnsaved; the Sign out buttons ask with confirm, logoutAsk). Most desktop browsers show the question; a phone browser may not, so the Guide says to wait for Saved. Not asked when O2S was updated (the Refresh banner) or when signed out: both say Not saved and to do the step again. Signing in, and opening O2S, start clean (saveStateReset), so no retry of the last person's page can fire under the new login. A reply that comes back after someone signed in again on the same page (for example the last person's sign-out save) is ignored (_saveSess), so it cannot move the new page's rev or baseline.",
       "17a (17 Dec 2026, D-424): the 7-second refresh (syncTick) never runs twice at once, and after its download it merges only a copy newer than the one this tab holds, and only when no save was made, is waiting or out, or landed meanwhile and no box or field was opened (syncReplyStale). Before 17a a late reply could put an older copy over a save that had just landed.",
       "17b (17 Dec 2026, D-425): the server tells each save its own rev (baseRev + 1 from the guarded UPDATE, with no second read). Before 17b a save committed between the UPDATE and the read could give the first person the other save's rev, and their next save could overwrite that change.",
-      "17c (17 Dec 2026, D-426): before writing, the server refuses (422) a save that is not O2S data or would remove more than half of the orders (20 or more held), unless it carries a new year-end reset or Import a snapshot mark (_wholeReplace not already stored); O2S shows Not saved with the reason, keeps the change and stops at once. At most once an hour it copies the stored data to o2s_state_history before the save, keeping 24.",
+      "17c (17 Dec 2026, D-426): before writing, the server refuses (422) a save that is not O2S data or would remove more than half of the orders (20 or more held), unless it carries a new Import a snapshot mark (_wholeReplace not already stored; the year-end reset mark is refused since 2026-12-27g, D-496); O2S shows Not saved with the reason, keeps the change and stops at once. At most once an hour it copies the stored data to o2s_state_history before the save, keeping 24.",
       "17d (17 Dec 2026, D-427): 1 merge (mergeSrvCopy) and 1 rule (pullStart, pullReplyStale) for the 4 paths: the save's 409, the background refresh, tinyFresh, srvUpToDate. A reply is not merged when a save is waiting or on its way, anything was saved or a sign-in happened since the pull began, or it is at the same rev; a lower rev with nothing changed is a restore and is taken. The 2 checks (tinyFresh, srvUpToDate) answer by pullCheckVerdict: merge, current (the tab is surely the newest) or unknown (look again, decide nothing).",
       "17e (17 Dec 2026, D-428): in merge3, the logs (history, changes, feedback, batchChanges, qaHistory, audit, actionLog) are merged row by row by content (theirs, less what this tab took out, plus what it added; the same row changed or taken out on both sides: this tab's list, as before). Every other list without ids keeps the old rule (A21).",
       "17f (17 Dec 2026, D-429): counters are still not added up in the merge, and Dispatched and Delivered are now checked as packed is: lineIssues (trucksum) compares each with the trucks that left (saleLeft) and the delivered trucks, and Needs you lists a line that disagrees. Nothing is changed by the check; the trucks are the record.",
@@ -4197,7 +4197,7 @@
        ],
        [
         "Pack: number on the bag",
-        "not picked (refused), cannot be right as typed (refused, with the right spelling), base batch number of this batch, number of another base batch this year (refused until the Production Manager allows it, 2026-12-23c), another brand's number this year (refused), already on this brand (adds), does not follow the brand's own (asked once), new",
+        "not picked (refused), cannot be right as typed (refused, with the right spelling), base batch number of this batch, number of another base batch, in any year (refused until the Production Manager allows it, 2026-12-23c), another brand's number, in any year (refused), already on this brand (adds), does not follow the brand's own (asked once), new",
         "packBbState, bagStop, bagOdd (the checks in doPack)"
        ]
       ]
@@ -5220,7 +5220,7 @@
        ],
        [
         "A number written for missing production",
-        "Of an open batch: it is pressed in the list. Of a closed batch: refused, the Plant Manager reopens it. A batch of the same base is found whatever its financial year. Of another product or a PO batch: refused. Used on bags this financial year: refused. New: a closed batch with that number is made."
+        "Of an open batch: it is pressed in the list. Of a closed batch: refused, the Plant Manager reopens it. A batch of the same base is found whatever its financial year. Of another product or a PO batch: refused. Used on bags in any year: refused. New: a closed batch with that number is made."
        ],
        [
         "The new lot",
@@ -5914,6 +5914,54 @@
     },
     {
      "p": "Bags checked cannot be more than the bags of the batches picked, rounded up; bad bags cannot be more than the bags checked; every count is a whole number. An inspection that waits is not in the pass rate and not on a truck's report."
+    }
+   ]
+  },
+  {
+   "id": "LG-76",
+   "title": "What happens on 1 July",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-098"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn fyKey, batchOwnerInFY, batchNearMatch, batchNextFree, batchUsedSay",
+    "fn bagTakenBy, bfxChecks, dfProdBatch, mergeDupNumbers",
+    "fn nextDCNo, nextGatePassNo, cmpNextNo, smpNextNo, boDangerHTML",
+    "o2s-statesafe.js check",
+    "tests/newyear.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Subject",
+       "What O2S does"
+      ],
+      "rows": [
+       [
+        "Financial year",
+        "Follows the date (fyKey, 1 July to 30 June, Pakistan's date). Nobody presses anything."
+       ],
+       [
+        "Open orders, stock, open complaints",
+        "Carry on. Nothing is cleared."
+       ],
+       [
+        "DC, gate pass, sample and complaint numbers",
+        "The highest number ever used + 1."
+       ],
+       [
+        "Batch number",
+        "Starts at 001 each January with the year in it. A number used in any year, on a batch or on bags, is refused."
+       ],
+       [
+        "Sales and budget",
+        "Count the new financial year from 1 July; the past year stays in the records."
+       ]
+      ]
+     }
     }
    ]
   }

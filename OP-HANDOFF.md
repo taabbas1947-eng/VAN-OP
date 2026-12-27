@@ -10,7 +10,7 @@
 | **O2S** | `apps/o2s/OP-HANDOFF-O2S.md` → the last "RESUME HERE" block (26 Sept) |
 | **C2M** | `apps/c2m/OP-HANDOFF-C2M.md` → its last entry |
 | **PD** | removed 17 Oct 2026; C2L replaces it (its log is in git history) |
-| **PLATFORM** (launcher, sign-in, People and access, roles, Nigehbaan joining) | `OP-HANDOFF-PLATFORM.md` → the entry "28 September 2026 — PLATFORM: where it stands", then `docs/PLATFORM-DESIGN.md` and `ACCESS-MODEL.md` |
+| **PLATFORM** (launcher, sign-in, People and access, roles, Nigehbaan joining) | `OP-HANDOFF-PLATFORM.md` → the last entry (27 Dec 2026, "SESSION CLOSE. RESUME HERE"), then `docs/PLATFORM-DESIGN.md`, `docs/ACCESS-MODEL.md` and `docs/PLATFORM-RESEARCH-2026-12-27.md` |
 
 **1 Oct 2026:** the repo is the platform. Each app's log now lives in that
 app's folder (names unchanged); the platform's log stays at the root and was

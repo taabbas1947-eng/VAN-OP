@@ -10,7 +10,7 @@
  *                object, or orders, batches or shipments not lists, or masters not an object; and a body
  *                that would remove more than half of the orders the server holds (when it holds 20 or more),
  *                unless the body carries a NEW whole-data replace mark (one the stored data does not already
- *                hold): the COO's year-end RESET TO ZERO or Import a snapshot (o2s.html sets _wholeReplace before
+ *                hold): the COO's Import a snapshot (the year-end reset is refused since 2026-12-27g; o2s.html sets _wholeReplace before
  *                it saves). Review of 17 Dec: no clock is used (a device clock can be off), and an old mark that
  *                other screens pull and send back allows nothing. Only orders are guarded (Tahir's ruling):
  *                batches and shipments are not, and a run of saves that each remove just under half is not
@@ -52,7 +52,7 @@ module.exports = function makeO2sStateSafe(deps) {
     const p = shapeProblem(body); if (p) return p;
     const cur = await storedOrders(), n = body.orders.length;
     const mark = markOf(body);
-    if (cur >= MIN_ORDERS && n < cur / 2 && !(mark && mark !== knownMark))
+    if (cur >= MIN_ORDERS && n < cur / 2 && !(mark && mark !== knownMark && body._wholeReplace.why !== 'Year-end reset'))   // 2026-12-27g (D-496): O2S keeps every past year; a page opened before may still hold the old button
       return 'This save would remove ' + (cur - n) + ' of the ' + cur + ' orders on the server, so it was refused and nothing was written. Tell the COO.';
     return null;
   }

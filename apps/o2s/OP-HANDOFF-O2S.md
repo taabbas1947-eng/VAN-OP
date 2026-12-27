@@ -10133,3 +10133,19 @@ MODULE: O2S. Side session. No code changed, nothing committed. Only this entry w
 **Options:** https://claude.ai/artifact/FUCsNhzDRR53ciPTtXTVjg (private). 1 everything in 1 file; 2 closed years move once a year to a read-only store (recommended); 3 finished work moves out daily.
 
 **Next:** Tahir picks an option; says whether to block the button now (recommended: yes); options 2 and 3 need his word for 1 table and 1 server part.
+
+### RESUME HERE: 27 Dec 2026, build 2026-12-27g (D-496, R-098, LG-76): O2S keeps every past year, stage 1
+
+- **Module:** O2S. **Not committed, not pushed.** Tahir picked option 2 of 3, the yearly store. This is stage 1, page and save check only; the store is not built.
+- **Changed:** the year-end reset (startNewYearClean) and its button are gone, and the server refuses its mark (`o2s-statesafe.js`), because an old open page still has the button. A new batch number, and the bag number of another product or base batch, is looked for in every year. A product goes on with its own bag number as before. A reversed packing run no longer holds its number. Correct a batch and Correct a packing run now ask the same (they did not before).
+- **Files:** `o2s.html`, `o2s-statesafe.js`, System Documentation (10 files with RULES.txt), `O2S-PENDING-LIST.md`, `tests/newyear.test.js` (new, 29 checks; 20 fail on 27f), `tests/preflight.js` and 7 older tests.
+- **Tests:** 239 files. The 3 known date failures remain (nl1215a 2, nl1215b 1); they also fail on 27f. dcreject28a went over its 2 second limit once, with 9 files running together. An independent review ran and its must-fix points are in. Not looked at in a browser.
+- **Next, stage 2:** needs Tahir's word on 1 new table and 1 server part mounted by 1 line in `server.js`. Order: keep the highest DC, gate pass, sample and complaint numbers in the data; the table (O003); the server part; the move; the screens that read the store; logs older than 90 days.
+- **To settle with stage 2:** the van.com.pk lab report check still reads 1 financial year at a time, so a bag number packed on both sides of 1 July shows only the later lot. A normal C2M pull deletes PO lines, trucks and production that O2S no longer holds, so C2M must know of the move first. C2M's Guide (`c2m.js` 2334 to 2339, `docs/07-guide.md` 304 to 314) still describes the reset. The day of the move (1 October suggested) is not confirmed.
+
+### 27 Dec 2026: the yearly store, stage 2, is ON HOLD (nothing built)
+
+- **Module:** O2S. No code changed since build 2026-12-27g, which is still not committed and not pushed.
+- Tahir agreed to 1 new table, 1 server part and its line in `server.js`. Then the copy of 23 Dec showed that orders share base batches: 1 group holds 70 of 112 orders. Moving finished orders out whole makes shared batches show wrong stock, or leaves 86 of 112 orders in place.
+- **Question to Tahir:** (A, recommended) the details move and the record stays; about 3.0 of 5.0 MB moves, and the 25 MB limit comes about 2031 (estimate). (B) whole orders move, with new stock rules and a C2M change. (C) only old history lines move. His answer: "I have to discusss with Ahmer first".
+- **Next:** wait for his choice. No hurry in the data: at today's growth the limit comes about mid-2028 (estimate), and the first year to close ends 30 June 2027.

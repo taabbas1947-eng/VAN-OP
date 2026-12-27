@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "238",
+        "239",
         ""
        ]
       ]
@@ -1486,6 +1486,12 @@
         "Bad bags in a lot and pouches wasted during packing: the 2 kinds of count, counts that cannot be true, the reject number, the job of the QCM and each answer, the leave cover, a record corrected meanwhile, fewer bags opened, and 2 people saving at once.",
         "R-097",
         "88 passed, 0 failed (fails on 27e)"
+       ],
+       [
+        "newyear.test.js",
+        "A new financial year: the reset is gone, a batch or bag number used in any year is refused, DC, gate pass and complaint numbers go on, and the server refuses a year-end reset from an old page.",
+        "R-098",
+        "29 passed, 0 failed (fails on the build before)"
        ]
       ]
      }

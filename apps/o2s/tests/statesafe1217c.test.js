@@ -55,7 +55,7 @@ function fakeDb(opts) {
       ok('...0 orders: refused', !!(await safe.check(body(0), now)));
       eq('the stored count is read once, not on every save', st.reads(), 1);
       const reset = body(0); reset._wholeReplace = { at: '2026-12-17T05:40:00.000Z', by: 'Tahir', why: 'Year-end reset' };
-      eq('the year-end reset (a new mark): accepted', await safe.check(reset, now), null);
+      ok('the year-end reset, a new mark: refused (O2S keeps every past year; a page opened before may still have the button)', /remove 100 of the 100/.test(await safe.check(reset, now) || ''));
       const imp = body(30); imp._wholeReplace = { at: '2020-01-01T00:00:00.000Z', why: 'Import a snapshot' };
       eq('Import a snapshot with a device clock years off: still accepted (no clock is used)', await safe.check(imp, now), null);
       const nomark = body(0); nomark._wholeReplace = { why: 'Year-end reset' };
@@ -71,7 +71,7 @@ function fakeDb(opts) {
       const safe = make({ store: st, q: null, log() {} });
       const same = body(0); same._wholeReplace = { at: '2026-12-01T00:00:00.000Z', why: 'Year-end reset' };
       ok('after a server restart, the mark already in the stored data allows no drop', !!(await safe.check(same)));
-      const fresh = body(0); fresh._wholeReplace = { at: '2026-12-17T05:00:00.000Z', why: 'Year-end reset' };
+      const fresh = body(0); fresh._wholeReplace = { at: '2026-12-17T05:00:00.000Z', why: 'Import a snapshot' };
       eq('...and a new mark does', await safe.check(fresh), null); }
     { const safe = make({ store: fakeStore(10), q: null, log() {} });
       eq('under 20 orders on the server the drop rule does not apply (empty or test database)', await safe.check(body(0), Date.now()), null); }
@@ -152,8 +152,8 @@ function fakeDb(opts) {
     ok('...and refused when it would remove more than half (60 to 20)', r.code === 422 && writes.length === 2); }
 
   /* 5. the app: the 2 whole-data replaces carry the marker; a refused save says why and keeps the change */
-  { const reset = grab('startNewYearClean'), imp = grab('importSnapshotApply');
-    ok('the year-end reset marks its save as a whole-data replace', /state\._wholeReplace=\{at:new Date\(\)\.toISOString\(\)[^}]*why:'Year-end reset'\}/.test(reset) && reset.indexOf('_wholeReplace') < reset.indexOf('save();'));
+  { const imp = grab('importSnapshotApply');
+    ok('the year-end reset is gone from the app', !/function startNewYearClean|why:'Year-end reset'/.test(html));
     ok('Import a snapshot marks its save as a whole-data replace', /state\._wholeReplace=\{at:new Date\(\)\.toISOString\(\)[^}]*why:'Import a snapshot'\}/.test(imp) && imp.indexOf('_wholeReplace') < imp.indexOf('save();'));
     const C = o => JSON.parse(JSON.stringify(o)); const shown = [];
     const ctx = { console, JSON, Math, Array, Object, String, Date, Promise, setTimeout: () => 1, clearTimeout() {}, navigator: { onLine: true },

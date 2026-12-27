@@ -1844,7 +1844,7 @@
         "text",
         "yes",
         "'' for pools",
-        "Batch number. Unique per financial year (batchOwnerInFY); a near match is refused once (R-032).",
+        "Batch number. Used once, in any year (batchOwnerInFY; since 2026-12-27g); a near match is refused once (R-032).",
         "openBatch, setBatchNo; Correct a record (Plant Manager, COO)"
        ],
        [
@@ -2758,7 +2758,7 @@
      }
     },
     {
-     "p": "Unique rules: a brand batch number is unique per financial year across batches and packing runs (batchOwnerInFY). 2 runs with the same kg but a different shift or in-charge are 2 real entries (15 Oct 2026)."
+     "p": "Unique rules: a brand batch number is used once, in any year, across batches and packing runs (batchOwnerInFY). 2 runs with the same kg but a different shift or in-charge are 2 real entries (15 Oct 2026)."
     },
     {
      "note": "dedupePackingLots runs on every load and removes duplicate rows that share an id, and identical copies that over-pack a batch. See SC-36."
@@ -4034,7 +4034,7 @@
    "title": "rmRequests and rmMovements: lists with no writer",
    "blocks": [
     {
-     "p": "Both are lists. ensureState creates them empty on every load and startNewYearClean empties them. No code adds a row. Live count 0."
+     "p": "Both are lists. ensureState creates them empty on every load. No code adds a row. Live count 0."
     },
     {
      "note": "2026-11-19b (F7, D-376, Tahir 19 Nov 2026): no live work, so rmRequests and rmMovements moved whole into archive.retired.lists by archiveRetiredV1. ensureState no longer makes them."
@@ -5882,7 +5882,7 @@
     {
      "list": [
       "PO number: unique across orders (submitPO refuses a repeat).",
-      "Batch number: unique per financial year (July to June) across batches and brand batch numbers on packing runs. A number that matches one already used once spaces and capitals are ignored is refused once; pressed again within 2 minutes it is added and logged (R-032).",
+      "Batch number: used once, in any year (since 2026-12-27g, D-496), across batches and brand batch numbers on packing runs. A number that matches one already used once spaces and capitals are ignored is refused once; pressed again within 2 minutes it is added and logged (R-032).",
       "Customer code: unique; it is also the id.",
       "Each list row id is unique; healDupBatchIdsV1 and dedupePackingLots repair twins on load."
      ]
@@ -5975,7 +5975,7 @@
       "Every load: dedupePackingLots, dedupeShipmentsV1 and healVU26144ProdLog keep each duplicate they take out in voidedRows. The id is worked out from the list, the row id and the row, so a row kept twice (2 pages, or a load and a merge) is 1 entry.",
       "taken: 'someone is on it' marks older than 1 day are still dropped (not a record).",
       "COA v2 send-back and reject: who did each test and when is copied into the send-back (testsDone) or the rejection before doneAt and doneBy are cleared.",
-      "startNewYearClean (COO, typed phrase RESET TO ZERO, after a downloaded backup) empties every transaction list, voidedRows, audit and actionLog and sets seq to 1000. Master data and the archive stay. A deliberate reset, unchanged.",
+      "The year-end reset (startNewYearClean) emptied every transaction list and the logs. Removed in 2026-12-27g (D-496): O2S keeps every past year.",
       "The June purges removed imported orders, shipments, batches and production rows (SC-32)."
      ]
     },
@@ -6910,7 +6910,7 @@
      }
     },
     {
-     "p": "Emptied only by startNewYearClean. Nothing else removes an entry."
+     "p": "Nothing removes an entry (the year-end reset did, until 2026-12-27g)."
     }
    ]
   },
@@ -7722,7 +7722,7 @@
         "O2S data",
         "_wholeReplace",
         "{at, by, why}",
-        "Set by the year-end reset (why: Year-end reset) and Import a snapshot (why: Import a snapshot) before they save; at is the device time and serves only to make each mark new. A save with far fewer orders is allowed only when its mark differs from the one the stored data holds."
+        "Set by Import a snapshot (why: Import a snapshot) before it saves. Since 2026-12-27g (D-496) the year-end reset is gone and its mark is refused. Its field at is the device time and serves only to make each mark new. A save with far fewer orders is allowed only when its mark differs from the one the stored data holds."
        ]
       ]
      }

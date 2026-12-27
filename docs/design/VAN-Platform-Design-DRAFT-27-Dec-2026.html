@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VAN Platform: Access Control and Master Data</title>
-<meta name="claude:search" content="The single page for VAN platform design: the access control model for every app (roles, duties, rights, place, dates, conflict rules, server checks, stages), the recovered 5 Dec 2026 access design, the master data plan (products, brands, recipes, materials, assay through the platform, option C in stages) and the product names page. Also called IAM, RBAC, single source of truth, master data management.">
+<meta name="claude:search" content="The single page for VAN platform design: the access control model for every app (roles, duties, rights, place, dates, conflict rules, server checks, stages), the recovered 5 Dec 2026 access design, the master data plan (products, brands, recipes, materials, assay through the platform, option C in stages), the list of 13 master data lists for the team to choose from, and the product names page. Also called IAM, RBAC, single source of truth, master data management.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Fraunces:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
 
@@ -96,6 +96,15 @@ td[rowspan]{vertical-align:top}
 .panel[hidden]{display:none}
 .note{background:var(--warnbg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14.5px;max-width:1040px}
 .note p{max-width:none}
+@media(max-width:600px){.tabbar{position:static}}
+#p-lists .topic{letter-spacing:0}
+#p-lists .dia pre.mermaid{min-width:900px}
+#p-lists .num span{font-weight:700}
+#p-lists .grp{font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);margin-top:8px}
+#p-lists .tag{margin-right:4px;letter-spacing:0}
+#p-lists .tag.app{background:var(--line);color:var(--ink)}
+#p-lists table{min-width:0}
+@media(max-width:600px){#p-lists table{font-size:13px}#p-lists thead{display:none}#p-lists tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}#p-lists td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}#p-lists td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-weight:700}}
 .legacy main{padding-top:20px}
 .legacy{--paper:#f7f4ee; --card:#fffdf8; --ink:#171a16; --muted:#4b5148; --line:#d9d2c3;
     --green:#2f5d3f; --gold:#8a5a14; --warn:#a3402b; --warn-bg:#f6e1da; --ok-bg:#dfeee2; --none-bg:#ebe6da;
@@ -154,7 +163,7 @@ td[rowspan]{vertical-align:top}
 </style>
 </head>
 <body>
-<nav class="tabbar" aria-label="Pages"><div class="in" role="tablist"><span class="name">VAN PLATFORM</span><button class="tab" role="tab" id="tab-vision" aria-controls="p-vision" aria-selected="false" data-t="vision">Long-term view<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-core" aria-controls="p-core" aria-selected="false" data-t="core">Common core<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false" data-t="team">People and teams<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-access" aria-controls="p-access" aria-selected="false" data-t="access">Access control<small>8 Dec, B chosen</small></button><button class="tab" role="tab" id="tab-design" aria-controls="p-design" aria-selected="false" data-t="design">Access design<small>5 Dec, recovered</small></button><button class="tab" role="tab" id="tab-master" aria-controls="p-master" aria-selected="false" data-t="master">Master data<small>8 Dec, option C chosen</small></button><button class="tab" role="tab" id="tab-names" aria-controls="p-names" aria-selected="false" data-t="names">Product names<small>8 Dec</small></button></div></nav>
+<nav class="tabbar" aria-label="Pages"><div class="in" role="tablist"><span class="name">VAN PLATFORM</span><button class="tab" role="tab" id="tab-vision" aria-controls="p-vision" aria-selected="false" data-t="vision">Long-term view<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-core" aria-controls="p-core" aria-selected="false" data-t="core">Common core<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false" data-t="team">People and teams<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-access" aria-controls="p-access" aria-selected="false" data-t="access">Access control<small>8 Dec, B chosen</small></button><button class="tab" role="tab" id="tab-design" aria-controls="p-design" aria-selected="false" data-t="design">Access design<small>5 Dec, recovered</small></button><button class="tab" role="tab" id="tab-master" aria-controls="p-master" aria-selected="false" data-t="master">Master data<small>8 Dec, option C chosen</small></button><button class="tab" role="tab" id="tab-lists" aria-controls="p-lists" aria-selected="false" data-t="lists">Master data list<small>24 Dec, Ahmer</small></button><button class="tab" role="tab" id="tab-names" aria-controls="p-names" aria-selected="false" data-t="names">Product names<small>8 Dec</small></button></div></nav>
 <section class="panel" role="tabpanel" id="p-vision" aria-labelledby="tab-vision" hidden><main>
 <header>
   <p class="topic">THE LONG-TERM VIEW</p>
@@ -1641,6 +1650,95 @@ flowchart LR
 
 
 <section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<section class="panel" role="tabpanel" id="p-lists" aria-labelledby="tab-lists" hidden><main><div class="note"><p><b>Added here 27 Dec 2026.</b> This is Ahmer's page "VAN Platform: Master Data List" of 24 Dec, in his words, unchanged. Please comment on it and change it here from now on. <b>Decided since:</b> recipes, price lists, rates and assay (lists 5, 7, 8 and 9) stay in C2M (Tahir, 27 Dec 2026). The other questions are open. The 4 stages are in the <a href="#master">Master data</a> tab.</p></div>
+<div class="note"><p><b>For team discussion, 24 Dec 2026 (Ahmer, CTO).</b> Counts are from a copy of the live database taken on 24 Dec 2026, read only. Nothing here is built. The team's picks go to Tahir for his ruling. Each list would move by the 4 stages and 6 safety rules of the Master data tab on the page "VAN Platform: Access Control and Master Data", and the work waits for the access model on that page.</p></div>
+
+<header>
+  <p class="topic">Master data list</p>
+  <p class="finding">13 lists could come to the platform. 6 are kept twice today and already differ. 3 belong to C2M and should be served by the platform, not moved. 4 are small company lists. The team chooses which ones the platform holds.</p>
+  <div class="rule"></div>
+</header>
+
+<section>
+  <h2>Kept twice today, and the counts differ</h2>
+  <p class="sub">O2S first, C2M second. Live copy, 24 Dec 2026.</p>
+  <div class="nums">
+    <div class="box num"><b>42 / 30</b><span>Customers</span><small>no shared number</small></div>
+    <div class="box num"><b>89 / 82</b><span>Products</span><small>O2S 81 + 8 custom; joined by spelling</small></div>
+    <div class="box num"><b>52 / 73</b><span>Raw materials</span><small>O2S keeps a cost on each</small></div>
+    <div class="box num"><b>32 / 48</b><span>Packing materials</span><small>2 separate lists</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>The picture we are aiming at</h2>
+  <p class="sub">Every app reads from the platform. Names and numbers live there. Cost, recipes and price stay in C2M with their sign-offs, and the platform hands them out to apps that hold the right.</p>
+  <div class="box dia"><pre class="mermaid" id="ml-target">flowchart LR
+  subgraph PL["Platform: the 1 door"]
+    R1["Registers held by the platform: products, customers, raw and packing material names, people, channels, forms, calendar"]
+    R2["Served from C2M: recipes, price lists, rates, assay"]
+  end
+  C2M["C2M keeps cost, recipes, price and their sign-offs"] -- "gives" --> R2
+  R1 --> APPS["O2S, C2M, Nigehbaan, C2L, QMS and later apps"]
+  R2 -- "only with the right" --> APPS</pre></div>
+</section>
+
+<section>
+  <h2>The 13 lists to choose from</h2>
+  <p class="grp">A. Kept by both apps today</p>
+  <div class="box"><table class="stack">
+    <thead><tr><th>#</th><th>List</th><th>O2S today</th><th>C2M today</th><th>Suggestion</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Products: name, number, pack sizes, VAN brand or white label</td><td>81 products + 8 custom, no number</td><td>82 client products, 11 base products, 112 client packs</td><td><span class="tag rec">Platform register</span>1 number per product</td></tr>
+      <tr><td>2</td><td>Customers</td><td>42</td><td>30</td><td><span class="tag rec">Platform register</span>1 number per customer</td></tr>
+      <tr><td>3</td><td>Raw materials: name, type, grade</td><td>52, each with its own cost</td><td>73 materials, 17 types, 73 grades</td><td><span class="tag rec">Platform register</span>names only; rates stay in C2M</td></tr>
+      <tr><td>4</td><td>Packing materials</td><td>32</td><td>48 items</td><td><span class="tag rec">Platform register</span>names only; rates stay in C2M</td></tr>
+      <tr><td>5</td><td>Recipes</td><td>50, old, 1 per base</td><td>90 versions, 389 lines, with sign-offs</td><td><span class="tag prop">Stay in C2M</span>served by the platform (Tahir, 17 Oct 2026)</td></tr>
+      <tr><td>6</td><td>Brand and product group</td><td>82 brand-to-group links, 6 production groups</td><td>product families: empty</td><td><span class="tag rec">Platform register</span>with the products</td></tr>
+    </tbody></table></div>
+
+  <p class="grp">B. Owned by C2M, read by others</p>
+  <div class="box"><table class="stack">
+    <thead><tr><th>#</th><th>List</th><th>Where today</th><th>Suggestion</th></tr></thead>
+    <tbody>
+      <tr><td>7</td><td>Price lists</td><td>C2M: 14 price lists, 54 prices, 93 list prices, 5 revisions</td><td><span class="tag prop">Stay in C2M</span>price is C2M's (Tahir, 17 Oct 2026); the platform serves the approved list to apps with the right</td></tr>
+      <tr><td>8</td><td>Material and packing rates</td><td>C2M: 76 material rates, 52 packing rates, dated</td><td><span class="tag prop">Stay in C2M</span>served only to apps allowed to see cost</td></tr>
+      <tr><td>9</td><td>Nutrients and declared grades (assay)</td><td>C2M: 14 nutrients, 147 declared grades, 52 grade checks</td><td><span class="tag prop">Stay in C2M</span>served to the lab, Nigehbaan and QMS</td></tr>
+    </tbody></table></div>
+
+  <p class="grp">C. Company-wide lists</p>
+  <div class="box"><table class="stack">
+    <thead><tr><th>#</th><th>List</th><th>Where today</th><th>Suggestion</th></tr></thead>
+    <tbody>
+      <tr><td>10</td><td>People, departments, job titles</td><td>Platform: 24 people. O2S: 6 departments, 9 responsible departments, 11 in-charges, 3 focal persons, 4 KAM names, typed as text</td><td><span class="tag rec">Platform</span>KAM names and in-charges become people, not typed names</td></tr>
+      <tr><td>11</td><td>Sales channels</td><td>O2S: 5</td><td><span class="tag rec">Platform</span></td></tr>
+      <tr><td>12</td><td>Units and forms (liquid, powder and so on)</td><td>O2S: 7 forms. C2M: 2 densities</td><td><span class="tag rec">Platform</span></td></tr>
+      <tr><td>13</td><td>Holidays and shifts</td><td>C2M: holidays, empty. O2S: 3 shifts</td><td><span class="tag rec">Platform</span>1 company calendar</td></tr>
+    </tbody></table></div>
+
+  <p class="grp">D. Better left in their app</p>
+  <div class="box"><ul>
+    <li><span class="tag app">O2S</span>Lab templates (68) and lab parameters (31), delay, downtime and variance reasons, order statuses, priorities, lead times, sales targets. Lab templates could move later if Nigehbaan or QMS needs them.</li>
+    <li><span class="tag app">C2M</span>Cost versions, conversion rules, freight, LF rates, settings.</li>
+    <li><span class="tag app">Not master data</span>O2S's roles and role rights move under the access model (option B), not here. O2S's own costing sheet (46 rows) and material costs are retired in stage 1, because cost belongs to C2M.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>Questions for the team</h2>
+  <div class="box"><ol>
+    <li>Which of the 13 lists should the platform hold? Our suggestion: 1, 2, 3, 4, 6, 10, 11, 12 and 13 held by the platform; 5, 7, 8 and 9 kept in C2M and served by the platform.</li>
+    <li>Customers: O2S has 42 and C2M 30. Which list is right, who adds a new customer, and is a customer a company, a branch or a contact person?</li>
+    <li>Price lists: do we agree they stay in C2M and only the approved list is served? Who may read prices in other apps?</li>
+    <li>Raw and packing materials: names on the platform, rates in C2M. Agreed?</li>
+    <li>People: should KAM names, in-charges and focal persons come from the platform's people list? Does HRMS feed it later?</li>
+    <li>Order of work: products and customers first, then materials, then the company lists?</li>
+    <li>Who owns each register, and who approves a new entry or a rename?</li>
+  </ol></div>
+  <p class="sub">Before any of this is built: Ahmer's review of the access model (option B), then Tahir's ruling on the picks. Local database first; production by hand.</p>
+</section>
+
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
 <section class="panel" role="tabpanel" id="p-names" aria-labelledby="tab-names" hidden><main><div class="note"><p><b>Your 5 comments of 8 Dec 2026</b> are on the earlier page "Product Names: One Source" and are answered there. In short: Crop Force 10 kg is the new name of the 20 kg Crop Star; Crop Star 1 kg stays until its packing material is used up, then stops; Abdul Majid also adds products; other modules should read products; all modules, C2L and Nigehbaan included, read 1 source on the platform for products, brands, recipes, materials and their assay. The plan for that is the <a href="#master">Master data</a> tab.</p></div>
 <header>
   <p class="topic">PRODUCT NAMES</p>
@@ -1790,6 +1888,8 @@ flowchart TB
   if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
     flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true }, sequence: { useMaxWidth: true },
     themeVariables: { fontFamily: '"Public Sans", "Segoe UI", Arial, sans-serif', fontSize: '14px' } });
+  // phone view of the lists: each cell carries its column name
+  Array.prototype.forEach.call(document.querySelectorAll('#p-lists tbody td'), function(c){ c.setAttribute('data-l', c.closest('table').rows[0].cells[c.cellIndex].textContent); });
   var done = {};
   function show(k){
     if (!document.getElementById('p-' + k)) k = 'access';

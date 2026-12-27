@@ -180,3 +180,20 @@ platform. HRMS must first record 1 named line manager for each person, a leaving
 **Ruled later the same day (Tahir, 27 December 2026: "Yes, set list"):** decision 1. A manager gives ordinary access
 from a set list; sensitive access needs a second yes. Record: `docs/ACCESS-MODEL.md`, last section. Decisions 2 (HR)
 and 3 (self-service page) are open.
+
+## The design page on 27 December 2026, and where each thing is kept
+
+The page "VAN Platform: Access Control and Master Data" now has 8 tabs. The CTO's "Master Data List" (24 Dec 2026, 13
+lists, 7 questions) is a tab in his words, unchanged, with a note on what was ruled since (lists 5, 7, 8 and 9 stay in C2M).
+
+| What | Where |
+|---|---|
+| Rulings and what is open | this file; `docs/ACCESS-MODEL.md` for access |
+| The drawn design, 8 tabs, same as published | `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html` |
+| The page before 27 December (4 tabs) | `docs/design/VAN-Platform-Access-Control-and-Master-Data.html` |
+| What was read, sources, how sure | `docs/PLATFORM-RESEARCH-2026-12-27.md` |
+| What was done, in order, and what is next | `OP-HANDOFF-PLATFORM.md`, last entry |
+
+**Suggested order for the platform (not ruled):** 1. a 1-page set of rules for new apps, before the next app joins;
+2. a read-only comparison of products between O2S and C2M (stage 0 of the master data plan; needs no access model);
+3. the CTO's review; 4. stage 1 of the access model.

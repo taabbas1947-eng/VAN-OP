@@ -37,8 +37,8 @@ const J = x => JSON.parse(run('JSON.stringify(' + x + ')'));
 
 /* 1. the number that is already used */
 load(); majid();
-eq('NU26002: which product, which day, from which batches, and the next free number', run("batchUsedSay('NU26002',fyKey(evToday()))"), 'Batch # "NU26002" already used this financial year (' + fy + '): on bags of Nutrivant Urea, packed ' + run('tinyDay(evToday())') + ' from VU26189 and VU26190. Next free: NU26003.');
-eq('a number on a batch', run("batchUsedSay('NU26001',fyKey(evToday()))"), 'Batch # "NU26001" already used this financial year (' + fy + '): Numeric Ultra, opened ' + run('tinyDay(evToday())') + '. Next free: NU26003.');
+eq('NU26002: which product, which day, from which batches, and the next free number', run("batchUsedSay('NU26002',fyKey(evToday()))"), 'Batch # "NU26002" is already used: on bags of Nutrivant Urea, packed ' + run('tinyDay(evToday())') + ' from VU26189 and VU26190. Next free: NU26003.');
+eq('a number on a batch', run("batchUsedSay('NU26001',fyKey(evToday()))"), 'Batch # "NU26001" is already used: Numeric Ultra, opened ' + run('tinyDay(evToday())') + '. Next free: NU26003.');
 eq('the next free number skips every used one', run("batchNextFree('HG26059',fyKey(evToday()))"), 'HG26061');
 load(s => { s.batches.push({ id: 'X', batchNo: 'nu 26003', base: 'Z', openedDate: day }); }); eq('...also one that only looks the same', run("batchNextFree('NU26002',fyKey(evToday()))"), 'NU26004');
 eq('typed far below or above: it follows the last batch opened', [run("batchNextFree('HG26002',fyKey(evToday()))"), run("batchNextFree('HG26092',fyKey(evToday()))")], ['HG26061', 'HG26061']); eq('letters with no batch: after the number typed', run("batchNextFree('QQ26004',fyKey(evToday()))"), 'QQ26005'); eq('999 is not followed by 27000', run("batchNextFree('QQ26999',fyKey(evToday()))"), '');

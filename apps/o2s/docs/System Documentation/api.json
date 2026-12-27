@@ -343,7 +343,7 @@
        ],
        [
         "422 refused",
-        "Since 2026-12-17c (D-426): the body is not O2S data (not an object; orders, batches or shipments not lists; no masters) or would remove more than half of the orders the server holds (20 or more), and it does not carry a new year-end reset or Import a snapshot mark (_wholeReplace other than the stored one). Reply 422 {refused:true, error}: the reason in plain words. Nothing is written. O2S shows Not saved with the reason and does not retry by itself."
+        "Since 2026-12-17c (D-426): the body is not O2S data (not an object; orders, batches or shipments not lists; no masters) or would remove more than half of the orders the server holds (20 or more), and it does not carry a new Import a snapshot mark (_wholeReplace other than the stored one; a year-end reset mark is refused since 2026-12-27g). Reply 422 {refused:true, error}: the reason in plain words. Nothing is written. O2S shows Not saved with the reason and does not retry by itself."
        ],
        [
         "Before the write",

@@ -52,7 +52,7 @@ const start = f => { run('state.bagAllows=[]'); as('Production', 'Jawad Naseer')
 const click = x => { const m = (sheet().match(/<button[^>]*>[^<]*/g) || []).find(b => b.split('>')[1].startsWith(x)); if (!m) throw new Error('no button ' + x); w.__th = { getAttribute: () => (m.match(/data-no="([^"]*)"/) || [])[1] }; run('(function(){' + m.match(/onclick="([^"]*)"/)[1].replace(/&#39;/g, "'").replace(/this\./g, '__th.') + '})()'); };
 
 /* 1. the packer */
-start(); run('state.bagAllows=undefined'); other('VB26003.'); ok('typed with a dot: refused, says whose number it is, and offers to ask', st().k === 'bad' && /number of another base batch this year \(Potassium Humate Liquid\)/.test(text()) && /The bags really show it: ask the Production Manager/.test(text()));
+start(); run('state.bagAllows=undefined'); other('VB26003.'); ok('typed with a dot: refused, says whose number it is, and offers to ask', st().k === 'bad' && /number of another base batch \(Potassium Humate Liquid\)/.test(text()) && /The bags really show it: ask the Production Manager/.test(text()));
 click('The bags really show it'); eq('asked once: the clean number, the brand, the base batch, the PO, who', A().map(r => [r.no, r.brand, r.baseBatchNo, r.ownerBase, r.po, r.by, r.status].join('|')).join(), 'VB26003|Naya S Urea|VU26206|Potassium Humate Liquid|6595010663|Jawad Naseer|pending');
 ok('the sheet stays, with what was typed, and says it waits', /Asked by Jawad Naseer/.test(text()) && /Nothing is saved yet/.test(text()) && run('packForm.kg') === 250 && !/The bags really show it/.test(text()), text().slice(-500));
 run('doPack()'); eq('nothing is packed while it waits', saved(), 0); run("packBagAsk('VB26003')"); eq('...and a second press asks nothing new', A().length, 1);

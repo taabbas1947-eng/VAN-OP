@@ -87,7 +87,7 @@ const base = () => { const c = { console, Math, String, JSON, Date, Object, Arra
   ok('F6: the Batch trace lists the voided lot with its reason and who', /Kept as voided \(1\)/.test(B) && /Lot VB1-L2/.test(B) && /typo: entered twice/.test(B) && /Majid/.test(B));
   eq('F6: a batch with nothing voided shows nothing', c.batchVoidedHTML({ id: 'ZZ', batchNo: 'ZZ' }), '');
   ok('F6: the Batch trace page adds it', /batchVoidedHTML\(b\)/.test(grab('batchTraceHTML')));
-  ok('F6: the year-end reset empties the voided rows with the transactions', /state\.voidedRows=\[\]/.test(grab('startNewYearClean')));
+  ok('F6: nothing empties the voided rows any more: the year-end reset is gone', !/state\.voidedRows=\[\]/.test(html));
 }
 
 /* ---------- F7: the archive ---------- */
@@ -115,7 +115,7 @@ const base = () => { const c = { console, Math, String, JSON, Date, Object, Arra
   ok('F7: ensureState moves them to the archive last', /linkShipBatchLotsV1\(s\); archiveRetiredV1\(s\); return s;/.test(es));
   ok('F7: new orders no longer carry rmDecision', !/rmDecision/.test(grab('submitPO')) );
   ok('F7: the truck backfill no longer reads the warehouse names', !/state\.warehouses/.test(grab('dfSubmitShipment')));
-  ok('F7: the year-end reset no longer makes them again', !/state\.rmRequests=|state\.rmMovements=|state\.rawStock=/.test(grab('startNewYearClean')));
+  ok('F7: the year-end reset, which made them again, is gone', !/function startNewYearClean/.test(html));
   const c = { console }; vm.createContext(c); vm.runInContext(grab('rmCheck') + '\nfunction needFor(){ return {Urea:10}; }', c);
   ok('F7: the raw-material check reads a missing raw-stock map as 0', (function(){ try{ const r = c.rmCheck({}, {}); return r.short.length === 1 && r.short[0].have === 0; }catch(e){ return false; } })());
   ok('F7: receiving a PR makes the raw-stock map again only then', /state\.rawStock=state\.rawStock\|\|\{\}; state\.rawStock\[p\.rm\]/.test(grab('receivePR')));

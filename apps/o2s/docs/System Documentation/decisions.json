@@ -25035,6 +25035,39 @@
      "p": "The accept and reject numbers are still marked as not checked against the printed standard (masters.aql.verified). A person in QA must confirm them."
     }
    ]
+  },
+  {
+   "id": "D-496",
+   "title": "O2S keeps every past year, and a batch number is used only once (2026-12-27g)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-098"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn fyKey, batchOwnerInFY, batchNearMatch, batchNextFree, batchUsedSay",
+    "fn bagTakenBy, bfxChecks, dfProdBatch, mergeDupNumbers",
+    "fn nextDCNo, nextGatePassNo, cmpNextNo, smpNextNo, boDangerHTML",
+    "o2s-statesafe.js check",
+    "tests/newyear.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 27 Dec 2026: 'Yes, keep them', on whether O2S keeps every past year when a new financial year starts. Then option 2 of 3 drawn: closed years move once a year to a store that O2S opens to read. This build is stage 1; the store is not built."
+    },
+    {
+     "p": "Why: the year-end reset deleted open orders, stock, trucks, batches and history. On the copy of 23 Dec 2026 that was 17 open orders with 1,057,376 Kg/L still to leave. The next DC would have been 1, and the next gate pass GP-0231, a number already used."
+    },
+    {
+     "p": "Chosen while building: the button and its function are removed, not hidden. The server refuses a save marked Year-end reset that would remove more than half of the orders, because a page opened before this build still has the button. Batch numbers start again each January while the check looked at 1 financial year (July to June), so the check now looks at every year; the same for bag numbers of another product or base batch. A product going on with its own bag number is accepted. A reversed packing run does not hold its number. Correct a batch and Correct a packing run ask the same. The lab report check on van.com.pk still reads 1 financial year at a time; it moves with the store."
+    },
+    {
+     "p": "Size: all O2S data is 1 record. It was 2.4 MB on 13 Oct and 5.0 MB on 23 Dec 2026, and a save over about 25 MB is refused. At that growth the limit is reached about the middle of 2028 (an estimate). The store has to be live before then."
+    },
+    {
+     "note": "Not confirmed: the day a closed year moves to the store (suggested: 1 October). Question for Tahir."
+    }
+   ]
   }
  ]
 }

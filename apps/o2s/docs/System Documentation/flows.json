@@ -532,13 +532,13 @@
        },
        {
         "role": "Production",
-        "text": "Open a batch: a PO batch (brand made directly for 1 line), a bulk batch (a base made for many orders) or a multi-PO batch. The batch number must be unique in the financial year.",
+        "text": "Open a batch: a PO batch (brand made directly for 1 line), a bulk batch (a base made for many orders) or a multi-PO batch. The batch number must never have been used before, in any year.",
         "kind": "task",
         "rule": "R-032"
        },
        {
         "role": "Production",
-        "text": "Checks pass? a number already used this financial year: refused; a number that looks like one already used (spaces and capitals ignored): refused once, added if pressed again within 2 minutes; on a PO batch only: no raw material confirmed: refused, run RM Check first, and a plan above what the order and raw material allow: refused; a bulk batch needs a base, a number and a planned quantity. All pass: the batch opens.",
+        "text": "Checks pass? a number already used, in any year: refused; a number that looks like one already used (spaces and capitals ignored): refused once, added if pressed again within 2 minutes; on a PO batch only: no raw material confirmed: refused, run RM Check first, and a plan above what the order and raw material allow: refused; a bulk batch needs a base, a number and a planned quantity. All pass: the batch opens.",
         "kind": "decision",
         "rule": "R-032"
        },
@@ -622,7 +622,7 @@
      "note": "Reconcile does not close the batch, and closing does not close the order: what is still owed stays on What to make until another batch is made or the line is closed short (guideHow, Produced)."
     },
     {
-     "note": "2026-12-24a (D-470, R-032): a number already used this financial year is refused with the product, the day and the next free number. It can be used on a production batch or only on bags."
+     "note": "2026-12-24a (D-470, R-032): a number already used (since 2026-12-27g in any year) is refused with the product, the day and the next free number. It can be used on a production batch or only on bags."
     },
     {
      "note": "2026-12-24c (D-472, R-078): Open batch offers only lines still to be made. The product is picked, then its next number (or another is typed), then the plan. The batch is read back; what looks wrong is asked about and needs a reason. Yes, open the batch saves it."
@@ -950,7 +950,7 @@
        },
        {
         "role": "Production",
-        "text": "Checks pass? where the line has a pack size the packer types whole packs (2026-11-26b, D-380): a part pack, or more than the batch has left or the line needs, is refused with the whole packs that fit; with no pack size, Kg over the limit is cut and the screen says which limit; the number on the bag not picked, not written as a bag number, or used by another brand or base batch this year: refused; one that does not follow the brand's own: asked once more; more than 1 day late: reason asked.",
+        "text": "Checks pass? where the line has a pack size the packer types whole packs (2026-11-26b, D-380): a part pack, or more than the batch has left or the line needs, is refused with the whole packs that fit; with no pack size, Kg over the limit is cut and the screen says which limit; the number on the bag not picked, not written as a bag number, or used by another brand or base batch in any year: refused; one that does not follow the brand's own: asked once more; more than 1 day late: reason asked.",
         "kind": "decision",
         "rule": "R-012"
        },

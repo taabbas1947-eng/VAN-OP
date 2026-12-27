@@ -1958,3 +1958,11 @@ Tahir asked for a full handoff because he will close and delete this chat. This 
 - The chat itself, the helpers' full reports and the downloaded pages: findings and links are in the research file; the raw copies go when the chat and its temporary folder are deleted.
 
 **Files changed since the twelfth entry:** the draft page, `docs/PLATFORM-RESEARCH-2026-12-27.md` (new), `docs/PLATFORM-DESIGN.md`, `OP-HANDOFF.md` (pointer), this file. No code, no migration. READY TO PUSH (NOT PUSHED).
+
+## 27 Dec 2026 (fourteenth entry), MODULE: PLATFORM: after the close; 2 corrections to the thirteenth entry (NOT PUSHED)
+
+The thirteenth entry stays the place to start. Changed since:
+- **Pushed by Tahir:** commit `5111840` holds the thirteenth entry's files and the O2S build 2026-12-27g.
+- **Section 8, raw records: now kept.** Tahir copied them to `E:\VAN-PLATFORM-ARCHIVE`, on this computer only, outside this repo: the full chat, `helpers`, `pages-and-sources`, `o2s-notes`. Compared byte for byte with the originals: 0 of 707 files missing or different; the chat file is complete up to the moment of copying. It may hold facts from the current ERP: never publish it.
+- **Section 6, O2S yearly store: ON HOLD** until Tahir has spoken to the CTO (reported by the O2S session; not checked here). 1 base batch often serves many orders, so moving whole orders would spoil stock figures. 3 choices: A, details move and the record stays (its suggestion); B, whole orders move (the plan in section 6); C, only old history lines move. Current record: `apps/o2s/OP-HANDOFF-O2S.md`, last entry.
+- Files changed: this file.

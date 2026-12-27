@@ -17,7 +17,7 @@ const H = require('./harness.js');
 const { ok, report, grab } = H;
 
 const NAMES = ['printInspect', 'printInspectRunDates', 'printInspectPriceRule', 'qcExpect', 'lotBrandNo', 'lotBaseNo'];
-const src = NAMES.map(n => { try { return grab(n); } catch (e) { return ''; } }).join('\n\n') + '\n' + H.bagSrc() + '\n' + H.trueSrc();
+const src = NAMES.map(n => { try { return grab(n); } catch (e) { return ''; } }).join('\n\n') + '\n' + H.bagSrc() + '\n' + H.trueSrc() + '\n' + H.badBagSrc();
 ok('the new helper exists', /function printInspectRunDates\(/.test(src));
 
 function render(state) {

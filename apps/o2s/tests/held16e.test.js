@@ -24,7 +24,7 @@ function box(st, holds) {
     cmpLotHold: p => map[p.id] || null, cmpStatus: c => c.st || 'Routed', cmpHolder: c => c.who || 'with Asif Ali',
     orderAging: () => ({ days: 30 }), isOverdue: o => !!o.late, lotById: id => st.packingLog.find(x => x.id === id) };
   s.cmpHoldMap = () => { s.calls++; if (!s._cmpHM) s._cmpHM = { map }; return map; };
-  vm.createContext(s); vm.runInContext(SRC, s); return s;
+  vm.createContext(s); vm.runInContext(H.badBagSrc(), s); vm.runInContext(SRC, s); return s;
 }
 /* 1 line, 1000 packed in 2 runs, both inspected and cleared */
 const DATA = () => ({ complaints: [C1], batches: [],

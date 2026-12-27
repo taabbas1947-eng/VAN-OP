@@ -10,7 +10,7 @@ const src = html;
 
 /* 2026-12-17d (A4): the 4 copies of the merge became 1, mergeSrvCopy; these 2 checks now read it */
 ok('the baseline after a conflict is the server copy, not our merged state',
-  /const sb=_srvCopy\(j\.data\);[\s\S]{0,400}_rev=j\.rev; _baseSnapshot=sb;/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('saveNow')));
+  /const sb=_srvCopy\(j\.data\);[\s\S]{0,600}_rev=j\.rev; _baseSnapshot=sb;/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('saveNow')));
 ok('the auto-refresh takes the same server copy as its baseline',
   /const sb=_srvCopy\(j\.data\);[^\n]*\n\s*state=ensureState\(merge3/.test(grab('mergeSrvCopy')) && /mergeSrvCopy\(j\);/.test(grab('syncTick')));
 ok('neither path re-snapshots the live state after a merge any more',
@@ -133,7 +133,7 @@ function rwWorld(role, answer) {
 { const ai = grab('actionItems');
   ok('Today: a lot in rework goes to Production and not to the lab until done', /if\(!u\.coa && u\.rework && !u\.rework\.doneAt\)\{ items\.push\(\{role:'Production'[\s\S]{0,300}label:'Rework lot'\}\); return; \}/.test(ai));
   ok('...the lot unit carries its rework', /coa:l\.coa,rework:l\.rework/.test(ai));
-  ok('Today: a QA-held lot goes to the Production Manager with the reason', /filter\(p=>p&&p\.qaHold\)\.forEach\(p=>items\.push\(\{role:'Production Manager'/.test(ai) && /p\.qaHold\.reason/.test(ai)); }
+  ok('Today: a QA-held lot goes to the Production Manager with the reason', /filter\(p=>p&&p\.qaHold&&!bbHeld\(p\)\)\.forEach\(p=>items\.push\(\{role:'Production Manager'/.test(ai) && /p\.qaHold\.reason/.test(ai)); }
 ok('the Production Manager can clear a hold after fixing it', /state\.role==='Production Manager'/.test(grab('clearQaHold')) && /note\.length<5/.test(grab('clearQaHold')));
 
 /* ---------- delivery: refused / short / damaged recorded (Tahir: record only) ---------- */

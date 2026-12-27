@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -14052,7 +14052,7 @@
   },
   {
    "id": "D-250",
-   "title": "A Pass at or over the reject number needs a written reason",
+   "title": "A Pass at or over the reject number needs a written reason (replaced by D-495 on 27 Dec 2026)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-017"
@@ -14103,6 +14103,9 @@
        ]
       ]
      }
+    },
+    {
+     "note": "Replaced on 27 Dec 2026 by D-495: at the reject number QA fails the lot or sends it to the QCM."
     }
    ]
   },
@@ -25001,6 +25004,35 @@
     },
     {
      "p": "Chosen while building: only a saved answer about packed bags counts. With no answer the 2 POs are compared, as before. An old packing record alone is no proof: on the copy of 23 Dec 2026, 190 of 559 runs have a price that is not what the PO says, all but 1 already shipped."
+    }
+   ]
+  },
+  {
+   "id": "D-495",
+   "title": "Wasted pouches are counted apart, and the QCM decides a lot at the reject number (2026-12-27f)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-097"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pwHTML, pwBefore, piOver, piHow, piCountBad",
+    "fn bbJobs, bbOpen, bbRender, bbSave, bbBad, bbHeld, bbWaits",
+    "fn savePackInspect, piSampleHTML",
+    "tests/badbags1227f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 27 Dec 2026: option 2 of 3 drawn (QA writes a number for each fault). It replaces the rule of D-250, that a lot at the reject number passes with a remark."
+    },
+    {
+     "p": "Why: 1 box, Defective bags found, was used for 2 things. On the copy of 23 Dec 2026, 31 of 314 inspections with a sample were at or over the reject number and all 31 passed. 17 of their remarks say the pouches were wasted or repacked while packing, so they were never in the lot; 3 say leaking or badly sealed pouches; 11 say only okay. Wasted pouches were written nowhere else."
+    },
+    {
+     "p": "Chosen while building: the QCM can also send the lot back to QA when the count was wrong (QA cannot take it back alone); when fewer bags are opened than the plan asks, or the pack size is not known, the reject number is that of the bags opened; after the QCM fails a lot only the Production Manager or the COO says what was corrected; a packing record corrected after QA looked at it cannot be passed; the Plant Manager is told after 2 days; old inspections stay as they are."
+    },
+    {
+     "p": "The accept and reject numbers are still marked as not checked against the printed standard (masters.aql.verified). A person in QA must confirm them."
     }
    ]
   }

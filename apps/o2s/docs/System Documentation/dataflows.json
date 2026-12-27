@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -3138,6 +3138,54 @@
     },
     {
      "p": "Nothing is written."
+    }
+   ]
+  },
+  {
+   "id": "DF-34",
+   "title": "Bad bags and wasted pouches: from the inspection to the QCM and the reports",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-097"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pwHTML, pwBefore, piOver, piHow, piCountBad",
+    "fn bbJobs, bbOpen, bbRender, bbSave, bbBad, bbHeld, bbWaits",
+    "fn savePackInspect, piSampleHTML",
+    "tests/badbags1227f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "What",
+       "To"
+      ],
+      "rows": [
+       [
+        "Packed lot inspection",
+        "wasted pouches by fault, bad bags, bags checked",
+        "inspections[].sampling"
+       ],
+       [
+        "Send to the QCM",
+        "qcm {st asked} and a hold that carries the inspection id",
+        "inspections[].qcm, packingLog[].qaHold.qcm"
+       ],
+       [
+        "The QCM's answer",
+        "who, when, why",
+        "inspections[].qcm.done, the action log and the audit list"
+       ],
+       [
+        "inspections[].sampling",
+        "bad bags and wasted pouches by fault",
+        "Reports, Packing and lot QA; the inspection log"
+       ]
+      ]
+     }
     }
    ]
   }

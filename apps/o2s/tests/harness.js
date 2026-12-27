@@ -113,7 +113,7 @@ const sandbox = {
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(src, sandbox);
-vm.runInContext(trueSrc(), sandbox);   /* 2026-12-27b */
+vm.runInContext(trueSrc(), sandbox); vm.runInContext(badBagSrc(), sandbox);   /* 2026-12-27b */
 
 /* ---- test runner ---- */
 let pass = 0, fail = 0;
@@ -214,7 +214,9 @@ STATE = (function liveLikeState() {
 const SC_FNS = ['partBag', 'partBagCompletes', 'partBagAt', 'partBagNote', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'lotsFor', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays'];
 function scSrc() { return '\n' + SC_FNS.map(n => 'if(typeof ' + n + '==="undefined") globalThis.' + n + '=(' + grab(n) + ');').join('\n') +
   "\nif(typeof state==='undefined') globalThis.state={orders:[],packingLog:[],nlCases:[]}; if(typeof SC_SHIPS_DAYS==='undefined') globalThis.SC_SHIPS_DAYS=30; if(typeof PART_BAG_MAX==='undefined') globalThis.PART_BAG_MAX=100; if(typeof NL_CODES==='undefined') globalThis.NL_CODES={raise:'case.notlift_raise'};\n"; }
-module.exports = { trueSrc, scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
+/* 2026-12-27f: bad bags in a lot, for tests that load only pieces of the page */
+function badBagSrc() { const a = html.indexOf('/* ===== BAD BAGS IN THE LOT, AND POUCHES WASTED'), b = html.indexOf('var _piBusy=0;', a); if (a < 0 || b < 0) throw new Error('bad bags block not found'); return html.slice(a, b); }
+module.exports = { badBagSrc, trueSrc, scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
                    authModelSrc, AUTH_MODEL_FNS, APP, STATE, STATE_RAW, html, signoffSrc, dfSrc, correctEntitySrc };
 function report(label) {
   console.log('\n' + label + ': ' + pass + ' passed, ' + fail + ' failed');

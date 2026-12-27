@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -1068,7 +1068,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "Packed lot inspection: for each batch All of it, Part of it or Not now (PF-37); answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; price on the pack; bags opened and defective bags against the sampling plan.",
+        "text": "Packed lot inspection: for each batch All of it, Part of it or Not now (PF-37); answer every check in its own words; pack-type checks (solid: closure, no torn bag or spill; liquid: cap and induction seal, no drip, dry cartons); storage off the floor and dry; price on the pack; bags opened and bad bags in the finished lot against the sampling plan; pouches wasted during packing in their own boxes, by fault (since 2026-12-27f).",
         "kind": "task",
         "rule": "R-015"
        },
@@ -1086,7 +1086,7 @@
        },
        {
         "role": "QA Inspector",
-        "text": "Any bad answer? no: passed, the Kg is cleared to ship (defects at or past the reject number pass only with a reason in Remarks); yes: failed, Remarks required.",
+        "text": "Any bad answer? no: passed, the Kg is cleared to ship (bad bags at or over the reject number: QA fails the lot or sends it to the QCM, who passes it, fails it or sends it back; the lot is on hold until then, R-097); yes: failed, Remarks required.",
         "kind": "decision",
         "rule": "R-015"
        },

@@ -66,8 +66,8 @@ ok('saving a by-product of the same product is refused', /_bpi\.base===b\.base/.
 
 /* 8. QA */
 { const s = grab('savePackInspect');
-  ok('a Pass at or over the reject number needs Remarks', /!anyFail && _plr && \(\+f\.defects\|\|0\)>=_plr\.reject && !\(f\.remarks\|\|''\)\.trim\(\)/.test(s));
-  ok('the lot log line says Packed lot inspection', /logAction\(`Packed lot inspection \$\{anyFail\?'FAILED':'PASSED'\}/.test(s)); }
+  ok('bad bags at or over the reject number need Remarks, and never pass on the word of QA (27f)', /if\(_over && String\(f\.remarks\|\|''\)\.trim\(\)\.length<5\)/.test(s) && /\|\| !!_over; const d=/.test(s));
+  ok('the lot log line says Packed lot inspection', /logAction\(`Packed lot inspection \$\{_qcm\?'SENT TO THE QCM':anyFail\?'FAILED':'PASSED'\}/.test(s)); }
 ok('the lot sheet title and label say what it is', /<h2>Packed lot inspection<\/h2>/.test(grab('renderPackInspect')) && /What did you inspect\?/.test(grab('renderPackInspect')));
 ok('the truck sheet keeps Pre-shipment inspection', /<h2>Pre-shipment inspection<\/h2>/.test(html));
 

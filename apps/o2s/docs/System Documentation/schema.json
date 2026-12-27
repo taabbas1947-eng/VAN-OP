@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -2695,7 +2695,7 @@
         "object or null",
         "no",
         "",
-        "Lot on QA hold after a failed inspection {reason, by, date, kg, fails} + stamp.",
+        "Lot on QA hold after a failed inspection {reason, by, date, kg, fails} + stamp. Since 2026-12-27f qcm: the id of the inspection that waits for the QCM; only that answer lifts it. qcmFail: the QCM failed it; the Production Manager or the COO lifts it.",
         "savePackInspect"
        ],
        [
@@ -3122,8 +3122,16 @@
         "object",
         "yes",
         "",
-        "AQL sampling: {lotPacks, level, aql, codeLetter, required, accept, reject, checked, defects, reduced, tableVerified}.",
+        "AQL sampling: {lotPacks, level, aql, codeLetter, required, accept, reject, checked, defects, wasted {seal, hole, torn, us}, reduced, tableVerified}. wasted since 2026-12-27f.",
         "savePackInspect (aqlPlan)"
+       ],
+       [
+        "qcm",
+        "object",
+        "no",
+        "",
+        "Bad bags at the reject number, sent to the QCM (2026-12-27f): {st asked|passed|failed|back, at, sig {packing run id: what QA looked at}, done {at, by, user, role, why, onBehalf}, other: closed because another hold was put}. While asked, pass is false.",
+        "savePackInspect, bbSave"
        ],
        [
         "remarks",

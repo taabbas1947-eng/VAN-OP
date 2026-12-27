@@ -32,7 +32,7 @@ const F = () => J('packInspForm'), ins = () => J('state.packingLog.map(function(
 const btn = (lot, word) => { const b = (sheet().match(/<button type="button" class="qs-btn sm pib[^>]*>[^<]*<\/button>/g) || []).filter(x => x.includes("'" + lot + "'") && x.includes('>' + word + '<'))[0]; if (!b) return false; run(b.match(/onclick="([^"]*)"/)[1]); return true; };
 const bags = (lot, v) => { w.__v = String(v); run("piBags('" + lot + "',__v)"); };
 const fill = fail => { w.__fail = !!fail; run("Object.assign(packInspForm,{marks:QC_CHECKLIST.map(function(){return 'pass'}),bagsChecked:'2000',defects:'0',remarks:__fail?'label torn':''}); if(__fail) packInspForm.marks[0]='fail'; qcPackGate=function(){return ''}; qcVerifyGate=function(){return ''}; qcVerifyFailed=function(){return false}; qcVerifyRecord=function(){return []}; qcPackRecord=function(){return []}; inspectorGate=function(){return ''}; bagRemarkGate=function(){return ''}; evDateGate=function(){return ''}; inspectorName=function(){return 'QA One'};"); };
-const go = () => { run('savePackInspect()'); return said(); };
+const go = () => { run("(function(){ var f=packInspForm, x=f&&piLine(f), c=x&&x.l?piBagCap(x.l,piTotal(f,x.o,x.l)):0; if(f&&f.bagsChecked==='2000'&&c) f.bagsChecked=String(Math.min(2000,c)); })()"); run('savePackInspect()');   /* 27f: not more bags checked than there are */ return said(); };
 (async () => {
 if (!run("typeof piPick==='function'")) { ok('QA answers for each batch, and does not type Kg', false); report(NAME); return; }
 run("unitOf=function(){ return 'Kg'; }; TODAY=new Date('2026-12-25T10:00:00Z'); maySign=function(){ return true; }; __can=false; nlTkCanFetch=function(){ return __can; };");

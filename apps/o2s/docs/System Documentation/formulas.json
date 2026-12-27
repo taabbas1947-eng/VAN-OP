@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",

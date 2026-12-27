@@ -32,7 +32,7 @@ function box(role, user, st, users) {
     shipClientFor: () => '', kamOn: () => s.state.role === 'KAM', kamOwns: () => false   /* 2026-11-02b stubs; the KAM path is tested in kam1102b */
   };
   s.nid = p => p + (s.state.seq++) + '-x';
-  vm.createContext(s); vm.runInContext(HELP + '\n' + MOD, s); return s;
+  vm.createContext(s); vm.runInContext(H.badBagSrc(), s); vm.runInContext(HELP + '\n' + MOD, s); return s;
 }
 const USERS = [{ username: 'tahir', name: 'Tahir Abbas', role: 'COO' }, { username: 'fahim', name: 'Fahim', role: 'Plant Manager' }, { username: 'asif', name: 'Asif', role: 'QA Inspector' },
   { username: 'shoaib', name: 'Shoaib Sabir', role: 'Warehouse' }, { username: 'saad', name: 'Saad Jamal', role: 'Supply Chain' }, { username: 'kam1', name: 'KAM One', role: 'KAM' }, { username: 'majid', name: 'Abdul Majid', role: 'Production Manager' }];

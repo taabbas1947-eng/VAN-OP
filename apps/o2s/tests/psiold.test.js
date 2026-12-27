@@ -9,7 +9,7 @@ const { ok, eq, report, grab } = H;
 const ins = (id, d, pass, extra) => Object.assign({ id, brand: 'Germinator Pro - Humic', actualDate: d, date: d, pass, batches: [{ brand: 'GPH26002', batch: 'GP26002' }],
   checklist: [{ item: 'Packaging intact', result: 'pass' }], verify: [{ item: 'Mfg and expiry dates', result: pass ? 'pass' : 'fail' }] }, extra || {});
 const sb = { console, state: { inspections: [ins('I1', '2026-08-22', true), ins('I2', '2026-08-28', false), ins('I3', '2026-08-29', true), ins('I4', '2026-09-12', true), ins('I5', '2026-09-16', true), ins('I6', '2026-08-30', false, { superseded: { by: 'x' } })] } };
-vm.createContext(sb);
+vm.createContext(sb); vm.runInContext(H.badBagSrc(), sb);
 vm.runInContext(['psiPackNo', 'psiDetailFor'].map(grab).join('\n'), sb);
 const truck = d => ({ dispId: 'D', date: d, rows: [{ brand: 'Germinator Pro - Humic', qa: { pass: true, closed: true }, batches: [{ brand: 'GPH26002', batch: 'GP26002', kg: 800 }] }] });
 let d = sb.psiDetailFor(truck('2026-09-04'));

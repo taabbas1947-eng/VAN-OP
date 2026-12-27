@@ -49,7 +49,7 @@ sb.dfSubmitProduction();
 ok('A5: back-fill production refuses 5,000 on a 1,000 line', /more than the line still needs/.test(sb.toasts[sb.toasts.length - 1]) && sb.state.orders[0].lines[0].produced === 0);
 
 /* A6 */
-ok('A6: truck and inspection ids are unique, not a per-tab counter', /const dispId=_uid\('DSP'\)/.test(grab('saveDispatch')) && /var dispId=_uid\('DSP'\)/.test(grab('mpCreate')) && /\{id:_uid\('INS'\),po:o\.po/.test(grab('savePackInspect')));
+ok('A6: truck and inspection ids are unique, not a per-tab counter', /const dispId=_uid\('DSP'\)/.test(grab('saveDispatch')) && /var dispId=_uid\('DSP'\)/.test(grab('mpCreate')) && /_iid=_uid\('INS'\)/.test(grab('savePackInspect')) && /\{id:_iid,po:o\.po/.test(grab('savePackInspect')));
 sb.state = { shipments: [{ dispId: 'D1', dc: '5228', gatePass: 'GP-0200' }, { dispId: 'D2', dc: '5228', gatePass: 'GP-0201' }] };
 vm.runInContext('state=this.state', sb);
 const w = sb.mergeDupNumbers({ shipments: [{ dispId: 'D1', dc: '5228' }] });

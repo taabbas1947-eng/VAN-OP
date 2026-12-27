@@ -115,7 +115,7 @@ ok('an open report uses the screen width', /\.qs\.wide\.rp\{max-width:min\(1400p
     batches: [{ id: 'B1', po: 'P1', brand: 'V-Zinc', batchNo: 'B-1', coa: { status: 'approved', assign: { at: '2026-10-01T05:00:00Z' }, approvedDate: '2026-10-04', approver: { name: 'QCM' } } },
               { id: 'B3', po: 'P1', brand: 'Old', batchNo: 'B-3', coa: { status: 'approved', receivingDate: '2026-10-03', approvedDate: '2026-10-04' } },
               { id: 'B2', po: 'P1', brand: 'Vibrant', batchNo: 'B-2', coa: { status: 'review', assign: { at: '2026-10-05T05:00:00Z' } } }] } };
-  vm.createContext(sd);
+  vm.createContext(sd); vm.runInContext(H.badBagSrc(), sd);
   vm.runInContext(['evToday', 'localDateOf', 'calDays', '_rbClientMap', 'lotBaseNo', 'lotBrandNo', 'batchPOsLabel', 'lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf', 'rbPackTxt', 'unitOf'].map(grab).join('\n') + '\nfunction partBagWait(){ return 0; }\nfunction lineCleared(o,l){ return l.brand==="V-Zinc"?200:0; }\nfunction lineNetPrice(){ return 0; }\nfunction fedSplit(){ return {fed:0}; }\nvar RB_DATASETS=' + grabTopVar('RB_DATASETS', '{').replace(/^\s*var\s+RB_DATASETS\s*=\s*/, '') + ';\nthis.D=RB_DATASETS;', sd);
   const w = sd.D.waiting.rows();
   eq('waiting to ship: one line has packed stock not shipped', w.length, 1);

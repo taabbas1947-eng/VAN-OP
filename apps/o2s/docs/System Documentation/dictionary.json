@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4567,6 +4567,59 @@
         "The records say",
         "The price written on each packing run of the line, or the earlier answer about it.",
         "packingLog[].printedPrice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-56",
+   "title": "Bad bags and wasted pouches: the words (2026-12-27f)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-097"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pwHTML, pwBefore, piOver, piHow, piCountBad",
+    "fn bbJobs, bbOpen, bbRender, bbSave, bbBad, bbHeld, bbWaits",
+    "fn savePackInspect, piSampleHTML",
+    "tests/badbags1227f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning",
+       "Where"
+      ],
+      "rows": [
+       [
+        "Bad bags in the finished lot",
+        "Bags QA found bad among the bags opened. They are packed and in this lot.",
+        "sampling.defects"
+       ],
+       [
+        "Wasted during packing",
+        "Pouches or bags thrown away or repacked while packing. They are not in the lot.",
+        "sampling.wasted"
+       ],
+       [
+        "seal, hole, torn, us",
+        "The 4 faults: center seal open; hole in the pouch or bag; torn at the handle or side; damaged by us (stitching, filling). For a liquid: cap or seal leaks; hole or crack; broken neck or handle; damaged by us (capping, filling).",
+        "pwNames"
+       ],
+       [
+        "Reject number",
+        "The number of bad bags at which QA cannot pass the lot. It follows the bags really opened.",
+        "aqlPlan"
+       ],
+       [
+        "asked, passed, failed, back",
+        "The state of a lot sent to the QCM: waiting; passed; failed; sent back to QA.",
+        "inspections[].qcm.st"
        ]
       ]
      }

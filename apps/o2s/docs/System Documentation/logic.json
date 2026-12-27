@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5834,6 +5834,86 @@
     },
     {
      "p": "A run that was split or moved after the answer keeps it (bagRunId follows splitFrom and movedFrom), also when the answer is put right while they are on another PO (bagReSave); the sheet then says how many are there, and QA goes by that PO for them. Stock repacked by a DC fix is in new bags and does not keep it. Supplied on the wrong PO checks the runs on that DC. For a truck here on the wrong PO, the next step checks the runs on that truck."
+    }
+   ]
+  },
+  {
+   "id": "LG-75",
+   "title": "Bad bags at the reject number",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-097"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pwHTML, pwBefore, piOver, piHow, piCountBad",
+    "fn bbJobs, bbOpen, bbRender, bbSave, bbBad, bbHeld, bbWaits",
+    "fn savePackInspect, piSampleHTML",
+    "tests/badbags1227f.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "What QA found",
+       "What QA can do",
+       "What happens to the lot"
+      ],
+      "rows": [
+       [
+        "Bad bags below the reject number, every check good",
+        "Submit",
+        "Passed: the Kg is cleared"
+       ],
+       [
+        "Any check failed",
+        "Submit",
+        "Failed: on QA hold, the Production Manager fixes it"
+       ],
+       [
+        "Bad bags at or over the reject number, every check good",
+        "Fail the lot, or Send to the QCM; Remarks needed",
+        "Failed as above, or on hold until the QCM answers"
+       ],
+       [
+        "Fewer bags opened than the plan asks, or the pack size is not known",
+        "Submit",
+        "The reject number is that of the bags really opened (for example 5 opened: 1; 20: 2; 32: 3 at AQL 2.5)"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "The QCM's answer",
+       "What is written",
+       "Next"
+      ],
+      "rows": [
+       [
+        "Pass it, with the reason",
+        "The inspection becomes a pass; the Kg of each batch is cleared; its own hold is lifted",
+        "The lot can go on a truck"
+       ],
+       [
+        "Fail it, with what must be done",
+        "The hold stays with the QCM's words (qaHold.qcmFail); only the Production Manager or the COO lifts it",
+        "The Production Manager fixes it, then QA inspects again"
+       ],
+       [
+        "Send back to QA",
+        "The inspection is withdrawn and stays on file; its own hold is lifted",
+        "The lot is on the list of QA again, with the words"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Pass is refused when a batch was taken back, corrected (Kg, PO, batch number, dates or printed price), cleared in part, or held for another reason after QA looked at it. Pass is not offered then. If a second inspection passed the same Kg at the same time, that one is withdrawn first. A hold put by something else is never lifted by these answers. When 2 people save at the same moment, the answer stands whole or not at all: if the inspection or its runs changed on the server, the server's version stands (bbSettle) and the log says the answer was not kept. When a complaint or a lot that came back UNFIT puts its own hold, the question to the QCM is closed (qcm.other), the inspection is withdrawn, and its other batches go back to QA."
+    },
+    {
+     "p": "Bags checked cannot be more than the bags of the batches picked, rounded up; bad bags cannot be more than the bags checked; every count is a whole number. An inspection that waits is not in the pass rate and not on a truck's report."
     }
    ]
   }

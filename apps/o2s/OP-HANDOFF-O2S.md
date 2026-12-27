@@ -10089,3 +10089,47 @@ MODULE: O2S. 27d (commit dcb6a43) is pushed and live: the live page was identica
 **Tests:** bagmove1227e 46 passed (new; fails on 27d). Changed: stockmove, fixesE. Full suite: 237 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1).
 
 **Next:** Tahir commits and pushes; look live, read only. Then E32 to E34 (ask QA first what they type as defects).
+
+### 27 Dec 2026: 27e is live; what QA types as defective bags (reading for E32, nothing built)
+
+MODULE: O2S. 27e is commit f26eaa9, pushed; the live page was identical to the repo on 27 Dec. This entry and the Pending List are not committed.
+
+Copy of 23 Dec: 314 inspections with a sample, 121 with defective bags, 31 at or over the reject number, all 31 passed. Remarks of the 31: 17 say the pouches were wasted or repacked during packing, 3 say pouches leaked or were badly sealed, 11 say only okey. So the box mostly holds pouches wasted during packing, not bad bags found in the lot. A block on that number would stop good lots. No inspection has more bags checked than the lot. Next: Tahir confirms, then options for E32.
+
+### 27 Dec 2026: bad bags in a lot, and pouches wasted during packing (2026-12-27f, D-495, R-097, E32)
+
+MODULE: O2S. Built after 27e (commit f26eaa9, live). Not pushed, not committed. No migration: new fields inside inspections and packing runs only.
+
+**Why:** Tahir picked option 2 of 3 (QA writes a number for each fault). 1 box held 2 things, and all 31 lots at or over the reject number had passed with a remark.
+
+**What changed**
+- Packed lot inspection: boxes for pouches wasted during packing (seal open, hole, torn, damaged by us; other words for bottles). Bad bags counts only bags in the finished lot. Reports, Packing and lot QA, adds both up.
+- At or over the reject number QA fails the lot or sends it to the QCM. The QCM (or the leave cover) passes it with a reason, fails it, or sends it back to QA. The lot is on hold until then. After 2 days the Plant Manager is told. Alerts: notify-routes.js.
+- Fewer bags opened than the plan asks, or no pack size on the PO: the reject number is that of the bags opened. 0 bags opened cannot pass. Bags checked cannot be more than the lot.
+- After the QCM failed a lot only the Production Manager or the COO says it is corrected; QA then reads both.
+- 2 people saving at once: an answer stands whole or not at all (bbSettle, called in mergeSrvCopy). A complaint hold or a lot that came back UNFIT closes the question (bbClose).
+
+**Review:** 2 independent readers (workflow and screens; code and data safety, 3 rounds). 7 must-fix points in all, fixed. The last 2 small fixes (part of the lot already on a truck) were checked by a test and a full run, not reviewed again.
+
+**Known, left**
+- The accept and reject numbers are still marked as not checked against the printed standard. QA must confirm them.
+- QA is not told when the QCM passes a lot; it shows on the row in Inspections on file.
+- QA can inspect a good part and leave the bad part on Not now; the bad part stays on the list.
+- If the QCM fails a lot of 2 batches in the same seconds as a complaint takes 1 of them, the other goes straight back to QA, with no word that the Fail was dropped.
+- Not seen on a real phone or on a QA, QCM or Production Manager login.
+
+**Tests:** badbags1227f 88 passed (new; fails on 27e). Changed: harness (badBagSrc) and 16 older tests that load pieces of the page or pin a list. Full suite: 238 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1).
+
+**Next:** Tahir commits and pushes; look live, read only, at the first lot sent to the QCM. Then E33.
+
+### 27 Dec 2026: how O2S keeps every past year (options drawn, nothing built)
+
+MODULE: O2S. Side session. No code changed, nothing committed. Only this entry was added.
+
+**Ruling (Tahir, 27 Dec 2026):** O2S keeps every past year. No button is needed on 1 July 2027: the financial year follows the date and DC and gate pass numbers go on. Nobody presses "Start a new year, zero every number".
+
+**Found:** the reset would delete 17 open orders (about 1,057,000 Kg/L to leave) and the stock, restart DC at 1 and gate pass at a used number (copy of 23 Dec). The data grew from 2.4 MB (13 Oct) to 5.0 MB (23 Dec); the server refuses a save over about 25 MB, reached about mid-2028 if all stays in 1 file (estimate). A batch number is refused only within 1 financial year, so VU27010 of March 2027 is not refused in July 2027.
+
+**Options:** https://claude.ai/artifact/FUCsNhzDRR53ciPTtXTVjg (private). 1 everything in 1 file; 2 closed years move once a year to a read-only store (recommended); 3 finished work moves out daily.
+
+**Next:** Tahir picks an option; says whether to block the button now (recommended: yes); options 2 and 3 need his word for 1 table and 1 server part.

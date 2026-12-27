@@ -30,7 +30,7 @@ function make(role) {
     hardRole: roles => s.state.role === 'COO' || roles.includes(s.state.role), cmpBoss: () => s.state.role === 'COO', cmpMain: c => ({ st: c.st || 'raised' }),
     setScreen: x => { s.screen = x; }, prompt: () => s.promptAns || '', $: () => ({ classList: { add: () => {} }, set innerHTML(v) { s.modal = v; } }) };
   s.state = { role, currentUser: { name: role === 'COO' ? 'Tahir' : (role === 'Plant Manager' ? 'Plant Mgr' : 'Lab Lead'), username: 'u' }, batches: [], orders: [], packingLog: [], shipments: [], complaints: [], audit: [] };
-  s.globalThis = s; vm.createContext(s); vm.runInContext(SRC, s); return s;
+  s.globalThis = s; vm.createContext(s); vm.runInContext(H.badBagSrc(), s); vm.runInContext(SRC, s); return s;
 }
 const T = (test, result, remark) => ({ test, spec: '', result, remark });
 function quickCOA(st, ha) { return { status: st || 'draft', tests: [T('Physical Status', 'Powder', 'FIT'), T('Color', 'Black', 'FIT'), T('Moisture', '12', 'FIT'), T('HA', ha || '', ha ? 'FIT' : ''), T('K2O', '10', 'FIT')], analyst: { date: '2026-10-17' } }; }

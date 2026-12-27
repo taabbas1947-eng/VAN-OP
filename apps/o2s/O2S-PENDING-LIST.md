@@ -318,7 +318,7 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E22. Invoiced tick: check the number's shape, stop a number already used, show the DC's value. Built 26 Dec, 2026-12-26d (D-487), option 2: 1 list on Today with every DC since 16 Dec that is not marked, its value, and a check on each number. Pushed 26 Dec. Tahir sent a real number, 3635: 26e (D-488) checks digits only and the running number. 1 invoice can cover 2 DCs (Tahir): O2S asks. 26e pushed and live 26 Dec.
 - [x] E23. Approval sheets show the comparison (truck release, purchase request, close short, acknowledge), so the approver can see a mistake. Built 26 Dec, 2026-12-26f (D-489), option 2: what is unusual stands at the top and is looked at before the approval. Pushed, live 27 Dec.
 - [x] E24. Correct a record, add missing PO: the same checks as New order. Built 27 Dec, 2026-12-27a (D-490), option 2: the card opens New order, marked as entered late. Pushed, live 27 Dec.
-- [x] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true. Built 27 Dec, 2026-12-27b (D-491), option 2: also asks which price is on the bags already packed. Pushed, live 27 Dec. Added in 2026-12-27d (D-493): it also asks when the PO changes to no price or the list price. Pushed, live 27 Dec. Stock moves go by the price on the bags since 2026-12-27e (D-494), not pushed.
+- [x] E25. Dates and printed price on New order and Correct the PO: refuse what cannot be true. Built 27 Dec, 2026-12-27b (D-491), option 2: also asks which price is on the bags already packed. Pushed, live 27 Dec. Added in 2026-12-27d (D-493): it also asks when the PO changes to no price or the list price. Pushed, live 27 Dec. Stock moves go by the price on the bags since 2026-12-27e (D-494), live 27 Dec.
 - [x] E26. Finance reads back the prices it typed. Tahir decides, it is an access choice. Built 27 Dec, 2026-12-27c (D-492), option 2: Finance reads the prices on the order sheet and cannot change them. Pushed, live 27 Dec.
 - [x] E27. COA: a result outside its spec cannot be marked FIT by hand. Real case: HG26043-L1 (humic acid and K2O swapped, both FIT, signed by all).
 
@@ -335,7 +335,7 @@ Tahir, 22 Dec: go on each user's journey and find why the input is wrong. Every 
 - [x] E31. Review and approve COA: what is odd is listed at the top.
 
   Done 23 Dec 2026, build 2026-12-23a (D-461, R-072), pushed 23 Dec. The points and the analyst's answers are at the top of the COA for the Plant Manager, the AQCM and the QCM. Not printed.
-- [ ] E32. QA defects: at or over the reject number, no pass without the QCM; bags checked not more than the lot. Ask QA first what they type there.
+- [x] E32. QA defects: at or over the reject number, no pass without the QCM; bags checked not more than the lot. Ask QA first what they type there. Read 27 Dec in the copy of 23 Dec: 31 inspections at or over the reject number, all passed; 17 remarks say the pouches were wasted or repacked during packing. BUILT 27 Dec (2026-12-27f, option 2): wasted pouches have their own boxes, by fault; at the reject number QA fails the lot or sends it to the QCM.
 - [ ] E33. QA price and pack size compared with the PO; a difference must be answered.
 - [ ] E34. No inspection or test dated before the thing was made; dots are not a reason.
 

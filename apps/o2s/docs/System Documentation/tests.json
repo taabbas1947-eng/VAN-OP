@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-27e",
+ "ver": "2026-12-27f",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "237",
+        "238",
         ""
        ]
       ]
@@ -1480,6 +1480,12 @@
         "Packed stock goes to another PO by the price its bags carry: each kind of answer, the sheet, the ask, the approval, back again, Supplied on the wrong PO, and the next step of a truck on the wrong PO.",
         "R-095",
         "46 passed, 0 failed (fails on 27d)"
+       ],
+       [
+        "badbags1227f.test.js",
+        "Bad bags in a lot and pouches wasted during packing: the 2 kinds of count, counts that cannot be true, the reject number, the job of the QCM and each answer, the leave cover, a record corrected meanwhile, fewer bags opened, and 2 people saving at once.",
+        "R-097",
+        "88 passed, 0 failed (fails on 27e)"
        ]
       ]
      }

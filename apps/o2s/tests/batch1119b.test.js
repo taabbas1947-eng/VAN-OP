@@ -113,7 +113,7 @@ const base = () => { const c = { console, Math, String, JSON, Date, Object, Arra
 { const es = grab('ensureState');
   ok('F7: ensureState no longer makes the retired lists', !/s\.dealers\s*=/.test(es) && !/s\.warehouses=/.test(es) && !/s\.rmRequests=/.test(es) && !/s\.rmMovements=/.test(es) && !/s\.rawStock=/.test(es));
   ok('F7: ensureState moves them to the archive last', /linkShipBatchLotsV1\(s\); archiveRetiredV1\(s\); return s;/.test(es));
-  ok('F7: new orders no longer carry rmDecision', !/rmDecision/.test(grab('submitPO')) && !/rmDecision/.test(grab('dfSubmitPO') || '') );
+  ok('F7: new orders no longer carry rmDecision', !/rmDecision/.test(grab('submitPO')) );
   ok('F7: the truck backfill no longer reads the warehouse names', !/state\.warehouses/.test(grab('dfSubmitShipment')));
   ok('F7: the year-end reset no longer makes them again', !/state\.rmRequests=|state\.rmMovements=|state\.rawStock=/.test(grab('startNewYearClean')));
   const c = { console }; vm.createContext(c); vm.runInContext(grab('rmCheck') + '\nfunction needFor(){ return {Urea:10}; }', c);

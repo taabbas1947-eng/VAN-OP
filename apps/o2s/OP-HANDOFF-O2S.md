@@ -9962,3 +9962,30 @@ The second look found 2 more, both fixed and tested: a PO that came after the re
 **Files:** o2s.html, 5 tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look live, read only, at the first approval with a yellow box. Then E24.
+
+### 27 Dec 2026: a PO that was never entered goes through New order (2026-12-27a, D-490, R-094, E24)
+
+MODULE: O2S. 26f (commit bbfb958) is pushed and live: main = origin/main and the live page is identical to the repo, checked 27 Dec. 27a is not pushed, not committed. No migration; new field on an order: lateEntry {why, at, by, user, role}.
+
+**Why:** Correct a record > Order / PO saved customer Nobody, product zzz, 999,999 Kg, and it went to Supply Chain. It asked for no price, pack size, ERP SO # or payment terms. No order in the copy of 23 Dec came from it. Tahir picked option 2 of 3.
+
+**What changed**
+- The small form is gone (dfSubmitPO). The card opens New order, marked as entered late. It asks why the PO was missed (at least 5 letters) and the day it was received (before today, not more than 1 year ago). Every check of New order runs.
+- Entered late stands on the order, the check sheet, the acknowledge sheet and in Corrections (BACKFILL order, no price).
+- For a late PO: the committed date and Supply Chain's waiting days count from the day it is entered; the price is compared with the last one before it was received; Acknowledge stays on Today when part of it was already made.
+- The sheet says to add what was already made or sent before the PO is acknowledged (not while it waits for the second check).
+- Every new order: the committed date on the screen follows the received day (before, another date was saved than the one shown). A half typed order is cleared when another person signs in on the same page; the same person keeps it.
+
+**Review: 2 independent readers, then a second look by 1 of them.** Fixed from it: the false late alarms (committed date, Acknowledge, Stalled), the missing advice about goods already made, a part-made PO that dropped off Supply Chain's list, the half typed order passing to the next person, a sent-back late PO losing its late side. The fixes of the second look were seen by tests and a walk only.
+
+**Known, left**
+- Late POs typed in normal New order get no mark: 4 orders by 23 Dec, 6 to 11 days late. Asked whether New order should also ask why after 3 days, Tahir said on 27 Dec: "No, leave it". Do not propose it again.
+- The Correct a record page still says "logged as RECONCILE"; Corrections shows BACKFILL (older).
+- Promised date starts at today + 7, also for goods already delivered (older).
+- Not seen on a real phone or on Yawar's or Saad's login.
+
+**Tests:** latepo1227a 84 passed (new; fails on 26f). Changed: area1103a, batch1119b, datafix-bulkprice, small30d, fixes26a, invlist1226d, orderjump1226a, notes1127d, signin1205a. Full suite: 233 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1). Walked on the data copy of 23 Dec: CFO enters, COO checks, Supply Chain acknowledges, goods already made.
+
+**Files:** o2s.html, 10 tests, System Documentation, this file, O2S-PENDING-LIST.md.
+
+**Next:** Tahir commits and pushes; look live, read only, at the card and the form. Then E25.

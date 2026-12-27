@@ -37,7 +37,7 @@ const SCREENS_SRC = (function () {
   /* Named one by one. A count ("all six carry it") is a number that goes stale
      and then gets quoted as fact — which is exactly how the false claim in the
      first version survived. */
-  const GATED = ['dfSubmitCorrect', 'dfSubmitPO', 'dfSubmitPacking',
+  const GATED = ['dfSubmitCorrect', 'entryLateGate', 'dfSubmitPacking',
                  'dfSubmitProduction', 'dfSubmitShipment', 'exportStateJSON'];
   GATED.forEach(fn => {
     let body = '';

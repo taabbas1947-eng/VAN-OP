@@ -70,7 +70,7 @@ const go = async (f, more) => { load(S0(more), 'ismail'); typeQ(f); run('submitP
 { load({ orders: [order('D1', 'DL-1', 'DLR-7 | Old Name', [L(400)])] }, 'ismail'); typeQ({ client: 'DLR-7 | New Name', qty: 20000 }); run('submitPO()'); ok('a dealer whose name changed is the same dealer', /50 times the biggest order of this customer, sent or still open \(400 Kg, DL-1/.test(plain(sheet()))); }
 { load(S0(), 'ismail'); typeQ({ qty: 5000 }); run("entryLines.push({brand:'',qty:'90000',pack:'25',inv:'100',priceReason:''}); submitPO()"); ok('a row whose product was taken off is not in the order value', /Order value PKR 525,000, with FED/.test(plain(sheet()))); await run('entryReadOk()'); ok('nor in the saved total', O(0).grandTotal === 525000 && O(0).lines.length === 1); }
 { load(S0(), 'ismail'); typeQ({ qty: 27025, inv: 19 }); run("entryLines[0].priceReason='typed'; entryFEDover='Inclusive'; submitPO()"); ok('an order with FED in the price: no "before FED" on the line', /This line: PKR 513,475 /.test(plain(sheet())) && !/before FED/.test(plain(sheet()))); }
-ok('the documentation date follows the build', /SYSDOC_DATE='2026-12-26'/.test(html));
+ok('the documentation date follows the build', (html.match(/var BUILD_ID='(\d{4}-\d\d-\d\d)/)||[])[1] === (html.match(/SYSDOC_DATE='(\d{4}-\d\d-\d\d)'/)||[])[1]);
 /* free samples, names */
 { const r = await go({ foc: true, inv: 0 }); ok('a free sample far too big: checked by its last price, no value shown', /11 times/.test(r.h) && !!r.o.entryCheck && !/Order value|This line/.test(r.h)); }
 { load({ orders: [order('Z', 'OLD<b>', 'X | O\'Neil <i>', [L(100)])] }, 'ismail'); typeQ({ client: 'RUD' }); run('submitPO()'); ok('names are escaped', !/OLD<b>|Neil <i>/.test(sheet()) && /Neil/.test(sheet())); }

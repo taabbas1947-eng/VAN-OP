@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -4485,6 +4485,44 @@
         "What this customer ordered before",
         "The biggest order of the product, sent or still open and received no later than this one, and the pack sizes.",
         "apBefore"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-54",
+   "title": "A PO entered late: the words (2026-12-27a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-094"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn entryLateStart, entryLateChecks, entryLateKeep",
+    "fn entryLateBanner, poLateHTML",
+    "fn submitPO",
+    "tests/latepo1227a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Entered late",
+        "The PO was received before the day it was entered, and was entered from Correct a record.",
+        "orders[].lateEntry"
+       ],
+       [
+        "Why it was missed",
+        "The reason, in words, by the person who entered it.",
+        "orders[].lateEntry.why"
        ]
       ]
      }

@@ -46,7 +46,7 @@ const O = (l, x) => Object.assign({ id: 'O1', po: '22868', client: 'MAXIM AGRI (
   const o2 = O(l, { received: '2026-10-27' }); ok('(aj) entered the same day as received: the old sentence', /^This PO was received 3 days ago\./.test(b.tinyRefusal(o2, l)), b.tinyRefusal(o2, l));
   const o3 = O(l, { received: '2026-10-01', enteredOn: '2026-10-22' }); ok('(aj) 8 days after entry: qualifies', b.tinyRefusal(o3, l) === '');
   ok('(aj) order entry saves the day', /ord\.enteredBy=sigStamp\(\); ord\.enteredOn=evToday\(\);/.test(grab('submitPO')));
-  ok('(aj) a Data Fix new PO saves the day', /received:dfForm\.received\|\|'',enteredOn:evToday\(\),/.test(grab('dfSubmitPO'))); }
+  ok('(aj) a PO entered late goes through submitPO, which saves the day (2026-12-27a)', !/function dfSubmitPO\(/.test(html) && /ord\.enteredOn=evToday\(\)/.test(grab('submitPO'))); }
 
 /* ---- (af) reopen: who is told ---- */
 { const mk = (sc) => { const l = L({ shortClose: Object.assign({ approvedAt: '2026-10-31T05:00:00Z', approvedBy: 'Abdul Majid', reasonCode: 'customer_reduced', orderedAtClose: 30000, deliveredAtClose: 29960 }, sc) }); return { l, o: O(l) }; };

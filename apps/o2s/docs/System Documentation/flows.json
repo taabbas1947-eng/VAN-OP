@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -4148,6 +4148,67 @@
        {
         "role": "O2S",
         "text": "Approves as before. The action log keeps the points that were looked at.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-45",
+   "title": "Entering a PO that was missed (2026-12-27a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-094"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn entryLateStart, entryLateChecks, entryLateKeep",
+    "fn entryLateBanner, poLateHTML",
+    "fn submitPO",
+    "tests/latepo1227a.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "CFO or COO",
+       "O2S",
+       "Supply Chain"
+      ],
+      "steps": [
+       {
+        "role": "CFO or COO",
+        "text": "Opens Correct a record and presses Open New order on Order / PO.",
+        "kind": "start"
+       },
+       {
+        "role": "CFO or COO",
+        "text": "Writes why it was missed, puts the day it was really received, and fills New order.",
+        "kind": "task",
+        "rule": "R-094"
+       },
+       {
+        "role": "O2S",
+        "text": "Reason in words, and a day before today, not more than 1 year ago? No: Submit stays closed and the form says what is missing.",
+        "kind": "decision",
+        "rule": "R-094"
+       },
+       {
+        "role": "CFO or COO",
+        "text": "Reads the order back against the customer's PO and presses It matches.",
+        "kind": "task"
+       },
+       {
+        "role": "O2S",
+        "text": "Saves the order marked as entered late, and writes it in Corrections. Unusual? It goes to a second person first.",
+        "kind": "decision",
+        "rule": "R-094"
+       },
+       {
+        "role": "Supply Chain",
+        "text": "Sees Entered late, the 2 dates and the reason on the sheet, and acknowledges the order.",
         "kind": "end"
        }
       ]

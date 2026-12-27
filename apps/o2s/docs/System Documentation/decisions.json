@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -23653,7 +23653,7 @@
      "p": "Since 1 Nov 2026 the first form of the rule would have sent 9 of 29 orders to the check, both wrong ones among them (counted against the last price to anyone). Orders already in O2S are not checked."
     },
     {
-     "p": "Not covered: Add missing PO under Correct a record (the CFO's and the COO's own screen). Not chosen: read back only; every order checked."
+     "p": "Not covered at the time: Add missing PO under Correct a record (the CFO's and the COO's own screen); covered since 27 Dec 2026 (D-490). Not chosen: read back only; every order checked."
     },
     {
      "p": "Root cause of the empty number (D-451): in validate() a local variable had the name of the escape function, so the list Still needed before you can submit never showed when something was missing and Submit was not greyed out. Fixed in this build, for every new order."
@@ -24862,6 +24862,35 @@
     },
     {
      "p": "Supply Chain and the Plant Manager see no price on the new tables, as before."
+    }
+   ]
+  },
+  {
+   "id": "D-490",
+   "title": "A PO that was never entered goes through New order, marked as entered late (2026-12-27a)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-094"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn entryLateStart, entryLateChecks, entryLateKeep",
+    "fn entryLateBanner, poLateHTML",
+    "fn submitPO",
+    "tests/latepo1227a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir picked option 2 of 3 on 27 Dec 2026. Options not taken: keep the small form of Correct a record and put checks in it; take the card away, so that nobody is asked why."
+    },
+    {
+     "p": "Why: the small form saved customer Nobody, product zzz, 999,999 Kg, and the order went to Supply Chain. It asked for no price, pack size, ERP SO number or payment terms. No order in the data copy of 23 Dec 2026 came from it."
+    },
+    {
+     "p": "Chosen while building: the received day is empty and must be before today and not more than 1 year ago; the reason needs at least 5 letters; an order entered late goes to a second person only when it is unusual, as any new order (D-452, D-484). The committed date counts from the day it is entered, because production can start only then."
+    },
+    {
+     "p": "Tahir, 27 Dec 2026: New order itself does not ask why a PO came late, however old the received day is. Only a PO entered from Correct a record gets the mark."
     }
    ]
   }

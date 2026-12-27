@@ -1,8 +1,8 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
  "items": [
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "232",
+        "233",
         ""
        ]
       ]
@@ -1450,6 +1450,12 @@
         "Look at this first: each point on the 4 approval sheets, no approval before each is looked at, a new point asks again, nothing odd needs no extra press, no price on the tables.",
         "R-093",
         "72 passed, 0 failed (fails on 26e)"
+       ],
+       [
+        "latepo1227a.test.js",
+        "A PO entered late: the card opens New order; the reason and the received day are asked; every check of New order runs; the mark on the order, in Corrections and on the sheets.",
+        "R-094",
+        "84 passed, 0 failed (fails on 26f)"
        ]
       ]
      }

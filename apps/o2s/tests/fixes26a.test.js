@@ -211,7 +211,7 @@ function bpWorld(role, user) {
   b.as = (r, u) => { b.state.role = r; b.state.currentUser = { name: u, username: u.toLowerCase() }; };
   b.apOpen = () => {}; b.apHTML = () => ''; b.apBeforeHTML = () => ''; b.prCompareHTML = () => ''; b.apGo = (k, x, y, draw, go) => { b.closeModal(); go(); };   // 2026-12-26f: tested in lookfirst1226f.test.js
   vm.createContext(b);
-  vm.runInContext('var bpForm=null;\n' + ['bpEsc','bpId','bpReasonHTML','bpFacts','bpHistory','bpOwnerFromName','poReturnOpen','poOwner','poLinesHTML','poSecondHTML','poRepeat','poFactsHTML','openAckSheet','renderAckSheet','sendBackPO','openPoReturn','poReturnFixed','ackOrder','_poSendBack','poCheckOpen','poCheckRole','poWorked',
+  vm.runInContext('var bpForm=null;\n' + ['bpEsc','bpId','bpReasonHTML','bpFacts','bpHistory','bpOwnerFromName','poReturnOpen','poOwner','poLinesHTML','poLateHTML','poSecondHTML','poRepeat','poFactsHTML','openAckSheet','renderAckSheet','sendBackPO','openPoReturn','poReturnFixed','ackOrder','_poSendBack','poCheckOpen','poCheckRole','poWorked',
     'prRec','prArgs','prFactsHTML','openPRSheet','renderPRSheet','refusePR','openPRRefused','prAskAgain','prDrop','cfoApprovePR',
     'custReturnOpen','custFindByCode','custFactsHTML','openCustSheet','renderCustSheet','sendBackCustomer','openCustReturn','custReturnFixed','approveCustomer',
     'shipRowsOf','rejectDC','dcRejectNote','localDateOf','dcRejectWaitKg','dcRejectCovered','dcRejectJobs','dcRejectSeen'].map(grab).join('\n') + '\n' + H.signoffSrc(), b);   // 29a: rejectDC asks maySign

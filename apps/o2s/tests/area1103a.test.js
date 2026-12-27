@@ -48,7 +48,7 @@ Object.keys(WANT).forEach(role => { const b = mk(role, true);
     ok('the Plant Manager passes all 3', ['rec', 'cut', 'date'].every(m => b._lfGuard(m) !== null)); } }
 /* 5. the save buttons check the area, not only the screen */
 /* 2026-12-15a (D-405, Tahir 14 Dec): Void is removed for packing runs, so dfSubmitVoid refuses everyone; pinned in nl1215a.test.js */
-[['dfSubmitProduction', 'production'], ['dfSubmitPacking', 'packing'], ['dfSubmitShipment', 'shipment'], ['dfSubmitPO', 'po']].forEach(([fn, area]) => {
+[['dfSubmitProduction', 'production'], ['dfSubmitPacking', 'packing'], ['dfSubmitShipment', 'shipment'], ['entryLateGate', 'po']].forEach(([fn, area]) => {
   const src = grab(fn);
   ok(fn + ' asks dfMay(\'' + area + '\') first', src.indexOf("if(!dfMay('" + area + "'))") > -1 && src.indexOf("if(!dfMay('" + area + "'))") < 120);
   Object.keys(WANT).forEach(role => { const b = mk(role, true, { dfForm: { reason: '' }, dfReasonOk: () => false, state: { role, dataFixEnabled: true, orders: [], batches: [], packingLog: [] } });
@@ -75,7 +75,7 @@ function correctRun(role) {
 { const c = correctRun('Supply Chain'); eq('Supply Chain is refused Correct values', c.o.client + c.o.lines[0].produced, 'A10'); ok('...with a message', c.toasts.length > 0); }
 { const c = correctRun('COO'); eq('COO changes all but the invoice price', [c.o.client, c.o.lines[0].produced, c.o.lines[0].invoicePrice].join('/'), 'B/20/100'); }
 /* 7. the form disables what is not yours; the cards show who does a part */
-{ const f = (html.match(/if\(op==='correct'\)\{[\s\S]*?if\(op==='po'\)\{/) || [''])[0];
+{ const f = (html.match(/if\(op==='correct'\)\{[\s\S]*?Unknown operation/) || [''])[0];
   ok('Correct form: header fields carry ${dis}', /id="co_client"[^>]*\$\{dis\}/.test(f) && /id="co_promised"[^>]*\$\{dis\}/.test(f) && /id="co_printDecision"[^>]*\$\{dis\}/.test(f));
   ok('Correct form: Produced carries ${disP}, print price ${dis}', /cl_produced_\$\{l\.id\}[^>]*\$\{disP\}/.test(f) && /cl_printPrice_\$\{l\.id\}[^>]*\$\{dis\}/.test(f));
   const cards = grab('dfCardsHtml');
@@ -149,7 +149,7 @@ function correctRun(role) {
     ok('switch OFF: the area still decides (Majid: packing yes, date no)', pm._lfGuard('rec') !== null && pm._lfGuard('date') === null); }
   const on = mk('COO', true, { lfForm: { reason: 'checked on paper' }, _lfCtx: () => ({ o: {}, l: {} }) }); vm.runInContext(grab('_lfGuard') + '\nvar DF_LINEFIX_WHO="W";', on);
   ok('switch ON: the COO can', on._lfGuard('rec') !== null);
-  ['dfSubmitProduction', 'dfSubmitPacking', 'dfSubmitVoid', 'dfSubmitShipment', 'dfSubmitPO', 'dfSubmitCorrect'].forEach(fn => ok(fn + ' stops when the switch is OFF', /if\(!dfOn\(\)\)\{ toast\(DF_OFF_MSG\); return; \}/.test(grab(fn).slice(0, 2000))));
+  ['dfSubmitProduction', 'dfSubmitPacking', 'dfSubmitVoid', 'dfSubmitShipment', 'dfSubmitCorrect'].forEach(fn => ok(fn + ' stops when the switch is OFF', /if\(!dfOn\(\)\)\{ toast\(DF_OFF_MSG\); return; \}/.test(grab(fn).slice(0, 2000))));
   const lo = grab('lineFixOpen');
   ok('the sheet: Fix by area, not by the switch (11-03c)', /ed=dfLineFixCan\(I\)/.test(lo) && /edP=dfLineFixMay\('rec'\), edD=dfLineFixMay\('date'\)/.test(lo) && !/dfOn\(\)|dataFixEnabled/.test(lo));
   ok('History and fix, Reconcile\'s fix and the list subtitle do not read the switch (11-03c)', !/_I\.length&&(dfOn\(\)|state\.dataFixEnabled)/.test(html) && !/dfOn\(\)|dataFixEnabled/.test(grab('reconFixBtn') + grab('lineFixList') + grab('_lfGuard'))); }
@@ -161,7 +161,7 @@ function correctRun(role) {
   ok('Import opening POs follows the switch', /if\(!dfOn\(\)\)\{ toast\(DF_OFF_MSG\); return; \}/.test(grab('importGoLivePOs')));
   ok('the switch goes on the audit trail', /field:'Corrections switch'/.test(grab('toggleDataFix')));
   ok('the page OFF messages say the line Fix sheet and the Correct button keep working (11-03c)', /\$\{DF_OFF_MSG\} Nothing can be corrected on this page while it is off\. An order line\\u2019s Fix sheet and the Correct button on a record keep working\./.test(grab('screenDataFix')) && /Corrections are <b>OFF<\/b>: nothing can be corrected on this page\. An order line\\u2019s Fix sheet and the Correct button on a record keep working\./.test(grab('screenDataFix')));
-  ['dfSubmitPacking', 'dfSubmitPO', 'dfSubmitShipment'].forEach(fn => { const b = mk('COO', true, { dfForm: { reason: 'x' }, dfReasonOk: () => true, state: { role: 'COO', dataFixEnabled: false, orders: [], batches: [], packingLog: [] }, save() { b.saved = 1; } });
+  ['dfSubmitPacking', 'entryLateGate', 'dfSubmitShipment'].forEach(fn => { const b = mk('COO', true, { dfForm: { reason: 'x' }, dfReasonOk: () => true, state: { role: 'COO', dataFixEnabled: false, orders: [], batches: [], packingLog: [] }, save() { b.saved = 1; } });
     vm.runInContext(grab(fn), b); try { b[fn](); } catch (e) {}
     ok(fn + ' run with the switch OFF: refused with the OFF message, nothing saved', b.toasts[0] === 'OFF' && !b.saved, JSON.stringify(b.toasts)); }); }
 /* 12. build and docs */

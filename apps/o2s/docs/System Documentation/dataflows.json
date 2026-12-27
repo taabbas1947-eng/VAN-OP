@@ -1,8 +1,8 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
  "items": [
@@ -2991,6 +2991,53 @@
         "the points that were looked at",
         "actionLog",
         "apGo"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-31",
+   "title": "Level 1: a PO entered late (2026-12-27a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-094"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn entryLateStart, entryLateChecks, entryLateKeep",
+    "fn entryLateBanner, poLateHTML",
+    "fn submitPO",
+    "tests/latepo1227a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "New order form",
+        "the reason, the time and the person",
+        "orders (lateEntry)",
+        "entryLateKeep"
+       ],
+       [
+        "New order form",
+        "customer, products, quantities, received day; no price",
+        "corrections (BACKFILL order), audit, actionLog",
+        "recordBackfill"
+       ],
+       [
+        "orders (lateEntry)",
+        "received on, entered on, by, why",
+        "the order, the check sheet, the acknowledge sheet",
+        "poLateHTML"
        ]
       ]
      }

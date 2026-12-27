@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-26f",
- "date": "2026-12-26",
+ "ver": "2026-12-27a",
+ "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -5485,6 +5485,81 @@
        [
         "Nothing unusual",
         "No box and no extra press"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "LG-70",
+   "title": "A PO entered late",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-094"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn entryLateStart, entryLateChecks, entryLateKeep",
+    "fn entryLateBanner, poLateHTML",
+    "fn submitPO",
+    "tests/latepo1227a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Step",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "Who",
+        "The CFO and the COO (the PO area of Correct a record), with the right to enter orders, while the corrections switch is on. Asked again when the order is submitted"
+       ],
+       [
+        "A half typed new order",
+        "O2S asks before it is cleared"
+       ],
+       [
+        "Why it was missed",
+        "At least 5 letters. Dots and digits do not count"
+       ],
+       [
+        "PO received",
+        "Empty at the start. Before today, and not more than 365 days ago"
+       ],
+       [
+        "Every check of New order",
+        "Customer and product from the lists, the PO number, the same order twice, price, quantity, the read back, and the second check (entryCheck)"
+       ],
+       [
+        "It is not late",
+        "The mark goes, what was typed stays, the received day becomes today, and it is a normal new order"
+       ],
+       [
+        "Sent back and corrected",
+        "The mark, the reason and the first day stay on the order"
+       ],
+       [
+        "Committed date",
+        "Lead time from the day it is entered, not from the received day (entryLeadFrom). The date on the screen is the one saved"
+       ],
+       [
+        "Supply Chain's waiting days",
+        "From the day it was entered, or from the second check when that is later"
+       ],
+       [
+        "Price check",
+        "Against the last price before the received day; when there is none, the last price"
+       ],
+       [
+        "Already made, packed or sent",
+        "Added in Correct a record before the PO is acknowledged. The sheet says so until then, but not while the order waits for its second check. A late PO that is part made still has the Acknowledge job, so raw material is asked for the rest"
+       ],
+       [
+        "Another person signs in on the same page",
+        "The half typed order is cleared. The same person keeps it"
        ]
       ]
      }

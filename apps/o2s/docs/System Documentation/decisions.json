@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24891,6 +24891,36 @@
     },
     {
      "p": "Tahir, 27 Dec 2026: New order itself does not ask why a PO came late, however old the received day is. Only a PO entered from Correct a record gets the mark."
+    }
+   ]
+  },
+  {
+   "id": "D-491",
+   "title": "Dates and printed prices that cannot be true are refused; packed bags are asked about (2026-12-27b)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir picked option 2 of 3 on 27 Dec 2026. Options not taken: refuse only, with no question about packed bags; also give the Production Manager a job to say whether the old bags were relabelled."
+    },
+    {
+     "p": "Why: on 27a, New order saved PO received 2016 and 2027, promised 2037, committed 2062, and a printed price of 150 for a pack invoiced at 4,750. Correct the PO saved received 2036 and a print price of 34.5 and of 0 with bags already packed."
+    },
+    {
+     "p": "Measured on the data copy of 23 Dec 2026: printed price 1.4 to 4.3 times the invoice price of the pack on all 30 lines with both; promised 0 to 51 days and committed 0 to 117 days after the PO came."
+    },
+    {
+     "p": "Chosen while building: 1 year ahead is counted from today, or from the day the PO came if that is later, so that an old order can still get a new date; the print price has its own sheet, as the invoice price has (D-486); a third answer, what the packing records say, is offered only when the runs do not all carry the price on the PO or the new one; 0 is refused while the PO carries its own price, and a price is refused while the PO says no price or the list price on the pack; an invoice price above the print price is said on the sheet, not refused. Not covered: changing the answer Which price goes on the pack? after packing asks nothing about the packed bags."
     }
    ]
   }

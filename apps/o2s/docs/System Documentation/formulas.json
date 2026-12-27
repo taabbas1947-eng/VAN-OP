@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
@@ -4081,6 +4081,30 @@
     },
     {
      "p": "Purchase request: missing = need less at the plant less on a truck less approved and still to come, by the last answer on the Monday sheet. The request is asked about when it is above the missing amount by more than 1% of the need (at least 1 Kg/L)."
+    }
+   ]
+  },
+  {
+   "id": "FO-60",
+   "title": "Printed price against the invoice price",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Invoice price of the pack = invoice price per Kg/L x pack size, to 2 decimals. The printed price must be at least that (0.5 rupee is let pass) and not more than 10 times it."
+    },
+    {
+     "p": "Packs already packed = packed Kg/L of the line / pack size."
     }
    ]
   }

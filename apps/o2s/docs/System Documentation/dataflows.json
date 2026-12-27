@@ -1,7 +1,7 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
@@ -3038,6 +3038,60 @@
         "received on, entered on, by, why",
         "the order, the check sheet, the acknowledge sheet",
         "poLateHTML"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-32",
+   "title": "Level 1: the price on bags already packed (2026-12-27b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "Data moved",
+       "To",
+       "Function"
+      ],
+      "rows": [
+       [
+        "packingLog",
+        "Kg and printed price of each run of the line",
+        "the correction sheet",
+        "bagRuns"
+       ],
+       [
+        "Correction sheet",
+        "the answer, the 2 prices, the Kg, the person and the time",
+        "orders[].lines[] (bagPrice)",
+        "bagSave"
+       ],
+       [
+        "Correction sheet",
+        "the answer in words",
+        "corrections (cascade)",
+        "recordCorrection"
+       ],
+       [
+        "orders[].lines[] (bagPrice)",
+        "which price the packed bags carry",
+        "the order, Correct a record, the packed lot, truck and printed inspection",
+        "bagSayHTML, bagExpect, qcExpect"
        ]
       ]
      }

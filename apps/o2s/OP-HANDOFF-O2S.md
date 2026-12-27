@@ -9989,3 +9989,29 @@ MODULE: O2S. 26f (commit bbfb958) is pushed and live: main = origin/main and the
 **Files:** o2s.html, 10 tests, System Documentation, this file, O2S-PENDING-LIST.md.
 
 **Next:** Tahir commits and pushes; look live, read only, at the card and the form. Then E25.
+
+### 27 Dec 2026: dates and printed prices that cannot be true are refused (2026-12-27b, D-491, R-095, E25)
+
+MODULE: O2S. 27a (commit 221764e) is pushed and live: main = origin/main and the live page is identical to the repo, checked 27 Dec. 27b is not pushed, not committed. No migration; new field on an order line: bagPrice {ans, was, now, runs, kg, txt, at, by, user, role}.
+
+**Why:** 27a saved PO received 2016 and 2027, promised 2037, committed 2062, a printed price of 150 for a pack invoiced at 4,750, and on a correction 34.5 and 0 with bags packed. Tahir picked option 2 of 3.
+
+**What changed**
+- New order, Correct the PO and Correct a record refuse: PO received after today or more than 1 year ago; promised or committed before the PO came or more than 1 year ahead; printed price under the invoice price of the pack or over 10 times it. Measured on the copy of 23 Dec: 1.4 to 4.3 times on all 30 lines, 0 to 51 and 0 to 117 days.
+- The print price has its own sheet (Correct beside Print price), as the invoice price has.
+- Print price changed after packing: O2S asks which price is on the packed bags and shows what the packing records say. The answer stands on the order and in Corrections, keeps the packing runs it covers, and can be changed on the same sheet.
+- QA: the packed lot, truck and printed inspection expect the answered price for those runs. The truck inspection now reads the runs on the truck; before, it read the first packing run of the PO and product (older fault).
+- A price is refused while the PO says no price or the list price on the pack. The invoice price sheet says when the new price is above the print price; it does not refuse.
+
+**Review: 2 independent readers, then 2 more looks by 1 of them; the fixes of the last look were checked by tests only.** Fixed from it: QA's real screens did not show the answer (it stood in a lot check no button opens), QA was sent back to the CFO for a correction already made, the truck read the wrong run, a wrong answer could not be changed, and a changed answer was saved without the latest records. A picture showed the 2 answer buttons could not be read; fixed.
+
+**Known, left**
+- Changing "Which price goes on the pack?" (a price on this PO to no price or list price) after packing asks nothing about the packed bags. To be decided by Tahir.
+- A line with no pack size is only checked for a price under PKR 10.
+- A customer whose true printed price is under the invoice price cannot be entered. None in the data.
+- openLotQA / renderLotQA (single lot check) has no button any more; left as it is.
+- Not seen on a real phone or on Ismail's, Yawar's or a QA inspector's login.
+
+**Tests:** truevals1227b 140 passed (new; fails on 27a). Changed: harness (trueSrc), area1103a, correct1103b, datafix-bulkprice, psi, qaprice1221h, notes1127d, and promised dates of 2099 in entrycheck1222k, latepo1227a, orderjump1226a, ordertwin1226b. Full suite: 234 files, 22,297 passed, only the 3 known date-bound failures (nl1215a 2, nl1215b 1). Walked on the data copy of 23 Dec: New order, both correction screens, PO 4224000021, the packed lot and the truck of DC 5362.
+
+**Next:** Tahir commits and pushes; look live, read only, at the print price sheet. Then E26 (Tahir's choice about who reads prices back).

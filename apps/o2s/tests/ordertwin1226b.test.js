@@ -30,7 +30,7 @@ const jobs = l => JSON.parse(run('JSON.stringify(actionItems().filter(function(x
 const said = () => run("__t.join(' | ')"), sheet = () => els.modal.innerHTML, O = i => JSON.parse(run('JSON.stringify(state.orders[' + i + '])'));
 const type = f => { const d = Object.assign({ client: 'LION', po: 'PO-0138', pack: 1, qty: 500, inv: 1848.57, so: 'SAL-ORD-2026-00367', why: 'Special Price' }, f || {}); w.__f = d;
   run("entryChannel='Distributor'; entryClient=__f.client; entryFOC=false; entryPrintOn='no'; entryTerms='Advance'; entryErpSo=__f.so; entryLines=[{brand:'VL-Potash',qty:String(__f.qty),pack:String(__f.pack),inv:String(__f.inv),invPack:String(__f.inv*__f.pack),priceReason:__f.why}];");
-  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = '2099-01-01'; $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
+  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
 
 const NAME = 'The same order entered twice (2026-12-26b)';
 if (run('typeof poTwins') === 'undefined') { ok('O2S compares a new order with the saved ones', false); report(NAME); process.exit(1); }
@@ -72,7 +72,7 @@ ok('zeros are no SO #', !/ERP SO #\./.test(ask({ qty: 5, so: '0000000000' }, [A(
 ok('a KAM does not read another customer', /an order of another customer/.test((() => { ask({ client: 'OTHER', qty: 5, so: 'SAL-ORD-2026-00355' }); run("__ko=kamOn; __kw=kamOwns; kamOn=function(){return true}; kamOwns=function(c){return c==='OTHER'}; renderEntryTwin(); kamOn=__ko; kamOwns=__kw;"); return plain(sheet()); })()) && !/SYN|200,000/.test(plain(sheet())));
 
 /* the same order */
-{ ask(); run("__r0=render; render=function(){ document.getElementById('e_po').value=''; document.getElementById('e_prom').value=''; }; entryTwinPick('same'); render=__r0;"); eq('the PO number and the dates are still on the form', $('e_po').value + ' ' + $('e_prom').value, '6595010662 2099-01-01'); eq('the same order: nothing is saved', n(), 1); ok('it says so', /Nothing was saved\. PO 6595010663 stays as it is/.test(said()));
+{ ask(); run("__r0=render; render=function(){ document.getElementById('e_po').value=''; document.getElementById('e_prom').value=''; }; entryTwinPick('same'); render=__r0;"); eq('the PO number and the dates are still on the form', $('e_po').value + ' ' + $('e_prom').value, '6595010662 ' + new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10)); eq('the same order: nothing is saved', n(), 1); ok('it says so', /Nothing was saved\. PO 6595010663 stays as it is/.test(said()));
   ok('what was typed is still there, with a way to open the order or clear the form', run('entryLines[0].qty') === '200000' && /Not saved\..*Open PO 6595010663.*Clear the form/.test(plain(run('entrySameBanner()')))); run('entrySameClear()'); ok('cleared', !run('entryClient') && !run('entrySameBanner()') && !run('formsKept()')); }
 
 /* a second order */

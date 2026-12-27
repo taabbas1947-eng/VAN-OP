@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5563,6 +5563,68 @@
        ]
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "LG-71",
+   "title": "Dates and printed prices that cannot be true",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Value",
+       "Refused when"
+      ],
+      "rows": [
+       [
+        "PO received",
+        "Empty, after today, or more than 365 days before today. A correction counts the 365 days from the day it has now, when that is earlier. A PO entered late has its own rule (LG-70)"
+       ],
+       [
+        "Promised delivery",
+        "Before PO received, or more than 365 days ahead"
+       ],
+       [
+        "Committed date",
+        "Before PO received, or more than 365 days ahead"
+       ],
+       [
+        "PO received is corrected",
+        "Also when it falls after the promised delivery, or after the committed date of a product"
+       ],
+       [
+        "Printed price",
+        "Less than the invoice price of the same pack, or more than 10 times it. With no invoice price or pack size: less than PKR 10"
+       ],
+       [
+        "Printed price when the PO says no price or the list price on the pack",
+        "On a correction. That answer is changed first"
+       ],
+       [
+        "Printed price 0 or empty",
+        "On a correction, while the PO carries its own price (printDecision yes)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Only what a person changes is asked about: an old wrong date does not stop another correction. Nothing is written when 1 value is refused. A free of charge order is not asked about the printed price."
+    },
+    {
+     "p": "A print price changed after packing: O2S counts the packs already packed, shows the price the records say, and asks which price is on them. The answer keeps the packing runs it covers. When it does not agree with the records, the sheet says to look at a bag first. A wrong answer is changed on the same sheet without touching the price, with a reason, in Corrections (bagReSave). The answer is asked again when a bag is packed or the price changes before the save. The latest records are read first. QA: the packed lot inspection, the truck inspection and the printed inspection expect the answered price for those runs, and the price on the PO for runs packed later (qcExpect). The answer no longer stands when the print price changes again, when the PO turns to no price or the list price, or when all its runs are reversed."
     }
    ]
   }

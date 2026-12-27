@@ -6,7 +6,7 @@ const vm = require('vm');
 const H = require('./harness.js'); const { ok, eq, report, html } = H;
 const g = n => { try { return H.grab(n); } catch (e) { return ''; } };
 const sb = { console, Array, Set, fmt: x => String(x), bagRunLines: () => 'dates', lotBrandNo: x => x.brandBatchNo || '', lotBaseNo: () => '' };
-vm.createContext(sb); vm.runInContext(['printPolicyOL', 'qcExpect'].map(g).join('\n'), sb);
+vm.createContext(sb); vm.runInContext(H.trueSrc() + '\n' + ['printPolicyOL', 'qcExpect'].map(g).join('\n'), sb);
 const ex = (o, l) => vm.runInContext('qcExpect(' + JSON.stringify(o) + ',' + JSON.stringify(l) + ',null)', sb).price;
 
 { const p = ex({ printDecision: 'yes' }, { printPrice: 3230 });

@@ -31,7 +31,7 @@ const jobs = l => JSON.parse(run('JSON.stringify(actionItems().filter(function(x
 const said = () => run("__t.join(' | ')"), sheet = () => els.modal.innerHTML, O = i => JSON.parse(run('JSON.stringify(state.orders[' + i + '])'));
 const type = f => { const d = Object.assign({ client: 'LION', po: 'PO-0138', pack: 1, qty: 500, inv: 1848.57, so: 'SAL-ORD-2026-00367', why: 'Special Price' }, f || {}); w.__f = d;
   run("entryChannel='Distributor'; entryClient=__f.client; entryFOC=false; entryPrintOn='no'; entryTerms='Advance'; entryErpSo=__f.so; entryLines=[{brand:'VL-Potash',qty:String(__f.qty),pack:String(__f.pack),inv:String(__f.inv),invPack:String(__f.inv*__f.pack),priceReason:__f.why}];");
-  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = '2099-01-01'; $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
+  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
 const old = () => ({ orders: [order('OLD', 'COBO-1', 'COBO', [line('OL', 'VL-Potash', 100, 100, { delivered: 100, dispatched: 100 }), line('OL2', 'VL-Potash', 100, 100, { pack: 20, delivered: 100, dispatched: 100 })])] });
 
 /* 1. the real mistake: PO-0138, 1 L in place of 3 L */

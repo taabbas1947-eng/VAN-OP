@@ -29,7 +29,7 @@ const jobs = l => JSON.parse(run('JSON.stringify(actionItems().filter(function(x
 const said = () => run("__t.join(' | ')"), sheet = () => els.modal.innerHTML, O = i => JSON.parse(run('JSON.stringify(state.orders[' + i + '])'));
 const type = f => { const d = Object.assign({ client: 'LION', po: 'PO-0138', pack: 1, qty: 500, inv: 1848.57, so: 'SAL-ORD-2026-00367', why: 'Special Price' }, f || {}); w.__f = d;
   run("entryChannel='Distributor'; entryClient=__f.client; entryFOC=false; entryPrintOn='no'; entryTerms='Advance'; entryErpSo=__f.so; entryLines=[{brand:'VL-Potash',qty:String(__f.qty),pack:String(__f.pack),inv:String(__f.inv),invPack:String(__f.inv*__f.pack),priceReason:__f.why}];");
-  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = '2099-01-01'; $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
+  $('e_po').value = d.po; $('e_recv').value = today; $('e_prom').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); $('e_kam').value = 'Tahir Abbas'; $('e_pri').value = 'Normal'; };
 
 const NAME = 'A PO entered late (2026-12-27a)';
 if (run('typeof entryLateStart') === 'undefined') { ok('O2S enters a missed PO through New order', false); report(NAME); process.exit(1); }
@@ -86,7 +86,7 @@ const save = (d, f, x) => { start('yawar', x); fill(d, WHY, f); run('submitPO()'
 
 /* sent back and corrected: the mark stays, no second row */
 { save(12); run("(function(){ var o=state.orders[0]; o.entryCheck=null; o.ackReturn={id:'R1',by:'Saad Jamal',at:new Date().toISOString(),why:'pack size'}; o.ackReturns=[o.ackReturn]; openEntryFix(o.id); })()"); ok('it opens as a correction, not as a late one', !run('!!entryLate') && run('!!entryFixing()'));
-  $('e_po').value = 'PO-9001'; $('e_recv').value = ago(12); $('e_prom').value = '2099-01-01'; $('e_kam').value = 'Tahir Abbas'; run("entryLines[0].qty='600'; entryLines[0].invPack=2500; entryRead=entryReadSig(entryLines); submitPO()");
+  $('e_po').value = 'PO-9001'; $('e_recv').value = ago(12); $('e_prom').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); $('e_kam').value = 'Tahir Abbas'; run("entryLines[0].qty='600'; entryLines[0].invPack=2500; entryRead=entryReadSig(entryLines); submitPO()");
   const o = O(0); eq('corrected, 1 order', n() + ' ' + o.lines[0].ordered, '1 600'); eq('the mark stays', (o.lateEntry || {}).why, WHY); eq('still 1 row in Corrections', run('state.corrections.length'), 1); }
 
 /* review, 27 Dec: no false alarm, and nothing passes to another person */
@@ -97,7 +97,7 @@ const save = (d, f, x) => { start('yawar', x); fill(d, WHY, f); run('submitPO()'
 { const at = (id, d, p) => order(id, 'PO-' + id, 'LION', [line('x' + id, 'VL-Potash', 500, 0, { pack: 25, invoicePrice: p })], { received: ago(d), fedMode: 'Exclusive' }); start('yawar', { orders: [at('new', 5, 150), at('old', 200, 100)] }); fill(190, WHY); eq('compared with the last price before it was received', run('entryPriceCheck(entryLines[0]).last.po'), 'PO-old');
   $('e_recv').value = ago(300); eq('none before it: the last price', run('entryPriceCheck(entryLines[0]).last.po'), 'PO-new'); run('entryLate=null'); $('e_recv').value = ago(190); eq('a normal order: the last price, as before', run('entryPriceCheck(entryLines[0]).last.po'), 'PO-new'); }
 { start(); fill(5, WHY); run('entrySameClear()'); ok('Clear the form: still a late PO, empty', run('!!entryLate') && run('entryLate.why') === '' && run('entryClient') === ''); }
-{ save(12); run("(function(){ var o=state.orders[0]; o.entryCheck=null; o.ackReturn={id:'R1',by:'S',at:new Date().toISOString(),why:'x'}; o.ackReturns=[o.ackReturn]; openEntryFix(o.id); })()"); $('e_po').value = 'PO-9001'; $('e_recv').value = today; $('e_prom').value = '2099-01-01'; $('e_kam').value = 'Tahir Abbas'; run('__t.length=0; submitPO()'); ok('sent back: the received day cannot become the day it was entered', /was entered late: PO received must be before/.test(said())); }
+{ save(12); run("(function(){ var o=state.orders[0]; o.entryCheck=null; o.ackReturn={id:'R1',by:'S',at:new Date().toISOString(),why:'x'}; o.ackReturns=[o.ackReturn]; openEntryFix(o.id); })()"); $('e_po').value = 'PO-9001'; $('e_recv').value = today; $('e_prom').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); $('e_kam').value = 'Tahir Abbas'; run('__t.length=0; submitPO()'); ok('sent back: the received day cannot become the day it was entered', /was entered late: PO received must be before/.test(said())); }
 
 { save(100); run("state.orders[0].entryCheck=null"); const job = () => jobs('Acknowledge').length; run('(function(){ var l=state.orders[0].lines[0]; l.produced=200; l.packed=200; })()'); eq('part already made: Supply Chain is still asked to acknowledge', job(), 1); eq('...not standing still for 100 days', run('orderAging(state.orders[0]).days'), 0);
   run('(function(){ var l=state.orders[0].lines[0]; l.produced=l.packed=l.dispatched=l.delivered=500; })()'); eq('all delivered: nothing to acknowledge', job(), 0); }

@@ -113,6 +113,7 @@ const sandbox = {
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(src, sandbox);
+vm.runInContext(trueSrc(), sandbox);   /* 2026-12-27b */
 
 /* ---- test runner ---- */
 let pass = 0, fail = 0;
@@ -169,6 +170,11 @@ const BAG_FNS = ['bagMonthOf', 'bagAddMonths', 'bagMonthLabel', 'bagShelfMonths'
 function bagSrc() {
   return "if(typeof SHELF_DEFAULT_MONTHS==='undefined'){ var SHELF_DEFAULT_MONTHS=24, SHELF_MAX_MONTHS=36; }\n"
     + grabTopVar('BAG_MON', '[') + '\n' + BAG_FNS.map(grab).join('\n') + '\n' + bagNoSrc(); }
+/* 2026-12-27b (D-491): what cannot be true (dates, printed prices, the price on packed bags), for any suite that runs printPolicyOL,
+   dfSubmitCorrect or the Correct sheet of a PO or a product. The helpers it calls are given only when the suite has none of its own. */
+function trueSrc() { const a = html.indexOf('/* ===== WHAT CANNOT BE TRUE - 2026-12-27b'), b = html.indexOf('/* ===== WHAT CANNOT BE TRUE - END');
+  if (a < 0) return '';
+  return "if(typeof TODAY==='undefined'&&typeof evToday==='undefined'){ var TODAY=new Date(); }\n" + ['prOrder', 'num2', '_r2', 'packFmt', 'localDateOf', 'evToday', 'tinyDay', 'unitOf', 'qsEsc', '_pe', 'bpBtn'].map(n => { try { return "if(typeof " + n + "==='undefined'){ var " + n + "=" + grab(n) + "; }"; } catch (e) { return ''; } }).join('\n') + '\n' + html.slice(a, b); }
 /* 23b (D-462): the number on the bag, for any suite that runs doPack */
 const BAGNO_FNS = ['lotBaseNo', 'lotBrandNo', 'bagClean', 'bagKey', 'bagShapeOk', 'bagBrand', 'bagKnown', 'bagTakenBy', 'bagTaken', 'bagRows', 'bagSt', 'bagAnswerOf', 'bagAskOf', 'bagAllowed', 'bagFault', 'bagStop', 'bagOdd', 'bagOwnUsual'];
 function bagNoSrc() { return BAGNO_FNS.map(grab).join('\n') + "\nif(typeof renderPackModal==='undefined'){ var renderPackModal=function(){}; }"; }
@@ -208,7 +214,7 @@ STATE = (function liveLikeState() {
 const SC_FNS = ['partBag', 'partBagCompletes', 'partBagAt', 'partBagNote', 'scOrderOf', 'scHeldKg', 'scStillToShip', 'scAtVanFree', 'scLotAnswered', 'scShipsOk', 'scGotKg', 'scGapOf', 'scStockGate', 'scStockRec', 'scStockBlock', 'lotsFor', 'nlLotHold', 'nlAtVan', 'localDateOf', 'cmpAddDays'];
 function scSrc() { return '\n' + SC_FNS.map(n => 'if(typeof ' + n + '==="undefined") globalThis.' + n + '=(' + grab(n) + ');').join('\n') +
   "\nif(typeof state==='undefined') globalThis.state={orders:[],packingLog:[],nlCases:[]}; if(typeof SC_SHIPS_DAYS==='undefined') globalThis.SC_SHIPS_DAYS=30; if(typeof PART_BAG_MAX==='undefined') globalThis.PART_BAG_MAX=100; if(typeof NL_CODES==='undefined') globalThis.NL_CODES={raise:'case.notlift_raise'};\n"; }
-module.exports = { scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
+module.exports = { trueSrc, scSrc, SC_FNS, bagSrc, bagNoSrc, BAGNO_FNS, BAG_FNS, sandbox, ok, eq, report, grab, grabObj, grabTopVar, matchBlock,
                    authModelSrc, AUTH_MODEL_FNS, APP, STATE, STATE_RAW, html, signoffSrc, dfSrc, correctEntitySrc };
 function report(label) {
   console.log('\n' + label + ': ' + pass + ' passed, ' + fail + ' failed');

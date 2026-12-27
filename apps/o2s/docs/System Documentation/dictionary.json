@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4523,6 +4523,50 @@
         "Why it was missed",
         "The reason, in words, by the person who entered it.",
         "orders[].lateEntry.why"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-55",
+   "title": "The price on bags already packed: the words (2026-12-27b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning in O2S",
+       "Where it comes from"
+      ],
+      "rows": [
+       [
+        "Print price",
+        "The price printed on 1 pack, in PKR.",
+        "orders[].lines[].printPrice"
+       ],
+       [
+        "Bags already packed carry",
+        "The price on the bags that were packed before the print price was corrected, by the person who corrected it.",
+        "orders[].lines[].bagPrice.txt"
+       ],
+       [
+        "The records say",
+        "The price written on each packing run of the line, or the earlier answer about it.",
+        "packingLog[].printedPrice"
        ]
       ]
      }

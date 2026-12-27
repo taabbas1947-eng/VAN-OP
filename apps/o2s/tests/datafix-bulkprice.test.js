@@ -54,7 +54,7 @@ const SCREENS_SRC = (function () {
   });
 
   const src = ['accessOv', '_ownerEdit', 'accessLevelOn', 'accessLevel', 'screenEditOK', 'dfSubmitCorrect']
-                .map(H.grab).join('\n\n') + '\n' + SCREENS_SRC + '\n' + H.dfSrc();
+                .map(H.grab).join('\n\n') + '\n' + SCREENS_SRC + '\n' + H.dfSrc() + '\n' + H.trueSrc();
   function box(role, tweak) {
     const b = {
       console, Date, JSON,

@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -4209,6 +4209,68 @@
        {
         "role": "Supply Chain",
         "text": "Sees Entered late, the 2 dates and the reason on the sheet, and acknowledges the order.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-46",
+   "title": "Changing a print price after packing (2026-12-27b)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn trueRecv, trueAhead, truePrint",
+    "fn trueOrder, trueEntry",
+    "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
+    "fn applyCorrect (check)",
+    "tests/truevals1227b.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "CFO or COO",
+       "O2S",
+       "QA Inspector"
+      ],
+      "steps": [
+       {
+        "role": "CFO or COO",
+        "text": "Opens Correct on the product, or Correct beside Print price in Correct a record, and types the new price.",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "From 1 to 10 times the invoice price of the pack? No: it is refused, and the sheet says why.",
+        "kind": "decision",
+        "rule": "R-095"
+       },
+       {
+        "role": "O2S",
+        "text": "Bags already packed? It shows how many, and the price the records say.",
+        "kind": "decision",
+        "rule": "R-095"
+       },
+       {
+        "role": "CFO or COO",
+        "text": "Says which price is on those bags. Not sure: closes the sheet and asks the Production Manager.",
+        "kind": "task",
+        "rule": "R-095"
+       },
+       {
+        "role": "O2S",
+        "text": "Saves the price, the answer on the order line, and both in Corrections.",
+        "kind": "task"
+       },
+       {
+        "role": "QA Inspector",
+        "text": "The packed lot and the truck inspection say which price the bags packed before must carry. Checks the bag against it.",
         "kind": "end"
        }
       ]

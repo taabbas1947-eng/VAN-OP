@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-27a",
+ "ver": "2026-12-27b",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "233",
+        "234",
         ""
        ]
       ]
@@ -1456,6 +1456,12 @@
         "A PO entered late: the card opens New order; the reason and the received day are asked; every check of New order runs; the mark on the order, in Corrections and on the sheets.",
         "R-094",
         "84 passed, 0 failed (fails on 26f)"
+       ],
+       [
+        "truevals1227b.test.js",
+        "Dates and printed prices that cannot be true: refused on New order, Correct the PO and Correct a record; the question about packed bags, its answer on the order, in Corrections and on the inspections of QA.",
+        "R-095",
+        "140 passed, 0 failed (fails on 27a)"
        ]
       ]
      }

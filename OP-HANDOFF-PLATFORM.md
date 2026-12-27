@@ -1786,3 +1786,37 @@ Started by the session that ran C2M's D-240/D-241 (pushed as d9dcfb2); the O2S f
 **Next:** Tahir pushes when ready (with the O2S session's fix of signin1205a line 157, or that 1 O2S check stays red). After deploy: nothing to check on screen; People and access's Add a person refuses a login name over 60 characters or of dots alone. NOT PUSHED.
 
 Update, same day: point (a) under "Left" is done by the O2S session (its D-438): `apps/o2s/tests/signin1205a.test.js` now checks `store.putUser(` and passes 103 of 103 against this server.js (checked here); O2S's System Documentation (API-07, API-08, API-09, access.json, dataflows.json) is updated. Both changes are in O2S's files, to be pushed with this one.
+
+## 27 Dec 2026, MODULE: PLATFORM: Ahmer's master data list read; recipes, prices, rates and assay stay in C2M (RULING ONLY, NOTHING BUILT)
+
+- Tahir gave Ahmer's page "VAN Platform: Master Data List" (24 Dec 2026, 13 lists, 7 questions). Read against the 8 Dec design and the code.
+- **Ruling (Tahir, 27 Dec 2026): "Stay in C2M"** for recipes, price lists, rates and assay (his lists 5, 7, 8, 9); the platform serves them. Recorded in `docs/PLATFORM-DESIGN.md`, last section, with what is still open.
+- Found: O2S keeps its own holiday list (`masters.holidays`, for complaints), which the page does not show; C2M's customers already carry their O2S spellings (`c2m_customer.o2s_names`); O2S takes raw material recipes from C2M since 24 Dec; O2S's dashboard still shows "Value of loss, cost"; places are on no list. No record found of Ahmer's review of the access design, which stage 1 waits for.
+- For C2M (its own session): D-242's line "all master data moves to the platform" needs a dated note pointing to this ruling.
+- Files changed: `docs/PLATFORM-DESIGN.md`, this entry. No code, no migration. NOT PUSHED.
+- Next: Tahir on the 9 lists; then stage 0, matching products and customers by hand from live data (read only).
+
+
+## 27 Dec 2026 (later), MODULE: PLATFORM: the long-term view, drafted as a new tab (NOT PUBLISHED, NOT PUSHED, nothing built)
+
+- Asked (Tahir, 27 Dec 2026): look at all artifacts and earlier platform, access and master data discussions, and take a long-term view of the platform as the backbone of VAN's modular apps and agentic ERP: system, security, data, API, integrations, structure, schema, design, efficiency, decision making; "no hurry".
+- Read: 18 artifact pages with their comments, `docs/`, the PD, Nigehbaan and other app records, the code, and Tahir's typed messages in the transcripts still on disk (17 Oct to 27 Dec 2026; the older chats are gone, so older rulings come from written records).
+- Made: `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`, a copy of the 1 design page with a new first tab "Long-term view". The live page (version 1796732478-5541) is unchanged; it is public, so publishing waits for Tahir's word.
+- The tab suggests: 9 shared services under every app (people and access, master lists, approvals, record of events, documents, messages, connections, agent service, calculation tool); a rule and a first step for each of the 10 areas; 3 agent levels and a short "never" list; 5 stages that end by a test, not a date; 6 places where the record disagrees; 8 decisions. All marked as suggestions. Nothing in it is ruled by being there.
+- 3 changes it suggests to the access plan of 8 Dec: O2S's server check starts in the foundation; agent logins come before the first agent; O2S answers C2M's questions before any O2S record moves (C2M reads `app_state` whole, `apps/c2m/c2m-o2s.js`).
+- The "never" list narrows Tahir's PD ruling of 6 Dec (agent rules are set per role, no fixed "never block"), so it needs his ruling.
+- Also fixed in the draft: diagram labels cut at the end (the font loaded after the drawing) and the page scrolling sideways on every tab.
+- Checked: all 21 diagrams draw on 5 tabs; no sideways scroll at desktop and phone width; 1 independent review, 15 points, corrected; the corrected text had no second review.
+- Next: Tahir rules decision 1 (are the 9 services the backbone); then publish the tab if he agrees; then Ahmer's review of the access model, still not on record.
+- Files changed: the draft above and this file.
+
+## 27 Dec 2026 (third entry), MODULE: PLATFORM: the 9 services tested against world practice; draft is now version 2 (NOT PUBLISHED, NOT PUSHED, nothing built)
+
+- Asked (Tahir, 27 Dec 2026): test the 9 shared services against the best ERP architectures, frameworks and research, and say if the foundation is right.
+- Result: half right. 7 of the 9 stand. Record of events becomes 2 (audit trail, business events). The calculation tool stays a shared tool of product development and QMS (ruling 40) and leaves the list. Added: company settings, reports, timed jobs. That makes 12 services. **Missing altogether: a common core** (production record, stock ledger, accounting rules, general ledger), which SAP, Oracle, Dynamics 365, ERPNext and Odoo all have in some form.
+- Evidence: makers' documents (23 claims confirmed, 2 refuted, by 3 checks each); the services one by one and the in-house research by 2 separate readings; FBR Sales Tax General Order 01 of 2026 read in full (licensed integrator; 72 hours to correct an invoice). Build order and the shape are reasoning, not proven by a source. ISA-95 itself, Gartner's report and most study full texts were not read (abstracts only).
+- Suggested, needs Tahir's word: today's ledger stays official until the end and an own ledger comes last. This narrows his ruling of 8 Dec (VAN builds its own ERP) and is shown so on the page (decision 10). Also new: decision 9 (a second person who can run and restore the system) and 11 (which app owns the production record).
+- Draft changed: `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`, tab "Long-term view", now 11 decisions, with a sources section. It replaces the "9 services" and "8 decisions" of the entry above.
+- Checked: 1 independent review of version 2 (11 points; 1 not upheld, on the 2007 study; the rest corrected); the corrected text had no second review. 3 diagrams of the tab draw; no sideways scroll on desktop, and on phone width before the last text corrections.
+- Next: Tahir on decision 1 (12 services and 1 common core), then publishing.
+- Files changed: the draft and this file.

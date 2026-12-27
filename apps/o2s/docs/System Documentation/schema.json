@@ -1,7 +1,7 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
@@ -622,6 +622,14 @@
         "same as printOnPack"
        ],
        [
+        "printDecisionWas",
+        "text",
+        "no",
+        "",
+        "What printDecision was before the last change in Correct a record, Correct a PO (2026-12-27d). The print price sheet reads it: a PO that had the list price has no old number.",
+        "dfSubmitCorrect"
+       ],
+       [
         "printDecisionBy, printDecisionAt",
         "text, date-time",
         "yes",
@@ -870,11 +878,11 @@
        ],
        [
         "bagPrice",
-        "object {ans, was, now, runs{runId: price}, kg, txt, at, by, user, role}",
+        "object {ans, was, now, runs{runId: price}, kg, txt, at, by, user, role, dec}",
         "no",
         "",
-        "Which price the bags packed before the last print price correction carry (2026-12-27b, R-095). ans: old, new or runs.",
-        "bagSave (Correct)"
+        "Which price the bags packed before the last print price correction carry (2026-12-27b, R-095). ans: old, new or runs. A price of 0 is no price, -1 is VAN's list price. dec: the PO answer (printDecision) it belongs to, when that answer was the change (2026-12-27d).",
+        "bagSave (Correct), bagPut"
        ],
        [
         "printPrice",

@@ -91,7 +91,7 @@ function grabVar(name) {
 }
 
 const NAMES = [
-  'printPolicyOL', 'mrpTag', 'qcExpect', 'qcNeedsSeenPrice', 'qcVerifyGate',
+  'printPolicyOL', 'mrpTag', 'qcExpect', 'qcOnList', 'qcNeedsSeenPrice', 'qcVerifyGate',
   'qcVerifyRecord', 'qcVerifyRows', 'qcVerifyTable', 'qcVerifyFailed',
   'packPriceGate', 'packPriceRecord', 'setPrintOn', 'entryPrintMode',
 ];
@@ -174,7 +174,7 @@ function bagSrc() {
    dfSubmitCorrect or the Correct sheet of a PO or a product. The helpers it calls are given only when the suite has none of its own. */
 function trueSrc() { const a = html.indexOf('/* ===== WHAT CANNOT BE TRUE - 2026-12-27b'), b = html.indexOf('/* ===== WHAT CANNOT BE TRUE - END');
   if (a < 0) return '';
-  return "if(typeof TODAY==='undefined'&&typeof evToday==='undefined'){ var TODAY=new Date(); }\n" + ['prOrder', 'num2', '_r2', 'packFmt', 'localDateOf', 'evToday', 'tinyDay', 'unitOf', 'qsEsc', '_pe', 'bpBtn'].map(n => { try { return "if(typeof " + n + "==='undefined'){ var " + n + "=" + grab(n) + "; }"; } catch (e) { return ''; } }).join('\n') + '\n' + html.slice(a, b); }
+  return "if(typeof TODAY==='undefined'&&typeof evToday==='undefined'){ var TODAY=new Date(); }\nif(typeof nlTkCanFetch==='undefined'){ var nlTkCanFetch=function(){ return false; }; }\n" + ['prOrder', 'num2', '_r2', 'packFmt', 'localDateOf', 'evToday', 'tinyDay', 'unitOf', 'qsEsc', '_pe', 'bpBtn'].map(n => { try { return "if(typeof " + n + "==='undefined'){ var " + n + "=" + grab(n) + "; }"; } catch (e) { return ''; } }).join('\n') + '\n' + html.slice(a, b); }
 /* 23b (D-462): the number on the bag, for any suite that runs doPack */
 const BAGNO_FNS = ['lotBaseNo', 'lotBrandNo', 'bagClean', 'bagKey', 'bagShapeOk', 'bagBrand', 'bagKnown', 'bagTakenBy', 'bagTaken', 'bagRows', 'bagSt', 'bagAnswerOf', 'bagAskOf', 'bagAllowed', 'bagFault', 'bagStop', 'bagOdd', 'bagOwnUsual'];
 function bagNoSrc() { return BAGNO_FNS.map(grab).join('\n') + "\nif(typeof renderPackModal==='undefined'){ var renderPackModal=function(){}; }"; }

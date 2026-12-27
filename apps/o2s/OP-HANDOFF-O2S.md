@@ -10039,3 +10039,28 @@ MODULE: O2S. 27b (commit 91139c8) is pushed and live: the live page is identical
 **Tests:** readprice1227c 76 passed (new; fails on 27b). Changed: findcopy, signin1205a, fixes26a, correct1103b, notes1127d. Full suite: 235 files, 22,392 passed, only the 3 known date-bound failures (nl1215a 2, nl1215b 1).
 
 **Next:** Tahir commits and pushes; look live, read only, at the Prices part. Then E32 to E34 (ask QA first what they type as defects).
+
+### 27 Dec 2026: which price is on packed bags when the PO changes its answer (2026-12-27d, D-493, R-095)
+
+MODULE: O2S. 27c (commit bd5d1c7) is pushed and live: the live page was identical to the repo, and the Prices part was right on the live orders, checked read only 27 Dec. 27d is not pushed, not committed. No migration. New fields: printDecisionWas on the order; dec, and -1 for VAN's list price, in bagPrice on the order line.
+
+**Why:** Tahir answered YES to the question left open in 27b. Until 27c, when a PO with packed bags changed to no price, QA was told that no price should appear on bags that carry one, and would fail right bags.
+
+**What changed**
+- Correct a record, Correct a PO: when the answer to Which price goes on the pack? changes and bags are packed, O2S asks which price is on them, for each product. Nothing is saved until it is answered. The latest records are read first.
+- QA sees the price each run must carry on the packed lot, the truck and the printed inspection (there in words, no amount). It types the price it reads only for bags that carry the list price.
+- The Pack sheets follow the answer of the PO. Until 27c they still showed, and filled in, the old price.
+- Notes for the CFO, Production Manager, Production and QA Inspector are inside O2S.
+
+**Review:** 3 independent readers (code and data; screens and words; the fixes of the first 2). 26 points, some the same. Fixed, except those under Known, left. The fixes after the third reader were checked by tests and in a real browser on the copy of 23 Dec, not reviewed again.
+
+**Known, left**
+- Moving packed stock to another PO compares what the 2 POs say, not what the bags carry: bags at 3,230 on a PO that is now no price can move to another no price PO, and not to a PO at 3,230. The same on Supplied on the wrong PO.
+- The truck inspection does not read the latest records before it saves (older). The packed lot does.
+- A packing run with no line id, on a PO with the same product twice, does not get the answer. There is none in the copy of 23 Dec.
+- Correct a PO is wider than a phone screen (older).
+- Not seen on a real phone or on Yawar's, Jawad's or QA's login.
+
+**Tests:** bagdecision1227d 101 passed (new; fails on 27c). Changed: harness, audit16d, area helpers in backlog, datafix-bulkprice, pallet, psiprices, srvwait1217h (17 sheets), truevals1227b. Full suite: 236 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1); pallet lacked 1 helper in that run and passes since.
+
+**Next:** Tahir commits and pushes; look live, read only. Then E32 to E34 (ask QA first what they type as defects).

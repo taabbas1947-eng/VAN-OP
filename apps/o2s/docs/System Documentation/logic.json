@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5624,7 +5624,7 @@
      "p": "Only what a person changes is asked about: an old wrong date does not stop another correction. Nothing is written when 1 value is refused. A free of charge order is not asked about the printed price."
     },
     {
-     "p": "A print price changed after packing: O2S counts the packs already packed, shows the price the records say, and asks which price is on them. The answer keeps the packing runs it covers. When it does not agree with the records, the sheet says to look at a bag first. A wrong answer is changed on the same sheet without touching the price, with a reason, in Corrections (bagReSave). The answer is asked again when a bag is packed or the price changes before the save. The latest records are read first. QA: the packed lot inspection, the truck inspection and the printed inspection expect the answered price for those runs, and the price on the PO for runs packed later (qcExpect). The answer no longer stands when the print price changes again, when the PO turns to no price or the list price, or when all its runs are reversed."
+     "p": "A print price changed after packing: O2S counts the packs already packed, shows the price the records say, and asks which price is on them. The answer keeps the packing runs it covers. When it does not agree with the records, the sheet says to look at a bag first. A wrong answer is changed on the same sheet without touching the price, with a reason, in Corrections (bagReSave). The answer is asked again when a bag is packed or the price changes before the save. The latest records are read first. QA: the packed lot inspection, the truck inspection and the printed inspection expect the answered price for those runs, and the price on the PO for runs packed later (qcExpect). The answer no longer stands when the print price changes again, when the PO turns to no price or the list price (since 2026-12-27d O2S then asks again, LG-73), or when all its runs are reversed."
     }
    ]
   },
@@ -5683,6 +5683,83 @@
     },
     {
      "p": "After an order is saved, only the CFO or the COO corrects a price. The exception is an order sent back to Finance, which Finance corrects in the New order form."
+    }
+   ]
+  },
+  {
+   "id": "LG-73",
+   "title": "Which price is on packed bags when the PO changes its answer",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagDecL, bagDecHTML, bagDecTake, bagDecFresh",
+    "fn bagPriceQ, bagPut, bagNow, bagExpect",
+    "fn dfSubmitCorrect, qcExpect, printInspectPriceRule",
+    "tests/bagdecision1227d.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Change in Correct a record, Correct a PO",
+       "Packed bags",
+       "What O2S does"
+      ],
+      "rows": [
+       [
+        "Own price to no price or list price",
+        "Yes",
+        "Asks for each product, on the page: the old price, the new answer, or as the records say"
+       ],
+       [
+        "List price to no price, or the reverse",
+        "Yes",
+        "The same. The old answer is VAN's list price, or no price"
+       ],
+       [
+        "No price or list price to own price, print price already on the product",
+        "Yes",
+        "The same"
+       ],
+       [
+        "List price to own price with no print price yet, then to no price",
+        "Yes",
+        "Asks. The old answer is VAN's list price (printDecisionWas). Back to the list price: not asked"
+       ],
+       [
+        "No price or list price to own price, no print price yet",
+        "Yes",
+        "Says to write the print price after the save. The print price sheet then asks"
+       ],
+       [
+        "Any",
+        "None",
+        "Not asked"
+       ],
+       [
+        "Never answered, no print price",
+        "Yes",
+        "Not asked: the first answer is not a change. Asked when the answer is no price and a packing record says there is a price"
+       ],
+       [
+        "Free of charge order",
+        "Any",
+        "Not asked"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Nothing is saved until every product is answered. The answer is asked again when a bag is packed or a price changes before the save. The latest records are read first, also when this screen knows of no packed bag. If anything the page shows of the PO was changed on another screen, nothing is saved and the page shows the latest."
+    },
+    {
+     "p": "QA: a run the answer covers must carry the answered price; a run packed later follows the PO. A run split off by a DC fix after the answer keeps it. QA types the price it reads only when a run it picked must carry the list price (qcOnList). If the price of the bags changes while the packed lot sheet is open, nothing is saved and the record checks are asked again (piPriceSig). The truck inspection does not read the latest records first. The printed inspection says it in words, with no amount."
+    },
+    {
+     "p": "The answer stands while the PO keeps the same answer (bagPrice.dec). It is put right with Correct beside Print price of the product, with a reason. Saved by 2 people at once, 1 of the 2 answers stands whole: the one that goes with a changed PO, else the last one saved (merge3)."
     }
    ]
   }

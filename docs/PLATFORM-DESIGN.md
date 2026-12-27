@@ -105,3 +105,23 @@ Nothing ever edits or deletes a row.
 Phase 1 built 27 September 2026 and passed gate 1. See
 `docs/ACCESS-MODEL.md`, section "People and access, phase 1".
 Gates 2 and 3 are Tahir's.
+
+## Master data: what the platform holds (27 December 2026)
+
+Owner: Tahir. Design: the page "VAN Platform: Access Control and Master Data", tab Master data (option C, 4 stages,
+6 safety rules; copy in `docs/design/`). List: Ahmer (CTO), page "VAN Platform: Master Data List", 24 Dec 2026, 13 lists.
+
+**Ruled (Tahir, 27 Dec 2026: "Stay in C2M"):** recipes, price lists, material and packing rates, and nutrients and
+declared grades (assay) stay in C2M's tables with their sign-offs. The platform serves them to the apps that hold
+the right. This settles how the line of 24 Dec 2026 in C2M's D-242, "all master data moves to the platform", is to be
+read for these 4 lists: other apps read them through the platform; the tables do not move.
+
+**Suggested, not ruled yet:** the platform holds products, customers, raw material names, packing material names, brand
+and product group, people and departments, sales channels, units and forms, and 1 calendar (Ahmer's 9). Added by
+Claude: a 14th list, places (company, plant, warehouse), which the access model needs as well.
+
+**Not confirmed / open for Tahir:** the 9 lists and the 14th; what a customer is (suggested: a company, with branches
+and contacts under it); who owns each list and who approves a new entry or a rename; who may read prices in other
+apps; the order (suggested: products, customers, materials, company lists). Ahmer's counts come from a live copy of
+24 Dec 2026 and were not checked again. Nothing is built. The register waits for the access model (ruling of 8 Dec
+2026, "Yes, wait for Ahmer"); matching the lists by hand (stage 0) does not.

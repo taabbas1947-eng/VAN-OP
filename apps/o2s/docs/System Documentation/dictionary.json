@@ -1,7 +1,7 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
@@ -4560,7 +4560,7 @@
        ],
        [
         "Bags already packed carry",
-        "The price on the bags that were packed before the print price was corrected, by the person who corrected it.",
+        "The price on the bags that were packed before the print price, or which price goes on the pack, was corrected. Said by the person who corrected it.",
         "orders[].lines[].bagPrice.txt"
        ],
        [

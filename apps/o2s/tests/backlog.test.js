@@ -11,7 +11,7 @@ const src = ['openPrintDecisionPOs', 'bulkPDAll', 'accessOv', '_ownerEdit', 'acc
              'screenEditOK', 'mayWork', 'whoMayEdit', 'denyWork',
              'bulkPDWhoMay', 'bulkPDMayAnswer', 'bulkPDDenied',
              'saveBulkPrintDecision'].map(H.grab).join('\n')
-          + '\n' + H.authModelSrc();   /* bulkPDMayAnswer now asks may('order.print_decision') */
+          + '\n' + H.authModelSrc() + '\n' + H.trueSrc();   /* bulkPDMayAnswer now asks may('order.print_decision') */
 const data = require(H.STATE).data;
 
 let pass = 0, fail = 0; const fails = [];

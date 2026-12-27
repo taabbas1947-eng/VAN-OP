@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24949,6 +24949,32 @@
     },
     {
      "p": "Chosen while building: the 4 money roles see the same part; the KAM only on the orders of own clients; a saved total that is not what the products make is said (2 orders on the copy of 23 Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "D-493",
+   "title": "The price on packed bags is asked when the PO changes to no price or the list price (2026-12-27d)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagDecL, bagDecHTML, bagDecTake, bagDecFresh",
+    "fn bagPriceQ, bagPut, bagNow, bagExpect",
+    "fn dfSubmitCorrect, qcExpect, printInspectPriceRule",
+    "tests/bagdecision1227d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 27 Dec 2026: 'YES', to the question: when a PO changes to no price after packing, should O2S ask which price is on the packed bags? It extends D-491, which asked only when the number was changed."
+    },
+    {
+     "p": "Why: the packed lot and the truck inspection told QA that no price should appear on the pack, also for bags packed with a price before the change. QA would fail right bags."
+    },
+    {
+     "p": "Chosen while building: it is asked for every change of the answer (own price, list price, no price), for each product with packed bags. A PO that never had an answer and no print price is not asked, unless its first answer is no price and a packing record says there is a price. When the PO changes to its own price and no number is written yet, the print price sheet asks. O2S never says a price is a wrong list price, because it does not hold the list. After 2 reviews on 27 Dec: the latest records are read also when the screen knows of no packed bag; QA types the price it reads only for bags that carry the list price; the Pack sheet follows the answer of the PO and not an old number left on the product; 2 answers saved at once never become a mix; the bulk screen leaves a PO with packed bags to Correct a record. Left as it is: moving packed stock to another PO compares the 2 POs, not the price the bags carry."
     }
    ]
   }

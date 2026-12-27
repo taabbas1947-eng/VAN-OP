@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -4218,7 +4218,7 @@
   },
   {
    "id": "PF-46",
-   "title": "Changing a print price after packing (2026-12-27b)",
+   "title": "Changing a print price, or which price goes on the pack, after packing (2026-12-27b, 2026-12-27d)",
    "owner": "COO (Tahir)",
    "rules": [
     "R-095"
@@ -4229,7 +4229,10 @@
     "fn trueOrder, trueEntry",
     "fn bagNote, bagAnsOf, bagSave, bagSayHTML",
     "fn applyCorrect (check)",
-    "tests/truevals1227b.test.js"
+    "fn bagDecL, bagDecHTML, bagDecFresh, dfSubmitCorrect",
+    "fn poPrintTxt, poPriceStart, qcOnList",
+    "tests/truevals1227b.test.js",
+    "tests/bagdecision1227d.test.js"
    ],
    "blocks": [
     {
@@ -4242,12 +4245,12 @@
       "steps": [
        {
         "role": "CFO or COO",
-        "text": "Opens Correct on the product, or Correct beside Print price in Correct a record, and types the new price.",
+        "text": "Opens Correct on the product, or Correct beside Print price in Correct a record, and types the new price. Or, in Correct a record, Correct a PO, changes the answer to Which price goes on the pack?",
         "kind": "start"
        },
        {
         "role": "O2S",
-        "text": "From 1 to 10 times the invoice price of the pack? No: it is refused, and the sheet says why.",
+        "text": "A new price: from 1 to 10 times the invoice price of the pack? No: it is refused, and the sheet says why.",
         "kind": "decision",
         "rule": "R-095"
        },
@@ -4265,7 +4268,7 @@
        },
        {
         "role": "O2S",
-        "text": "Saves the price, the answer on the order line, and both in Corrections.",
+        "text": "Saves the new price or the new answer of the PO, the answer about the packed bags on the order line, and both in Corrections. The Pack sheet then shows what the PO says now for the next bags.",
         "kind": "task"
        },
        {

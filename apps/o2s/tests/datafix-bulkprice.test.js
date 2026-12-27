@@ -119,7 +119,7 @@ const SCREENS_SRC = (function () {
 {
   const src = ['openPrintDecisionPOs', 'bulkPDAll', 'accessOv', '_ownerEdit', 'accessLevelOn', 'accessLevel',
                'screenEditOK', 'mayWork', 'whoMayEdit', 'denyWork', 'bulkPDWhoMay',
-               'bulkPDMayAnswer', 'bulkPDDenied', 'saveBulkPrintDecision'].map(H.grab).join('\n')
+               'bulkPDMayAnswer', 'bulkPDDenied', 'saveBulkPrintDecision'].map(H.grab).join('\n') + '\n' + H.trueSrc()
   + '\n' + ['scr', 'accessOv', '_ownerEdit', 'accessLevelOn', 'accessLevel', 'screenEditOK', 'hardRole'].map(H.grab).join('\n')
   + '\n' + H.authModelSrc() + '\n' + SCREENS_SRC;   // 30 Oct 2026 (D-357): with no COO shortcut, scr() reads SCREENS
   function box(opts) {

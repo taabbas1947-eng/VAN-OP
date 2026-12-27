@@ -1,7 +1,7 @@
 {
  "tab": "formulas",
  "title": "Formulas and business rules",
- "ver": "2026-12-27c",
+ "ver": "2026-12-27d",
  "date": "2026-12-16",
  "owner": "not confirmed",
  "intro": "Every number O2S works out and every limit it checks: the formula, its unit and rounding, a worked example, where it lives in o2s.html, the ruling it comes from and the test that proves it. The last item lists every limit in one table.",
@@ -4105,6 +4105,54 @@
     },
     {
      "p": "Packs already packed = packed Kg/L of the line / pack size."
+    }
+   ]
+  },
+  {
+   "id": "FO-61",
+   "title": "When a packing record does not agree with the answer (2026-12-27d)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagDecL, bagDecHTML, bagDecTake, bagDecFresh",
+    "fn bagPriceQ, bagPut, bagNow, bagExpect",
+    "fn dfSubmitCorrect, qcExpect, printInspectPriceRule",
+    "tests/bagdecision1227d.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "The record says",
+       "The answer says",
+       "Said as different"
+      ],
+      "rows": [
+       [
+        "A price",
+        "Another price, more than half a paisa apart",
+        "Yes"
+       ],
+       [
+        "A price",
+        "VAN's list price",
+        "No: it can be the list price of that day. QA is shown the price of the record"
+       ],
+       [
+        "No price",
+        "A price or the list price",
+        "Yes"
+       ],
+       [
+        "Nobody wrote a price",
+        "Anything",
+        "No"
+       ]
+      ]
+     }
     }
    ]
   }

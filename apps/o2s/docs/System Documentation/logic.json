@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27d",
+ "ver": "2026-12-27e",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -5760,6 +5760,80 @@
     },
     {
      "p": "The answer stands while the PO keeps the same answer (bagPrice.dec). It is put right with Correct beside Print price of the product, with a reason. Saved by 2 people at once, 1 of the 2 answers stands whole: the one that goes with a changed PO, else the last one saved (merge3)."
+    }
+   ]
+  },
+  {
+   "id": "LG-74",
+   "title": "The price on the bags, when packed stock goes to another PO",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagMoveWhy, bagRunWhy, bagPoTakes, bagRunId",
+    "fn pmvWhyNot, submitMoveStock, pmvProblems, pmvSig, renderMoveStock",
+    "fn dcfWrongPoWhyNot, tsPoSteps",
+    "tests/bagmove1227e.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "The bags",
+       "The other PO takes",
+       "What O2S does"
+      ],
+      "rows": [
+       [
+        "No answer stands for them on either PO",
+        "Anything",
+        "Compares the 2 POs, as before"
+       ],
+       [
+        "An answer: a price",
+        "The same price",
+        "Allowed"
+       ],
+       [
+        "An answer: a price",
+        "Another price, the list price, or no price",
+        "Refused, with the batch and both prices"
+       ],
+       [
+        "An answer: no price",
+        "No price",
+        "Allowed"
+       ],
+       [
+        "An answer: VAN's list price",
+        "The list price",
+        "Allowed"
+       ],
+       [
+        "An answer: nobody wrote the price",
+        "Anything",
+        "Compares the 2 POs, as before. If they differ: refused, until the price is written on the packing run (Correct a record). A price written there since the answer counts, for QA too"
+       ],
+       [
+        "The packing records say a number, and both POs take the list price",
+        "The list price",
+        "Allowed: the number can be the list price of that day"
+       ],
+       [
+        "The bags came from the other PO after its answer",
+        "What that answer says of them",
+        "Allowed: they can go back"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "In the list of POs, a PO can be picked when 1 batch fits it. Beside each batch that does not fit, the sheet says why. Each batch that goes is checked when it is asked and again when the Plant Manager approves; the answer Which price goes on the pack? of both POs is part of what the approval rests on."
+    },
+    {
+     "p": "A run that was split or moved after the answer keeps it (bagRunId follows splitFrom and movedFrom), also when the answer is put right while they are on another PO (bagReSave); the sheet then says how many are there, and QA goes by that PO for them. Stock repacked by a DC fix is in new bags and does not keep it. Supplied on the wrong PO checks the runs on that DC. For a truck here on the wrong PO, the next step checks the runs on that truck."
     }
    ]
   }

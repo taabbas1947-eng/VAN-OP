@@ -1,7 +1,7 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27d",
+ "ver": "2026-12-27e",
  "date": "2026-12-27",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
@@ -1778,7 +1778,7 @@
        },
        {
         "role": "Supply Chain",
-        "text": "Allowed only to a PO of the same customer, same product and pack size, same price printed on the bag, stock not on a truck, room on the other PO, that PO and line not closed (the invoice price may differ since 2026-12-23h), no move already waiting on either line? yes: the request is saved and waits for the Plant Manager; no: refused with the reason.",
+        "text": "Allowed only to a PO of the same customer, same product and pack size, same price printed on the bag (since 2026-12-27e by the saved answer about the packed bags, where there is one), stock not on a truck, room on the other PO, that PO and line not closed (the invoice price may differ since 2026-12-23h), no move already waiting on either line? yes: the request is saved and waits for the Plant Manager; no: refused with the reason.",
         "kind": "decision",
         "rule": "R-007"
        },

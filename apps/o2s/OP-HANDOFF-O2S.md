@@ -10064,3 +10064,28 @@ MODULE: O2S. 27c (commit bd5d1c7) is pushed and live: the live page was identica
 **Tests:** bagdecision1227d 101 passed (new; fails on 27c). Changed: harness, audit16d, area helpers in backlog, datafix-bulkprice, pallet, psiprices, srvwait1217h (17 sheets), truevals1227b. Full suite: 236 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1); pallet lacked 1 helper in that run and passes since.
 
 **Next:** Tahir commits and pushes; look live, read only. Then E32 to E34 (ask QA first what they type as defects).
+
+### 27 Dec 2026: packed stock goes to another PO by the price its bags carry (2026-12-27e, D-494, R-095)
+
+MODULE: O2S. 27d (commit dcb6a43) is pushed and live: the live page was identical to the repo on 27 Dec. 27e is not pushed, not committed. No migration, no new field.
+
+**Why:** Tahir: 'Fix stock moves', the first point left by 27d. Bags at 3,230 on a PO that now says no price could go to a PO with no price without a word, and were refused for a PO at 3,230.
+
+**What changed**
+- Move packed stock to another PO, Supplied on the wrong PO, and the next step for a truck on the wrong PO go by the saved answer about the packed bags. With no answer the 2 POs are compared, as before: all 804 possible moves on the copy of 23 Dec give the same result as in 27d.
+- The move sheet says beside a batch why it cannot go. It is checked at the ask and again at the approval.
+- Bags that move, are split, or come back keep the answer. When the CFO puts an answer right while some of the bags are on another PO, the sheet says how many and where.
+- A price written on the packing run after the answer now counts, for QA too, where nobody had written one.
+- Notes for Supply Chain, the Plant Manager and the Warehouse are inside O2S.
+
+**Review:** 1 independent reader (code, workflow, data). 6 points, fixed. The fixes were checked by tests and in a real browser on the copy, not reviewed again.
+
+**Known, left**
+- Bags on another PO do not follow an answer that is put right later: QA goes by the PO they are on. The CFO is told to tell the Plant Manager.
+- A packing run where nobody wrote the price is locked once QA cleared it or it is on a truck, so it cannot go to a PO with another price. As before 27e.
+- The truck inspection does not read the latest records before it saves (older).
+- Not seen on a real phone or on Saad's, Fahim's or Shoaib's login.
+
+**Tests:** bagmove1227e 46 passed (new; fails on 27d). Changed: stockmove, fixesE. Full suite: 237 files, only the 3 known date-bound failures (nl1215a 2, nl1215b 1).
+
+**Next:** Tahir commits and pushes; look live, read only. Then E32 to E34 (ask QA first what they type as defects).

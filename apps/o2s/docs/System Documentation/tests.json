@@ -1,7 +1,7 @@
 {
  "tab": "tests",
  "title": "Tests, issues and assumptions",
- "ver": "2026-12-27d",
+ "ver": "2026-12-27e",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every O2S test file with what it proves and its last result, then the open issues, older registers, assumptions nobody has confirmed, known limits, review reports and the security register. Read the totals first; each item names its source.",
@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "236",
+        "237",
         ""
        ]
       ]
@@ -1474,6 +1474,12 @@
         "Which price is on packed bags when the PO changes to no price, the list price or its own price: the question for each product, the save, QA on the 4 inspections, the latest records first, the price box of QA, the Pack sheet, 2 people at once, a run split by a DC fix, the bulk screen.",
         "R-095",
         "101 passed, 0 failed (fails on 27c)"
+       ],
+       [
+        "bagmove1227e.test.js",
+        "Packed stock goes to another PO by the price its bags carry: each kind of answer, the sheet, the ask, the approval, back again, Supplied on the wrong PO, and the next step of a truck on the wrong PO.",
+        "R-095",
+        "46 passed, 0 failed (fails on 27d)"
        ]
       ]
      }

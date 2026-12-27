@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27d",
+ "ver": "2026-12-27e",
  "date": "2026-12-27",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -24975,6 +24975,32 @@
     },
     {
      "p": "Chosen while building: it is asked for every change of the answer (own price, list price, no price), for each product with packed bags. A PO that never had an answer and no print price is not asked, unless its first answer is no price and a packing record says there is a price. When the PO changes to its own price and no number is written yet, the print price sheet asks. O2S never says a price is a wrong list price, because it does not hold the list. After 2 reviews on 27 Dec: the latest records are read also when the screen knows of no packed bag; QA types the price it reads only for bags that carry the list price; the Pack sheet follows the answer of the PO and not an old number left on the product; 2 answers saved at once never become a mix; the bulk screen leaves a PO with packed bags to Correct a record. Left as it is: moving packed stock to another PO compares the 2 POs, not the price the bags carry."
+    }
+   ]
+  },
+  {
+   "id": "D-494",
+   "title": "Packed stock goes to another PO by the price its bags carry (2026-12-27e)",
+   "owner": "Tahir, 27 Dec 2026",
+   "rules": [
+    "R-095"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn bagMoveWhy, bagRunWhy, bagPoTakes, bagRunId",
+    "fn pmvWhyNot, submitMoveStock, pmvProblems, pmvSig, renderMoveStock",
+    "fn dcfWrongPoWhyNot, tsPoSteps",
+    "tests/bagmove1227e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 27 Dec 2026: 'Fix stock moves'. It follows D-493: when a PO changes after packing, its bags keep the old price, but Move packed stock to another PO and Supplied on the wrong PO compared only what the 2 POs say."
+    },
+    {
+     "p": "Why: bags at 3,230 on a PO that now says no price could go to a PO with no price without a word, and were refused for a PO at 3,230."
+    },
+    {
+     "p": "Chosen while building: only a saved answer about packed bags counts. With no answer the 2 POs are compared, as before. An old packing record alone is no proof: on the copy of 23 Dec 2026, 190 of 559 runs have a price that is not what the PO says, all but 1 already shipped."
     }
    ]
   }

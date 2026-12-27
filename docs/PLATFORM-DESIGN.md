@@ -125,3 +125,58 @@ and contacts under it); who owns each list and who approves a new entry or a ren
 apps; the order (suggested: products, customers, materials, company lists). Ahmer's counts come from a live copy of
 24 Dec 2026 and were not checked again. Nothing is built. The register waits for the access model (ruling of 8 Dec
 2026, "Yes, wait for Ahmer"); matching the lists by hand (stage 0) does not.
+
+## Finance on the platform: several apps on 1 common core (27 December 2026)
+
+**Goal (Tahir, 27 Dec 2026):** in the end VAN runs its own full accounting system on this platform: general ledger,
+reporting, budgeting, auditing, approval of transactions, purchase, sale, stock, BOM and production. HR's salaries,
+advances, loans, deductions and tax end there as entries.
+
+**Ruled (Tahir, 27 Dec 2026: "Several, 1 core"):** several apps on 1 common core, not 1 large ERP app.
+
+**Suggested, not ruled:** the new apps are Purchase, Stores and Finance; the core holds accounting rules, the stock
+ledger, balances with customers, suppliers and employees, and the general ledger; the 12 shared services; the 7
+records and 6 checks of the core; VAN and VGreen as 1 system with 2 sets of books. Design and worked examples:
+`docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`, tabs "Long-term view" and "Common core". Nothing is built.
+
+**Not confirmed:** how finished product is valued, when a sale counts, who owns the list of accounts, whether raw
+material requests move out of O2S, payroll and tax rules in Pakistan. Finance and the auditor have not seen it.
+
+**Ruled later the same day (Tahir, 27 Dec 2026):**
+
+1. Stock valuation: "It could be average, it could be other methods too, so we have the capability." The method is a
+   setting, not fixed in code. Suggested: per company and kind of stock (average, first in first out, planned cost);
+   every receipt keeps its own quantity, cost and date, so any of these can be worked out.
+2. A sale counts "when the truck leaves". Sale and cost are entered together; the invoice follows, through an
+   account "sent, not yet invoiced". Suggested: the auditor confirms it against the delivery terms.
+3. The CFO approves the list of accounts and 1 named person in Finance prepares it. The person is not named yet.
+
+This settles 3 of the points under "Not confirmed" above. Which method VAN starts with is still open.
+
+**Law to respect (read 27 Dec 2026):** Sales Tax Act 1990, updated to 30 June 2026, section 2(44)(a): the time of
+supply of goods is delivery or receipt of payment, whichever is earlier (payment added by the Finance Act 2024). So
+the tax date can come before the sale date when a customer pays in advance; the core keeps the 2 dates apart. For the
+tax adviser to confirm. IAS 2: average or first in first out; standard cost only if close to actual; not last in
+first out.
+
+**Facts from Tahir (27 Dec 2026):** tax on sales changes with each Finance Act and is today FED in sales tax mode, so
+every tax is a setting with from and to dates. A purchase order is approved on paper by the Finance Manager (his
+word "fincation manager", to be confirmed), the CFO and the COO, against a material request raised in the ERP.
+Suggested: the same 3 approvals on screen, before the order goes out.
+
+**Ruled (Tahir, 27 Dec 2026: "Yes, keep them"):** O2S keeps every past year when a new financial year starts. The
+work is O2S's own. The core needs it: past documents stay readable and a document number is never used again.
+
+## People, teams and self service (27 December 2026, asked by Tahir, not ruled, not built)
+
+A manager adds a member of the team and gives access inside set limits; staff get 1 self-service door; HR is linked.
+Design: the draft page, tab "People and teams". 3 decisions are open: (1) how a manager gives access, suggested: from
+a set list, with a second yes for sensitive access; (2) how HR joins, suggested: shared sign-in and a list of people
+from HRMS, without pay or private facts; (3) what the self-service page holds, suggested: what waits for you, my
+access, my team, with links to HRMS for leave and attendance. A yes to (1) changes the ruling of 28 October 2026
+that only a System Administrator gives access, and moves extra duties (26 September 2026) from the apps to the
+platform. HRMS must first record 1 named line manager for each person, a leaving date, and real moves.
+
+**Ruled later the same day (Tahir, 27 December 2026: "Yes, set list"):** decision 1. A manager gives ordinary access
+from a set list; sensitive access needs a second yes. Record: `docs/ACCESS-MODEL.md`, last section. Decisions 2 (HR)
+and 3 (self-service page) are open.

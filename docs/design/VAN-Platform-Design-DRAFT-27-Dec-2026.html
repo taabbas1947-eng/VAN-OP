@@ -74,6 +74,12 @@ details pre{overflow-x:auto;background:var(--paper);border:1px solid var(--line)
 .panel>main{width:100%;min-width:0}
 main>*{min-width:0}
 .dia pre.mermaid#vi-road{min-width:900px}
+.dia pre.mermaid#te-a,.dia pre.mermaid#te-c,.dia pre.mermaid#te-h1,.dia pre.mermaid#te-h3{max-width:620px}
+.dia pre.mermaid#te-b{min-width:820px}
+.dia pre.mermaid#te-h2{min-width:760px}
+.dia pre.mermaid#co-flow{min-width:560px;max-width:860px;margin:0 auto}
+td.acc:first-child{font-weight:500}
+td[rowspan]{vertical-align:top}
 .dia pre.mermaid#ac-today{min-width:1000px}
 .dia pre.mermaid#ac-stages{min-width:1100px}
 .dia pre.mermaid#ac-model{min-width:860px}
@@ -148,15 +154,15 @@ main>*{min-width:0}
 </style>
 </head>
 <body>
-<nav class="tabbar" aria-label="Pages"><div class="in" role="tablist"><span class="name">VAN PLATFORM</span><button class="tab" role="tab" id="tab-vision" aria-controls="p-vision" aria-selected="false" data-t="vision">Long-term view<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-access" aria-controls="p-access" aria-selected="false" data-t="access">Access control<small>8 Dec, B chosen</small></button><button class="tab" role="tab" id="tab-design" aria-controls="p-design" aria-selected="false" data-t="design">Access design<small>5 Dec, recovered</small></button><button class="tab" role="tab" id="tab-master" aria-controls="p-master" aria-selected="false" data-t="master">Master data<small>8 Dec, option C chosen</small></button><button class="tab" role="tab" id="tab-names" aria-controls="p-names" aria-selected="false" data-t="names">Product names<small>8 Dec</small></button></div></nav>
+<nav class="tabbar" aria-label="Pages"><div class="in" role="tablist"><span class="name">VAN PLATFORM</span><button class="tab" role="tab" id="tab-vision" aria-controls="p-vision" aria-selected="false" data-t="vision">Long-term view<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-core" aria-controls="p-core" aria-selected="false" data-t="core">Common core<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-team" aria-controls="p-team" aria-selected="false" data-t="team">People and teams<small>27 Dec, draft</small></button><button class="tab" role="tab" id="tab-access" aria-controls="p-access" aria-selected="false" data-t="access">Access control<small>8 Dec, B chosen</small></button><button class="tab" role="tab" id="tab-design" aria-controls="p-design" aria-selected="false" data-t="design">Access design<small>5 Dec, recovered</small></button><button class="tab" role="tab" id="tab-master" aria-controls="p-master" aria-selected="false" data-t="master">Master data<small>8 Dec, option C chosen</small></button><button class="tab" role="tab" id="tab-names" aria-controls="p-names" aria-selected="false" data-t="names">Product names<small>8 Dec</small></button></div></nav>
 <section class="panel" role="tabpanel" id="p-vision" aria-labelledby="tab-vision" hidden><main>
 <header>
   <p class="topic">THE LONG-TERM VIEW</p>
-  <p class="finding">The suggested view: VAN's ERP is not 1 more app. It is the business apps, plus 12 shared services, plus 1 common core for production, stock and money. The first draft had 9 services and no core. A test against 5 leading ERP systems found the core missing. Today only people and access has a real base on the platform.</p>
+  <p class="finding">The suggested view: VAN's ERP is not 1 more app. It is the business apps, plus 12 shared services, plus 1 common core for stock and money. It can grow into the full finance system you described on 27 Dec with 3 new apps: Purchase, Stores and Finance. The first draft had 9 services and no core. A test against 5 leading ERP systems found the core missing. Today only people and access has a real base on the platform.</p>
   <div class="rule"></div>
 </header>
 
-<div class="note"><p><b>Draft, 27 December 2026.</b> Collected from your earlier rulings, the design pages, the app plans and today's code. What you ruled is listed with its date. Version 2, the same day, after the test against world practice. Everything marked <span class="tag prop">Suggested</span> is Claude's proposal and waits for your word. Nothing here is built.</p></div>
+<div class="note"><p><b>Draft, 27 December 2026.</b> Collected from your earlier rulings, the design pages, the app plans and today's code. What you ruled is listed with its date. Version 3, the same day, after the test against world practice and your message on payroll and full accounting. Everything marked <span class="tag prop">Suggested</span> is Claude's proposal and waits for your word. Nothing here is built.</p></div>
 
 <section>
   <h2>The vision in 5 lines <span class="tag prop">Suggested wording</span></h2>
@@ -188,13 +194,20 @@ flowchart TB
     C2L["C2L<br/>new products"]
     NG["Nigehbaan<br/>compliance"]
     QM["QMS<br/>quality"]
-    ERP["ERP modules<br/>buying, stores,<br/>production, payables"]
+    HR["HR and payroll<br/>own system today"]
+    PU["Purchase"]
+    ST["Stores"]
+    FI["Finance<br/>accounts, budget, tax"]
+    O2S ~~~ NG
+    C2M ~~~ PU
+    HR ~~~ ST
+    C2L ~~~ FI
   end
-  subgraph K["Common core: 1 truth for production, stock and money"]
+  subgraph K["Common core: 1 truth for stock and money"]
     direction TB
-    K0["Production record"]
-    K1["Stock ledger"]
     K2["Accounting rules"]
+    K1["Stock ledger"]
+    K0["Balances: customers,<br/>suppliers, employees"]
     K3["General ledger<br/>today's system holds it"]
   end
   subgraph S["Platform: 12 shared services"]
@@ -224,7 +237,7 @@ flowchart TB
   A --> K
   K --> S
   classDef plan stroke-dasharray:5 4;
-  class AG,OS,C2L,NG,QM,ERP,K0,K1,K2,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12 plan;
+  class AG,OS,C2L,NG,QM,PU,ST,FI,K0,K1,K2,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12 plan;
 </pre>
   </div>
 </section>
@@ -246,13 +259,56 @@ flowchart TB
   <div class="tw box"><table>
     <thead><tr><th>Part</th><th>What it does</th><th>Example</th><th>When</th></tr></thead>
     <tbody>
-      <tr><td>Production record</td><td>What each batch used, what it made and what was lost. The batch number joins O2S's batch, C2M's recipe and the materials used.</td><td>1 batch: raw material and bags used, tonnes made, loss</td><td>Design in stage 1, build in stage 4. Which app owns it is not ruled</td></tr>
+      <tr><td>Balances with people and firms</td><td>What each customer, supplier and employee owes VAN, or is owed.</td><td>A salary advance: the employee owes it until payroll takes it back</td><td>Design in stage 1, build with Finance in stage 4</td></tr>
       <tr><td>Stock ledger</td><td>1 line for every movement of material, packing or product, with place, batch, quantity and unit.</td><td>A truck leaves: 1 line out of the finished goods store</td><td>Design in stage 1, build with stores in stage 4</td></tr>
       <tr><td>Accounting rules</td><td>Say which accounts a business document touches. The app sends the document; it never writes the accounts itself. The cost of the goods comes from C2M.</td><td>A delivery lowers stock and raises cost of goods sold</td><td>Design in stage 1, build in stage 4</td></tr>
-      <tr><td>General ledger</td><td>The official accounts, 1 set of books per company. A line in the accounts is reversed, never edited. A closed month stays closed.</td><td>Month end</td><td>Today's system keeps it for now. An own ledger last is Claude's suggestion. It narrows your ruling of 8 Dec and needs your word: decision 10</td></tr>
+      <tr><td>General ledger</td><td>The official accounts, 1 set of books per company. A line in the accounts is reversed, never edited. A closed month stays closed.</td><td>Month end</td><td>Built early in stage 4 and run beside today's system, which stays official until the figures match. The date of the change is decision 10</td></tr>
     </tbody>
   </table></div>
-  <p><b>It is a design rule before it is software.</b> Settle it now, so that orders, batches and costs are recorded in a form the ledger can use later. O2S stays free of raw material stock, as you ruled.</p>
+  <p><b>It is a design rule before it is software.</b> The tab "Common core" shows it with 3 worked examples. Settle it now, so that orders, batches and costs are recorded in a form the ledger can use later. O2S stays free of raw material stock, as you ruled.</p>
+</section>
+
+<section>
+  <h2>The full finance system: where each job lives <span class="tag prop">Suggested</span></h2>
+  <p class="sub">Every job you named on 27 Dec 2026 has a home. 3 new apps are needed: Purchase, Stores and Finance. The rest is already in O2S, C2M, HR or the platform.</p>
+  <div class="tw box"><table>
+    <thead><tr><th>Job</th><th>Home</th><th>What reaches the accounts</th></tr></thead>
+    <tbody>
+      <tr><td>Salary, deductions, tax on salary</td><td>HR and payroll</td><td>1 balanced total for each month and department: salary cost and the company's own contributions on 1 side; tax, funds, other deductions, advance and loan recoveries, and net pay on the other. No person's salary appears in the accounts.</td></tr>
+      <tr><td>Advances and loans to employees</td><td>HR approves and recovers; the balance sits in the common core</td><td>The advance as money owed to VAN, then each recovery. Each person's balance is in the core, and few people may see it.</td></tr>
+      <tr><td>Purchase</td><td>Purchase (new). O2S already has the raw material request, the CFO's approval and the receipt; whether these move is not ruled</td><td>Order, goods received and supplier's bill must agree before payment. Tax held back from the supplier is recorded.</td></tr>
+      <tr><td>Stock</td><td>Raw and packing material: Stores (new). Finished product: O2S, as today</td><td>Both send every movement to the 1 stock ledger, which adds the value.</td></tr>
+      <tr><td>Sale</td><td>O2S to the gate, as today; Finance makes the invoice. Today O2S only records the invoice number</td><td>The invoice, the tax, and what the customer owes. Goods that left but are not invoiced at month end need a rule from Finance.</td></tr>
+      <tr><td>BOM (bill of materials)</td><td>C2M: the recipe plus the packing bill. You ruled on 17 Oct that recipes are C2M's</td><td>The standard cost of a batch.</td></tr>
+      <tr><td>Production</td><td>No new app at first. O2S keeps the batch, Stores what was issued to it, C2M the recipe. The batch number joins them</td><td>Material used, labour and factory overhead, product made, unfinished batches at month end, and the difference from the C2M cost.</td></tr>
+      <tr><td>Accounting: bank and cash, tax, month-end closing</td><td>Finance (new)</td><td>It is the accounts. C2M's month lock and Finance's closing must follow 1 calendar.</td></tr>
+      <tr><td>Budget</td><td>Finance (new)</td><td>Checked when a purchase is requested, not after the money is spent.</td></tr>
+      <tr><td>Approval of transactions</td><td>Platform service 4</td><td>Nothing enters the accounts without the approval its amount needs.</td></tr>
+      <tr><td>Reporting</td><td>Platform service 11, across all apps</td><td>Profit and loss, balance sheet and cash flow for each company and for both together.</td></tr>
+      <tr><td>Audit</td><td>Platform services 1 and 5</td><td>An auditor may read, and change nothing.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>1 module or several: B, ruled by Tahir on 27 Dec 2026</h3>
+  <div class="tw box"><table>
+    <thead><tr><th>Choice</th><th>Good</th><th>Bad</th></tr></thead>
+    <tbody>
+      <tr><td>A. 1 large ERP app</td><td>1 place to look</td><td>Nothing is useful until most of it is built. It repeats what O2S and C2M already do.</td></tr>
+      <tr><td><b>B. Several apps on 1 common core</b> <span class="tag rec">Ruled</span></td><td>Each opens when ready. Purchase, Stores and Finance each have their own people. Accounts, bank, what VAN owes, what VAN is owed, tax and budget stay together in Finance.</td><td>The core must be designed before the first of them.</td></tr>
+      <tr><td>C. Each app keeps its own accounts</td><td>Quick to start</td><td>Several versions of the same money. Closing a month becomes matching by hand.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>8 things to fix now, so that finance can come later without rebuilding</h3>
+  <ol>
+    <li>Every record names its company, so that each company can have its own books. How the 2 companies share the system is decision 12.</li>
+    <li>1 list of parties: customer, supplier, employee, and the sister company.</li>
+    <li>Every money or stock line can carry a department (cost centre), product and plant. These are hard to add to old records.</li>
+    <li>Apps send an entry to the core. No app writes the accounts itself.</li>
+    <li>A line in the accounts is reversed, never edited, and a closed month refuses new entries.</li>
+    <li>An amount in foreign money keeps its currency, its rate and its rupee value.</li>
+    <li>The person who adds a supplier does not also approve the order, enter the bill or pay it. The platform warns when 1 person is given 2 such jobs.</li>
+    <li>Salaries stay in HR. Only totals, and each person's advance or loan balance, leave it.</li>
+  </ol>
+  <p><b>Not in your list, and a full finance system needs them:</b> bank matching, fixed assets (plant, vehicles and their yearly wear) and transactions between the 2 companies, all in Finance; and the landed cost of imports (freight, duty and insurance added to the material), from Purchase to C2M.</p>
 </section>
 
 <section>
@@ -286,7 +342,7 @@ flowchart TB
       <tr><td>Own ERP is a credible choice for smaller firms</td><td>1 case, an agri-food company (2009). Abstract read</td><td>In favour, close to VAN's size and field. It studied the choice, not years of upkeep.</td></tr>
       <tr><td>It pays most where the work is special to the firm, and it need not cover every function</td><td>Cases (2007). Abstract read. It argues that own software is the best choice for many smaller firms</td><td>In favour. Orders, quality, costing and product development are the right things to build first.</td></tr>
       <tr><td>1 clear success had an IT team of 11 people</td><td>1 case, a ship management firm, written by the consultant involved (2019)</td><td>Depending on 1 or 2 people is the largest risk.</td></tr>
-      <tr><td>No study was found of a very small team keeping its own full ERP, ledger included, for years</td><td>A gap, not proof</td><td>An own ledger is the least proven part. That is why the page suggests building it last.</td></tr>
+      <tr><td>No study was found of a very small team keeping its own full ERP, ledger included, for years</td><td>A gap, not proof</td><td>An own ledger is the least proven part. That is why it runs beside the present one until 3 month ends match.</td></tr>
       <tr><td>Building in steps is not proven better than all at once</td><td>Surveys of bought systems</td><td>Steps still suit VAN, because daily work cannot stop. Each step must be useful by itself.</td></tr>
       <tr><td>Pakistan's FBR rules bind any system that issues sales tax invoices</td><td>FBR order of 30 March 2026 and FBR questions page</td><td>Own software may be used, but it connects through a licensed integrator. PRAL does this free on request. An invoice can be corrected within 72 hours; after that the Commissioner must approve. The tax adviser must confirm before VAN builds invoicing.</td></tr>
     </tbody>
@@ -379,23 +435,23 @@ flowchart LR
 flowchart LR
   A["1 Foundation<br/>access, lists, safe testing"] --> B["2 One record<br/>events, approvals, documents"]
   B --> C["3 Agents<br/>read and prepare"]
-  B --> D["4 ERP modules<br/>beside today's system"]
+  B --> D["4 Purchase, Stores, Finance<br/>beside today's system"]
   C --> E["5 Agents act<br/>small, reversible jobs"]
 </pre>
   </div>
   <div class="tw box"><table>
     <thead><tr><th>Stage</th><th>What is built</th><th>Move on when</th></tr></thead>
     <tbody>
-      <tr><td>1 Foundation</td><td>The 1 access check, with logins for agents and outside systems. Company settings and the shared lists, products first. The core on paper: what a batch, a stock line and an accounts entry must hold. A test copy. A practice recovery from a backup. O2S's saves checked on the server. The first connection: O2S answers C2M's questions, so C2M stops opening its whole data.</td><td>Rights and products: 0 differences between the platform and the apps. The practice recovery works. The server and the screen give the same answer on every right. C2M's daily figures match before and after</td></tr>
+      <tr><td>1 Foundation</td><td>The 1 access check, with logins for agents and outside systems. Company settings and the shared lists, products first. The core on paper: the 8 things above, and what a batch, a stock line and an accounts entry must hold. A test copy. A practice recovery from a backup. O2S joins the 1 access check. The first connection: O2S answers C2M's questions, so C2M stops opening its whole data.</td><td>Rights and products: 0 differences between the platform and the apps. The practice recovery works. Every app gives the same answer on every right. C2M's daily figures match before and after</td></tr>
       <tr><td>2 One record</td><td>Audit trail, business events, timed jobs, approvals with limits and stand-ins, documents, messages, the first shared reports, and 1 "Your work" list. O2S's records move out of the 1 document, 1 kind at a time.</td><td>1 order can be followed from purchase order to delivery, with its approvals and its papers, in 1 view</td></tr>
       <tr><td>3 Agents read and prepare</td><td>The agent service. Product development first, then a morning watch over orders.</td><td>A share of drafts that you set is accepted, and a person re-checks a sample to prove the acceptance was careful</td></tr>
-      <tr><td>4 ERP modules</td><td>Supplier and material lists first. Then buying and stores with the stock ledger, then the production record, then payables and receivables. They send accounts entries to today's system, which stays the official ledger. An own ledger, tax and closing come last, after your word on decision 10.</td><td>Stock and accounts entries match today's system for 3 month ends in a row, and Finance and the auditor agree in writing</td></tr>
+      <tr><td>4 Purchase, Stores, Finance</td><td>Supplier and material lists first. Then the common core, small and running beside today's system. Then Stores and Purchase, payroll totals from HR, then what VAN owes and is owed, bank, budget and tax in Finance. Today's system stays official until the change.</td><td>Stock, balances and accounts match today's system for 3 month ends in a row, and Finance and the auditor agree in writing. Then VAN's own accounts become official</td></tr>
       <tr><td>5 Agents act</td><td>Named small jobs, each by your ruling.</td><td>No end; it grows by ruling</td></tr>
     </tbody>
   </table></div>
   <p><b>New apps do not wait.</b> C2L (27 Dec 2026 on the launcher) and Nigehbaan (22 Jan 2027) keep their own dates. They start on today's sign-in, check every action on the server, keep their own tables and use numbers, not names, to join records. They move to each shared service as it opens. C2L's agents wait for the agent service.</p>
   <p><b>Only the access part of stage 1 waits for Ahmer's review.</b> The test copy, the practice recovery, O2S's answers to C2M and the core on paper can start without it.</p>
-  <p><b>3 changes from the access plan of 8 December.</b> O2S's server check starts in the foundation, not after the new apps, because the ERP and the agents can depend on O2S only as far as its records can be trusted. Agent logins come earlier, before the first agent. O2S gives C2M its answers before any O2S record moves, or C2M's daily figures would break.</p>
+  <p><b>3 changes from the access plan of 8 December.</b> O2S joins the 1 access check in the foundation, not after the new apps, because the ERP and the agents build on its records. Agent logins come earlier, before the first agent. O2S gives C2M its answers before any O2S record moves, or C2M's daily figures would break.</p>
 </section>
 
 <section>
@@ -404,7 +460,6 @@ flowchart LR
     <thead><tr><th>Subject</th><th>One place says</th><th>Another says</th><th>How this page reads it</th></tr></thead>
     <tbody>
       <tr><td>Nothing from outside</td><td>8 Dec: nothing bought for the ERP</td><td>The system already rents its server and database, and the agents will use a paid AI service</td><td>Not settled. Decision 2</td></tr>
-      <tr><td>The general ledger</td><td>8 Dec: VAN builds its own ERP, with no part left out</td><td>This page suggests keeping today's ledger until the end</td><td>Your ruling stands until you change it. Decision 10</td></tr>
       <tr><td>QMS</td><td>25 Sep: a part of Nigehbaan</td><td>1 Oct: its own app name on the platform, as is CRMS. The launcher shows it as Q2P</td><td>The later one stands: its own app. Decision 7 confirms it</td></tr>
       <tr><td>Documents</td><td>Google Drive, for product development</td><td>The platform database or a cloud store, for Nigehbaan</td><td>Not settled. To rule in stage 2</td></tr>
       <tr><td>Cost and agents</td><td>7 Dec: agents may read cost in C2M</td><td>24 Dec, in a chat: "Not yet" on C2M giving prices to other apps</td><td>Not settled. Until ruled, an agent shows cost only to a person who may see it</td></tr>
@@ -415,22 +470,23 @@ flowchart LR
 </section>
 
 <section>
-  <h2>11 decisions that shape the rest</h2>
+  <h2>12 decisions that shape the rest</h2>
   <p class="sub">In the order they unlock work. None needs an answer today.</p>
   <div class="tw box"><table>
     <thead><tr><th>Decision</th><th>Claude's suggestion</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>1 Is this the backbone: 12 shared services and 1 common core?</td><td>Yes</td><td>Every later choice hangs on this one.</td></tr>
+      <tr><td>1 Is this the backbone: 12 shared services and 1 common core for stock and money?</td><td>Yes</td><td>Every later choice hangs on this one.</td></tr>
       <tr><td>2 What does "nothing from outside" cover?</td><td>VAN owns the code and the data. Server, database, email and AI may be rented, if each can be replaced.</td><td>Without this line, the ruling would also stop the agents.</td></tr>
-      <tr><td>3 Which lists does the platform hold?</td><td>Ahmer's 9, and places as the 10th</td><td>Access, stores and the ERP all need places.</td></tr>
+      <tr><td>3 Which lists does the platform hold?</td><td>The 9 of Ahmer's 13 that do not stay in C2M, and places as the 10th. The finance apps add 2 more: the list of accounts, and departments</td><td>Access, stores and the ERP all need places.</td></tr>
       <tr><td>4 Ahmer's review of the access model</td><td>Set a date with him</td><td>Only the access part of stage 1 waits for it. The rest can start.</td></tr>
-      <tr><td>5 May O2S's server check start in the foundation?</td><td>Yes, in small pieces, as O2S work</td><td>It is the largest piece of work and the ERP leans on it.</td></tr>
+      <tr><td>5 May O2S join the 1 access check in the foundation?</td><td>Yes, in small pieces, as O2S work</td><td>It is the largest piece of work and the ERP leans on it.</td></tr>
       <tr><td>6 The agent levels, and the "never" list</td><td>Accept the levels and the short "never" list, start at level 1</td><td>It sets the limit before the first agent exists. It narrows your ruling of 6 Dec.</td></tr>
       <tr><td>7 Is QMS an app of its own?</td><td>Yes, as named on 1 Oct. It shares events and documents with Nigehbaan.</td><td>Quality has its own people and daily work.</td></tr>
       <tr><td>8 When does HRMS feed people to the platform?</td><td>After the access model runs</td><td>Joining 2 moving systems doubles the risk.</td></tr>
       <tr><td>9 Who is the second person who can run, repair and restore the system?</td><td>Name one before stage 2</td><td>The evidence points here first: small teams fail on people, not on design.</td></tr>
-      <tr><td>10 When does VAN write its own general ledger?</td><td>Last. Decide after stores, production and payables have run well</td><td>It brings the least advantage and carries the heaviest control and tax duty.</td></tr>
-      <tr><td>11 Which app owns the production record?</td><td>A production part of the ERP. O2S keeps the batch, C2M the recipe and cost</td><td>O2S stays free of raw material stock, as you ruled.</td></tr>
+      <tr><td>10 When do VAN's own accounts become the official ones?</td><td>After 3 matching month ends. You confirmed the goal on 27 Dec: a full accounting app of VAN's own</td><td>The ledger carries the heaviest control and tax duty, so it runs beside the present one first.</td></tr>
+      <tr><td>11 1 module or several?</td><td><b>Ruled 27 Dec 2026: several, on 1 common core.</b> Suggested: Purchase, Stores and Finance</td><td>Production needs no app of its own at first. O2S stays free of raw material stock, as you ruled.</td></tr>
+      <tr><td>12 Do VAN and VGreen share 1 system?</td><td>Yes: 1 system, 2 sets of books</td><td>It lets shared products, people and suppliers be kept once, and still keeps the accounts apart.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -441,8 +497,9 @@ flowchart LR
     <li>Who builds and who looks after each service. A platform this size needs a named owner for each of the 12, and a second person who can run it.</li>
     <li>Whether the present server and database can carry the ERP. To be measured before stage 4.</li>
     <li>CRMS: what it will do and when. It has a name on the platform and nothing more was found.</li>
+    <li>Payroll tax and salary rules: to be confirmed with HR and the tax adviser. The HR system itself was not read.</li>
     <li>Tax filing and bank links. No ruling of yours was found on either. How each company connects to FBR today is not known here.</li>
-    <li>VAN and VGreen: 1 system with 2 companies, or 2 systems. Your ruling of 27 Sep keeps company as information only for now.</li>
+    <li>VAN and VGreen: 1 system with 2 companies, or 2 systems. Your ruling of 27 Sep keeps company as information only for now. Decision 12.</li>
     <li>Most of your earlier platform chats are no longer on this computer. Rulings before 17 Oct were taken from the written records, not from your own messages.</li>
   </ul>
 </section>
@@ -456,15 +513,456 @@ flowchart LR
     <li>Reports, timed jobs, events and audit in SAP: <a href="https://help.sap.com/doc/7c9e0bbbd1664c2581b2038a1c7ae4b3/2602.500/en-US/FSD_CE2602.pdf">SAP, feature description</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-processing-overview">Microsoft, batch jobs</a>; <a href="https://docs.frappe.io/framework/user/en/introduction">Frappe, introduction</a></li>
     <li>Approvals and events: <a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/overview-workflow-system">Microsoft, workflow</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/business-events/home-page">Microsoft, business events</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/configure-manage-database-log">Microsoft, change log</a>; <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faicf/implementing-common-features-for-scm.pdf">Oracle, common features</a>; <a href="https://www.odoo.com/documentation/19.0/applications/studio/approval_rules.html">Odoo, approval rules</a></li>
     <li>Agents: <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP, excessive agency</a>; <a href="https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers">Microsoft, a sponsor for each agent</a>; <a href="https://doc.workday.com/content/dam/fmdita-outputs/pdfs/admin-guide/en-us/Admin-Guide-Workday-AI.pdf">Workday, agents</a></li>
+    <li>Finance and payroll: <a href="https://docs.frappe.io/hr/payroll-entry">Frappe HR, payroll entry</a>; <a href="https://docs.frappe.io/hr/employee-advance">Frappe HR, employee advance</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-overview-configuration">Microsoft, budget control</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching">Microsoft, bill matching</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-overview">Microsoft, landed cost</a></li>
     <li>In-house research: <a href="https://aisel.aisnet.org/ecis2009/324">Agri-food company case, 2009</a>; <a href="https://doi.org/10.1108/14637150710752290">Olsen and S&aelig;tre, 2007</a>; <a href="https://www.regents.ac.uk/sites/default/files/2019-11/RWP1907%20Talalay%20M.pdf">Talalay, 2019</a></li>
     <li>FBR: <a href="https://download1.fbr.gov.pk/Docs/2026331133557466STGO01of2026.pdf">Order 01 of 2026</a>; <a href="https://fbr.gov.pk/faqs/173967/173969">FBR questions page</a></li>
+  </ul>
+</section>
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<section class="panel" role="tabpanel" id="p-core" aria-labelledby="tab-core" hidden><main>
+<header>
+  <p class="topic">THE COMMON CORE</p>
+  <p class="finding">7 records carry stock and money for every app. 1 advance, 1 purchase and 1 batch were followed to the accounts on paper: 13 entries, and every one balances.</p>
+  <div class="rule"></div>
+</header>
+<div class="note"><p><b>Paper design, 27 December 2026.</b> Ruled the same day: several apps on 1 common core. Everything else on this page is <span class="tag prop">Suggested</span> and nothing is built. <b>All amounts are made-up round figures</b>, not VAN's costs, prices or tax rates.</p></div>
+
+<section>
+  <h2>How a day's work becomes an entry in the accounts</h2>
+  <div class="box dia">
+<pre class="mermaid" id="co-flow">
+flowchart TB
+  A["A job is asked for<br/>a purchase, an advance, a truck"] --> B{"Approved, if its<br/>amount needs it?"}
+  B -- "no" --> W["Does not go ahead"]
+  B -- "yes" --> C["The job is done<br/>the app sends 1 message to the core"]
+  C --> D{"6 checks"}
+  D -- "already received" --> X["Ignored. It counts once"]
+  D -- "1 check fails" --> R["Held, with the reason<br/>on a named person's list"]
+  R -- "corrected" --> C
+  D -- "all pass" --> E["Entry in the accounts<br/>and a stock line, if goods moved"]
+  E --> G["Balances and reports<br/>are added up from these lines"]
+</pre>
+  </div>
+  <p>The app never chooses an account and never writes in the books. It says what happened. The core knows which accounts that touches. A held message stops the books, not the truck: the day's work goes on. <b>No month closes while a message is held.</b> A paper that comes late, after its month is closed, goes into the open month and keeps its real date beside it.</p>
+  <h3>The 6 checks</h3>
+  <ol>
+    <li>Debits and credits are equal.</li>
+    <li>The month is open for that company.</li>
+    <li>An accounting rule exists for this kind of work.</li>
+    <li>The company, party, product, department and place are on the shared lists.</li>
+    <li>The approval is on record, where one is needed.</li>
+    <li>The same step of the same document has not come before, by a number that is never used again. A DC number alone is not enough, because O2S starts its DC numbers again each new year.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>The 7 records</h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Record</th><th>What it must hold</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>1 Account</td><td>Number, name, kind (what VAN owns, owes, earns, spends, or the owners' money), and whether a person may post to it by hand</td><td>Finance owns the list. Stock and balance accounts are closed to hand entries. The day-1 balances come in once, through their own approved list.</td></tr>
+      <tr><td>2 Accounting rule</td><td>Kind of work, company, the accounts it touches, valid from, who approved it</td><td>A change makes a new rule from a date. Old entries keep the old rule.</td></tr>
+      <tr><td>3 Month</td><td>Company, month, open or closed, who closed it and when</td><td>A closed month refuses entries. Opening it again needs a named officer and a reason. In C2M the COO locks the month today; the 2 must follow 1 calendar.</td></tr>
+      <tr><td>4 Entry</td><td>Number, company, 2 dates (when it happened, when it entered the books), kind of work, the app and its document number, who approved, and the entry it reverses, if any</td><td>Never edited, never deleted. A mistake is reversed by a new entry. For a hand entry, Finance writes a numbered voucher and a second person approves it.</td></tr>
+      <tr><td>5 Entry line</td><td>Account, debit or credit in PKR, party, department, product, plant, batch; for foreign money also the currency, amount and rate</td><td>Written only by the core, together with its entry.</td></tr>
+      <tr><td>6 Stock line</td><td>Company, plant, place, department, item, batch, 2 dates, quantity in or out, unit, quantity in Kg or L, value, the app and its document number, and the line it reverses, if any</td><td>Never edited. It carries the same document number as its entry, so stock and accounts can be matched.</td></tr>
+      <tr><td>7 Budget line</td><td>Company, department, account, month, amount approved, amount set aside by orders not yet received</td><td>An order sets money aside. The receipt turns it into spending.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Balances are not a record.</b> What a customer owes, what a store holds and what an account stands at are always added up from the lines. A balance that nobody can type is a balance that cannot disagree with its own history.</p>
+</section>
+
+<section>
+  <h2>Example 1: a salary advance of PKR 50,000</h2>
+  <p class="sub">HR approves it and takes back PKR 10,000 a month.</p>
+  <div class="tw box"><table>
+<thead><tr><th>What happens</th><th>Sent by</th><th>Account</th><th>Debit, PKR</th><th>Credit, PKR</th></tr></thead><tbody>
+<tr><td rowspan="2">1. The advance is paid</td><td rowspan="2">Finance, on HR's approved advance</td><td class="acc">Advances to employees (1 named person)</td><td class="n">50,000</td><td class="n"></td></tr>
+<tr><td class="acc">Bank</td><td class="n"></td><td class="n">50,000</td></tr>
+<tr><td rowspan="6">2. Month end: payroll for 1 department</td><td rowspan="6">HR and payroll</td><td class="acc">Salary cost</td><td class="n">1,000,000</td><td class="n"></td></tr>
+<tr><td class="acc">Company's contribution to funds</td><td class="n">30,000</td><td class="n"></td></tr>
+<tr><td class="acc">Salary tax to pay</td><td class="n"></td><td class="n">40,000</td></tr>
+<tr><td class="acc">Funds to pay</td><td class="n"></td><td class="n">30,000</td></tr>
+<tr><td class="acc">Advances to employees (the same person)</td><td class="n"></td><td class="n">10,000</td></tr>
+<tr><td class="acc">Salaries to pay</td><td class="n"></td><td class="n">950,000</td></tr>
+<tr><td rowspan="2">3. Salaries are paid</td><td rowspan="2">Finance</td><td class="acc">Salaries to pay</td><td class="n">950,000</td><td class="n"></td></tr>
+<tr><td class="acc">Bank</td><td class="n"></td><td class="n">950,000</td></tr>
+</tbody></table></div>
+  <p><b>After month 1 the person owes PKR 40,000.</b> After 5 months it is 0. The accounts show the department's total salary cost and no person's pay. A department with 1 person must be joined with another, or its total is that person's pay. The advance is the only line with a name.</p>
+</section>
+
+<section>
+  <h2>Example 2: a purchase of 10 tonnes</h2>
+  <p class="sub">It starts with a material request. The Finance Manager, the CFO and the COO approve the order against it, today on paper. In the new system the same 3 approve on screen, before the order goes out. Then the order, the receipt and the bill must agree before the bank pays.</p>
+  <div class="tw box"><table>
+<thead><tr><th>What happens</th><th>Sent by</th><th>Account</th><th>Debit, PKR</th><th>Credit, PKR</th></tr></thead><tbody>
+<tr><td>1. Material request raised, order approved: 10 tonnes at PKR 100,000</td><td>Purchase</td><td colspan="3">No entry. PKR 1,000,000 of the budget is set aside.</td></tr>
+<tr><td rowspan="2">2. 10 tonnes received</td><td rowspan="2">Stores</td><td class="acc">Raw material stock</td><td class="n">1,000,000</td><td class="n"></td></tr>
+<tr><td class="acc">Received, not yet billed</td><td class="n"></td><td class="n">1,000,000</td></tr>
+<tr><td rowspan="3">3. Supplier's bill agrees with the order and the receipt</td><td rowspan="3">Finance</td><td class="acc">Received, not yet billed</td><td class="n">1,000,000</td><td class="n"></td></tr>
+<tr><td class="acc">Sales tax to claim back</td><td class="n">100,000</td><td class="n"></td></tr>
+<tr><td class="acc">Supplier</td><td class="n"></td><td class="n">1,100,000</td></tr>
+<tr><td rowspan="3">4. Payment, with tax held back</td><td rowspan="3">Finance</td><td class="acc">Supplier</td><td class="n">1,100,000</td><td class="n"></td></tr>
+<tr><td class="acc">Tax held back, to pay to FBR</td><td class="n"></td><td class="n">50,000</td></tr>
+<tr><td class="acc">Bank</td><td class="n"></td><td class="n">1,050,000</td></tr>
+</tbody></table></div>
+  <p><b>"Received, not yet billed" ends at 0.</b> If it does not, goods came without a bill, or a bill came for goods that did not. Finance reads that list at every month end.</p>
+</section>
+
+<section>
+  <h2>Example 3: 1 batch, from raw material to the customer</h2>
+  <p class="sub">10 tonnes go in, 9.8 tonnes come out. 200 bags are issued, 196 are filled and 4 are spoiled. The planned cost is C2M's, without freight to the customer. To keep the example short, it allows for no loss.</p>
+  <div class="tw box"><table>
+<thead><tr><th>What happens</th><th>Sent by</th><th>Account</th><th>Debit, PKR</th><th>Credit, PKR</th></tr></thead><tbody>
+<tr><td rowspan="2">1. 10 tonnes of raw material issued to the batch</td><td rowspan="2">Stores</td><td class="acc">Unfinished batches</td><td class="n">1,000,000</td><td class="n"></td></tr>
+<tr><td class="acc">Raw material stock</td><td class="n"></td><td class="n">1,000,000</td></tr>
+<tr><td rowspan="2">2. 200 bags issued at PKR 500</td><td rowspan="2">Stores</td><td class="acc">Unfinished batches</td><td class="n">100,000</td><td class="n"></td></tr>
+<tr><td class="acc">Packing material stock</td><td class="n"></td><td class="n">100,000</td></tr>
+<tr><td rowspan="2">3. Labour and factory overhead, at the rate in C2M</td><td rowspan="2">C2M</td><td class="acc">Unfinished batches</td><td class="n">100,000</td><td class="n"></td></tr>
+<tr><td class="acc">Labour and overhead, moved into the batch</td><td class="n"></td><td class="n">100,000</td></tr>
+<tr><td rowspan="2">4. 9.8 tonnes packed in 196 bags of 50 Kg, at the planned cost of PKR 120,000 a tonne</td><td rowspan="2">O2S</td><td class="acc">Finished product stock</td><td class="n">1,176,000</td><td class="n"></td></tr>
+<tr><td class="acc">Unfinished batches</td><td class="n"></td><td class="n">1,176,000</td></tr>
+<tr><td rowspan="2">5. The batch is closed: it cost more than planned</td><td rowspan="2">The core works it out</td><td class="acc">Batch cost above or below plan</td><td class="n">24,000</td><td class="n"></td></tr>
+<tr><td class="acc">Unfinished batches</td><td class="n"></td><td class="n">24,000</td></tr>
+<tr><td rowspan="4">6. A truck leaves with 5 tonnes, sold at PKR 150,000 a tonne. The sale counts now</td><td rowspan="4">O2S</td><td class="acc">Sent, not yet invoiced (this customer)</td><td class="n">750,000</td><td class="n"></td></tr>
+<tr><td class="acc">Sales</td><td class="n"></td><td class="n">750,000</td></tr>
+<tr><td class="acc">Cost of goods sold</td><td class="n">600,000</td><td class="n"></td></tr>
+<tr><td class="acc">Finished product stock</td><td class="n"></td><td class="n">600,000</td></tr>
+<tr><td rowspan="3">7. The invoice, with the tax on it (FED or sales tax)</td><td rowspan="3">Finance</td><td class="acc">Customer</td><td class="n">825,000</td><td class="n"></td></tr>
+<tr><td class="acc">Sent, not yet invoiced (this customer)</td><td class="n"></td><td class="n">750,000</td></tr>
+<tr><td class="acc">Tax on sales to pay</td><td class="n"></td><td class="n">75,000</td></tr>
+</tbody></table></div>
+  <p><b>4.8 tonnes stay in stock, worth PKR 576,000.</b> The sale earned PKR 150,000 before the difference. The batch cost PKR 24,000 more than planned, and the batch number shows where it went: 0.2 tonnes lost and 4 bags spoiled. That is the link between production, stock, cost and the accounts, and it rests on 1 batch number used by O2S, Stores and C2M.</p>
+  <p><b>The sale and its cost fall in the same month,</b> because both are entered when the truck leaves. "Sent, not yet invoiced" shows every truck that Finance has still to invoice, and returns to 0 when it does. So the price must be on the order before the truck leaves.</p>
+  <p><b>Labour is not counted twice.</b> Salaries come in as a cost through payroll, as in example 1. Step 3 moves a part of that cost into the batch. At month end the 2 are compared, and what is left over is shown.</p>
+</section>
+
+<section>
+  <h2>What O2S and C2M already record, and what to add</h2>
+  <p class="sub">Read from the code of O2S and C2M on 27 Dec 2026, not from live records. A missing fact cannot be added to old records later with certainty.</p>
+  <div class="tw box"><table>
+    <thead><tr><th>Event</th><th>Recorded today</th><th>Missing for the accounts</th></tr></thead>
+    <tbody>
+      <tr><td>Raw material request and receipt</td><td>O2S: material and quantity asked for, dates, the CFO's approval, and how much product can now be made</td><td>Material quantity received, supplier, price, supplier's bill</td></tr>
+      <tr><td>Batch</td><td>O2S: batch number, Kg made, Kg packed, loss with its reason, who and when</td><td>Material and bags used</td></tr>
+      <tr><td>Truck leaves</td><td>O2S: DC, PO, customer, product, pack, Kg from each batch, approval, dates</td><td>Company and plant; numbers for product, and for the customer on every order</td></tr>
+      <tr><td>Invoice</td><td>O2S: sales tax invoice number, who and when</td><td>Date, invoiced amount and tax. O2S holds the order's price, not the invoice's</td></tr>
+      <tr><td>Cost</td><td>C2M: material, packing, conversion, freight and total for each pack, with date and approver; the month lock</td><td>Company and plant; labour and overhead shown apart in the approved cost</td></tr>
+    </tbody>
+  </table></div>
+  <h3>5 things the new system must hold</h3>
+  <ol>
+    <li><b>Material and bags used by each batch.</b> O2S leaves this out by ruling, because it holds no raw material stock. Today's ERP records it under the same batch number, so Stores can take it over with its history.</li>
+    <li><b>Supplier, price and quantity on every receipt.</b> Today's ERP holds these; O2S does not. Purchase takes them over.</li>
+    <li><b>Company and plant on every record.</b> It keeps the 2 companies apart from the first day.</li>
+    <li><b>A fixed number for every product, customer and material.</b> Today records are mostly joined by names, and a changed name can break a link.</li>
+    <li><b>Every past year kept and readable</b>, with document numbers that are never used again.</li>
+  </ol>
+  <p><b>Points 3, 4 and 5 can be done before any finance app exists.</b> Points 1 and 2 are the first work of Stores and Purchase.</p>
+</section>
+
+<section>
+  <h2>3 rulings of 27 December 2026, and 1 point of law</h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Rule</th><th>What it means for the design <span class="tag prop">Suggested</span></th></tr></thead>
+    <tbody>
+      <tr><td>The system can value stock by average or by other methods</td><td>The method is a setting for each company and kind of stock: average, first in first out, or planned cost. Average and first in first out are the 2 methods the accounting standard (IAS 2) names for such goods; planned cost is allowed only while it stays close to the real cost, and last in first out is not allowed. Every receipt keeps its own quantity, cost and date, so that any of the 3 can be worked out. A change needs the CFO's approval, starts at the beginning of a year, and never rewrites a closed month.</td></tr>
+      <tr><td>A sale counts when the truck leaves</td><td>The sale and its cost are entered together at the gate. The invoice follows. A truck that comes back reverses both. The auditor should confirm this against VAN's delivery terms.</td></tr>
+      <tr><td>Tax is a setting with a date, never fixed in the code</td><td>Tax on sales changes with the Finance Act of each year. Today it is FED in sales tax mode. Each tax keeps its name, rate, the goods it covers, and from and to dates. An invoice uses the rule of its own date, and old invoices never change. Each tax on a sale (FED, sales tax, advance income tax) has its own rule for the date. The Sales Tax Act (updated to 30 June 2026, section 2, clause 44) takes the delivery or the payment, whichever is earlier. So an advance from a customer can bring tax before the truck leaves. The core keeps the tax date apart from the sale date. The tax adviser must confirm. The tax date is from the law, not a ruling.</td></tr>
+      <tr><td>1 named person in Finance prepares the list of accounts, and the CFO approves it</td><td>The same 2 steps hold for accounting rules. Nobody else can add an account. The person is still to be named.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What only you and Finance can decide</h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Question</th><th>Claude's suggestion</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>1 Do raw material requests and receipts move from O2S to Purchase and Stores?</td><td>Yes, on the day those apps open, and not before</td><td>2 places to receive the same material would give 2 stocks.</td></tr>
+      <tr><td>2 Is loss charged to the batch or kept apart?</td><td>Expected loss inside the planned cost, the rest shown as a difference</td><td>Unusual loss should be seen, not buried in the price of good product.</td></tr>
+      <tr><td>3 Which costing method does VAN start with?</td><td>Average purchase cost for raw and packing material, planned cost from C2M for finished product</td><td>It is a setting, so it can change later. The first choice still has to be made, and the auditor must agree.</td></tr>
+      <tr><td>4 May stock go below 0 on paper?</td><td>No. The issue is held until the receipt is entered</td><td>A store cannot give what it does not have. It means a paper is late.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>To confirm</h2>
+  <ul>
+    <li>To be read by Finance and the auditor before anything is built. The accounts are plain names for the example, not VAN's list of accounts.</li>
+    <li>Tax lines show only where tax sits. Rates, returns and payroll rules are for the tax adviser.</li>
+    <li>Not drawn yet: small expenses paid from petty cash, receipts in parts, a bill at a different price, returns, a change in C2M's cost while stock is held, stock count corrections, rounding, damaged stock, imports in foreign money, rework, sales between the 2 companies, fixed assets, and the day-1 balances taken from today's system.</li>
+  </ul>
+</section>
+<section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
+<section class="panel" role="tabpanel" id="p-team" aria-labelledby="tab-team" hidden><main>
+<header>
+  <p class="topic">PEOPLE, TEAMS AND SELF SERVICE</p>
+  <p class="finding">A manager can add a team member and give access without waiting for the System Administrator, inside 9 fixed limits. HR says who is in the team. Decision 1 is ruled; 2 are open.</p>
+  <div class="rule"></div>
+</header>
+<div class="note"><p><b>Draft, 27 December 2026.</b> It builds on option B of 8 December (the platform holds every app's rights). Read for it: the code of the platform and of HRMS, and the published guides of Microsoft, Oracle, Workday, Salesforce, SailPoint, AWS, Google, Odoo, Frappe HR, NIST and OWASP. Everything marked <span class="tag prop">Suggested</span> waits for a ruling. Nothing is built.</p></div>
+
+<section>
+  <h2>What is wanted, and what exists</h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Wanted</th><th>Today</th><th>Missing</th></tr></thead>
+    <tbody>
+      <tr><td>1 self service place for staff</td><td>2 places. The platform has Your page: details, roles, email, password. HRMS has its own staff portal: profile, attendance, leave, policies, tasks and notices.</td><td>1 sign-in for both, and 1 list of what waits for you.</td></tr>
+      <tr><td>A manager sees and manages the team</td><td>HRMS shows a manager the team, its attendance and leave, and takes the leave approval.</td><td>The same team on the platform, with the access each person holds.</td></tr>
+      <tr><td>A manager adds a user and gives access</td><td>Only a System Administrator can, by the ruling of 28 October.</td><td>The manager's own authority, with limits. This page.</td></tr>
+      <tr><td>Access to an app, or to 1 activity in it</td><td>1 role per person per app. Extra duties sit inside each app, in its own way.</td><td>Extra duties held in 1 place and given for a time.</td></tr>
+      <tr><td>HR linked to the platform</td><td>HRMS is a separate app with its own login, roles and database.</td><td>Shared sign-in, and a list of people sent by HR.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Decision 1: how may a manager give access?</h2>
+  <h3>A. The manager asks, the System Administrator gives</h3>
+  <div class="box dia"><pre class="mermaid" id="te-a">
+flowchart LR
+  A1["Manager asks"] --> A2["System Administrator<br/>checks and gives"] --> A3["Access opens"]
+</pre></div>
+  <h3>B. The manager gives from a set list, the rest needs a second yes <span class="tag rec">Ruled 27 Dec 2026</span></h3>
+  <div class="box dia"><pre class="mermaid" id="te-b">
+flowchart LR
+  B1["Manager picks a person<br/>from the team, and an access<br/>from the manager's list"] --> B2{{"All limits<br/>passed?"}}
+  B2 -- "no" --> B3["Refused,<br/>with the reason"]
+  B2 -- "yes, ordinary" --> B5["Access opens<br/>and is logged"]
+  B2 -- "yes, sensitive" --> B4["The app's owner<br/>says yes or no"]
+  B4 -- "yes" --> B5
+  B4 -- "no" --> B3
+</pre></div>
+  <h3>C. The manager can pass on anything the manager holds</h3>
+  <div class="box dia"><pre class="mermaid" id="te-c">
+flowchart LR
+  C1["Manager gives any<br/>right the manager has"] --> C2["Access opens"]
+</pre></div>
+  <div class="tw box"><table>
+    <thead><tr><th>Measure</th><th>A. Ask</th><th>B. Set list</th><th>C. Pass on</th></tr></thead>
+    <tbody>
+      <tr><td>Speed for ordinary access</td><td>Waits for 1 person</td><td>At once</td><td>At once</td></tr>
+      <tr><td>Control over sensitive access</td><td>Strong</td><td>Strong</td><td>Weak: an approver could hand on the approval</td></tr>
+      <tr><td>Work for the System Administrator</td><td>Every request</td><td>Sets the lists, handles exceptions</td><td>Little, until something goes wrong</td></tr>
+      <tr><td>Seen in</td><td>Most systems, as the simplest start</td><td>Salesforce lets a delegated administrator give listed access only. Oracle lets a line manager give roles marked for it. Microsoft: the manager asks from ready-made packages, and the package says if a second yes is needed</td><td>Not found as normal practice. Oracle comes near it for a stand-in, and only for roles marked for it</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>B was ruled on 27 December 2026.</b> In the systems read, a manager works from a fixed list that somebody else wrote. The list is separate from what the manager personally holds: a Plant Manager may give a storekeeper's access without being a storekeeper, and may not pass on the Plant Manager's own approvals.</p>
+</section>
+
+<section>
+  <h2>The 9 limits on a manager <span class="tag prop">Suggested</span></h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Limit</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>1 Own team only</td><td>The people who report to the manager in HRMS. The manager picks a name and does not type a new person.</td></tr>
+      <tr><td>2 Only from the list</td><td>The list names the roles and extra duties this manager may give to this team. It belongs to a named person and a System Administrator switches it on. So a change in HRMS can move a person to another team, but it never gives anybody the power to give access. A manager of 2 teams has 2 lists, and they do not mix.</td></tr>
+      <tr><td>3 Never to oneself</td><td>Nor to the manager's own superior, nor to a System Administrator. Any access for a person who is a manager needs a second yes, so that 2 managers cannot serve each other. A System Administrator's own access needs another System Administrator.</td></tr>
+      <tr><td>4 Never the list or the role itself</td><td>Only a System Administrator writes the lists and decides what a role contains.</td></tr>
+      <tr><td>5 Inside the manager's place</td><td>A plant's manager gives access for that plant, not for the company.</td></tr>
+      <tr><td>6 No forbidden pairs</td><td>For example, the person who adds a supplier does not also pay it. The check looks at everything the person holds, in all apps together, and not only at the new item.</td></tr>
+      <tr><td>7 Sensitive access needs a second yes</td><td>Prices, cost, salaries, approvals, payments and master lists. The app's owner decides. The second yes never comes from the person who asks, the person who receives, or anybody who reports to either; then the app's second owner decides. No answer in the set time means no.</td></tr>
+      <tr><td>8 Extra access ends by itself</td><td>An extra duty and a project carry an end date. To extend is to ask again, with the same checks, and the total time has a limit. The role of the job stays while the job stays.</td></tr>
+      <tr><td>9 Every step is on record</td><td>Who gave what, to whom, where, until when and why. The manager can also take back what is on the list.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The server checks all 9, each time. Hiding a button is not a limit.</p>
+  <h3>A stand-in during leave</h3>
+  <p>Naming a stand-in hands on real power, so it has its own rules. A System Administrator sets who may stand in for whom. It needs a second yes when approvals are included, passes the forbidden pairs check, and has a longest period. The stand-in uses their own login, never decides on their own request, and never gives access to themselves or to the manager they stand in for.</p>
+  <h3>1 activity inside an app</h3>
+  <p>The 8 December design says nothing is given to a person directly, and that stays. An activity such as "Enter goods received" becomes a small ready-made <b>extra duty</b>. The manager picks it from the list, as with a role, and gives it an end date. Opening an app is an activity of its own and shows nothing else by itself.</p>
+</section>
+
+<section>
+  <h2>An example, step by step</h2>
+  <p class="sub">Made-up people and names of roles.</p>
+  <ol>
+    <li>HR records a new storekeeper: number, name, position, plant, line manager. The person appears in the Plant Manager's team.</li>
+    <li>The Plant Manager opens <b>My team</b>, picks the person and presses <b>Give access</b>. Only the choices on the Plant Manager's list for that team are shown.</li>
+    <li>The Plant Manager picks "Storekeeper" for this plant. It is ordinary, so it opens at once. The person gets an invitation by email. If there is no company email, the manager hands over a first password, which must be changed at the first sign-in.</li>
+    <li>The Plant Manager adds the extra duty "See purchase prices" for 30 days, with a reason. It is sensitive, so it waits for the app's owner.</li>
+    <li>The storekeeper moves to another plant. The old plant's access ends after a short handover, and the new manager gives what the new job needs. During the handover the forbidden pairs are checked across both.</li>
+    <li>The storekeeper leaves. HR marks it, and every app closes the same day.</li>
+  </ol>
+  <p><b>A person who is not in HRMS</b>, such as a consultant or an auditor, is added by a System Administrator, with a named VAN person responsible and an end date.</p>
+</section>
+
+<section>
+  <h2>Decision 2: how does HR join the platform?</h2>
+  <h3>A. Shared sign-in only</h3>
+  <div class="box dia"><pre class="mermaid" id="te-h1">
+flowchart LR
+  P1["Platform sign-in"] -- "this person is signed in" --> H1["HRMS"]
+</pre></div>
+  <h3>B. Shared sign-in, and HR sends the people <span class="tag rec">Recommended</span></h3>
+  <div class="box dia"><pre class="mermaid" id="te-h2">
+flowchart LR
+  H2["HRMS<br/>people, positions,<br/>managers, joiners, leavers"] -- "list of people,<br/>no pay, no private facts" --> P2["Platform<br/>logins, access,<br/>1 task list"]
+  P2 -- "this person is signed in" --> H2
+  H2 -- "leave and tasks<br/>waiting for you" --> P2
+  P2 --> O2["O2S, C2M<br/>and every other app"]
+</pre></div>
+  <h3>C. Rebuild HR inside the platform</h3>
+  <div class="box dia"><pre class="mermaid" id="te-h3">
+flowchart LR
+  P3["Platform with HR,<br/>attendance, leave<br/>and payroll inside it"] --> O3["Every other app"]
+</pre></div>
+  <div class="tw box"><table>
+    <thead><tr><th>Measure</th><th>A. Sign-in only</th><th>B. Sign-in and people</th><th>C. Rebuild</th></tr></thead>
+    <tbody>
+      <tr><td>1 password</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Joiners, moves and leavers reach every app</td><td>By hand</td><td>By itself</td><td>By itself</td></tr>
+      <tr><td>A manager's team is known</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Work and risk</td><td>Small</td><td>Medium</td><td>Largest: attendance, leave and payroll work today and would be built again</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Why B.</b> It keeps your word of 5 December that HRMS becomes the source of people, and it keeps a working HR system. Payroll totals can later go to Finance through the same link. C stays possible.</p>
+  <h3>Who owns which fact <span class="tag prop">Suggested</span></h3>
+  <div class="tw box"><table>
+    <thead><tr><th>Fact</th><th>Home</th><th>The other side</th></tr></thead>
+    <tbody>
+      <tr><td>Person, employee number, position, department, plant, line manager, joined, left</td><td>HRMS</td><td>The platform reads it and does not change it</td></tr>
+      <tr><td>Login, password, company email used to sign in</td><td>Platform</td><td>HRMS accepts the platform's sign-in</td></tr>
+      <tr><td>Roles, extra duties, managers' lists, stand-ins, access log</td><td>Platform</td><td>HRMS's own roles move later, or stay for HR's inner work: to rule with HR</td></tr>
+      <tr><td>Salary, identity card, family, health, home address</td><td>HRMS only</td><td>Never sent to the platform</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What HRMS must record first</h3>
+  <ol>
+    <li>1 named line manager for each person. Today the team follows a role held in HRMS, and more than 1 person can hold that role.</li>
+    <li>The date a member of staff left. Today it has the joining date and an inactive mark.</li>
+    <li>"Frozen" kept apart from "left". Both are inactive today. A frozen person's access is paused, not removed.</li>
+    <li>A real move, with its date, kept apart from a corrected spelling.</li>
+    <li>Whether labour workers, who are in a separate list with no line manager, take part at all.</li>
+  </ol>
+  <h3>If HR's list is wrong or does not come</h3>
+  <ul>
+    <li>Only a clear "left" record closes a login. A missing name never does.</li>
+    <li>An empty list, or one that would close more than a set number of logins, is held until a person has checked it.</li>
+    <li>If no list comes for 1 day, the System Administrator is told and can close a login by hand.</li>
+    <li>HR's list never touches outside people, agents, emergency logins or the last System Administrator.</li>
+    <li>When HR changes the record of somebody in HR, the System Administrator is told.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Decision 3: what is on the self service page?</h2>
+  <p>The suggestion: the platform's first page becomes the 1 door. It shows what waits for you and opens the right app. It does not repeat HR's screens.</p>
+  <div class="tw box"><table>
+    <thead><tr><th>Part</th><th>Everyone</th><th>A manager also gets</th><th>Kept in</th></tr></thead>
+    <tbody>
+      <tr><td>Waiting for you</td><td>Tasks and approvals from every app, in 1 list</td><td>The team's requests</td><td>Each app keeps the decision; the platform keeps the list</td></tr>
+      <tr><td>My details</td><td>See them; ask HR to correct them</td><td></td><td>HRMS</td></tr>
+      <tr><td>My access</td><td>What I hold, since when, until when, who gave it. Ask for more.</td><td>My team: each person's access; give, extend, take back</td><td>Platform</td></tr>
+      <tr><td>My sign-in</td><td>Password, company email, where I am signed in</td><td></td><td>Platform</td></tr>
+      <tr><td>Leave, attendance, policies</td><td>A short view and a link</td><td>Leave to approve, team attendance</td><td>HRMS</td></tr>
+      <tr><td>Stand-in</td><td></td><td>Name a stand-in between 2 dates, from those allowed</td><td>Platform</td></tr>
+      <tr><td>Guides and rules</td><td>How each app works, the rules, who to ask</td><td></td><td>Each app</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Staff with no computer or company email.</b> Factory workers do not need a login to be on record. For the few things they do themselves, makers use a shared tablet with a badge and a PIN, or the supervisor enters it for them. That choice can wait.</p>
+</section>
+
+<section>
+  <h2>Joining, moving and leaving <span class="tag prop">Suggested</span></h2>
+  <div class="tw box"><table>
+    <thead><tr><th>HR records</th><th>The platform does by itself</th><th>A person decides</th></tr></thead>
+    <tbody>
+      <tr><td>Joined</td><td>Puts the person in the team, with self service only</td><td>The manager gives the access of the job</td></tr>
+      <tr><td>Moved</td><td>Sets an end date on the old access; tells both managers</td><td>The new manager gives the new access. If nobody acts in the set days, the next manager above is told</td></tr>
+      <tr><td>New line manager</td><td>Moves the person to the new manager's team</td><td>The new manager confirms what the person holds. If not confirmed in time, the review rule below applies</td></tr>
+      <tr><td>Position empty, or nobody above</td><td>Sends the team's requests to the System Administrator</td><td>The System Administrator, until a list is switched on for the new manager</td></tr>
+      <tr><td>Left</td><td>Closes the login and every session the same day; hands open tasks to the manager</td><td>The manager gives the tasks to somebody else</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every 6 months each manager confirms the team's access on 1 screen. If a manager does not answer, the next manager above is told. Ordinary access is not cut for silence, because that can stop daily work. Sensitive access does end, but only after 2 reminders and a notice to the stand-in and the next manager above, on a set working day and never at month end. The person is told first.</p>
+</section>
+
+<section>
+  <h2>The full list of platform controls, and when</h2>
+  <p class="sub">Collected from NIST, OWASP and the makers' guides. The order is Claude's judgement for a company with tens of users.</p>
+  <div class="tw box"><table>
+    <thead><tr><th>Area</th><th>From the first day</th><th>Before Finance opens</th><th>Can wait</th></tr></thead>
+    <tbody>
+      <tr><td>People</td><td>1 identity for each person; joiners, moves and leavers from HR</td><td>Outside people with a responsible person and an end date</td><td>Workers' badge and PIN</td></tr>
+      <tr><td>Sign-in</td><td>1 sign-in for every app; a stronger second step for System Administrators; end all sessions at once</td><td>The second step for approvers and Finance</td><td>Signing in without a password</td></tr>
+      <tr><td>Roles and rights</td><td>Rights, duties and roles written down; no access unless given; every app asks 1 place: may this person do this?</td><td>Forbidden pairs across apps; limits by amount; facts hidden by role</td><td>Managers designing their own roles</td></tr>
+      <tr><td>Giving access</td><td>Managers' lists with limits 1 to 5, 8 and 9: ordinary access only, and only to people who are not managers. All else stays with the System Administrator</td><td>Limits 6 and 7; then sensitive access and stand-ins open to managers</td><td>Automatic roles by position</td></tr>
+      <tr><td>Review</td><td>A manager sees the team's access at any time</td><td>Every 6 months, confirmed by name</td><td>Hints on access that is never used</td></tr>
+      <tr><td>Record</td><td>Every sign-in and every change of access; nobody can edit it</td><td>An auditor's read-only view; alerts on risky changes</td><td>Automatic detection of odd behaviour</td></tr>
+      <tr><td>Agents and other systems</td><td>Own login, 1 responsible person, own limits</td><td>Never more rights than the person they work for</td><td></td></tr>
+      <tr><td>Emergency</td><td>2 sealed emergency logins; an alert each time one is used; tested regularly</td><td>A practised recovery of the whole system</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What this changes in earlier rulings</h2>
+  <div class="tw box"><table>
+    <thead><tr><th>Earlier</th><th>Now</th></tr></thead>
+    <tbody>
+      <tr><td>28 October: only a System Administrator creates roles, sets their rights and gives them</td><td>Creating roles and setting rights: unchanged. Giving them: a manager may too, from a set list. <b>Ruled 27 December 2026.</b></td></tr>
+      <tr><td>26 September: 1 role per person per app, and extra duties kept inside each app</td><td>1 main role per app. Extra duties move to the platform and carry an end date. <b>Follows from the ruling of 27 December 2026.</b></td></tr>
+      <tr><td>5 December: HRMS becomes the source of people; a second approval, kept simple; Your page as a self service page</td><td>HRMS and Your page: unchanged. The second yes is now set out for sensitive access.</td></tr>
+      <tr><td>Tab Access control (proposed, not ruled): several roles per person; a review for example every 3 months; who gives the second yes is open</td><td>1 main role plus extra duties; every 6 months; the app's owner. If you agree, this tab replaces those 3 lines.</td></tr>
+      <tr><td>8 December: the platform holds every app's rights, after the CTO's review</td><td>Unchanged. This page joins what the CTO reviews.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>The order of work <span class="tag prop">Suggested</span></h2>
+  <ol>
+    <li>The COO rules on decisions 2 and 3. The CTO reviews this tab and the tab Access control.</li>
+    <li>The platform's own tables for access are built, with room for managers' lists, dates and places from the start. They are switched on later, as in the stages of the tab Access control. No screen changes.</li>
+    <li>HRMS accepts the platform's sign-in and sends the people list. This needs HRMS's developer.</li>
+    <li>My team opens for 1 manager and 1 team, for ordinary access only. It covers an app once that app asks the platform for its rights.</li>
+    <li>It opens for the other managers, then sensitive access, stand-ins and the 6 month review.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>For the review with the CTO: 5 questions</h2>
+  <ol>
+    <li>Do the tables cover managers' lists, dates, places and extra duties without a later rebuild?</li>
+    <li>Is the shared sign-in with HRMS built to the published standard (OpenID Connect), and who builds each side?</li>
+    <li>Does HR send its people list every night, or at each change? A leaver must close the same day.</li>
+    <li>Do HRMS's own roles move to the platform, or stay for HR's inner work?</li>
+    <li>In which order do C2M and O2S ask the platform for their rights?</li>
+  </ol>
+</section>
+
+<section>
+  <h2>To confirm</h2>
+  <ul>
+    <li>Which managers get a list, and what is on each. To be written with the managers, 1 team first.</li>
+    <li>Who is the owner of each app, who gives the second yes, and who is the second owner.</li>
+    <li>The days allowed: handover after a move, the longest extra duty, the time to answer a request.</li>
+    <li>HRMS was read from its code, not from the live system.</li>
+    <li>Whether HRMS's list of positions and line managers is complete and up to date.</li>
+    <li>How many people would hold a login if self service opens to all staff.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <p class="sub">Read on 27 December 2026. The makers describe their own products. The 9 limits are put together from them by reasoning. SAP's own pages could not be opened. The ISO standard itself was not read.</p>
+  <ul>
+    <li>Managers giving access: <a href="https://help.salesforce.com/s/articleView?id=platform.admin_delegate.htm&amp;type=5">Salesforce, delegated administrators</a>; <a href="https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-delegate">Microsoft, delegation</a>; <a href="https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-behalf">Microsoft, requests for direct reports</a>; <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html">AWS, permission boundaries</a>; <a href="https://profsandhu.com/confrnc/rbac/arbac97.pdf">ARBAC97, research on who may give which role</a></li>
+    <li>Approval, forbidden pairs and reviews: <a href="https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-approval-policy">Microsoft, approval</a>; <a href="https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-incompatible">Microsoft, access that must not meet</a>; <a href="https://learn.microsoft.com/en-us/entra/id-governance/create-access-review">Microsoft, access review</a>; <a href="https://documentation.sailpoint.com/saas/help/certs/completing_campaigns.html">SailPoint, reviews</a></li>
+    <li>HR as the source: <a href="https://learn.microsoft.com/en-us/entra/identity/app-provisioning/what-is-hr-driven-provisioning">Microsoft, HR-driven accounts</a>; <a href="https://docs.oracle.com/en/cloud/saas/human-resources/ochus/role-mappings.html">Oracle, role rules</a>; <a href="https://docs.frappe.io/hr/employee">Frappe HR, employee</a>; <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect</a>; <a href="https://datatracker.ietf.org/doc/html/rfc7643">SCIM, the standard shape of a person's record</a></li>
+    <li>Self service, stand-in and 1 list: <a href="https://learn.microsoft.com/en-us/dynamics365/human-resources/hr-employee-manager-self-service-overview">Microsoft, staff self service</a>; <a href="https://learn.microsoft.com/en-us/dynamics365/human-resources/mss-overview">Microsoft, manager self service</a>; <a href="https://docs.oracle.com/en/cloud/saas/human-resources/faqbs/role-delegation.html">Oracle, stand-in</a>; <a href="https://doc.workday.com/workday-education/en-us/course-manuals/security-for-administrators/role-based-security.html">Workday, roles by position</a>; <a href="https://learning.sap.com/courses/sap-btp-fundamentals-level-3-advanced-services-integration-enterprise-architecture/centralizing-tasks-with-sap-task-center">SAP training, 1 task list</a></li>
+    <li>Controls: <a href="https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/">NIST 800-53, accounts (copy on csf.tools)</a>; <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST 800-63B, sign-in</a>; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP, authorization</a>; <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">Microsoft, emergency logins</a></li>
+    <li>Staff without a computer: <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-qr-code">Microsoft, badge and PIN</a>; <a href="https://www.odoo.com/documentation/19.0/applications/hr/attendances/kiosks.html">Odoo, kiosk</a></li>
   </ul>
 </section>
 <section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
 <section class="panel" role="tabpanel" id="p-access" aria-labelledby="tab-access" hidden><main>
 <header>
   <p class="topic">ACCESS CONTROL</p>
-  <p class="finding">Every app shares 1 sign-in, but each person holds only 1 role per app, with no place, no end date and no second approver. O2S and C2M keep their rights in 2 different shapes, and only C2M checks them on the server. The page shows 3 ways to build 1 access model for every app, from O2S to the ERP. In the recommended way no running app changes until the new answers match the old ones. Read in the code on 8 Dec 2026. Nothing here is built.</p>
+  <p class="finding">Every app shares 1 sign-in, but each person holds only 1 role per app, with no place, no end date and no second approver. O2S and C2M keep their rights in 2 different shapes. The page shows 3 ways to build 1 access model for every app, from O2S to the ERP. In the recommended way no running app changes until the new answers match the old ones. Read in the code on 8 Dec 2026. Nothing here is built.</p>
   <div class="rule"></div>
 </header>
 
@@ -474,7 +972,6 @@ flowchart LR
   <div class="box nums">
     <div class="num"><b>1</b><span>role per person per app</span><small>The table allows no second role. Extra duties are kept inside each app.</small></div>
     <div class="num"><b>2</b><span>shapes for rights</span><small>O2S: about 39 rights inside its 1 saved document. C2M: 51 actions in its own table.</small></div>
-    <div class="num"><b>1 of 2</b><span>apps check on the server</span><small>C2M checks every action on the server. O2S decides in the browser.</small></div>
     <div class="num"><b>0</b><span>grants with a place or an end date</span><small>No plant, warehouse or department on a grant, and no access that ends by itself.</small></div>
   </div>
 </section>
@@ -491,18 +988,18 @@ flowchart LR
 <pre class="mermaid" id="ac-today">
 flowchart LR
   subgraph P["Platform: 1 server, 1 sign-in"]
-    L["Person and login<br/>23 logins on 5 Dec"]
+    L["Person and login<br/>1 for each person"]
     M["Who holds which role<br/>1 role per person per app"]
-    SA["System Administrator<br/>2 people"]
+    SA["System Administrator"]
     LOG["Access log<br/>cannot be edited"]
   end
   subgraph O["O2S"]
     OR["Roles and about 39 rights<br/>inside its 1 saved document"]
-    OC["Checks rights in the browser"]
+    OC["Checks rights<br/>in its own way"]
   end
   subgraph C["C2M"]
     CR["Roles and 51 actions<br/>in its own table"]
-    CC["Checks every action<br/>on the server"]
+    CC["Checks rights<br/>in its own way"]
   end
   H["HRMS<br/>own login, not joined"]
   L --> M
@@ -524,13 +1021,13 @@ flowchart LR
     <thead><tr><th>Part</th><th>What it answers</th><th>Today</th><th>Gap</th></tr></thead>
     <tbody>
       <tr><td>Person</td><td>Who is this human?</td><td>On the platform, separate from the login. A leaver is switched off, never deleted.</td><td>HRMS is not the source, so joiners and leavers are entered by hand.</td></tr>
-      <tr><td>Login and session</td><td>Is this really them?</td><td>1 login per person, company email, the password rule, everyone chooses a new password from 10 Dec.</td><td>A sign-in lasts 30 days and is not ended by a password change. Agents and outside systems have no login of their own.</td></tr>
+      <tr><td>Login and session</td><td>Is this really them?</td><td>1 login per person, company email, the password rule, everyone chooses a new password from 10 Dec.</td><td>Agents and outside systems have no login of their own.</td></tr>
       <tr><td>Rights list</td><td>What can be done in each app?</td><td>Each app keeps its own list, in its own shape.</td><td>No common shape, so the platform cannot ask one question of every app.</td></tr>
       <tr><td>Roles</td><td>Which rights go together as a job?</td><td>Designed by the System Administrator on 1 platform screen, kept by each app.</td><td>Roles of 2 apps cannot be compared or checked together.</td></tr>
       <tr><td>Assignment</td><td>Who holds which role, where, and until when?</td><td>Person and role only.</td><td>No place (plant, warehouse, department), no dates, no stand-in, only 1 role per app.</td></tr>
       <tr><td>Approval limits</td><td>Up to what amount may this person approve?</td><td>Fixed in each app's code by role name.</td><td>Not set anywhere central.</td></tr>
       <tr><td>Conflict rules</td><td>Which 2 duties must never be held by 1 person?</td><td>5 pairs inside O2S. C2M's maker and checker inside C2M.</td><td>No rule across apps, for example raising a purchase in 1 app and approving its payment in another.</td></tr>
-      <tr><td>The check</td><td>May this person do this, here, now?</td><td>C2M asks on the server. O2S answers in the browser.</td><td>O2S's save accepts any signed-in login.</td></tr>
+      <tr><td>The check</td><td>May this person do this, here, now?</td><td>Each app answers for itself.</td><td>No single place answers for every app.</td></tr>
       <tr><td>Record and review</td><td>Who gave what, and is it still right?</td><td>Every grant and change is logged; nobody can edit the log.</td><td>No second approver, and no regular review of who holds what.</td></tr>
     </tbody>
   </table>
@@ -662,7 +1159,7 @@ flowchart LR
   S0["0. Rulings<br/>this page and<br/>Ahmer's page"] --> S1["1. Platform tables<br/>and the 1 check,<br/>filled from today's data;<br/>apps unchanged"]
   S1 --> S2["2. C2M asks the platform;<br/>its own check stays<br/>until they match"]
   S2 --> S3["3. New apps use it<br/>from day 1: C2L,<br/>Nigehbaan, product register"]
-  S3 --> S4["4. O2S checks its saves<br/>on the server,<br/>then asks the platform"]
+  S3 --> S4["4. O2S asks<br/>the platform"]
   S4 --> S5["5. Switch on several roles,<br/>places, dates, conflict rules,<br/>reviews, agent logins, HRMS"]
 </pre>
   </div>
@@ -674,8 +1171,8 @@ flowchart LR
       <tr><td>1</td><td>New platform tables (migration P005 and on). Today's roles and rights of O2S and C2M are copied in. 1 check service. A daily report compares the platform's answer with each app's own answer.</td><td>Platform</td><td>0 differences for the agreed number of days</td></tr>
       <tr><td>2</td><td>C2M asks the platform. Its own check runs alongside until they agree.</td><td>C2M (the collaborator's agreement)</td><td>C2M's own rights store retired</td></tr>
       <tr><td>3</td><td>C2L, Nigehbaan and the product register of master data option C are built on it from day 1.</td><td>Each app</td><td>No new app keeps its own rights</td></tr>
-      <tr><td>4</td><td>O2S's save checks the person's rights on the server, then O2S reads them from the platform. The largest step.</td><td>O2S</td><td>O2S refuses on the server what its screen hides</td></tr>
-      <tr><td>5</td><td>Several roles, places, dates, conflict rules, reviews, agent logins, HRMS as the source of people. Shorter sign-ins that end when a password changes.</td><td>Platform</td><td>Each switched on by your ruling</td></tr>
+      <tr><td>4</td><td>O2S reads each person's rights from the platform. The largest step.</td><td>O2S</td><td>O2S gives the same answer as the platform on every right</td></tr>
+      <tr><td>5</td><td>Several roles, places, dates, conflict rules, reviews, agent logins, HRMS as the source of people.</td><td>Platform</td><td>Each switched on by your ruling</td></tr>
     </tbody>
   </table>
   </div>
@@ -714,11 +1211,11 @@ flowchart LR
 
 
 <section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></section>
-<section class="panel" role="tabpanel" id="p-design" aria-labelledby="tab-design" hidden><div class="legacy"><main><div class="note"><p><b>Recovered page.</b> "VAN Systems Access Design", version of 5 Dec 2026 (the last one, live on 6 Dec). It was deleted from claude.ai with the session that made it and recovered on 8 Dec 2026 from this computer's Claude app. Its text is unchanged. Its comment threads were lost. Your answers in them, kept in the platform handoff: scope levels are company, plant, head office, department, warehouse, and authority and approval level; HRMS becomes the source of people; a second approval of access follows best practice but stays simple, switched on by how sensitive the role is; the C2M audit check was done (shown in To confirm). Later rulings: the ERP is VAN's own code and nothing is bought (8 Dec), so option C below is set aside. The <a href="#access">Access control</a> tab takes this page forward.</p></div>
+<section class="panel" role="tabpanel" id="p-design" aria-labelledby="tab-design" hidden><div class="legacy"><main><div class="note"><p><b>Recovered page.</b> "VAN Systems Access Design", version of 5 Dec 2026 (the last one, live on 6 Dec). It was deleted from claude.ai with the session that made it and recovered on 8 Dec 2026 from this computer's Claude app. Its text is unchanged, except that technical details of how today's apps check rights were taken out on 27 Dec 2026. Its comment threads were lost. Your answers in them, kept in the platform handoff: scope levels are company, plant, head office, department, warehouse, and authority and approval level; HRMS becomes the source of people; a second approval of access follows best practice but stays simple, switched on by how sensitive the role is; the C2M audit check was done (shown in To confirm). Later rulings: the ERP is VAN's own code and nothing is bought (8 Dec), so option C below is set aside. The <a href="#access">Access control</a> tab takes this page forward.</p></div>
 
 <header>
   <p class="topic">VAN SYSTEMS ACCESS</p>
-  <h1>2 live apps keep roles in 2 different stores, 1 checks rights on the server and 1 in the browser, and 4 decisions are open before the ERP modules.</h1>
+  <h1>2 live apps keep roles in 2 different stores, and 4 decisions are open before the ERP modules.</h1>
   <p class="lead">For discussion between Tahir and the CTO. It shows how access works today in the platform, O2S and C2M, what an ERP will need that is missing, and a proposed foundation.</p>
   <div class="status">
     <span class="chip">5 December 2026</span>
@@ -737,20 +1234,20 @@ flowchart LR
   P["Person<br/>signs in"] --> L
   subgraph PLAT["PLATFORM"]
     direction TB
-    L["Checks the login,<br/>gives a sign-in token<br/>(30 days)"]
+    L["Checks the login,<br/>signs the person in"]
     SCR["People and access screen<br/>(System Administrator only)"]
     R[("user_module_roles<br/>1 role per person per app")]
     LOG[("platform_access_log<br/>rows cannot be edited")]
   end
   subgraph O2S["O2S"]
     direction TB
-    OB["Browser decides every right,<br/>screen, price view<br/>and 2-person rule"]
-    OS["Server checks the sign-in only,<br/>then saves the whole<br/>data document"]
+    OB["O2S decides rights,<br/>screens, price view<br/>and 2-person rule"]
+    OS["Saves its<br/>data document"]
     OD[("O2S data document<br/>roles, 39 rights,<br/>screen levels, 9 sign-offs")]
   end
   subgraph C2M["C2M"]
     direction TB
-    CS["Server checks the right<br/>on each action, and removes<br/>cost, price and margin by role"]
+    CS["Checks the right<br/>on each action, and removes<br/>cost, price and margin by role"]
     CD[("c2m_role table<br/>roles and 51 rights")]
   end
   L -->|"role, each time<br/>O2S opens"| OB
@@ -763,10 +1260,9 @@ flowchart LR
   SCR -->|"designs roles"| CD
   SCR -->|"every change"| LOG
     </pre></div>
-    <figcaption>One sign-in and one screen for access, but 2 role stores in 2 shapes, and 2 places where a right is checked. The System Administrator designs roles through each app's own roles service.</figcaption>
+    <figcaption>One sign-in and one screen for access, but 2 role stores in 2 shapes, and each app checks rights in its own way. The System Administrator designs roles through each app's own roles service.</figcaption>
   </figure>
 
-  <div class="legend"><span><span class="pill ok">Server</span> the rule holds whatever the browser does</span><span><span class="pill warn">Browser only</span> the rule holds on screen, not underneath</span><span><span class="pill none">None</span> not there today</span></div>
   <div class="tablewrap"><table>
     <thead><tr><th>Item</th><th>Platform</th><th>O2S</th><th>C2M</th></tr></thead>
     <tbody>
@@ -774,13 +1270,12 @@ flowchart LR
       <tr><td>Who holds which role</td><td>Owns it: 1 role per person per app</td><td>Reads it each time it opens</td><td>Reads it on every request</td></tr>
       <tr><td>The roles and their rights</td><td>Stores none</td><td>Inside O2S's one data document. 39 rights, of which 26 are set by ticks and 13 are still fixed in O2S's code</td><td>In its own table. 51 rights in 4 groups, 6 built-in roles</td></tr>
       <tr><td>Who designs a role</td><td>System Administrator, on Roles by app</td><td>Through the platform screen. O2S's own role tools are closed</td><td>Through the platform screen. C2M's own Roles screen is removed</td></tr>
-      <tr><td>Where a right is checked</td><td><span class="pill ok">Server</span></td><td><span class="pill warn">Browser only</span></td><td><span class="pill ok">Server</span></td></tr>
-      <tr><td>Limiting which data a person sees</td><td><span class="pill none">None</span></td><td><span class="pill warn">Browser only</span> a KAM's own clients; prices</td><td><span class="pill ok">Server</span> cost, price, margin; granted price lists</td></tr>
-      <tr><td>A second person must approve</td><td><span class="pill none">None</span> for access changes</td><td><span class="pill warn">Browser only</span> 5 pairs of duties, and maker cannot approve</td><td><span class="pill ok">Server</span> proposer cannot approve; rate check by a second person</td></tr>
-      <tr><td>Record of changes</td><td>Access changes. Rows cannot be edited</td><td>Inside the data document, so a save can overwrite it</td><td>Its own audit table; role design also goes to the platform log</td></tr>
+      <tr><td>Where a right is checked</td><td>In the platform</td><td>In O2S</td><td>In C2M</td></tr>
+      <tr><td>Limiting which data a person sees</td><td>None</td><td>A KAM's own clients; prices</td><td>Cost, price, margin; granted price lists</td></tr>
+      <tr><td>A second person must approve</td><td>None for access changes</td><td>5 pairs of duties, and maker cannot approve</td><td>Proposer cannot approve; rate check by a second person</td></tr>
+      <tr><td>Record of changes</td><td>Access changes. Rows cannot be edited</td><td>Inside its data document</td><td>Its own audit table; role design also goes to the platform log</td></tr>
     </tbody>
   </table></div>
-  <p class="small">C2M is the pattern to copy. O2S's gaps are already listed in the security register (S-01, S-05, S-18).</p>
 </section>
 
 <section id="gaps">
@@ -792,9 +1287,9 @@ flowchart LR
       <tr><td>Scope on a role</td><td>None. Company is recorded for information only (ruled 27 Sept 2026)</td><td>A storekeeper for 1 warehouse, or an accountant for VAN but not VGreen, cannot be expressed</td></tr>
       <tr><td>One shape for rights</td><td>O2S: rights, screen levels and sign-offs. C2M: actions</td><td>No report can answer "who can approve a payment" across apps</td></tr>
       <tr><td>Conflict rules across apps</td><td>Inside O2S and C2M only</td><td>Nothing stops 1 person creating a supplier in one module and paying it in another</td></tr>
-      <tr><td>Dated and stand-in access</td><td>None. Leave cover is written into O2S's code by name</td><td>Cover for leave, auditors and trainees needs an end date</td></tr>
+      <tr><td>Dated and stand-in access</td><td>None. Leave cover is fixed inside O2S</td><td>Cover for leave, auditors and trainees needs an end date</td></tr>
       <tr><td>Approval and review of access</td><td>A change takes effect when the System Administrator saves; it is logged</td><td>Auditors ask who approved an access, and for a regular review of who holds what</td></tr>
-      <tr><td>Source of people</td><td>HRMS is a separate app with its own login</td><td>Joiners and leavers are entered twice; a leaver can keep access</td></tr>
+      <tr><td>Source of people</td><td>HRMS is a separate app with its own login</td><td>Joiners and leavers are entered twice</td></tr>
       <tr><td>Access for other systems</td><td>None</td><td>A bank link, a weighbridge or a mobile app needs its own identity, not a person's login</td></tr>
     </tbody>
   </table></div>
@@ -893,9 +1388,9 @@ sequenceDiagram
       <span class="n">4</span>
       <h3>Where the check happens</h3>
       <dl>
-        <dt>Today</dt><dd>C2M checks on the server. O2S checks in the browser.</dd>
+        <dt>Today</dt><dd>Each app checks in its own way.</dd>
         <dt>Proposed</dt><dd>Every new module checks on the server, through one shared check, from its first day. O2S moves later as its own piece of work.</dd>
-        <dt>Gives</dt><dd>A right means the same thing in every module, and holds whatever the browser does.</dd>
+        <dt>Gives</dt><dd>A right means the same thing in every module.</dd>
         <dt>Costs</dt><dd>Moving O2S is large, because its data is one document. It is not needed to start the ERP modules.</dd>
       </dl>
     </div>
@@ -937,13 +1432,13 @@ sequenceDiagram
     <li>Whether sign-in rules (password length, 2-step sign-in, single sign-on) belong in this work or with the security department.</li>
     <li>Option C: what an identity product would cover for VAN, and its hosting and running cost.</li>
     <li>How many O2S roles exist today. The list lives in the live database and was not queried; the code seeds 10.</li>
-    <li>C2M's audit table: checked in full on 5 December 2026, from the code (not from the live database). Every C2M action that changes business data writes an audit row in the same save as the change: recipes, costs and rates, packing, labour and overhead, prices and price lists, settings, targets, clients, products, materials, nutrients, roles, access to price lists, deletions and taking out of use. Each O2S pull writes 1 row with its counts. 156 audit calls in all. 3 small exceptions write no audit row: marking notices as seen; the secret code of the public price link, when C2M first creates it; and a Company settings change waiting for the COO, which stays in its own request table until he decides. Notices, re-approval items, recipe steps and monthly reviews are kept in their own tables, beside an action that is audited. Still open: whether the 3 exceptions should also write an audit row.</li>
+    <li>C2M's audit table: checked in full on 5 December 2026, from the code (not from the live database). Every C2M action that changes business data writes an audit row in the same save as the change: recipes, costs and rates, packing, labour and overhead, prices and price lists, settings, targets, clients, products, materials, nutrients, roles, access to price lists, deletions and taking out of use. Each O2S pull writes 1 row with its counts. 156 audit calls in all. Notices, re-approval items, recipe steps and monthly reviews are kept in their own tables, beside an action that is audited.</li>
     <li>The role and right counts on this page (39 and 26 for O2S, 51 for C2M) come from 2 read-only checks of the code on 5 December 2026 and were not recounted by hand.</li>
   </ul>
 </section>
 
 <footer>
-  Sources inside VAN Systems: docs/ACCESS-MODEL.md, docs/ROLES-DESIGN.md, docs/PLATFORM-DESIGN.md, docs/SECURITY-REGISTER.md, server.js, apps/o2s (o2s.html, o2s-rolesvc.js), apps/c2m (c2m-routes.js, c2m-access.js). Outside sources are linked in the table above.
+  Sources inside VAN Systems: docs/ACCESS-MODEL.md, docs/ROLES-DESIGN.md, docs/PLATFORM-DESIGN.md, server.js, apps/o2s (o2s.html, o2s-rolesvc.js), apps/c2m (c2m-routes.js, c2m-access.js). Outside sources are linked in the table above.
 </footer>
 
 <section><details><summary>Mermaid source of this tab's diagrams</summary><pre class="msrc"></pre></details></section></main></div></section>

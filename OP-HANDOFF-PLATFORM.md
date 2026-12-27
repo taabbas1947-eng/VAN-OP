@@ -1820,3 +1820,76 @@ Update, same day: point (a) under "Left" is done by the O2S session (its D-438):
 - Checked: 1 independent review of version 2 (11 points; 1 not upheld, on the 2007 study; the rest corrected); the corrected text had no second review. 3 diagrams of the tab draw; no sideways scroll on desktop, and on phone width before the last text corrections.
 - Next: Tahir on decision 1 (12 services and 1 common core), then publishing.
 - Files changed: the draft and this file.
+
+## 27 Dec 2026 (fourth entry), MODULE: PLATFORM: the long-term view tested against a full finance system; draft is now version 3 (NOT PUBLISHED, NOT PUSHED, nothing built)
+
+- **Goal stated by Tahir, 27 Dec 2026:** HR does salary, advance, loan, deduction and tax, and all of it ends as entries in the accounts. VAN will in the end have its own full accounting (GL) app: accounting, reporting, budgeting, auditing, approval of transactions, purchase, sale, stock, BOM, production. He has not decided if it is 1 module or several. The platform must be able to host it. This settles that VAN's own ledger is a goal; when it becomes official is open.
+- He did not say yes or no to "12 shared services and 1 common core".
+- Corrected in the draft: production is daily work, so it left the common core; "balances with customers, suppliers and employees" came in (advances and loans need it). The core is now accounting rules, stock ledger, balances, general ledger. The own ledger is built early in stage 4 and runs beside today's system, not last as the third entry said.
+- Suggested, not ruled: 3 new apps (Purchase, Stores, Finance) on the core; HR and payroll stays its own app and sends totals; BOM is C2M's recipe and packing bill; no production app at first (batch in O2S, material in Stores, recipe in C2M); 8 things to fix in the design now; decisions 10, 11 and 12 (12: VAN and VGreen, 1 system with 2 sets of books).
+- Found: O2S already has the raw material request, CFO approval and receipt (PF-04, and an older path with GRN); whether they move to Purchase is not ruled.
+- Evidence: Microsoft, ERPNext, Frappe HR and Oracle documents, read by a helper; SAP and Odoo not read for this part. Pakistan payroll and tax rules, and the HRMS code, not read.
+- Checked: 1 independent review of version 3 (13 points, corrected); the corrected text had no second review.
+- Files changed: the draft and this file.
+
+## 27 Dec 2026 (fifth entry), MODULE: PLATFORM: RULING, several finance apps on 1 common core; the core designed on paper (NOT PUBLISHED, NOT PUSHED, nothing built)
+
+- **Ruling (Tahir, 27 Dec 2026): "Several, 1 core".** Several apps on 1 common core, not 1 large ERP app. Recorded in `docs/PLATFORM-DESIGN.md`, last section. That the apps are Purchase, Stores and Finance is suggested, not ruled.
+- New tab "Common core" in `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`: how work becomes an entry, 6 checks, 7 records (account, accounting rule, month, entry, entry line, stock line, budget line), and 1 advance, 1 purchase and 1 batch followed to the accounts (13 entries, balance checked by script, made-up amounts). 6 questions for Tahir and Finance.
+- Read from code, not live data: O2S has no record of material or bags used by a batch (by ruling), no supplier, price or received quantity on a receipt, no company or plant on any record; products are joined by brand name; the invoice mark holds the number, not the amount. "Start new financial year" (`startNewYearClean` in `apps/o2s/o2s.html`) deletes orders, shipments, batches and history from the live data, keeps a downloaded snapshot, and restarts DC numbers.
+- **For O2S (its own session, not done here):** before 1 Jul 2027, decide how past years are kept and make document numbers unique across years. Company and plant on each record, and fixed product numbers, can also start before any finance app.
+- Checked: 1 independent accounting review (14 points and a list of open cases). Corrected, or listed under "To confirm" on the page; the corrected text had no second review. Finance and the auditor have not seen it.
+- Files changed: the draft, `docs/PLATFORM-DESIGN.md`, this file.
+
+## 27 Dec 2026 (sixth entry), MODULE: PLATFORM: 3 accounting rulings recorded; reading the current ERP waits for Tahir's sign-in (NOT PUBLISHED, NOT PUSHED)
+
+- **Rulings (Tahir, 27 Dec 2026):** the stock costing method is a setting, average or others; a sale counts when the truck leaves; the CFO approves the list of accounts and 1 named person in Finance prepares it (person not named). Recorded in `docs/PLATFORM-DESIGN.md`, last section, and in the draft's "Common core" tab (example 3 changed: sale and cost entered at the gate, then the invoice).
+- Read at source: Sales Tax Act to 30 June 2026, section 2(44): tax point is delivery or payment, whichever is earlier.
+- He offered browser access to the current ERP, reading only. Its analysis stays in the private folder `ERP/`, never in git; the reading plan is there.
+- Not taken as ruled: whether O2S keeps past years (his "and yes" may have meant only the ERP access).
+- Files changed: the draft, `docs/PLATFORM-DESIGN.md`, this file.
+
+## 27 Dec 2026 (seventh entry), MODULE: PLATFORM: the current ERP read for the common core (NOT PUBLISHED, NOT PUSHED)
+
+- Tahir signed in; read only, nothing changed. The data and the analysis are in the private folder `ERP/discovery/` (files 05 and 06), never in git. No findings are repeated here.
+- "Common core" tab corrected: material used by a batch, and supplier and price of a receipt, already exist in the current ERP under the same batch number, so they are taken over with their history; the tax on a sale is named FED or sales tax; petty cash expenses added to the cases not drawn yet.
+- Files changed: the draft and this file.
+
+## 27 Dec 2026 (eighth entry), MODULE: PLATFORM: 2 facts from Tahir put into the core design (NOT PUBLISHED, NOT PUSHED)
+
+- Tax on sales changes with each Finance Act; today it is FED in sales tax mode. So a tax is a dated setting (name, rate, goods, from, to), never fixed in code.
+- A purchase order is approved on paper by the Finance Manager, the CFO and the COO, against the material request raised in the ERP. ("Fincation manager" in his words; Finance Manager is not confirmed.) Suggested: the same 3 approve on screen.
+- He also ruled: the ERP is read to understand, not to audit.
+- Files changed: the draft, `docs/PLATFORM-DESIGN.md`, this file.
+
+## 27 Dec 2026 (ninth entry), MODULE: PLATFORM: RULING, O2S keeps every past year (O2S's work, not done here; NOT PUSHED)
+
+- **Ruling (Tahir, 27 Dec 2026): "Yes, keep them"**, on: should O2S keep every past year when a new financial year starts. Today `startNewYearClean` in `apps/o2s/o2s.html` clears orders, shipments, batches, stock and history from the live data and restarts document numbers.
+- For O2S, in its own session, before 1 July 2027. Until then nobody presses "Start new financial year".
+- Files changed: `docs/PLATFORM-DESIGN.md`, this file.
+
+## 27 Dec 2026 (tenth entry), MODULE: PLATFORM: managers adding their team, self service and HR, drawn as a new tab (NOT PUBLISHED, NOT PUSHED)
+
+- Asked by Tahir, 27 Dec: the platform as a self-service portal for staff; HR, today a separate app with its own login, to be rethought; a manager adds a team member and gives access to an app, or to an activity in it, inside his authorisation, under tight control; and a study of reference platforms.
+- Read: the 26 Sept, 28 Oct, 5 Dec and 8 Dec rulings; the platform's code; the HRMS code in `E:\HRM` (read only, nothing changed; live system not read); published guides of Microsoft, Oracle, Workday, Salesforce, SailPoint, AWS, Google, Odoo, Frappe HR, NIST, OWASP and ARBAC97. SAP's own pages could not be opened; Saviynt and the ISO text were not read.
+- New tab "People and teams" in the draft: 3 decisions with drawn options (6 diagrams), 9 limits on a manager, stand-in rules, HR link and what happens if HR's list fails, who owns which fact, self-service page, joining, moving and leaving, full list of controls with an order, 5 questions for the CTO.
+- Suggested: 1 B (the manager gives ordinary access from a set list; sensitive access needs a second yes); 2 B (shared sign-in, and HR sends the list of people, no pay or private facts); 3 the platform's first page is the 1 door and HR's screens stay in HRMS.
+- It would change 2 rulings and needs Tahir's yes: 28 Oct (only a System Administrator gives access) and 26 Sept (extra duties kept inside each app).
+- Independent review: 15 points, taken in. No second review of the corrected text. Diagrams drawn at 1280 and 375 px before the corrections.
+- Kept from 8 Dec: nothing of access is built before the CTO's review.
+- Files changed: the draft, `docs/PLATFORM-DESIGN.md`, this file.
+
+## 27 Dec 2026 (eleventh entry), MODULE: PLATFORM: RULING, a manager gives access from a set list (NOT BUILT, NOT PUSHED)
+
+- **Ruling (Tahir, 27 Dec 2026): "Yes, set list"**, on: may managers give ordinary access from a set list, with a second yes for sensitive access. It replaces the "gives access" part of the 28 Oct ruling; extra duties (26 Sept, point 5) move to the platform with it. Recorded in `docs/ACCESS-MODEL.md`, last section, and marked in the draft.
+- Open: decisions 2 (HR link) and 3 (self-service page); the 9 limits in detail; publishing the new tabs for the CTO's review.
+- When publishing: revise the lines of the older Access control tab that belong in the security register, not on a public page.
+- Files changed: `docs/ACCESS-MODEL.md`, `docs/PLATFORM-DESIGN.md`, the draft, this file.
+
+## 27 Dec 2026 (twelfth entry), MODULE: PLATFORM: design page PUBLISHED for the CTO's review (REPO NOT PUSHED)
+
+- Published on Tahir's word ("Yes, publish"): the page "VAN Platform: Access Control and Master Data", same link, https://claude.ai/artifact/9mnagdQqnbrNyZaymNDgoC, version `1798392012-21ae` (replaces `1796732478-5541`). 3 new tabs: Long-term view, Common core, People and teams. It is public.
+- The older tabs Access control and Access design were reworded in part; the reasons are in `docs/SECURITY-REGISTER.md`. The page as it was stays in `docs/design/VAN-Platform-Access-Control-and-Master-Data.html`.
+- What is published is `docs/design/VAN-Platform-Design-DRAFT-27-Dec-2026.html`, byte for byte. Checked before publishing: 7 tabs, 28 diagrams drawn, 0 sideways scroll. The page was not opened again at its public address.
+- Next: Tahir holds the review with the CTO (tab People and teams, 5 questions) and gives the answers; then stage 1 of the access model may start (ruling of 8 Dec). Open for Tahir: HR link, self-service page, the 12 services.
+- Files changed: the draft, `docs/SECURITY-REGISTER.md` (S-32), this file.

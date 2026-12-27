@@ -623,3 +623,19 @@ on 8 Dec and is a tab of the design page; its comments were lost.)
 **Not confirmed / open for Tahir:** several roles per person;
 whether head office is its own level; approval limits as amounts per duty; which roles need a second approver
 and who approves; how often access is reviewed; when HRMS becomes the source of people.
+
+## Ruling of 27 December 2026: a manager may give access from a set list (not built)
+
+Owner: Tahir (COO). Design: the platform design draft, tab "People and teams" (`docs/design/`).
+
+1. **Ruled (Tahir, 27 Dec 2026: "Yes, set list"):** a manager may give ordinary access to the manager's own team,
+   from a list set for that manager. Sensitive access needs a second yes.
+2. **What it replaces:** the part of the 28 October 2026 ruling that only a System Administrator **gives** roles.
+   Unchanged: only a System Administrator creates roles, sets their rights and writes the managers' lists.
+3. **What follows from it, as told to Tahir before his yes:** extra duties move from each app (26 September 2026,
+   point 5) to the platform and carry an end date.
+4. **Until it is built, every rule above stands** and only a System Administrator gives access. The build waits for
+   the CTO's review (ruling of 8 December 2026).
+
+**Suggested, not ruled:** the 9 limits in detail, the rules for a stand-in, which access counts as sensitive, the
+second owner of each app, a review every 6 months, which managers get a list and what is on each.

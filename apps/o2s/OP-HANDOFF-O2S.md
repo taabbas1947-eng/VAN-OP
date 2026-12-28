@@ -10183,3 +10183,21 @@ MODULE O2S. Tahir asked for the 3 together: ask once about each, build, test, re
 - Walked at phone size as Production and Production Manager on a copy of the data, from a Today card for the base Pack sheet. Not on a real phone, keyboard or login.
 - Known, left: red fields only on the 2 Pack sheets (not Divert, trucks or other forms); the second-tap warnings and read-back are as before; a sheet with picks made only by plain buttons and no field does not ask.
 - State: committed, not pushed. Next: after the push, look at the live Pack sheet as Ali Raza and Majid through the preview, read only.
+
+## 28 Dec 2026: build 2026-12-28c, the live look at X1 to X3 and 2 fixes
+
+**Module:** O2S. **Pushed:** 28b pushed and confirmed live. 28c committed, **not pushed**.
+
+**Live look, read only, through Preview as, at laptop width:** Ali Raza (Production) and Abdul Majid (Production Manager).
+Pack from base: red fields, red quantity, "Discard what you typed?" with Keep typing, Esc and Discard all worked. The order-line Pack form showed its red fields. Nothing was saved (my tab blocked every write; the 1 save call stopped was the "I'm on it" mark a card button makes when it opens a form).
+
+**2 faults found and fixed in 28c** (o2s.html, tests/pfields1228b.test.js, System documentation tests.json):
+- With the mouse over a PO or bag number card, the general button colour made it unreadable. Older than 28b.
+- On the order-line Pack form, a closed-short sentence stood in its box and again in red. From 28b.
+
+**Checks:** 242 files, 23,084 passed, 3 known date failures. 2 independent reviews: no data risk; 1 colour fault in the fix (picked card in a red field), fixed and checked on the screen, not reviewed again.
+
+**Not done:** phone width and a real phone on live (Chrome would not narrow the window). Preview as does not show the change note.
+Seen, not changed: "Only 1 whole packs" and "needs 1 packs" wording.
+
+**Next:** after the push, check 28c live. X4 to X15 when Tahir asks.

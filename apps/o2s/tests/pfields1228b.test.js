@@ -57,4 +57,10 @@ ok('the grey area asks, Cancel does not', /event\.target===this&&!window\._kamWe
 ok('both Pack buttons go through the red fields', /onclick="pfPress\('pack'\)">Pack/.test(html) && /onclick="pfPress\('pq'\)">Pack/.test(html));
 ok('every field a problem can name has a place on the sheet', ['batch', 'brand', 'po', 'qty', 'bag', 'date', 'shift', 'incharge', 'mfg', 'price'].every(k => html.indexOf('data-pf="' + k + '"') >= 0));
 ok('the Guide says it', html.indexOf('<h3>Typed work, and red fields on Pack</h3>') >= 0);
+/* 28c, found on the live screens: a sentence the sheet already says in a box is not said again in red, and a card keeps its own colours under the mouse */
+{ const added = [], fld = { classList: { add: c => added.push(c), remove() {} }, querySelector: () => null, insertBefore: n => added.push(n.textContent) };
+  const root = { getAttribute: () => 'pq', querySelector: s => s === '[data-pf="date"]' ? fld : null, querySelectorAll: s => s === '#pkBb,.note.warn' ? [{ textContent: 'This line was closed short.' }] : [] };
+  w.__root = root; run("var __pp=packProblems; packProblems=function(){ return {date:'This line was closed short.'}; }; $('modal').querySelector=function(){ return __root; }; document.createElement=document.createElement; pqForm.pfTried=true; pfMark();");
+  ok('the date is red, and the words already in the box are not written twice', added.join('|') === 'pfbad', added.join('|')); run('packProblems=__pp;'); }
+ok('a picked, a red and a plain card keep their own colour under the mouse', html.indexOf('button.pkc:hover{background:var(--panel)') >= 0 && html.indexOf('button.pkc.on:hover{background:var(--navy-50)') >= 0 && html.indexOf('.pfbad button.pkc:not(.on):hover{background:var(--red-50)') >= 0);
 report(NAME); } catch (e) { console.log('CRASH', e && e.stack); process.exit(1); } })();

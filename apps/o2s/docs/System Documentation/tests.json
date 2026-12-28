@@ -1507,9 +1507,9 @@
        ],
        [
         "pfields1228b.test.js",
-        "X1 to X3: discard question, Pack red fields, red quantity",
+        "X1 to X3: discard question, Pack red fields, red quantity; 28c: no sentence twice, cards readable under the mouse",
         "R-101",
-        "19 passed, 0 failed (fails on 28a)"
+        "21 passed, 0 failed (19 fail on 28a; the 2 checks of 28c fail on 28b)"
        ]
       ]
      }

@@ -1521,7 +1521,7 @@
         "btn1228g.test.js",
         "Which buttons are red, Close or Cancel by the kind of box, Back to a step kept, red set below a line, Guide",
         "R-103",
-        "14 passed, 0 failed (fails on 28f)"
+        "15 passed, 0 failed (fails on 28f; the 29a check fails on 28g)"
        ]
       ]
      }

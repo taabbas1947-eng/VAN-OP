@@ -10253,3 +10253,7 @@ origin/main = 18db880; live BUILD_ID 2026-12-28f. Preview as majid in a 375px fr
 btnMark (with the 28f observer): refuse, remove, cancel-a-record and reversal buttons are red-outlined and below a line in a box; Approve beside them is blue. The button that only shuts a box is Cancel when it has something to type, Close when it is read or approved, or keeps a draft (data-keeps). Back to a step kept.
 **Checks:** 244 files, 23,154 passed, 3 known date failures; tests/btn1228g 14. 1 review (data and design), findings fixed; those fixes not reviewed again. Move box drawn on phone, measured on laptop width; a few other boxes listed. Not every box opened.
 **Next:** push, then check live.
+
+## 29 Dec 2026: 28g pushed and checked live; build 2026-12-29a
+
+origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form box Cancel, read boxes Close; a stock move that cannot be approved showed Cancel beside Refuse (red). Fixed in 29a: beside Refuse only a button already called Cancel stays Cancel. btn1228g 15; suite after midnight: 3 old date failures, plus latepo/truevals/recq which pass with the clock at noon. 29a not reviewed separately (a 4-line rule). Committed, **not pushed**.

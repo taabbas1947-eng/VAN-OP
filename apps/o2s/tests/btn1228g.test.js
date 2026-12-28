@@ -22,7 +22,8 @@ eq('a box to approve says Close, red and blue marked', run([btn('Cancel', 'close
 eq('a shut that also drops the form is renamed', run([btn('Back', 'cbForm=null;closeModal()'), btn('Later', 'closeModal();render()')], false), ['Close', 'Close']);
 eq('a Back to the step before is kept', run([btn('Back', 'mpGo(1)'), btn('Back', 'bpForm.back=false;renderPRSheet()'), btn('Back', 'closeModal();openOrder(1)')], true), ['Back', 'Back', 'Back']);
 eq('a button outside the foot of a box keeps its name', run([btn('Later', 'closeModal()', false)], false), ['Later']);
-eq('a box where a reason is typed before Refuse says Cancel', run([btn('Later', 'closeModal()'), btn('Refuse', 'r()')], true), ['Cancel', 'Refuse[dgr]']);
+eq('a step opened to type the reason keeps its Cancel', run([btn('Cancel', 'closeModal()'), btn('Refuse', 'r()')], true), ['Cancel', 'Refuse[dgr]']);
+eq('29a: a decision box without Approve says Close, not Cancel', run([btn('Close', 'closeModal()'), btn('Refuse', 'r()')], true), ['Close', 'Refuse[dgr]']);
 this_keeps.add('Back'); eq('a box that keeps what was typed says Close', run([btn('Back', 'closeModal()'), btn('Save', 's()')], true), ['Close', 'Save']); this_keeps.delete('Back');
 eq('reversals are red too', ['Do not approve', 'Discard', 'Reverse…', 'Withdraw…', 'Undo invoiced', '✕ remove', '✕ Close', 'Reversed'].map(t => c.btnKind(t)), ['dgr', 'dgr', 'dgr', 'dgr', 'dgr', 'dgr', '', '']);
 ok('the 4 boxes that keep a draft say so', (html.match(/ data-keeps>/g) || []).length >= 4);

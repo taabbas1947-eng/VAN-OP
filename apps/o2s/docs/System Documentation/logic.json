@@ -6232,7 +6232,7 @@
      "p": "A button whose words start with Refuse, Reject, Remove, Delete, Void, Discard, Reverse, Withdraw, Undo invoiced or Do not approve, or say Cancel the request, truck, complaint, case or shipment, has a red outline. In a box it is placed below a line, and Approve beside it is blue."
     },
     {
-     "p": "A button at the foot of a box that only shuts it is named Cancel when the box has a field to type or pick, and Close otherwise, or when the box has Approve or a Cancel action, or keeps what was typed. A Back that goes to the step before keeps its name. Only looks and names change; what each button does is as before."
+     "p": "A button at the foot of a box that only shuts it is named Cancel when the box has a field to type or pick, and Close otherwise, or when the box has Approve or a Cancel action, or keeps what was typed. Beside Refuse or Reject, only a button that was already called Cancel stays Cancel. A Back that goes to the step before keeps its name. Only looks and names change; what each button does is as before."
     }
    ]
   }

@@ -10213,3 +10213,10 @@ Choosing the base batch fills only the whole packs that fit, counted before any 
 **Checks:** 242 files, 23,096 passed, 3 known date failures. 2 independent reviews found the rounding fault in the first version (half-litre and odd pack sizes) and it is fixed with tests; the last small changes are not reviewed again. Screen drawn at phone size on copied data.
 **Open, not changed:** the sheet "Record the packing against a batch" (Correct a record) can still pre-fill a part pack, e.g. 0.4, and saving refuses it. Older than X1 to X3.
 **Next:** after the push, check live. X4 to X15 when Tahir asks.
+
+## 28 Dec 2026: 28d pushed and checked live
+
+**Module:** O2S. Tahir pushed `2d7f67f`. Looked at on live through Preview as majid, read only, laptop width: Today, Pack from base, the Tervalis Plus card, then both batches.
+VB26004 (400 L, 1,000 L pack): box empty, "Not one whole pack fits: 400 L left in batch VB26004, 1 pack is 1,000 L." VB26005 (4,600 L): box filled with 4 packs. Packing log stayed at 596 rows.
+**Seen, not explained:** just after the push the site was slow (health check 17 s once, the screen stayed on Loading for more than a minute); later health 0.5 s and the screen opened in about 40 s or less.
+This entry is not committed yet; it goes with the next O2S commit.

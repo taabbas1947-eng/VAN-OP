@@ -63,4 +63,21 @@ ok('the Guide says it', html.indexOf('<h3>Typed work, and red fields on Pack</h3
   w.__root = root; run("var __pp=packProblems; packProblems=function(){ return {date:'This line was closed short.'}; }; $('modal').querySelector=function(){ return __root; }; document.createElement=document.createElement; pqForm.pfTried=true; pfMark();");
   ok('the date is red, and the words already in the box are not written twice', added.join('|') === 'pfbad', added.join('|')); run('packProblems=__pp;'); }
 ok('a picked, a red and a plain card keep their own colour under the mouse', html.indexOf('button.pkc:hover{background:var(--panel)') >= 0 && html.indexOf('button.pkc.on:hover{background:var(--navy-50)') >= 0 && html.indexOf('.pfbad button.pkc:not(.on):hover{background:var(--red-50)') >= 0);
+/* 28d, found on the live screens: choosing the base batch never fills in a part pack */
+{ const pick = size => { run("state=Object.assign(state,JSON.parse(JSON.stringify(__st))); state.orders[0].lines[0].pack="+size+"; state.orders[0].lines[0].ordered=10000; state.batches=[{id:'BK',kind:'bulk',base:'Enrich',batchNo:'BK-1',plannedKg:400,producedKg:400,packedKg:0,status:'open',openedDate:evToday(),lots:[{id:'LK',qty:400,date:evToday(),coa:{status:'approved',certifiedKg:400}}]}]; state.packingLog=[]; _plMemo=null; packForm={bid:'',base:'Enrich',brand:'Enrich',oid:'O1',lid:'A',kg:'',packDate:evToday(),shift:'',incharge:'',printedMfg:''}; packPickBase('BK');");
+    return [run('packForm.bid'), String(run('packForm.kg')), run("packFitHTML('pack').replace(/<[^>]*>/g,'')")]; };
+  let r = pick(1000); eq('not one whole pack in the batch: the box stays empty', [r[0], r[1]], ['BK', '']);
+  ok('and the sheet says why', /^Not one whole pack fits: 400 Kg left in batch BK-1, 1 pack is 1,000 Kg\.$/.test(r[2]), r[2]);
+  r = pick(150); eq('2 whole packs fit: 300 Kg is filled in, not 400', [r[0], r[1]], ['BK', '300']);
+  run("state.orders[0].lines[0].ordered=100; packPickBase('BK');"); ok('when the PO needs less than 1 pack it says that', /the PO still needs only 100 Kg, 1 pack is 150 Kg\./.test(run("packFitHTML('pack').replace(/<[^>]*>/g,'')")) && String(run('packForm.kg')) === ''); }
+/* 28d review: half-litre and odd pack sizes, and Kg with decimals, are counted before any rounding */
+{ const pick = (size, have, need) => { run("state=Object.assign(state,JSON.parse(JSON.stringify(__st))); state.orders[0].lines[0].pack="+size+"; state.orders[0].lines[0].ordered="+need+"; state.batches=[{id:'BK',kind:'bulk',base:'Enrich',batchNo:'BK-1',plannedKg:"+have+",producedKg:"+have+",packedKg:0,status:'open',openedDate:evToday(),lots:[{id:'LK',qty:"+have+",date:evToday(),coa:{status:'approved',certifiedKg:"+have+"}}]}]; state.packingLog=[]; _plMemo=null; packForm={bid:'',base:'Enrich',brand:'Enrich',oid:'O1',lid:'A',kg:'',packDate:evToday(),shift:'',incharge:'',printedMfg:''}; packPickBase('BK');");
+    return [String(run('packForm.kg')), run("packFitHTML('pack').replace(/<[^>]*>/g,'')")]; };
+  eq('0.5 L packs: 25 fit a need of 12.5, not 26', pick(0.5, 500, 12.5)[0], '12.5');
+  eq('20.4 Kg packs: 3 fit 61.2 Kg, not 2', pick(20.4, 61.2, 1000)[0], '61.2');
+  eq('a need of 10.25 takes 41 packs of 0.25', pick(0.25, 500, 10.25)[0], '10.25');
+  let r = pick(400, 399.6, 1000); eq('399.6 Kg does not make a 400 Kg pack', r[0], '');
+  ok('and the note shows the true figures', /399\.6 Kg left in batch BK-1, 1 pack is 400 Kg\./.test(r[1]), r[1]);
+  ok('a batch short by under half a Kg is named, not the PO', /999\.6 Kg left in batch BK-1, 1 pack is 1,000 Kg\./.test(pick(1000, 999.6, 1000)[1]), pick(1000, 999.6, 1000)[1]);
+  r = pick(0.5, 0.4, 100); ok('a half size is not written as 1', /1 pack is 0\.5 Kg\./.test(r[1]) || r[1] === '', r[1]); }
 report(NAME); } catch (e) { console.log('CRASH', e && e.stack); process.exit(1); } })();

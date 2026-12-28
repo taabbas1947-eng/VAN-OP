@@ -10201,3 +10201,15 @@ Pack from base: red fields, red quantity, "Discard what you typed?" with Keep ty
 Seen, not changed: "Only 1 whole packs" and "needs 1 packs" wording.
 
 **Next:** after the push, check 28c live. X4 to X15 when Tahir asks.
+
+### 28c pushed and checked live (read only, as Abdul Majid)
+Closed-short sentence: shown once, date red. Bag card under a real mouse: readable. Nothing saved.
+**Open, asked to Tahir:** Pack from base can open with a part pack already in the box (0.4 packs of 1,000 L from a 400 L batch), which is red at once. The pre-fill is older; the red on opening is from X3. Proposed: leave the box empty and say not one whole pack fits.
+
+## 28 Dec 2026: build 2026-12-28d, Pack never fills in a part pack
+
+**Module:** O2S. Tahir: "Fix it". Committed, **not pushed**.
+Choosing the base batch fills only the whole packs that fit, counted before any rounding; if not 1 fits, the box stays empty and the note says why (packPickBase, packFitHTML in o2s.html; System documentation; tests/pfields1228b, 32 checks).
+**Checks:** 242 files, 23,096 passed, 3 known date failures. 2 independent reviews found the rounding fault in the first version (half-litre and odd pack sizes) and it is fixed with tests; the last small changes are not reviewed again. Screen drawn at phone size on copied data.
+**Open, not changed:** the sheet "Record the packing against a batch" (Correct a record) can still pre-fill a part pack, e.g. 0.4, and saving refuses it. Older than X1 to X3.
+**Next:** after the push, check live. X4 to X15 when Tahir asks.

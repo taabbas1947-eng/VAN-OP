@@ -25187,6 +25187,25 @@
      "p": "Screen faults X5 (4 names for one close button) and X6 (Refuse and Remove look like Approve) of the audit of 16 Dec 2026. Option 2 of 3 drawn: red outline, below a line (not chosen: red outline only; solid red)."
     }
    ]
+  },
+  {
+   "id": "D-502",
+   "title": "A price that does not match is asked as 1 question (2026-12-29b)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn holdPrice, holdAsk, holdStep, holdSave",
+    "fn releaseQaHold",
+    "tests/hold1229b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "The Production Manager could not tell how to solve a held lot: the card gave words and 1 button, the button changed nothing, and QA found the same difference again. Option 2 of 3 drawn: tap the right price (not chosen: show both numbers with 2 buttons; a 2 step form)."
+    }
+   ]
   }
  ]
 }

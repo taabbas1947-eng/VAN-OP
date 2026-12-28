@@ -10257,3 +10257,12 @@ btnMark (with the 28f observer): refuse, remove, cancel-a-record and reversal bu
 ## 29 Dec 2026: 28g pushed and checked live; build 2026-12-29a
 
 origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form box Cancel, read boxes Close; a stock move that cannot be approved showed Cancel beside Refuse (red). Fixed in 29a: beside Refuse only a button already called Cancel stays Cancel. btn1228g 15; suite after midnight: 3 old date failures, plus latepo/truevals/recq which pass with the clock at noon. 29a not reviewed separately (a 4-line rule). Committed, **not pushed**.
+
+## RESUME HERE - 29 Dec 2026, build 29b: "Which price is right?" (D-502, R-099) - committed, NOT pushed
+
+- Module: O2S. Files: o2s.html, System Documentation (logic, decisions, tests), tests/hold1229b (new), today.test (1 named exception: the bag price on the held lot), srvwait1217h (22 sheets).
+- Case: Majid could not tell how to solve held lot NS26006 (bag 5,000, record 3,750). Tahir picked option 2.
+- A lot held only for a price difference asks which price is right. Answers: correct O2S (list price, not on a truck, via Correct a record) and send to QA; bags changed and send to QA; ask the CFO. CFO says wrong, or QA takes the question back: the hold returns.
+- Batch number and date faults are now recorded in the hold's fail list; older holds are checked against their inspection. The batch box shows Close, not Cancel.
+- Tests: 245 files; only the 3 old date failures and the midnight-5 am ones (latepo, truevals, recq) that pass on a noon clock. 2 independent reviews, then 1 re-review; all must and should fixes done except: the blue "price on the bag is right" button stays as drawn (1 person may correct, logged in the corrections register).
+- After push: walk Majid's screen live (read only). If he already corrected NS26006 by hand, there is no card to see.

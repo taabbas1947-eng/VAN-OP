@@ -6235,6 +6235,31 @@
      "p": "A button at the foot of a box that only shuts it is named Cancel when the box has a field to type or pick, and Close otherwise, or when the box has Approve or a Cancel action, or keeps what was typed. Beside Refuse or Reject, only a button that was already called Cancel stays Cancel. A Back that goes to the step before keeps its name. Only looks and names change; what each button does is as before."
     }
    ]
+  },
+  {
+   "id": "LG-82",
+   "title": "A lot held for the price on the bags",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-099"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn holdPrice, holdAsk, holdStep, holdSave",
+    "fn releaseQaHold",
+    "tests/hold1229b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "When the only fault is that the price on the bags differs from O2S, the job asks which price is right and shows both."
+    },
+    {
+     "p": "Price on the bags right: if the packing record carried the wrong price and may be corrected, it is corrected through Correct a record (reason: keying error) and the lot goes back to QA. If the price is the PO price, or the run cannot be corrected, the CFO is asked. Price in O2S right: the person says what was done to the bags and the lot goes back to QA. Asked CFO: the hold becomes the question, the run cannot go on a truck or be inspected until the answer."
+    },
+    {
+     "p": "Any other fault on the same lot (also the batch number or the dates), a pack size, or a QCM hold: as before. The card shows what QA wrote. If the CFO says the price is wrong, or QA takes the question back, the lot is on hold again. Nothing is saved if the lot changed while the box was open."
+    }
+   ]
   }
  ]
 }

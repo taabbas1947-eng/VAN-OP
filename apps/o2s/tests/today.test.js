@@ -160,7 +160,8 @@ ok('a job with several lines opens in place (details), not on another screen', /
 ok('the button on a job is the app\'s own action for the item, after the taken-by mark', /tdTake\(.*?\);'\+one\.act\+'"/.test(grab('tdCardHTML')) && /tdTake\(.*?\);'\+it\.act\+'"/.test(grab('tdRowHTML')));
 ok('done today comes from the action log', /state\.actionLog/.test(grab('tdDoneToday')) && /tdDoneToday\(\)/.test(st));
 ok('an empty queue is not a blank screen', /Your list is clear/.test(st) && /tdPlantPulse/.test(st));
-ok('no price is ever rendered on Today', !/price/i.test(st + grab('tdCardHTML') + grab('tdRowHTML') + grab('tdPlantPulse') + grab('tdDoneToday')));
+/* 29b (D-502): 1 exception, by name - the price printed on the bag, on the Production Manager's held lot (Tahir, option 2). No PO or invoice price. */
+ok('no price is ever rendered on Today', !/price/i.test((st + grab('tdCardHTML') + grab('tdRowHTML') + grab('tdPlantPulse') + grab('tdDoneToday')).replace(/holdPrice/g,'')));
 ok('Today has its own stylesheet', /<style id="td-css">/.test(html));
 
 /* ================= 8. IT SHIPS ================= */

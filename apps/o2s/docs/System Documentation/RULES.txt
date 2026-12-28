@@ -98,3 +98,4 @@ R-097	Bad bags in a lot, and pouches wasted during packing
 R-098	A new financial year
 R-099	The price and pack size on the bag
 R-100	Which date is wrong?
+R-101	Typed work, and red fields on Pack

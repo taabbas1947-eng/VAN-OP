@@ -94,7 +94,7 @@ ok('the job has its next step', /'Big pack run':''/.test(html));
 ok('the job has an owner in the Guide', /'Big pack run':'Production Manager'/.test(html));
 ok('the job has its stage', /lb==='Yield short'\|\|lb==='Big pack run'/.test(html));
 ok('the 5 screens show the confirm box (3 live, 2 correction)', (html.match(/packConfirmBlock\('/g) || []).length === 5);
-ok('the 3 entries are gated', (html.match(/packConfirmGate\(/g) || []).length === 6); /* 1 definition + 3 entries + 2 correction paths */
+ok('the 3 entries are gated', (html.match(/packConfirmGate\(/g) || []).length === 7); /* 1 definition + 3 entries + 2 correction paths + the red fields of 28b */
 ok('the 3 entries store the extras', (html.match(/packRowExtras\(/g) || []).length === 6);
 
 /* the Guide and the changelog move with the flow (CLAUDE.md, 24 Sep rule) */

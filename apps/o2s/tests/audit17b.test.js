@@ -72,7 +72,7 @@ const two = () => ({ batches: [B(), B({ id: 'B2', batchNo: 'HG26041', packedKg: 
 }
 { const pm = H.grab('renderPackModal'), dp = H.grab('doPack'), op = H.grab('openPack');
   ok('the sheet opens with no batch (a stand-in keeps the base), Pack waits for the pick', /const b=_b0\|\|\{id:'',base:packForm\.base,batchNo:'',kind:'bulk'\}/.test(pm) && /base batch <b>not picked yet<\/b>/.test(pm));
-  ok('the batch box sits at the top of the sheet when the base batch can be changed', /\$\{packForm\.pickBase\?packBaseField\(_b0\):''\}\n     <div class="fld"><label>1 · Pack into brand/.test(pm));
+  ok('the batch box sits at the top of the sheet when the base batch can be changed', /\$\{packForm\.pickBase\?packBaseField\(_b0\):''\}\n     <div class="fld" data-pf="brand"><label>1 · Pack into brand/.test(pm));
   ok('Pack refuses with no batch picked', /if\(!b\)\{toast\('Pick the base batch you are packing from/.test(dp));
   ok('a sheet opened on 1 base batch starts on it and can be changed', /packForm\.pickBase=packBasePickable\(b\)/.test(op));
   ok('the bag numbers follow the pick (23b)', /bagPickHTML\(_b0,packForm\.packDate\)/.test(pm));

@@ -10172,3 +10172,14 @@ MODULE: O2S. Side session. No code changed, nothing committed. Only this entry w
 - **Checks:** 241 files, 23,049 passed, 3 failed: the known date failures (nl1215a 2, nl1215b 1). truevals1227b, latepo1227a and recq1225g fail only between midnight and 5 am Pakistan time (also on 27h). Walked on the copy of 23 Dec (packed lot VB26004, COA ANP26002-L3, a truck), with phone size pictures.
 - **Known, left:** the lab's new test-sheet flow (v2, not switched on) does not ask the question: fix before switching it on. A failed truck that Production later moves past gets its job, but a lab and Production answering in the same seconds can still leave the question in an odd state (not tried with 2 live tabs). Not seen on a real phone or real login.
 - **Next:** after the push, look live (read only) at the first question to the Production Manager. Then X1 to X15 (X1 and X3 first). Still open: should a truck already planned stop when QA fails its bags for another reason (recommended: yes, separately).
+
+## 28 Dec 2026: build 2026-12-28b, X1, X2, X3 (D-499, R-101)
+
+MODULE O2S. Tahir asked for the 3 together: ask once about each, build, test, review, audit, commit, then look online as the users.
+- X1, option 1: a tap on the grey area, or Esc, on a sheet with something typed or picked asks Discard what you typed?. Cancel and Close as before (mBack, mTouch, mSaved).
+- X2, option 2: the 2 Pack sheets show each problem in red under its field and move to the first (packProblems, pfMark, pfPress). Display only: doPack and submitProdQty are unchanged.
+- X3: found already refused (26b whole packs, 22p read back). My earlier statement that O2S saves 4,200 without saying so was wrong. Tahir chose to also turn it red while typing.
+- Checks: pfields1228b 19/19 (fails on 28a). Full suite 242 files, 23,081 passed, 3 failed (nl1215a 2, nl1215b 1, date-bound, known). 2 independent reviews; their findings fixed; the last fixes are covered by tests and screen walks, not reviewed again.
+- Walked at phone size as Production and Production Manager on a copy of the data, from a Today card for the base Pack sheet. Not on a real phone, keyboard or login.
+- Known, left: red fields only on the 2 Pack sheets (not Divert, trucks or other forms); the second-tap warnings and read-back are as before; a sheet with picks made only by plain buttons and no field does not ask.
+- State: committed, not pushed. Next: after the push, look at the live Pack sheet as Ali Raza and Majid through the preview, read only.

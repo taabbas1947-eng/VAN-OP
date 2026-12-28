@@ -1,7 +1,7 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-28a",
+ "ver": "2026-12-28b",
  "date": "2026-12-28",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
@@ -6140,6 +6140,55 @@
     },
     {
      "p": "A COA with an empty day, a day O2S cannot read, or a lot with no shift date is not judged. Also the other way round: when Production corrects a packing or made date to after an inspection or test that fitted before, the inspector or the lab gets the job Correct the day you wrote. A made date moved to another month changes the Mfg. and Exp. Date of a COA that is not approved; on an approved COA the QCM gets the job A date on a COA is wrong."
+    }
+   ]
+  },
+  {
+   "id": "LG-79",
+   "title": "Closing a box, and the red fields of Pack",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-101"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn mBack, mTouch, mAskGone",
+    "fn packProblems, pfMark, pfPress",
+    "tests/pfields1228b.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "The person does",
+       "O2S does"
+      ],
+      "rows": [
+       [
+        "Taps the grey area or presses Esc on a box with something typed or picked",
+        "Asks Discard what you typed? with Keep typing and Discard"
+       ],
+       [
+        "Does the same with nothing typed",
+        "Closes the box"
+       ],
+       [
+        "Presses Cancel or Close",
+        "Closes at once, as before"
+       ],
+       [
+        "Presses Pack with something missing or wrong",
+        "Red message under each such field; moves to the first; nothing is saved"
+       ],
+       [
+        "Types a quantity that does not fit",
+        "Red message under the quantity at once"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The red fields only show. The save checks of Pack and of Pack on a PO batch are unchanged and still refuse."
     }
    ]
   }

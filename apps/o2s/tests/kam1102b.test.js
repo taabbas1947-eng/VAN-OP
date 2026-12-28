@@ -116,7 +116,7 @@ function mk(role, name) {
 ok('a sample for someone else\'s client is refused', /if\(typeof kamOn==='function'&&kamOn\(\)&&f\.client!=='__new'&&smpCustomers\(\)\.indexOf\(f\.client\)<0\)/.test(grab('smpSubmit')));
 ok('the complaint containment table shows a KAM only his own clients\' rows', /if\(kamOn\(\)\)\{ var _me=/.test(grab('cmpContainSummary')));
 { const b = mk('Supply Chain', 'Saad Jamal'); b.state.actionLog = [{ by: 'Saad Jamal', what: 'x' }]; ok('someone in the action log is not new', b.personFirst().isNew === false); }
-ok('the welcome page cannot be closed by tapping outside it', /onclick="if\(event\.target===this&&!window\._kamWelcomeOpen\)closeModal\(\)"/.test(html) && /window\._kamWelcomeOpen=true;/.test(grab('openKamWelcome')) && /window\._kamWelcomeOpen=false;/.test(grab('kamWelcomeDone')));
+ok('the welcome page cannot be closed by tapping outside it', /onclick="if\(event\.target===this&&!window\._kamWelcomeOpen\)mBack\(\)"/.test(html) && /window\._kamWelcomeOpen=true;/.test(grab('openKamWelcome')) && /window\._kamWelcomeOpen=false;/.test(grab('kamWelcomeDone')));
 /* wiring */
 ok('a KAM is offered only his own clients on New order', /if\(kamOn\(\)&&!_kamCFC\)\{ _kamCFC=1; try\{ return clientsForChannel\(ch\)\.filter\(function\(x\)\{ return x&&kamOwns\(x\.id,null,null,ch\); \}\);/.test(html));
 ok('the KAM field on New order holds only his own name', /\(kamOn\(\)\?\[kamName\(\)\]:/.test(html));

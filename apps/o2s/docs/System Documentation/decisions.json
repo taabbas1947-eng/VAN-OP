@@ -1,7 +1,7 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-28a",
+ "ver": "2026-12-28b",
  "date": "2026-12-28",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
@@ -25128,6 +25128,25 @@
     },
     {
      "p": "A reason must be words: at least 5 letters (3 in Urdu script), not 1 or 2 letters repeated, and not made only of words like ok, okay, okey, none, nil, na, test, acha, theek. It applies to Remarks and late reasons of inspections, late entries that use the same date box, the note before a re-inspection, and It is right on the check page of a COA."
+    }
+   ]
+  },
+  {
+   "id": "D-499",
+   "title": "Typed work is asked about before it is discarded, and Pack marks its fields (2026-12-28b)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-101"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn mBack, mTouch, mAskGone",
+    "fn packProblems, pfMark, pfPress",
+    "tests/pfields1228b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Screen faults X1, X2 and X3 of the audit of 16 Dec 2026. X1: option 1 of 3 drawn, ask before discarding (not chosen: ignore the tap; close and keep). X2: option 2, a red message under each field (not chosen: a list at the top; a list above the button). X3: the over-size quantity was already refused since 26 Nov (whole packs) and 22 Dec (read back); Tahir chose to also show it red while typing."
     }
    ]
   }

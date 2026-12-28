@@ -375,7 +375,7 @@
         "linefix.test.js",
         "Fix it where it happened: packed, dispatched and delivered cannot be typed; packing cannot pass ordered; a reversed lot does not count; Record a packing run refuses a date after today and a refusal moves nothing (record, batch, correction, save); a Night shift may carry tomorrow (21f, D-443).",
         "R-009, R-004",
-        "58 passed, 0 failed (21 Dec 2026, 2026-12-21f; 5 new checks; fails 4 checks on the 21e code)"
+        "75 passed, 0 failed (28 Dec 2026, 2026-12-28e: whole packs only on Record the packing against a batch; a cleared box or 0 saves nothing)"
        ],
        [
         "lotpack.test.js",

@@ -5,7 +5,7 @@
 const H = require('./harness.js');
 const vm = require('vm');
 const { ok, eq, report, grab } = H;
-const FNS = ['packShiftIncBlock', 'packFmt', 'packSizeOf', 'acKey', 'packShiftIncGate', 'packEntryCalc', 'packConfirmGate', 'packShiftTotal', 'packRowExtras', 'packConfirmInner', 'packFormOf', 'packConfirmTick', 'bigPackJobs', 'openBigPack', 'bigPackSeen'];
+const FNS = ['packShiftIncBlock', 'packFmt', 'packSizeOf', 'acKey', 'packShiftIncGate', 'packEntryCalc', 'lfCap', 'lfDefaultKg', 'lfTypedKg', 'lfShortSay', 'packConfirmGate', 'packShiftTotal', 'packRowExtras', 'packConfirmInner', 'packFormOf', 'packConfirmTick', 'bigPackJobs', 'openBigPack', 'bigPackSeen'];
 function mk(over) {
   const sb = Object.assign({ console, unitOf: () => 'Kg/L', PACK_FLAG_KG: 10000, seedPackForBrand: () => 0, bpEsc: x => String(x), fmt: n => Math.round(n).toLocaleString('en-US'), /* the real fmt rounds to a whole number */ toasts: [], logged: [], $: () => ({ innerHTML: '', classList: { add() {} } }),
     toast: m => sb.toasts.push(m), may: () => true, batchLabApproved: () => true, batchPackableKg: b => b.producedKg - b.packedKg, evDateGate: () => null, evToday: () => '2026-10-15', evStamp: () => ({}),

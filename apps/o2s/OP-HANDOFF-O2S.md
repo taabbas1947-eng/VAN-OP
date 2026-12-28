@@ -10220,3 +10220,11 @@ Choosing the base batch fills only the whole packs that fit, counted before any 
 VB26004 (400 L, 1,000 L pack): box empty, "Not one whole pack fits: 400 L left in batch VB26004, 1 pack is 1,000 L." VB26005 (4,600 L): box filled with 4 packs. Packing log stayed at 596 rows.
 **Seen, not explained:** just after the push the site was slow (health check 17 s once, the screen stayed on Loading for more than a minute); later health 0.5 s and the screen opened in about 40 s or less.
 This entry is not committed yet; it goes with the next O2S commit.
+
+## 28 Dec 2026: build 2026-12-28e, Record the packing starts with whole packs only
+
+**Module:** O2S. Tahir: "Fix part-pack sheet". Committed, **not pushed**.
+History and fix, Record the packing against a batch, starts with the whole packs missing from the records; if not 1 fits, the box is empty and the sheet says why. A cleared box or a typed 0 now saves nothing (before, it saved the pre-filled figure), and the saved message no longer says line and records agree when a part is left.
+**Checks:** 242 files, 23,114 passed, 3 known date failures; tests/linefix.test.js 75. 3 review runs: found the 0 / cleared box save, wording, the float slack, and then a false warning that my own fix had made; all fixed with tests. The last brace fix was not reviewed again. Screen drawn at phone size on copied data (the line's packed figure altered); not checked live.
+**Open, not changed:** typing 1 pack when less than 1 pack can be recorded shows "1 packs" and the save then says "At most".
+**Next:** after the push, check live.

@@ -423,7 +423,7 @@
    ],
    "blocks": [
     {
-     "p": "Packs = round2(Kg packed / pack size). Pack size = the PO line's pack, else the product catalogue's pack. Whole when |packs - round(packs)| < 0.001. From 2026-11-26b (D-380) the person types whole packs and Kg = packs x pack size; a part pack is refused, and so is any excess over the batch, PO line or pool limit (the tick is retired). No pack size: Kg/L is typed and the entry saves without packs."
+     "p": "Packs = round2(Kg packed / pack size). Pack size = the PO line's pack, else the product catalogue's pack. Whole when |packs - round(packs)| < 0.001. From 2026-11-26b (D-380) the person types whole packs and Kg = packs x pack size; a part pack is refused, and so is any excess over the batch, PO line or pool limit (the tick is retired). No pack size: Kg/L is typed and the entry saves without packs. From 2026-12-28e, Record the packing against a batch starts with floor(missing Kg / pack size) whole packs, where missing = the lesser of packed less records and ordered less records; 0 leaves the box empty, says why, and saves nothing. A cleared box or a typed 0 saves nothing."
     },
     {
      "table": {

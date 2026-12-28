@@ -49,8 +49,9 @@ const sb = { console, toasts: [], saved: 0, corr: [],
                  { id: 'PKU', po: 'P-UND', lid: 'L4', brand: 'NPK', kg: 50, shipKg: 50, insKg: 50, date: '2026-07-03' }],
     shipments: [{ po: 'P-VMG', lid: 'L1', brand: 'V-Mg', kg: 150, dispCounted: true, stage: 'delivered', delivered: '2026-08-02' },
                 { po: 'P-UND', lid: 'L4', brand: 'NPK', kg: 50, dispCounted: true, stage: 'delivered', delivered: '2026-07-20' }] } };
+sb.packConfirmRefresh = () => {};
 vm.createContext(sb); vm.runInContext(require('./harness.js').grab('localDateOf'), sb);
-vm.runInContext(['lineFixBases', 'lotsFor', 'saleLeft', 'lineFacts', 'lineLostKg', '_movedInMapBuild', '_movedInMap', 'lineOverUsed', 'lineIssues', 'lineFixRows', 'lineHistory', 'lineCause', 'lineFixOpen', '_lfCtx', '_lfGuard', 'lineFixRecord', 'evTomorrow', 'dfDateRefusal21e', 'lineFixCut', 'lineFixDate', 'lineFixList', 'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packShiftTotal', 'packRowExtras', 'packShiftIncBlock', 'packConfirmBlock', 'packConfirmInner', 'packFormOf', 'packQtyHTML', 'packSetPacks', 'packSizeOf', 'packSizeTxt', '_av'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + H.dfSrc() + '\nvar PACK_FLAG_KG=10000; var lfForm={};', sb);
+vm.runInContext(['lineFixBases', 'lotsFor', 'saleLeft', 'lineFacts', 'lineLostKg', '_movedInMapBuild', '_movedInMap', 'lineOverUsed', 'lineIssues', 'lineFixRows', 'lineHistory', 'lineCause', 'lineFixOpen', '_lfCtx', '_lfGuard', 'lineFixRecord', 'packFitHTML', 'lfCap', 'lfDefaultKg', 'lfTypedKg', 'lfShortSay', 'evTomorrow', 'dfDateRefusal21e', 'lineFixCut', 'lineFixDate', 'lineFixList', 'packShiftIncGate', 'packConfirmGate', 'packEntryCalc', 'packFmt', 'packShiftTotal', 'packRowExtras', 'packShiftIncBlock', 'packConfirmBlock', 'packConfirmInner', 'packFormOf', 'packQtyHTML', 'packSetPacks', 'packSizeOf', 'packSizeTxt', '_av'].map(grab).join('\n') + '\n' + H.bagSrc() + '\n' + H.dfSrc() + '\nvar PACK_FLAG_KG=10000; var lfForm={};', sb);
 const O = po => sb.state.orders.find(o => o.po === po), L = po => O(po).lines[0];
 eq('a reversed lot is not counted as packing', sb.lineFacts(O('P-OVER'), L('P-OVER')).logged, 300);
 eq('the list finds the 3 packing lines', sb.lineFixRows('packing').map(r => r.o.po).join(','), 'P-VMG,P-OVER,P-MAX');
@@ -154,4 +155,30 @@ ok('the history lists the packing, the truck and the corrections', (() => { cons
     ok('...and not for Supply Chain (packing is not its area)', !/Bring packed back|Record the packing/.test(sb._h || ''));
     sb.$ = keep$; }
   sb.state.role = 'COO'; sb.state.dataFixEnabled = true; }
+/* 2026-12-28e: the sheet never starts with a part pack. Names and numbers invented. */
+{ const keep$ = sb.$, el = { innerHTML: '', classList: { add() {}, remove() {} } }; sb.$ = () => el; sb.state.role = 'COO';
+  const run = (po, lid, packed, size) => { sb.state.orders.push({ po, client: 'Client W', lines: [{ id: lid, brand: 'W-Mg', base: 'Mg', pack: size, ordered: 10000, packed, dispatched: 0, delivered: 0 }] });
+    sb.lfForm = {}; sb.lineFixOpen(po, lid, 'rec'); return el.innerHTML; };
+  const box = h => (h.match(/Packs packed[^<]*<\/label><input[^>]*value="([^"]*)"/) || [])[1];
+  let h = run('P-W1', 'W1', 4400, 1000);
+  eq('4,400 missing, 1,000 pack: starts with 4 whole packs', box(h), '4');
+  eq('...and the save takes the same figure', sb.packEntryCalc(sb.lfForm, 'lf').kg, 4000);
+  const n = sb.state.packingLog.length; Object.assign(sb.lfForm, { bid: 'B1', shift: 'Morning', incharge: 'Faisal Nadeem', reason: 'Packed earlier, never logged', date: '2026-09-24', take: false });
+  sb.lineFixRecord(); ok('...it saves 4,000, not 4,400', sb.state.packingLog.length === n + 1 && sb.state.packingLog[0].kg === 4000 && sb.state.packingLog[0].packs === 4);
+  h = run('P-W2', 'W2', 400, 1000);
+  eq('400 missing, 1,000 pack: the box is empty, not 0.4', box(h), '');
+  ok('...and says why', /Not 1 whole pack fits:<\/b> only 400 Kg can be recorded here and 1 pack is 1,000 Kg\. A part pack cannot be recorded\. If nothing more was packed, use Bring packed back/.test(h));
+  const n2 = sb.state.packingLog.length; Object.assign(sb.lfForm, { bid: 'B1', shift: 'Morning', incharge: 'Faisal Nadeem', reason: 'Packed earlier, never logged', take: false }); sb.toasts.length = 0;
+  sb.lineFixRecord(); ok('...the save says the same and writes nothing', /^Not 1 whole pack fits: only 400 Kg can be recorded/.test(sb.toasts.pop()) && sb.state.packingLog.length === n2);
+  sb.lfForm.kg = '1000'; sb.lineFixRecord(); ok('...1 typed pack is still refused: more than is missing', /At most 400/.test(sb.toasts.pop()) && sb.state.packingLog.length === n2);
+  h = run('P-W6', 'W6', 25, 10); const n3 = sb.state.packingLog.length; Object.assign(sb.lfForm, { bid: 'B1', shift: 'Morning', incharge: 'Faisal Nadeem', reason: 'Packed earlier, never logged', date: '2026-09-24', take: false });
+  for (const v of ['0', '']) { sb.packSetPacks('lf', 'kg', v); sb.toasts.length = 0; sb.lineFixRecord(); ok('28e review: ' + (v ? 'a typed 0' : 'a cleared box') + ' saves nothing', /Enter a quantity/.test(sb.toasts.pop()) && sb.state.packingLog.length === n3 && sb.packEntryCalc(sb.lfForm, 'lf').typed === 0); }
+  for (const v of ['0', '-10']) { sb.lfForm.kg = v; const note = sb.packConfirmInner(sb.lfForm, 'lf'); ok('28e re-review: ' + v + ' in the box where packs fit is not called "no pack fits"', !/Not 1 whole pack fits/.test(note) && /Type the number of whole packs packed/.test(note)); }
+  sb.lfForm.kg = ''; sb.toasts.length = 0; sb.lineFixRecord(); ok('28e review: a part left over is not called agreement', /records now add up to 20; the line still says 25/.test(sb.toasts.pop()));
+  h = run('P-W7', 'W7', 9.999, 10); eq('28e review: 9.999 Kg is 1 pack, as the save allows', box(h), '1');
+  h = run('P-W3', 'W3', 1.75, 0.5); eq('half packs: 1.75 missing, 0.5 pack: starts with 3', box(h), '3');
+  h = run('P-W4', 'W4', 0.3 * 3, 0.3); eq('a size with decimals is not rounded down a pack', box(h), '3');
+  h = run('P-W5', 'W5', 400, 0); ok('no pack size: the Kg box keeps the whole figure', /Quantity \(Kg\)<\/label><input type="number" value="400"/.test(h));
+  sb.$ = keep$; }
+ok('the Guide says it', html.indexOf('Record the packing against a batch, under History and fix, likewise starts with whole packs only.') >= 0);
 process.exitCode = report('Fix it where it happened (25b)') ? 1 : 0;

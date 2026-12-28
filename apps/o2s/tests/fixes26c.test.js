@@ -91,7 +91,7 @@ ok('Today includes the yield-short jobs', /yieldShortJobs\(\)\.forEach/.test(gra
 
 /* ---------- a truck that fails inspection: reason required, Supply Chain told (Tahir: Supply Chain re-plans) ---------- */
 { const q = grab('dispQASubmit');
-  ok('a failed inspection needs Remarks (at least 5 characters)', /if\(anyFail && String\(dispQAForm\.remarks\|\|''\)\.trim\(\)\.length<5\)/.test(q));
+  ok('a failed inspection needs Remarks, in words (28a)', /if\(anyFail && !wdWords\(dispQAForm\.remarks\)\)/.test(q));
   ok('...the reason check comes before anything is changed', q.indexOf('trim().length<5') < q.indexOf('s.voided=true'));
   ok('...and the failure is noted for Supply Chain', /dcRejectNote\(rows,String\(dispQAForm\.remarks\|\|''\)\.trim\(\),'qa'\)/.test(q)); }
 { const w = ysWorld('QA Inspector');
@@ -134,7 +134,7 @@ function rwWorld(role, answer) {
   ok('Today: a lot in rework goes to Production and not to the lab until done', /if\(!u\.coa && u\.rework && !u\.rework\.doneAt\)\{ items\.push\(\{role:'Production'[\s\S]{0,300}label:'Rework lot'\}\); return; \}/.test(ai));
   ok('...the lot unit carries its rework', /coa:l\.coa,rework:l\.rework/.test(ai));
   ok('Today: a QA-held lot goes to the Production Manager with the reason', /filter\(p=>p&&p\.qaHold&&!bbHeld\(p\)\)\.forEach\(p=>items\.push\(\{role:'Production Manager'/.test(ai) && /p\.qaHold\.reason/.test(ai)); }
-ok('the Production Manager can clear a hold after fixing it', /state\.role==='Production Manager'/.test(grab('clearQaHold')) && /note\.length<5/.test(grab('clearQaHold')));
+ok('the Production Manager can clear a hold after fixing it', /state\.role==='Production Manager'/.test(grab('clearQaHold')) && /!wdWords\(note\)/.test(grab('clearQaHold')));
 
 /* ---------- delivery: refused / short / damaged recorded (Tahir: record only) ---------- */
 { const c = grab('confirmDelivery'), r = grab('renderDeliveryConfirm');
@@ -188,7 +188,7 @@ ok('the Production Manager can clear a hold after fixing it', /state\.role==='Pr
 /* ---------- a lot failing QA needs a reason; only QA inspects ---------- */
 { const q = grab('lotQASubmit');
   ok('only the QA Inspector (or COO) submits a lot inspection', /^function lotQASubmit\(\)\{ if\(!maySign\('inspection'\)\)/.test(q) && /'inspection':\s*\{[^}]*how:'list', roles:\['QA Inspector','COO'\]/.test(H.html));
-  ok('a failed lot needs Remarks (at least 5 characters), checked before anything is saved', /m==='fail'\)\|\|_lpk\.some\(x=>x\.result==='fail'\)\|\|lotQAForm\.dates==='fail'\) && String\(lotQAForm\.remarks\|\|''\)\.trim\(\)\.length<5/.test(q) && q.indexOf('.length<5') < q.indexOf('p.qa=Object.assign'));
+  ok('a failed lot needs Remarks, in words (28a), checked before anything is saved', /m==='fail'\)\|\|_lpk\.some\(x=>x\.result==='fail'\)\|\|lotQAForm\.dates==='fail'\) && !wdWords\(lotQAForm\.remarks\)/.test(q) && q.indexOf('!wdWords(') < q.indexOf('p.qa=Object.assign'));
   ok('the "QA failed lot" job carries the reason', /p\.qa\.remarks\?\(': \\u201c'/.test(grab('actionItems'))); }
 
 (async () => {

@@ -20,7 +20,7 @@ function mk(p) {
     save: () => { b.saved = (b.saved || 0) + 1; }, closeModal: () => {}, render: () => {}, renderCorrect: () => {}, logAction: () => {} };
   b.toast = m => { b.toasts.push(m); };
   b.recordCorrection = function () { b.reg.push([].slice.call(arguments)); };
-  vm.createContext(b); vm.runInContext(SRC, b); return b; }
+  vm.createContext(b); vm.runInContext(SRC + '\nfunction wdTurn(){ return 0; } function pmvWho(){ return {name:"T"}; }', b); return b; }   /* 28a: tested in whichdate1228a */
 function amend(vals, x, only) { const p = lot(x); const b = mk(p);
   b.correctForm = { type: 'packingLot', id: 'PK1', op: 'AMEND', vals, only: only || null, reasonCode: 'typo', reason: 'Keyed the wrong date at packing' };
   vm.runInContext('correctForm=this.correctForm; applyCorrect(true)', b);

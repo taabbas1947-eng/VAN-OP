@@ -67,7 +67,7 @@ const std1 = () => run("JSON.stringify(state.masters.labTemplates['Potassium Hum
   ok('the batch number cannot be typed', /disabled title="It comes from the lot" value="HG26043-L1"/.test(fs()));
   ok('the item is a choice of this product\'s names', /<option selected>Potassium Humate<\/option><option >Humi Grow<\/option>/.test(fs()) && !/Vital Urea<\/option>/.test(fs()));
   load(); draft('41.0%', '7.3%'); run("coaSet('qcNo','SF 0002')"); ok('a Q.C. No. of another batch', pts().some(p => /^\?Q.C. No. SF 0002 is also on batch HG26002/.test(p)), pts());
-  run("coaSet('qcNo','SF0300'); coaSet('dateOfTest','2026-11-20')"); ok('tested before the lot was made', pts().some(p => /^\?Date of test 2026-11-20 is before the lot was made, 2026-12-01/.test(p)), pts());
+  run("coaSet('qcNo','SF0300'); coaSet('dateOfTest','2026-11-20')"); ok('tested before the lot was made', pts().some(p => /^\?Tested 20 Nov 2026, but the lot was made on 1 Dec 2026/.test(p)), pts());
   run("coaSet('dateOfTest','2030-01-01')"); ok('a date to come must be corrected', pts().some(p => /^!Date of test 2030-01-01 has not come yet/.test(p)), pts());
   await submit(); ok('...the page has no Yes, send it', /has not come yet/.test(fs()) && !/coaChkSend/.test(fs())); await run('coaChkSend()'); eq('...and sending is refused', coa().status, 'draft');
 

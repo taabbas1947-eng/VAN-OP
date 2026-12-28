@@ -1,8 +1,8 @@
 {
  "tab": "schema",
  "title": "Data schemas",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "COO (Tahir)",
  "intro": "O2S keeps all its data in 1 JSON document. Each item below is 1 list in that document (top level or inside a record), with its fields, keys, links, owner and what is kept. Field names are as stored; Required yes means every row written by the current code carries it.",
  "items": [
@@ -8653,6 +8653,142 @@
         "",
         "The batches of it that QA inspected since; the others go on waiting.",
         "savePackInspect"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC-67",
+   "title": "dateAsks (new in 2026-12-28a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Field",
+       "Type",
+       "Required",
+       "Default",
+       "Meaning",
+       "Written by"
+      ],
+      "rows": [
+       [
+        "id",
+        "text",
+        "yes",
+        "DT + time + random",
+        "The question.",
+        "wdAdd"
+       ],
+       [
+        "kind",
+        "text",
+        "yes",
+        "",
+        "pack: a packing date; made: the date of a shift.",
+        "wdSave, wdCoaSave"
+       ],
+       [
+        "from, ref",
+        "text",
+        "yes",
+        "",
+        "lot and the inspection id; truck and the dispatch id; coa and batch id|lot id.",
+        "wdSave, wdCoaSave"
+       ],
+       [
+        "run",
+        "text",
+        "kind pack",
+        "",
+        "The packing run.",
+        "wdSave"
+       ],
+       [
+        "bid, lid",
+        "text",
+        "kind made",
+        "",
+        "The batch and the lot.",
+        "wdCoaSave"
+       ],
+       [
+        "day",
+        "date",
+        "yes",
+        "",
+        "The day of the inspection or test.",
+        "wdSave, wdCoaSave"
+       ],
+       [
+        "was, date",
+        "date",
+        "yes",
+        "",
+        "The day in O2S, and the day it should be.",
+        "wdSave, wdCoaSave"
+       ],
+       [
+        "no, po, brand",
+        "text",
+        "yes",
+        "",
+        "What the job shows.",
+        "wdSave, wdCoaSave"
+       ],
+       [
+        "by, at",
+        "object, time",
+        "yes",
+        "",
+        "Who asked, {name, user, role}, and when.",
+        "wdAdd"
+       ],
+       [
+        "st",
+        "text",
+        "yes",
+        "asked",
+        "asked, yes, no or gone.",
+        "wdAdd, wdDecide, wdCoaSave"
+       ],
+       [
+        "done",
+        "object",
+        "no",
+        "",
+        "{by, user, role, at, why}: the answer.",
+        "wdDecide"
+       ],
+       [
+        "fixed",
+        "object",
+        "no",
+        "",
+        "{by, at, day}: the person corrected their own day.",
+        "wdMine"
+       ],
+       [
+        "turn",
+        "number",
+        "no",
+        "",
+        "1 when Production moved its own date: the question starts as st no.",
+        "wdTurn"
        ]
       ]
      }

@@ -17,7 +17,7 @@ const eq = (n, g, w) => ok(n, g === w, 'got ' + JSON.stringify(g) + ' want ' + J
 const html = H.html;
 const fnSrc = (n) => H.grab(n);
 
-const SRC = H.bagSrc() + '\n' + ['lotBaseNo', 'lotBrandNo', '_uRole', '_pe', 'bpEsc', 'openTwoMonth', 'twoMonthConfirm'].map(H.grab).join('\n') + '\nvar tmForm=null;';
+const SRC = H.whichDateSrc() + '\n' + H.bagSrc() + '\n' + ['lotBaseNo', 'lotBrandNo', '_uRole', '_pe', 'bpEsc', 'openTwoMonth', 'twoMonthConfirm'].map(H.grab).join('\n') + '\nvar tmForm=null;';
 function box(state) {
   const toasts = [], logs = [], modal = { innerHTML: '' };
   const b = { console, state, toasts, logs, modal,

@@ -5,11 +5,12 @@ const { ok, report, grab, html } = H;
 const eq = (got, want, name) => ok(name, JSON.stringify(got) === JSON.stringify(want));
 const sb = { console, fmt: x => String(x), state: {} };
 vm.createContext(sb);
+vm.runInContext(H.whichDateSrc(), sb);   /* 28a */
 vm.runInContext(['qcNaRadio', 'qcNaGate', 'qcVerifyRows', 'qcVerifyGate', 'qcVerifyRecord', 'qcVerifyFailed', 'qcAns'].map(grab).join('\n') + '\nvar QC_ANS={};', sb);
 vm.runInContext((html.match(/var QC_NA_CHECK=\[[^\]]*\];/) || [""])[0] + " var QC_NA_VERIFY=[0]; var QC_VERIFY=[{k:'price',label:'Price'},{k:'batch',label:'Batch'},{k:'dates',label:'Dates'}];", sb);
 const g = (m, v, r) => vm.runInContext('qcNaGate', sb)(m, v, r);
 const p8 = i => ['pass','pass','pass','pass','pass','pass','pass', i];
-eq(g(null, ['na','pass','pass'], ''), 'You marked something N/A: write in Remarks why it does not apply (at least 5 characters).', 'N/A (on price) without a reason is refused');
+eq(g(null, ['na','pass','pass'], ''), 'You marked something N/A: write in Remarks why it does not apply. Write it in words, at least 5 letters, for example \u201c2 bags torn\u201d. Dots or \u201cok\u201d are not a reason.', 'N/A (on price) without a reason is refused');
 eq(g(p8('na'), null, 'No pallet at pack stage'), 'N/A is not allowed on that item. Answer it.', '15f: loading condition is asked as it applies, so N/A on it is refused');
 eq(g(['na','pass','pass','pass','pass','pass','pass','pass'], null, 'because'), 'N/A is not allowed on that item. Answer it.', 'N/A on packaging is refused');
 eq(g(null, ['pass','na','pass'], 'because'), 'N/A is not allowed on that item. Answer it.', 'N/A on batch match is refused');

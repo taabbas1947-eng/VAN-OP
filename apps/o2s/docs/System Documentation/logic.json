@@ -1,8 +1,8 @@
 {
  "tab": "logic",
  "title": "System logic",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "not confirmed",
  "intro": "How O2S decides: the stages a record moves through, who gets which job on Today and when, when a job escalates and to whom, the stuck rules, cover and send-back paths, and what happens when 2 people save at once. Each item names the function in o2s.html and the test that pins it; numbers and limits are on the Formulas tab.",
  "items": [
@@ -6051,6 +6051,95 @@
     },
     {
      "p": "On a truck: a list price that is not the price of any batch of that product on the truck stops Correct price. When 1 of the batches has no price written, it is not compared. N/A is refused when a price is written."
+    }
+   ]
+  },
+  {
+   "id": "LG-78",
+   "title": "Which date is wrong? Inspections and tests against the packing and the made date",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "What is dated",
+       "Not before",
+       "Night shift"
+      ],
+      "rows": [
+       [
+        "Packed lot inspection",
+        "The packing day of each batch picked",
+        "The evening before is right"
+       ],
+       [
+        "Truck inspection",
+        "The packing day of each batch on the DC",
+        "The evening before is right"
+       ],
+       [
+        "COA: Receiving Date and Date of Test",
+        "The day of the shift that made the lot",
+        "The evening before is right"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Answer",
+       "What is saved now",
+       "What follows"
+      ],
+      "rows": [
+       [
+        "My date",
+        "The work, on the right day (the least possible day to today)",
+        "Nothing"
+       ],
+       [
+        "The packing date, or the made date",
+        "The work, on the day as typed, and the question (that day or before, not more than 180 days back)",
+        "The job Which date is right? for the Production Manager"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "The Production Manager says",
+       "Result"
+      ],
+      "rows": [
+       [
+        "The new day is right",
+        "Packing: actualDate and date of the run and of its parts on other POs, 1 ledger row each. Made: the same correction as Fix production, date only. If the batch was made after the new packing day, the batch date must be corrected first."
+       ],
+       [
+        "The day in O2S is right, and why",
+        "The job Correct the day you wrote for the person who asked (every holder of that role, if the login was closed). The day is not later than the day the goods left. A COA not yet signed off is not signed until it is corrected. A reviewed or approved COA: the job A date on a COA is wrong goes to the QCM, who sends it back or supersedes it."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The question is open only while it is true. It closes by itself when the run is reversed, the inspection is withdrawn, the truck is cancelled, the COA goes back to the analyst, or the 2 dates agree."
+    },
+    {
+     "p": "A COA with an empty day, a day O2S cannot read, or a lot with no shift date is not judged. Also the other way round: when Production corrects a packing or made date to after an inspection or test that fitted before, the inspector or the lab gets the job Correct the day you wrote. A made date moved to another month changes the Mfg. and Exp. Date of a COA that is not approved; on an approved COA the QCM gets the job A date on a COA is wrong."
     }
    ]
   }

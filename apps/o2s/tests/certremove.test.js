@@ -141,7 +141,7 @@ const strip = s => String(s).replace(/<[^>]*>/g, '|').replace(/\s+/g, ' ').slice
   /* and the reason it mattered: the sheet is where Supersede lives, and only there */
   const sites = (H.html.match(/openCorrect\('coa'/g) || []).length;
   /* 2026-12-25g (D-482): and in the answer 'it is wrong' to a question about 1 of 3 named COAs, for the QCM; the same sheet, rights and checks */
-  eq('the Supersede step is opened from the certificate sheet and from a record question, nowhere else', JSON.stringify([sites, (H.html.match(/open:function\(r\)\{ openCorrect\('coa'/g) || []).length]), '[2,1]');
+  eq('the Supersede step is opened from the certificate sheet and from a record question, nowhere else', JSON.stringify([sites, (H.html.match(/open:function\(r\)\{ openCorrect\('coa'/g) || []).length]), '[3,1]');   /* 28a: + the QCM, when the made date is right and the COA is approved */
   ok('...and that place is the certificate sheet', /openCorrect\('coa'/.test(H.grab('renderCOAModal')));
 }
 

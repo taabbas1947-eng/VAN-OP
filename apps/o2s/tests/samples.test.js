@@ -13,7 +13,7 @@ function mk(role, user) {
     toast(m) { b.toasts.push(m); }, denyRight: c => 'no ' + c, confirm: () => true };
   b.may = c => ({ 'sample.request': ['KAM', 'Finance', 'Finance Desk Officer', 'CFO', 'COO'], 'sample.approve': ['COO'], 'sample.issue': ['Warehouse', 'Supply Chain Officer', 'COO'], 'sample.check': ['QA Inspector', 'COO'] }[c] || []).indexOf(b.state.role) > -1;
   b._uRole = () => ({ by: b.state.currentUser.name, user: b.state.currentUser.username, role: b.state.role });
-  vm.createContext(b); vm.runInContext("var SMP_QA=['a','b','c','d','e']; var SMP_LAB_HOW=['Courier','By hand']; var SMP_STATUS={}; var SMP_FEEDBACK_DAYS=14; var smpForm=null, smpAct=null;\n" + FN.map(grab).join('\n'), b); return b; }
+  vm.createContext(b); vm.runInContext("var SMP_QA=['a','b','c','d','e']; var SMP_LAB_HOW=['Courier','By hand']; var SMP_STATUS={}; var SMP_FEEDBACK_DAYS=14; var smpForm=null, smpAct=null;\n" + FN.map(grab).join('\n') + '\n' + H.whichDateSrc(), b); return b; }
 (async () => {
 const b = mk('KAM', 'irfan'); const S = b.state;
 const as = (role, user) => { S.role = role; S.currentUser = { name: user, username: user }; };

@@ -21,6 +21,7 @@ const { ok, report, grab, html } = H;
 {
   const sb = { window: {}, state: { masters: {} }, TODAY: new Date('2026-10-15T07:00:00Z') };
   vm.createContext(sb);
+  vm.runInContext(H.whichDateSrc(), sb);   /* 28a */
   ['localDateOf','calDays','evToday','evThreshold','evDaysLate','_tx','evDateField','evDateGate'].forEach(f => vm.runInContext(grab(f), sb));
   vm.runInContext("var EV_DEFAULT_THRESHOLD={pack:1,lotqa:0,dispqa:0,packinsp:0,coa:1,ship:0,deliver:2,shift:1};", sb);
   vm.runInContext("var packForm={packDate:'2026-10-10',packDateReason:''}; window.packForm=packForm;", sb);
@@ -66,7 +67,7 @@ ok('saving a by-product of the same product is refused', /_bpi\.base===b\.base/.
 
 /* 8. QA */
 { const s = grab('savePackInspect');
-  ok('bad bags at or over the reject number need Remarks, and never pass on the word of QA (27f)', /if\(_over && String\(f\.remarks\|\|''\)\.trim\(\)\.length<5\)/.test(s) && /\|\| !!_over; const d=/.test(s));
+  ok('bad bags at or over the reject number need Remarks, and never pass on the word of QA (27f)', /if\(_over && !wdWords\(f\.remarks\)\)/.test(s) && /\|\| !!_over; const d=/.test(s));
   ok('the lot log line says Packed lot inspection', /logAction\(`Packed lot inspection \$\{_qcm\?'SENT TO THE QCM':anyFail\?'FAILED':'PASSED'\}/.test(s)); }
 ok('the lot sheet title and label say what it is', /<h2>Packed lot inspection<\/h2>/.test(grab('renderPackInspect')) && /What did you inspect\?/.test(grab('renderPackInspect')));
 ok('the truck sheet keeps Pre-shipment inspection', /<h2>Pre-shipment inspection<\/h2>/.test(html));

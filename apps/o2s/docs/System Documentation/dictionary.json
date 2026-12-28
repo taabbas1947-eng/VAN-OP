@@ -1,8 +1,8 @@
 {
  "tab": "dictionary",
  "title": "Data dictionary and glossary",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "COO (Tahir)",
  "intro": "The plain meaning, allowed values and unit of every O2S field, with every pick list in full, then the words the team uses and the abbreviations. Field types and writers are in tab 4; this tab points to the tab 4 item instead of repeating it.",
  "items": [
@@ -4668,6 +4668,60 @@
         "asked, yes, no, back, met",
         "The state of a question to the CFO: waiting; the price is right; it is wrong; taken back by QA; closed because QA inspected the batch.",
         "priceAsks[].st"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DD-58",
+   "title": "Which date is wrong?: the words (2026-12-28a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Word",
+       "Meaning",
+       "Where"
+      ],
+      "rows": [
+       [
+        "My date",
+        "The day the inspector or the lab wrote.",
+        "inspections[].actualDate, shipments[].qa.actualDate, coa.receivingDate, coa.dateOfTest"
+       ],
+       [
+        "The packing date",
+        "The day of the packing run. A Night shift is dated the day it ends.",
+        "packingLog[].actualDate"
+       ],
+       [
+        "The made date",
+        "The day of the shift that made the lot.",
+        "batches[].lots[].date"
+       ],
+       [
+        "asked, yes, no, gone",
+        "The state of a question: waiting; the new day is right; the day in O2S is right; replaced, because the lab sent the COA again.",
+        "dateAsks[].st"
+       ],
+       [
+        "A reason in words",
+        "At least 5 letters (3 in Urdu script), not 1 or 2 letters repeated, and not every word one of ok, okay, okey, none, nil, na, test, acha, theek and the like.",
+        "fn wdWords"
        ]
       ]
      }

@@ -18,7 +18,7 @@ const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   CORRECT_REASONS: [{ k: 'wrongrec', t: 'Wrong record' }], correctReasonText: k => k,
   srvUpToDate: async () => true, _pmvSheetOpen: () => false,
   $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => null }, state: {} };
-vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src, ctx);
+vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src + '\nfunction wdTurn(){ return 0; }', ctx);   /* 28a: tested in whichdate1228a */
 const PO = 'VG-FM-2610-1371', AT = '2026-12-04T10:00:00.000Z';
 const fresh = () => ({
   batches: [
@@ -199,7 +199,7 @@ ok('wiring: the Today card shows the job\'s own text', /if\(it\.pfx\) return w;/
 ok('wiring: the lot list has the Fix button', /pfxLotButton\(sel,l\)/.test(html));
 ok('wiring: escalation 3 days', /'Approve production fix':\[3,'COO'\],'Check production fix':\[3,'Plant Manager'\]/.test(html));
 ok('wiring: the job names', ["'Approve production fix':{title:", "'Check production fix':{title:", "'Production fix refused':{title:"].every(x => html.indexOf(x) > 0));
-ok('wiring: sign-off jobs', /'Approve DC fix','Approve production fix'/.test(html) && /'Production Manager':\['Check production fix','Allow bag number'\]/.test(html));
+ok('wiring: sign-off jobs', /'Approve DC fix','Approve production fix'/.test(html) && /'Production Manager':\['Check production fix','Check a date','Allow bag number'\]/.test(html));
 { const NR = require('../notify-routes.js');
   eq('wiring: phone alerts', [NR.JOB_ROLES['Approve production fix'], NR.JOB_ROLES['Check production fix'], NR.JOB_ROLES['Production fix refused'], NR.ESC_TO['Approve production fix'], NR.ESC_TO['Check production fix']].map(String).join('/'),
     'Plant Manager/Production Manager/null/COO/Plant Manager'); }

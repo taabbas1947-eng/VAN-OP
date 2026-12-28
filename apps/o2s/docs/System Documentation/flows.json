@@ -1,8 +1,8 @@
 {
  "tab": "flows",
  "title": "Process flow diagrams",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "not confirmed",
  "intro": "Each item is one O2S process, drawn as swimlanes: every step sits in the lane of the role that does it, in order, with decisions giving every outcome and send backs going to the named person. Traced from build 2026-10-15g (actionItems, the Guide, TD_LABEL, TD_RIGHT and the save functions). Steps marked with a rule number follow that Guide rule.",
  "items": [
@@ -807,7 +807,7 @@
      "note": "The tested lot rule (1 lot tested for the whole batch) is off in code (LAB_REP_RULE=false, 13 Oct). Certificates copied before 13 Oct stay as they are."
     },
     {
-     "note": "2026-12-23a (D-461, R-072): between the draft and analysed or failed, a COA with something to ask opens a check page: correct it, or It is right with how the analyst knows. The Plant Manager, the AQCM and the QCM read the points and the answers at the top of the COA before they sign."
+     "note": "2026-12-23a (D-461, R-072): between the draft and analysed or failed, a COA with something to ask opens a check page: correct it, or It is right with how the analyst knows. A sample or test day before the lot was made asks Which date is wrong? (since 2026-12-28a, PF-48). The Plant Manager, the AQCM and the QCM read the points and the answers at the top of the COA before they sign."
     }
    ]
   },
@@ -4330,6 +4330,64 @@
        {
         "role": "Production Manager",
         "text": "A failed lot: reads what the bag shows and what it should be, and fixes it.",
+        "kind": "end"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "PF-48",
+   "title": "Which date is wrong? An inspection or test before the packing or the made day (2026-12-28a)",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "lanes": {
+      "roles": [
+       "QA Inspector or Lab Rep",
+       "O2S",
+       "Production Manager",
+       "QCM"
+      ],
+      "steps": [
+       {
+        "role": "QA Inspector or Lab Rep",
+        "text": "Submits a packed lot inspection, a truck inspection or a COA.",
+        "kind": "start"
+       },
+       {
+        "role": "O2S",
+        "text": "Is the day before the packing day, or before the lot was made (Night: the evening before is right)? no: saved. yes: Which date is wrong?",
+        "kind": "decision"
+       },
+       {
+        "role": "QA Inspector or Lab Rep",
+        "text": "My date: picks the right day, saved. The packing date or the made date: types the day it was, saved, and the question goes to Today."
+       },
+       {
+        "role": "Production Manager",
+        "text": "Which date is right?: looks at the shift sheet. The new day: O2S corrects the record. The day in O2S: writes how they know. After 3 days the Plant Manager is told.",
+        "kind": "decision"
+       },
+       {
+        "role": "QA Inspector or Lab Rep",
+        "text": "The day in O2S was right: Correct the day you wrote, not later than the day the goods left. A COA not yet reviewed cannot be signed until then."
+       },
+       {
+        "role": "QCM",
+        "text": "The COA was reviewed or approved already: the job A date on a COA is wrong. Sends it back, or supersedes it, and the lab picks the right day.",
         "kind": "end"
        }
       ]

@@ -1,8 +1,8 @@
 {
  "tab": "dataflows",
  "title": "Data flow diagrams",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "not confirmed",
  "intro": "Level 0 shows O2S and everything it talks to. Level 1 shows, for each process, what data moves between which data lists, named as they are in the data (orders, orders[].lines[], batches, batches[].lots[], packingLog, shipments and so on), with the o2s.html function that moves it. Level 2 lists every move for the processes with more than 6. Traced from build 2026-10-15g.",
  "items": [
@@ -3236,6 +3236,65 @@
         "Truck inspection",
         "a price written again",
         "shipments[].qa.verify, row wroteFirst"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "DF-36",
+   "title": "A date that cannot be true: from the inspection or the COA to the Production Manager and back",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "From",
+       "What",
+       "To"
+      ],
+      "rows": [
+       [
+        "Packed lot or truck inspection",
+        "the packing day QA gives",
+        "dateAsks[], kind pack; the job Check a date"
+       ],
+       [
+        "Check page of a COA",
+        "the made day the lab gives, and the words every signer reads",
+        "dateAsks[], kind made; coa.odd[]"
+       ],
+       [
+        "The Production Manager, yes",
+        "the new date",
+        "packingLog[].actualDate and date, or the shift and its lot; corrections[]"
+       ],
+       [
+        "The Production Manager, no",
+        "why",
+        "dateAsks[].done; the job Correct your date (QCM: Date on a COA)"
+       ],
+       [
+        "The person, or the lab",
+        "their right day",
+        "inspections[], shipments[].qa or coa.receivingDate and dateOfTest; corrections[]"
+       ],
+       [
+        "Correct on a packing run, or Fix production",
+        "a date moved after an inspection or test",
+        "dateAsks[] with turn 1; the job Correct your date"
        ]
       ]
      }

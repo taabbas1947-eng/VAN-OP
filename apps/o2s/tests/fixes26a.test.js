@@ -255,7 +255,7 @@ ok('an edit of the customer keeps who entered it and the send-back', /\['created
   w.dcRejectSeen(j[0].dcr.id); eq('...until read', w.dcRejectJobs().length, 0); }
 ok('the Reject DC button opens the reason sheet', /openRejectDC\(/.test(grab('shipCard')) && !/onclick="rejectDC\(/.test(html));
 ok('a sample not approved goes on the asker\'s Today until read', /x\.status==='rejected'&&!x\.rejectSeenAt/.test(grab('smpJobs')) && /smpRejectSeen\(/.test(grab('smpRenderOpen')));
-ok('Pack QA: the correction note is required, both ways', /note\.length<5/.test(grab('lotQACorrect')) && /note\.length<5/.test(grab('clearQaHold')));
+ok('Pack QA: the correction note is required, both ways', /!wdWords\(note\)/.test(grab('lotQACorrect')) && /!wdWords\(note\)/.test(grab('clearQaHold')));
 { const ai = grab('actionItems');
   ok('Today: Acknowledge, Approve PR open their sheets', /openAckSheet\(/.test(ai) && /openPRSheet\('line'/.test(ai) && /openPRSheet\('pr'/.test(ai));
   ok('Today: PO sent back and PR refused go back to the person', /label:'PO sent back'/.test(ai) && /label:'PR refused'/.test(ai) && /dcRejectJobs\(\)/.test(ai)); }

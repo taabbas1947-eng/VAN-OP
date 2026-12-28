@@ -1,8 +1,8 @@
 {
  "tab": "decisions",
  "title": "Decisions",
- "ver": "2026-12-27h",
- "date": "2026-12-27",
+ "ver": "2026-12-28a",
+ "date": "2026-12-28",
  "owner": "COO (Tahir)",
  "intro": "Every ruling and decision on O2S from June to 15 Oct 2026, one per item. D-001 to D-272 are in date order (D-001 is the oldest); D-273 onward were added after an independent review and sit at the end. Each item says who ruled, what was decided, why, what it changed and whether it still holds; an older decision that a newer one overturned is marked Replaced by the newer number. Items marked Not confirmed carry a question for Tahir.",
  "items": [
@@ -2469,7 +2469,7 @@
        ],
        [
         "Decision",
-        "Amend and reverse are empty for a signed COA and a passed inspection, which means nobody, the COO included. A COA is superseded (new revision as a draft, lab chain runs again, both print, the old one stamped NO LONGER VALID). An inspection is withdrawn (clearance returned, still prints stamped WITHDRAWN); refused once the material has left."
+        "Amend and reverse are empty for a signed COA and a passed inspection, which means nobody, the COO included. A COA is superseded (new revision as a draft, lab chain runs again, both print, the old one stamped NO LONGER VALID). An inspection is withdrawn (clearance returned, still prints stamped WITHDRAWN); refused once the material has left. Since 2026-12-28a (D-498) the day of an inspection, and nothing else, is corrected when the Production Manager says the packing date is right; the old day stays in Corrections."
        ],
        [
         "Options seen",
@@ -25095,6 +25095,39 @@
     },
     {
      "p": "It replaces, for the packed lot, the N/A on Price on the pack (a tick, No price on this bag) and the list price box of 21 Aug 2026."
+    }
+   ]
+  },
+  {
+   "id": "D-498",
+   "title": "An inspection or test dated before the thing was made: O2S asks which date is wrong (2026-12-28a)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-100"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn wdAsk, wdGo, wdSave, wdBad",
+    "fn wdCoa, wdCoaPoint, wdCoaTake, wdCoaSave",
+    "fn wdHold, wdJobs, wdDecide, wdMine, wdStop",
+    "fn wdWords",
+    "tests/whichdate1228a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tahir, 28 Dec 2026: option 2 of 3 drawn (Which date is wrong?, the same question as on the Pack sheet). Not chosen: refuse the day and let the person correct only their own; and let it pass with a warning."
+    },
+    {
+     "p": "Why, from the copy of 23 Dec 2026: 134 of 396 COAs carry a test day before the lot was made (8 of 131 in November and December; many older ones are copies of another lot's tests). 5 of 419 packed lots were inspected on a day before they were packed; 4 of them were typed on 4 Nov for 31 Oct. No truck was. Of 45 inspections with N/A, 19 had only okey and dots as the reason."
+    },
+    {
+     "p": "The work is saved at once and nobody waits for the Production Manager. Once the Production Manager says the made date in O2S is right, that COA is not signed until the lab's day is right. The Production Manager approves the change of Production's date, also when the lab has the lot, as for a batch date from Pack (D-469). If the date in O2S is right, the inspector or the lab corrects its own day, not later than the day the goods left; an inspection keeps its old day in Corrections. A reviewed COA is not changed under the QCM: the QCM sends it back first. An approved COA is never changed: the QCM supersedes it. Production Manager alone, also for a certified lot (Fix production sends that to the Plant Manager): Tahir may overrule this."
+    },
+    {
+     "p": "Added after the independent review of 28 Dec: a truck that fails keeps its question; when Production corrects its own date to after an inspection or test, the person who inspected or tested gets the job to correct that day; when a made date moves to another month, the Mfg. and Exp. Date of a COA that is not approved change with it, and an approved COA gives the QCM the job A date on a COA is wrong; a login that was closed sends the job to everybody of that role; COAs sent before this build show the old answer, or say the lab was not asked; FOC sample failures need a reason in words too. Chosen while building: a Night shift counts from the evening before; a copy of another lot's COA is not judged; the same date asked 2 times is 1 job, and 1 answer closes both; a run moved in part to another PO gets the same date on every part; after 3 days the Plant Manager is told; records from before this build are not judged."
+    },
+    {
+     "p": "A reason must be words: at least 5 letters (3 in Urdu script), not 1 or 2 letters repeated, and not made only of words like ok, okay, okey, none, nil, na, test, acha, theek. It applies to Remarks and late reasons of inspections, late entries that use the same date box, the note before a re-inspection, and It is right on the check page of a COA."
     }
    ]
   }

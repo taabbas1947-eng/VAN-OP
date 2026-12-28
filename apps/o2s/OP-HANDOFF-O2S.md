@@ -10242,3 +10242,7 @@ Up to 820px, screen only: list tables are 1 card per row (pcTable marks them, CS
 **Checks:** 243 files, 23,139 passed, 3 known date failures; tests/phone1228f 24. 3 review runs (design, data safety, re-review), findings fixed; the last fix (keeping the place on redraw) not reviewed again. 22 screens and 10 reports checked at 375px on copied data: no button or select under 43px, none wider than the phone. Dialogs: only a few opened. Not tried on a real phone.
 **Seen:** phones now also show the columns they used to hide on the sales budget and samples lists (there is room in cards).
 **Next:** after the push, Tahir or a user tries it on a real phone.
+
+## 28 Dec 2026: 28f pushed by Tahir and checked live
+
+origin/main = 18db880; live BUILD_ID 2026-12-28f. Preview as majid in a 375px frame, saving blocked: all 13 of his screens fit the width (max 373), 0 buttons or selects under 43px, QC and QA lists drawn as cards. Not tried on a real phone. X4, X7, X8 ticked (repo copy and live doc).

@@ -266,11 +266,11 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [x] X1. Major. A tap on the grey area around a box closes it and throws away what was typed, with no question. Esc does nothing (o2s.html:3552). Ask "Discard what you typed?" first. BUILT 28 Dec (2026-12-28b, D-499, option 1): a tap outside, or Esc, asks Discard what you typed?
 - [x] X2. Major. Form errors come one at a time in a toast that fades, and no field is marked. A packer may tap Pack 5 times to find 5 problems (Pack, PO-direct Pack). Check all rules at once and mark the fields in red. BUILT 28 Dec (2026-12-28b, option 2): red message under each field on the 2 Pack sheets. Other forms still show 1 message at a time.
 - [x] X3. Major. A quantity above the limit is cut down without a word. Typing 5,000 when 4,200 is left saves 4,200 (doPack o2s.html:10932, submitProdQty 10675). Refuse it and say the limit. Already fixed before (26 Nov whole packs, 22 Dec read back); 28 Dec (2026-12-28b): also red while typing.
-- [ ] X4. Major. Tables are 11.5px on every screen, phones included; the size button is hidden (o2s.html:1390, 2922). At least 13px on phones.
+- [x] ~~X4. Major. Tables are 11.5px on every screen, phones included; the size button is hidden (o2s.html:1390, 2922). At least 13px on phones.~~ Done 28 Dec 2026 (build 28f).
 - [ ] X5. The same close button has 4 names: Cancel (47), Close (27), Later (23), Back (9). On the stock-move box, Close sits beside "Cancel the request", which deletes the request.
 - [ ] X6. Refuse and Remove look like Approve (green or blue). Add one red-outlined style for Refuse, Remove and Cancel the request.
-- [ ] X7. Many buttons and chips are 26 to 36px high; 44px is the phone standard.
-- [ ] X8. Warnings inside forms are 10.5 to 11px, for example the Pack form's bag-month warning. At least 13px on phones.
+- [x] ~~X7. Many buttons and chips are 26 to 36px high; 44px is the phone standard.~~ Done 28 Dec 2026 (build 28f).
+- [x] ~~X8. Warnings inside forms are 10.5 to 11px, for example the Pack form's bag-month warning. At least 13px on phones.~~ Done 28 Dec 2026 (build 28f).
 - [ ] X9. Boxes do not work for keyboard or screen-reader users: no dialog role, focus not moved in or back, and only 53 of about 492 labels are linked to their field.
 - [ ] X10. Quantity fields do not open the number keypad (3 of 70 do), and a mouse wheel over a field changes the number.
 - [ ] X11. Messages that do not say what to do: "Network error", "Shipment not found", "COO only", "Enter a valid qty". Say whether it saved and who to ask.

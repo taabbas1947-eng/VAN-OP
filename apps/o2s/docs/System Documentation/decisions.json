@@ -25168,6 +25168,25 @@
      "p": "Screen faults X4 (small tables), X7 (small buttons) and X8 (small warnings) of the audit of 16 Dec 2026. Option 3 of 3 drawn: bigger text and buttons, and tables as cards (not chosen: bigger only; a middle size). The same build stops the What to make row and the held stock PO being squeezed into a narrow strip."
     }
    ]
+  },
+  {
+   "id": "D-501",
+   "title": "Refuse and Remove are red and set apart; 2 names for shutting a box (2026-12-28g)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-103"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn btnKind, btnShutName, btnMark",
+    "style btn-28g",
+    "tests/btn1228g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Screen faults X5 (4 names for one close button) and X6 (Refuse and Remove look like Approve) of the audit of 16 Dec 2026. Option 2 of 3 drawn: red outline, below a line (not chosen: red outline only; solid red)."
+    }
+   ]
   }
  ]
 }

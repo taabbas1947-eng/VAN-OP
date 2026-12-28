@@ -35,6 +35,6 @@ ok('screen only, up to 820px, so nothing printed changes', /@media screen and \(
 ok('13px for tables and form notes, 44px for buttons and fields', /font-size:13px!important/.test(css) && /min-height:44px!important/.test(css));
 ok('a list is not left in a short scroll box, and a dialog keeps its own', /div\[style\*="max-height"\]:not\(\.mb\):has\(table\.pc\)/.test(css));
 ok('a row that a search hides stays hidden', !/table\.pc tr\{display:block!important/.test(css));
-ok('tables are marked as screens are drawn', /new MutationObserver\(function\(\)\{ pcMark\(document\.body\); \}\)/.test(html));
+ok('tables are marked as screens are drawn', /new MutationObserver\(function\(\)\{ pcMark\(document\.body\);/.test(html));
 ok('the Guide says it', html.indexOf('<h3>On a phone</h3>') >= 0);
 process.exitCode = report(NAME) ? 1 : 0;

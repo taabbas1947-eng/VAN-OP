@@ -10246,3 +10246,10 @@ Up to 820px, screen only: list tables are 1 card per row (pcTable marks them, CS
 ## 28 Dec 2026: 28f pushed by Tahir and checked live
 
 origin/main = 18db880; live BUILD_ID 2026-12-28f. Preview as majid in a 375px frame, saving blocked: all 13 of his screens fit the width (max 373), 0 buttons or selects under 43px, QC and QA lists drawn as cards. Not tried on a real phone. X4, X7, X8 ticked (repo copy and live doc).
+
+## 28 Dec 2026: build 2026-12-28g, red buttons, Close and Cancel (X5, X6; D-501, R-103)
+
+**Module:** O2S. Tahir: "Option 2" of 3 drawn. Committed, **not pushed**.
+btnMark (with the 28f observer): refuse, remove, cancel-a-record and reversal buttons are red-outlined and below a line in a box; Approve beside them is blue. The button that only shuts a box is Cancel when it has something to type, Close when it is read or approved, or keeps a draft (data-keeps). Back to a step kept.
+**Checks:** 244 files, 23,154 passed, 3 known date failures; tests/btn1228g 14. 1 review (data and design), findings fixed; those fixes not reviewed again. Move box drawn on phone, measured on laptop width; a few other boxes listed. Not every box opened.
+**Next:** push, then check live.

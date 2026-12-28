@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "243",
+        "244",
         ""
        ]
       ]
@@ -1516,6 +1516,12 @@
         "On a phone: which tables become cards and which stay, headings on each value, tappable headings kept, 13px and 44px on screen only, Guide",
         "R-102",
         "24 passed, 0 failed (fails on 28e)"
+       ],
+       [
+        "btn1228g.test.js",
+        "Which buttons are red, Close or Cancel by the kind of box, Back to a step kept, red set below a line, Guide",
+        "R-103",
+        "14 passed, 0 failed (fails on 28f)"
        ]
       ]
      }

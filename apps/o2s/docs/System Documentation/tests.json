@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "242",
+        "243",
         ""
        ]
       ]
@@ -1510,6 +1510,12 @@
         "X1 to X3: discard question, Pack red fields, red quantity; 28c: no sentence twice, cards readable under the mouse; 28d: never a part pack filled in",
         "R-101",
         "32 passed, 0 failed (19 fail on 28a; the 2 checks of 28c fail on 28b, the 11 of 28d on 28c)"
+       ],
+       [
+        "phone1228f.test.js",
+        "On a phone: which tables become cards and which stay, headings on each value, tappable headings kept, 13px and 44px on screen only, Guide",
+        "R-102",
+        "24 passed, 0 failed (fails on 28e)"
        ]
       ]
      }

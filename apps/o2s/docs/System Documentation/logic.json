@@ -6191,6 +6191,28 @@
      "p": "The red fields only show. The save checks of Pack and of Pack on a PO batch are unchanged and still refuse."
     }
    ]
+  },
+  {
+   "id": "LG-80",
+   "title": "Screens on a phone",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-102"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pcTable, pcMark",
+    "style phone-28f",
+    "tests/phone1228f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Up to 820px wide, on screen only: table and form text at least 13px; buttons, lists and boxes at least 44px high."
+    },
+    {
+     "p": "A table with 1 row of plain headings, 3 or more columns and no row headings is drawn as 1 card per row, the heading beside each value. A heading that can be tapped (sort, tick all) stays as a button above the cards. Left as tables: matrices, the month by month pivot report, the certificate, the Morning view, print tables, tables with merged headings. A short scroll box around such a list is opened up, except the scroll of a dialog. Nothing is saved or changed by this."
+    }
+   ]
   }
  ]
 }

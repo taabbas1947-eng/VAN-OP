@@ -16,7 +16,7 @@ const eq = (n, g, w) => ok(n, g === w, 'got ' + JSON.stringify(g) + ' want ' + J
 const SRC = [
   H.grabObj('CORRECT_REASONS'), H.correctEntitySrc(),
   H.grab('settledBatches'), H.grab('batchRemainderKg'),
-  H.grab('openSettledClose'), H.grab('settledPick'), H.grab('settledPickAll'),
+  H.grab('openSettledClose'), H.grab('settledRedraw'), H.grab('settledPick'), H.grab('settledPickAll'),
   H.grab('renderSettledClose'), H.grab('closeSettledBatches'),
   H.grab('batchReopenBlocked'), H.grab('batchReopenHeadroom'), H.grab('batchOverPct'), H.grab('batchCeilingKg'), H.grab('batchLogRoom'), H.grab('batchYieldMismatch'),
   H.grab('closedBatches'), H.grab('closedBatchesCard'),
@@ -471,7 +471,7 @@ ok('...on the empty branch too', (html.match(/\+closedBatchesCard\(\)/g) || []).
 
 /* ---- the scroll position survives a tick ---- */
 ok('the list has a scroll container that can be restored', /id="settledScroll"/.test(html));
-ok('and ticking saves and restores it', /settledForm\.scroll=sc\?sc\.scrollTop:0/.test(html));
+ok('and ticking saves and restores it', /settledRedraw\(\);/.test(H.grab('settledPick')) && /settledRedraw\(\);/.test(H.grab('settledPickAll')) && /e\.scrollTop=was\[i\]/.test(H.grab('settledRedraw')));   /* 28f: and the dialog's own scroll, which is the one on a phone */
 
 /* ================= 10. the second round of review findings ================= */
 

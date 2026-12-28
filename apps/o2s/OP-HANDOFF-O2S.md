@@ -10228,3 +10228,17 @@ History and fix, Record the packing against a batch, starts with the whole packs
 **Checks:** 242 files, 23,114 passed, 3 known date failures; tests/linefix.test.js 75. 3 review runs: found the 0 / cleared box save, wording, the float slack, and then a false warning that my own fix had made; all fixed with tests. The last brace fix was not reviewed again. Screen drawn at phone size on copied data (the line's packed figure altered); not checked live.
 **Open, not changed:** typing 1 pack when less than 1 pack can be recorded shows "1 packs" and the save then says "At most".
 **Next:** after the push, check live.
+
+## 28 Dec 2026: 28e pushed and checked live
+
+**Module:** O2S. Tahir pushed `77af0e7`. Live served 28d for a short while after the push, then 28e.
+Preview as majid, read only: no line on live has packing missing from its records, so the sheet cannot be reached with real figures today. Looked at it by raising 1 line's packed figure in that tab's memory only: 0.4 pack short = empty box and the warning; 2.4 packs short = box 2; emptied box = "Type the number of whole packs packed." Nothing sent; packing log 596 rows.
+This entry is not committed yet; it goes with the next O2S commit.
+
+## 28 Dec 2026: build 2026-12-28f, easier on a phone (X4, X7, X8; D-500, R-102)
+
+**Module:** O2S. Tahir: "Option 3" of 3 drawn. Committed, **not pushed**.
+Up to 820px, screen only: list tables are 1 card per row (pcTable marks them, CSS phone-28f), table and form text 13px or more, buttons and fields 44px or more. Left as tables: matrices, pivot report, certificate, Morning view, print tables, merged headings. Also: What to make rows and held stock PO no longer squeezed (older), short scroll boxes opened, dialogs keep their place on redraw.
+**Checks:** 243 files, 23,139 passed, 3 known date failures; tests/phone1228f 24. 3 review runs (design, data safety, re-review), findings fixed; the last fix (keeping the place on redraw) not reviewed again. 22 screens and 10 reports checked at 375px on copied data: no button or select under 43px, none wider than the phone. Dialogs: only a few opened. Not tried on a real phone.
+**Seen:** phones now also show the columns they used to hide on the sales budget and samples lists (there is room in cards).
+**Next:** after the push, Tahir or a user tries it on a real phone.

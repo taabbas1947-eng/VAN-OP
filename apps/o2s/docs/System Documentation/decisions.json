@@ -25149,6 +25149,25 @@
      "p": "Screen faults X1, X2 and X3 of the audit of 16 Dec 2026. X1: option 1 of 3 drawn, ask before discarding (not chosen: ignore the tap; close and keep). X2: option 2, a red message under each field (not chosen: a list at the top; a list above the button). X3: the over-size quantity was already refused since 26 Nov (whole packs) and 22 Dec (read back); Tahir chose to also show it red while typing."
     }
    ]
+  },
+  {
+   "id": "D-500",
+   "title": "On a phone a list is 1 card per row (2026-12-28f)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-102"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pcTable, pcMark",
+    "style phone-28f",
+    "tests/phone1228f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Screen faults X4 (small tables), X7 (small buttons) and X8 (small warnings) of the audit of 16 Dec 2026. Option 3 of 3 drawn: bigger text and buttons, and tables as cards (not chosen: bigger only; a middle size). The same build stops the What to make row and the held stock PO being squeezed into a narrow strip."
+    }
+   ]
   }
  ]
 }

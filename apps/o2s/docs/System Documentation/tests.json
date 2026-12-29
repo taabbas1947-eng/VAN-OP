@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "251",
+        "252",
         ""
        ]
       ]
@@ -1563,6 +1563,12 @@
         "reopendate1229i.test.js",
         "A reopened line gets a new committed date",
         "R-108",
+        "20 passed, 0 failed"
+       ],
+       [
+        "labclash1229j.test.js",
+        "2 analysts save at once: both results stay",
+        "R-109",
         "20 passed, 0 failed"
        ]
       ]

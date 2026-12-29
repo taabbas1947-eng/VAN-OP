@@ -10321,3 +10321,13 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - 3 review passes; the first showed most screens still used the PO promised date.
 - Left as is: the DC-fix route that opens a line by itself keeps the old date (Guide says so); the printed PO confirmation shows the original promise; delivery variance and on-time count measure against the new date (not yet ruled by Tahir).
 - Committed, not pushed. After the push: open a Reopen sheet live, do not press Reopen.
+
+## 29 Dec 2026: build 29j, 2 people on one certificate (D-509, R-109; A21, first part)
+
+- Module O2S. Tahir: start A21 with lab results and shipment batches.
+- A certificate's tests merge test by test in a save clash (_mergeTests). The certificate sheet holds a copy: it now takes in what others saved before it writes or submits (coaPull). Live that day: lab flow (bench sheet) OFF, so the sheet is what people use.
+- A certificate that had already moved on elsewhere keeps the server copy and the person is told; 2 last bench results at once still move it on (labSettle).
+- 3 review passes, all must-fix items fixed.
+- NOT done: batches on a truck and a batch's allocations to POs keep 1 whole copy (they go with a total); other A21 lists (move lots, checklists, master lists) and the server row without an id.
+- Left: after a refused late submit, the action log still says submitted. Older: a stale sheet on a lot sent to rework can write the old certificate back.
+- NOT verified: a real phone; 2 real devices at once. Not live yet. Committed, not pushed.

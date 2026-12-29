@@ -6327,6 +6327,24 @@
    ]
   },
   {
+   "id": "LG-88",
+   "title": "Lab results in a save clash",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-109"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn merge3 (_mergeTests), labSettle, labComplete",
+    "tests/labclash1229j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Tests are matched by position and by group, name, specification and method. Both changed the same field of a test: this tab's whole test stays."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

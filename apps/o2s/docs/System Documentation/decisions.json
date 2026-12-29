@@ -25315,6 +25315,24 @@
      "p": "Pending List B5. Of 3 drawn options Tahir chose 1: always ask. Today or later, not more than 1 year ahead. The old date is kept on the close and in the history. Only the Reopen this line button asks; lines that O2S itself opens again after a correction keep their date."
     }
    ]
+  },
+  {
+   "id": "D-509",
+   "title": "Lab results are merged test by test in a save clash (2026-12-29j)",
+   "owner": "Tahir, 29 Dec 2026",
+   "rules": [
+    "R-109"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn merge3 (_mergeTests), labSettle, labComplete",
+    "tests/labclash1229j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List A21, first part. A certificate's tests were 1 value in a clash, so 1 analyst's results were lost. They are now merged position by position, both in a save clash and when the certificate sheet, which holds a copy, writes back; if the list of tests changed, the old rule stands. The bench sheet was off on live that day, so the certificate sheet is what people use. A certificate left with every result in but still a draft is moved on after the merge. A certificate that had moved on elsewhere keeps the results it moved on with. Not changed: the batches on a truck and a batch's allocations to POs go with a total, so 1 whole copy stays."
+    }
+   ]
   }
  ]
 }

@@ -10273,3 +10273,10 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - X10: number boxes ask for the number keypad; the wheel is ignored over the box being typed in (not blur: that saved half-typed values). X14: with a phone keyboard open a box fits above it. X13 was already right; pinned in the test. Ticked in the list.
 - Tests: 246 files, only the 3 old date failures. 1 independent review; 5 points fixed. Not tried on a real Android or iPhone keyboard (simulated only): ask Tahir or Majid to open 1 form after the push.
 - Next open: B2 (Printed only after a real print), X9, X11, X12, X15.
+
+## RESUME HERE - 29 Dec 2026, build 29d: the phone keyboard, all roles walked - committed, NOT pushed
+
+- Tahir: 29c was called done after 1 test form. Then every role's forms were opened at phone size. Found: Close batch squeezed 3 buttons into 1 row; a red-button box had a 176px footer and hid fields. Both fixed.
+- Seen: Pack, Shift log, New batch, Production qty, Close batch, Correct, Divert, Plan the truck, Receive RM, RM check, Close short, Move stock, Start loading, Delivery, Pack and Truck inspection, Lot QA, price card with CFO and QA.
+- NOT seen: New order form, lab bench sheet (no record in the test data), any real phone.
+- Rule for next time: open each affected role's screens BEFORE saying done.

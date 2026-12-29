@@ -18,6 +18,8 @@ eq('keyboard open, closed, page zoomed', [c.kbOpen(360, 667, 1), c.kbOpen(640, 6
 ok('with the keyboard open a box fits above it', /\.kbd \.modal-bg\.open \.modal\{max-height:calc\(var\(--vvh\) - 6px\)!important\}/.test(html));
 const cs = grab('cancelShip');
 ok('the typed box is kept clear of the Save bar, and a red button keeps its own line', /scroll-padding:56px 0 70px/.test(html) && /\.mf:not\(:has\(\.dgr\)\)\{flex-wrap:nowrap\}/.test(html));
+ok('3 buttons above the keyboard are lettered smaller', /\.mf:has\(button:nth-of-type\(3\)\) button\{font-size:13px/.test(html));
+ok('a red button box keeps the typed field clear of its 2 rows', /\.modal:has\(\.mf \.dgr\)\{scroll-padding-bottom:130px\}/.test(html));
 ok('X13: a delivered truck is refused before the reason is asked', cs.indexOf('already delivered') > -1 && cs.indexOf('already delivered') < cs.indexOf('renderCancelTruck()'));
 ok('the Guide says it', html.indexOf('opens the number keypad') > -1);
 process.exitCode = report(NAME) ? 1 : 0;

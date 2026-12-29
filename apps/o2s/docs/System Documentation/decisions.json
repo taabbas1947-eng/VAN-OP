@@ -25243,6 +25243,24 @@
      "p": "Pending List X11. Of 3 drawn options Tahir chose 2: the message stays, says Not saved, and offers Reload when a record is gone. Reload merges the server's copy into the open page and does not load the page again. The 4 'Network error' messages of the old people screens are never shown, as those screens moved to People and access."
     }
    ]
+  },
+  {
+   "id": "D-505",
+   "title": "A PO is marked printed only when the person says it printed (2026-12-29f)",
+   "owner": "Tahir, 29 Dec 2026",
+   "rules": [
+    "R-105"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn printPO, printDoc, _docBarHtml, _docAskJs, poPrinted",
+    "tests/poprint1229f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List B2, ruled 2 Nov 2026. Before this build, opening a PO marked it printed. Of 3 drawn options Tahir chose 2: after Print / Save PDF the page asks Did it print?, and only Yes marks the PO. Marks made before this build stay, as O2S cannot tell which of them were really printed. A print started from the browser's own menu shows no question and marks nothing."
+    }
+   ]
   }
  ]
 }

@@ -6255,6 +6255,24 @@
    ]
   },
   {
+   "id": "LG-84",
+   "title": "When a PO counts as printed",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-105"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn printPO, printDoc, _docBarHtml, _docAskJs, poPrinted",
+    "tests/poprint1229f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "printedAt, printedBy and printCount of an order are written only by poPrinted, after the person answers Yes to Did it print? on the PO document. Money roles only; not in a preview, from a tab that is old or signed out, or for another user than the one who opened the PO."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

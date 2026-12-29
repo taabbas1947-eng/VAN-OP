@@ -11,8 +11,8 @@ const eq = (n, a, b) => H.eq(n, JSON.stringify(a), JSON.stringify(b));   /* arra
   eq('no setTimeout(window.print) is left anywhere except the bar button', (html.match(/setTimeout\(function\(\)\{try\{window\.print\(\);\}catch\(e\)\{\}\},\d+\)/g) || []).length, 0);
   ['printDoc','printDC','printGatePass','printCOA','printPSI'].forEach(function (f) {
     var src = grab(f); ok(f + ' does not call window.print by itself', !/onload=/.test(src.replace(/<body onload[^>]*>/g, 'X')) || !/window\.print/.test(src) || /_docWithBar/.test(src)); });
-  ok('printDoc keeps its text-only open (noPrint argument still accepted)', /function printDoc\(title,inner,noPrint\)/.test(html));
-  ok('every document still opens through the bar with the Print / Save PDF button', /Print \/ Save PDF/.test(grab('_docBarHtml')) && /onclick="window\.print\(\)"/.test(grab('_docBarHtml')) && /_docBarHtml\(\)/.test(grab('_docWithBar')));
+  ok('printDoc keeps its text-only open (noPrint argument still accepted)', /function printDoc\(title,inner,noPrint,ask\)/.test(html));
+  ok('every document still opens through the bar with the Print / Save PDF button', /Print \/ Save PDF/.test(grab('_docBarHtml')) && /onclick="window\.print\(\)'\+\(ask\?';vanAsked\(\)':''\)\+'"/.test(grab('_docBarHtml')) && /_docBarHtml\(ask\)/.test(grab('_docWithBar')));
   ok('printDC still tells the person when a delivery challan is pending', /pend/.test(grab('printDC')));
   ok('printGatePass still tells the person when the pass is released', /released/.test(grab('printGatePass')));
 }

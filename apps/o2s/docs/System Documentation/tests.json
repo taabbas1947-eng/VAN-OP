@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "247",
+        "248",
         ""
        ]
       ]
@@ -1540,6 +1540,12 @@
         "A refusal stays on screen: Not saved, Close, Reload",
         "R-104",
         "27 passed, 0 failed"
+       ],
+       [
+        "poprint1229f.test.js",
+        "A PO is marked printed only after Yes",
+        "R-105",
+        "23 passed, 0 failed"
        ]
       ]
      }

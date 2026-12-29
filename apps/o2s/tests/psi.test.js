@@ -264,7 +264,7 @@ const docSrc = ['psiPackNo', 'psiSig', 'psiInternalOnly', 'psiSafeRef', 'psiDeta
                 'psiLinesFor', 'psiCOAsFor', 'dispatchGroups', 'shipStageOf', 'linePackSize',
                 'seedPackForBrand', 'lotBaseNo', 'lotBrandNo',
                 'printDoc', '_docHead', '_docBarHtml', '_docWithBar', 'printPolicy', 'printPolicyOL',
-                'poLineFor', 'printInspect', 'printInspectPriceRule', 'printInspectRunDates'].concat(DOCS)
+                'poLineFor', 'cnUserKey', 'printInspect', 'printInspectPriceRule', 'printInspectRunDates'].concat(DOCS)
   .map(n => { try { return grab(n) + '\n' + H.bagSrc() + '\n' + H.trueSrc() + '\n' + H.badBagSrc(); } catch (e) { return ''; } }).join('\n\n');
 
 function docBox(stateObj) {

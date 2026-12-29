@@ -10290,3 +10290,11 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Known, left: a refused COO without a tick can be listed as a holder (old helper); Reload over an open form asks to close it, which drops what is typed in that form; the full-screen certificate is not redrawn.
 - Tests: 247 files; only nl1215a (2) and nl1215b (1) fail. 2 independent reviews and a re-review. Screens seen at phone size on sample data: close batch sheet, print a DC, PO right refused, lab refusal, Reload. Not on a real phone, not live yet.
 - Committed, not pushed. After the push: walk the live app.
+
+## 29 Dec 2026: build 29f, printed means printed (D-505, R-105; B2)
+
+- Module O2S. Tahir picked option 2 of 3 drawn: the PO page asks Did it print? after Print / Save PDF; only Yes marks it (poPrinted).
+- Old marks (made by only opening) stay; O2S cannot tell which printed. PO only. Ctrl+P or the browser's print menu asks nothing.
+- Independent review and re-review: a mark could be claimed from an old or signed-out tab; fixed.
+- NOT verified: a phone (whether the PO window still reaches O2S there; if not it says Not marked). Not live yet.
+- Committed, not pushed. After the push: open a PO live as a money role, do not press Yes.

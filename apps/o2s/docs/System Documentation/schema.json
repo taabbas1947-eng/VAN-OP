@@ -754,8 +754,8 @@
         "number, date-time, text",
         "no",
         "",
-        "PO printouts.",
-        "printPO"
+        "PO printouts, as the person confirmed them.",
+        "poPrinted"
        ],
        [
         "recon",

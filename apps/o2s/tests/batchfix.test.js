@@ -33,7 +33,7 @@ eq(sb.state.batchFixReqs[0].newNo, 'VAN6JE001', 'new number is upper-cased');
 eq(run('bfxJobs()').map(j => j.role), ['COO'], 'the COO gets the job');
 ok('job text says old to new', /VAN6JW001 → VAN6JE001/.test(run('bfxJobs()')[0].what));
 toasts = []; run('bfxOpen("PK4331-6n85")'); ok('a second request on the same run is refused', toasts.some(t => /already waiting/.test(t)));
-sb.state.role = 'KAM'; run('bfxOpen("PK4331-6n85")'); ok('a KAM cannot ask', toasts.some(t => /only/.test(t)));
+sb.state.role = 'KAM'; run('bfxOpen("PK4331-6n85")'); ok('a KAM cannot ask', toasts.some(t => /^Only /.test(t)));
 sb.state.role = 'Production Manager'; toasts = []; sb.state.role = 'Production Manager';
 run('bfxDecide(bfxJobs0)'.replace('bfxJobs0', '"' + sb.state.batchFixReqs[0].id + '",true')); ok('the Production Manager cannot approve', toasts.some(t => /COO decides/.test(t)) && sb.state.packingLog[0].brandBatchNo === 'VAN6JW001');
 

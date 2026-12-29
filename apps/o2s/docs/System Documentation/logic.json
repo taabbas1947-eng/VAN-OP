@@ -6237,6 +6237,24 @@
    ]
   },
   {
+   "id": "LG-83",
+   "title": "When O2S refuses",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-104"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn toast, stayShow, stayOff, stayReload",
+    "tests/stay1229e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A refusal for a missing record or a missing right is shown in a box that stays until Close, a later save or a change of screen. It says Not saved, or Cannot open or Not allowed when the person was only looking or printing; every such message returns before anything is written. A missing record adds Reload, which brings the latest records without loading the page again and says when a form must be closed and opened again. A box left empty or filled wrongly still gets the short pop-up."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

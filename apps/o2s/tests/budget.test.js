@@ -93,7 +93,7 @@ eq('Distributor: a truck that left last financial year is not this year\'s sale'
 eq('Distributor: open orders', ds.booked, 30);
 /* setting a channel total */
 b.state.role = 'Production'; b.channelBudgetSet('Cobo', 250);
-ok('a non-money role is refused', b.toasts.some(t => /COO \/ CFO/.test(t)) && !(b.state.masters.channelTargets.Cobo));
+ok('a non-money role is refused', b.toasts.some(t => /the COO or the CFO/.test(t)) && !(b.state.masters.channelTargets.Cobo));
 b.state.role = 'CFO'; b.channelBudgetSet('Cobo', 250);
 eq('the CFO sets a channel total', b.state.masters.channelTargets.Cobo['2026-27'], 250);
 ok('it is logged', b.logged.some(l => /Cobo/.test(l) && /250/.test(l)));

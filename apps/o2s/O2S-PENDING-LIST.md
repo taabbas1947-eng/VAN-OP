@@ -273,7 +273,7 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [x] ~~X8. Warnings inside forms are 10.5 to 11px, for example the Pack form's bag-month warning. At least 13px on phones.~~ Done 28 Dec 2026 (build 28f).
 - [ ] X9. Boxes do not work for keyboard or screen-reader users: no dialog role, focus not moved in or back, and only 53 of about 492 labels are linked to their field.
 - [x] ~~X10. Quantity fields do not open the number keypad (3 of 70 do), and a mouse wheel over a field changes the number.~~ Done 29 Dec, build 29c.
-- [ ] X11. Messages that do not say what to do: "Network error", "Shipment not found", "COO only", "Enter a valid qty". Say whether it saved and who to ask.
+- [x] ~~X11. Messages that do not say what to do: "Network error", "Shipment not found", "COO only", "Enter a valid qty". Say whether it saved and who to ask.~~ Done 29 Dec 2026, build 2026-12-29e.
 - [ ] X12. Mfg month is picked from a list in Pack but typed as YYYY-MM in Correct a record.
 - [x] ~~X13. Cancel shipment asks "Cancel this shipment?" first and only then says it is already delivered (cancelShip o2s.html:24495).~~ Already right in the code (the delivered check comes first); confirmed 29 Dec.
 - [x] ~~X14. On a phone, the keyboard can cover the Save button in a box (90vh, not 90dvh).~~ Done 29 Dec, build 29c.

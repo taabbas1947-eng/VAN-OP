@@ -332,7 +332,7 @@ ok('a browser that remembered All actions or the Dashboard lands on Today', /if\
     f.run({ Cobo: '100' });
     ok('nothing changed says so and does not save again', /toast:Nothing changed\./.test(log[log.length - 1]) && f.saved() === 1);
     S.role = 'Production'; f.run({ Cobo: '1' });
-    ok('Production cannot save a budget', S.masters.channelTargets.Cobo['2026-27'] === 100 && /COO \/ CFO only/.test(log[log.length - 1]));
+    ok('Production cannot save a budget', S.masters.channelTargets.Cobo['2026-27'] === 100 && /the COO or the CFO/.test(log[log.length - 1]));
   }
 
   /* customers waiting for the CFO are on the Customers page itself */
@@ -367,7 +367,7 @@ ok('a browser that remembered All actions or the Dashboard lands on Today', /if\
     ok('one save for every changed client; unchanged is skipped; 0 clears', S.masters.salesTargets.BKK['2026-27'] === 250 && S.masters.salesTargets['LCI PAKISTAN LIMITED']['2026-27'] === 5 && !(S.masters.salesTargets.Vgreen && S.masters.salesTargets.Vgreen['2026-27']) && f.saved() === 1 && Object.keys(left).length === 0);
     ok('it says who saved it and when', S.masters._salesTargetsSaved.by === 'Yawar Hussain' && /toast:Saved — 1 client/.test(log[log.length - 1]) && /Client targets saved for FY 2026-27: BKK PKR 250/.test(log.join(' ')));
     S.role = 'KAM'; f.run({ BKK: '1' });
-    ok('the KAM cannot save a target', S.masters.salesTargets.BKK['2026-27'] === 250 && /COO \/ CFO only/.test(log[log.length - 1]));
+    ok('the KAM cannot save a target', S.masters.salesTargets.BKK['2026-27'] === 250 && /the COO or the CFO/.test(log[log.length - 1]));
   }
   const df = grab('screenDataFix');
   ok('Correct a record keeps only the on/off switch; the snapshot, import and new-year buttons left it', !/exportStateJSON\(\)/.test(df) && !/importGoLivePOs\(\)/.test(df) && !/startNewYearClean\(\)/.test(df) && !/importSnapshotStart\(\)/.test(df) && /toggleDataFix\(\)/.test(df));

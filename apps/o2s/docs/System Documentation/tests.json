@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "246",
+        "247",
         ""
        ]
       ]
@@ -1534,6 +1534,12 @@
         "Number keypad, the wheel, the box above the phone keyboard, a delivered truck refused before the reason is asked",
         "R-102",
         "12 passed, 0 failed"
+       ],
+       [
+        "stay1229e.test.js",
+        "A refusal stays on screen: Not saved, Close, Reload",
+        "R-104",
+        "27 passed, 0 failed"
        ]
       ]
      }

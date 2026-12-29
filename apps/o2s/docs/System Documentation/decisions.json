@@ -25225,6 +25225,24 @@
      "p": "Screen faults X10 (number boxes open the letter keyboard; the wheel changes the number) and X14 (the phone keyboard can cover Save). X13 (Cancel asked before saying the truck was delivered) was already put right in an earlier build and is pinned by the test."
     }
    ]
+  },
+  {
+   "id": "D-504",
+   "title": "A refusal stays on screen until it is closed (2026-12-29e)",
+   "owner": "Tahir, 29 Dec 2026",
+   "rules": [
+    "R-104"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn toast, stayShow, stayOff, stayReload",
+    "tests/stay1229e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List X11. Of 3 drawn options Tahir chose 2: the message stays, says Not saved, and offers Reload when a record is gone. Reload merges the server's copy into the open page and does not load the page again. The 4 'Network error' messages of the old people screens are never shown, as those screens moved to People and access."
+    }
+   ]
   }
  ]
 }

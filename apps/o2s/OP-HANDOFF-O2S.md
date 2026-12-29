@@ -10280,3 +10280,13 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Seen: Pack, Shift log, New batch, Production qty, Close batch, Correct, Divert, Plan the truck, Receive RM, RM check, Close short, Move stock, Start loading, Delivery, Pack and Truck inspection, Lot QA, price card with CFO and QA.
 - NOT seen: New order form, lab bench sheet (no record in the test data), any real phone.
 - Rule for next time: open each affected role's screens BEFORE saying done.
+
+## 29 Dec 2026: build 29e, a refusal stays on screen (D-504, R-104; X11)
+
+- Module O2S. Tahir picked option 2 of 3 drawn.
+- A message for a missing record or a missing right now stays in a box with Close; missing record also has Reload (merges the server copy, no page load). Headings: Not saved, or Cannot open / Not allowed when only looking or printing. Empty-box messages stay short pop-ups. So do "the records changed while O2S checked" messages (not converted).
+- denyRight now says who has the right and to ask the System Administrator (before: ask the COO, in Back Office, which no longer does it).
+- Also found: the 4 "Network error" messages are never shown (old people screens).
+- Known, left: a refused COO without a tick can be listed as a holder (old helper); Reload over an open form asks to close it, which drops what is typed in that form; the full-screen certificate is not redrawn.
+- Tests: 247 files; only nl1215a (2) and nl1215b (1) fail. 2 independent reviews and a re-review. Screens seen at phone size on sample data: close batch sheet, print a DC, PO right refused, lab refusal, Reload. Not on a real phone, not live yet.
+- Committed, not pushed. After the push: walk the live app.

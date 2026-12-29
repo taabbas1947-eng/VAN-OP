@@ -68,7 +68,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   eq('a truck still loading has not left', run(c, 'invLines("D5")[0].left'), false);
   eq('a free of charge order is known', run(c, 'invLines("D4")[0].foc'), true);
   eq('an unknown DC has no lines', run(c, 'invLines("NOPE").length'), 0);
-  run(c, 'invOpen("NOPE")'); eq('...and does not open', last(c), 'DC not found'); }
+  run(c, 'invOpen("NOPE")'); eq('...and does not open', last(c), 'This DC is no longer in O2S. Someone may have changed or removed it. Press Reload and look again.'); }
 
 /* ===== marking ===== */
 { const c = app();

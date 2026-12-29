@@ -604,7 +604,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
   ok('names what was refused', /Submitting a PO/.test(msg), msg);
   ok('names the right in plain words', /Raise a new PO/.test(msg), msg);
   ok('names who can', /Finance/.test(msg), msg);
-  ok('and says who to ask', /People → Roles/.test(msg), msg);   /* 07h: the place is named as it is now */
+  ok('and says who to ask', /ask your System Administrator/.test(msg), msg);   /* 29e: rights are set on the launcher */
 }
 
 /* ================= 7. the gates really were converted ================= */
@@ -1259,10 +1259,10 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
   const msg = b.denyRight('order.create', 'Submitting a PO');
   ok('it still says what was refused and who currently can', /Submitting a PO/.test(msg) && /KAM/.test(msg), msg);
   ok('it points at a real place, naming the screen it is actually on',
-     /Back Office → People → Roles/.test(msg), msg);   /* 07h: Admin · Master Data → Authorisation was retired */
+     /ask your System Administrator/.test(msg), msg);   /* 07h: Admin · Master Data → Authorisation was retired */
   ok('it does NOT tell a CFO to ask the Commercial lead, who cannot grant it',
      !/Ask KAM/.test(msg), msg);
-  ok('it names the COO, who can', /COO to grant it|COO to grant/.test(msg) || /Ask COO/.test(msg), msg);
+  ok('it names the System Administrator, who gives rights on the launcher', /ask your System Administrator/.test(msg), msg);
 
   /* and when somebody CAN grant it, they are named */
   const c = mk('COO');
@@ -1271,8 +1271,8 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
   c.seedDeptRightsV1(c.state); preR5(c);
   c.state.role = 'Sales Officer';
   const msg2 = c.denyRight('order.create', 'Submitting a PO');
-  ok('a Sales Officer IS told to ask his own lead, because the lead really can',
-     /KAM/.test(msg2.split('Ask')[1] || ''), msg2);
+  ok('a Sales Officer is told that his lead has it',
+     /KAM/.test(msg2.split('who has it:')[1] || ''), msg2);
   /* take the lead's screen access away again and he stops being named */
   c.state.masters.accessMatrix['KAM'].admin = { v: false, e: false };
   const msg3 = c.denyRight('order.create', 'Submitting a PO');
@@ -1836,7 +1836,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
   const c = mk('Lab Rep');
   c.state.screen = 'qc';
   const msg2 = c.denyRight('shipment.load', 'Starting loading');
-  ok('a role that does not hold it is still told who to ask', /Ask /.test(msg2), msg2);
+  ok('a role that does not hold it is still told who to ask', /who has it: /.test(msg2), msg2);
   ok('...and it is not told this is its job', !/is your job/.test(msg2), msg2);
 }
 
@@ -2249,7 +2249,7 @@ B.RIGHTS.filter(rt => DCF_CODES.indexOf(rt.code) < 0 && PFX_CODES.indexOf(rt.cod
     b.state.role = 'Production';
     b.setDeptLead('production', 'kam');
     ok('only the COO can move a lead', b.deptLeadRole('production') === 'Production'
-       && b.toasts.some(t => /COO only/.test(t)), JSON.stringify(b.toasts));
+       && b.toasts.some(t => /Only the COO can do this/.test(t)), JSON.stringify(b.toasts));
     b.state.role = 'COO'; b.toasts = [];
     b.setDeptLead('production', 'kam');
     ok('a lead must be a role that is IN the department', b.deptLeadRole('production') === 'Production'

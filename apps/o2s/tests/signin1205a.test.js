@@ -134,7 +134,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   /* ---- the places that ask ---- */
   const boot = grab('bootState');
   ok('opening O2S: a refused first read asks why', boot.includes('else if(r.status===401){ stopped=await authStopFrom(r); }') && boot.includes("if(status===401){ if(stopped){ stopSession(); } else { _token=''; try{localStorage.removeItem('van_token');}catch(e){} } renderApp(); startSync(); return; }"));
-  eq('a refused fresh read and a refused people list ask why (2 places)', count(html, "if(await authStopFrom(r)) stopSession(); else setSession('',null); renderApp(); return; }"), 2);
+  eq('a refused fresh read and a refused people list and Reload ask why (3 places)', count(html, "if(await authStopFrom(r)) stopSession(); else setSession('',null); renderApp(); return; }"), 3);
   eq('a refused save asks why', count(html, "var _stp=await authStopFrom(r); saveStateShow('bad',_stp?"), 1);
   eq('the 5-second check asks why', count(html, "if(rr.status===401){ if(await authStopFrom(rr)) stopSession(); else setSession('',null); renderApp(); return; }"), 1);
   eq('no place signs out on a refusal without asking why', count(html, "status===401){ setSession('',null); renderApp(); return; }"), 0);

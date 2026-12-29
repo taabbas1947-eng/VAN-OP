@@ -186,7 +186,7 @@ ok('9d the Guide says where each button is and that a shipment has none yet', /A
   { const { b } = tryRev(run(), null, [{ id: 'S5', dc: '79', po: 'P1', brand: 'X', kg: 4000, stage: 'loading', batches: [{ lotId: 'PK1', brand: 'VAN1', kg: 4000 }] }]);
     ok('13r a truck whose batch line names this run (lotId, no lotTake) blocks it', b.state.packingLog[0].reversed !== true && b.log.toasts.some(t => /Truck DC 79 took this run/.test(t))); }
   ok('13s (22k) R-011 names who corrects a new PO that was sent back; the line note points to Batch trace', /A new PO sent back before Supply Chain acknowledged it is corrected by the person who entered it, in the New order form/.test(html) && /reverse that run instead \(Reports, Batch trace: pick the run, Correct\)/.test(html));
-  ok('13k the Today card for a PO sent back says Open it, not Fix it', /'PO sent back':\s*\{title:'PO sent back to you',\s*verb:'Open it'\}/.test(html));
+  ok('13k the Today card for a PO sent back says Open the PO, not Fix it', /'PO sent back':\s*\{title:'PO sent back to you',\s*verb:'Open the PO'\}/.test(html));
   ok('13e a batch number fix waiting on a reversed run cannot be approved', /if\(p\.reversed\|\|p\.void\)\{ toast\('This packing run has been reversed or voided, so its number no longer needs fixing/.test(grab('bfxDecide')));
   ok('13f the Guide says what stops a reverse', /A run QA has cleared, a run a truck took, a run on QA hold, and a run whose reverse would leave the line\\u2019s packed below what has left the gate cannot be reversed: withdraw the inspection or settle the hold first/.test(html)); }
 if (report('correct1103b')) process.exitCode = 1;

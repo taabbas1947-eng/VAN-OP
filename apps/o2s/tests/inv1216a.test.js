@@ -141,7 +141,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   ok('...not the DC from 10 Dec 2026 (before 1 Jan 2027), not the free of charge DC, not the truck still loading', !/>6003</.test(h) && !/>6004</.test(h) && !/>6005</.test(h));
   ok('...the part title says it', /To invoice: DCs released on 5 Jan, and earlier DCs not marked invoiced/.test(h));
   tick(c, 'D1', 0, '3601'); h = page(c);
-  ok('1 of 2 lines marked: its number shows, the other line still to mark; the DC still to invoice', /<b>3601<\/b> <a href="#" onclick="invOpen\('D1'\);return false">Open<\/a>/.test(h) && (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 1 && /1 DC to invoice from/.test(h));
+  ok('1 of 2 lines marked: its number shows, the other line still to mark; the DC still to invoice', /<b>3601<\/b> <a href="#" onclick="invOpen\('D1'\);return false">Open the invoice<\/a>/.test(h) && (h.match(/invOpen\('D1'\);return false">Mark invoiced/g) || []).length === 1 && /1 DC to invoice from/.test(h));
   tick(c, 'D1', 1, '3602'); h = page(c);
   ok('both marked: the headline says every DC is marked, and Do today no longer asks', /Every DC from .* is marked invoiced/.test(h) && !/Invoice 1 DC released/.test(h));
   tick(c, 'D6', 0, '3603'); h = page(c);

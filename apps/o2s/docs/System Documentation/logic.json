@@ -6291,6 +6291,24 @@
    ]
   },
   {
+   "id": "LG-86",
+   "title": "What an Open button says",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-107"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn plOpenWord, TD_LABEL",
+    "tests/openwords1229h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "A button that opens something names it. A job card takes its word from the job list; a Plant row takes it from what the button really does (plOpenWord), and reads Open the job when that is not known."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

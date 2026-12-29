@@ -10305,3 +10305,11 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Review fixes: the refusal says Pick, not Write; a month picked by mistake on a blank record can be put back to blank.
 - Opened on a 375 px test screen as Majid. Not live yet.
 - Committed, not pushed. After the push: open Correct on an unlocked packing run, do not press Apply.
+
+## 29 Dec 2026: build 29h, every Open button says what it opens (D-507, R-107; B1)
+
+- Module O2S. Tahir picked option 1 of 3 drawn: Open plus the thing.
+- Job cards, Today rows, Plant list (plOpenWord, read from the button's action), certificate tables, invoice links, Back Office. On phones a Plant row's button sits under its words.
+- Independent review and re-review: several first words were not true (sample/question, COA/send list) and some buttons were missed; fixed.
+- Test screen at 375 px only. Not live yet.
+- Committed, not pushed. After the push: look at Today and Plant live, press nothing that saves.

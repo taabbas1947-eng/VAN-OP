@@ -90,7 +90,7 @@ Each feature is live. It counts as tested only when the person who uses it has d
 
 You have ruled on each; a design page comes first where noted.
 
-- [ ] **B1. Every "Open" button says what it opens** (ruled 2 Nov).
+- [x] ~~**B1. Every "Open" button says what it opens** (ruled 2 Nov).~~ Done 29 Dec 2026, build 2026-12-29h.
 - [x] ~~**B2. "Printed" shows only after a real print** (ruled 2 Nov).~~ Done 29 Dec 2026, build 2026-12-29f.
 - [ ] **B3. Brand owner beside the name,** only where 2 active products share a name (Tornado- VAN, Tornado 500 ML UDPL). Picture first; see R15 (ruled 2 Nov).
 - [ ] **B4. Products get ids and merge row by row in a save clash;** audit rows the same. Today a clash takes the whole product list from one side (30g, ruled 2 Nov).

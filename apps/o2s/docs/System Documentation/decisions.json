@@ -25279,6 +25279,24 @@
      "p": "Pending List X12. Pack offered the month from a list; Correct a record asked for it typed as YYYY-MM. Of 3 drawn options Tahir chose 1: the same kind of list. The checks before saving are unchanged."
     }
    ]
+  },
+  {
+   "id": "D-507",
+   "title": "Every Open button says what it opens (2026-12-29h)",
+   "owner": "Tahir, ruled 2 Nov; option 1 chosen 29 Dec 2026",
+   "rules": [
+    "R-107"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn plOpenWord, TD_LABEL",
+    "tests/openwords1229h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List B1. Of 3 drawn options Tahir chose 1: Open plus the thing (Open the COA, Open the PO). Job cards, Today rows, the Plant list, certificate tables and Back Office were changed."
+    }
+   ]
   }
  ]
 }

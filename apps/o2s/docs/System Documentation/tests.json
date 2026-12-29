@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "250",
+        "251",
         ""
        ]
       ]
@@ -1558,6 +1558,12 @@
         "Every Open button says what it opens",
         "R-107",
         "9 passed, 0 failed"
+       ],
+       [
+        "reopendate1229i.test.js",
+        "A reopened line gets a new committed date",
+        "R-108",
+        "20 passed, 0 failed"
        ]
       ]
      }

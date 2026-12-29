@@ -126,7 +126,7 @@ eq("'Review' (COA) and 'Review' (short close) share a label: role decides, not t
 /* ================= 6. GROUPING — the way the plant does the work ================= */
 {
   const box = { console, fmt: n => String(n) }; vm.createContext(box);
-  vm.runInContext(grab('tdGroups'), box);
+  vm.runInContext(grab('lineNewDay') + '\n' + grab('lineDue') + '\n' + grab('itemDue') + '\n' + grab('tdGroups'), box);
   const o1 = { id: 'o1', po: 'P1', promised: '2026-08-01' }, o2 = { id: 'o2', po: 'P2', promised: '2026-09-01' };
   const items = [
     { role: 'Production', label: 'Open Production', o: o1, l: { brand: 'Max Sulfur', ordered: 5000, produced: 0 }, _days: 3 },

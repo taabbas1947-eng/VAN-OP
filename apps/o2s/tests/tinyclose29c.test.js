@@ -61,10 +61,10 @@ function makeBox() {
 const names = ['lineShortClosed', 'lineShortRequested', 'lineShortRefused', 'scArchive', 'scReason', 'scWho', 'scFreeze', '_scLine',
   'shortCloseGap', 'shortCloseAgainstUs', 'shortCloseRefusal', 'scPackedConflict', 'scPackedConflictMsg',
   'requestShortClose', 'approveShortClose', 'reopenShortClose',
-  'scLeft', 'tinyFmt', 'tinyMade', 'tinyRefusal', 'tinyMay', 'openTinyClose', 'renderTinyClose', 'tinyFresh', 'tinyConfirm', 'tinyShortClose',
+  'scLeft', 'tinyFmt', 'trueAdd', 'trueToday', 'trueDay', 'reopenDateRefusal', 'tinyMade', 'tinyRefusal', 'tinyMay', 'openTinyClose', 'renderTinyClose', 'tinyFresh', 'tinyConfirm', 'tinyShortClose',
   'tinyNoticeDue', 'tinyNoticeCard', 'tinySeen', 'cpOpenLines', 'cpMode', 'closeLineButtonHTML', 'tinyWhyNot', 'tinyWindowOpen', 'winOpenWith', 'tinyRedrawIfIdle', 'tinyPoAgeDays', 'pullStart', 'pullReplyStale', 'pullCheckVerdict', 'mergeSrvCopy',
   'reopenLineButtonHTML', 'openReopenClose', 'renderReopenClose', 'reopenConfirm', 'tinyOpensOn', 'packLineOwes', 'nid', 'scReopenNote', 'tinyPoStart', 'tinyDay', 'localDateOf', 'scAsker'];
-const src = names.map(n => { try { return grab(n); } catch (e) { return 'throw new Error("missing ' + n + '");'; } }).join('\n\n');
+const src = "var TRUE_DAYS=365; function evToday(){ return new Date().toISOString().slice(0,10); }\n" + names.map(n => { try { return grab(n); } catch (e) { return 'throw new Error("missing ' + n + '");'; } }).join('\n\n');
 
 function world(opts) {
   opts = opts || {};
@@ -651,29 +651,29 @@ function confirmWorld(fresh) { const b = world({ line: tinyLine }); b.tinyFresh 
     b.tinyFresh = async () => true; vm.runInContext('rcForm.why=""', b);
     await b.reopenConfirm();
     ok('no reason: asked for one, nothing reopened', b.lineShortClosed(b.l) && b.saves === 0 && /Say why/.test(last(b)));
-    vm.runInContext('rcForm.why="  closed by mistake  "', b);
+    vm.runInContext('rcForm.why="  closed by mistake  "; rcForm.date=trueToday()', b);
     await b.reopenConfirm();
     ok('with a reason: reopened, the close kept as history with who, when and why', !b.lineShortClosed(b.l) && !!b.l.shortClose.reopenedAt && b.l.shortClose.reopenedBy === 'Tahir Abbas' && b.l.shortClose.reopenedWhy === 'closed by mistake' && b.l.shortClose.approvedBy === 'Tahir Abbas');
-    ok('saved once, drawn, logged with the reason, audited with the reason', b.saves === 1 && b.logged.length === 1 && /REOPENED/.test(b.logged[0]) && /closed by mistake/.test(b.logged[0]) && b.state.audit.length === 1 && b.state.audit[0].val === 'closed by mistake' && /is open again/.test(last(b)));
+    ok('saved once, drawn, logged with the reason, audited with the reason', b.saves === 1 && b.logged.length === 1 && /REOPENED/.test(b.logged[0]) && /closed by mistake/.test(b.logged[0]) && b.state.audit.length === 2 && b.state.audit[0].val === 'closed by mistake' && /is open again/.test(last(b)));
     ok('the form is put away and the window closed', vm.runInContext('rcForm', b) === null && b.closed >= 1);
     ok('after a reopen the quick close refuses it and says so', /already refused or reopened/.test(b.tinyRefusal(b.o, b.l)));
     ok('and the shortfall of a reopened close reads 0 again', b.shortCloseGap(b.l) === 0);
 
     /* walking away while it checks */
     { let release; const gate = new Promise(r => { release = r; });
-      const x = coo(); x.tinyFresh = async () => { await gate; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"', x); winStub(x, true, true);
+      const x = coo(); x.tinyFresh = async () => { await gate; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"; rcForm.date=trueToday()', x); winStub(x, true, true);
       const p = x.reopenConfirm(); winStub(x, false, false); release(); await p;
       ok('Cancel while it checks: nothing is reopened, nothing saved', x.lineShortClosed(x.l) && x.saves === 0 && vm.runInContext('rcForm', x) === null && x.renders === 1); }
     { let release; const gate = new Promise(r => { release = r; });
-      const x = coo(); x.tinyFresh = async () => { await gate; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"', x); winStub(x, true, true);
+      const x = coo(); x.tinyFresh = async () => { await gate; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"; rcForm.date=trueToday()', x); winStub(x, true, true);
       const p = x.reopenConfirm(); const dur = x.shown[x.shown.length - 1]; const p2 = x.reopenConfirm(); release(); await p; await p2;
       ok('while it checks the button says so and is disabled; a second tap does nothing; one reopen, one save', /disabled/.test(dur) && /Checking the latest figures/.test(dur) && !x.lineShortClosed(x.l) && x.saves === 1 && x.logged.length === 1); }
     /* the line changed meanwhile */
-    { const x = coo(); x.tinyFresh = async () => { x.l.shortClose.reopenedAt = 'elsewhere'; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"', x); winStub(x, true, true);
+    { const x = coo(); x.tinyFresh = async () => { x.l.shortClose.reopenedAt = 'elsewhere'; return true; }; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"; rcForm.date=trueToday()', x); winStub(x, true, true);
       await x.reopenConfirm();
       ok('someone reopened it meanwhile: not reopened a second time, and the COO is told', x.saves === 0 && x.logged.length === 0 && /Not reopened/.test(last(x))); }
     /* cannot check */
-    { const x = coo(); x.tinyFresh = async () => false; x.tinyFresh.why = 'signedout'; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"', x); winStub(x, true, true);
+    { const x = coo(); x.tinyFresh = async () => false; x.tinyFresh.why = 'signedout'; x.openReopenClose('O1', 'L1'); vm.runInContext('rcForm.why="because"; rcForm.date=trueToday()', x); winStub(x, true, true);
       await x.reopenConfirm();
       ok('cannot check (signed out): nothing reopened, a plain note, the button back', x.lineShortClosed(x.l) && x.saves === 0 && /signed out/i.test(vm.runInContext('rcForm.note', x)) && vm.runInContext('rcForm.busy', x) === false); }
     /* round 3 fixes */

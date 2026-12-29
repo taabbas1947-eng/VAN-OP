@@ -40,7 +40,7 @@ ok('Today still shows the plant pulse on an empty list', /tdPlantPulse\(\)/.test
 
 /* 2. the pulse leaves out jobs on hold */
 {
-  const src = grab('tdPlantPulse') + '\n' + grab('tdGroups') + '\n' + grab('_tdEsc');
+  const src = grab('tdPlantPulse') + '\n' + grab('lineNewDay') + '\n' + grab('lineDue') + '\n' + grab('itemDue') + '\n' + grab('tdGroups') + '\n' + grab('_tdEsc');
   const box = { console, TODAY: new Date('2026-09-24'), TD_LABEL: { 'Ship': { title: 'Ready to ship' } } };
   box.actionItems = () => [
     { label: 'Open Production', l: { brand: 'Enrich' }, o: { id: 'A' } },

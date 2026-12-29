@@ -1162,6 +1162,14 @@
         "reopenShortClose"
        ],
        [
+        "committedBefore, committedAfter",
+        "date",
+        "no",
+        "",
+        "The line's committed date before and after a reopen (R-108).",
+        "reopenShortClose"
+       ],
+       [
         "poClose",
         "yes/no",
         "no",

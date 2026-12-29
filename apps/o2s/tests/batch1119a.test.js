@@ -148,7 +148,7 @@ ok('review: the stale 1d/2d comment above prodStuckItems is gone', !/QA\/Ship 2d
   eq('review 2: Near expiry is filed under Shipment, not Production', c.acStageOf('Near expiry'), 'Shipment');
   eq('review 2: the phone alert carries the packing run, so it names the product and batch', c.pushRefOf({ label: 'Near expiry', o: { id: 'O1' }, nearExp: { id: 'A' } }).lot, 'A');
 }
-ok('review 2: a Near expiry card does not carry the order\'s delivery-promise lateness', /if\(it\.o\.promised&&!it\.nearExp\)/.test(grab('tdGroups')));
+ok('review 2: a Near expiry card does not carry the order\'s delivery-promise lateness', /if\(_du&&!it\.nearExp\)/.test(grab('tdGroups')));
 ok('review 2: the System Documentation LG-13 clock table has the new Inspect clock and Near expiry', /"Inspect \(truck\)","later of loading start and the dispatch date, never before planning/.test(html) && /\["Near expiry","labAt: the first day of the expiry month/.test(html));
 ok('review 2: the Near expiry window has its own number F-052', /"F-052","Near expiry window"/.test(html) && !/"F-026","Near expiry window"/.test(html));
 

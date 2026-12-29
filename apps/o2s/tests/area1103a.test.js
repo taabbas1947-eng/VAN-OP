@@ -64,7 +64,7 @@ function correctRun(role) {
   const rec = [];
   const b = mk(role, true, { $: id => (id in vals) ? { value: vals[id] } : null, dfForm: { oid: 'O1' }, state: { role, dataFixEnabled: true, orders: [o] },
     recordCorrection: (op, t, id, label, chg) => rec.push(...chg.map(c => c.field)), save() {}, dfBack() {}, fmt: x => String(x), shortClient: x => x });
-  vm.runInContext(H.trueSrc() + '\n' + grab('dfSubmitCorrect'), b); b.dfSubmitCorrect(); return { o, rec, toasts: b.toasts }; }
+  vm.runInContext(H.trueSrc() + '\n' + grab('lineNewDay') + grab('dfSubmitCorrect'), b); b.dfSubmitCorrect(); return { o, rec, toasts: b.toasts }; }
 { const c = correctRun('CFO');
   eq('CFO: customer changed', c.o.client, 'B'); eq('CFO: invoice price not here: it has its own sheet (26c)', c.o.lines[0].invoicePrice, 100); eq('CFO: print decision changed', c.o.printDecision, 'no');
   eq('CFO: Produced NOT changed', c.o.lines[0].produced, 10); ok('CFO: no Produced row in the register', c.rec.indexOf('produced') < 0); }

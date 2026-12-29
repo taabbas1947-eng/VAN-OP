@@ -25297,6 +25297,24 @@
      "p": "Pending List B1. Of 3 drawn options Tahir chose 1: Open plus the thing (Open the COA, Open the PO). Job cards, Today rows, the Plant list, certificate tables and Back Office were changed."
     }
    ]
+  },
+  {
+   "id": "D-508",
+   "title": "Reopening a closed-short line asks for a new committed date (2026-12-29i)",
+   "owner": "Tahir, ruled 30 Oct; option 1 chosen 29 Dec 2026",
+   "rules": [
+    "R-108"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn reopenDateRefusal, renderReopenClose, reopenShortClose",
+    "tests/reopendate1229i.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List B5. Of 3 drawn options Tahir chose 1: always ask. Today or later, not more than 1 year ahead. The old date is kept on the close and in the history. Only the Reopen this line button asks; lines that O2S itself opens again after a correction keep their date."
+    }
+   ]
   }
  ]
 }

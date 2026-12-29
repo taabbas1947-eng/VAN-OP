@@ -6309,6 +6309,24 @@
    ]
   },
   {
+   "id": "LG-87",
+   "title": "The date of a reopened line",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-108"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn reopenDateRefusal, renderReopenClose, reopenShortClose",
+    "tests/reopendate1229i.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Reopening puts the new date in the line's committed date; the PO promised date does not change. shortClose keeps committedBefore and committedAfter."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

@@ -1,0 +1,38 @@
+/* BUILD 2026-12-29i (D-508, R-108): B5 of the Pending List. Run: node apps/o2s/tests/reopendate1229i.test.js */
+const vm = require('vm');
+const H = require('./harness.js'); const { ok, report, grab, html } = H, eq = (t, a, b) => H.eq(t, JSON.stringify(a), JSON.stringify(b));
+const NAME = 'A reopened line gets a new committed date (2026-12-29i)';
+if (!/function reopenDateRefusal\(/.test(html)) { ok('the new date is asked', false); report(NAME); process.exit(1); }
+const c = { String, Date, isNaN, TRUE_DAYS: 365, trueToday: () => '2026-12-29' }; vm.createContext(c); ['trueAdd', 'reopenDateRefusal'].forEach(n => vm.runInContext(grab(n), c));
+const r = d => c.reopenDateRefusal(d);
+ok('no date: refused', /Put the new committed date/.test(r('')));
+ok('yesterday: refused', /before today/.test(r('2026-12-28')));
+eq('today is allowed, and 1 year ahead', [r('2026-12-29'), r('2027-12-29')], ['', '']);
+ok('more than 1 year ahead: refused', /more than 1 year ahead/.test(r('2027-12-30')));
+const line = { id: 'L1', brand: 'B', committed: '2026-11-10', shortClose: { approvedAt: 'x' } }, o = { id: 'O1', po: 'P1' };
+let n = 0; const s = { String, Date, Object, may: () => true, _scLine: () => ({ o, l: line }), lineShortClosed: l => !!(l.shortClose && !l.shortClose.reopenedAt), scWho: () => 'Tahir', scAsker: () => ({}), logAction() {}, nid: p => p + (++n), save() {}, render() {}, toast() {}, state: { currentUser: {}, audit: [] } };
+vm.createContext(s); vm.runInContext(grab('reopenShortClose'), s);
+s.reopenShortClose('O1', 'L1', 'client wants it', '2027-01-15');
+eq('the line takes the new date and the old one is kept', [line.committed, line.shortClose.committedBefore, line.shortClose.committedAfter], ['2027-01-15', '2026-11-10', '2027-01-15']);
+const row = s.state.audit.find(a => a.field === 'Committed date on reopening');
+eq('the history shows old and new, and the row has an id', [row.old, row.val, !!row.id], ['2026-11-10', '2027-01-15', true]);
+const sheet = grab('renderReopenClose'), conf = grab('reopenConfirm');
+ok('the sheet asks for it, today or later', /New committed date/.test(sheet) && /type="date" min="'\+trueToday\(\)/.test(sheet) && /Old date: /.test(sheet));
+ok('it is checked before and again after the records are checked', (conf.match(/reopenDateRefusal\(f\.date\)/g) || []).length === 2 && /reopenShortClose\(oid,lid,why,day\)/.test(conf));
+const d = { Date, evToday: () => '2026-12-29', TODAY: new Date('2026-12-29T17:00:00Z'), lineShortClosed: () => false }; vm.createContext(d); ['lineNewDay', 'lineDue', 'itemDue', 'orderDue', 'lineOverdue'].forEach(n => vm.runInContext(grab(n), d));
+const po = { promised: '2026-11-01' }, rl = day => ({ committed: day, ordered: 5, shortClose: { reopenedAt: 'x', committedAfter: day } });
+eq('late only after the new date, not on it', [d.lineOverdue(po, rl('2026-12-29')), d.lineOverdue(po, rl('2026-12-28'))], [false, true]);
+eq('the new date is shown instead of the PO promise; other lines keep the promise', [d.lineDue(po, rl('2027-01-05')), d.lineDue(po, { committed: '2026-12-01' })], ['2027-01-05', '2026-11-01']);
+const again = { committed: '2027-01-05', ordered: 5, shortClose: { status: 'requested' }, shortCloseHistory: [{ reopenedAt: 'x', committedAfter: '2027-01-05' }] };
+eq('a new close request after the reopen keeps the new date', [d.lineDue(po, again), d.lineOverdue(po, again)], ['2027-01-05', false]);
+eq('a later correction of the date is the date shown', d.lineDue(po, Object.assign({}, again, { committed: '2027-02-01' })), '2027-02-01');
+eq('a truck job takes the earliest of its lines', d.itemDue({ o: po, shipLines: [again, rl('2027-01-02')] }), '2027-01-02');
+eq('an order with another line still open shows the earlier date; a delivered line does not count', [d.orderDue({ promised: '2027-01-10', lines: [{ ordered: 5 }, rl('2027-03-01')] }), d.orderDue({ promised: '2027-01-10', lines: [{ ordered: 5, delivered: 5 }, rl('2027-03-01')] })], ['2027-01-10', '2027-03-01']);
+ok('a missed new date still says late: the short new-date text is only for an order that is not late', /_od!==o\.promised&&!isOverdue\(o\)/.test(grab('t2promText')));
+ok('the old reason for delay is kept with the close and cleared', line.delayReason === undefined || line.delayReason === '');
+const dl = { id: 'L1', committed: '2026-11-10', delayReason: 'RM late', respDept: 'Stores', shortClose: {} }; s._scLine = () => ({ o, l: dl }); s.reopenShortClose('O1', 'L1', 'again', '2027-01-15');
+eq('...really', [dl.delayReason, dl.respDept, dl.shortClose.delayReasonBefore], ['', '', 'RM late']);
+ok('Correct the PO leaves a reopened date alone', /oldc!==o\.promised && !lineNewDay\(l\)/.test(html));
+ok('the reopen card names the new date', /New committed date: '\+tinyDay\(sc\.committedAfter\)/.test(grab('reopenCardHTML')));
+ok('the Guide says it', /A new date when a line is reopened/.test(html));
+process.exitCode = report(NAME) ? 1 : 0;

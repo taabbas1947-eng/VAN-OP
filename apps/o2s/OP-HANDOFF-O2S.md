@@ -10313,3 +10313,11 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Independent review and re-review: several first words were not true (sample/question, COA/send list) and some buttons were missed; fixed.
 - Test screen at 375 px only. Not live yet.
 - Committed, not pushed. After the push: look at Today and Plant live, press nothing that saves.
+
+## 29 Dec 2026: build 29i, a reopened line gets a new date (D-508, R-108; B5)
+
+- Module O2S. Tahir picked option 1 of 3 drawn: Reopen this line always asks the new committed date (today or later).
+- A reopened line's own date is now shown and counted on jobs, order card, floor card and reopen card (lineNewDay, lineDue, itemDue, orderDue). Late only after the date. Old delay reason kept with the close and cleared. Correct the PO no longer moves it.
+- 3 review passes; the first showed most screens still used the PO promised date.
+- Left as is: the DC-fix route that opens a line by itself keeps the old date (Guide says so); the printed PO confirmation shows the original promise; delivery variance and on-time count measure against the new date (not yet ruled by Tahir).
+- Committed, not pushed. After the push: open a Reopen sheet live, do not press Reopen.

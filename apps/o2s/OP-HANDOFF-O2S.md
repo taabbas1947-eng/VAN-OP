@@ -10298,3 +10298,10 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Independent review and re-review: a mark could be claimed from an old or signed-out tab; fixed.
 - NOT verified: a phone (whether the PO window still reaches O2S there; if not it says Not marked). Not live yet.
 - Committed, not pushed. After the push: open a PO live as a money role, do not press Yes.
+
+## 29 Dec 2026: build 29g, the Mfg month is picked in Correct a record (D-506, R-106; X12)
+
+- Module O2S. Tahir picked option 1 of 3 drawn: a list like Pack's, for bagMfg and printedMfg (corrMonthBox).
+- Review fixes: the refusal says Pick, not Write; a month picked by mistake on a blank record can be put back to blank.
+- Opened on a 375 px test screen as Majid. Not live yet.
+- Committed, not pushed. After the push: open Correct on an unlocked packing run, do not press Apply.

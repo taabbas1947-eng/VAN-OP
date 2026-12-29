@@ -225,7 +225,8 @@ ok('13j My job note for 16b', /New on 16 Oct \(16b\)/.test(html));
 
 /* ---------- 14. review fixes (16 Oct): Correct the month from Batch trace, papers, made-on, picker ---------- */
 { const SRCC = H.bagSrc() + '\n' + [H.grabObj('CORRECT_REASONS'), H.correctEntitySrc()].join('\n') + '\n'
-    + ['correctTarget', 'correctLabelLc', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'lotBaseNo', 'lotBrandNo', '_pe', 'bpEsc', 'btMonthMay', 'btMonthPicker'].map(H.grab).join('\n') + '\nvar correctForm=null; var BT_MONTH_FIELDS=[\'bagMfg\',\'printedMfg\'];';
+    + 'function pkLastDay21g(){ return "2026-12-28"; }\n'
+    + ['correctTarget', 'correctLabelLc', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'lotBaseNo', 'lotBrandNo', 'bagAddMonths', 'corrMonths', 'corrPrintedMonths', 'corrMonthBox', '_pe', 'bpEsc', 'btMonthMay', 'btMonthPicker'].map(H.grab).join('\n') + '\nvar correctForm=null; var BT_MONTH_FIELDS=[\'bagMfg\',\'printedMfg\'];';
   const mk = (role) => { const log = { toasts: [], reg: [], html: '' };
     const modal = { className: '', classList: { add() {}, remove() {} }, set innerHTML(v) { log.html = v; }, get innerHTML() { return log.html; } };
     const st = { role, currentUser: { name: 'Ali', username: 'ali' }, packingLog: [

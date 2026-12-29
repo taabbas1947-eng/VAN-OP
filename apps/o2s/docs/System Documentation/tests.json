@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "248",
+        "249",
         ""
        ]
       ]
@@ -1546,6 +1546,12 @@
         "A PO is marked printed only after Yes",
         "R-105",
         "23 passed, 0 failed"
+       ],
+       [
+        "month1229g.test.js",
+        "The Mfg month is a list in Correct a record",
+        "R-106",
+        "12 passed, 0 failed"
        ]
       ]
      }

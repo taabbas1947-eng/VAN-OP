@@ -274,7 +274,7 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [ ] X9. Boxes do not work for keyboard or screen-reader users: no dialog role, focus not moved in or back, and only 53 of about 492 labels are linked to their field.
 - [x] ~~X10. Quantity fields do not open the number keypad (3 of 70 do), and a mouse wheel over a field changes the number.~~ Done 29 Dec, build 29c.
 - [x] ~~X11. Messages that do not say what to do: "Network error", "Shipment not found", "COO only", "Enter a valid qty". Say whether it saved and who to ask.~~ Done 29 Dec 2026, build 2026-12-29e.
-- [ ] X12. Mfg month is picked from a list in Pack but typed as YYYY-MM in Correct a record.
+- [x] ~~X12. Mfg month is picked from a list in Pack but typed as YYYY-MM in Correct a record.~~ Done 29 Dec 2026, build 2026-12-29g.
 - [x] ~~X13. Cancel shipment asks "Cancel this shipment?" first and only then says it is already delivered (cancelShip o2s.html:24495).~~ Already right in the code (the delivered check comes first); confirmed 29 Dec.
 - [x] ~~X14. On a phone, the keyboard can cover the Save button in a box (90vh, not 90dvh).~~ Done 29 Dec, build 29c.
 - [ ] X15. Small: short forms not explained on job cards (COA, DC, PR, RM, Bilty); a card titled only "Run"; light grey text below contrast in 2 places; tables that scroll sideways give no hint; 4 stacked style layers in the CSS make look changes slow.

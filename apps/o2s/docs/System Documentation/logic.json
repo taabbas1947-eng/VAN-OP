@@ -6273,6 +6273,24 @@
    ]
   },
   {
+   "id": "LG-85",
+   "title": "Months in Correct a record",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-106"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn corrMonths, corrPrintedMonths, corrMonthBox",
+    "tests/month1229g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "The Mfg month on the bag lists 24 months up to the packing month. The month printed on the bags lists from 3 months after the bag month to 12 before, as on Pack. A month already recorded outside the list stays in it."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

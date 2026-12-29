@@ -53,7 +53,7 @@ F.forEach(([t, k, who]) => ROLES.forEach(role => { const b = mk(role);
   ok('...that always answers, with the close-short and new-order routes', /never rewritten/.test(f.lockedIf({})) && /close the line short/.test(f.lockedIf({})) && /new order/.test(f.lockedIf({ ordered: 5 })));
   ok('applyCorrect refuses a locked field (the save checks lockedIf, not only the form)', /var lock=null; try\{ lock=x\.lockedIf\?x\.lockedIf\(tgt\):null; \}catch\(e\)\{\}\s*if\(lock\)\{ refused=/.test(html)); }
 /* 5. the switch does not stop the Correct button (Tahir, 3 Nov: routine corrections stay with each user) */
-['correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'openCorrect', 'renderCorrect', 'applyCorrect'].forEach(fn => {
+['correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'openCorrect', 'corrMonths', 'corrPrintedMonths', 'corrMonthBox', 'bagAddMonths', 'renderCorrect', 'applyCorrect'].forEach(fn => {
   let s = ''; try { s = grab(fn); } catch (e) { s = ''; }
   if (s) ok(fn + ' does not look at the corrections switch', !/dfOn\(\)|dataFixEnabled/.test(s)); });
 ok('the CORRECT_ENTITY registry does not look at the switch', !/dfOn\(\)|dataFixEnabled/.test(grabTopVar('CORRECT_ENTITY', '{')));
@@ -70,7 +70,7 @@ ok('changelog 2026-11-03b is there', /\{ver:'2026-11-03b', date:'2026-11-03', ti
   ['Production Manager', 'Plant Manager', 'COO'].forEach(r => { const c = mk(r); vm.runInContext("var BT_MONTH_FIELDS=['bagMfg','printedMfg'];\n" + grab('btMonthMay'), c);
     ok(r + ' sees Correct the month', c.btMonthMay()); }); }
 /* 8. the real sheet and save (review 1: test the save, not only the text) */
-{ const SRC2 = 'var prNote=function(){return "";}, prCheckFirst=function(){return false;}, prOrder=function(){return null;}, prAdd=function(){return "";};\n' + H.trueSrc() + '\nbagCheckFirst=function(){return false;};\n' + H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
+{ const SRC2 = 'var BAG_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], prNote=function(){return "";}, prCheckFirst=function(){return false;}, prOrder=function(){return null;}, prAdd=function(){return "";};\n' + H.trueSrc() + '\nbagCheckFirst=function(){return false;};\n' + H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'corrMonths', 'corrPrintedMonths', 'corrMonthBox', 'bagAddMonths', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
   const mk2 = role => { const log = { toasts: [], reg: [], html: '' };
     const modal = { classList: { add() {}, remove() {} }, set innerHTML(v) { log.html = v; }, get innerHTML() { return log.html; } };
     const st = { role, currentUser: { name: 'T' }, orders: [{ id: 'O1', po: 'P1', client: 'A', priority: 'Normal', lines: [{ id: 'L1', brand: 'X', ordered: 1000, committed: '2026-11-20', printPrice: 50, invoicePrice: 100 }] }], packingLog: [], shipments: [], batches: [], inspections: [] };
@@ -129,7 +129,7 @@ ok('9d the Guide says where each button is and that a shipment has none yet', /A
   ok('12f the run picker does not read the switch', !/dfOn\(\)|dataFixEnabled/.test(grab('btRunPicker') + grab('btRunMay')));
   ok('12g the Guide names Batch trace and Correct on the batch', /A packing run \(Reports, Batch trace, the packing runs of a brand batch: pick the run, <b>Correct\\u2026<\/b>/.test(html) && /A batch \(Production, <b>Correct\\u2026<\/b> on the batch, and the Closed batches card\)/.test(html)); }
 /* 13. review 4: the run's sheet, run for real from the picker's call — what Reverse refuses, and the printed price */
-{ const SRC3 = H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
+{ const SRC3 = "function bagMonthLabel(m){return String(m);} function pkLastDay21g(){return '2026-12-28';} var BAG_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];" + H.correctEntitySrc() + '\n' + H.grabObj('CORRECT_REASONS') + '\n' + ['hardRole', 'correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctLabelLc', 'correctTarget', 'openCorrect', 'corrMonths', 'corrPrintedMonths', 'corrMonthBox', 'bagAddMonths', 'renderCorrect', 'correctSetOp', 'applyCorrect', '_pe'].map(grab).join('\n');
   const run = (extra) => Object.assign({ id: 'PK1', po: 'P1', lid: 'L1', brand: 'X', kg: 4000, baseBatchId: 'B1', bagMfg: '2026-10', printedPrice: 500, printPrice: 500, poPrintPrice: 500, insKg: 0, shipKg: 0 }, extra || {});
   const mk3 = (role, p, holds, ships) => { const log = { toasts: [], reg: [], html: '' };
     const modal = { classList: { add() {}, remove() {} }, set innerHTML(v) { log.html = v; }, get innerHTML() { return log.html; } };

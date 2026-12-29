@@ -25261,6 +25261,24 @@
      "p": "Pending List B2, ruled 2 Nov 2026. Before this build, opening a PO marked it printed. Of 3 drawn options Tahir chose 2: after Print / Save PDF the page asks Did it print?, and only Yes marks the PO. Marks made before this build stay, as O2S cannot tell which of them were really printed. A print started from the browser's own menu shows no question and marks nothing."
     }
    ]
+  },
+  {
+   "id": "D-506",
+   "title": "The Mfg month is picked from a list in Correct a record (2026-12-29g)",
+   "owner": "Tahir, 29 Dec 2026",
+   "rules": [
+    "R-106"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn corrMonths, corrPrintedMonths, corrMonthBox",
+    "tests/month1229g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List X12. Pack offered the month from a list; Correct a record asked for it typed as YYYY-MM. Of 3 drawn options Tahir chose 1: the same kind of list. The checks before saving are unchanged."
+    }
+   ]
   }
  ]
 }

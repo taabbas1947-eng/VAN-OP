@@ -8,7 +8,7 @@ const { ok, eq, report, grab, grabTopVar, html } = H;
 const g = n => { try { return grab(n); } catch (e) { return ''; } };
 const SRC = grabTopVar('DF_AREAS', '{') + '\n' + g('hardRole') + '\n'
   + ['correctAllowed', 'correctFieldOK', 'correctAnyField', 'correctCanAmend', 'correctTarget', 'applyCorrect',
-     'evToday', 'evTomorrow', 'dfDateRefusal21e', 'pkNight21g', 'pkLastDay21g', 'pkFutureMonth21g', 'pkPrintedMonth21g', 'bagAddMonths', 'bagShelfMonths'].map(g).join('\n') + '\n'
+     'evToday', 'evTomorrow', 'dfDateRefusal21e', 'pkNight21g', 'pkLastDay21g', 'pkFutureMonth21g', 'pkPrintedMonth21g', 'bagAddMonths', 'bagShelfMonths', 'bagMonthLabel'].map(g).join('\n') + '\n'
   + 'var SHELF_DEFAULT_MONTHS=24, SHELF_MAX_MONTHS=36;\n' + 'var CORRECT_ENTITY=' + grabTopVar('CORRECT_ENTITY', '{').replace(/^\s*var\s+CORRECT_ENTITY\s*=\s*/, '') + ';\nvar correctForm=null;';
 
 function lot(x) { return Object.assign({ id: 'PK1', po: 'P1', brand: 'Enrich', kg: 500, shift: 'Morning', date: '2026-12-10', actualDate: '2026-12-10',
@@ -20,7 +20,7 @@ function mk(p) {
     save: () => { b.saved = (b.saved || 0) + 1; }, closeModal: () => {}, render: () => {}, renderCorrect: () => {}, logAction: () => {} };
   b.toast = m => { b.toasts.push(m); };
   b.recordCorrection = function () { b.reg.push([].slice.call(arguments)); };
-  vm.createContext(b); vm.runInContext(SRC + '\nfunction wdTurn(){ return 0; } function pmvWho(){ return {name:"T"}; }', b); return b; }   /* 28a: tested in whichdate1228a */
+  vm.createContext(b); vm.runInContext('var BAG_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];' + SRC + '\nfunction wdTurn(){ return 0; } function pmvWho(){ return {name:"T"}; }', b); return b; }   /* 28a: tested in whichdate1228a */
 function amend(vals, x, only) { const p = lot(x); const b = mk(p);
   b.correctForm = { type: 'packingLot', id: 'PK1', op: 'AMEND', vals, only: only || null, reasonCode: 'typo', reason: 'Keyed the wrong date at packing' };
   vm.runInContext('correctForm=this.correctForm; applyCorrect(true)', b);
@@ -52,7 +52,7 @@ const untouched = (r, k, v) => r.p[k] === v && r.b.reg.length === 0 && !r.b.save
 { const r = amend({ printedMfg: '2027-03' }); eq('Month printed on the bags: up to 3 months after the bag month is taken (pre-printed bags, as on the Pack sheet)', r.p.printedMfg, '2027-03'); }
 { const r = amend({ printedMfg: '2027-04' });
   ok('Month printed on the bags: 4 months after the bag month is refused, nothing saved', untouched(r, 'printedMfg', '2026-12'));
-  ok('...says at most 3 months after the bag month, as on the Pack sheet', /at most 3 months after the bag month \(2026-12\), as on the Pack sheet/.test(r.t)); }
+  ok('...says at most 3 months after the bag month, as on the Pack sheet', /at most 3 months after the bag month \(Dec-2026\), as on the Pack sheet/.test(r.t)); }
 { const r = amend({ bagMfg: '2026-10', printedMfg: '2027-02' }); ok('Bag month and printed month changed together: judged against the new bag month (Feb > Oct+3)', untouched(r, 'printedMfg', '2026-12') && r.p.bagMfg === '2026-12'); }
 { const r = amend({ bagMfg: '2027-01' }, {}, ['bagMfg', 'printedMfg']); ok('The "Correct the month" route (only the 2 month fields) refuses a future bag month too', untouched(r, 'bagMfg', '2026-12')); }
 { const r = amend({ bagMfg: '2026-11' }); ok('Mfg month on the bag: a past month is taken, expiry follows', r.p.bagMfg === '2026-11' && r.b.reg.length === 1); }

@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "245",
+        "246",
         ""
        ]
       ]
@@ -1528,6 +1528,12 @@
         "Which price is right: when it asks, when O2S may be corrected, nothing released on a refused correction, the CFO question, the card, note and Guide",
         "R-099",
         "26 passed, 0 failed (fails on 29a)"
+       ],
+       [
+        "keys1229c.test.js",
+        "Number keypad, the wheel, the box above the phone keyboard, a delivered truck refused before the reason is asked",
+        "R-102",
+        "10 passed, 0 failed (fails on 29b)"
        ]
       ]
      }

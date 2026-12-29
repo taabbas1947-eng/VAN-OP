@@ -25206,6 +25206,25 @@
      "p": "The Production Manager could not tell how to solve a held lot: the card gave words and 1 button, the button changed nothing, and QA found the same difference again. Option 2 of 3 drawn: tap the right price (not chosen: show both numbers with 2 buttons; a 2 step form)."
     }
    ]
+  },
+  {
+   "id": "D-503",
+   "title": "Number boxes and the phone keyboard (2026-12-29c)",
+   "owner": "Tahir, 28 Dec 2026",
+   "rules": [
+    "R-102"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn numMark, numWheel, kbOpen, kbFit",
+    "style kbd-29c",
+    "tests/keys1229c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Screen faults X10 (number boxes open the letter keyboard; the wheel changes the number) and X14 (the phone keyboard can cover Save). X13 (Cancel asked before saying the truck was delivered) was already put right in an earlier build and is pinned by the test."
+    }
+   ]
   }
  ]
 }

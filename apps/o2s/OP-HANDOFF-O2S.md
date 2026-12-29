@@ -10266,3 +10266,10 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - Batch number and date faults are now recorded in the hold's fail list; older holds are checked against their inspection. The batch box shows Close, not Cancel.
 - Tests: 245 files; only the 3 old date failures and the midnight-5 am ones (latepo, truevals, recq) that pass on a noon clock. 2 independent reviews, then 1 re-review; all must and should fixes done except: the blue "price on the bag is right" button stays as drawn (1 person may correct, logged in the corrections register).
 - After push: walk Majid's screen live (read only). If he already corrected NS26006 by hand, there is no card to see.
+
+## RESUME HERE - 29 Dec 2026, build 29c: number boxes and the phone keyboard (D-503, R-102) - committed, NOT pushed
+
+- Build 29b was pushed by Tahir and seen live: Majid had already corrected NS26006 to 5,000; their card said "Send it back to QA".
+- X10: number boxes ask for the number keypad; the wheel is ignored over the box being typed in (not blur: that saved half-typed values). X14: with a phone keyboard open a box fits above it. X13 was already right; pinned in the test. Ticked in the list.
+- Tests: 246 files, only the 3 old date failures. 1 independent review; 5 points fixed. Not tried on a real Android or iPhone keyboard (simulated only): ask Tahir or Majid to open 1 form after the push.
+- Next open: B2 (Printed only after a real print), X9, X11, X12, X15.

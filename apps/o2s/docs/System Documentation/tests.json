@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "253",
+        "254",
         ""
        ]
       ]
@@ -309,7 +309,7 @@
         "fixesE.test.js",
         "07i: the 4 reviewers' findings on 07h, fixed, on the stock move fixture.",
         "R-007",
-        "23 passed, 0 failed"
+        "29 passed, 0 failed"
        ],
        [
         "focprice.test.js",
@@ -525,7 +525,7 @@
         "recon.test.js",
         "Reconcile packing agrees with the packing records and flags only real gaps.",
         "R-009",
-        "23 passed, 0 failed"
+        "29 passed, 0 failed"
        ],
        [
         "refusenothing.test.js",
@@ -1545,7 +1545,7 @@
         "poprint1229f.test.js",
         "A PO is marked printed only after Yes",
         "R-105",
-        "23 passed, 0 failed"
+        "29 passed, 0 failed"
        ],
        [
         "month1229g.test.js",
@@ -1576,6 +1576,12 @@
         "2 people change the product list at once: both changes stay",
         "R-110",
         "20 passed, 0 failed"
+       ],
+       [
+        "trucks1230b.test.js",
+        "2 people change 1 truck at once: the first save stands",
+        "R-111",
+        "29 passed, 0 failed"
        ]
       ]
      }

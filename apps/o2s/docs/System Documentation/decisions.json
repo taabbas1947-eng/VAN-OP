@@ -25351,6 +25351,24 @@
      "p": "Pending List B4. The product list had no ids, so a save clash kept 1 person's whole list. Each product now has an id, worked out from its name where it has none, and a rename keeps it. 2 products changed both stay; 2 fields of one product both stay; the same field of one product keeps the last save. 2 people adding the same name make 1 product. The audit rows asked for in the same item already merge since A5 (17 Dec). Not covered: if 1 person renames a product to a name another adds at the same moment, both rows stay with 1 name, and O2S says so to the person whose save met it."
     }
    ]
+  },
+  {
+   "id": "D-511",
+   "title": "1 truck changed by 2 people: the first save stands (2026-12-30b)",
+   "owner": "Tahir, 30 Dec 2026",
+   "rules": [
+    "R-111"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn truckClash, truckStands, truckNote, mergeSrvCopy",
+    "tests/trucks1230b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List A21, truck load. A save clash merged a truck field by field, so 1 person's Kg could be saved with the other's batches. Tahir chose from 3 drawn options: the first save stands. When both changed the same truck differently and either changed its load (Kg, batches, PO line, cancelled), the second tab drops everything it has not saved, takes the server's copy and lists what was not saved. Not adding the 2 changes up (O2S would guess the load), and not saving then flagging. Also counted as where the truck has got to: DC, gate pass, review, sent back, loading and release. If this tab's saves had been failing, nothing is dropped (that work may be many minutes of it, or the server may already hold it): it merges as before and the person is told to check the truck."
+    }
+   ]
   }
  ]
 }

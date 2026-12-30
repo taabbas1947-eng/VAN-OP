@@ -10347,3 +10347,17 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 **Left known (not changed):** a list on a product (who buys it, packs, also packed from) is 1 value, so 2 additions at once keep 1; a deleted product another person edited stays.
 
 **State:** committed, **not pushed**.
+
+
+## 30 Dec 2026: build 2026-12-30a pushed and checked live
+
+Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30a; 81 products, every one with an id, no 2 with the same id or name; Back Office, Products and one product edit sheet (Fruitlish) opened and looked as before; cancelled, tab reloaded. Not checked: 2 real devices at once, a phone. The next O2S items are on the Pending List (A21 rest first).
+
+
+## 30 Dec 2026: build 30b, 1 truck changed by 2 people (D-511, R-111; A21)
+
+- Tahir chose Option 1 of 3 drawn: the first save stands. `truckClash` / `truckStands` / `truckNote`, called from `mergeSrvCopy`: when both changed the same truck differently and either changed its load, this tab drops everything unsaved, takes the server copy, and lists what was not saved.
+- Exception (from review): if saves had been failing (`_saveFailN`), nothing is dropped; merged as before (this tab replaces theirs on the same field) and a "Check this truck" box. Said in the Guide and the note.
+- Checks: full suite 254 files, only the 3 known failures (nl1215a 2, nl1215b 1); wording and the sign-out line were added after it and covered by targeted tests. 2 review passes. Real saveNow run against a clash on test data: 1 send, no resend, box shown for Warehouse, Supply Chain, Plant Manager, QA Inspector; phone screenshot read.
+- Known: a row added to a truck by one side only (a DC fix) is not compared. Not checked: 2 real devices, a real phone, live.
+- State: committed, **not pushed**. A21 still open: batch allocations to POs, move lots, checklists, master lists, the row without an id.

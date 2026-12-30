@@ -6363,6 +6363,24 @@
    ]
   },
   {
+   "id": "LG-90",
+   "title": "One truck in a save clash",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-111"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn truckClash, truckStands, truckNote",
+    "tests/trucks1230b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Load: Kg, batches (lot and Kg, in any order), PO, line, brand, cancelled. Stage: stage, DC status, counted, dispatch, delivered, QA pass or fail. A clash is a truck in the last server copy that both sides changed, differently, with at least 1 change to the load. Changes that are the same, changes to other fields, and stage changes on both sides merge as before. The year-end reset and Import a snapshot are not checked. Stage also includes DC, gate pass, review, sent back, loaded by, release and left. With saves failing (_saveFailN above 0) nothing is dropped: merge as before, box Check this truck. In that case this tab's value replaces the other's where both changed the same field."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

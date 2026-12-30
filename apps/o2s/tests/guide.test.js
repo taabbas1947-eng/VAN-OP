@@ -217,4 +217,5 @@ ok('The changelog has the 12-21b entry and the build matches', /ver:'2026-12-21b
 ok('The rules: a late pack goes on a closed line from all 3 packing screens (21b, A15)', /from the Pack sheet, from <b>Pack\\u2026<\/b> on a PO batch(,| and) from Divert( and from <b>Correct a record \\u2192 Add missing packing<\/b>)? \(21 Dec\)/.test(html));
 ok('My job (Production, Plant Manager, COO): the 21 Dec note on packing onto a closed line (21b, A15)', /New on 21 Dec \(2026-12-21b\)\.<\/b> Bags packed on or before the day a line was closed short/.test(grab('guideMyJob')));
 ok('The rules: a product list changed by 2 people (30a, B4)', /<h3>A product list changed by 2 people<\/h3>[\s\S]{0,200}<b>Changes to 2 products both stay<\/b>/.test(html));
+ok('The rules: a truck changed by 2 people (30b, A21)', /<h3>A truck changed by 2 people<\/h3>[\s\S]{0,330}<b>the first save stays<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

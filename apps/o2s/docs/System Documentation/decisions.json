@@ -25405,6 +25405,22 @@
      "p": "Pending List B3 (R15). Tahir ruled Option 2 on 2 Nov (only where 2 active products share a name) and Option 1 of 3 drawn on 30 Dec (after the name). Tornado 500 ML's Brand owner changes from Vital Agri to UDPL (ruled 30 Oct), once, with an audit row AU-own30d. Saved and printed names do not change. What Vital Agri means as owner on 6 other products is still open."
     }
    ]
+  },
+  {
+   "id": "D-514",
+   "title": "Job card titles say COA and DC in words too (2026-12-30e)",
+   "owner": "Tahir, 30 Dec 2026",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "var TD_LABEL",
+    "tests/shortforms1230e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List X15, part 1. Option 1 of 3 drawn on 30 Dec: the short word and the full words together, as in COA (lab report) to approve and DC (delivery challan) to approve. 12 job card titles changed. Buttons, saved records and printed papers do not change. No job card title uses RM, PR or Bilty. The other parts of X15 (the card titled Run, light grey text, sideways tables, style layers) are still open."
+    }
+   ]
   }
  ]
 }

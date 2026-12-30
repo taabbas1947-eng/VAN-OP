@@ -10386,3 +10386,11 @@ Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30c; lists
 - Checks: last full suite 256 files, 4 failed: 3 known (nl1215a 2, nl1215b 1) and linebase1221d (load order). The owner step was then moved; the load-chain tests were rerun and pass; the whole suite was not rerun after that move. 2 review passes: the first found the live Production screen missed (the 2 functions edited first are dead code), fixed. Screens on test data: Production, Today, Pack sheet list.
 - Not labelled: order read-back, truck load screens, finished batch lists.
 - State: committed, **not pushed**.
+
+## 30 Dec 2026: build 30d pushed and checked live
+
+Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30d; the 2 Tornados show as Tornado- · VAN and Tornado 500 ML · UDPL, Pack sheet list included, values bare; audit row AU-own30d once in the loaded copy. The server copy still says "Vital Agri": the owner change is saved with the first real save by anyone, and every device applies it on load until then. The page took over a minute to load on one try (slow download of about 2.9 MB; curl 19 to 22 s compressed). Not checked: 2 real devices, a phone.
+
+## 30 Dec 2026: build 30e, job cards say what COA and DC mean (X15, part 1)
+
+Tahir picked Option 1 of 3 drawn. 12 job card titles now carry the words: COA (lab report), DC (delivery challan). Buttons, saved records, printed papers and card headings with a DC number (DC 5310 · gate pass 12) are unchanged. Also: the "Done. Now waiting on" message no longer lowercases COA and DC; api.json now says the page is sent with private, no-cache (platform commit cdbbe01). Files: o2s.html, tests/shortforms1230e.test.js (new), tests/guide.test.js (1 new line, 1 changed), docs (D-514, api, tests total 257). Full suite 257 files, 23,739 passed, 3 known date failures. 1 independent review, no must-fix. Card titles checked at phone width in the test harness, not live. Committed, not pushed. Still open in X15: the card titled Run, grey text, sideways tables, style layers.

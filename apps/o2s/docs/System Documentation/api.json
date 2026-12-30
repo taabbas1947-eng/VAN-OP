@@ -692,7 +692,7 @@
    ],
    "blocks": [
     {
-     "p": "Any address that no other route claims (and that does not start with /api) is answered with o2s.html, sent with no-store. An open O2S tab fetches /o2s at most once every 10 minutes, reads only the first 4,000 characters, and compares BUILD_ID. If it differs, a banner asks for a refresh and saving is blocked until the page is refreshed."
+     "p": "Any address that no other route claims (and that does not start with /api) is answered with o2s.html, sent with private, no-cache (30 Dec 2026, platform commit cdbbe01): the browser keeps a copy and checks it on every open. An open O2S tab fetches /o2s at most once every 10 minutes, reads only the first 4,000 characters, and compares BUILD_ID. If it differs, a banner asks for a refresh and saving is blocked until the page is refreshed."
     },
     {
      "p": "Example, made from the code (not a real call): GET /o2s reply 200 text/html, starting with ... BUILD_ID='2026-10-16a' ..."

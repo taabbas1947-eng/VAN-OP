@@ -277,7 +277,7 @@ A read-only audit of build 2026-12-16i: 3 independent reviews (data and saving, 
 - [x] ~~X12. Mfg month is picked from a list in Pack but typed as YYYY-MM in Correct a record.~~ Done 29 Dec 2026, build 2026-12-29g.
 - [x] ~~X13. Cancel shipment asks "Cancel this shipment?" first and only then says it is already delivered (cancelShip o2s.html:24495).~~ Already right in the code (the delivered check comes first); confirmed 29 Dec.
 - [x] ~~X14. On a phone, the keyboard can cover the Save button in a box (90vh, not 90dvh).~~ Done 29 Dec, build 29c.
-- [ ] X15. Small: short forms not explained on job cards (COA, DC, PR, RM, Bilty); a card titled only "Run"; light grey text below contrast in 2 places; tables that scroll sideways give no hint; 4 stacked style layers in the CSS make look changes slow.
+- [ ] X15. Small: short forms not explained on job cards (COA, DC, PR, RM, Bilty); a card titled only "Run"; light grey text below contrast in 2 places; tables that scroll sideways give no hint; 4 stacked style layers in the CSS make look changes slow. Short forms done 30 Dec 2026, build 2026-12-30e (D-514): job card titles say COA (lab report) and DC (delivery challan). Still open: the card titled Run, the grey text, sideways tables, the style layers.
 
 ## 7B. Wrong entries: Production and Supply Chain (audit of 22 Dec 2026)
 

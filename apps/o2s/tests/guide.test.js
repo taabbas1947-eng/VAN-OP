@@ -114,7 +114,7 @@ ok('How it works: an order carries terms, ERP SO and the 5% price reason (25j)',
   ok('Reference (07h): every screen by its current name and who can open it; no old names', /SCREENS\.filter/.test(ref) && /gdScreenOpen\(r,s\.id\)/.test(ref) && !/My Actions|PO Tracker|New PO Entry|Data Fix|Sent tab/.test(ref));
   ok('Back Office: the CFO can send a new customer back (26a)', /<b>sends it back<\/b> with a reason to whoever entered it/.test(grab('backOfficeManualCard')));
   const TL = grabTopVar('TD_LABEL', '{');
-  ok('Today labels the new jobs (26a)', /'Correct COA':\s*\{title:'COA sent back to you to correct'/.test(TL) && /'Refused':\s*\{title:'Your close request was refused'/.test(TL) && /'Sent back':\s*\{title:'Truck sent back to you'/.test(TL)); }
+  ok('Today labels the new jobs (26a)', /'Correct COA':\s*\{title:'COA \(lab report\) sent back to you to correct'/.test(TL) && /'Refused':\s*\{title:'Your close request was refused'/.test(TL) && /'Sent back':\s*\{title:'Truck sent back to you'/.test(TL)); }
 ok('The Rules say each list-price product on a truck gets its own price (6 Oct)', /on a truck with 2 or more such products, the price for each product/.test(html));
 ok('The Rules say a packed product cannot be closed as We could not supply (6 Oct)', /A product already packed in full cannot be closed as <b>We could not supply<\/b>/.test(html));
 ok('The Rules say who chooses the batch on a truck, and the reprint jobs (10 Oct, 10h)', /<h3>Which batch goes on the truck<\/h3>/.test(html) && /Oldest first is filled in/.test(html) && /Not needed with a reason/.test(html) && /Still to be packed<\/b>/.test(html));
@@ -220,4 +220,5 @@ ok('The rules: a product list changed by 2 people (30a, B4)', /<h3>A product lis
 ok('The rules: 2 products, 1 name (30d, B3)', /<h3>2 products, 1 name<\/h3>[\s\S]{0,200}<b>the brand owner shows after the name<\/b>/.test(html));
 ok('The rules: a list changed by 2 people (30c, A21)', /<h3>A list changed by 2 people<\/h3>[\s\S]{0,330}<b>What each adds stays\.<\/b>/.test(html));
 ok('The rules: a truck changed by 2 people (30b, A21)', /<h3>A truck changed by 2 people<\/h3>[\s\S]{0,330}<b>the first save stays<\/b>/.test(html));
+ok('The job cards say what COA and DC mean (30e, X15)', /title:'COA \(lab report\) to approve'/.test(html) && /title:'A DC \(delivery challan\) was rejected'/.test(html) && /<b>Send a corrected COA \(lab report\)<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

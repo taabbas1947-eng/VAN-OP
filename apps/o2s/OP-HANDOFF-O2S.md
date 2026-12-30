@@ -10375,3 +10375,14 @@ Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30b; 473 t
 - Known: a rename by 1 and an edit by the other can leave both names (said in the Guide); a row added, saved with the reply lost, then deleted can come back.
 - Seen, not changed: on test data Supply Chain cannot open the screen that holds Raw materials, though the card names Supply Chain. Live rights not checked.
 - State: committed, **not pushed**. A21 still open: batch allocations to POs, move lots, checklists, lab test templates, the row without an id.
+
+## 30 Dec 2026: build 30c pushed and checked live
+
+Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30c; lists have no repeated names (52 materials, 31 test times, reason lists), so none falls back to the old rule; a merge of 2 copies with 1 added reason each kept both (in memory only); Raw materials shows 52 rows. Confirmed live: Supply Chain cannot open Back Office admin, where Raw materials sits, though the card says "COO / Supply Chain". Not changed. Not checked: 2 real devices, a phone.
+
+## 30 Dec 2026: build 30d, brand owner after a shared name (D-513, R-113; B3)
+
+- Module O2S. Tahir: "Option 1" of 3 drawn. `brandOwnerTag` / `brandShown` / `ownerIn`: the owner shows after the name only where 2 active products of different owners share a name (today the 2 Tornados). Shown only; saved and printed names do not change. `brandOwnerV1` sets Tornado 500 ML's Brand owner from Vital Agri to UDPL once (ruled 30 Oct), audit AU-own30d. Note for Supply Chain, Production, Production Manager, Plant Manager.
+- Checks: last full suite 256 files, 4 failed: 3 known (nl1215a 2, nl1215b 1) and linebase1221d (load order). The owner step was then moved; the load-chain tests were rerun and pass; the whole suite was not rerun after that move. 2 review passes: the first found the live Production screen missed (the 2 functions edited first are dead code), fixed. Screens on test data: Production, Today, Pack sheet list.
+- Not labelled: order read-back, truck load screens, finished batch lists.
+- State: committed, **not pushed**.

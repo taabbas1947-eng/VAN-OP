@@ -93,7 +93,7 @@ ok('the Pack sheet quantity box is packQtyHTML', /packQtyHTML\('pack','packForm'
 ok('Divert uses the same list and box', /packPoOptions\(poOpts,divForm\.oid,divForm\.lid[,)]/.test(html) && /packQtyHTML\('div','divForm','qty'/.test(html));
 ok('the run sheet, Add missing packing and Write the packing record use the box', /packQtyHTML\('pq','pqForm','qty'/.test(html) && /packQtyHTML\('df','dfForm','qty'/.test(html) && /packQtyHTML\('lf','lfForm','kg'/.test(html));
 ok('the old tick text is gone from the packs line', !/Tick this box to continue/.test(grab('packConfirmInner')) && !/tick below/.test(grab('packConfirmInner')));
-ok('Add missing packing shows the size on the product and the note on the PO', /\$\{l\.brand\}\$\{packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\}/.test(grab('dfLineSelect')) && /packNoteTxt\(o\)/.test(grab('dfPOSelect')));
+ok('Add missing packing shows the size on the product and the note on the PO', /brandShown\(l\.brand\):l\.brand\)\}\$\{packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\}/.test(grab('dfLineSelect')) && /packNoteTxt\(o\)/.test(grab('dfPOSelect')));
 ok('the Today Pack from base card names the pack size', /what:'Pack '\+l\.brand\+\(packSizeTxt\(l\)\?\(' · '\+packSizeTxt\(l\)\):''\)\+' from base — '\+o\.po/.test(html));
 ok('QA Awaiting, Cleared and the row name the pack size; the inspection sheet does not (27h: QA reads it off the bag)', (grab('screenQA').match(/packSizeTxt\(/g) || []).length >= 6 && !/packSizeTxt\(/.test(grab('renderPackInspect')));
 ok('Guide rule R-004 says whole packs', /you type the <b>number of whole packs<\/b> packed/.test(grab('guideRules')) && !/the box must be ticked again/.test(html));

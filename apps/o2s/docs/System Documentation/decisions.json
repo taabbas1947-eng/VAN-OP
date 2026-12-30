@@ -25387,6 +25387,24 @@
      "p": "Pending List A21, Back Office lists (Tahir: Finish the lists). Raw materials, by-product rules, lab test times and the reason and name lists have no ids, so in a save clash 1 person's whole list replaced the other's. They are now merged row by row. No screen changed."
     }
    ]
+  },
+  {
+   "id": "D-513",
+   "title": "Brand owner beside the name, where 2 products share a name (2026-12-30d)",
+   "owner": "Tahir, 30 Dec 2026",
+   "rules": [
+    "R-113"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn brandOwnerTag, brandShown, ownerIn, brandOwnerV1",
+    "tests/brandown1230d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List B3 (R15). Tahir ruled Option 2 on 2 Nov (only where 2 active products share a name) and Option 1 of 3 drawn on 30 Dec (after the name). Tornado 500 ML's Brand owner changes from Vital Agri to UDPL (ruled 30 Oct), once, with an audit row AU-own30d. Saved and printed names do not change. What Vital Agri means as owner on 6 other products is still open."
+    }
+   ]
   }
  ]
 }

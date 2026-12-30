@@ -29,7 +29,7 @@ Each of these waits for your decision before anything is built or changed.
 - [ ] **R12. Audit batch 2 inputs.** F18 whether the KAMs are to use O2S; F10 whether raw material lots get a number at receipt; F9 who decides on returns and where returned stock goes; F5 how the packer picks the lot when a batch has several; F2, F3 and F4 approval only (19 Nov).
 - [ ] **R13. Audit batch 3 inputs.** F13 your ruling on the lead-time formula (FO-43), capacity per line and who plans; F1 your ruling on D-016, server-side actions, the real cure for save clashes; F8 approval only (19 Nov).
 - [ ] **R14. Live data decisions.** 2,857 Kg/L of packed stock on lines closed short or packed beyond the order is still counted as ready (largest 1,000 Kg Max Sulfur, Maxim PO 21301); DC 11 (PO 00453) is counted with no gate pass; 22 old lab-template keys match no product; a duplicate "Vital Agri Centers" customer with 0 POs; "Tornado-" with a hyphen against "Tornado" on older orders; Ali Raza's 4,000 Kg claim on HG26026, PO 0254 (27 Aug to 17 Nov).
-- [ ] **R15. Brand owner beside the name.** You ruled Option 2 on 2 Nov; still to confirm what "Vital Agri" as owner means for the 7 client products, and the "Tornado-" dash.
+- [ ] **R15. Brand owner beside the name.** You ruled Option 2 on 2 Nov; still to confirm what "Vital Agri" as owner means for the 7 client products, and the "Tornado-" dash. The name label is built (B3, 30 Dec 2026); these 2 points stay open (6 products still say Vital Agri).
 - [ ] **R16. Rule 97 and the review skill.** On 16 Dec the new rule (walk the user's path end to end) was offered to you as 2 save cards, one for the rule book and one for the review skill. I cannot see whether you saved them.
 
 ## 2. Waiting on people (no build needed)
@@ -92,7 +92,7 @@ You have ruled on each; a design page comes first where noted.
 
 - [x] ~~**B1. Every "Open" button says what it opens** (ruled 2 Nov).~~ Done 29 Dec 2026, build 2026-12-29h.
 - [x] ~~**B2. "Printed" shows only after a real print** (ruled 2 Nov).~~ Done 29 Dec 2026, build 2026-12-29f.
-- [ ] **B3. Brand owner beside the name,** only where 2 active products share a name (Tornado- VAN, Tornado 500 ML UDPL). Picture first; see R15 (ruled 2 Nov).
+- [x] **B3. Brand owner beside the name,** only where 2 active products share a name (Tornado- VAN, Tornado 500 ML UDPL). Picture first; see R15 (ruled 2 Nov). Done 30 Dec 2026, build 2026-12-30d (D-513): after the name, on every product list and card; Tornado 500 ML's owner is now UDPL.
 - [x] ~~**B4. Products get ids and merge row by row in a save clash;** audit rows the same. Today a clash takes the whole product list from one side (30g, ruled 2 Nov).~~ Done 30 Dec 2026, build 2026-12-30a (D-510); audit rows were already done under A5.
 - [x] ~~**B5. Reopening a closed-short line asks for a new committed date.** (ruled 30 Oct).~~ Done 29 Dec 2026, build 2026-12-29i.
 - [ ] **B6. Split a line at loading in whole bags only,** refusing a part bag. Applies only once a split at loading is built (ruled 27 Oct).

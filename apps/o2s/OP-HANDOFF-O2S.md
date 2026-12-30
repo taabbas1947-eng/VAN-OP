@@ -10394,3 +10394,11 @@ Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30d; the 2
 ## 30 Dec 2026: build 30e, job cards say what COA and DC mean (X15, part 1)
 
 Tahir picked Option 1 of 3 drawn. 12 job card titles now carry the words: COA (lab report), DC (delivery challan). Buttons, saved records, printed papers and card headings with a DC number (DC 5310 · gate pass 12) are unchanged. Also: the "Done. Now waiting on" message no longer lowercases COA and DC; api.json now says the page is sent with private, no-cache (platform commit cdbbe01). Files: o2s.html, tests/shortforms1230e.test.js (new), tests/guide.test.js (1 new line, 1 changed), docs (D-514, api, tests total 257). Full suite 257 files, 23,739 passed, 3 known date failures. 1 independent review, no must-fix. Card titles checked at phone width in the test harness, not live. Committed, not pushed. Still open in X15: the card titled Run, grey text, sideways tables, style layers.
+
+## 30 Dec 2026: build 30e pushed and checked live
+
+Pushed by Tahir with platform commit cdbbe01. Live read only as COO, saving blocked: build 2026-12-30e; the Today chip reads "Send a corrected COA (lab report)"; the page is sent with private, no-cache. Not checked: each role's own Today, 2 real devices, a phone.
+
+## 30 Dec 2026: build 30f, sideways tables show a shadow; Run is To make (X15, part 2)
+
+Tahir picked Option 1 of 3 drawn. A wide table or grid cut at the right gets a shadow edge (sideMark, class more-r), gone at the end of the swipe. Most lists already become cards on a phone, so it shows on grids, the Production strip and wide boxes. The card and sheet called Run are now called To make. 2 pale greys darker (due dates on Production, the not-yet counts). Full suite 258 files, 23,764 passed, 3 known date failures. 1 independent review, no must-fix; its should-fix (sheet heading) done. Grid checked at phone width in the harness; a real swipe was not (headless fires no scroll event): check live. Committed, not pushed. Left from the review: the edge is faint where a parent clips it; a late layout change waits for the next redraw or swipe. Still open in X15: the 4 style layers.

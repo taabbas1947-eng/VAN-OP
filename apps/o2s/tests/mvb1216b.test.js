@@ -99,7 +99,7 @@ const asRole = (c, r) => run(c, 'state.role=' + JSON.stringify(r) + '; state.cur
 
 /* ===== small rules the review of the pictures on live data asked for ===== */
 { const c = app();
-  eq('"Run" on Today is the batch to open: shown as Open production', run(c, 'mvbTitle("Run")'), 'Open production');
+  eq('To make on Today (was Run) is the batch to open: shown as Open production', run(c, 'mvbTitle("Open Production")'), 'Open production');
   eq('a client name keeps no empty brackets', run(c, 'mvbNice("LION AGRO FERTILIZER (PVT) LTD")').indexOf('()'), -1);
   eq('a table cell of kind s carries its heading for the phone; k stays at the right; h hides', run(c, 'mvbTbl([["A"],["B","k"],["C","s"],["D","h"]],[["a","b","c","d"]])'), '<table><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><td class="c">a</td><td class="k">b</td><td class="s" data-l="C">c</td><td class="h">d</td></tr></tbody></table>');
   run(c, 'state.batches=[{id:"B1",batchNo:"NP1",base:"NP 6.32",status:"open",openedDate:"2027-01-01",lots:[{lotNo:"",qty:0,date:"2027-01-01"}]},{id:"B2",batchNo:"HG1",base:"Potassium Humate",status:"open",openedDate:"2027-01-02",lots:[{lotNo:"HG1-L1",qty:500,date:"2027-01-02"}]}]');

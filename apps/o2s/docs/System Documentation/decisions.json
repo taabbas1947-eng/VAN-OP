@@ -25421,6 +25421,22 @@
      "p": "Pending List X15, part 1. Option 1 of 3 drawn on 30 Dec: the short word and the full words together, as in COA (lab report) to approve and DC (delivery challan) to approve. 12 job card titles changed. Buttons, saved records and printed papers do not change. No job card title uses RM, PR or Bilty. The other parts of X15 (the card titled Run, light grey text, sideways tables, style layers) are still open."
     }
    ]
+  },
+  {
+   "id": "D-515",
+   "title": "Sideways tables show a shadow; Run is To make; 2 greys darker (2026-12-30f)",
+   "owner": "Tahir, 30 Dec 2026",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "var TD_LABEL",
+    "tests/sideways1230f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List X15, part 2. Option 1 of 3 drawn on 30 Dec: a shadow at the cut edge of a table that scrolls sideways, drawn on the box by a small script (sideMark) because white cells would hide a shadow drawn behind them; it goes at the end of the swipe. Most lists already turn into cards on a phone (D-503 and before), so this shows on grids and on wide screens' boxes. The production card called Run is called To make. Due dates on Production and the not-yet counts are darker. The 4 style layers in the page are still open."
+    }
+   ]
   }
  ]
 }

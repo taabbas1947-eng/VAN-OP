@@ -101,7 +101,7 @@ A subsystem = **a front-end page + an API namespace + its own tables + a role se
 | `/drop`, `/pd`, `/pd/*` | redirect to the launcher (PD removed 17 Oct 2026; C2L replaces it) |
 | `/c2m`, `/api/c2m/*` | C2M (Cost to Margin), `apps/c2m/c2m-routes.js`. Mounted by 1 guarded line in `server.js` only when that file exists, before the `/api` 404 and the O2S catch-all; handed `{ pdq, pool, auth, path, fs, crypto }` (the pool for its transactions). Without a database pool it answers 503 itself (17 Oct 2026) |
 | `/o2s/sw.js`, `/o2s/manifest.json`, `/api/o2s/push/*` | O2S alerts on laptop and phone (Web Push), `apps/o2s/notify-routes.js`. Mounted by 1 line in `server.js` only when that file exists, before the `/api` 404 and the catch-all (16 Oct 2026) |
-| `*` (any other path) | `apps/o2s/o2s.html` (O2S app) |
+| `*` (any other path) | `apps/o2s/o2s.html` (O2S app). Sent `private, no-cache` with an ETag: the browser keeps a copy and asks every time; unchanged answers 304, a new build 200 (30 Dec 2026, Tahir's task; before: `no-store`). `/api/*` and the launcher are as before |
 
 APIs live under `/api/…` (`/api/login`, `/api/me`, `/api/platform/*`, `/api/o2s/push/*`, `/api/c2m/*`). `/api/pd/*` was removed on 17 Oct 2026.
 

@@ -1966,3 +1966,14 @@ The thirteenth entry stays the place to start. Changed since:
 - **Section 8, raw records: now kept.** Tahir copied them to `E:\VAN-PLATFORM-ARCHIVE`, on this computer only, outside this repo: the full chat, `helpers`, `pages-and-sources`, `o2s-notes`. Compared byte for byte with the originals: 0 of 707 files missing or different; the chat file is complete up to the moment of copying. It may hold facts from the current ERP: never publish it.
 - **Section 6, O2S yearly store: ON HOLD** until Tahir has spoken to the CTO (reported by the O2S session; not checked here). 1 base batch often serves many orders, so moving whole orders would spoil stock figures. 3 choices: A, details move and the record stays (its suggestion); B, whole orders move (the plan in section 6); C, only old history lines move. Current record: `apps/o2s/OP-HANDOFF-O2S.md`, last entry.
 - Files changed: this file.
+
+## 30 Dec 2026, MODULE: PLATFORM: the O2S page is no longer downloaded in full on every open (NOT PUSHED)
+
+- **Cause:** the catch-all in `server.js` sent `apps/o2s/o2s.html` (about 6.5 MB, about 1.9 MB compressed) with `no-store`, so the browser kept no copy.
+- **Change:** that one route now sends `Cache-Control: private, no-cache`. The browser keeps the page and asks on every open: unchanged answers 304, a new build 200. The launcher, Nigehbaan and every `/api/*` answer are as before.
+- **Seen live before the change (30 Dec):** `/o2s` already carried an ETag and a Last-Modified of the same day, and passed Cloudflare uncached (`cf-cache-status: DYNAMIC`).
+- **Tests:** new `tests/o2s-page-cache.test.js` (9 of 9; a copy of the repo in a temp folder, no database: 200, then 304, then a same-size new build gives 200, then 304). notify-mount 15, c2m-mount 25, pd-removed 17, launcher-mypage 14, password-rule 14, O2S buildid 12: all passed.
+- **Not checked:** on a phone, or live after a push. The first open after each deploy still downloads the whole page.
+- **Limit:** a phone that restores a closed tab, or the Back button, may show the kept copy without asking. O2S's own new-build check then offers the refresh.
+- **For O2S (not edited here):** `apps/o2s/docs/System Documentation/api.json`, the catch-all entry, still says "sent with no-store"; it should say `private, no-cache` (30 Dec 2026), then run `build_sysdoc.py`.
+- Files: `server.js`, `tests/o2s-page-cache.test.js` (new), `docs/ARCHITECTURE.md`, this file.

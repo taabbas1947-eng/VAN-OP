@@ -1000,7 +1000,11 @@ app.get(['/nigehbaan', '/nigehbaan/*'], (req, res) => {
   res.status(503).type('html').send('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nigehbaan</title><body style="font-family:system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 16px;color:#1f2937"><h1 style="font-size:1.4rem">Nigehbaan <span lang="ur" dir="rtl">نگہبان</span></h1><p>The demo is not available on this server yet. Nigehbaan is being built.</p><p><a href="/">Back to the launcher</a></p></body>');
 });
 // O2S app: any other non-API path falls through to it.
-app.get('*', (req, res) => { res.set('Cache-Control', _NOCACHE); res.sendFile(path.join(__dirname, 'apps', 'o2s', 'o2s.html')); });
+/* 30 Dec 2026: the page is about 6.5 MB and was downloaded in full on every open (no-store). Now the browser may keep its
+   own copy but must ask before using it: unchanged answers 304 (Express ETag), a new build answers 200. 'private': no
+   shared cache keeps it. tests/o2s-page-cache.test.js. */
+const _REVALIDATE = 'private, no-cache';
+app.get('*', (req, res) => { res.set('Cache-Control', _REVALIDATE); res.sendFile(path.join(__dirname, 'apps', 'o2s', 'o2s.html')); });
 
 /* ---------- Platform migration: user_module_roles — the platform's authoritative user->module->role store ----------
    Additive. Creates the table and seeds it once from today's columns (auth_users.role -> o2s, auth_users.pd_role -> pd).

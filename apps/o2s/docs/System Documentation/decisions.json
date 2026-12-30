@@ -25333,6 +25333,24 @@
      "p": "Pending List A21, first part. A certificate's tests were 1 value in a clash, so 1 analyst's results were lost. They are now merged position by position, both in a save clash and when the certificate sheet, which holds a copy, writes back; if the list of tests changed, the old rule stands. The bench sheet was off on live that day, so the certificate sheet is what people use. A certificate left with every result in but still a draft is moved on after the merge. A certificate that had moved on elsewhere keeps the results it moved on with. Not changed: the batches on a truck and a batch's allocations to POs go with a total, so 1 whole copy stays."
     }
    ]
+  },
+  {
+   "id": "D-510",
+   "title": "Products have an id and merge row by row in a save clash (2026-12-30a)",
+   "owner": "Tahir, 2 Nov 2026",
+   "rules": [
+    "R-110"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prodIds, mergeSrvCopy, pmSave",
+    "tests/prodids1230a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List B4. The product list had no ids, so a save clash kept 1 person's whole list. Each product now has an id, worked out from its name where it has none, and a rename keeps it. 2 products changed both stay; 2 fields of one product both stay; the same field of one product keeps the last save. 2 people adding the same name make 1 product. The audit rows asked for in the same item already merge since A5 (17 Dec). Not covered: if 1 person renames a product to a name another adds at the same moment, both rows stay with 1 name, and O2S says so to the person whose save met it."
+    }
+   ]
   }
  ]
 }

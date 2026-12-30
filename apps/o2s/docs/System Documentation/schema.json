@@ -4671,6 +4671,14 @@
       ],
       "rows": [
        [
+        "id",
+        "text",
+        "yes",
+        "from the name",
+        "Keeps the product the same record across devices and renames; a save clash is merged by it (30a, 30 Dec 2026).",
+        "prodIds, pmSave"
+       ],
+       [
         "brand",
         "text",
         "yes",

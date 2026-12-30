@@ -45,7 +45,7 @@ const prods = () => [{ brand: 'Tornado', base: 'Amino Acid' }, { brand: 'Tornado
   ok('pmEdit and pmStartAdd fill the field (the list as stored)', /alsoBases:alsoRaw\(p\),alsoOld:alsoRaw\(p\)/.test(grab('pmEdit')) && /alsoBases:\[\],alsoOld:\[\]/.test(grab('pmStartAdd')));
   ok('the Pack sheet shows the line under the brand', /<\/select>\$\{alsoPackLine\(packForm\.brand\)\}<\/div>/.test(html)); }
 /* 30f review fixes: pmSave run for real */
-{ const PS = ['alsoListOf', 'alsoRaw', 'alsoUniq', 'alsoDiff', 'alsoAudit', 'pmSave', 'pmCanEdit', 'hardRole', 'pmFormGroup', 'pmEdit'].map(n => grab(n)).join('\n') + '\nvar prodMForm=null;';
+{ const PS = ['_hash', '_stableId', '_uid', 'alsoListOf', 'alsoRaw', 'alsoUniq', 'alsoDiff', 'alsoAudit', 'pmSave', 'pmCanEdit', 'hardRole', 'pmFormGroup', 'pmEdit'].map(n => grab(n)).join('\n') + '\nvar prodMForm=null;';
   const pbox = (role, products) => { const b = { console, JSON, Object, String, Array, Date, Number, state: { role, masters: { products, groupOfBrand: {} }, audit: [] }, logs: [], toasts: [], saved: 0,
     customProducts: () => b.state.masters.products, brandCanon: x => x, BRAND_AKA: {}, SEED: { brandMap: {}, catalog: { channelByClient: {} } },
     toast: m => b.toasts.push(m), logAction: m => b.logs.push(m), save: () => { b.saved++; }, render: () => {}, closeModal: () => {}, applyCustomProducts: () => {},

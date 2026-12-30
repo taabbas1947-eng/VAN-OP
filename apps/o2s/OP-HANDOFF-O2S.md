@@ -10331,3 +10331,19 @@ origin/main = 04aabfc, live 2026-12-28g. Preview as majid (saving blocked): form
 - NOT done: batches on a truck and a batch's allocations to POs keep 1 whole copy (they go with a total); other A21 lists (move lots, checklists, master lists) and the server row without an id.
 - Left: after a refused late submit, the action log still says submitted. Older: a stale sheet on a lot sent to rework can write the old certificate back.
 - NOT verified: a real phone; 2 real devices at once. Not live yet. Committed, not pushed.
+
+---
+
+## 30 Dec 2026 · build 2026-12-30a · B4: products have ids and merge row by row (D-510, R-110, LG-89)
+
+**Module:** O2S only. **29j:** pushed by Tahir and checked live on 29/30 Dec (read only: an approved and a new certificate opened normally).
+
+**Done.** Each product in `masters.products` has an id (`prodIds`), worked out from its name where it has none; a rename keeps it. `mergeSrvCopy` gives all 3 copies ids before the merge, so 2 people's product changes merge row by row. Also: the Vibrant rename step no longer copies an id; the product form saves by id; `bulk` is written only when true (else an edit undid a base just settled); O2S says so if 2 products end up with 1 name. Audit rows were already done under A5. No screen change.
+
+**Files:** `o2s.html`, `tests/prodids1230a.test.js` (new, 20), `tests/also30f.test.js`, `tests/shell.test.js`, `tests/guide.test.js`, System documentation (decisions, logic, schema, tests), `O2S-PENDING-LIST.md` (B4 ticked).
+
+**Checks:** full suite 253 files, 23604 passed, 3 failed (nl1215a 2, nl1215b 1, as before). 2 independent reviews. Harness: Plant Manager and CFO edit and add a product, Production Manager adds an "Also packed from" base. Not checked: 2 real devices at once, a real phone.
+
+**Left known (not changed):** a list on a product (who buys it, packs, also packed from) is 1 value, so 2 additions at once keep 1; a deleted product another person edited stays.
+
+**State:** committed, **not pushed**.

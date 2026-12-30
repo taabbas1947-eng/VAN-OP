@@ -225,7 +225,7 @@ ok("BUILD_ID is 2026-09-23t or later", /var BUILD_ID='2026-(09-(2(3[t-z]|4[a-z])
   ok('the product form is a sheet in 4 steps', /step\(1,'The product'/.test(ps) && /step\(2,'What the plant makes'/.test(ps) && /step\(3,'How it is packed'/.test(ps) && /step\(4,'Who can order it'/.test(ps));
   ok('add and edit open the sheet; cancel and save close it', /pmSheetOpen\(\); \}/.test(grab('pmStartAdd')) && /pmSheetOpen\(\); \}/.test(grab('pmEdit')) && /closeModal\(\); render\(\); \}/.test(grab('pmCancel')) && /closeModal\(\); render\(\);\n\}/.test(grab('pmSave')));
   ok('the old inline form is never drawn', /if\(f&&ed&&false\)\{/.test(grab('productMasterCard')));
-  ok('a product saved as its own base is marked bulk', /bulk:!!f\.ownBase/.test(grab('pmSave')));
+  ok('a product saved as its own base is marked bulk', /if\(f\.ownBase\) rec\.bulk=true;/.test(grab('pmSave')));
   const ap = grab('applyProductsV1');
   ok('a bulk base reaches BULK_BASES (Liquid Bio Stimulant)', /BULK_BASES\.push\(b\)/.test(ap) && /p\.bulk===true\)\|\|\(p\.seeded===false&&\(p\.base\|\|p\.brand\)===p\.brand\)/.test(ap));
   {

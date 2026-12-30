@@ -6345,6 +6345,24 @@
    ]
   },
   {
+   "id": "LG-89",
+   "title": "The product list in a save clash",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-110"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn prodIds, mergeSrvCopy, pmSave",
+    "tests/prodids1230a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Before the merge, this tab's copy, the last server copy and the new server copy each get the same ids. Products are then matched by id and merged field by field. A product 1 person deleted and another changed stays. A list on a product (who buys it, packs, also packed from) is 1 value. If 2 rows end up with 1 name, the tab says so (mergeDupNumbers)."
+    }
+   ]
+  },
+  {
    "id": "LG-82",
    "title": "A lot held for the price on the bags",
    "owner": "COO (Tahir)",

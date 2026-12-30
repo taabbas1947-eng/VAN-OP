@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "252",
+        "253",
         ""
        ]
       ]
@@ -1569,6 +1569,12 @@
         "labclash1229j.test.js",
         "2 analysts save at once: both results stay",
         "R-109",
+        "20 passed, 0 failed"
+       ],
+       [
+        "prodids1230a.test.js",
+        "2 people change the product list at once: both changes stay",
+        "R-110",
         "20 passed, 0 failed"
        ]
       ]

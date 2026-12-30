@@ -25369,6 +25369,24 @@
      "p": "Pending List A21, truck load. A save clash merged a truck field by field, so 1 person's Kg could be saved with the other's batches. Tahir chose from 3 drawn options: the first save stands. When both changed the same truck differently and either changed its load (Kg, batches, PO line, cancelled), the second tab drops everything it has not saved, takes the server's copy and lists what was not saved. Not adding the 2 changes up (O2S would guess the load), and not saving then flagging. Also counted as where the truck has got to: DC, gate pass, review, sent back, loading and release. If this tab's saves had been failing, nothing is dropped (that work may be many minutes of it, or the server may already hold it): it merges as before and the person is told to check the truck."
     }
    ]
+  },
+  {
+   "id": "D-512",
+   "title": "A Back Office list changed by 2 people keeps both changes (2026-12-30c)",
+   "owner": "COO (Tahir), 30 Dec 2026",
+   "rules": [
+    "R-112"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn listsSettle, mergeSrvCopy",
+    "tests/lists1230c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List A21, Back Office lists (Tahir: Finish the lists). Raw materials, by-product rules, lab test times and the reason and name lists have no ids, so in a save clash 1 person's whole list replaced the other's. They are now merged row by row. No screen changed."
+    }
+   ]
   }
  ]
 }

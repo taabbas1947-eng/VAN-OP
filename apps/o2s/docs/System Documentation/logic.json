@@ -6404,6 +6404,24 @@
      "p": "Any other fault on the same lot (also the batch number or the dates), a pack size, or a QCM hold: as before. The card shows what QA wrote. If the CFO says the price is wrong, or QA takes the question back, the lot is on hold again. Nothing is saved if the lot changed while the box was open."
     }
    ]
+  },
+  {
+   "id": "LG-91",
+   "title": "Back Office lists in a save clash",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-112"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn listsSettle, mergeSrvCopy",
+    "tests/lists1230c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Only when this tab and the server both changed the list. A row is named by: raw material, its name; by-product rule, its from and to; test time, its test; a reason or name, itself, letter for letter (a material, test or rule ignores capitals and end spaces). A test time list not saved yet is the built-in one. Both additions stay. A removed row goes unless the other person changed it. Both adding the same name gives 1 row. A rename counts as remove and add, so a rename by 1 and a rename or edit by the other leaves both names. A row button checks the name it was drawn with. A list with 2 rows of 1 name, a year-end reset and an import keep the old rule."
+    }
+   ]
   }
  ]
 }

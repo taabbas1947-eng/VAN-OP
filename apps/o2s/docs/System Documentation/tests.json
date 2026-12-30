@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "254",
+        "255",
         ""
        ]
       ]
@@ -1582,6 +1582,12 @@
         "2 people change 1 truck at once: the first save stands",
         "R-111",
         "29 passed, 0 failed"
+       ],
+       [
+        "lists1230c.test.js",
+        "2 people add to a Back Office list at once: both stay",
+        "R-112",
+        "24 passed, 0 failed"
        ]
       ]
      }

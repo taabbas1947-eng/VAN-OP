@@ -10361,3 +10361,17 @@ Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30a; 81 pr
 - Checks: full suite 254 files, only the 3 known failures (nl1215a 2, nl1215b 1); wording and the sign-out line were added after it and covered by targeted tests. 2 review passes. Real saveNow run against a clash on test data: 1 send, no resend, box shown for Warehouse, Supply Chain, Plant Manager, QA Inspector; phone screenshot read.
 - Known: a row added to a truck by one side only (a DC fix) is not compared. Not checked: 2 real devices, a real phone, live.
 - State: committed, **not pushed**. A21 still open: batch allocations to POs, move lots, checklists, master lists, the row without an id.
+
+
+## 30 Dec 2026: build 30b pushed and checked live
+
+Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30b; 473 trucks, every one adds up; the Guide shows the truck rule; Correct DC 5371 opened and was closed without saving; tab reloaded. Not checked: 2 real devices, a phone.
+
+## 30 Dec 2026: build 30c, Back Office lists in a save clash (D-512, R-112; A21)
+
+- Module O2S. Tahir: "Finish the lists". `listsSettle`, called from `mergeSrvCopy`: when this tab and the server both changed a list, it is merged row by row (material by name, by-product rule by pair, test time by test, reason or name by itself). No screen changed; no note for staff (`CN_NONE`).
+- Row buttons on Raw materials, by-product rules and reason lists now check the name they were drawn with, because a merge can shift rows under a screen not redrawn.
+- Checks: full suite 255 files, only the 3 known failures (nl1215a 2, nl1215b 1). Review found 1 must-fix (cost box dead after a rename) and others; fixed and re-reviewed, nothing left to fix. Screens clicked on test data: rename, cost, delete on Raw materials (COO), rename and delete on a reason list (COO), x on a by-product rule (COO).
+- Known: a rename by 1 and an edit by the other can leave both names (said in the Guide); a row added, saved with the reply lost, then deleted can come back.
+- Seen, not changed: on test data Supply Chain cannot open the screen that holds Raw materials, though the card names Supply Chain. Live rights not checked.
+- State: committed, **not pushed**. A21 still open: batch allocations to POs, move lots, checklists, lab test templates, the row without an id.

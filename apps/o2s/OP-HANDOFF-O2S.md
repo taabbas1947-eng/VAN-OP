@@ -10506,3 +10506,7 @@ Read only. A PO Confirmation opens with its pack price. No live line holds no pa
 ## 31 Dec 2026: build 31m, PO Confirmation adds up its lines (W9b, Option 1)
 
 printPO works the totals out from the lines (D-527); free of charge and an order with no priced line are as before; nothing written. Live, 2 orders print a different grand total: EXCL826001 (the intended fix) and "Maxim Old POs", a placeholder bucket whose closed-short lines the saved total had left out, so its paper is far larger (review must-fix; put to Tahir before push, not changed, as the option drawn was "adds up its own lines"). Order panel and price-correction box still show the saved total. Full suite 261 files, 3 known date failures. Not seen on screen. Committed, not pushed.
+
+## 31 Dec 2026: build 31m pushed and checked live
+
+Read only. EXCL826001 prints its corrected total (rows, subtotal, FED and grand total agree); Maxim Old POs prints the line total, as told. Nothing saved; tabs closed.

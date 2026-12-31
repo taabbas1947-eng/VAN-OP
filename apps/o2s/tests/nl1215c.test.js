@@ -177,5 +177,19 @@ const revSheet = c => { run(c, 'state=ensureState(state)'); raise(c); wd(c); as(
   ok('Morning view: a run with no line id is found under the product name', html.includes("old[r.po+'|'+((typeof brandCanon==='function'?brandCanon(r.product):r.product))]"));
   ok('approving a move: a case on the target line is part of what is checked', /nlPackCases\(b\.l\)\.map\(function\(c\)\{ return c\.id\+':'/.test(html)); }
 
+/* 31 Dec 2026 (W3, Option 1): the reverse sheet is opened while the run is free; a truck takes part of it before the save.
+   Runs the real applyCorrect, both on the press and after the check on the latest records. */
+for (const how of ['applyCorrect()', 'applyCorrect(true)']) {
+  const c = app(); run(c, 'state=ensureState(state)'); as(c, 'tahir');
+  run(c, 'var a=lotById(' + JSON.stringify(A) + '); state.packingLog.push({id:"RV1",po:a.po,lid:a.lid,brand:a.brand,base:a.base,kg:10,shipKg:0,insKg:0,brandBatchNo:"RV26001",date:"2026-12-15"})');
+  const open = () => run(c, 'toasts=[]; var P=lotById("RV1"); P.reversed=false; P.shipKg=0; state.orders.forEach(function(o){ (o.lines||[]).forEach(function(l){ if(l.id===P.lid) l.dispatched=0; }); }); correctForm={type:"packingLot",id:"RV1",op:"REVERSE",reasonCode:"other",reason:"packed by mistake, entered twice",vals:{}}');
+  open(); eq(how + ': nothing stops the sheet when it opens', run(c, 'CORRECT_ENTITY.packingLot.blocks(lotById("RV1")).join(" | ")'), '');
+  run(c, 'lotById("RV1").shipKg=1; ' + how);
+  await new Promise(r => setTimeout(r, 30));
+  ok(how + ': a truck took part of the run, so it is not reversed', !run(c, 'lotById("RV1").reversed') && /has been put on a truck/.test(run(c, 'toasts').join()));
+  open(); run(c, how); await new Promise(r => setTimeout(r, 30));
+  if (how === 'applyCorrect(true)') ok('...and with no truck the same sheet does reverse it', !!run(c, 'lotById("RV1").reversed'));
+}
+
 ok('the build is 2026-12-15c or later, with its change log entry', /var BUILD_ID='2026-12-(15[c-z]|1[6-9][a-z]|[23]\d[a-z])';/.test(html) && /ver:'2026-12-15c', date:'2026-12-15'/.test(html));
 })().then(() => { process.exitCode = report('The brief, the 3 gaps and the rename (2026-12-15c, D-411 to D-413)') ? 1 : 0; }, e => { console.error(e); process.exitCode = 1; });

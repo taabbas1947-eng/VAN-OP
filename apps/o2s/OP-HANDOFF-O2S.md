@@ -10414,3 +10414,11 @@ Tahir picked Option 1 of 3 drawn. Correct a record, Add shipment record: under Q
 ## 31 Dec 2026: 31a live-checked; build 31b, the 3 boxes stay level
 
 31a pushed by Tahir and checked live, read only as COO, saving blocked: the 1 held line (DLR-SN-TAN-008, VL-Potash, not lifted) reads "Free to add: 0 L. 2 L is on hold" and turns red. Seen live: the new line pushed Purchase Order and Product out of line with Quantity. Fixed in 31b (the line sits under the 3 boxes). Full suite 259 files, 23,793 passed, 3 known date failures. Committed, not pushed.
+
+## 31 Dec 2026: build 31b pushed and checked live
+
+Read only as COO, saving blocked: on Correct a record, Add shipment record, Purchase Order, Product and Quantity are level, the free-to-add line sits under them. Waiting on Tahir: W3, Option 1 (test that a reverse after a truck is refused; leave the 1-second case written down) or Option 2 (also check again as a save lands).
+
+## 31 Dec 2026: W3, Option 1
+
+Test added (nl1215c, real applyCorrect): a run that a truck took part of after the reverse sheet opened is not reversed. No app change (o2s.html: only the documentation data). Full suite 259 files, 23,798 passed, 3 known date failures. W3 ticked; its second half is now W3b, open. Committed, not pushed (nothing for users; it can go with the next build).

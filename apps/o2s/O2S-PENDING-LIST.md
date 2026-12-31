@@ -116,7 +116,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 - [ ] **W1. Vibrant rename leftovers.** Vibrant stock cannot be moved to a Humi Grow Plus (Vibrant) PO; Divert still offers both names; a batch made for several POs shows both names until a line is picked; the move approval warning is worded wrongly for a COO who asked the move himself (15 Dec).
 - [x] **W2. Correct a record, Add shipment record.** It still counts Kg on a complaint hold and is not checked against the latest records (15 Dec). Done 31 Dec 2026, build 2026-12-31a (D-516): held runs are not free to add, and the screen says what is free. The latest-records check was added 15 Dec. Not ruled: how to record a truck on which held bags did leave (today: tell the COO).
-- [ ] **W3. Reverse from an old correction sheet** is not checked against a new truck; a case action saved under a second before a truck's save is merged unchecked (15 Dec).
+- [x] **W3. Reverse from an old correction sheet** is refused once a truck took part of the run (tested 31 Dec 2026).
+- [ ] **W3b. A case action saved under a second before a truck's save** is merged unchecked (15 Dec). Left open on 31 Dec (Option 1).
 - [ ] **W4. DC fixes write absolute numbers,** so 2 saves at the same moment may keep only 1; the approve path uses the weaker up-to-date check; marking a delivery does not skip a voided DC row; the DC fix preview hides some errors (16 Dec, older code).
 - [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
 - [ ] **W6. Invoiced tick.** A mark by a person who has left cannot be undone by anyone; a number cannot be edited, only undone and marked again (16 Dec).

@@ -10510,3 +10510,7 @@ printPO works the totals out from the lines (D-527); free of charge and an order
 ## 31 Dec 2026: build 31m pushed and checked live
 
 Read only. EXCL826001 prints its corrected total (rows, subtotal, FED and grand total agree); Maxim Old POs prints the line total, as told. Nothing saved; tabs closed.
+
+## 31 Dec 2026: build 31n, downloads (W13, Option 1)
+
+Every download is a .csv with a byte order mark through 1 safe writer (csvSafe, D-528); the Excel buttons are gone and all are named CSV for Excel. Review: no real fault; left as is: a typed phone number written "+92 ..." downloads with a leading apostrophe. W13's other 2 points not checked. Not seen on screen. Committed, not pushed.

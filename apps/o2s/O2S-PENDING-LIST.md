@@ -147,7 +147,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Reports (17 Nov):**
 
-- [ ] **W13.** The Excel button writes CSV named .xls; CSV formula characters are not made safe; Bags left can be summed in Custom summary; oldest packed counts runs on a planned truck.
+- [x] **W13a. Downloads.** 1 button, CSV for Excel; no file named .xls any more; typed text that looks like a formula is kept as text (31 Dec 2026, build 2026-12-31n).
+- [ ] **W13b.** Bags left can be summed in Custom summary; oldest packed counts runs on a planned truck.
 
 **Older (Sep):**
 

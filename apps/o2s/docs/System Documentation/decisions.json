@@ -25653,6 +25653,22 @@
      "p": "Pending List W9b, Option 1 of 2. Subtotal, FED and grand total on the PO Confirmation come from ordered quantity times invoice price on each line, split by the order's FED mode. Free of charge orders, and an order with no priced line, keep the saved total. No record is written; the order page still says when the saved total differs. Saving the total when a price changes was not chosen."
     }
    ]
+  },
+  {
+   "id": "D-528",
+   "title": "Downloads: 1 button, CSV for Excel; no .xls files (2026-12-31n)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn csvSafe, _rbCsv",
+    "tests/csvsafe1231n.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W13, Option 1 of 2 (replaces the Excel button of 2026-11-17a and later). Every download is a .csv with a byte order mark, so Excel opens it without a warning and reads the letters. A text cell starting with =, +, -, @, tab or return is saved with a leading apostrophe; a plain figure and a lone dash are not. A true .xlsx file was not chosen."
+    }
+   ]
   }
  ]
 }

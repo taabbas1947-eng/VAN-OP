@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "261",
+        "262",
         ""
        ]
       ]
@@ -1438,6 +1438,12 @@
         "A corrected invoice price: limits, what the sheet shows, 1 answer for each DC, corrected twice, the latest records.",
         "R-092",
         "76 passed, 0 failed (fails on 26b)"
+       ],
+       [
+        "csvsafe1231n.test.js",
+        "1 download button, CSV for Excel; every CSV cell through the safe writer; no .xls file.",
+        "D-528",
+        "17 passed, 0 failed (31 Dec 2026)"
        ],
        [
         "invlist1226d.test.js",

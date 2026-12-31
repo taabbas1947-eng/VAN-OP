@@ -18,7 +18,7 @@ const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   CORRECT_REASONS: [{ k: 'wrongrec', t: 'Wrong record' }], correctReasonText: k => k,
   srvUpToDate: async () => true, _pmvSheetOpen: () => false,
   $: () => ({ classList: { add() {} }, innerHTML: '' }), document: { getElementById: () => null }, state: {} };
-vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src + '\n' + H.grab('srvNoCheck') + '\n' + H.grab('srvSheet') + '\nfunction wdTurn(){ return 0; }', ctx);   /* 28a: tested in whichdate1228a */
+vm.createContext(ctx); vm.runInContext(H.grab('localDateOf') + '\n' + src + '\n' + H.grab('srvNoCheck') + '\n' + H.grab('srvSheet') + '\nfunction wdTurn(){ return 0; }\nvar DCF_NOFIG="O2S cannot work out the figures of this fix.";', ctx);   /* 28a: tested in whichdate1228a */
 const PO = 'VG-FM-2610-1371', AT = '2026-12-04T10:00:00.000Z';
 const fresh = () => ({
   batches: [
@@ -104,6 +104,19 @@ const qMore = () => ({ id: 'PFX1', kind: 'more', batchId: 'B6102-pxk3', lotId: '
   as(s, MAJID, { 'production.fix_direct': true }); await ctx.approvePfx(q.id);
   eq('ask: the Production Manager approves; made 520', [q.status, q.approvedBy.user, bt(s, 'VP26022').producedKg].join(), 'done,majid,520');
   eq('ask: notice excludes nobody by role; due to neither the asker nor the approver', s.fixNotices[0].askedBy.user + '/' + s.fixNotices[0].approvedBy.user, 'ali/majid'); }
+
+/* 31g (W4): the figures cannot be worked out: nothing is sent, saved or approved */
+{ const s = fresh(); const was = ctx.pfxApply; const boom = () => { throw new Error('x'); };
+  as(s, ALI, { 'production.fix_request': true }); const ask = async () => { ctx.pfxForm = null; ctx.openPfx('BK1', 'LK1'); ['kind', 'newKg', 'reason'].forEach((k, i) => ctx.pfxSet(k, ['qty', '520', 'Keyed 500, the sheet says 520'][i], true)); await ctx.submitPfx(); };
+  ctx.pfxApply = boom; toasts.length = 0; await ask();
+  ok('31g: not sent, and said', (s.prodFixes || []).length === 0 && toasts.some(t => /cannot work out the figures of this fix\. Nothing was sent: tell the COO\./.test(t)), toasts.join(' / '));
+  as(s, MAJID, { 'production.fix_direct': true }); toasts.length = 0; await ask();
+  ok('31g: a small fix is not saved either', (s.prodFixes || []).length === 0 && bt(s, 'VP26022').producedKg === 500 && toasts.some(t => /Nothing was sent/.test(t)));
+  ctx.pfxApply = was; as(s, ALI, { 'production.fix_request': true }); await ask(); const q = s.prodFixes[0];
+  as(s, MAJID, { 'production.fix_direct': true }); ctx.pfxApply = boom; toasts.length = 0; await ctx.approvePfx(q.id);
+  ok('31g: not approved, and said', q.status === 'asked' && bt(s, 'VP26022').producedKg === 500 && toasts.some(t => /Do not approve it: tell the COO\./.test(t)), toasts.join(' / '));
+  ctx.pfxApply = () => false; ok('31g: an already made fix is not called unworkable', !ctx.pfxNowProblems(q).some(t => /cannot work out/.test(t)));
+  ctx.pfxApply = was; }
 
 /* 4. a big fix asked by the Production Manager: the Plant Manager approves */
 { const s = fresh(); as(s, MAJID, { 'production.fix_request': true, 'production.fix_direct': true });

@@ -1017,7 +1017,7 @@
         "pfx04d.test.js",
         "2026-12-04d: fix production on VP26020 as on live (made 240, PO 200, certified lot): made more 240 to 300 gives made 300, PO line 200, free stock 60, ready to pack 60, the certificate follows (also as on live: 200 certified under a lot of 240); coming down takes the free stock first; not below packed; a small fix made directly by the Production Manager; a small ask by Production checked by the Production Manager; a big ask goes to the Plant Manager only; refuse and the asker's job; a change after the ask stops the approval; wrong batch moves the lot, a certified lot cannot move; wrong shift and date; 8 refusals; escaped Today text; the seed; wiring and phone alerts; review: 2 batches of one PO line, this shift's free-stock row first, no move onto a pool or a reconciled batch, lot numbers never repeat",
         "D-396",
-        "94 passed, 0 failed (4 Dec 2026)"
+        "98 passed, 0 failed (31 Dec 2026)"
        ],
        [
         "base04e.test.js",

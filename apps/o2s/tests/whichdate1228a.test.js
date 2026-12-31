@@ -146,6 +146,11 @@ world(); open(3); save(); run("state.packingLog[0].actualDate='" + ago(2) + "'; 
 /* the person has another role now */
 run("var __ul=usersList.slice(); usersList=usersList.filter(function(u){return u.username!=='qa'}); usersList.push({username:'qa',name:'QA One',role:'AQCM'}); state.dateAsks[0].by.user='qa'"); eq('the job goes to the role they have now', jobs('Correct your date').map(x => x.role), ['AQCM']); run('usersList=__ul');
 
+/* 31g (W4): a production fix that cannot be worked out is not made from here or sent from packing */
+coa(11, 11); await send(); await go('made', { made: ago(12) }); run("var __pa=pfxApply; pfxApply=function(){ throw new Error('x'); }");
+{ const was = J('state.batches[0].lots[0]'); const t = await decide('yes'); ok('31g: not corrected, and said', has(t, 'cannot work out the figures of this fix. Do not correct it: tell the COO.') && A().st === 'asked' && J('state.batches[0].lots[0].date') === was.date, t);
+  run("var __pd=packDayFix; packDayFix=function(){ return {lots:[{lotId:'L1',date:'" + ago(15) + "'}]}; }"); const n = J('(state.prodFixes||[]).length'); const m = run("packDaySave({},state.batches[0],state.packingLog[0])"); ok('31g: not sent from packing, and said', has(m, 'The batch date was not sent: tell the COO.') && J('(state.prodFixes||[]).length') === n, m); run('packDayFix=__pd; pfxApply=__pa'); }
+
 /* 4. a reason is words */
 const W = t => { w.__v = t; return run('wdWords(__v)'); };
 eq('not a reason', ['', '.......', 'okey....', 'ok ok ok ok', 'OK. Okay, okey', '12345678', 'aaaaaaa', '- - - - -', 'n/a', 'testing test', 'none none', 'test test', 'okokok', 'acha hai', 'asdfgh', 'na na na', '\u0679\u06be\u06cc\u06a9 \u06c1\u06d2'].filter(W), []); eq('a reason', ['no price', 'okra seed bag', 'book is wet', 'ok, 2 bags torn', '\u0628\u0648\u0631\u06cc \u067e\u06be\u0679\u06cc', 'Paperwork reached me late', '\u067e\u06be\u0679\u06cc', 'bags were tested', 'theek nahi tha', 'lab test', 'okay torn', 'testing bag', 'test done'].filter(t => !W(t)), []);

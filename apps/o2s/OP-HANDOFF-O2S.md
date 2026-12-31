@@ -10450,3 +10450,11 @@ Read only as COO, saving blocked, server reads slowed in the tab, made-up record
 ## 31 Dec 2026: build 31f, a DC fix that cannot be worked out (W4d, Option 1)
 
 dcfPreview: null = could not be worked out. The DC fix ask sheet, Send, the review sheet, approve and the Correct DC sheet refuse it and say "tell the COO" (D-520). Found by reading the code; not seen happening. 1 independent review: its finding (Correct DC sheet not covered) fixed. Full suite 260 files, 23,956 passed, 3 known date failures. Screen: review sheet seen in the harness at phone width; not live. Committed, not pushed. Open: the production fix sheet has the same gap; W4 same-moment saves.
+
+## 31 Dec 2026: build 31f pushed and checked live
+
+Read only as COO, saving blocked, made-up fix in memory only (tab closed): the sheet said the figures cannot be worked out, showed Refuse and no Approve.
+
+## 31 Dec 2026: build 31g, a production fix that cannot be worked out (W4e, Option 1)
+
+pfxPreview: null = could not be worked out. The Fix sheet, send, small direct fix (checked again after the server check), approval, "Which date is right?" (made date) and the batch date sent from packing all refuse it (D-521). 1 independent review: its must-fix (Which date is right?) and 2 should-fixes fixed; minors left (the send button stays; the asker also reads "Do not approve it"). Full suite 260 files, 23,964 passed, 3 known date failures; the warning's layout changed after it (pfx04d and guide re-run). Screen: review sheet seen in the harness at phone width; not live. Committed, not pushed.

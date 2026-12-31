@@ -25527,6 +25527,24 @@
      "p": "Pending List W4, Option 1 of 2. If working out a DC fix fails, the sheet says so instead of showing an empty list of figures, and the fix cannot be sent or approved. The Correct DC sheet (vehicle, driver, seal, dates) is checked too, before anything is written. Found by reading the code; not seen happening."
     }
    ]
+  },
+  {
+   "id": "D-521",
+   "title": "A production fix that cannot be worked out is not sent, saved or approved (2026-12-31g)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn pfxPreview, pfxNowProblems, renderPfx, submitPfx",
+    "tests/pfx04d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4, Option 1 of 2: the same rule and words as the DC fix (D-520). It also covers the date correction from Which date is right? and the batch date sent from packing. Found by reading the code; not seen happening."
+    }
+   ]
   }
  ]
 }

@@ -128,6 +128,12 @@ const asRole = (c, r) => run(c, 'state.role=' + JSON.stringify(r) + '; state.cur
   run(c, "state.packingLog[0].base='VL-Potash line base'"); eq('...also over another base on the pack, as the made rows use the batch', run(c, 'mvModel().packs[0].base'), 'Vital Potash'); }
 ok('the footer says when a DC can be marked', /var inv=\/invOpen\\\(\/\.test\(html\)&&invMay\(\)/.test(html) && /Read only, apart from marking a DC invoiced\./.test(html));
 
+/* 31k (W8): a long product list must not push the last columns off the card */
+ok('the 2 columns stack before the main card gets too narrow for its table', /@container \(max-width:1040px\)\{\.mvb-main\{grid-template-columns:minmax\(0,1fr\)\}\}/.test(html));
+ok('the Supply Chain truck table\u2019s PO and Delivered are text columns, so they wrap', /\['PO','sl'\],\['Delivered','sl'\]/.test(html));
+ok('text cells wrap, and a card too narrow for its table scrolls instead of spilling', /\.mvb td\.l,\.mvb td\.c\{white-space:normal\}\.mvb-panel\{min-width:0;overflow-x:auto\}/.test(html));
+{ const c = app('2027-01-06'); eq('a left text column is a cell that wraps', /<td class="s l" data-l="Product">/.test(run(c, "mvbTbl([['DC'],['Product','sl']],[['1','a, b']])")), true); }
+
 /* ===== the Guide, the change log, the build ===== */
 ok('the Guide describes the new pages', /Each page opens with 4 figure tiles, red when something needs attention, then 1 main table and 1 or 2 side panels, in about 1 screen \(16 Dec 2026\)\./.test(html));
 ok('the build is 2026-12-16b or later, with its change log entry', /var BUILD_ID='(2026-12-(16[b-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16b', date:'2026-12-16', title:"The Morning view, rebuilt in the Power BI look"/.test(html));

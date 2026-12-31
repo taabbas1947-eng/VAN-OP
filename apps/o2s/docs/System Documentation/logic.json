@@ -4578,7 +4578,7 @@
        ],
        [
         "Phone",
-        "the page lays itself out by its own width: below 900 px the tiles go 2 across and the page goes to 1 column; below 560 px the table rows show as cards, the padding is smaller and long numbers wrap",
+        "the page lays itself out by its own width: below 900 px the tiles go 2 across; below 1040 px the page goes to 1 column (31 Dec 2026); below 560 px the table rows show as cards, the padding is smaller and long numbers wrap",
         "MVB_CSS"
        ]
       ]

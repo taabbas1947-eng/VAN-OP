@@ -45,7 +45,7 @@ const dup = []; Object.keys(SD).forEach(t => { const seen = {}; (SD[t].items || 
 ok('no section has 2 items with the same id' + (dup.length ? ' (' + dup.join(', ') + ')' : ''), dup.length === 0);
 ok('PF-32: a marked DC stays in the To invoice table with its number, and leaves the counts', !/leave To invoice/.test(txt(get('flows', 'PF-32'))) && /stay in the To invoice table with their sales tax invoice number/.test(txt(get('flows', 'PF-32'))));
 ok('PF-32, LG-57 and FO-53 say the page reports yesterday, not the page\'s day', [['flows', 'PF-32'], ['logic', 'LG-57'], ['formulas', 'FO-53']].every(([t, i]) => /yesterday/.test(txt(get(t, i))) && !/the page's day/.test(txt(get(t, i)))));
-ok('LG-56: below 900 px the page goes to 1 column, as MVB_CSS does', /below 900 px the tiles go 2 across and the page goes to 1 column/.test(txt(get('logic', 'LG-56'))) && /max-width:900px\)\{\.mvb-kpis\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\.mvb-main\{grid-template-columns:minmax\(0,1fr\)\}/.test(html));
+ok('LG-56: tiles 2 across below 900 px and 1 column below 1040 px, as MVB_CSS does', /below 900 px the tiles go 2 across; below 1040 px the page goes to 1 column/.test(txt(get('logic', 'LG-56'))) && /max-width:900px\)\{\.mvb-kpis\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}[^\n]{0,60}max-width:1040px\)\{\.mvb-main\{grid-template-columns:minmax\(0,1fr\)\}/.test(html));
 ok('FO-54: the Kg/L entered are rounded to whole Kg/L first, as the fix does', /rounded to whole Kg\/L first/.test(txt(get('formulas', 'FO-54'))));
 ok('the change log has the entry', /ver:'2026-12-16h', date:'2026-12-16', title:"System Documentation brought up to date"/.test(html));
 process.exitCode = report('System Documentation up to date with 16 Dec (2026-12-16h)') ? 1 : 0;

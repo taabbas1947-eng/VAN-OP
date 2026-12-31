@@ -25599,6 +25599,24 @@
      "p": "Pending List W7, Option 1 of 2. A packing record is counted under the base of its batch (its own base only when the batch has none), so the by-product table shows 1 row. The footer reads Read only, apart from marking a DC invoiced, for a person who can mark and whose page links to the sheet; else it is unchanged."
     }
    ]
+  },
+  {
+   "id": "D-525",
+   "title": "Morning view: text columns wrap, so a long product list does not hide the last columns (2026-12-31k)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "MVB_CSS",
+    "tests/mvb1216b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W8, Option 1 of 2. Found live: 1 DC with many products made the To invoice table about twice its card width and hid Quantity, Net and Invoiced. Text cells now wrap on every Morning view table; the 2 columns of a page stack below 1040px of page width (was 900); a card that is still too narrow scrolls sideways. A shortened product list was not chosen."
+    }
+   ]
   }
  ]
 }

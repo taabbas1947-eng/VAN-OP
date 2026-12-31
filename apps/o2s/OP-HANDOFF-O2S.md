@@ -10490,3 +10490,7 @@ Read only, tab only, nothing pressed. Footer correct on both kinds of page; Prod
 ## 31 Dec 2026: build 31k, Morning view tables (W8, Option 1)
 
 Text cells wrap on all Morning view tables; page columns stack below 1040px of page width; Supply Chain's PO and Delivered now wrap too (D-525). Review must-fix: still cut at about 1000px, fixed by the stacking. Seen in the harness at 1270 and 1000px with a made-up long list; Supply Chain page not re-seen after the change. Committed, not pushed.
+
+## 31 Dec 2026: build 31k pushed and checked live
+
+Read only, tab only. At 1270px the Finance page shows Mark invoiced on all 3 rows (DC 5371, DC 5372 twice); Supply Chain's panels fit, no overflow. Nothing pressed or saved. Tab closed. Half-screen width not re-checked live (harness only).

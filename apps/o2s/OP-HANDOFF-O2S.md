@@ -10538,3 +10538,7 @@ Cancel asks the server first. A batch with a fault and no lift stays held on a c
 Tests and the new year: tests that accepted only a 2026 build number now accept later years; 6 files that assumed a 2026 date, or UTC instead of Pakistan time (they failed 00:00 to 05:00), are fixed. No app fault behind any of them. Suite 264 files, 24111 passed, 3 old date failures. Module O2S only. Committed, not pushed.
 
 Question for Tahir: in a new month Pack can offer a next bag number that still carries 26 (e.g. RUKH26008). Do bag numbers restart each year?
+
+## 1 Jan 2027: build 2027-01-01a pushed and checked live
+
+Read only: 2027-01-01a served and running, the Cancel check and the new wording are in. Live has 0 complaints, so no Cancel could be tried on a real record. Bag numbers in January (RUKH27001 or RUKH26008): Tahir will ask. Next: W5 DC fix limits.

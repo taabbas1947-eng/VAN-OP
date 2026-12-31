@@ -25581,6 +25581,24 @@
      "p": "Pending List W6, Option 1 of 2. A mark is undone by the person who made it or by the CFO, with a written reason (at least 5 characters). The undo is a row with who, role and why. Changing a number stays: undo, then mark again. The COO covering the CFO cannot: the COO does not mark DCs invoiced."
     }
    ]
+  },
+  {
+   "id": "D-524",
+   "title": "Morning view: packing counts under its batch's base; the footer says when a DC can be marked (2026-12-31j)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-065"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn mvModel, screenMorning",
+    "tests/mvb1216b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W7, Option 1 of 2. A packing record is counted under the base of its batch (its own base only when the batch has none), so the by-product table shows 1 row. The footer reads Read only, apart from marking a DC invoiced, for a person who can mark and whose page links to the sheet; else it is unchanged."
+    }
+   ]
   }
  ]
 }

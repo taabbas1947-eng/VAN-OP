@@ -10474,3 +10474,11 @@ Read only as COO: made-up fix in memory, the save answered in the tab with a 409
 ## 31 Dec 2026: build 31i, the CFO can undo an invoiced mark (W6, Option 1)
 
 invMayUndo (D-523): your own mark, or any mark for the CFO; reason required. Undo now checks the latest records and undoes only the mark the sheet showed (review must-fix: it could remove a newer mark unseen). Note to CFO, Finance, Finance Desk Officer. Not built (not in the drawn option): the person whose mark was undone gets no job or message; the reason shows on the DC sheet. Open from the review: the server does not check who writes invoiceTicks (platform, not changed); W5 left as it is. Full suite 261 files: 3 known date failures plus 1 old check for the changed wording, updated and re-run alone. Sheet seen in the harness as CFO at phone width; not live. Committed, not pushed.
+
+## 31 Dec 2026: build 31i pushed and checked live
+
+Read only, in the tab only as CFO: a DC marked by the Finance Desk Officer showed the undo box. Nothing pressed or saved. Tab closed.
+
+## 31 Dec 2026: build 31j, Morning view (W7, Option 1)
+
+Packs count under their batch's base (own base only if the batch has none; review: a pack can carry its order line's base). Footer on a page that links to the invoice sheet, for a person who may mark: "Read only, apart from marking a DC invoiced"; 2 Guide lines the same (D-524). Left from the review, older than this change: base names spelt differently, or a batch with no base, still give 2 rows; the Production Manager and Warehouse footers do not allow for buttons inside an order opened from a PO link. Footer seen in the harness at phone width; the by-product row is covered by test only. Committed, not pushed.

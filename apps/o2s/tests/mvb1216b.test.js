@@ -122,6 +122,12 @@ const asRole = (c, r) => run(c, 'state.role=' + JSON.stringify(r) + '; state.cur
   asRole(c, 'Production Manager'); const g = page(c, 'majid');
   ok('...and the Production Manager page has no January rows under February', /Nothing made or packed in February yet\./.test(g)); }
 
+/* 31j (W7): packing with no base counts under its batch's base; the footer */
+{ const c = app('2027-01-06'); run(c, "state.batches=[{id:'BX',base:'Vital Potash'}]; state.packingLog=[{id:'P1',po:'x',brand:'VL-Potash',base:'',baseBatchId:'BX',kg:100,date:'2027-01-05'}]");
+  eq('a pack with no base takes its batch\u2019s base', run(c, 'mvModel().packs[0].base'), 'Vital Potash');
+  run(c, "state.packingLog[0].base='VL-Potash line base'"); eq('...also over another base on the pack, as the made rows use the batch', run(c, 'mvModel().packs[0].base'), 'Vital Potash'); }
+ok('the footer says when a DC can be marked', /var inv=\/invOpen\\\(\/\.test\(html\)&&invMay\(\)/.test(html) && /Read only, apart from marking a DC invoiced\./.test(html));
+
 /* ===== the Guide, the change log, the build ===== */
 ok('the Guide describes the new pages', /Each page opens with 4 figure tiles, red when something needs attention, then 1 main table and 1 or 2 side panels, in about 1 screen \(16 Dec 2026\)\./.test(html));
 ok('the build is 2026-12-16b or later, with its change log entry', /var BUILD_ID='(2026-12-(16[b-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16b', date:'2026-12-16', title:"The Morning view, rebuilt in the Power BI look"/.test(html));

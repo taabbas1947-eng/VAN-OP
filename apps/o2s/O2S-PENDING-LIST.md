@@ -126,7 +126,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [x] **W4c. The last 5 decisions wait for the server, and leaving the sheet stops a decision** (31 Dec 2026, build 2026-12-31e): refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix.
 - [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
 - [x] **W6. Invoiced tick.** The CFO can undo another person's mark, with a reason (31 Dec 2026, build 2026-12-31i). A number is still changed by undo, then mark again.
-- [ ] **W7. Morning view.** The Production Manager's by-product table can show 1 product twice; the footer says "Read only" though the Finance page links to the invoice sheet (16 Dec).
+- [x] **W7. Morning view.** Packing counts under the base of its batch, so a product shows on 1 row; the footer says a DC can be marked invoiced where it can (31 Dec 2026, build 2026-12-31j). Still 2 rows only if base names are spelt differently or a batch has no base.
 - [ ] **W8. 2 bases.** A 2-base line can show on the batches of both bases (by design, watch it); What to make still counts per line, not per base (4 Dec).
 
 **Corrections (3 Nov):**

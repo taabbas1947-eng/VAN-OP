@@ -126,6 +126,8 @@ world(); saad(); open({ bilty: '5', why: WHY }); run(MERGE + "state.shipments=[]
 world(); saad(); open({ bilty: '5', why: WHY }); run(MERGE + "state.shipments.push(Object.assign({},state.shipments[0],{id:'S9',po:'PO-9'})); saveShipEdit()"); ok('a PO added to the truck meanwhile: refused', /added a PO to this truck/.test(said()) && S().bilty === '');
 /* Correct a record was a second way, on 1 product row and with no approval */
 world(); for (const k of ['vehicle', 'dispatch', 'destination', 'carrier', 'bilty']) ok('Correct a record: ' + k + ' is closed', /Use Edit on the truck/.test(run("correctAllLocked('shipment',state.shipments[0],['" + k + "'])"))); eq('its SO # is as before', run("correctAllLocked('shipment',state.shipments[0],['so'])"), '');
+/* 31f (W4): a truck correction that cannot be worked out is not saved or sent */
+{ world(); saad(); run("var __dt=dtApply; dtApply=function(){ throw new Error('x'); }"); const s0 = put({ vehicle: 'ABC 124', dest: 'Multan', why: WHY }); ok('31f: nothing saved or sent, and said', /cannot work out the figures of this fix\. Nothing was saved: tell the COO\./.test(s0) && Q().length === 0 && S().vehicle !== 'ABC 124' && S().destination !== 'Multan', s0); run("dtApply=__dt"); }
 /* a truck with 2 products */
 world({ }); run("state.shipments.push(Object.assign({},state.shipments[0],{id:'S3',kg:500})); state.orders[0].lines[0].dispatched=3500; state.orders[0].lines[0].delivered=3500;"); saad(); put({ vehicle: 'ABC 124', delivered: false, why: WHY }); fahim(); await run('approveDcFix(state.dcFixes[0].id)');
 eq('both rows change together, delivered goes down by both', [S().vehicle, S(2).vehicle, S().delivered, S(2).delivered, LN().delivered], ['ABC 124', 'ABC 124', null, null, 1000]);

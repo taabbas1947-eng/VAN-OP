@@ -225,4 +225,5 @@ ok('The production card is called To make, and the change log says so (30f, X15)
 ok('The rules: a missing truck and held stock (31a, W2)', /<h3>A missing truck and held stock<\/h3>[\s\S]{0,200}<b>held bags are not free to add<\/b>/.test(html));
 ok('The rules: approving a DC fix needs the server (31c, W4)', /<h3>Fixing a delivered DC<\/h3><p>Approving needs the server: if O2S cannot reach it, or your sign-in has ended, nothing is changed\./.test(html));
 ok('The rules: decisions that need the server (31d, W4b)', /<h3>Decisions that need the server<\/h3><p>[^<]*<b>nothing is changed<\/b>/.test(html));
+ok('The rules: a DC fix that cannot be worked out (31f, W4)', /cannot work out the figures of a fix, it cannot be sent or approved/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

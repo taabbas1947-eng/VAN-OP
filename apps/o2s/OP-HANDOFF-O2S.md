@@ -10442,3 +10442,11 @@ Read only as COO, saving blocked, server reads cut off in the tab, a made-up rec
 ## 31 Dec 2026: build 31e, refusals and cancels wait too; leaving the sheet stops a decision (W4c, Option 2)
 
 All 11 approve, refuse and cancel buttons (stock move, production fix, DC fix, truck came back) ask the server strictly; Back, Close, Esc or a tap outside while checking changes nothing (srvSheet); a second press says "Still checking". D-519. 1 independent review: its findings (Esc with typed text not detected, silent second press, sheet not redrawn, cancel of a production fix silent) fixed. Full suite 260 files, 23,949 passed, 3 known date failures. Screens: pop-ups only; not walked in a browser before the commit. Committed, not pushed. Left: a reason edited during the check is ignored; a move's refuse reason carries over to the next move's box (older).
+
+## 31 Dec 2026: build 31e pushed and checked live
+
+Read only as COO, saving blocked, server reads slowed in the tab, made-up record and test sheet (memory only, tab closed): a second press said "Still checking", Esc closed the sheet, the move stayed asked and O2S said nothing was changed. W4, W4a to W4c: only W4 (absolute numbers, preview errors) is left of them.
+
+## 31 Dec 2026: build 31f, a DC fix that cannot be worked out (W4d, Option 1)
+
+dcfPreview: null = could not be worked out. The DC fix ask sheet, Send, the review sheet, approve and the Correct DC sheet refuse it and say "tell the COO" (D-520). Found by reading the code; not seen happening. 1 independent review: its finding (Correct DC sheet not covered) fixed. Full suite 260 files, 23,956 passed, 3 known date failures. Screen: review sheet seen in the harness at phone width; not live. Committed, not pushed. Open: the production fix sheet has the same gap; W4 same-moment saves.

@@ -154,6 +154,13 @@ bad('review: a run partly moved out is refused', qRepack, s => { pk(s, 'PK6886-r
       ok('31c: ' + (ans || 'no server') + ': not approved, stock unchanged, and said so', q.status === 'asked' && bt(s, 'VP26020').producedKg === 200 && toasts.some(t => re.test(t)) && strict === true); }
     ctx.srvUpToDate = was; }
   ok('31c: marking delivery skips a voided row', /if\(\(s\.dispId\|\|''\)===dispId && !s\.delivered && !s\.voided\)/.test(html));
+  /* 31f (W4): the figures cannot be worked out: said, and nothing can be approved */
+  { const was = ctx.dcfApply; ctx.dcfApply = () => { throw new Error('boom'); }; toasts.length = 0;
+    ok('31f: the sheet says it cannot be approved', ctx.dcfNowProblems(q).some(t => /cannot work out the figures of this fix\. Do not approve it: tell the COO\./.test(t)));
+    await ctx.approveDcFix(q.id);
+    ok('31f: approving changes nothing', q.status === 'asked' && bt(s, 'VP26020').producedKg === 200 && toasts.some(t => /cannot work out/.test(t)));
+    ctx.dcfApply = () => false; ok('31f: a fix already made is not called unworkable', !ctx.dcfNowProblems(q).some(t => /cannot work out/.test(t))); ctx.dcfApply = was;
+    ok('31f: the ask sheet and Send say it too', /Do not send it: tell the COO\./.test(html) && /Nothing was sent: tell the COO\./.test(html)); }
   await ctx.approveDcFix(q.id);
   eq('flow: the Plant Manager approves', [q.status, q.approvedBy.user, q.reprint.status, bt(s, 'VP26020').producedKg].join(), 'done,pm1,open,240');
   eq('flow: then a job to print the DC again', ctx.dcfActionItems().map(i => [i.role, (i.alsoRoles || []).join('+'), i.label].join('/')).join(), 'Warehouse/Supply Chain+Supply Chain Officer/Print DC again');

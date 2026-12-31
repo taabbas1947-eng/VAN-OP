@@ -25509,6 +25509,24 @@
      "p": "Pending List W4c, Option 2 of 2. The last 5 (refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix) now ask the server strictly. On all of these and the 6 before, Back or Close while O2S is checking changes nothing and says so."
     }
    ]
+  },
+  {
+   "id": "D-520",
+   "title": "A DC fix that cannot be worked out is not sent or approved (2026-12-31f)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn dcfPreview, dcfNowProblems, renderDcFix, submitDcFix",
+    "tests/dcfix04b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4, Option 1 of 2. If working out a DC fix fails, the sheet says so instead of showing an empty list of figures, and the fix cannot be sent or approved. The Correct DC sheet (vehicle, driver, seal, dates) is checked too, before anything is written. Found by reading the code; not seen happening."
+    }
+   ]
   }
  ]
 }

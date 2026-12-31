@@ -1011,7 +1011,7 @@
         "dcfix04b.test.js",
         "2026-12-04b: fix a delivered DC on the DC 5310 records: wrong batch and repacked give the same figures as the hand fix of D-394; a part of a run splits; bags left off (same PO, and a new row from another PO); 12 checks refuse; the signature; ask, the asker and the COO cannot approve, the Plant Manager approves, reprint, refuse; must read and sign by role, not the asker or approver, name must match; the seed; the wiring; 31 Dec (W4): no server or ended sign-in, nothing approved",
         "D-395",
-        "109 passed, 0 failed (31 Dec 2026)"
+        "113 passed, 0 failed (31 Dec 2026)"
        ],
        [
         "pfx04d.test.js",
@@ -1377,7 +1377,7 @@
         "truckfix1225a.test.js",
         "The Edit sheet of a truck that has left: what is saved at once, what waits for the Plant Manager, the driver, the phone and the seal, the refusals, back to in transit, the DC number, the print job and who may.",
         "R-082",
-        "135 passed, 0 failed (on the 24f code it stops)"
+        "136 passed, 0 failed (31 Dec 2026)"
        ],
        [
         "wholebags1225b.test.js",

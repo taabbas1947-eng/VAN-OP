@@ -132,7 +132,9 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Corrections (3 Nov):**
 
-- [ ] **W9.** Correcting an invoice price does not redo the per-pack price; the CFO and COO can type the PO customer as free text; Correct the PO stays open on delivered and closed-short orders; no Correct button for a shipment; with corrections OFF, "Record the packing against a batch" still writes.
+- [ ] **W9.** The CFO and COO can type the PO customer as free text; Correct the PO stays open on delivered and closed-short orders; no Correct button for a shipment; with corrections OFF, "Record the packing against a batch" still writes.
+- [x] **W9a. Price per pack.** A line priced after entry showed 0 a pack on the PO Confirmation and the Orders report; both now show it (31 Dec 2026, build 2026-12-31l). A correction already recalculated it.
+- [ ] **W9b. Printed PO total.** A first price set after entry does not recalculate the order's saved total, so the PO Confirmation's grand total can leave that line out (found 31 Dec).
 
 **Access and KAM (2 Nov):**
 

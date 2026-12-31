@@ -105,4 +105,11 @@ for (const v of ['0', '-5', '', 'abc']) { load(S1(), 'tahir'); const t = fix(v);
 ok('build, Guide, rule, documentation', /<h3>When a price is corrected<\/h3>/.test(html) && /'When a price is corrected':'R-092'/.test(html) && /"D-486"/.test(html) && !/priceFixes[^\n]{0,40}splice/.test(html));
 ok('the people who are told', run("['Finance Desk Officer','CFO','Finance'].every(function(r){ return CHANGE_NOTES.filter(function(n){return n.id==='2026-12-26c'})[0].to[r]; })"));
 { const nr = require('fs').readFileSync(require('path').join(__dirname, '../notify-routes.js'), 'utf8'); ok('the phone alert knows the job', /'Corrected price': \['Finance Desk Officer'\]/.test(nr) && /'Corrected price': 'CFO'/.test(nr)); }
+/* 31l (W9): a line that holds no price per pack is not shown as 0 */
+eq('no saved pack price: price per Kg/L times pack', run('linePackPrice({invoicePrice:520,pack:20})'), 10400);
+eq('a saved pack price is kept as typed', run('linePackPrice({invoicePrice:333.3333,pack:3,invoicePack:1000})'), 1000);
+eq('an out-of-date saved pack price is not shown', run('linePackPrice({invoicePrice:520,pack:20,invoicePack:10000})'), 10400);
+eq('free of charge: 0', run('linePackPrice({invoicePrice:520,pack:20},{foc:true})'), 0);
+eq('no price, or no pack size: 0', run('[linePackPrice({pack:20}),linePackPrice({invoicePrice:520}),linePackPrice(null)].join()'), '0,0,0');
+ok('the PO Confirmation and the report use it', /fmt\(linePackPrice\(l,o\)\)/.test(html) && /pricepack:linePackPrice\(l,o\),/.test(html));
 report(NAME); } catch (e) { console.log(e.stack); process.exit(1); } })();

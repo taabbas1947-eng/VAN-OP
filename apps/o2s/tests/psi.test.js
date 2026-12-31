@@ -262,7 +262,7 @@ ok('a legacy {pass:true} stub with no packing inspection prints nothing',
 const DOCS = ['printDC', 'printGatePass', 'printPSI', 'printPO'];
 const docSrc = ['psiPackNo', 'psiSig', 'psiInternalOnly', 'psiSafeRef', 'psiDetailFor',
                 'psiLinesFor', 'psiCOAsFor', 'dispatchGroups', 'shipStageOf', 'linePackSize',
-                'seedPackForBrand', 'lotBaseNo', 'lotBrandNo',
+                'seedPackForBrand', 'lotBaseNo', 'lotBrandNo', '_r2', 'linePackPrice',
                 'printDoc', '_docHead', '_docBarHtml', '_docWithBar', 'printPolicy', 'printPolicyOL',
                 'poLineFor', 'cnUserKey', 'printInspect', 'printInspectPriceRule', 'printInspectRunDates'].concat(DOCS)
   .map(n => { try { return grab(n) + '\n' + H.bagSrc() + '\n' + H.trueSrc() + '\n' + H.badBagSrc(); } catch (e) { return ''; } }).join('\n\n');

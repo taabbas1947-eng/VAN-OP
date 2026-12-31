@@ -25617,6 +25617,24 @@
      "p": "Pending List W8, Option 1 of 2. Found live: 1 DC with many products made the To invoice table about twice its card width and hid Quantity, Net and Invoiced. Text cells now wrap on every Morning view table; the 2 columns of a page stack below 1040px of page width (was 900); a card that is still too narrow scrolls sideways. A shortened product list was not chosen."
     }
    ]
+  },
+  {
+   "id": "D-526",
+   "title": "The price per pack is worked out on screen when a line holds none (2026-12-31l)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn linePackPrice",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W9. A correction of the invoice price already recalculates a saved price per pack. A line priced after entry (first price set later) holds none and showed 0 on the PO Confirmation and in the Report builder; both now use the order page's rule (typed figure if within 0.5 of price times pack, else that product; 0 on free of charge). No record is written."
+    }
+   ]
   }
  ]
 }

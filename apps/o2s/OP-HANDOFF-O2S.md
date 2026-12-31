@@ -10494,3 +10494,7 @@ Text cells wrap on all Morning view tables; page columns stack below 1040px of p
 ## 31 Dec 2026: build 31k pushed and checked live
 
 Read only, tab only. At 1270px the Finance page shows Mark invoiced on all 3 rows (DC 5371, DC 5372 twice); Supply Chain's panels fit, no overflow. Nothing pressed or saved. Tab closed. Half-screen width not re-checked live (harness only).
+
+## 31 Dec 2026: build 31l, price per pack (W9, Option 1)
+
+Correction already recalculated a saved pack price (my earlier claim that it did not was wrong). The gap: a line priced after entry held none and showed 0 on the PO Confirmation and the Orders report. Both now use the order page's rule (linePackPrice, D-526); no record written. Open, older than this build (review): a price set after entry does not recalculate the order's saved total, so the printed PO's grand total can leave that line out; report totals add up pack prices. Committed, not pushed.

@@ -10526,3 +10526,7 @@ Code re-check of W, B, T, A21, A23, X9, X15, K6, O1, D1-D5 and facts in R1, R3, 
 ## 31 Dec 2026: build 31o, complaint check (W11, Option 2)
 
 Saving a finding on a held batch asks the server first; in a save clash or on a stale sheet a fault found wins and the hold stays; 2 faults are both kept and a lift stands only if the person lifting had every fault (D-529, R-116). Review: 3 rounds; the first 2 found real release paths, all closed; test cmpfault1231o (37). Suite 263 files, 24095 passed, 3 old date failures. Sheet seen at phone width on test data only, not live. Left: Cancel on an old screen can still free a faulty batch; a 3rd different fault is kept in history only; a hold that returns in a save clash shows no message. Committed, not pushed.
+
+## 31 Dec 2026: build 31o pushed and checked live
+
+Read only: 31o served and running, the new checks and the Guide rule are in. Live has 0 complaints, so no finding could be tried on a real record. Next: the Cancel gap (options put to Tahir).

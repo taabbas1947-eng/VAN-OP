@@ -3424,7 +3424,7 @@
        },
        {
         "role": "Finance / Finance Desk Officer / CFO",
-        "text": "Undo: only the person who marked it, with a written reason (5 characters or more); an untick row is saved. Nothing is removed.",
+        "text": "Undo: the person who marked it or the CFO, with a written reason (5 characters or more); an untick row is saved. Nothing is removed.",
         "kind": "sendback",
         "rule": "R-065"
        },
@@ -3448,7 +3448,7 @@
        ],
        [
         "invoiced",
-        "the same person undoes with a reason",
+        "the same person or the CFO undoes with a reason",
         "not marked"
        ]
       ]

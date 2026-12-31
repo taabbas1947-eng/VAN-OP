@@ -83,7 +83,7 @@ ok('...the row: key, number, who; the other DC of the invoice', t[0].key === 'D5
 ok('...in the action log', J('state.actionLog.map(function(a){return a.what})').some(x => x === 'Marked invoiced: DC 5404, PO 711, sales tax invoice 03651. The same invoice as DC 5402'));
 eq('...nothing kept', run('invKept()'), false); ok('...the job shows the rest', /^2 DCs left/.test(jobs()[0].what));
 openL(); ok('a number saved before is asked about too', /already on DC 5402 and DC 5404/.test(type(at(5401, '711'), '3651').ask) && J('invProb("L",' + at(5401, '711') + ')').yes === 'One invoice for all of them');
-ok('...another customer: says who undoes the other one', /Muhammad Ismail undoes it/.test(type(at(5403), '3651').ask));
+ok('...another customer: says who undoes the other one', /Muhammad Ismail or the CFO undoes it/.test(type(at(5403), '3651').ask));
 type(at(5401, '711'), '3660'); eq('2 POs on 1 DC: 1 invoice for both POs', type(at(5401, '712'), '3660').yes, 'One invoice for both POs');
 run('invL.no={}'); run('invOpen("D5402")'); ok('the sheet of 1 DC: the value, and the other DC of the invoice', /PKR 210,000 with FED/.test(txt()) && /The same number is on DC 5404\./.test(txt()));
 run('_invForm.why[0]="typed wrong"; invUndo(0)'); run('invOpen("D5404")'); run('_invForm.why[0]="typed wrong"; invUndo(0)'); openL(); eq('a number that was undone is free again', type(at(5403), '3651').ask, undefined);

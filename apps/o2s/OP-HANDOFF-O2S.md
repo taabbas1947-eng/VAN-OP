@@ -10466,3 +10466,11 @@ Read only as COO, saving blocked, made-up production fix in memory only (tab clo
 ## 31 Dec 2026: build 31h, a DC fix approval is saved whole or not at all (W4, Option 1)
 
 saveSole (D-522): the approval runs on a copy, is sent on the checked revision, and the screen changes only when the server has it. A clash takes the server's copy and says "approve it again". Added after the review, not in the drawn option: the screen says "Saving the fix… wait" and takes no input, for at most 60 s. 1 independent review: its must-fix and should-fixes done. Left: after a 409 the duplicate-number warning of saveNow is not run; a phone alert is missed if the reply is lost. Full suite 261 files, 23,990 passed, 3 known date failures. Cover seen in the harness at phone width; no real 2-person clash tried. Committed, not pushed. Only DC fix approval works this way; production fix approval still merges.
+
+## 31 Dec 2026: build 31h pushed and checked live
+
+Read only as COO: made-up fix in memory, the save answered in the tab with a 409 (nothing sent to the server): the cover showed, then "not applied, approve it again", the fix stayed asked. Tab closed.
+
+## 31 Dec 2026: build 31i, the CFO can undo an invoiced mark (W6, Option 1)
+
+invMayUndo (D-523): your own mark, or any mark for the CFO; reason required. Undo now checks the latest records and undoes only the mark the sheet showed (review must-fix: it could remove a newer mark unseen). Note to CFO, Finance, Finance Desk Officer. Not built (not in the drawn option): the person whose mark was undone gets no job or message; the reason shows on the DC sheet. Open from the review: the server does not check who writes invoiceTicks (platform, not changed); W5 left as it is. Full suite 261 files: 3 known date failures plus 1 old check for the changed wording, updated and re-run alone. Sheet seen in the harness as CFO at phone width; not live. Committed, not pushed.

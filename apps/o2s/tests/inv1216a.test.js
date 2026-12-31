@@ -96,10 +96,22 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
   run(c, 'invOpen("D4")'); ok('...the sheet says so', /A free of charge order\. It is not invoiced\./.test(modal(c)));
   eq('...nothing written', T(c).length, 0); }
 
+/* 31i (W6): the CFO undoes another person's mark, with a reason */
+{ const c = app(); tick(c, 'D1', 0, '3601');
+  as(c, 'yawar'); run(c, 'invOpen("D1")'); ok('the CFO gets the undo box on another person\u2019s mark', /To undo it, write why/.test(modal(c)) && /invUndo\(0\)/.test(modal(c)));
+  undo(c, 'D1', 0, ''); eq('...still needs a reason', last(c), 'Write why it is undone.');
+  undo(c, 'D1', 0, 'Ismaeel is away, wrong number'); const t = T(c); ok('...undone, with who, role and why', t.length === 2 && t[1].kind === 'untick' && t[1].user === 'yawar' && t[1].role === 'CFO' && t[1].taxInv === '3601');
+  ok('...the sheet shows who undid it', /invoiced undone \(Ismaeel is away, wrong number\), by Yawar/.test(modal(c))); }
+
+/* 31i review: the sheet shows one mark; another is standing now */
+{ const c = app(); tick(c, 'D1', 0, '3601'); as(c, 'yawar'); run(c, 'invOpen("D1")');
+  run(c, "state.invoiceTicks.push(Object.assign({},state.invoiceTicks[0],{id:'INVx',kind:'untick',at:'2099-01-01T00:00:00.000Z',reason:'wrong one'}), Object.assign({},state.invoiceTicks[0],{id:'INVy',taxInv:'3602',at:'2099-01-01T00:00:00.001Z'}))");
+  run(c, "_invForm.why[0]='about the old number'; invUndo(0)"); eq('the newer mark is not undone', [run(c, 'invNow("D1","P-100").taxInv'), T(c).length].join(), '3602,3'); ok('...and it is said', /This mark changed while the sheet was open/.test(last(c))); }
+
 /* ===== undo: the same person, with a reason ===== */
 { const c = app(); tick(c, 'D1', 0, '3601');
-  as(c, 'yawar'); run(c, 'invOpen("D1")'); ok('another person sees who can undo it, and no undo box', /Only Ismaeel can undo it\./.test(modal(c)) && !/invUndo/.test(modal(c)));
-  undo(c, 'D1', 0, 'wrong number typed'); eq('...and is refused', last(c), 'Only Ismaeel can undo it.'); eq('...nothing written', T(c).length, 1);
+  as(c, 'basit'); run(c, 'invOpen("D1")'); ok('another person sees who can undo it, and no undo box', /Only Ismaeel or the CFO can undo it\./.test(modal(c)) && !/invUndo/.test(modal(c)));
+  undo(c, 'D1', 0, 'wrong number typed'); eq('...and is refused', last(c), 'Only Ismaeel or the CFO can undo it.'); eq('...nothing written', T(c).length, 1);
   as(c, 'tahir'); undo(c, 'D1', 0, 'wrong number typed'); eq('the COO is refused too', last(c), 'Only Finance, the Finance Desk Officer and the CFO mark a DC invoiced.');
   as(c, 'ismaeel'); run(c, 'invOpen("D1")'); ok('the person who marked it sees the undo box', /To undo it, write why/.test(modal(c)) && /invUndo\(0\)/.test(modal(c)));
   undo(c, 'D1', 0, ''); eq('no reason: refused', last(c), 'Write why it is undone.');
@@ -178,7 +190,7 @@ const page = c => run(c, 'var M=mvModel(); mvDayMaps(M); M.today=mvToday(); mvPa
 
 /* ===== the Guide, the gaps, the build ===== */
 ok('the Guide rule, numbered R-065', /<h3>Marking a DC invoiced<\/h3><p><b>Finance<\/b>, the <b>Finance Desk Officer<\/b> and the <b>CFO<\/b> mark each PO on a DC as invoiced/.test(html) && /'Marking a DC invoiced':'R-065'/.test(html));
-ok('...it says the number is required, the same person undoes with a reason, and the 1 Jan 2027 count', /The <b>sales tax invoice number<\/b> is required\./.test(html) && /Only the person who marked a PO invoiced can undo it, and only with a written reason\./.test(html) && /on or after 1 Jan 2027\./.test(html));
+ok('...it says the number is required, the same person undoes with a reason, and the 1 Jan 2027 count', /The <b>sales tax invoice number<\/b> is required\./.test(html) && /The person who marked a PO invoiced, or the CFO, can undo it, and only with a written reason\./.test(html) && /on or after 1 Jan 2027\./.test(html));
 ok('My job tells the 3 roles what is new', /if\(INV_TICK_ROLES\.indexOf\(role\)>-1\) h\+='<div class="note" style="margin-top:10px"><b>New on 16 Dec \(2026-12-16a\)\.<\/b> Mark each PO on a released DC as invoiced/.test(html));
 ok('what the COO and CFO pages cannot show: payments received, not invoices', /tahir:\['Payments received are not recorded in O2S, so receivables are not here'/.test(grab('mvKnownGaps')) && /yawar:\['Payments received are not recorded in O2S, so receivables are not here'/.test(grab('mvKnownGaps')));
 ok('the build is 2026-12-16a or later, with its change log entry', /var BUILD_ID='(2026-12-(16[a-z]|1[7-9][a-z]|[23]\d[a-z])|20(2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-16a', date:'2026-12-16', title:"Mark a DC invoiced, with the sales tax invoice number"/.test(html));

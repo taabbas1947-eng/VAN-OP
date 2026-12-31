@@ -2379,7 +2379,7 @@
         "invTick, invListSave, invPut"
        ],
        [
-        "The same person (undo)",
+        "The same person or the CFO (undo)",
         "id, key, kind untick, taxInv, reason, by, user, role, at",
         "invoiceTicks; actionLog",
         "invUndo"

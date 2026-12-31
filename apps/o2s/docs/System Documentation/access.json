@@ -1787,7 +1787,7 @@
         "Mark a PO on a released DC invoiced, with the sales tax invoice number (fixed by role in INV_TICK_ROLES, not a tick on the launcher)"
        ],
        [
-        "The person who marked it",
+        "The person who marked it, or the CFO (31 Dec 2026)",
         "Undo the mark, with a reason. No one else, the COO included."
        ],
        [

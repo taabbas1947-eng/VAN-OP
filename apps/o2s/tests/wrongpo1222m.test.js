@@ -133,7 +133,7 @@ ok('not acknowledged', /not been acknowledged/.test(why(mod(s => { s.orders[1].a
 ok('closed short', /is closed short/.test(why(mod(s => { s.orders[1].lines[0].shortClose = { requestedAt: '2026-12-20', approvedAt: '2026-12-20', approvedBy: 'x' }; }))));
 ok('the printed price on the bag is not the same', /price printed on the bag/.test(why(mod(s => { s.orders[1].printDecision = 'no'; s.orders[0].printDecision = 'yes'; s.orders[0].printOnPack = true; s.orders[0].lines[0].printPrice = 900; }))));
 ok('the truck has not left', /has not left the plant yet/.test(why(mod(s => { Object.assign(s.shipments[0], { stage: 'truck_planned', gatePass: '', delivered: null, dispCounted: false }); }))));
-ok('marked invoiced on the old PO: undo that first', /marked invoiced on PO RUD2682401 .*Ask Ismail to undo the invoiced mark first/.test(why(mod(s => { s.invoiceTicks = [{ key: 'D57|RUD2682401', kind: 'tick', taxInv: 'STI-1', by: 'Ismail', at: '2026-12-19T00:00:00Z' }]; }))));
+ok('marked invoiced on the old PO: undo that first', /marked invoiced on PO RUD2682401 .*Ask Ismail or the CFO to undo the invoiced mark first/.test(why(mod(s => { s.invoiceTicks = [{ key: 'D57|RUD2682401', kind: 'tick', taxInv: 'STI-1', by: 'Ismail', at: '2026-12-19T00:00:00Z' }]; }))));
 ok('the bags are not on record for that PO', /not all on record as packed for RUD2682401/.test(why(mod(s => { s.shipments[0].batches = []; }))));
 ok('the part changed since the ask', /has changed since the ask/.test(why(base(), { kg: 8000 })) && /now on PO/.test(why(base(), { fromPo: 'X' })));
 ok('the run is in a Not lifted case', /Not lifted case/.test(why(mod(s => { s.nlCases = [{ id: 'N1', po: 'RUD2682401', lid: 'A1', lots: [{ lotId: 'P2', kg: 8160 }] }]; }))));

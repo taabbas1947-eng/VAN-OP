@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "259",
+        "260",
         ""
        ]
       ]
@@ -1612,6 +1612,12 @@
         "A missing truck cannot take held stock",
         "R-114",
         "14 passed, 0 failed"
+       ],
+       [
+        "strictdec1231d.test.js",
+        "5 decisions change nothing when the server cannot be asked",
+        "R-115",
+        "35 passed, 0 failed (31 Dec 2026)"
        ]
       ]
      }

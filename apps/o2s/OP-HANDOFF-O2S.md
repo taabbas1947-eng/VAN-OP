@@ -10426,3 +10426,11 @@ Test added (nl1215c, real applyCorrect): a run that a truck took part of after t
 ## 31 Dec 2026: build 31c, a DC fix is approved only after the server check (W4, Option 1)
 
 approveDcFix asks the server strictly: no answer or an ended sign-in changes nothing and says so (D-517). markDelivered skips voided rows, but no screen calls it, so no user could hit that gap (I first told Tahir it was live; corrected). Full suite 259 files, 23,803 passed, 3 known date failures. 1 independent review, no must-fix. Screen: the message text and unchanged status checked in the harness as Plant Manager (the pop-up itself was not seen in the screenshot); not live. Committed, not pushed. Open: W4 (absolute numbers, preview errors), W4b (refuse or cancel a DC fix, and stock move, production fix and truck-came-back approvals, go ahead with no server check).
+
+## 31 Dec 2026: build 31c pushed and checked live
+
+Read only as COO, saving blocked, server reads cut off in the tab, a made-up asked fix (ZZTEST, memory only, tab closed): approve showed "O2S could not reach the server to check the records, so nothing was changed" and the fix stayed asked. No real DC fix was waiting. Next offered: W4b, Option 1 (DC fix refuse and cancel) or Option 2 (also stock move, production fix, truck came back).
+
+## 31 Dec 2026: build 31d, 5 more decisions wait for the server (W4b, Option 2)
+
+Stock move approve, production fix approve, DC fix refuse and cancel, truck came back approve: no answer, ended sign-in, our own save not landed or a check that could not tell changes nothing and says so (srvNoCheck, D-518, R-115). 1 independent review: its findings (4 older tests not loading the new function, 3 of 5 passing an "unknown" check) fixed. Full suite 260 files, 23,845 passed, 3 known date failures. New test strictdec1231d. Screens: no new screen, only a pop-up; not walked per role before the commit, live check after push. Committed, not pushed. Open: W4c.

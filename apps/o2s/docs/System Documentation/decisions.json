@@ -25473,6 +25473,24 @@
      "p": "Pending List W4, Option 1 of 2. Approving a fix to a delivered DC asks the server strictly: with no answer, or an ended sign-in, nothing is changed and the screen says so. Before, it went ahead on the records on the device. markDelivered now skips voided rows; no screen calls it, the delivery button already skipped them."
     }
    ]
+  },
+  {
+   "id": "D-518",
+   "title": "5 more decisions wait for the server check (2026-12-31d)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-115"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn srvNoCheck, approveMove, approvePfx, refuseDcFix, cancelDcFix, cbApprove",
+    "tests/strictdec1231d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4b. Option 2 of 2. Approving a stock move, a production fix or a truck that came back, and refusing or cancelling a DC fix, ask the server strictly: with no answer, an ended sign-in, or our own save not landed, nothing is changed and the screen says so. Before, they went ahead on the records on the device."
+    }
+   ]
   }
  ]
 }

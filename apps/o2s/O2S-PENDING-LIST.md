@@ -120,7 +120,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [ ] **W3b. A case action saved under a second before a truck's save** is merged unchecked (15 Dec). Left open on 31 Dec (Option 1).
 - [x] **W4a. DC fix approval** changes nothing when O2S cannot reach the server or the sign-in has ended (31 Dec 2026, build 2026-12-31c). The voided DC row on delivery was only in a function no screen calls; fixed too.
 - [ ] **W4. DC fixes write absolute numbers,** so 2 saves at the same moment may keep only 1; the DC fix preview hides some errors (16 Dec, older code).
-- [ ] **W4b. Refusing or cancelling a DC fix** still goes ahead with no server check, and could show as cancelled after it was approved on another device; stock move, production fix and truck-came-back approvals go ahead too (31 Dec review).
+- [x] **W4b. 5 decisions wait for the server** (31 Dec 2026, build 2026-12-31d): stock move approve, production fix approve, DC fix refuse and cancel, truck came back approve.
+- [ ] **W4c. 5 more still go ahead with no server:** refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix. Also: Back or Close during the wait does not stop an approval (31 Dec review).
 - [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
 - [ ] **W6. Invoiced tick.** A mark by a person who has left cannot be undone by anyone; a number cannot be edited, only undone and marked again (16 Dec).
 - [ ] **W7. Morning view.** The Production Manager's by-product table can show 1 product twice; the footer says "Read only" though the Finance page links to the invoice sheet (16 Dec).

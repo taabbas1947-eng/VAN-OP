@@ -10518,3 +10518,7 @@ Every download is a .csv with a byte order mark through 1 safe writer (csvSafe, 
 ## 31 Dec 2026: build 31n pushed and checked live
 
 Read only: the Output report downloads a .csv with the byte order mark, 469 rows, under 1 button CSV for Excel (download intercepted in the tab; no file saved). Missed: the Custom report card still said "CSV, Excel or PDF"; fixed and committed, goes with the next push (same build number).
+
+## 31 Dec 2026: re-check of all 81 open items (no app change)
+
+Code re-check of W, B, T, A21, A23, X9, X15, K6, O1, D1-D5 and facts in R1, R3, R4, R7, R9. Ticked: O1, T8, P13 (81 → 78 open). Notes corrected: W12 (stock move and divert keep the provisional tag), W14 (delivery outcome, empty deviation note done). No W item is fully fixed. Most harmful still true: cmpResult saves a complaint check with no latest-records check (a "fault found" can be lost under another person's "no fault"); DC fix rounds typed Kg to whole numbers; What to make counts only the main base of a 2-base line. Live data (P and U items) NOT checked: Chrome was not connected. Not pushed.

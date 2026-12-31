@@ -49,7 +49,7 @@ These need a person in the team to act or answer. Status since the date given is
 - [ ] **P10. Maxim PO 22867.** The team was to close the Max Zinc and Enroot lines short themselves (14 Dec), and Majid was to pack Green Phosphate from NP26010 on a COBO PO (11 Dec).
 - [ ] **P11. The 2 old Vibrant lines still to ship:** COBO-2612-1658 (2,000 L) and DLR-PB-SHE-013-2612-8200 (200 L). They keep the name Vibrant when packed (15 Dec).
 - [ ] **P12. You: monthly client sales targets** in Sales & Budget, which the Morning view reads (21 Oct).
-- [ ] **P13. You: commit the handoff file.** The live-check line of build 2026-12-16i was written after your push; it goes with your next commit.
+- [x] **P13. You: commit the handoff file.** The live-check line of build 2026-12-16i was written after your push; it goes with your next commit. Checked 31 Dec 2026: done, committed.
 - [x] **N1. Must-read notes for the team, written at the end of this run of builds** (Tahir, 22 Dec: "a customized must read note for everyone relevant to them"; keep building first). Each person gets their own note when they sign in: what changed in their work, and what they must do. O2S already has the brief at sign-in that is read and signed, by role; it needs a text for each person. Tahir approved the texts on 23 Dec. Built in 2026-12-23d (D-464), live since 23 Dec; 15 people had signed by 24 Dec. From 2026-12-24f (D-475, R-081; live since 25 Dec) O2S tells each person itself what changed: 1 note a day for their own job, help on the job, a phone reminder the next day, and a list for Tahir. No more texts after a push. Ticked 25 Dec: 24f is live. Collected so far, builds 22i to 22o:
   - Saad: ask Supplied on the wrong PO for DC 5357, to PO 710. The SO # on a truck cannot be another PO's. Less than 1 bag is not stock. Closed-short stock: 3 answers. Mark Maxim's 6 Grain Set and Max Amino lines waiting for the client.
   - Shoaib and Zain: print DC 5357 again after the fix and file it. The bags are not here (count and where they went). Print DC 5310 again (P8). Which of the 6 DC fixes to pick.
@@ -143,7 +143,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 **Trucks, QA and complaints (Oct):**
 
 - [ ] **W11.** QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck against pallet batch; Truck came back names only the first PO on a multi-PO truck; complaint hold fields are single (2 people in the same second could clash); Warehouse can clear a QA hold; no real complaint has gone through yet.
-- [ ] **W12.** Provisional release: Defer allowed on its jobs, the release sheet does not show HA pending, divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once).
+- [ ] **W12.** Provisional release: Defer allowed on its jobs, the release sheet does not show HA pending, divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once). Checked 31 Dec 2026: stock move and divert do keep the provisional tag; that part is not a fault. The rest stands.
 
 **Reports (17 Nov):**
 
@@ -152,7 +152,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Older (Sep):**
 
-- [ ] **W14.** Delivery has no refused, short or damaged outcome; DC and gate pass numbers are not given by the server; the COO can run a whole truck alone; rework, hold and correct use browser boxes and the COA deviation note can be empty; old screens not in the new look (Customers, Lists, Correct a record, Reconcile, Production frame, pop-ups); the bench sheet on a phone; the late reason not on the order journey.
+- [ ] **W14.** Delivery has no refused, short or damaged outcome; DC and gate pass numbers are not given by the server; the COO can run a whole truck alone; rework, hold and correct use browser boxes and the COA deviation note can be empty; old screens not in the new look (Customers, Lists, Correct a record, Reconcile, Production frame, pop-ups); the bench sheet on a phone; the late reason not on the order journey. Checked 31 Dec 2026: delivery outcome and the empty deviation note are done. The rest stands.
 
 ## 7. Tests and records
 
@@ -165,7 +165,7 @@ The test suite at build 2026-12-16i: 176 files, 18,295 checks passed, 3 failed (
 - [ ] **T5. System Documentation API-02 and API-11** still say O2S reads the role from the token; since 29 Oct it asks the server (checked 16 Dec). TS-06 (review reports) and TS-07 (security register S-01 to S-09) have no recent rows.
 - [ ] **T6. docs/FAULT-REGISTER.md and docs/OPEN-ITEMS.md are stale;** the handoff file and this list are the live sources (3 Nov).
 - [ ] **T7. Dead code to remove:** the old rpTrace table, the old lab rep functions (labSetRep, labExtendRep, labRepWaiting), the Dashboard code with no menu entry.
-- [ ] T8. No test covers the refresh receiving an older reply, or the server's revision after a save (A1, A2). Re-run of 16 Dec, 23:50: 176 files, 18,295 passed, 3 failed (T1 only), unchanged.
+- [x] T8. No test covers the refresh receiving an older reply, or the server's revision after a save (A1, A2). Re-run of 16 Dec, 23:50: 176 files, 18,295 passed, 3 failed (T1 only), unchanged. Checked 31 Dec 2026: done, sync1217a and srvrev1217b cover both.
 - [ ] T9. More dead code found on 16 Dec: saveShip and renderShipModal (they update Dispatched without the run Kg), coaReject, voidProdEntry; 2 different financial-year helpers named fyKey.
 
 ## 7A. Found in the code and UX/UI audit of 16 Dec 2026
@@ -359,7 +359,7 @@ Parked items are built only if you ask.
 - [ ] **K4.** Approver names on old lab reports, confirm then correct (3 Oct).
 - [ ] **K5.** Board write-up of the independent reviews (offered 25 Sep).
 - [ ] **K6.** Small old faults: apostrophe quoting in onclick, dead CSS, header words not reachable by keyboard (30 Nov).
-- [ ] **O1. C2M reads a reopened O2S line as closed** (1 line in apps/c2m/c2m-o2s.js). It belongs to a C2M session; not confirmed whether done (29 Oct).
+- [x] **O1. C2M reads a reopened O2S line as closed** (1 line in apps/c2m/c2m-o2s.js). It belongs to a C2M session; not confirmed whether done (29 Oct). Checked 31 Dec 2026: done, C2M reads a reopened line as open.
 - [ ] **O2. Security.** Findings are kept only in docs/SECURITY-REGISTER.md (now S-01 to S-28; S-28 added 16 Dec), per CLAUDE.md §2A.
 
 ## 9. Closed since the 30 Nov list

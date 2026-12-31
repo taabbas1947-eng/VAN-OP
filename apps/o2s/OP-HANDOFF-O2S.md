@@ -10522,3 +10522,7 @@ Read only: the Output report downloads a .csv with the byte order mark, 469 rows
 ## 31 Dec 2026: re-check of all 81 open items (no app change)
 
 Code re-check of W, B, T, A21, A23, X9, X15, K6, O1, D1-D5 and facts in R1, R3, R4, R7, R9. Ticked: O1, T8, P13 (81 → 78 open). Notes corrected: W12 (stock move and divert keep the provisional tag), W14 (delivery outcome, empty deviation note done). No W item is fully fixed. Most harmful still true: cmpResult saves a complaint check with no latest-records check (a "fault found" can be lost under another person's "no fault"); DC fix rounds typed Kg to whole numbers; What to make counts only the main base of a 2-base line. Live data (P and U items) NOT checked: Chrome was not connected. Not pushed.
+
+## 31 Dec 2026: build 31o, complaint check (W11, Option 2)
+
+Saving a finding on a held batch asks the server first; in a save clash or on a stale sheet a fault found wins and the hold stays; 2 faults are both kept and a lift stands only if the person lifting had every fault (D-529, R-116). Review: 3 rounds; the first 2 found real release paths, all closed; test cmpfault1231o (37). Suite 263 files, 24095 passed, 3 old date failures. Sheet seen at phone width on test data only, not live. Left: Cancel on an old screen can still free a faulty batch; a 3rd different fault is kept in history only; a hold that returns in a save clash shows no message. Committed, not pushed.

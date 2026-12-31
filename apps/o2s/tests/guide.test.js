@@ -228,4 +228,5 @@ ok('The rules: decisions that need the server (31d, W4b)', /<h3>Decisions that n
 ok('The rules: a DC fix that cannot be worked out (31f, W4)', /cannot work out the figures of a fix, it cannot be sent or approved/.test(html));
 ok('The rules: a production fix that cannot be worked out (31g, W4)', /cannot work out the figures of a production fix, it cannot be sent, saved or approved/.test(html));
 ok('The rules: a DC fix saved in the same moment as another save (31h, W4)', /If someone else saves in the same moment, the fix is not applied: approve it again\./.test(html));
+ok('The rules: a complaint check, a fault found always wins (31o, W11)', /<h3>Checking a batch on complaint hold<\/h3>[\s\S]{0,200}<b>A fault found always keeps the batch on hold<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

@@ -25669,6 +25669,24 @@
      "p": "Pending List W13, Option 1 of 2 (replaces the Excel button of 2026-11-17a and later). Every download is a .csv with a byte order mark, so Excel opens it without a warning and reads the letters. A text cell starting with =, +, -, @, tab or return is saved with a leading apostrophe; a plain figure and a lone dash are not. A true .xlsx file was not chosen."
     }
    ]
+  },
+  {
+   "id": "D-529",
+   "title": "Complaint check: the latest records first, and a fault found always wins (2026-12-31o)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-116"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn cmpResult, cmpResultAsk, merge3",
+    "tests/cmpfault1231o.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W11, Option 2 of 2. Saving a finding on a batch on complaint hold first asks the server, as truck changes do: with no answer, a finding already there, or a changed hold, nothing is saved. If 2 findings still meet in a save clash, the finding is taken whole, a fault found wins over no fault found, the release that came with no fault found is dropped, and the other finding is shown beside it. A fault pressed after someone else's no fault found is saved all the same and puts the hold back. 2 different faults are both kept, and a lift stands only if the person who lifted had every fault on the row in front of them."
+    }
+   ]
   }
  ]
 }

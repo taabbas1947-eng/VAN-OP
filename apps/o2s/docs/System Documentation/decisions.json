@@ -25455,6 +25455,24 @@
      "p": "Pending List W2. Option 1 of 3 drawn on 31 Dec: Correct a record, Add shipment record shows under Quantity what is free to add why the rest is held and on which batch, and refuses more. If held bags did leave on that truck, they are not added: tell the COO (how to record such a truck is not ruled). Held: complaint hold, not lifted, QA hold, failed by QA, price on the bag not settled. Before, only the not lifted Kg came off, so a truck record could say more than its runs gave."
     }
    ]
+  },
+  {
+   "id": "D-517",
+   "title": "A DC fix is approved only after the server check (2026-12-31c)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-059"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn approveDcFix, markDelivered",
+    "tests/dcfix04b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4, Option 1 of 2. Approving a fix to a delivered DC asks the server strictly: with no answer, or an ended sign-in, nothing is changed and the screen says so. Before, it went ahead on the records on the device. markDelivered now skips voided rows; no screen calls it, the delivery button already skipped them."
+    }
+   ]
   }
  ]
 }

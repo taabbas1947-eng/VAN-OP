@@ -10422,3 +10422,7 @@ Read only as COO, saving blocked: on Correct a record, Add shipment record, Purc
 ## 31 Dec 2026: W3, Option 1
 
 Test added (nl1215c, real applyCorrect): a run that a truck took part of after the reverse sheet opened is not reversed. No app change (o2s.html: only the documentation data). Full suite 259 files, 23,798 passed, 3 known date failures. W3 ticked; its second half is now W3b, open. Committed, not pushed (nothing for users; it can go with the next build).
+
+## 31 Dec 2026: build 31c, a DC fix is approved only after the server check (W4, Option 1)
+
+approveDcFix asks the server strictly: no answer or an ended sign-in changes nothing and says so (D-517). markDelivered skips voided rows, but no screen calls it, so no user could hit that gap (I first told Tahir it was live; corrected). Full suite 259 files, 23,803 passed, 3 known date failures. 1 independent review, no must-fix. Screen: the message text and unchanged status checked in the harness as Plant Manager (the pop-up itself was not seen in the screenshot); not live. Committed, not pushed. Open: W4 (absolute numbers, preview errors), W4b (refuse or cancel a DC fix, and stock move, production fix and truck-came-back approvals, go ahead with no server check).

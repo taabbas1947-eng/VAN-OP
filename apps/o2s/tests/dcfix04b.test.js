@@ -146,7 +146,15 @@ bad('review: a run partly moved out is refused', qRepack, s => { pk(s, 'PK6886-r
   eq('flow: the asker cannot approve, even holding the right', q.status, 'asked');
   ctx.rights = {}; s.role = 'COO'; s.currentUser = { name: 'Tahir', username: 'tahir' }; await ctx.approveDcFix(q.id);
   eq('flow: the COO without the right cannot approve', q.status, 'asked');
-  ctx.rights = { 'dc.fix_approve': true }; s.role = 'Plant Manager'; s.currentUser = { name: 'Plant Mgr', username: 'pm1' }; await ctx.approveDcFix(q.id);
+  ctx.rights = { 'dc.fix_approve': true }; s.role = 'Plant Manager'; s.currentUser = { name: 'Plant Mgr', username: 'pm1' };
+  /* 31c (W4): the server cannot be asked, or the sign-in has ended: nothing is changed; the check is asked for strictly */
+  { const was = ctx.srvUpToDate; let strict;
+    for (const [ans, re] of [[null, /could not reach the server to check the records, so nothing was changed/], ['signin', /sign-in has ended, so nothing was changed/]]) {
+      ctx.srvUpToDate = async (f, st) => { strict = st; return ans; }; toasts.length = 0; await ctx.approveDcFix(q.id);
+      ok('31c: ' + (ans || 'no server') + ': not approved, stock unchanged, and said so', q.status === 'asked' && bt(s, 'VP26020').producedKg === 200 && toasts.some(t => re.test(t)) && strict === true); }
+    ctx.srvUpToDate = was; }
+  ok('31c: marking delivery skips a voided row', /if\(\(s\.dispId\|\|''\)===dispId && !s\.delivered && !s\.voided\)/.test(html));
+  await ctx.approveDcFix(q.id);
   eq('flow: the Plant Manager approves', [q.status, q.approvedBy.user, q.reprint.status, bt(s, 'VP26020').producedKg].join(), 'done,pm1,open,240');
   eq('flow: then a job to print the DC again', ctx.dcfActionItems().map(i => [i.role, (i.alsoRoles || []).join('+'), i.label].join('/')).join(), 'Warehouse/Supply Chain+Supply Chain Officer/Print DC again');
   /* notices */

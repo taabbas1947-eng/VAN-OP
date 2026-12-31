@@ -28,5 +28,5 @@ ctx.dfForm = { oid: '', lid: '' }; eq('no line picked: nothing shown', ctx.dfShi
 const f = H.grab('dfSubmitShipment');
 ok('the save refuses from the same count', /const R=dfShipRoom\(o,l\)/.test(f) && /if\(q>R\.room\+0\.5\) return toast\('At most '/.test(f));
 ok('the truck takes no held run', /if\(dfLotStop\(p\)\.length\) return;/.test(f));
-ok('the screen draws the line and keeps it up to date', /oninput="dfForm\.qty=this\.value;dfShipNote\(\)"><div id="dfShipRoom">\$\{dfShipRoomHTML\(\)\}/.test(html));
+ok('the screen keeps the line up to date, under the 3 boxes', html.includes('oninput="dfForm.qty=this.value;dfShipNote()">') && /<\/div>\s*<\/div><div id="dfShipRoom">\$\{dfShipRoomHTML\(\)\}<\/div>/.test(html));
 report('A missing truck cannot take held stock (31a)');

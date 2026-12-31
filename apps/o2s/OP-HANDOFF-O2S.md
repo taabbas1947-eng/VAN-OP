@@ -10410,3 +10410,7 @@ Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30f. On a 
 ## 31 Dec 2026: build 31a, a missing truck cannot take held stock (W2)
 
 Tahir picked Option 1 of 3 drawn. Correct a record, Add shipment record: under Quantity it shows what is free to add, why the rest is held and on which batch; more is refused. Held: complaint, not lifted, QA hold, failed QA, price on the bag. New: dfLotStop, dfShipRoom (1 count for the line, the refusal and the runs the truck takes). Guide R-114, D-516, LG-93, change note for Supply Chain and Plant Manager. Full suite 259 files, 23,792 passed, 3 known date failures. 1 independent review: its must-fix (the advice to lift a hold first) fixed. Screen checked in the harness as Supply Chain, not live. Committed, not pushed. Open: how to record a truck on which held bags did leave (not ruled); left from review: an old run with no line id counts on both lines of 1 brand; "Free to add" does not list shipped or on-truck Kg.
+
+## 31 Dec 2026: 31a live-checked; build 31b, the 3 boxes stay level
+
+31a pushed by Tahir and checked live, read only as COO, saving blocked: the 1 held line (DLR-SN-TAN-008, VL-Potash, not lifted) reads "Free to add: 0 L. 2 L is on hold" and turns red. Seen live: the new line pushed Purchase Order and Product out of line with Quantity. Fixed in 31b (the line sits under the 3 boxes). Full suite 259 files, 23,793 passed, 3 known date failures. Committed, not pushed.

@@ -10434,3 +10434,11 @@ Read only as COO, saving blocked, server reads cut off in the tab, a made-up ask
 ## 31 Dec 2026: build 31d, 5 more decisions wait for the server (W4b, Option 2)
 
 Stock move approve, production fix approve, DC fix refuse and cancel, truck came back approve: no answer, ended sign-in, our own save not landed or a check that could not tell changes nothing and says so (srvNoCheck, D-518, R-115). 1 independent review: its findings (4 older tests not loading the new function, 3 of 5 passing an "unknown" check) fixed. Full suite 260 files, 23,845 passed, 3 known date failures. New test strictdec1231d. Screens: no new screen, only a pop-up; not walked per role before the commit, live check after push. Committed, not pushed. Open: W4c.
+
+## 31 Dec 2026: build 31d pushed and checked live
+
+Read only as COO, saving blocked, server reads cut off in the tab, a made-up record in memory only (tab closed): all 5 decisions showed "O2S could not reach the server... nothing was changed" and the record stayed asked. Next offered: W4c, Option 1 (the other 5 refusals and cancels) or Option 2 (also Back or Close stops a waiting approval).
+
+## 31 Dec 2026: build 31e, refusals and cancels wait too; leaving the sheet stops a decision (W4c, Option 2)
+
+All 11 approve, refuse and cancel buttons (stock move, production fix, DC fix, truck came back) ask the server strictly; Back, Close, Esc or a tap outside while checking changes nothing (srvSheet); a second press says "Still checking". D-519. 1 independent review: its findings (Esc with typed text not detected, silent second press, sheet not redrawn, cancel of a production fix silent) fixed. Full suite 260 files, 23,949 passed, 3 known date failures. Screens: pop-ups only; not walked in a browser before the commit. Committed, not pushed. Left: a reason edited during the check is ignored; a move's refuse reason carries over to the next move's box (older).

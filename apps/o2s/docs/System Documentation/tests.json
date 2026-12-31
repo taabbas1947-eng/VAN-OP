@@ -1615,9 +1615,9 @@
        ],
        [
         "strictdec1231d.test.js",
-        "5 decisions change nothing when the server cannot be asked",
+        "Every approve, refuse and cancel changes nothing when the server cannot be asked or the sheet is closed",
         "R-115",
-        "35 passed, 0 failed (31 Dec 2026)"
+        "143 passed, 0 failed (31 Dec 2026)"
        ]
       ]
      }

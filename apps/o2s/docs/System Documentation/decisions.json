@@ -25491,6 +25491,24 @@
      "p": "Pending List W4b. Option 2 of 2. Approving a stock move, a production fix or a truck that came back, and refusing or cancelling a DC fix, ask the server strictly: with no answer, an ended sign-in, or our own save not landed, nothing is changed and the screen says so. Before, they went ahead on the records on the device."
     }
    ]
+  },
+  {
+   "id": "D-519",
+   "title": "Refusals and cancels wait too; closing the sheet stops a decision (2026-12-31e)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-115"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn srvSheet, refuseMove, cancelMove, refusePfx, cancelPfx, cbRefuse",
+    "tests/strictdec1231d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4c, Option 2 of 2. The last 5 (refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix) now ask the server strictly. On all of these and the 6 before, Back or Close while O2S is checking changes nothing and says so."
+    }
+   ]
   }
  ]
 }

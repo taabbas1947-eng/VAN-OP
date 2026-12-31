@@ -33109,7 +33109,7 @@ var RP_CATALOGUE=[
   {id:'labtat', t:'Lab turnaround', q:'Days from the QC manager handing the sample to the lab to the approved certificate, and how long the open ones have waited. Certificates from the current lab flow only.', ds:'labtat', cols:['received','product','batch','po','approved','status','by','sofar','days'], mode:'raw', period:'All', avgKey:'days', roles:['Lab Rep','AQCM','QCM','QA Inspector','Plant Manager','Production Manager','COO','CFO']}   /* 07b: Tahir - the Plant and Production Managers see it too */,
   {id:'moves', sumKey:'kg', t:'Stock moved between POs', q:'Every request to move packed stock to another PO of the same customer: what, why, who asked, who decided.', ds:'moves', cols:['date','from','to','client','product','batches','asked','kg','status','by','decidedby','reason'], mode:'raw', period:'FY to date', roles:['Plant Manager','Production Manager','Supply Chain','Supply Chain Officer','Warehouse','QA Inspector','COO','CFO']},
   {id:'docs', t:'Documents', q:'Find and reprint a purchase order, delivery challan, gate pass or pre-shipment inspection report.', kind:'docs', roles:'all'},
-  {id:'custom', t:'Custom report', q:'Any dataset, any columns, rows or a summary; CSV, Excel or PDF.', kind:'builder', roles:'all'}
+  {id:'custom', t:'Custom report', q:'Any dataset, any columns, rows or a summary; CSV for Excel or PDF.', kind:'builder', roles:'all'}
 ];
 /* 12 Oct, 12d. A department lead may open every report any role in his department may open
    (Tahir: "Manager always has at least his team's"). Money reports are still decided by

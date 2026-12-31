@@ -15,6 +15,7 @@ eq('a name ending in a dash stays', f('Tornado-'), 'Tornado-');
 eq('commas and quotes are still wrapped', f('a, "b"'), '"a, ""b"""');
 ok('no Excel button and no .xls file is left', !/Export\(\\?'xls\\?'\)|vnd\.ms-excel|'\.xls'/.test(html));
 eq('the buttons are named CSV for Excel', (html.match(/CSV for Excel<\/button>/g) || []).length, 8);
+ok('the Custom report card names the same download', /rows or a summary; CSV for Excel or PDF\./.test(html));
 ok('no button still says CSV alone', !/>(\u2913 )?CSV<\/button>/.test(html));
 ['rbExport', 'rpCustExport', 'rpCustTrucksExport', 'ppExport', 'prodLogExport', 'prodOutExport'].forEach(n => {
   const i = html.indexOf('function ' + n + '('), s = html.slice(i, html.indexOf('\nfunction ', i + 10));

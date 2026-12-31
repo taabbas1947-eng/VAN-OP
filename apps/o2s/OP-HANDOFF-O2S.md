@@ -10514,3 +10514,7 @@ Read only. EXCL826001 prints its corrected total (rows, subtotal, FED and grand 
 ## 31 Dec 2026: build 31n, downloads (W13, Option 1)
 
 Every download is a .csv with a byte order mark through 1 safe writer (csvSafe, D-528); the Excel buttons are gone and all are named CSV for Excel. Review: no real fault; left as is: a typed phone number written "+92 ..." downloads with a leading apostrophe. W13's other 2 points not checked. Not seen on screen. Committed, not pushed.
+
+## 31 Dec 2026: build 31n pushed and checked live
+
+Read only: the Output report downloads a .csv with the byte order mark, 469 rows, under 1 button CSV for Excel (download intercepted in the tab; no file saved). Missed: the Custom report card still said "CSV, Excel or PDF"; fixed and committed, goes with the next push (same build number).

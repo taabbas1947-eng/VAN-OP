@@ -25635,6 +25635,24 @@
      "p": "Pending List W9. A correction of the invoice price already recalculates a saved price per pack. A line priced after entry (first price set later) holds none and showed 0 on the PO Confirmation and in the Report builder; both now use the order page's rule (typed figure if within 0.5 of price times pack, else that product; 0 on free of charge). No record is written."
     }
    ]
+  },
+  {
+   "id": "D-527",
+   "title": "The PO Confirmation adds up its own lines (2026-12-31m)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-092"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn printPO",
+    "tests/pricefix1226c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W9b, Option 1 of 2. Subtotal, FED and grand total on the PO Confirmation come from ordered quantity times invoice price on each line, split by the order's FED mode. Free of charge orders, and an order with no priced line, keep the saved total. No record is written; the order page still says when the saved total differs. Saving the total when a price changes was not chosen."
+    }
+   ]
   }
  ]
 }

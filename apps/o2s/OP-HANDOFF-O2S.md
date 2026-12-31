@@ -10502,3 +10502,7 @@ Correction already recalculated a saved pack price (my earlier claim that it did
 ## 31 Dec 2026: build 31l pushed and checked live
 
 Read only. A PO Confirmation opens with its pack price. No live line holds no pack price, so the fill changes nothing today. 1 line changes: EXCL826001, whose saved pack price was left behind by a price correction of 1 Sep; it now shows the figure that fits the corrected price. Its saved order total was left behind too, so the PO's grand total still shows the old figure (W9b, not fixed). Nothing saved; tabs closed.
+
+## 31 Dec 2026: build 31m, PO Confirmation adds up its lines (W9b, Option 1)
+
+printPO works the totals out from the lines (D-527); free of charge and an order with no priced line are as before; nothing written. Live, 2 orders print a different grand total: EXCL826001 (the intended fix) and "Maxim Old POs", a placeholder bucket whose closed-short lines the saved total had left out, so its paper is far larger (review must-fix; put to Tahir before push, not changed, as the option drawn was "adds up its own lines"). Order panel and price-correction box still show the saved total. Full suite 261 files, 3 known date failures. Not seen on screen. Committed, not pushed.

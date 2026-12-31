@@ -112,4 +112,13 @@ eq('an out-of-date saved pack price is not shown', run('linePackPrice({invoicePr
 eq('free of charge: 0', run('linePackPrice({invoicePrice:520,pack:20},{foc:true})'), 0);
 eq('no price, or no pack size: 0', run('[linePackPrice({pack:20}),linePackPrice({invoicePrice:520}),linePackPrice(null)].join()'), '0,0,0');
 ok('the PO Confirmation and the report use it', /fmt\(linePackPrice\(l,o\)\)/.test(html) && /pricepack:linePackPrice\(l,o\),/.test(html));
+/* 31m (W9b): the printed totals follow the lines, not a saved total left behind */
+{ let doc = ''; w.__pd = h => { doc = h; }; as('tahir'); run("__rp=printDoc; printDoc=function(t,h){ window.__pd(h); };");
+  const put = x => run("state.orders=[Object.assign({id:'OT',po:'T-1',client:'RUDOLF',fedMode:'Exclusive',subtotal:100,fedAmount:5,grandTotal:105,lines:[{id:'a',brand:'Basic',ordered:10,pack:10,invoicePrice:20},{id:'b',brand:'Basic',ordered:10,pack:10,invoicePrice:30}]}," + JSON.stringify(x || {}) + ")]; printPO('T-1');");
+  put(); ok('grand total is the lines plus FED', />525</.test(doc) && !/>105</.test(doc));
+  eq('the saved order is not changed', run('state.orders[0].grandTotal'), 105);
+  put({ fedMode: 'Inclusive' }); ok('FED inclusive: the lines are the grand total', />500</.test(doc) && />476</.test(doc));
+  put({ foc: true }); ok('free of charge prints no totals, as before', !/Grand total/.test(doc));
+  put({ lines: [{ id: 'a', brand: 'Basic', ordered: 10, pack: 10 }] }); ok('no priced line: the saved total stays', />105</.test(doc));
+  run('printDoc=__rp'); }
 report(NAME); } catch (e) { console.log(e.stack); process.exit(1); } })();

@@ -59,7 +59,7 @@ ok('it follows scrolling; a window that crosses 1,180 px draws the page again in
   /window\.addEventListener\('scroll',mvStickScroll,\{passive:true\}\)/.test(grab('mvStickWatch')) && /w!==_mvWideNow&&document\.querySelector\('#view \.mv-2c'\)\)\{ _mvWideNow=w; screenMorning\(\); return; \}/.test(grab('mvStickWatch')) && /document\.addEventListener\('toggle'/.test(grab('mvStickWatch')) && /document\.fonts\.ready\.then/.test(grab('mvStickWatch')));
 
 /* ===== the build, the change log and the Guide ===== */
-ok('the build is 2026-12-15d or later, with its change log entry', /var BUILD_ID='2026-12-(15[d-z]|1[6-9][a-z]|[23]\d[a-z])';/.test(html) && /ver:'2026-12-15d', date:'2026-12-15', title:"Morning view in 2 columns on a laptop"/.test(html));
+ok('the build is 2026-12-15d or later, with its change log entry', /var BUILD_ID='(?:2026-12-(15[d-z]|1[6-9][a-z]|[23]\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-15d', date:'2026-12-15', title:"Morning view in 2 columns on a laptop"/.test(html));
 ok('the Guide says it (2026-12-16b: the Power BI pages replace the 2 columns)', /Each page opens with 4 figure tiles, red when something needs attention, then 1 main table and 1 or 2 side panels, in about 1 screen \(16 Dec 2026\)\. On a phone the tiles go 2 across and each table row becomes a card\./.test(html));
 
 process.exitCode = report('Morning view in 2 columns (2026-12-15d, D-414)') ? 1 : 0;

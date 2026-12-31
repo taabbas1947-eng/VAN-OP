@@ -58,7 +58,7 @@ run("state.batches[0].lots[0].coa.status='approved'"); eq('signed again with the
 /* right, and check */
 load(); as('QCM', 'h', 'Lead QC'); run("rqOpen('coa-hg26092')"); press('42.43% is right'); said(); press('Save'); ok('right needs words', /few words/.test(said()) && !J('state.recAnswers').length); words('tested 2 times'); press('Save'); eq('right: closed, the record stays', [st('coa-hg26092'), J('state.batches[3].lots[0].coa.tests[0].result')], ['right', '42.43%']);
 ok('in the action log', /^Record question: COA of HG26092-L1: 42\.43% is right: tested 2 times/.test(J('state.actionLog[0].what')));
-const today = new Date().toISOString().slice(0, 10), next = new Date(Date.now() + 864e5).toISOString().slice(0, 10); day(today); run("rqOpen('coa-hg26043')"); press('I need to check'); press('Ask me tomorrow');
+const today = new Date(Date.now() + 18e6).toISOString().slice(0, 10), next = new Date(Date.now() + 18e6 + 864e5).toISOString().slice(0, 10); day(today); run("rqOpen('coa-hg26043')"); press('I need to check'); press('Ask me tomorrow');
 eq('check: off Today until tomorrow', [st('coa-hg26043'), jobs('QCM').length], ['check', 0]); run('TODAY=new Date("' + next + 'T01:00:00Z")'); eq('at 1 at night it does not ring a phone', st('coa-hg26043'), 'check'); day(next); run("TODAY=new Date(TODAY.getTime()+864e5)"); eq('then it is back', [st('coa-hg26043'), jobs('QCM').length], ['open', 1]); day('2026-12-26');
 /* the person may not correct it: it goes to the one who may, with the words */
 load(); as('Finance Desk Officer', 'i', 'Desk'); run("rqOpen('so-690-1')"); ok('the DC number and the near number are shown; the client is escaped', /On DC 5258 SAL-ORD-2026-00325/.test(T()) && /SAL-ORD-2026-00315-1 on PO P9/.test(T()) && !/<b>A/.test(M()));

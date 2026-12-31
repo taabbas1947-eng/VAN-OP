@@ -191,5 +191,5 @@ for (const how of ['applyCorrect()', 'applyCorrect(true)']) {
   if (how === 'applyCorrect(true)') ok('...and with no truck the same sheet does reverse it', !!run(c, 'lotById("RV1").reversed'));
 }
 
-ok('the build is 2026-12-15c or later, with its change log entry', /var BUILD_ID='2026-12-(15[c-z]|1[6-9][a-z]|[23]\d[a-z])';/.test(html) && /ver:'2026-12-15c', date:'2026-12-15'/.test(html));
+ok('the build is 2026-12-15c or later, with its change log entry', /var BUILD_ID='(?:2026-12-(15[c-z]|1[6-9][a-z]|[23]\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-15c', date:'2026-12-15'/.test(html));
 })().then(() => { process.exitCode = report('The brief, the 3 gaps and the rename (2026-12-15c, D-411 to D-413)') ? 1 : 0; }, e => { console.error(e); process.exitCode = 1; });

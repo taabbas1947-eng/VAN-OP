@@ -26,7 +26,7 @@ ok('a review after the 2 hours is refused, before anything is written', /truckRe
 ok('a sent-back truck gets the sent-back message, not time up (the time check comes after it)', rt.indexOf('truckSentBack(rows[0])') < rt.indexOf('truckReviewLapsed(rows[0])'));
 /* Guide, build, docs */
 ok('the Guide explains the shortcuts and the refused late review', /<h2>Warehouse shortcuts<\/h2>/.test(grab('guideHow')) && /A review after the time is up is refused/.test(grab('guideHow')));
-ok('BUILD_ID 2026-11-30l or later', /var BUILD_ID='2026-(11-30[l-z]|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-30l or later', /var BUILD_ID='(?:2026-(11-30[l-z]|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-30l', /ver:'2026-11-30l'/.test(html));
 ok('system documentation carries D-392 and D-393', /"id":"D-392"/.test(html) && /"id":"D-393"/.test(html));
 report('whbar1130l');

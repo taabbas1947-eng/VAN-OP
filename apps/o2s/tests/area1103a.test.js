@@ -165,6 +165,6 @@ function correctRun(role) {
     vm.runInContext(grab(fn), b); try { b[fn](); } catch (e) {}
     ok(fn + ' run with the switch OFF: refused with the OFF message, nothing saved', b.toasts[0] === 'OFF' && !b.saved, JSON.stringify(b.toasts)); }); }
 /* 12. build and docs */
-{ /* 11-03b: 11-03a or a later build */ ok('BUILD_ID 2026-11-03a or later', /var BUILD_ID='2026-(11-(03[a-z]|0[4-9][a-z]|[1-3]\d[a-z])|12-\d\d[a-z])';/.test(html)); ok('SYSDOC_VER 2026-11-03a or later', /var SYSDOC_VER='2026-(11-(03[a-z]|0[4-9][a-z]|[1-3]\d[a-z])|12-\d\d[a-z])'/.test(html)); ok('changelog 2026-11-03a still there', /\{ver:'2026-11-03a'/.test(html));
+{ /* 11-03b: 11-03a or a later build */ ok('BUILD_ID 2026-11-03a or later', /var BUILD_ID='(?:2026-(11-(03[a-z]|0[4-9][a-z]|[1-3]\d[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html)); ok('SYSDOC_VER 2026-11-03a or later', /var SYSDOC_VER='(?:2026-(11-(03[a-z]|0[4-9][a-z]|[1-3]\d[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html)); ok('changelog 2026-11-03a still there', /\{ver:'2026-11-03a'/.test(html));
   ok('changelog 2026-11-03a', /\{ver:'2026-11-03a', date:'2026-11-03'/.test(html)); ok('Guide rule R-052', /'Correct a record is by area':'R-052'/.test(html) && /<h3>Correct a record is by area<\/h3>/.test(html)); }
 process.exitCode = report('Correct a record by area, Sales & Budget to look at, late raw material to the Plant Manager (11-03a)') ? 1 : 0;

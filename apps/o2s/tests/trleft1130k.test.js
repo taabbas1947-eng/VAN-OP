@@ -33,7 +33,7 @@ ok('the FOC sample review card is not changed', !/Review sample/.test(card.match
 ok('the 2-hour rule is unchanged', /var TRUCK_REVIEW_HOURS=2;/.test(html) && /function truckReviewLapsed\(r\)\{ var t=truckReviewSince\(r\); if\(!t\) return false; if\(typeof truckNobodyLeft==='function'&&truckNobodyLeft\(r\)\) return true; return \(Date\.now\(\)-new Date\(t\)\.getTime\(\)\)>=TRUCK_REVIEW_HOURS\*3600000; \}/.test(html));
 /* Guide, build, docs */
 ok('the Guide explains it', /<h2>Time left on the Review truck card<\/h2>/.test(grab('guideHow')));
-ok('BUILD_ID 2026-11-30k or later', /var BUILD_ID='2026-(11-30[k-z]|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-30k or later', /var BUILD_ID='(?:2026-(11-30[k-z]|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-30k', /ver:'2026-11-30k'/.test(html));
 ok('system documentation carries D-391', /"id":"D-391"/.test(html));
 report('trleft1130k');

@@ -98,7 +98,7 @@ ok('3 to a row; 2 under 600 px', /\.yp-grid\{display:grid;grid-template-columns:
 /* Guide, build, docs */
 ok('the Guide explains Your people', /<h2>Your people<\/h2><div class="gd-intro">If you lead a department/.test(grab('guideHow')));
 ok('the Shared jobs rule points to the tapped list', /shared jobs are named in the list a tap on the person opens, never counted twice\./.test(html));
-ok('BUILD_ID 2026-11-27f or later', /var BUILD_ID='2026-(11-(27[f-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27f or later', /var BUILD_ID='(?:2026-(11-(27[f-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27f', /ver:'2026-11-27f'/.test(html));
 ok('system documentation carries D-386', /"id":"D-386"/.test(html));
 

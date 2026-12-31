@@ -67,7 +67,7 @@ ok('the job list is not touched (routing, rights and checks unchanged)', !/tdNam
 
 /* Guide, build, docs */
 ok('the Guide explains the names', /<h2>Names on the lab and QA cards<\/h2>/.test(grab('guideHow')));
-ok('BUILD_ID 2026-11-27g or later', /var BUILD_ID='2026-(11-(27[g-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27g or later', /var BUILD_ID='(?:2026-(11-(27[g-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27g', /ver:'2026-11-27g'/.test(html));
 ok('system documentation carries D-387', /"id":"D-387"/.test(html));
 

@@ -140,6 +140,6 @@ run('invYes("L",' + at(5402) + ')'); save(); await wait(); eq('...answered: save
 /* the rest */
 const srv = require('fs').readFileSync(require('path').join(__dirname, '..', 'notify-routes.js'), 'utf8');
 ok('the phone alert goes to the Finance Desk Officer, then the CFO', /'To invoice': \['Finance Desk Officer'\]/.test(srv) && /'To invoice': 'CFO'/.test(srv));
-ok('build, Guide, documentation', /BUILD_ID='2026-12-(26[d-z]|2[7-9][a-z]|3\d[a-z])'/.test(html) && /lists every DC that left since 16 Dec 2026/.test(html) && html.includes('"id":"D-487"'));
+ok('build, Guide, documentation', /BUILD_ID='(?:2026-12-(26[d-z]|2[7-9][a-z]|3\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html) && /lists every DC that left since 16 Dec 2026/.test(html) && html.includes('"id":"D-487"'));
 } catch (e) { ok('the test ran to its end: ' + (e && e.stack), false); }
 report('The list To invoice (2026-12-26d)'); })();

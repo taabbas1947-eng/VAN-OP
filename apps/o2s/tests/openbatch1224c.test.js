@@ -1,6 +1,8 @@
 /* BUILD 2026-12-24c (D-472, R-078). Tahir, 24 Dec, option 2 (E9): Open batch offers the next number, leaves closed-short lines out and reads the batch back.
    Real slips: HG26092 opened as Sulfur Coated Urea (HG is Potassium Humate); HG26059 opened for 3,000 instead of 30,000; VU26094 after VU26191.
    The whole app is loaded and the real form runs. Fails on the 24b build. Run: node apps/o2s/tests/openbatch1224c.test.js */
+/* 2027-01-01: this file's records are dated 2026, so its clock stays on 24 Dec 2026 */
+{ const R=Date, off=R.parse('2026-12-24T12:00:00+05:00')-R.now(); globalThis.Date=class extends R{ constructor(...a){ if(a.length) super(...a); else super(R.now()+off); } static now(){ return R.now()+off; } }; }
 const vm = require('vm');
 const H = require('./harness.js'); const { ok, report, html } = H; const eq = (n, g, want) => typeof want === 'object' ? H.eq(n, JSON.stringify(g), JSON.stringify(want)) : H.eq(n, g, want);
 const els = {};

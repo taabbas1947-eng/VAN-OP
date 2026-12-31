@@ -47,7 +47,7 @@ tamper.forEach(([n, f]) => { const t = fresh(); f(t); const before = JSON.string
   const u = fresh(); line(u, 'FRM-2611-2894', 'O97_6483-auqxL1').shortClose.reopenedAt = 'x'; line(u, 'FRM-2611-2894', 'O97_6483-auqxL1').shortClose.reopenedBy = 'Saad Jamal';
   const before = JSON.stringify(u); b.fixDC5305V1(u); eq('reopened by a person: nothing is changed', JSON.stringify(u), before); }
 ok('it runs on every load, after the DC 5264 repair', /restoreDC5264V1\(s\); fixDC5305V1\(s\);/.test(html));
-ok('BUILD_ID 2026-11-29j or later', /var BUILD_ID='2026-(11-(29[j-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-29j or later', /var BUILD_ID='(?:2026-(11-(29[j-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-29j', /ver:'2026-11-29j'/.test(html));
 ok('system documentation carries D-390', /"id":"D-390"/.test(html));
 report('fix5305j');

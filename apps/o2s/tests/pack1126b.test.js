@@ -99,6 +99,6 @@ ok('QA Awaiting, Cleared and the row name the pack size; the inspection sheet do
 ok('Guide rule R-004 says whole packs', /you type the <b>number of whole packs<\/b> packed/.test(grab('guideRules')) && !/the box must be ticked again/.test(html));
 ok('My job note for Production, Production Manager, Plant Manager, QA Inspector, COO', /New on 26 Nov \(2026-11-26b\)/.test(grab('guideMyJob')));
 ok('change log 2026-11-26b says it', /ver:'2026-11-26b'/.test(html) && /Pack size on every pick, and whole packs only/.test(html));
-ok('BUILD_ID of the build form (2026-11-26b or later) and SYSDOC_VER follows', (function () { var m = html.match(/var BUILD_ID='(2026-\d\d-\d\d[a-z])';/); return !!m && m[1] >= '2026-11-26b' && html.indexOf("var SYSDOC_VER='" + m[1] + "'") >= 0; })());
+ok('BUILD_ID of the build form (2026-11-26b or later) and SYSDOC_VER follows', (function () { var m = html.match(/var BUILD_ID='(20\d\d-\d\d-\d\d[a-z])';/); return !!m && m[1] >= '2026-11-26b' && html.indexOf("var SYSDOC_VER='" + m[1] + "'") >= 0; })());
 ok('documentation carries D-380', /"D-380"/.test(html));
 report('2026-11-26b: pack size on every pick, whole packs only');

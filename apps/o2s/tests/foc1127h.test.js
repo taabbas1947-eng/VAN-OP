@@ -97,7 +97,7 @@ eq('alert: Send lab sample to the QCM', JSON.stringify(NR.JOB_ROLES['Send lab sa
 /* Guide, build, docs */
 ok('rule R-005 explains the lab grade path', /<b>A lab grade sample<\/b> \(grams or ml\) takes a short path/.test(html) && /The COO grants every commercial sample/.test(html));
 ok('My job tells the Plant Manager, the QCM and the KAM', /var _lab27h=\{'Plant Manager':/.test(grab('guideMyJob')));
-ok('BUILD_ID 2026-11-27h or later', /var BUILD_ID='2026-(11-(27[h-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27h or later', /var BUILD_ID='(?:2026-(11-(27[h-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27h', /ver:'2026-11-27h'/.test(html));
 ok('system documentation carries D-388', /"id":"D-388"/.test(html));
 report('foc1127h');

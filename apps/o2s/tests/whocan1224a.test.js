@@ -1,6 +1,8 @@
 /* BUILD 2026-12-24a (D-470). Abdul Majid, 24 Dec, 2 cases: (1) HG26059 was planned at 3,000 instead of 30,000. Fix this sent it to the Production Manager,
    who may only change the opened date. (2) NU26002 was refused as already used, and Batch trace did not know it: it is on bags of Nutrivant Urea.
    The whole app is loaded and the real sheets run. Fails on the build before 24a. Run: node apps/o2s/tests/whocan1224a.test.js */
+/* 2027-01-01: this file's records are dated 2026, so its clock stays on 24 Dec 2026 */
+{ const R=Date, off=R.parse('2026-12-24T12:00:00+05:00')-R.now(); globalThis.Date=class extends R{ constructor(...a){ if(a.length) super(...a); else super(R.now()+off); } static now(){ return R.now()+off; } }; }
 const vm = require('vm');
 const H = require('./harness.js'); const { ok, report, html } = H; const eq = (n, g, want) => typeof want === 'object' ? H.eq(n, JSON.stringify(g), JSON.stringify(want)) : H.eq(n, g, want);
 const els = {};

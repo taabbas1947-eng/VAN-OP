@@ -303,7 +303,7 @@ const wd = c => { as(c, 'asif'); run(c, 'nlWithdraw(state.nlCases[0].id,"INS24NO
 ok('the Create shipment wizard stamps when the truck was put together', /by:state\.role,recordedAt:new Date\(\)\.toISOString\(\)\}\);/.test(grab('mpCreate')));
 
 /* ===== 7. wiring, Void, Guide, documentation ===== */
-ok('the build is 2026-12-15a or later, with its change log entry', /var BUILD_ID='2026-12-(1[5-9]|[23]\d)[a-z]';/.test(html) && /ver:'2026-12-15a', date:'2026-12-15', title:"Fix this, and the case customer will not lift"/.test(html));
+ok('the build is 2026-12-15a or later, with its change log entry', /var BUILD_ID='(?:2026-12-(1[5-9]|[23]\d)[a-z]|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html) && /ver:'2026-12-15a', date:'2026-12-15', title:"Fix this, and the case customer will not lift"/.test(html));
 ['lotShipKg', 'lotAvail', 'pmvLotFree', 'dcfHeld', 'lotHeldWhy'].forEach(f => ok(f + ' reads the Not lifted hold', /nlLotHold/.test(grab(f))));
 ok('the truck allocation skips held lots too', /if\(dfLotStop\(p\)\.length\) return; var cap=/.test(html) && /nlLotHold\(p\):null/.test(html));
 ok('render() clears the hold map', /nlHoldMapClear\(\); \}catch\(e\)\{\}   \/\* 2026-12-15a: the Not lifted holds \*\//.test(html));

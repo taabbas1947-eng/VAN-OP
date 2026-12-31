@@ -27,7 +27,7 @@ ok('no gap (only packed over ordered): not blamed on voiding', /No record in O2S
 c = box([{ id: 'P1', po: '23214', lid: 'L1', kg: 10 }]);
 ok('no voided run: the old text stays', /No record in O2S shows how/.test(c.lineCause(o, l)));
 ok('nothing is saved', !/save\(\)/.test(grab('lineCause')));
-ok('BUILD_ID 2026-11-27i or later', /var BUILD_ID='2026-(11-(27[i-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27i or later', /var BUILD_ID='(?:2026-(11-(27[i-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27i', /ver:'2026-11-27i'/.test(html));
 ok('system documentation carries D-389', /"id":"D-389"/.test(html));
 report('voidcause1127i');

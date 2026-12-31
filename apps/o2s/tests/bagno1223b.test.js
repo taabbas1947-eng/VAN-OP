@@ -2,6 +2,8 @@
    next new one and the base batch's own; a new one is typed and checked. The real cases: VAN6KEOO4 for VAN6KE004, "FK 26018", "VLNPK26004.",
    VAAN6JE006, "12", an empty box. The whole app is loaded and the real sheet and doPack run.
    Stops on the build before 23b. Run: node apps/o2s/tests/bagno1223b.test.js */
+/* 2027-01-01: this file's records are dated 2026, so its clock stays on 24 Dec 2026 */
+{ const R=Date, off=R.parse('2026-12-24T12:00:00+05:00')-R.now(); globalThis.Date=class extends R{ constructor(...a){ if(a.length) super(...a); else super(R.now()+off); } static now(){ return R.now()+off; } }; }
 const vm = require('vm');
 const H = require('./harness.js'); const { ok, eq, report, html } = H;
 const els = {};

@@ -115,5 +115,5 @@ const prods = () => [{ brand: 'Tornado', base: 'Amino Acid' }, { brand: 'Tornado
   s = mk(); s.productionLog.push({ id: 'X', batchNo: 'BS26001', kg: 500 }); c.bs26001Shift30fV1(s); ok('if a production log row exists again, nothing is removed', s.shiftEntries.length === 2);
   ok('it runs in the load chain after the Compost tests', /compostTests30fV1\(s\); bs26001Shift30fV1\(s\);/.test(html)); }
 ok('Guide R-047 says who changes it and that a reason is needed', /<b>Who changes it\.<\/b> The COO, the CFO, the Plant Manager and the Production Manager/.test(html) && /Every change needs a reason and is kept on the audit trail/.test(html));
-ok('the changelog has 30f and the build matches', /ver:'2026-10-30f'/.test(html) && /var BUILD_ID='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[f-z]|31[a-z]))'/.test(html) && /var SYSDOC_VER='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[f-z]|31[a-z]))'/.test(html));
+ok('the changelog has 30f and the build matches', /ver:'2026-10-30f'/.test(html) && /var BUILD_ID='(?:(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[f-z]|31[a-z]))|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html) && /var SYSDOC_VER='(?:(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[f-z]|31[a-z]))|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html));
 process.exitCode = report('30f: Also packed from, and the Compost tests') ? 1 : 0;

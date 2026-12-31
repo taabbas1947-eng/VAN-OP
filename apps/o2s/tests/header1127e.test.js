@@ -82,7 +82,7 @@ ok('every role check in the header is unchanged', /canView\(state\.role,id\)/.te
 
 /* 7. Guide, build, changelog, documentation */
 ok('the Guide says where the Launcher button is and how the phone row works', /<h2>The header<\/h2><div class="gd-intro">The <b>Launcher<\/b> button, beside the magnifier/.test(grab('guideHow')));
-ok('BUILD_ID 2026-11-27e or later', /var BUILD_ID='2026-(11-(27[e-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27e or later', /var BUILD_ID='(?:2026-(11-(27[e-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27e', /ver:'2026-11-27e'/.test(html));
 ok('system documentation carries D-385', /"id":"D-385"/.test(html));
 

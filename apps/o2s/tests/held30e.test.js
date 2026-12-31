@@ -27,5 +27,5 @@ const real = { id: 'B1', batchNo: 'HG26040', kind: 'bulk', base: 'Humi Grow', pl
 ok('the operations table title names held pools', /Batches not closed \u2014 open 7\+ days, idle 3\+ days, and held pools|Batches not closed — open 7\+ days, idle 3\+ days, and held pools/.test(html));
 ok('both Stuck batches tables add the held rows', (html.match(/\.join\(''\)\+heldPoolRowsHTML\(\);   \/\* 30e \*\//g) || []).length === 2);
 ok('the Guide rule says a pool is held, not stuck', /It is never stuck: on How are we doing it shows as <b>Held pool<\/b>/.test(html));
-ok('the changelog has 30e and the build matches', /ver:'2026-10-30e'/.test(html) && /var BUILD_ID='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[e-z]|31[a-z]))'/.test(html) && /var SYSDOC_VER='(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[e-z]|31[a-z]))'/.test(html) && /"id":"D-354"/.test(html));
+ok('the changelog has 30e and the build matches', /ver:'2026-10-30e'/.test(html) && /var BUILD_ID='(?:(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[e-z]|31[a-z]))|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html) && /var SYSDOC_VER='(?:(2026-1[12]-[0-3][0-9][a-z]|2026-10-(30[e-z]|31[a-z]))|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html) && /"id":"D-354"/.test(html));
 process.exitCode = report('30e: a pool is held, not stuck') ? 1 : 0;

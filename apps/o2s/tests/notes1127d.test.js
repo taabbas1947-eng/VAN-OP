@@ -46,7 +46,7 @@ eq('amber notes', (html.match(/class="note sg warn"/g) || []).length, 83);   /* 
 eq('red notes', (html.match(/class="note sg bad"/g) || []).length, 17);   /* 2026-12-31a: + a missing truck is over what is free */   /* 2026-12-24e: + production says it is not here (raw material); 2026-12-24d: + the ask cannot be done as written any more */
 
 /* 7. Build and changelog */
-ok('BUILD_ID 2026-11-27d or later', /var BUILD_ID='2026-(11-(27[d-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])';/.test(html));
+ok('BUILD_ID 2026-11-27d or later', /var BUILD_ID='(?:2026-(11-(27[d-z]|2[89][a-z]|30[a-z])|12-\d\d[a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])';/.test(html));
 ok('changelog has 2026-11-27d', /ver:'2026-11-27d'/.test(html));
 ok('system documentation carries D-384', /"id":"D-384"/.test(html));
 

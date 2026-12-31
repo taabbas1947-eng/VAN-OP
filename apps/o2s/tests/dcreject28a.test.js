@@ -97,7 +97,7 @@ const failTruck = (st) => { sb.state = st; st.shipments.filter(x => x.dispId ===
   eq('but stock packed on or before the failure day that waits still keeps the note', sb.dcRejectJobs().length, 1); }
 
 /* build, change log, Guide */
-ok('build id is 2026-10-28a or later', /BUILD_ID='2026-10-(28[a-z]|29[a-z]|3[01][a-z])'|BUILD_ID='2026-1[12]-\d\d[a-z]'/.test(html));
+ok('build id is 2026-10-28a or later', /BUILD_ID='(?:2026-10-(28[a-z]|29[a-z]|3[01][a-z])|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'|BUILD_ID='(?:2026-1[12]-\d\d[a-z]|20(?:2[7-9]|[3-9]\d)-\d\d-\d\d[a-z])'/.test(html));
 ok('change log 2026-10-28a exists', /ver:'2026-10-28a'/.test(html) && /A failed truck leaves Supply Chain's list once its material no longer waits for a truck/.test(html));
 ok('the change log says what it now means', /no longer waiting for a truck/.test(html));
 ok('Today still builds the note through dcRejectJobs', /dcRejectJobs\(\)\.forEach/.test(html));

@@ -10498,3 +10498,7 @@ Read only, tab only. At 1270px the Finance page shows Mark invoiced on all 3 row
 ## 31 Dec 2026: build 31l, price per pack (W9, Option 1)
 
 Correction already recalculated a saved pack price (my earlier claim that it did not was wrong). The gap: a line priced after entry held none and showed 0 on the PO Confirmation and the Orders report. Both now use the order page's rule (linePackPrice, D-526); no record written. Open, older than this build (review): a price set after entry does not recalculate the order's saved total, so the printed PO's grand total can leave that line out; report totals add up pack prices. Committed, not pushed.
+
+## 31 Dec 2026: build 31l pushed and checked live
+
+Read only. A PO Confirmation opens with its pack price. No live line holds no pack price, so the fill changes nothing today. 1 line changes: EXCL826001, whose saved pack price was left behind by a price correction of 1 Sep; it now shows the figure that fits the corrected price. Its saved order total was left behind too, so the PO's grand total still shows the old figure (W9b, not fixed). Nothing saved; tabs closed.

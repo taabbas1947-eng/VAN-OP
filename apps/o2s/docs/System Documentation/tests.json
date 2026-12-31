@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "263",
+        "264",
         ""
        ]
       ]
@@ -1438,6 +1438,12 @@
         "A corrected invoice price: limits, what the sheet shows, 1 answer for each DC, corrected twice, the latest records.",
         "R-092",
         "76 passed, 0 failed (fails on 26b)"
+       ],
+       [
+        "cmpcancel0101a.test.js",
+        "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
+        "D-530",
+        "15 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "cmpfault1231o.test.js",

@@ -143,7 +143,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 **Trucks, QA and complaints (Oct):**
 
 - [x] **W11a. Complaint check.** A fault found always keeps the batch on hold, and the latest records are checked before a finding is saved (31 Dec 2026, build 2026-12-31o).
-- [ ] **W11.** QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck against pallet batch; Truck came back names only the first PO on a multi-PO truck; Warehouse can clear a QA hold; no real complaint has gone through yet. Left from the complaint check: Cancel pressed on an old screen can still free a batch with a fault; with 3 different faults on 1 batch only 2 are kept on it.
+- [x] **W11b. Cancel and a faulty batch.** Cancel checks the latest records first, and a batch with a fault stays on hold on a cancelled complaint (1 Jan 2027, build 2027-01-01a).
+- [ ] **W11.** QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck against pallet batch; Truck came back names only the first PO on a multi-PO truck; Warehouse can clear a QA hold; no real complaint has gone through yet. Left from the complaint check: with 3 different faults on 1 batch only 2 are kept on it.
 - [ ] **W12.** Provisional release: Defer allowed on its jobs, the release sheet does not show HA pending, divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once). Checked 31 Dec 2026: stock move and divert do keep the provisional tag; that part is not a fault. The rest stands.
 
 **Reports (17 Nov):**

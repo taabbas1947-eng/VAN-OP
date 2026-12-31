@@ -25687,6 +25687,24 @@
      "p": "Pending List W11, Option 2 of 2. Saving a finding on a batch on complaint hold first asks the server, as truck changes do: with no answer, a finding already there, or a changed hold, nothing is saved. If 2 findings still meet in a save clash, the finding is taken whole, a fault found wins over no fault found, the release that came with no fault found is dropped, and the other finding is shown beside it. A fault pressed after someone else's no fault found is saved all the same and puts the hold back. 2 different faults are both kept, and a lift stands only if the person who lifted had every fault on the row in front of them."
     }
    ]
+  },
+  {
+   "id": "D-530",
+   "title": "A batch with a fault stays held even when its complaint is cancelled (2027-01-01a)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-116"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn cmpFaulty, cmpCancelAsk, cmpHoldMap, cmpContainState",
+    "tests/cmpcancel0101a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W11, Option 2 of 2. Cancel asks the server first. A held run with a fault found and no lift stays held on a cancelled complaint; its Lift complaint hold job and the hold sheet stay. A run with no fault found is released by the cancel, as before. A fault saved from an old screen after the cancel holds the run again."
+    }
+   ]
   }
  ]
 }

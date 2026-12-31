@@ -10530,3 +10530,11 @@ Saving a finding on a held batch asks the server first; in a save clash or on a 
 ## 31 Dec 2026: build 31o pushed and checked live
 
 Read only: 31o served and running, the new checks and the Guide rule are in. Live has 0 complaints, so no finding could be tried on a real record. Next: the Cancel gap (options put to Tahir).
+
+## 1 Jan 2027: build 2027-01-01a, Cancel does not free a faulty batch (W11, Option 2)
+
+Cancel asks the server first. A batch with a fault and no lift stays held on a cancelled complaint: it keeps its "Lift complaint hold" job (Warehouse), its sheet, its "on hold" chip, and order screens name the Senior Warehouse Officer (D-530). Review: nothing that frees or traps stock; 2 wording faults (order owner, Cancel sheet) and small ones fixed. Test cmpcancel0101a (15; 12 fail on the old code). Screens seen at phone width on made-up records: Warehouse job card and hold sheet, COO Cancel sheet. Not live. Left: the COO gets no job if nobody holds the Senior Warehouse Officer role.
+
+Tests and the new year: tests that accepted only a 2026 build number now accept later years; 6 files that assumed a 2026 date, or UTC instead of Pakistan time (they failed 00:00 to 05:00), are fixed. No app fault behind any of them. Suite 264 files, 24111 passed, 3 old date failures. Module O2S only. Committed, not pushed.
+
+Question for Tahir: in a new month Pack can offer a next bag number that still carries 26 (e.g. RUKH26008). Do bag numbers restart each year?

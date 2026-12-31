@@ -3003,7 +3003,9 @@
     "tests/held16e.test.js",
     "D-321, D-322",
     "tests/cmpfault1231o.test.js",
-    "D-529"
+    "D-529",
+    "tests/cmpcancel0101a.test.js",
+    "D-530"
    ],
    "blocks": [
     {
@@ -3015,7 +3017,8 @@
       "A QA hold alone keeps QA as the owner, as before.",
       "Speed: the POs with a run on complaint hold are listed once with the hold map; an order not on that list is answered at once, and each order’s answer is kept until the next render.",
       "Known limit (older data): runs with no order line link are matched by product, so 2 lines of the same product on 1 PO both show the same held runs.",
-      "A finding on a held run is saved only after the server answers that nobody has recorded one. 2 findings that meet in a save clash: a fault found wins and the run stays held (D-529)."
+      "A finding on a held run is saved only after the server answers that nobody has recorded one. 2 findings that meet in a save clash: a fault found wins and the run stays held (D-529).",
+      "A cancelled complaint holds nothing, except a run with a fault found and not yet lifted (D-530)."
      ]
     }
    ]

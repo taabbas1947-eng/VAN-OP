@@ -32,7 +32,7 @@ const sd = { console, Math, String, state: { orders: [
     { id: 'a', brand: 'Enroot', pack: 35, ordered: 35000, packed: 31395, dispatched: 21000, delivered: 21000, committed: '2026-09-30', _clr: 10395 },
     { id: 'b', brand: 'Max Potash', pack: 20, ordered: 30000, packed: 30000, dispatched: 30000, delivered: 30000, _clr: 0 }] }] } };
 vm.createContext(sd);
-vm.runInContext(['evToday', 'localDateOf', 'calDays', '_rbClientMap', 'lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf', 'rbPackTxt', 'unitOf'].map(grab).join('\n')
+vm.runInContext(['evToday', 'localDateOf', 'calDays', '_rbClientMap', 'lineShortClosed', 'rbShipLeftOf', 'rbBagsLeft', 'rbReadyOf', 'rbPackTxt', 'unitOf', '_r2', 'linePackPrice'].map(grab).join('\n')
   + '\nfunction partBagWait(){ return 0; }\nfunction lineCleared(o,l){ return +l._clr||0; }\nfunction lineNetPrice(){ return 0; }\nfunction fedSplit(){ return {fed:0}; }\nfunction lineStage(){ return "Dispatched"; }\nvar RB_DATASETS=' + grabTopVar('RB_DATASETS', '{').replace(/^\s*var\s+RB_DATASETS\s*=\s*/, '') + ';\nthis.D=RB_DATASETS;', sd);
 const rows = sd.D.orders.rows(); const en = rows.find(r => r.product === 'Enroot'), mp = rows.find(r => r.product === 'Max Potash');
 eq('Enroot: left to ship 14,000', en.shipleft, 14000);

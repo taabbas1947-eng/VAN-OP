@@ -305,7 +305,7 @@ ok('the Create shipment wizard stamps when the truck was put together', /by:stat
 /* ===== 7. wiring, Void, Guide, documentation ===== */
 ok('the build is 2026-12-15a or later, with its change log entry', /var BUILD_ID='2026-12-(1[5-9]|[23]\d)[a-z]';/.test(html) && /ver:'2026-12-15a', date:'2026-12-15', title:"Fix this, and the case customer will not lift"/.test(html));
 ['lotShipKg', 'lotAvail', 'pmvLotFree', 'dcfHeld', 'lotHeldWhy'].forEach(f => ok(f + ' reads the Not lifted hold', /nlLotHold/.test(grab(f))));
-ok('the truck allocation skips held lots too', /\(typeof nlLotHold==='function'&&nlLotHold\(p\)\)\)\) return; var cap=/.test(html));
+ok('the truck allocation skips held lots too', /if\(dfLotStop\(p\)\.length\) return; var cap=/.test(html) && /nlLotHold\(p\):null/.test(html));
 ok('render() clears the hold map', /nlHoldMapClear\(\); \}catch\(e\)\{\}   \/\* 2026-12-15a: the Not lifted holds \*\//.test(html));
 ok('Today takes the case jobs', /nlActionItems\(\)\.forEach\(function\(it\)\{ items\.push\(it\); \}\);/.test(grab('actionItems')));
 ok('acEscalation hands them to nlEscalation first', /if\(it\.nl\|\|it\.fa\) return/.test(grab('acEscalation')));

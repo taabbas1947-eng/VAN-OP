@@ -10402,3 +10402,11 @@ Pushed by Tahir with platform commit cdbbe01. Live read only as COO, saving bloc
 ## 30 Dec 2026: build 30f, sideways tables show a shadow; Run is To make (X15, part 2)
 
 Tahir picked Option 1 of 3 drawn. A wide table or grid cut at the right gets a shadow edge (sideMark, class more-r), gone at the end of the swipe. Most lists already become cards on a phone, so it shows on grids, the Production strip and wide boxes. The card and sheet called Run are now called To make. 2 pale greys darker (due dates on Production, the not-yet counts). Full suite 258 files, 23,764 passed, 3 known date failures. 1 independent review, no must-fix; its should-fix (sheet heading) done. Grid checked at phone width in the harness; a real swipe was not (headless fires no scroll event): check live. Committed, not pushed. Left from the review: the edge is faint where a parent clips it; a late layout change waits for the next redraw or swipe. Still open in X15: the 4 style layers.
+
+## 31 Dec 2026: build 30f pushed and checked live
+
+Pushed by Tahir. Live read only as COO, saving blocked: build 2026-12-30f. On a temporary wide grid added to the page, a real swipe: the edge mark showed at the start and went at the end. Not checked: a real phone, each role's screens.
+
+## 31 Dec 2026: build 31a, a missing truck cannot take held stock (W2)
+
+Tahir picked Option 1 of 3 drawn. Correct a record, Add shipment record: under Quantity it shows what is free to add, why the rest is held and on which batch; more is refused. Held: complaint, not lifted, QA hold, failed QA, price on the bag. New: dfLotStop, dfShipRoom (1 count for the line, the refusal and the runs the truck takes). Guide R-114, D-516, LG-93, change note for Supply Chain and Plant Manager. Full suite 259 files, 23,792 passed, 3 known date failures. 1 independent review: its must-fix (the advice to lift a hold first) fixed. Screen checked in the harness as Supply Chain, not live. Committed, not pushed. Open: how to record a truck on which held bags did leave (not ruled); left from review: an old run with no line id counts on both lines of 1 brand; "Free to add" does not list shipped or on-truck Kg.

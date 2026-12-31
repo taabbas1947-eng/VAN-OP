@@ -5,12 +5,12 @@
 const vm = require('vm');
 const H = require('./harness.js'); const { ok, eq, report, html } = H;
 const g = n => { try { return H.grab(n); } catch (e) { return ''; } };
-const REAL = ['evToday', 'truckDateGate', 'dfSubmitShipment', 'dfFormHtml', '_pe', '_av'].map(g).join('\n');
+const REAL = ['evToday', 'truckDateGate', 'dfLotStop', 'dfShipRoom', 'dfShipHeld', 'dfShipRoomHTML', 'dfSubmitShipment', 'dfFormHtml', '_pe', '_av'].map(g).join('\n');
 
 function mk(form) {
   const sb = { console, Math, JSON, TODAY: new Date('2026-12-21T05:00:00Z'), DC_GO_LIVE: '2026-07-01', toasts: [], _n: 0, fmt: String, DF_OFF_MSG: 'off',
     dfOn: () => true, dfMay: () => true, dfReasonOk: () => true, screenEditOK: () => true, dfWho: () => '',
-    lineOnTruckKg: () => 0, lotsFor: () => [], nlLotHold: () => false, cmpLotHold: () => false, lineQAPackedKg: () => 1000,
+    lineOnTruckKg: () => 0, unitOf: () => 'L', qsEsc: String, lotsFor: () => [], nlLotHold: () => false, cmpLotHold: () => false, lineQAPackedKg: () => 1000,
     recordBackfill: () => { sb.backfilled = (sb.backfilled || 0) + 1; }, save: () => { sb.saved = 1; }, dfBack: () => {}, render: () => {},
     _uid: p => p + (++sb._n), nid: p => p + (++sb._n), dfHead: t => '<h3>' + t + '</h3>', dfPOSelect: () => '', dfLineSelect: () => '', dfReasonField: () => '',
     dfForm: Object.assign({ oid: 'O', lid: 'L', qty: 100, date: '2026-12-10', date2: '', reason: 'Truck left before O2S had it' }, form),

@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "258",
+        "259",
         ""
        ]
       ]
@@ -1606,6 +1606,12 @@
         "Sideways tables show a shadow; Run is To make",
         "",
         "23 passed, 0 failed"
+       ],
+       [
+        "heldtruck1231a.test.js",
+        "A missing truck cannot take held stock",
+        "R-114",
+        "14 passed, 0 failed"
        ]
       ]
      }

@@ -222,4 +222,5 @@ ok('The rules: a list changed by 2 people (30c, A21)', /<h3>A list changed by 2 
 ok('The rules: a truck changed by 2 people (30b, A21)', /<h3>A truck changed by 2 people<\/h3>[\s\S]{0,330}<b>the first save stays<\/b>/.test(html));
 ok('The job cards say what COA and DC mean (30e, X15)', /title:'COA \(lab report\) to approve'/.test(html) && /title:'A DC \(delivery challan\) was rejected'/.test(html) && /<b>Send a corrected COA \(lab report\)<\/b>/.test(html));
 ok('The production card is called To make, and the change log says so (30f, X15)', /title:'To make',\s+verb:'Open production'/.test(html) && /The production card called Run is now called To make/.test(html));
+ok('The rules: a missing truck and held stock (31a, W2)', /<h3>A missing truck and held stock<\/h3>[\s\S]{0,200}<b>held bags are not free to add<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

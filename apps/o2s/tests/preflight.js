@@ -244,7 +244,7 @@ const MARKERS = [
   ["{id:'2026-12-15c', title:'Fix this, aur customer will not lift'", 1, 'The read and sign brief (2026-12-15c, D-411)'],
   ['function packLineName(',                  1, 'Packing onto an old Vibrant line keeps the line name (2026-12-15c, D-413, Tahir 15 Dec)'],
   ['function packBrandOpts(',                 1, 'The Pack sheet shows an old line name (2026-12-15c, D-413)'],
-  ["_room=Math.max(0,Math.min((+l.packed||0)-_nlH,(+l.ordered||0))-(+l.dispatched||0)-_onT)", 1, 'Add shipment record never counts held Kg (2026-12-15c, D-412; marker corrected 15 Dec, the old text never matched)'],
+  ["room:Math.max(0,Math.min((+l.packed||0)-held,(+l.ordered||0))-(+l.dispatched||0)-onT)", 1, 'Add shipment record never counts held Kg (2026-12-15c, D-412; marker corrected 15 Dec, the old text never matched)'],
   ["refTail='The sheet now shows the run as it is: check it before you reverse.';", 1, 'A reverse refusal speaks of the reverse (2026-12-15c, D-412)'],
   ["if(!l||(typeof brandCanon==='function'?brandCanon(l.brand):l.brand)!==(typeof brandCanon==='function'?brandCanon(brand):brand)||!(+l.invoicePrice>0)) return;", 1, 'The price check finds the old spelling (2026-12-15c, D-413; marker corrected 15 Dec, the old text never matched)'],
   ['function mvCols(',                        1, 'Morning view in 2 columns on a laptop (2026-12-15d, D-414)'],

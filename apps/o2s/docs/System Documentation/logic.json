@@ -6440,6 +6440,24 @@
      "p": "Two active products share a name when the names are the same without capitals, spaces, dashes and a pack size. The owner (Brand owner in the product list, VAN if empty) is shown only if theirs differ. Shown in the Pack sheet list, order entry, Today, Production, Divert, Correct a record, the open-batch PO list and the free sample list."
     }
    ]
+  },
+  {
+   "id": "LG-93",
+   "title": "What a missing truck may take",
+   "owner": "COO (Tahir)",
+   "rules": [
+    "R-114"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn dfLotStop, dfShipRoom",
+    "tests/heldtruck1231a.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Free = the smaller of (packed minus held) and ordered, minus shipped, minus on a truck not yet out. Held = the not yet shipped Kg of runs on complaint hold, not lifted, on QA hold, failed by QA, or with the price on the bag not settled. The truck takes none of those runs."
+    }
+   ]
   }
  ]
 }

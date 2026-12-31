@@ -23,7 +23,7 @@ ok('the duplicate-truck cleaner looks only at trucks already counted', /x\.dispC
 ok('Plan the truck starts a staged truck', /stage:\(_ctrlOn\?'truck_planned':''\)/.test(grab('saveDispatch')));
 ok('approveDC refuses a staged truck and one with no passed inspection', /rows\.some\(function\(s\)\{ return s\.stage; \}\)/.test(grab('approveDC')) && /no passed pre-shipment inspection/.test(grab('approveDC')));
 ok('a truck is edited only after it left, never its quantity, and it is recorded', /has not left the gate/.test(grab('saveShipEdit')) && !/type="number"/.test(grab('renderShipEdit')) && /s\.corrections\.unshift/.test(grab('dtApply')));
-ok('the shipment backfill is by area (11-03a: COO, Plant Manager, Supply Chain) and capped', /if\(!dfMay\('shipment'\)\)/.test(grab('dfSubmitShipment')) && !/Back-filling a truck is the COO/.test(grab('dfSubmitShipment')) && /_room/.test(grab('dfSubmitShipment')));
+ok('the shipment backfill is by area (11-03a: COO, Plant Manager, Supply Chain) and capped', /if\(!dfMay\('shipment'\)\)/.test(grab('dfSubmitShipment')) && !/Back-filling a truck is the COO/.test(grab('dfSubmitShipment')) && /dfShipRoom\(o,l\)/.test(grab('dfSubmitShipment')));
 ok('a failed inspection subtracts only what was counted and gives the lots back', /if\(l&&s\.dispCounted\)/.test(grab('dispQASubmit')) && /_releaseShip\(o,l,s\.batches/.test(grab('dispQASubmit')));
 ok('approve only when reviewed; review only when analysed', /h\.coa\.status!=='reviewed'/.test(grab('coaApprove')) && /h\.coa\.status!=='analysed'/.test(grab('coaReview')));
 ok('divert uses its own form', !/divertForm/.test(grab('submitDivert')));

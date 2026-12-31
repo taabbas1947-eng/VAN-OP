@@ -10458,3 +10458,11 @@ Read only as COO, saving blocked, made-up fix in memory only (tab closed): the s
 ## 31 Dec 2026: build 31g, a production fix that cannot be worked out (W4e, Option 1)
 
 pfxPreview: null = could not be worked out. The Fix sheet, send, small direct fix (checked again after the server check), approval, "Which date is right?" (made date) and the batch date sent from packing all refuse it (D-521). 1 independent review: its must-fix (Which date is right?) and 2 should-fixes fixed; minors left (the send button stays; the asker also reads "Do not approve it"). Full suite 260 files, 23,964 passed, 3 known date failures; the warning's layout changed after it (pfx04d and guide re-run). Screen: review sheet seen in the harness at phone width; not live. Committed, not pushed.
+
+## 31 Dec 2026: build 31g pushed and checked live
+
+Read only as COO, saving blocked, made-up production fix in memory only (tab closed): the sheet said the figures cannot be worked out, showed Refuse and no Approve.
+
+## 31 Dec 2026: build 31h, a DC fix approval is saved whole or not at all (W4, Option 1)
+
+saveSole (D-522): the approval runs on a copy, is sent on the checked revision, and the screen changes only when the server has it. A clash takes the server's copy and says "approve it again". Added after the review, not in the drawn option: the screen says "Saving the fix… wait" and takes no input, for at most 60 s. 1 independent review: its must-fix and should-fixes done. Left: after a 409 the duplicate-number warning of saveNow is not run; a phone alert is missed if the reply is lost. Full suite 261 files, 23,990 passed, 3 known date failures. Cover seen in the harness at phone width; no real 2-person clash tried. Committed, not pushed. Only DC fix approval works this way; production fix approval still merges.

@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "260",
+        "261",
         ""
        ]
       ]
@@ -1618,6 +1618,12 @@
         "Every approve, refuse and cancel changes nothing when the server cannot be asked or the sheet is closed",
         "R-115",
         "143 passed, 0 failed (31 Dec 2026)"
+       ],
+       [
+        "solesave1231h.test.js",
+        "A DC fix approval is saved whole or not at all: made on a copy, applied only when the server has it",
+        "D-522",
+        "24 passed, 0 failed (31 Dec 2026)"
        ]
       ]
      }

@@ -25545,6 +25545,24 @@
      "p": "Pending List W4, Option 1 of 2: the same rule and words as the DC fix (D-520). It also covers the date correction from Which date is right? and the batch date sent from packing. Found by reading the code; not seen happening."
     }
    ]
+  },
+  {
+   "id": "D-522",
+   "title": "A DC fix approval is saved whole or not at all (2026-12-31h)",
+   "owner": "Tahir, 31 Dec 2026",
+   "rules": [
+    "R-115"
+   ],
+   "status": "confirmed",
+   "src": [
+    "fn saveSole, approveDcFix",
+    "tests/solesave1231h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W4, Option 1 of 2. A save clash merges field by field, so a DC fix that writes whole figures could keep 1 of 2 numbers. The approval is now made on a copy and sent on the revision the check confirmed. If someone else saved meanwhile, nothing of the fix is kept and O2S asks to approve again. While it is sent the screen waits (Saving the fix), for at most 60 seconds. Only the DC fix approval works this way; other saves merge as before. Found by reading the code; not seen happening."
+    }
+   ]
   }
  ]
 }

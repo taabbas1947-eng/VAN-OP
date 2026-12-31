@@ -3,8 +3,8 @@
    closed meanwhile. Runs the real functions. Run: node apps/o2s/tests/strictdec1231d.test.js */
 const vm = require('vm');
 const H = require('./harness.js'); const { ok, eq, report } = H;
-const FN = ['srvNoCheck', 'srvSheet', 'approveMove', 'refuseMove', 'cancelMove', 'approvePfx', 'refusePfx', 'cancelPfx', 'approveDcFix', 'refuseDcFix', 'cancelDcFix', 'cbApprove', 'cbRefuse'];
-const CASES = FN.slice(2).map(f => [f, /^cb/.test(f) ? f + '()' : f + "('X')"]);
+const FN = ['srvNoCheck', 'srvSheet', 'saveSole', 'approveMove', 'refuseMove', 'cancelMove', 'approvePfx', 'refusePfx', 'cancelPfx', 'approveDcFix', 'refuseDcFix', 'cancelDcFix', 'cbApprove', 'cbRefuse'];
+const CASES = FN.slice(3).map(f => [f, /^cb/.test(f) ? f + '()' : f + "('X')"]);
 function mk(answer, why, asker, close) {
   const c = { JSON, Object, String, Date, Promise, toasts: [], done: 0, strict: null };
   vm.createContext(c);

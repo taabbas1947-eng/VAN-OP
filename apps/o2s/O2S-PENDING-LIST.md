@@ -121,7 +121,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [x] **W4a. DC fix approval** changes nothing when O2S cannot reach the server or the sign-in has ended (31 Dec 2026, build 2026-12-31c). The voided DC row on delivery was only in a function no screen calls; fixed too.
 - [x] **W4d. A DC fix or truck correction that cannot be worked out** is not sent, saved or approved (31 Dec 2026, build 2026-12-31f).
 - [x] **W4e. A production fix that cannot be worked out** is not sent, saved or approved, also from Which date is right? and from packing (31 Dec 2026, build 2026-12-31g).
-- [ ] **W4. DC fixes write absolute numbers,** so 2 saves at the same moment may keep only 1 (16 Dec, older code).
+- [x] **W4. A DC fix approval is saved whole or not at all,** so 2 saves at the same moment no longer keep only 1 figure (31 Dec 2026, build 2026-12-31h).
 - [x] **W4b. 5 decisions wait for the server** (31 Dec 2026, build 2026-12-31d): stock move approve, production fix approve, DC fix refuse and cancel, truck came back approve.
 - [x] **W4c. The last 5 decisions wait for the server, and leaving the sheet stops a decision** (31 Dec 2026, build 2026-12-31e): refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix.
 - [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).

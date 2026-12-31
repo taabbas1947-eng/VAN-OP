@@ -227,4 +227,5 @@ ok('The rules: approving a DC fix needs the server (31c, W4)', /<h3>Fixing a del
 ok('The rules: decisions that need the server (31d, W4b)', /<h3>Decisions that need the server<\/h3><p>[^<]*<b>nothing is changed<\/b>/.test(html));
 ok('The rules: a DC fix that cannot be worked out (31f, W4)', /cannot work out the figures of a fix, it cannot be sent or approved/.test(html));
 ok('The rules: a production fix that cannot be worked out (31g, W4)', /cannot work out the figures of a production fix, it cannot be sent, saved or approved/.test(html));
+ok('The rules: a DC fix saved in the same moment as another save (31h, W4)', /If someone else saves in the same moment, the fix is not applied: approve it again\./.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

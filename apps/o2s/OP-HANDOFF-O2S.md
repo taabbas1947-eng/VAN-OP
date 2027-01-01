@@ -10554,3 +10554,7 @@ Read only: 2027-01-01b served and running, the decimals code and Guide line are 
 ## 1 Jan 2027: build 2027-01-01c, What to make counts both bases (W8, Option 2)
 
 A bulk-packed row takes stock, running batches and QC from every base of the line, and shows its share of the ready base (the D-398 count), what is short and the total (D-532). Pack from base stays while any base is ready; the product card's big button and "ready" tag follow only a row that has a share. Make base is offered when the running batches will not cover the shortage. Close short asked or a held PO: says why, no buttons. Review: 1 must-fix (card button), 3 should-fix, fixed. Test wtm2base0101c (15). Suite 266 files, 24188 passed, 3 old date failures. Screen seen at phone width as Production Manager on made-up orders. Not live. The Today Pack from base card still shows all the ready base (15 Oct rule). Left: a line waiting for the client is not named in its row; with hundreds of open 2-base lines the screen would slow (about 0.1 s at today's size); seen on the 29 Nov copy, not live: PO 1821412156 has a base written "Liquid Phosphrous". Module O2S only. Committed, not pushed.
+
+## 1 Jan 2027: build 2027-01-01c pushed and checked live
+
+Read only: 2027-01-01c served and running. Live has 33 bulk-packed rows in What to make, all with 1 base (no open 2-base line today): 14 Pack, 3 Pack and Make base, 9 Make base, 7 "Nothing left for this order". No misspelt base on live. Next: W9.

@@ -3101,7 +3101,9 @@
    "src": [
     "fn provRule, provWhyNot, provRelease, lotProvActive, provStampRun, runProvState, provJobs",
     "tests/audit17c.test.js",
-    "D-328, D-329, D-330"
+    "D-328, D-329, D-330",
+    "tests/provtruck0101g.test.js",
+    "D-536"
    ],
    "blocks": [
     {
@@ -3115,6 +3117,9 @@
       "Jobs: Release provisionally (AQCM, also QCM) while provWhyNot is empty; Provisional lot UNFIT (Plant Manager) while the lot is failed, a run at VAN is undecided or a truck that left is undecided; Provisional lot referred (COO) for each truck referred until a complaint (not cancelled) has an item of that truck.",
       "Plant Manager's run decisions: rework is refused while part of the run is on a planned truck that has not left (shipKg above the Kg on trucks that left); rework writes qaHold and sets insKg to the Kg on trucks (provReinsp keeps the before). A truck is asked about only if one of its runs from the lot was not decided at VAN. The COO job says to wait while the truck is not confirmed delivered; it carries alsoRoles Plant Manager when Tahir is marked away."
      ]
+    },
+    {
+     "p": "The review and release sheets of a truck name each provisional lot on board (D-536)."
     }
    ]
   },

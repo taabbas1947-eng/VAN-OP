@@ -10582,3 +10582,8 @@ D-535. Ask and approval sheets show 1 block per PO (customer, products); approva
 ## 1 Jan 2027: 2027-01-01f checked live (read only)
 
 Live serves 2027-01-01f. In a Plant Manager preview, the truck-back facts for DC 5372 (PO 738 and PO 711, Rudolf) showed 1 block per PO and "on PO 738 and PO 711". Drawn only, nothing pressed or saved.
+
+## 1 Jan 2027: build 2027-01-01g, Release truck names a lot still waiting for its certificate (W12, Option 1)
+
+D-536. Yellow box at the top of Approve and release (press I have looked at it first) and on the review sheet. Separate words for an UNFIT lot with undecided bags and for a revised certificate not approved. Review: no release path skips it; 3 wording faults fixed. Left (older, also on the Shipments tag): a run kept as a deviation shows no notice while the deviation waits for approval; a run part from provisional Kg is flagged whole; the repack correction can carry or lose the mark. Test provtruck0101g (11); notes1127d amber count 84. Suite 270 files, 24325 passed, 3 old date failures. Sheet walked on the 22 Dec copy with a made-up pending lot. Module O2S only. Committed, not pushed.
+Also asked Tahir, no answer yet: mark the rest of W11 (QA hold clear, batch check at loading, 3 faults on 1 batch) as looked at and left.

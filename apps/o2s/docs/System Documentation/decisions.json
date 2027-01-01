@@ -25785,6 +25785,22 @@
      "p": "Pending List W11, Option 1 of 2: 1 block per PO (customer, products) on the ask and approval sheets. The approval text, action log and correction record name all the POs; the audit trail gets 1 line for each PO and product, so the line's History shows it (also a refusal, which named no PO before). What the undo changes is not altered."
     }
    ]
+  },
+  {
+   "id": "D-536",
+   "title": "The Release truck sheet names a lot whose result is still pending (2027-01-01g)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn tsProvPts, apPts",
+    "tests/provtruck0101g.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W12, Option 1 of 2: 1 yellow box at the top for each provisional product and batch on the truck (PO, Kg). On Approve and release (and Approve DC) the Plant Manager presses I have looked at it first; the review sheet shows the same box to read. An UNFIT lot whose packed bags have no decision, and a revised certificate not yet approved, are named in their own words. A run the Plant Manager kept as a deviation is not named."
+    }
+   ]
   }
  ]
 }

@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "268",
+        "269",
         ""
        ]
       ]
@@ -1444,6 +1444,12 @@
         "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
         "D-530",
         "15 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "cbpos0101f.test.js",
+        "Truck came back names every PO on the truck: both sheets, the logs and the history.",
+        "D-535",
+        "9 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "kamsmp0101e.test.js",

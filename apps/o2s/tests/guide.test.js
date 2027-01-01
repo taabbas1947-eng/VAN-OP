@@ -233,4 +233,5 @@ ok('The rules: a DC fix keeps the typed quantity (0101b, W5)', /<h3>Fixing a del
 ok('The rules: What to make counts both bases, each order its share (0101c, W8)', /<b>What to make<\/b> counts both bases too: each order shows its share/.test(html));
 ok('The rules: the customer is picked on Correct the PO; an added truck has Correct (0101d, W9)', /the customer is <b>picked<\/b> from the list New order uses/.test(html) && /A truck added afterwards \(Add missing shipment\) shows <b>Correct<\/b> on Shipments/.test(html));
 ok('The rules: VGreen orders follow their KAM; a sample brand stays with its client (0101e, W10)', /A <b>VGreen<\/b> order follows the <b>KAM written on it<\/b>/.test(html) && /brand is <b>offered only for that client<\/b>/.test(html));
+ok('The rules: Truck came back shows every PO (0101f, W11)', /On a truck with <b>2 or more POs<\/b>, the sheet shows each PO/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

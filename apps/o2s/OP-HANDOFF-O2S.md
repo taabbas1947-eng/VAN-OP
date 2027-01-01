@@ -10574,3 +10574,7 @@ D-534. A VGreen order follows its KAM box (lists, price, cases, complaint call r
 ## 1 Jan 2027: 2027-01-01e checked live with Preview as (read only); corrects the entry above
 
 Live serves 2027-01-01e. Correction: there is not just 1 KAM login. The launcher has 4 with the O2S KAM role: ali, irfan, mamoon, umer (the "KAM" seen before is only the row inside O2S). Seen in preview: Mamoon sees the 1 VGreen order with their name (sales only, no target), Syngenta sample 36 brands. Ali 21 orders, 5 clients. Irfan 11 orders, 5 client rows. Umer Shehzad sees nothing: the name is not on the O2S KAM list (asked Tahir). Tahir Abbas has no KAM login, so the 11 VGreen orders under that name are seen by no KAM login (the COO sees all). Nothing was saved; the preview writes its line in the access log.
+
+## 1 Jan 2027: build 2027-01-01f, Truck came back names every PO (W11, Option 1)
+
+D-535. Ask and approval sheets show 1 block per PO (customer, products); approval text, action log, correction record, DC chooser subtitle and the Plant Manager's Today job name all POs. History gets 1 line per PO and product, now also for a refusal. Review: 0 must-fix, 3 should-fix and the minor points on wording fixed. Not done: no change note for the COO (a test refuses that role). Test cbpos0101f (9); truckback17a and strictdec1231d sandboxes given the new helpers. Suite 269 files, 24294 passed, 3 old date failures. Approval sheet walked on the 22 Dec copy. Module O2S only. Committed, not pushed.

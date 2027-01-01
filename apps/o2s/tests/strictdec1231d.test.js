@@ -21,7 +21,7 @@ function cbRows(){ return rows; } function cbOpen(r){ var x=r[0].cameBack; retur
 function _uRole(){ return {by:'A',user:'a',role:'R'}; } function logAction(){ done++; } function save(){ done++; } function closeModal(){ sheet=false; _nlModalGen++; } function render(){}
 function cbRenderDecide(){} var asking=false, document={getElementById:function(){ return asking?{parentNode:{}}:null; }}; function renderDcfReview(){} function renderPfxReview(){} function renderMoveApprove(){} function dcfApply(){ done++; return {ok:false,changes:[]}; } function pmvApply(){ done++; return {ok:false}; } function pfxApply(){ done++; return {ok:false}; }
 async function srvUpToDate(f,s){ strict=s; srvUpToDate.why=${JSON.stringify(why || '')}; ${close ? 'closeModal();' : ''} return ${JSON.stringify(answer)}; }
-` + FN.map(n => H.grab(n)).map((s, i) => /^(refuse|approve)/.test(FN[i]) && !/^async/.test(s) ? 'async ' + s : /^(cancel|cbApprove|cbRefuse)/.test(FN[i]) && !/^async/.test(s) ? 'async ' + s : s).join('\n'), c);
+` + FN.map(n => H.grab(n)).map((s, i) => /^(refuse|approve)/.test(FN[i]) && !/^async/.test(s) ? 'async ' + s : /^(cancel|cbApprove|cbRefuse)/.test(FN[i]) && !/^async/.test(s) ? 'async ' + s : s).join('\n') + '\n' + ['cbPos', 'cbAudit', 'cbLine'].map(H.grab).join('\n'), c);
   return c; }
 const same = c => vm.runInContext("rec.status==='asked'&&!back.refused", c) && c.done === 0;
 (async () => {

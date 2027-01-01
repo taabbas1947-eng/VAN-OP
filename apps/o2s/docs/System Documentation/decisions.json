@@ -25769,6 +25769,22 @@
      "p": "Pending List W10, Option 2 of 2. A VGreen order's client is \"Vgreen\", which matches no customer record, so no KAM saw it; such an order now follows its KAM box. Other orders follow the customer's Assigned KAM as before. A KAM still cannot enter a VGreen order himself (unchanged). No KAM is filled in on a new VGreen order; Correct the PO has a KAM box for VGreen orders (COO, CFO). A KAM's target table shows VGreen sales only (1 shared target). A white-label client added later counts as white label. On a free sample a brand sold only under a white-label client is listed when that client is picked; a brand any other channel also sells stays for all; a new prospect sees no private brand. No BKK change: no customer name has 2 different KAMs (live, 1 Jan 2027)."
     }
    ]
+  },
+  {
+   "id": "D-535",
+   "title": "Truck came back names every PO on the truck (2027-01-01f)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn cbPos, cbFactsHTML",
+    "tests/cbpos0101f.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W11, Option 1 of 2: 1 block per PO (customer, products) on the ask and approval sheets. The approval text, action log and correction record name all the POs; the audit trail gets 1 line for each PO and product, so the line's History shows it (also a refusal, which named no PO before). What the undo changes is not altered."
+    }
+   ]
   }
  ]
 }

@@ -7,7 +7,7 @@
 const vm = require('vm');
 const H = require('./harness.js');
 const { ok, eq, report, grab, html } = H;
-const FNS = ['cbMayAsk', 'cbMayDecide', 'cbRows', 'cbOpen', 'cbLeft', 'cbLine', 'cbKg', 'cbComplaintOn', 'cbAsk', 'cbRefuse', 'cbApprove', 'cbVeh', 'cbCarryQA',
+const FNS = ['cbMayAsk', 'cbMayDecide', 'cbRows', 'cbOpen', 'cbLeft', 'cbLine', 'cbKg', 'cbPos', 'cbPoText', 'cbAudit', 'cbComplaintOn', 'cbAsk', 'cbRefuse', 'cbApprove', 'cbVeh', 'cbCarryQA',
   '_releaseShip', 'lotsFor', 'lotHasBatch', 'lotBaseNo', 'lotBrandNo', 'lotAvail', 'lotClearedKg', 'lotShipKg', 'lineCleared', 'dcBatchLines', 'reconcileLotShipKgV1', 'nextDCNo', 'nextGatePassNo', 'saleLeft', 'qsEsc', 'lotById', 'cbDaysAgo', 'cbRecent', 'localDateOf', 'cbApproveNow'];
 const SRC = 'var CB_CARRY_DAYS=2; var _cbBusy={};\n' + FNS.map(grab).join('\n');
 function box(role, user, st) {

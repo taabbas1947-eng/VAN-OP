@@ -3044,7 +3044,9 @@
    "src": [
     "fn cbApprove, cbCarryQA, reconcileLotShipKgV1",
     "tests/truckback17a.test.js",
-    "D-323"
+    "D-323",
+    "tests/cbpos0101f.test.js",
+    "D-535"
    ],
    "blocks": [
     {
@@ -3057,6 +3059,9 @@
       "QA carry: when a truck is planned (either truck sheet) with no QA yet, and an approved came-back truck with a QA pass has the same vehicle (letters and digits only), the same order line, every new batch line on a run that truck carried with no more Kg, and the approval is 0 to 2 days old, the pass is copied with its batch lines rebuilt from the new truck, marked carriedFrom, and the came-back truck is marked reused (once only).",
       "Limits: the truck was released 0 to 2 days ago (Pakistan date); the carried QA pass is 0 to 2 days old; a cancelled (voided) truck is skipped by shipFor, the 7-day charts, trend events, the shipment report and the shipment log."
      ]
+    },
+    {
+     "p": "A truck with 2 or more POs: the sheets, the logs and the correction record name every PO (D-535)."
     }
    ]
   },

@@ -10587,3 +10587,7 @@ Live serves 2027-01-01f. In a Plant Manager preview, the truck-back facts for DC
 
 D-536. Yellow box at the top of Approve and release (press I have looked at it first) and on the review sheet. Separate words for an UNFIT lot with undecided bags and for a revised certificate not approved. Review: no release path skips it; 3 wording faults fixed. Left (older, also on the Shipments tag): a run kept as a deviation shows no notice while the deviation waits for approval; a run part from provisional Kg is flagged whole; the repack correction can carry or lose the mark. Test provtruck0101g (11); notes1127d amber count 84. Suite 270 files, 24325 passed, 3 old date failures. Sheet walked on the 22 Dec copy with a made-up pending lot. Module O2S only. Committed, not pushed.
 Also asked Tahir, no answer yet: mark the rest of W11 (QA hold clear, batch check at loading, 3 faults on 1 batch) as looked at and left.
+
+## 1 Jan 2027: 2027-01-01g checked live (read only)
+
+Live serves 2027-01-01g. Looked in a Plant Manager preview: no lot has ever been released provisionally on live (0 lots, 0 packed runs), so no truck shows the new box yet.

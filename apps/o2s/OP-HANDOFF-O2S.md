@@ -10599,3 +10599,7 @@ D-537. The jobs Provisional lot UNFIT and Provisional lot referred have no Defer
 ## 1 Jan 2027: 2027-01-01h checked live (read only)
 
 Live serves 2027-01-01h. In a Plant Manager preview: 76 jobs, no failed provisional lot, so nothing changes on the screen yet.
+
+## 1 Jan 2027: found while checking W13b (not built, options put to Tahir)
+
+Morning view, Warehouse page (mvWhStock): packed stock on a planned truck that has not left shows as "Waiting for QA". Reproduced on the 22 Dec copy with a made-up truck (ready 13, waiting QA 0 became ready 0, waiting QA 13). Cause: waiting QA is packed less dispatched less ready less held, and planned truck stock is in neither. Also: the Print buttons point in W12 is by ruling (29b, Fahim: a document opens to be read first).

@@ -10546,3 +10546,7 @@ Read only: 2027-01-01a served and running, the Cancel check and the new wording 
 ## 1 Jan 2027: build 2027-01-01b, a DC fix keeps decimals (W5, Option 1)
 
 A typed quantity is kept to 2 decimals (was rounded to whole). Checks have no half-Kg slack; a packing run splits exactly. The gate pass and To invoice show decimals as the DC does. A decimal request carries a mark so a screen on an older build refuses it instead of approving a rounded figure (D-531). All 4 typed fixes warn about part packs; only "Less went" did before. Review: no must-fix; 3 should-fix (gate pass, To invoice, old tab) and 2 small, fixed. Test dcfqty0101b (16). Suite 265 files, 24152 passed, 4 failed: the 3 old date failures, and dcreject28a's 2-second limit, which is about 750 ms alone on old and new code and passes 2 s only in a loaded full run. Screens seen at phone width on the 22 Dec copy: asker, Plant Manager, Finance invoice sheet. Not live. Left: other screens still round Kg; a 3rd decimal is rounded (the preview shows it); older trucks, look-alike runs, long product names stay under W5. Module O2S only. Committed, not pushed.
+
+## 1 Jan 2027: build 2027-01-01b pushed and checked live
+
+Read only: 2027-01-01b served and running, the decimals code and Guide line are in. Live has 2 DC fixes on file, none waiting, and no truck with a part Kg, so nothing real could be tried. Next: W8.

@@ -129,7 +129,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [x] **W6. Invoiced tick.** The CFO can undo another person's mark, with a reason (31 Dec 2026, build 2026-12-31i). A number is still changed by undo, then mark again.
 - [x] **W7. Morning view.** Packing counts under the base of its batch, so a product shows on 1 row; the footer says a DC can be marked invoiced where it can (31 Dec 2026, build 2026-12-31j). Still 2 rows only if base names are spelt differently or a batch has no base.
 - [x] **W7b. Invoicing page on a laptop.** Long text in Morning view tables wraps and the side card moves under on a half-screen window, so Mark invoiced stays in view (31 Dec 2026, build 2026-12-31k).
-- [ ] **W8. 2 bases.** A 2-base line can show on the batches of both bases (by design, watch it); What to make still counts per line, not per base (4 Dec).
+- [x] **W8a. What to make, 2 bases.** It counts every base a product may be packed from and shows each order its share, what is short and the total (1 Jan 2027, build 2027-01-01c).
+- [ ] **W8. 2 bases.** A 2-base line can show on the batches of both bases (by design, watch it) (4 Dec).
 
 **Corrections (3 Nov):**
 

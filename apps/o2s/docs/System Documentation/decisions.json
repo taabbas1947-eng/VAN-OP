@@ -25721,6 +25721,22 @@
      "p": "Pending List W5, Option 1 of 2. A typed quantity is not rounded to a whole number. Checks allow no half Kg/L of slack, and a part of a packing run is split off however little stays behind. A quantity that is not whole packs is warned about, not refused (D-420). Other screens still show whole Kg (the app's number format)."
     }
    ]
+  },
+  {
+   "id": "D-532",
+   "title": "What to make counts both bases and shows each order's share (2027-01-01c)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn wtmBase, wtmBaseWhy",
+    "tests/wtm2base0101c.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W8, Option 2 of 2. A bulk-packed line in What to make takes its stock, batches in production and QC quantity from every base it may use (lineBases). Its row shows its share of the ready base by the count of D-398 (1-base lines first, then oldest PO), what is short, and the total ready. Pack from base stays whenever any base is ready (15 Oct ruling); Make base is offered when the share is short and nothing is in production."
+    }
+   ]
   }
  ]
 }

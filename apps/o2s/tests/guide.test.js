@@ -230,4 +230,5 @@ ok('The rules: a production fix that cannot be worked out (31g, W4)', /cannot wo
 ok('The rules: a DC fix saved in the same moment as another save (31h, W4)', /If someone else saves in the same moment, the fix is not applied: approve it again\./.test(html));
 ok('The rules: a complaint check, a fault found always wins (31o, W11)', /<h3>Checking a batch on complaint hold<\/h3>[\s\S]{0,200}<b>A fault found always keeps the batch on hold<\/b>/.test(html));
 ok('The rules: a DC fix keeps the typed quantity (0101b, W5)', /<h3>Fixing a delivered DC<\/h3><p>[\s\S]{0,700}<b>Type the quantity as it is<\/b>: O2S keeps up to 2 decimals/.test(html));
+ok('The rules: What to make counts both bases, each order its share (0101c, W8)', /<b>What to make<\/b> counts both bases too: each order shows its share/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

@@ -948,7 +948,9 @@
     "tests/shell.test.js",
     "tests/dcreject28a.test.js",
     "fn dcRejectCovered",
-    "fn dcRejectWaitKg"
+    "fn dcRejectWaitKg",
+    "tests/wtm2base0101c.test.js",
+    "D-532"
    ],
    "blocks": [
     {
@@ -1460,6 +1462,9 @@
     },
     {
      "note": "2026-12-24e (D-474): RM Check cards of all new orders are 1 card and open the sheet by material. Material check (Supply Chain) is the Monday question, a truck or purchase that was due, an approved purchase with no day, or a material production did not find. When an RM Check card is open, the weekly card is not shown beside it: 1 sheet answers both."
+    },
+    {
+     "p": "What to make counts every base a line may use and shows the line's share of the ready base (D-532)."
     }
    ]
   },

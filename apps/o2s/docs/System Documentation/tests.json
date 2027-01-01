@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "265",
+        "266",
         ""
        ]
       ]
@@ -1443,6 +1443,12 @@
         "cmpcancel0101a.test.js",
         "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
         "D-530",
+        "15 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "wtm2base0101c.test.js",
+        "What to make counts every base of a line and shows each order its share.",
+        "D-532",
         "15 passed, 0 failed (1 Jan 2027)"
        ],
        [

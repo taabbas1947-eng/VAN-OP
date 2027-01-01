@@ -10578,3 +10578,7 @@ Live serves 2027-01-01e. Correction: there is not just 1 KAM login. The launcher
 ## 1 Jan 2027: build 2027-01-01f, Truck came back names every PO (W11, Option 1)
 
 D-535. Ask and approval sheets show 1 block per PO (customer, products); approval text, action log, correction record, DC chooser subtitle and the Plant Manager's Today job name all POs. History gets 1 line per PO and product, now also for a refusal. Review: 0 must-fix, 3 should-fix and the minor points on wording fixed. Not done: no change note for the COO (a test refuses that role). Test cbpos0101f (9); truckback17a and strictdec1231d sandboxes given the new helpers. Suite 269 files, 24294 passed, 3 old date failures. Approval sheet walked on the 22 Dec copy. Module O2S only. Committed, not pushed.
+
+## 1 Jan 2027: 2027-01-01f checked live (read only)
+
+Live serves 2027-01-01f. In a Plant Manager preview, the truck-back facts for DC 5372 (PO 738 and PO 711, Rudolf) showed 1 block per PO and "on PO 738 and PO 711". Drawn only, nothing pressed or saved.

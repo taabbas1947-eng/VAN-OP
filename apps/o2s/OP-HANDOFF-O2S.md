@@ -10617,3 +10617,7 @@ Live serves 2027-01-01i. In a Plant Manager preview: Packed, waiting to ship has
 ## 1 Jan 2027: build 2027-01-01j, bags of 1 size and the oldest packed date (W13b, Option 1)
 
 D-539. Custom report, Summarize: Bags left is added only for 1 pack size; 2 sizes say mixed, a line with no pack size leaves it blank; the line above the table no longer totals bags (found by the review). Morning view, Warehouse: oldest packed counts bags on a truck that has not left. Left, by the stated rule: the Oldest packed stock tile can name bags already loaded and does not say so. Test bags0101j (11). Suite 273 files, 24444 passed, 3 old date failures. Screens walked as Shoaib on the 22 Dec copy. Module O2S only. Not pushed.
+
+## 1 Jan 2027: 2027-01-01j checked live (read only)
+
+Live serves 2027-01-01j. In a Warehouse preview: Custom report summary of 31 clients shows "mixed" on 7, and the line above totals only Left to ship; Oldest packed stock 49 days since 13 Nov. No truck is waiting to leave on live, so the truck part is not visible yet.

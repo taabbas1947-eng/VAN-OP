@@ -4900,7 +4900,9 @@
     "fn dtMake, dtProblems, dtWarnings, dtApply",
     "var DT_FIELDS",
     "fn dcfApply, approveDcFix",
-    "tests/truckfix1225a.test.js"
+    "tests/truckfix1225a.test.js",
+    "tests/cust0101d.test.js",
+    "D-533"
    ],
    "blocks": [
     {
@@ -4980,6 +4982,9 @@
     },
     {
      "p": "The dispatch date also moves the first truck date of the order line when it came from this truck; the delivered date moves the last delivery date in the same way. Back to in transit takes the Kg/L off delivered of the line, and off its delivery date when nothing else is delivered. A second correction before the DC was printed keeps 1 print job. The latest records are fetched before a correction is saved and before a request is cancelled (saveShipEditNow, cancelDcFix); if the truck changed or the request was decided meanwhile, nothing is saved."
+    },
+    {
+     "p": "Correct the PO picks the customer from the channel's list; a truck added afterwards is corrected or reversed with Correct on Shipments (D-533)."
     }
    ]
   },

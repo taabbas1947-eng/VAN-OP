@@ -10558,3 +10558,7 @@ A bulk-packed row takes stock, running batches and QC from every base of the lin
 ## 1 Jan 2027: build 2027-01-01c pushed and checked live
 
 Read only: 2027-01-01c served and running. Live has 33 bulk-packed rows in What to make, all with 1 base (no open 2-base line today): 14 Pack, 3 Pack and Make base, 9 Make base, 7 "Nothing left for this order". No misspelt base on live. Next: W9.
+
+## 1 Jan 2027: build 2027-01-01d, customer is picked; added trucks can be corrected (W9, Option 2)
+
+D-533. Correct the PO (order sheet button and Correct a record page) offers the channel's customers. A truck added by Add missing shipment shows Correct on Shipments; its old Edit button opened and then refused ("DC was not found"). It is not reversed if invoiced or named in a complaint; dispatch date cannot pass delivered; the line's dates follow. Review: 2 must-fix (Farmer orders could not be saved on the page; invoiced truck reversible), 4 should-fix, fixed. Test cust0101d (27). Suite 267 files, 24235 passed, 3 old date failures. Screens walked on made-up records. Live has 0 added trucks today. Not changed: delivered date of an added truck is not editable (reverse and add again); changing a PO's customer leaves the old name on its past trucks; seen in code: truckDateGate compares with the UTC day, so between midnight and 5 am today's date is refused as future. Module O2S only. Committed, not pushed.

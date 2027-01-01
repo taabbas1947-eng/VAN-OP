@@ -25737,6 +25737,22 @@
      "p": "Pending List W8, Option 2 of 2. A bulk-packed line in What to make takes its stock, batches in production and QC quantity from every base it may use (lineBases). Its row shows its share of the ready base by the count of D-398 (1-base lines first, then oldest PO), what is short, and the total ready. Pack from base stays whenever any base is ready (15 Oct ruling); Make base is offered when the share is short and nothing is in production."
     }
    ]
+  },
+  {
+   "id": "D-533",
+   "title": "The customer is picked on Correct the PO; a truck added afterwards has Correct (2027-01-01d)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn coClientList, coClientBad, shipFixBtn",
+    "tests/cust0101d.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W9, Option 2 of 2. Correct the PO (the order sheet's button and the Correct a record page) offers the customers of the order's channel; a name already on the order that is not in the list stays, marked. A truck with no truck id, added by Add missing shipment, shows Correct on Shipments in place of Edit, which refused to save it. Correct amends date, address, vehicle, carrier, bilty or SO #, or reverses the truck (COO, Plant Manager, Supply Chain); the dispatch date cannot pass the delivered date. An added truck that is invoiced or named in a complaint is not reversed; the delivered date is not editable (reverse and add again). The page's Channel box includes Farmer. Left as it is: Correct the PO stays open on delivered and closed orders; with corrections off, the line's Fix sheet keeps working (Tahir, 3 Nov 2026)."
+    }
+   ]
   }
  ]
 }

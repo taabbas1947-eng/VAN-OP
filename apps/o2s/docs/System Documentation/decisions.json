@@ -25801,6 +25801,22 @@
      "p": "Pending List W12, Option 1 of 2: 1 yellow box at the top for each provisional product and batch on the truck (PO, Kg). On Approve and release (and Approve DC) the Plant Manager presses I have looked at it first; the review sheet shows the same box to read. An UNFIT lot whose packed bags have no decision, and a revised certificate not yet approved, are named in their own words. A run the Plant Manager kept as a deviation is not named."
     }
    ]
+  },
+  {
+   "id": "D-537",
+   "title": "A failed provisional lot and a referred truck cannot be deferred (2027-01-01h)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn provJobs, nlNoDefer",
+    "tests/provdefer0101h.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W12, Option 1 of 2. The jobs Provisional lot UNFIT (Plant Manager) and Provisional lot referred (COO) have no Defer; one deferred before comes back. Release provisionally keeps Defer, as the step is optional. Nor do the 2 jobs ask \"Why is this waiting?\": a reason given before no longer counts. The COO's referred truck also before its delivery is confirmed."
+    }
+   ]
   }
  ]
 }

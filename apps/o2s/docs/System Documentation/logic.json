@@ -3103,7 +3103,9 @@
     "tests/audit17c.test.js",
     "D-328, D-329, D-330",
     "tests/provtruck0101g.test.js",
-    "D-536"
+    "D-536",
+    "tests/provdefer0101h.test.js",
+    "D-537"
    ],
    "blocks": [
     {
@@ -3120,6 +3122,9 @@
     },
     {
      "p": "The review and release sheets of a truck name each provisional lot on board (D-536)."
+    },
+    {
+     "p": "The jobs for a failed provisional lot and a referred truck cannot be deferred (D-537)."
     }
    ]
   },

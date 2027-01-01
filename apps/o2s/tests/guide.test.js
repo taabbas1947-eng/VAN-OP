@@ -235,4 +235,5 @@ ok('The rules: the customer is picked on Correct the PO; an added truck has Corr
 ok('The rules: VGreen orders follow their KAM; a sample brand stays with its client (0101e, W10)', /A <b>VGreen<\/b> order follows the <b>KAM written on it<\/b>/.test(html) && /brand is <b>offered only for that client<\/b>/.test(html));
 ok('The rules: Truck came back shows every PO (0101f, W11)', /On a truck with <b>2 or more POs<\/b>, the sheet shows each PO/.test(html));
 ok('The rules: Release truck names a provisional lot (0101g, W12)', /The <b>Release truck<\/b> sheet names each lot on board that is still waiting for its certificate/.test(html));
+ok('The rules: a failed provisional lot cannot be deferred (0101h, W12)', /the job to decide it <b>cannot be deferred<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

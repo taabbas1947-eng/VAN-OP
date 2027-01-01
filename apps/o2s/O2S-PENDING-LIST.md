@@ -151,7 +151,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [x] **W11c.** Truck came back names every PO on the truck (1 Jan 2027, build 2027-01-01f).
 - [ ] **W11.** QA per lot or combined still open (1 result per truck kept); Zain's loading check of truck against pallet batch; Warehouse can clear a QA hold; no real complaint has gone through yet. Left from the complaint check: with 3 different faults on 1 batch only 2 are kept on it.
 - [x] **W12a.** The truck review and release sheets name a lot still waiting for its certificate (1 Jan 2027, build 2027-01-01g).
-- [ ] **W12.** Provisional release: Defer allowed on its jobs, divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once). Checked 31 Dec 2026: stock move and divert do keep the provisional tag; that part is not a fault. The rest stands.
+- [x] **W12b.** A failed provisional lot and a referred truck cannot be deferred or parked with a reason (1 Jan 2027, build 2027-01-01h).
+- [ ] **W12.** Provisional release: divert and stock move drop the provisional tag; many buttons called Print that do not print by themselves; the 4 parts taken out of 07i (incl. repair of 2 moves at once). Checked 31 Dec 2026: stock move and divert do keep the provisional tag; that part is not a fault. The rest stands.
 
 **Reports (17 Nov):**
 

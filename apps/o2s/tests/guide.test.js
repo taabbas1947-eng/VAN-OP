@@ -237,4 +237,5 @@ ok('The rules: Truck came back shows every PO (0101f, W11)', /On a truck with <b
 ok('The rules: Release truck names a provisional lot (0101g, W12)', /The <b>Release truck<\/b> sheet names each lot on board that is still waiting for its certificate/.test(html));
 ok('The rules: a failed provisional lot cannot be deferred (0101h, W12)', /the job to decide it <b>cannot be deferred<\/b>/.test(html));
 ok('The rules: stock on a truck is not waiting for QA (0101i)', /Stock on a truck that has not left shows as <b>On a truck<\/b>/.test(html));
+ok('The rules: bags added for 1 size only, oldest packed counts a truck not left (0101j, W13b)', /with 2 sizes it says <b>mixed<\/b>/.test(html) && /date counts bags until their truck leaves/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

@@ -3017,7 +3017,9 @@
     "tests/cmpcancel0101a.test.js",
     "D-530",
     "tests/ontruck0101i.test.js",
-    "D-538"
+    "D-538",
+    "D-539",
+    "tests/bags0101j.test.js"
    ],
    "blocks": [
     {
@@ -3035,6 +3037,9 @@
     },
     {
      "p": "Stock on a truck that has not left is shown as On a truck, not as waiting for QA, in Search and Packed, waiting to ship (D-538)."
+    },
+    {
+     "p": "Oldest packed (Morning view, Warehouse): the earliest pack run with bags not shipped or on a truck that has not left. Bags left in a summary is added only for 1 pack size (D-539)."
     }
    ]
   },

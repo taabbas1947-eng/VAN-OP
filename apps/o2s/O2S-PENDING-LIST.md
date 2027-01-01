@@ -158,7 +158,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 - [x] **W13a. Downloads.** 1 button, CSV for Excel; no file named .xls any more; typed text that looks like a formula is kept as text (31 Dec 2026, build 2026-12-31n).
 - [x] **W13c.** Stock on a truck that has not left shows as On a truck in Search and in Packed, waiting to ship, not as waiting for QA (1 Jan 2027, build 2027-01-01i).
-- [ ] **W13b.** Bags left can be summed in Custom summary; oldest packed counts runs on a planned truck.
+- [x] **W13b.** Bags left is added in a summary only for 1 pack size (else "mixed"); oldest packed counts bags on a planned truck (1 Jan 2027, build 2027-01-01j).
 
 **Older (Sep):**
 

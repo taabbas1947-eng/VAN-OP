@@ -25833,6 +25833,22 @@
      "p": "Pending List W13, Option 1 (its own column). Waiting = Ready + On a truck + Waiting for QA + Held + Less than 1 bag. The Morning view Warehouse page already showed On a truck (16 Dec) for open lines and is unchanged; there, a truck planned for a closed-short line is still counted as packed with no open order. Search takes the truck stock first, so an over-packed line shows the whole truck load. The first view of the report now has the Held column, so it adds up."
     }
    ]
+  },
+  {
+   "id": "D-539",
+   "title": "Bags are added only for 1 bag size, and oldest packed counts bags on a truck not left (2027-01-01j)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn rbResult, mvWhStock",
+    "tests/bags0101j.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W13b, Option 1 of 2. In a summary, Bags left is added only when every open line in the group has the same pack size and unit; 2 sizes show mixed, a line with no pack size leaves it blank. Lines with nothing left do not count. The Morning view Warehouse page takes the oldest packed date from runs with bags still at VAN, including bags on a truck that has not left (read from the truck's own list of runs)."
+    }
+   ]
   }
  ]
 }

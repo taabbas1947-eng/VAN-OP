@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "272",
+        "273",
         ""
        ]
       ]
@@ -1450,6 +1450,12 @@
         "Stock on a truck that has not left is not shown as waiting for QA.",
         "D-538",
         "8 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "bags0101j.test.js",
+        "Bags of different sizes are not added; oldest packed counts bags on a truck that has not left.",
+        "D-539",
+        "11 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "provdefer0101h.test.js",

@@ -10595,3 +10595,7 @@ Live serves 2027-01-01g. Looked in a Plant Manager preview: no lot has ever been
 ## 1 Jan 2027: build 2027-01-01h, a failed provisional lot cannot be put off (W12, Option 1)
 
 D-537. The jobs Provisional lot UNFIT and Provisional lot referred have no Defer and no "Why is this waiting?" reason; ones given before no longer count. Review: 1 must-fix (the reason box still parked them 30 days), fixed, with My job lines and the Deferred report. The COO gets no change note (a test refuses that role); My job says it. The referred truck cannot be put off even before its delivery is confirmed, when the COO cannot raise it yet. Test provdefer0101h (10). Suite 271 files, 24343 passed, 3 old date failures. Job sheet walked on the 22 Dec copy with a made-up failed lot. Module O2S only. Committed, not pushed.
+
+## 1 Jan 2027: 2027-01-01h checked live (read only)
+
+Live serves 2027-01-01h. In a Plant Manager preview: 76 jobs, no failed provisional lot, so nothing changes on the screen yet.

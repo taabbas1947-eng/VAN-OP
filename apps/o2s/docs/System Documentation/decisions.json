@@ -25817,6 +25817,22 @@
      "p": "Pending List W12, Option 1 of 2. The jobs Provisional lot UNFIT (Plant Manager) and Provisional lot referred (COO) have no Defer; one deferred before comes back. Release provisionally keeps Defer, as the step is optional. Nor do the 2 jobs ask \"Why is this waiting?\": a reason given before no longer counts. The COO's referred truck also before its delivery is confirmed."
     }
    ]
+  },
+  {
+   "id": "D-538",
+   "title": "Stock on a truck that has not left shows as On a truck in Search and Packed, waiting to ship (2027-01-01i)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn cmdkSplit, RB_DATASETS.waiting",
+    "tests/ontruck0101i.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W13, Option 1 (its own column). Waiting = Ready + On a truck + Waiting for QA + Held + Less than 1 bag. The Morning view Warehouse page already showed On a truck (16 Dec) for open lines and is unchanged; there, a truck planned for a closed-short line is still counted as packed with no open order. Search takes the truck stock first, so an over-packed line shows the whole truck load. The first view of the report now has the Held column, so it adds up."
+    }
+   ]
   }
  ]
 }

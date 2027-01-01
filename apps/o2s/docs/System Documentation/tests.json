@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "271",
+        "272",
         ""
        ]
       ]
@@ -1444,6 +1444,12 @@
         "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
         "D-530",
         "15 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "ontruck0101i.test.js",
+        "Stock on a truck that has not left is not shown as waiting for QA.",
+        "D-538",
+        "8 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "provdefer0101h.test.js",

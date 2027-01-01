@@ -3015,7 +3015,9 @@
     "tests/cmpfault1231o.test.js",
     "D-529",
     "tests/cmpcancel0101a.test.js",
-    "D-530"
+    "D-530",
+    "tests/ontruck0101i.test.js",
+    "D-538"
    ],
    "blocks": [
     {
@@ -3030,6 +3032,9 @@
       "A finding on a held run is saved only after the server answers that nobody has recorded one. 2 findings that meet in a save clash: a fault found wins and the run stays held (D-529).",
       "A cancelled complaint holds nothing, except a run with a fault found and not yet lifted (D-530)."
      ]
+    },
+    {
+     "p": "Stock on a truck that has not left is shown as On a truck, not as waiting for QA, in Search and Packed, waiting to ship (D-538)."
     }
    ]
   },

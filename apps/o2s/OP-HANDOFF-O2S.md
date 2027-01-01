@@ -10603,3 +10603,9 @@ Live serves 2027-01-01h. In a Plant Manager preview: 76 jobs, no failed provisio
 ## 1 Jan 2027: found while checking W13b (not built, options put to Tahir)
 
 Morning view, Warehouse page (mvWhStock): packed stock on a planned truck that has not left shows as "Waiting for QA". Reproduced on the 22 Dec copy with a made-up truck (ready 13, waiting QA 0 became ready 0, waiting QA 13). Cause: waiting QA is packed less dispatched less ready less held, and planned truck stock is in neither. Also: the Print buttons point in W12 is by ruling (29b, Fahim: a document opens to be read first).
+
+## 1 Jan 2027: build 2027-01-01i, stock on a truck is not waiting for QA (Option 1)
+
+**Correction to the entry above:** the Morning view Warehouse page was NOT at fault. I had tested its old, unused version (mvPageWarehouse / mvWhStock). The page shown (mvbWarehouse) has said "on a truck" since 16 Dec. The fault was in Search and in the report Packed, waiting to ship.
+
+D-538. Both now show On a truck as its own figure; the report's first view also has Held, so it adds up. Sign-in note to 9 roles. Review: no data-safety problem; fixed an over-packed line showing less on the truck in Search, the missing Held column, 4 roles without a note. Left: the Morning view counts a truck planned for a closed-short line as "no open order". Test ontruck0101i (8; all 8 fail on the old app). Suite 272 files: 24405 passed, 5 failed = 3 old date failures + 2 expectations in partbag1222l of the old columns, updated (34 passed); the app did not change after that run. Screen walked as Shoaib on the 22 Dec copy. W13b is still open. Module O2S only. Not pushed.

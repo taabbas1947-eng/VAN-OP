@@ -8,7 +8,7 @@ const FX = fs.readFileSync(__dirname + '/fix5310-fixture.json', 'utf8');
 const a = html.indexOf('/* ===== FIX A DELIVERED DC'), z = html.indexOf('\nfunction pmvActionItems(){');
 ok('the module is in o2s.html', a > 0 && z > a);
 const line1 = n => { const i = html.indexOf('function ' + n + '('); return html.slice(i, html.indexOf('\n', i)); };
-const src = (a > 0 && z > a ? html.slice(a, z) : '') + '\n' + line1('pmvWho') + '\n' + line1('pmvSame') + '\n' + H.grab('lotMoveLock');
+const src = (a > 0 && z > a ? html.slice(a, z) : '') + '\n' + line1('packFmt') + '\n' + line1('pmvWho') + '\n' + line1('pmvSame') + '\n' + H.grab('lotMoveLock');
 let N = 0; const el = {};
 const ctx = { console, JSON, Math, Object, Array, String, Date, Promise,
   fmt: n => Math.round(n).toLocaleString(), qsEsc: x => String(x == null ? '' : x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), _tx: x => String(x || ''),

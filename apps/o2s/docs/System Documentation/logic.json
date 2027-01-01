@@ -4230,7 +4230,9 @@
     "D-422",
     "fn dcfWrongPoWhyNot, dcfWrongPoTargets, dcfRowLots",
     "D-456",
-    "tests/wrongpo1222m.test.js"
+    "tests/wrongpo1222m.test.js",
+    "tests/dcfqty0101b.test.js",
+    "D-531"
    ],
    "blocks": [
     {
@@ -4297,6 +4299,9 @@
     },
     {
      "note": "2026-12-23g (D-467, R-076): shipPoTwins lists the other POs of the same customer where the product is still open (not closed short, shipped less than ordered), without the POs on the same truck; the planner’s read back and the review both use it. tsPoAsk groups them for each PO on the truck; tsPoOpen keeps reviewTruck from signing until each has an answer, and a new PO in the choice asks again. tsPoRoute works out the next step for each product (2026-12-23h, D-468): load the bags already packed for the right PO; else move the stock (pmvWhyNot, and the room there); else both; else who decides. pmvPriceDiff is true when the invoice price, the net price or the FED mode differs; it no longer refuses a move, and approveMove then makes the Finance notice (pmvFinanceNotice; its text is worked out when shown, pmvFinanceTodo). approveMove stops when a price changed after the sheet was opened (pmvPriceKey). poNextList finds trucks cancelled because of their PO; poNextCalc counts the Kg still to put right for each cancelled truck and product. poNextNote puts a warning on the Ship and closed-stock jobs and on the truck sheets of the old PO (shipTag, shipReadRows), not when the right PO has its own bags packed. sentBack.poAsk marks a truck sent back for its PO; truckFixed then needs a note. truckNobodyLeft is true when every login that may review (not the COO) planned, loaded, passed out or fixed the truck or changed a batch on it; truckReviewLapsed then returns true at once."
+    },
+    {
+     "p": "A typed quantity is kept to 2 decimals; no half Kg/L of slack in any check (D-531)."
     }
    ]
   },

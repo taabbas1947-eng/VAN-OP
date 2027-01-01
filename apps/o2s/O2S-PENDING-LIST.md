@@ -124,7 +124,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 - [x] **W4. A DC fix approval is saved whole or not at all,** so 2 saves at the same moment no longer keep only 1 figure (31 Dec 2026, build 2026-12-31h).
 - [x] **W4b. 5 decisions wait for the server** (31 Dec 2026, build 2026-12-31d): stock move approve, production fix approve, DC fix refuse and cancel, truck came back approve.
 - [x] **W4c. The last 5 decisions wait for the server, and leaving the sheet stops a decision** (31 Dec 2026, build 2026-12-31e): refusing a stock move, a production fix or a returned truck; cancelling a stock move or a production fix.
-- [ ] **W5. DC fix limits.** A part under 0.5 Kg/L cannot be fixed; older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
+- [x] **W5a. DC fix quantities.** A typed 5.5 stays 5.5 and 0.4 can be fixed; the gate pass and To invoice show the same figure as the DC (1 Jan 2027, build 2027-01-01b).
+- [ ] **W5. DC fix limits.** older trucks without exact lots give Kg back oldest run first; 2 runs with the same bag number packed the same day look alike; a long product name in the whole-PO tick list wraps around its box (16 Dec).
 - [x] **W6. Invoiced tick.** The CFO can undo another person's mark, with a reason (31 Dec 2026, build 2026-12-31i). A number is still changed by undo, then mark again.
 - [x] **W7. Morning view.** Packing counts under the base of its batch, so a product shows on 1 row; the footer says a DC can be marked invoiced where it can (31 Dec 2026, build 2026-12-31j). Still 2 rows only if base names are spelt differently or a batch has no base.
 - [x] **W7b. Invoicing page on a laptop.** Long text in Morning view tables wraps and the side card moves under on a half-screen window, so Mark invoiced stays in view (31 Dec 2026, build 2026-12-31k).

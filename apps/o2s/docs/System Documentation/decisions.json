@@ -25705,6 +25705,22 @@
      "p": "Pending List W11, Option 2 of 2. Cancel asks the server first. A held run with a fault found and no lift stays held on a cancelled complaint; its Lift complaint hold job and the hold sheet stay. A run with no fault found is released by the cancel, as before. A fault saved from an old screen after the cancel holds the run again."
     }
    ]
+  },
+  {
+   "id": "D-531",
+   "title": "A DC fix keeps the typed quantity to 2 decimals (2027-01-01b)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn dcfQty, dcfSplit, dcfProblems, dcfApply",
+    "tests/dcfqty0101b.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W5, Option 1 of 2. A typed quantity is not rounded to a whole number. Checks allow no half Kg/L of slack, and a part of a packing run is split off however little stays behind. A quantity that is not whole packs is warned about, not refused (D-420). Other screens still show whole Kg (the app's number format)."
+    }
+   ]
   }
  ]
 }

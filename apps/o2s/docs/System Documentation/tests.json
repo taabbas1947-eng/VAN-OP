@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "264",
+        "265",
         ""
        ]
       ]
@@ -1444,6 +1444,12 @@
         "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
         "D-530",
         "15 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "dcfqty0101b.test.js",
+        "A DC fix keeps a typed 5.5 or 0.4, and splits a packing run exactly.",
+        "D-531",
+        "16 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "cmpfault1231o.test.js",

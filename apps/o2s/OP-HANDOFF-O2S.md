@@ -10609,3 +10609,7 @@ Morning view, Warehouse page (mvWhStock): packed stock on a planned truck that h
 **Correction to the entry above:** the Morning view Warehouse page was NOT at fault. I had tested its old, unused version (mvPageWarehouse / mvWhStock). The page shown (mvbWarehouse) has said "on a truck" since 16 Dec. The fault was in Search and in the report Packed, waiting to ship.
 
 D-538. Both now show On a truck as its own figure; the report's first view also has Held, so it adds up. Sign-in note to 9 roles. Review: no data-safety problem; fixed an over-packed line showing less on the truck in Search, the missing Held column, 4 roles without a note. Left: the Morning view counts a truck planned for a closed-short line as "no open order". Test ontruck0101i (8; all 8 fail on the old app). Suite 272 files: 24405 passed, 5 failed = 3 old date failures + 2 expectations in partbag1222l of the old columns, updated (34 passed); the app did not change after that run. Screen walked as Shoaib on the 22 Dec copy. W13b is still open. Module O2S only. Not pushed.
+
+## 1 Jan 2027: 2027-01-01i checked live (read only)
+
+Live serves 2027-01-01i. In a Plant Manager preview: Packed, waiting to ship has On a truck and Held; all 12 lines add up. No truck is waiting to leave on live, so On a truck is 0 on every line and the Search figure does not show.

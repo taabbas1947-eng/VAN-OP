@@ -4,7 +4,7 @@
    his tap closes it), sent and closed by the QCM (batch, quantity, date, how, who; no DC, gate pass or stock),
    then only the 30-day feedback job. Run: node foc1127h.test.js */
 const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, report, grab, html } = H;
-const FN = ['smpStatusTxt', 'smpLabUnit', 'smpLineTxt', 'smpQtyTxt', 'smpLabMayGrant', 'smpLabMaySend', 'smpLabSend', 'smpList', 'smpById', 'smpKg', 'smpNextNo', 'smpStamp', 'smpMine', 'smpOwner', 'smpSince', 'smpFeedbackDue', 'smpLog', 'smpUnit', 'smpProducts', 'smpPeople', 'smpJobs', 'smpSubmit', 'smpDecide', 'smpFeedback', 'smpCancel', 'smpSentDate', 'smpMayView'];
+const FN = ['smpOwnBrands', 'smpFor', 'smpStatusTxt', 'smpLabUnit', 'smpLineTxt', 'smpQtyTxt', 'smpLabMayGrant', 'smpLabMaySend', 'smpLabSend', 'smpList', 'smpById', 'smpKg', 'smpNextNo', 'smpStamp', 'smpMine', 'smpOwner', 'smpSince', 'smpFeedbackDue', 'smpLog', 'smpUnit', 'smpProducts', 'smpPeople', 'smpJobs', 'smpSubmit', 'smpDecide', 'smpFeedback', 'smpCancel', 'smpSentDate', 'smpMayView'];
 let TODAY = '2026-11-27';
 function mk(role, user) {
   const b = { console, toasts: [], state: { role, currentUser: { name: user, username: user }, samples: [], actionLog: [], batches: [],

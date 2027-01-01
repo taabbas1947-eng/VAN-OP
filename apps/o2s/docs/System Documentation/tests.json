@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "267",
+        "268",
         ""
        ]
       ]
@@ -1444,6 +1444,12 @@
         "Cancel asks the server first; a batch with a fault stays held on a cancelled complaint and keeps its job.",
         "D-530",
         "15 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "kamsmp0101e.test.js",
+        "A VGreen order follows its KAM; a white-label brand is sampled only to its client.",
+        "D-534",
+        "16 passed, 0 failed (1 Jan 2027)"
        ],
        [
         "cust0101d.test.js",

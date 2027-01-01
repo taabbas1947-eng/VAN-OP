@@ -6,7 +6,7 @@
 const H = require('./harness.js');
 const vm = require('vm');
 const { ok, eq, report, grab, html } = H;
-const F = ['kamOn', 'kamName', 'kamKnown', 'kamCustOf', 'kamOwns', 'kamMyCusts', 'kamRun', 'kamNoteIfUnknown', 'kamInstall', 'kamSalesRows', 'kamSalesHtml',
+const F = ['kamOn', 'kamName', 'kamKnown', 'kamCustOf', 'kamOwns', 'kamOfOrder', 'kamOwnsOrder', 'kamMyCusts', 'kamRun', 'kamNoteIfUnknown', 'kamInstall', 'kamSalesRows', 'kamSalesHtml',
   'personKey', 'personFirst', 'personNewSince', 'kamWelcomeDue', 'openKamWelcome', 'kamWelcomeDone'];
 const SRC = F.map(n => grab(n)).join('\n') + "\nvar _kamCallOnly=null, _kamKeep=null, _kamDepth=0, KAM_LISTS=['orders','shipments','inspections','packingLog','complaints','samples','batches','poMoves','customers'];";
 function mk(role, name) {
@@ -121,7 +121,7 @@ ok('the welcome page cannot be closed by tapping outside it', /onclick="if\(even
 ok('a KAM is offered only his own clients on New order', /if\(kamOn\(\)&&!_kamCFC\)\{ _kamCFC=1; try\{ return clientsForChannel\(ch\)\.filter\(function\(x\)\{ return x&&kamOwns\(x\.id,null,null,ch\); \}\);/.test(html));
 ok('the KAM field on New order holds only his own name', /\(kamOn\(\)\?\[kamName\(\)\]:/.test(html));
 ok('submitPO refuses a client that is not his', /if\(kamOn\(\)&&!kamOwns\(entryClient,null,null,entryChannel\)\)\{ toast\('You can enter a PO only for your own clients\./.test(grab('submitPO')));
-{ const r = grab('cmpRaise'); ok('a KAM may raise, never send, and only for his own client', /if\(!cmpBoss\(\)&&!kamOn\(\)\)/.test(r) && /if\(!cmpBoss\(\)\)\{ send=false; if\(!kamOwns\(f\.customer\)\)/.test(r)); }
+{ const r = grab('cmpRaise'); ok('a KAM may raise, never send, and only for his own client', /if\(!cmpBoss\(\)&&!kamOn\(\)\)/.test(r) && /if\(!cmpBoss\(\)\)\{ send=false; var _vg=.{0,200}?kamOfOrder\(o\).{0,20}?\[0\]; if\(_vg\?!kamOwnsOrder\(_vg\):!kamOwns\(f\.customer\)\)\{/.test(r)); }   /* 0101e: a VGreen PO by the KAM written on it */
 ok('the Complaints page opens for a KAM with a Raise tab and no Send to', /if\(!cmpWatcher\(\)&&!kamOn\(\)\)/.test(grab('screenComplaints')) && /if\(boss\|\|kamOn\(\)\) tabs\.push\(\['raise'/.test(grab('screenComplaints')) && /if\(T&&!kamOn\(\)\)/.test(grab('cmpRaiseHTML')));
 ok('Sales & Budget for a KAM is his own table', /if\(kamOn\(\)&&!\(typeof mayMoney==='function'&&!mayMoney\(\)\)\)\{ \$\('view'\)\.innerHTML=kamSalesHtml\(\); return; \}/.test(grab('screenBudget')));
 ok('sign-in: first-seen kept, then read-and-sign, else the welcome page, else the change notes', /render\(\); try\{ personFirst\(\); \}catch\(e\)\{\} if\(rsPending\(\)\) openReadSign\(\); else if\(kamWelcomeDue\(\)\)\{ closeReadSign\(\); openKamWelcome\(\); \} else \{ closeReadSign\(\); checkWhatsNew\(\); \}/.test(html));

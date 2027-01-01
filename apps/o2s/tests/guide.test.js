@@ -232,4 +232,5 @@ ok('The rules: a complaint check, a fault found always wins (31o, W11)', /<h3>Ch
 ok('The rules: a DC fix keeps the typed quantity (0101b, W5)', /<h3>Fixing a delivered DC<\/h3><p>[\s\S]{0,700}<b>Type the quantity as it is<\/b>: O2S keeps up to 2 decimals/.test(html));
 ok('The rules: What to make counts both bases, each order its share (0101c, W8)', /<b>What to make<\/b> counts both bases too: each order shows its share/.test(html));
 ok('The rules: the customer is picked on Correct the PO; an added truck has Correct (0101d, W9)', /the customer is <b>picked<\/b> from the list New order uses/.test(html) && /A truck added afterwards \(Add missing shipment\) shows <b>Correct<\/b> on Shipments/.test(html));
+ok('The rules: VGreen orders follow their KAM; a sample brand stays with its client (0101e, W10)', /A <b>VGreen<\/b> order follows the <b>KAM written on it<\/b>/.test(html) && /brand is <b>offered only for that client<\/b>/.test(html));
 process.exitCode = report('The Guide keeps up (24z)') ? 1 : 0;

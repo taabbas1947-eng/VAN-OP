@@ -25753,6 +25753,22 @@
      "p": "Pending List W9, Option 2 of 2. Correct the PO (the order sheet's button and the Correct a record page) offers the customers of the order's channel; a name already on the order that is not in the list stays, marked. A truck with no truck id, added by Add missing shipment, shows Correct on Shipments in place of Edit, which refused to save it. Correct amends date, address, vehicle, carrier, bilty or SO #, or reverses the truck (COO, Plant Manager, Supply Chain); the dispatch date cannot pass the delivered date. An added truck that is invoiced or named in a complaint is not reversed; the delivered date is not editable (reverse and add again). The page's Channel box includes Farmer. Left as it is: Correct the PO stays open on delivered and closed orders; with corrections off, the line's Fix sheet keeps working (Tahir, 3 Nov 2026)."
     }
    ]
+  },
+  {
+   "id": "D-534",
+   "title": "A VGreen order follows the KAM written on it; a white-label brand is sampled only to its client (2027-01-01e)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn kamOwnsOrder, smpFor",
+    "tests/kamsmp0101e.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W10, Option 2 of 2. A VGreen order's client is \"Vgreen\", which matches no customer record, so no KAM saw it; such an order now follows its KAM box. Other orders follow the customer's Assigned KAM as before. A KAM still cannot enter a VGreen order himself (unchanged). No KAM is filled in on a new VGreen order; Correct the PO has a KAM box for VGreen orders (COO, CFO). A KAM's target table shows VGreen sales only (1 shared target). A white-label client added later counts as white label. On a free sample a brand sold only under a white-label client is listed when that client is picked; a brand any other channel also sells stays for all; a new prospect sees no private brand. No BKK change: no customer name has 2 different KAMs (live, 1 Jan 2027)."
+    }
+   ]
   }
  ]
 }

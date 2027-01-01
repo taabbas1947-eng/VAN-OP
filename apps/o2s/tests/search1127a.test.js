@@ -10,7 +10,7 @@ const { ok, eq, report, grab, html } = H;
 const NAMES = ['cmdkN','cmdkPl','cmdkLate','cmdkUnit','cmdkSplit','cmdkLateDays','cmdkSum','cmdkOpenRows','cmdkDue','cmdkByDue','cmdkProdTxt','cmdkNums','cmdkList',
   'cmdkLineRows','cmdkRp','cmdkKamNote','cmdkProductFill','cmdkCustomerFill','cmdkPOFill','cmdkStatus','cmdkBatchFill','cmdkBrandBatchFill',
   'cmdkProducts','cmdkCustomers','cmdkItems','cmdkFit','cmdkInputChanged','cmdkRender','cmdkSeen','cmdkTap','cmdkGo',
-  'rbShipLeftOf','lineShortClosed','lineStage','qsEsc','kamRun','kamOn','kamName','kamKnown','kamCustOf','kamOwns'];
+  'rbShipLeftOf','lineShortClosed','lineStage','qsEsc','kamRun','kamOn','kamName','kamKnown','kamCustOf','kamOwns','kamOfOrder','kamOwnsOrder'];
 const box = (role, user) => {
   const c = { console, Math, String, Date, JSON, Object, Array, isNaN, parseFloat };
   vm.createContext(c);

@@ -694,7 +694,9 @@
     "fn smpFeedbackDue",
     "o2s.html changelog 2026-09-25o, 2026-09-25p",
     "OP-HANDOFF-O2S.md 25 Sep rulings (line 5688)",
-    "tests/samples.test.js"
+    "tests/samples.test.js",
+    "tests/kamsmp0101e.test.js",
+    "D-534"
    ],
    "blocks": [
     {
@@ -761,6 +763,9 @@
     },
     {
      "p": "After 30 days sent with no feedback, the asker gets Sample feedback (SMP_FEEDBACK_DAYS)."
+    },
+    {
+     "p": "The product list of a sample offers a white-label client's own brand only for that client (D-534)."
     }
    ]
   },
@@ -3670,7 +3675,9 @@
     "fn kamOwns",
     "fn kamRun",
     "fn kamSalesRows",
-    "D-360"
+    "D-360",
+    "tests/kamsmp0101e.test.js",
+    "D-534"
    ],
    "blocks": [
     {
@@ -3722,6 +3729,9 @@
        ]
       ]
      }
+    },
+    {
+     "p": "A VGreen order follows the KAM written on it (D-534)."
     }
    ]
   },

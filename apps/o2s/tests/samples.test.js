@@ -1,7 +1,7 @@
 /* 25o — free samples (FOC), their own path. Run: node samples.test.js */
 const H = require('./harness.js'); const vm = require('vm'); const { ok, eq, report, grab, html } = H;
 /* 2026-11-27h: every sample now has a type; these forms are commercial (kind: 'comm'), the path this test pins. */
-const FN = ['smpStatusTxt','smpLabUnit','smpLineTxt','smpQtyTxt','smpLabMayGrant','smpLabMaySend','smpLabSend','smpList','smpById','smpKg','smpNextNo','smpStamp','smpMine','smpOwner','smpSince','smpFeedbackDue','smpLog','smpUnit','smpProducts','smpPeople','smpJobs','smpSubmit','smpDecide','smpIssue','smpCheck','smpDispatch','smpArrived','smpFeedback','smpCancel','smpCoaOf','nextGatePassNo','smpMaxNos','acStageOf','smpSentDate','smpReviewLapsed','smpReview','smpRelease','smpExpOf','smpLotsFor'];
+const FN = ['smpOwnBrands','smpFor','smpStatusTxt','smpLabUnit','smpLineTxt','smpQtyTxt','smpLabMayGrant','smpLabMaySend','smpLabSend','smpList','smpById','smpKg','smpNextNo','smpStamp','smpMine','smpOwner','smpSince','smpFeedbackDue','smpLog','smpUnit','smpProducts','smpPeople','smpJobs','smpSubmit','smpDecide','smpIssue','smpCheck','smpDispatch','smpArrived','smpFeedback','smpCancel','smpCoaOf','nextGatePassNo','smpMaxNos','acStageOf','smpSentDate','smpReviewLapsed','smpReview','smpRelease','smpExpOf','smpLotsFor'];
 function mk(role, user) {
   const b = { console, toasts: [], state: { role, currentUser: { name: user, username: user }, samples: [], shipments: [{ gatePass: 'GP-0007' }], orders: [{ po: 'P', lines: [{ id: 'L', ordered: 10 }] }], actionLog: [],
       packingLog: [{ id: 'K1', brand: 'Max Potash', kg: 500, baseBatchId: 'B1', brandBatchNo: 'MP-11', mfgDate: '2026-08-01', expDate: '2028-08-01', po: 'P' }],

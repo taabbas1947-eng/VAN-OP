@@ -141,7 +141,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Access and KAM (2 Nov):**
 
-- [ ] **W10.** VGreen POs belong to no KAM; 2 KAMs named BKK both see BKK complaints; white-label names in the FOC product list; some sign-offs have a single signer.
+- [x] **W10a.** A VGreen order follows the KAM written on it; a white-label brand is sampled only to its client (1 Jan 2027, build 2027-01-01e).
+- [x] **W10b.** Looked at and left: no customer name has 2 different KAMs (live), and 1 signer per role is staffing.
 
 **Trucks, QA and complaints (Oct):**
 

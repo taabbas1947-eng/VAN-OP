@@ -10566,3 +10566,7 @@ D-533. Correct the PO (order sheet button and Correct a record page) offers the 
 ## 1 Jan 2027: build 2027-01-01d pushed and checked live
 
 Read only: 2027-01-01d served and running. Every order's channel stays picked on the page (0 not covered); 1 dealer order has a name not in the list. Next: W10. Seen on live: 12 VGreen orders (11 Tahir Abbas, 1 Muhammad Mamoon by the order's KAM box) are owned by no KAM; no customer name has 2 different KAMs today (the BKK point has no effect now); 49 of 78 products in the FOC sample list are 7 white-label clients' brand names.
+
+## 1 Jan 2027: build 2027-01-01e, VGreen orders reach their KAM; sample brands stay with their client (W10, Option 2)
+
+D-534. A VGreen order follows its KAM box (lists, price, cases, complaint call rows). Free sample list: a white-label brand only for its client, including clients added later. Also: no KAM filled in on a new VGreen order; Correct the PO has a KAM box for VGreen; a KAM's target table shows VGreen sales only. Review: 3 must-fix and 1 should-fix, fixed. Test kamsmp0101e (16). Suite 268 files, 24265 passed, 3 old date failures. Screens walked on made-up actions over the 22 Dec snapshot, not live. Open: the only KAM login seen on live is named "KAM" (asked Tahir); a KAM still cannot enter a VGreen order (unchanged); renaming a white-label client leaves its products under the old name (older). Module O2S only. Committed, not pushed.

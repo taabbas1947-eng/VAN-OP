@@ -134,8 +134,8 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Corrections (3 Nov):**
 
-- [x] **W9a.** Correct the PO picks the customer from the list; a truck added afterwards has Correct (fix or reverse) on Shipments (1 Jan 2027, build 2027-01-01d).
-- [x] **W9.** Looked at and left as it is: Correct the PO stays open on delivered and closed orders; with corrections off the line's Fix sheet keeps working (ruling of 3 Nov).
+- [x] **W9c.** Correct the PO picks the customer from the list; a truck added afterwards has Correct (fix or reverse) on Shipments (1 Jan 2027, build 2027-01-01d).
+- [x] **W9d.** Looked at and left as it is: Correct the PO stays open on delivered and closed orders; with corrections off the line's Fix sheet keeps working (ruling of 3 Nov).
 - [x] **W9a. Price per pack.** A line priced after entry showed 0 a pack on the PO Confirmation and the Orders report; both now show it (31 Dec 2026, build 2026-12-31l). A correction already recalculated it.
 - [x] **W9b. Printed PO total.** The PO Confirmation now adds up its own lines (31 Dec 2026, build 2026-12-31m). The saved total is not changed. "Maxim Old POs" prints far more than before: it counts its closed-short lines.
 

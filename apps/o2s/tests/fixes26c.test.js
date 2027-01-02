@@ -110,25 +110,31 @@ function rwWorld(role, answer) {
     state: { role, currentUser: { name: role + ' user', username: 'u' }, audit: [], batches: [{ id: 'B1', batchNo: 'AP26012', base: 'V-Ammonium Phosphate', lots: [lot] }] },
     coaForm: { bid: 'B1', lid: 'L1' }, hardRole: r => r.indexOf(role) > -1, may: c => role === 'Production Manager' && c === 'production.enter',
     denyRight: (c, w) => 'denied: ' + w, coaItemOf: () => 'V-Ammonium Phosphate', _pe: v => String(v), fmt: n => String(n),
-    save() {}, render() {}, closeModal() {}, coaFSClose() {}, logAction(m) { b.logged.push(m); } };
-  b.prompt = () => b.answers.shift();
+    save() {}, render() {}, closeModal() { b.askForm = null; }, askForm: null, coaFSClose() {}, logAction(m) { b.logged.push(m); } };
+  b.prompt = () => { throw new Error('no browser box'); };
   b.toast = m => b.toasts.push(String(m));
   b.$ = () => ({ set innerHTML(v) { b.html = v; }, classList: { add() {} } });
   vm.createContext(b);
-  vm.runInContext([grab('localDateOf'), grab('coaCtx'), grab('qcAudit2'), grab('coaRework'), grab('reworkOpen'), grab('openReworkLot'), grab('reworkDone')].join('\n'), b);
+  vm.runInContext([grab('localDateOf'), grab('coaCtx'), grab('qcAudit2'), grab('coaRework'), grab('reworkOpen'), grab('openReworkLot'), grab('reworkDone'), grab('askOpen'), grab('askGone'), grab('askBad'), grab('askSave'), grab('askLotSub'), grab('askFailed'), grab('askView'), grab('askRender')].join('\n'), b);
+  b.answer = t => { b.askForm.note = t; b.askSave(); };
   return b;
 }
-{ const w = rwWorld('Plant Manager', ''); w.coaRework();
-  ok('rework needs a reason', !!w.state.batches[0].lots[0].coa && /why it goes to rework/.test(w.toasts[0])); }
-{ const w = rwWorld('Plant Manager', 'P2O5 below spec, re-blend with fresh MAP'); w.coaRework(); const l = w.state.batches[0].lots[0];
+{ const w = rwWorld('Plant Manager'); w.coaRework();
+  ok('the sheet names the lot and asks why', /Send lot AP26012-L1 to rework/.test(w.html) && /Lab remarks: P2O5 low/.test(w.html));
+  w.answer('bad'); ok('rework needs a reason', !!w.state.batches[0].lots[0].coa && /why it goes to rework/.test(w.html));
+  ok('...and the typed words stay', w.askForm.note === 'bad' && />bad<\/textarea>/.test(w.html));
+  w.answer('P2O5 below spec'); ok('...then it goes', w.state.batches[0].lots[0].coa === null && w.askForm === null); }
+{ const w = rwWorld('Plant Manager'); w.coaRework(); w.state.batches[0].lots[0].coa.status = 'analysed'; w.answer('P2O5 below spec');
+  ok('changed while the sheet was open: nothing saved', w.state.batches[0].lots[0].coa.status === 'analysed' && /has changed since you opened it/.test(w.toasts[0])); }
+{ const w = rwWorld('Plant Manager'); w.coaRework(); w.answer('P2O5 below spec, re-blend with fresh MAP'); const l = w.state.batches[0].lots[0];
   ok('the failed report is kept in the lot history with the reason', l.coa === null && l.coaHistory.length === 1 && l.coaHistory[0].remarks === 'P2O5 low' && l.coaHistory[0].reworkWhy === 'P2O5 below spec, re-blend with fresh MAP');
   ok('the rework count lives on the lot, not on the wiped report', l.reworks === 1 && l.rework.n === 1);
   ok('the rework is open until Production says it is done', w.reworkOpen(l));
   ok('...and it is logged and audited with the reason', w.logged.some(m => /sent to rework after UNFIT \(#1\) — P2O5 below spec/.test(m)) && w.state.audit[0].val === 'P2O5 below spec, re-blend with fresh MAP');
   w.state.role = 'Production Manager'; w.state.currentUser = { name: 'Production Manager user' }; w.may = c => c === 'production.enter';
   w.openReworkLot('B1', 'L1'); ok('Production sees the reason and the lab remarks', /re-blend with fresh MAP/.test(w.html) && /P2O5 low/.test(w.html) && /Rework done/.test(w.html));
-  w.answers = ['']; w.reworkDone('B1', 'L1'); ok('Rework done needs a note', w.reworkOpen(l));
-  w.answers = ['Re-blended 1,010 Kg with fresh MAP']; w.reworkDone('B1', 'L1');
+  w.answer(''); ok('Rework done needs a note', w.reworkOpen(l));
+  w.answer('Re-blended 1,010 Kg with fresh MAP');
   ok('...with a note it goes back to the lab', !w.reworkOpen(l) && l.rework.doneNote === 'Re-blended 1,010 Kg with fresh MAP' && l.rework.doneBy === 'Production Manager user'); }
 { const ai = grab('actionItems');
   ok('Today: a lot in rework goes to Production and not to the lab until done', /if\(!u\.coa && u\.rework && !u\.rework\.doneAt\)\{ items\.push\(\{role:'Production'[\s\S]{0,300}label:'Rework lot'\}\); return; \}/.test(ai));

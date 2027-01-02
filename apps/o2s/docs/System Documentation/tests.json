@@ -44,7 +44,7 @@
        ],
        [
         "All files",
-        "273",
+        "274",
         ""
        ]
       ]
@@ -1455,6 +1455,12 @@
         "bags0101j.test.js",
         "Bags of different sizes are not added; oldest packed counts bags on a truck that has not left.",
         "D-539",
+        "11 passed, 0 failed (1 Jan 2027)"
+       ],
+       [
+        "asksheet0101k.test.js",
+        "The 4 browser boxes are replaced by a sheet that names the lot and keeps typed words.",
+        "D-540",
         "11 passed, 0 failed (1 Jan 2027)"
        ],
        [

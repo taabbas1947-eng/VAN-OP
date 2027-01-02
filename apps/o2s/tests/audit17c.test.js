@@ -148,7 +148,7 @@ function unfitWorld(role) { const s = make('AQCM'); const b = world(s); s.provRe
 }
 { const { s, b, r3 } = unfitWorld('Plant Manager'); s.openProvUnfit('B1', 'L1');
   s.provForm.why.R3 = 'Low HA but usable for this client'; s.provRunDecide('R3', 'keep'); ok('7o keep: no hold', r3.provDecision.kind === 'keep' && !r3.qaHold);
-  s.promptAns = 'Rework the bulk, HA low'; vm.runInContext('coaForm={bid:"B1",lid:"L1"}', s); s.coaRework();
+  vm.runInContext('var askForm=null; coaForm={bid:"B1",lid:"L1"}', s); s.coaRework('Rework the bulk, HA low');
   ok('7p rework of the lot: bulk only, provisional ended', b.lots[0].prov.ended && b.lots[0].prov.unfit.decided === 'rework' && b.lots[0].coa === null && !s.lotProvActive(b.lots[0]));
   ok('7q the truck still to decide', s.provJobs().some(x => x.label === 'Provisional lot UNFIT' && /1 truck shipped/.test(x.what)));
 }

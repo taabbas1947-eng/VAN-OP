@@ -10621,3 +10621,7 @@ D-539. Custom report, Summarize: Bags left is added only for 1 pack size; 2 size
 ## 1 Jan 2027: 2027-01-01j checked live (read only)
 
 Live serves 2027-01-01j. In a Warehouse preview: Custom report summary of 31 clients shows "mixed" on 7, and the line above totals only Left to ship; Oldest packed stock 49 days since 13 Nov. No truck is waiting to leave on live, so the truck part is not visible yet.
+
+## 2 Jan 2027: build 2027-01-01k, QA hold, failed lot and rework ask on a sheet (W14a, Option 1)
+
+D-540. The 4 browser boxes (lift a QA hold, correct a failed lot, send to rework, rework done) are now an O2S sheet naming the lot and why; a short answer keeps the words; Save re-runs the checks and saves nothing if the lot changed. Review: no record saved wrongly; fixed No Result listed as Not fit, and the QA Inspector's note. Left: a role that may not mark a rework done is told only at Save; "Reject to the analyst" and "Accept as deviation" still use the browser box. Test asksheet0101k (11). Screens walked on the 22 Dec copy with a made-up hold and unfit lot. Module O2S only. Not pushed.

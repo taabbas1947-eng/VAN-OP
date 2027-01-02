@@ -25849,6 +25849,22 @@
      "p": "Pending List W13b, Option 1 of 2. In a summary, Bags left is added only when every open line in the group has the same pack size and unit; 2 sizes show mixed, a line with no pack size leaves it blank. Lines with nothing left do not count. The Morning view Warehouse page takes the oldest packed date from runs with bags still at VAN, including bags on a truck that has not left (read from the truck's own list of runs)."
     }
    ]
+  },
+  {
+   "id": "D-540",
+   "title": "QA hold, failed lot and rework are asked on an O2S sheet (2027-01-01k)",
+   "owner": "Tahir, 1 Jan 2027",
+   "rules": [],
+   "status": "confirmed",
+   "src": [
+    "fn askOpen, askSave, clearQaHold, lotQACorrect, coaRework, reworkDone",
+    "tests/asksheet0101k.test.js"
+   ],
+   "blocks": [
+    {
+     "p": "Pending List W14, Option 1 of 2. The 4 steps asked in the browser's small box; they now open a sheet that names the PO, product, batch or lot and why. A short answer is refused on the sheet and the words stay. Who may do each step and what counts as an answer are unchanged. Save runs the step's checks again; if the lot changed while the sheet was open, nothing is saved."
+    }
+   ]
   }
  ]
 }

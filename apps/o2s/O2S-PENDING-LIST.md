@@ -162,6 +162,7 @@ Found in reviews and left as they are. Each needs a small fix or your ruling; no
 
 **Older (Sep):**
 
+- [x] **W14a.** Lift a QA hold, correct a failed lot, send to rework and rework done ask on an O2S sheet, not in a browser box (2 Jan 2027, build 2027-01-01k).
 - [ ] **W14.** Delivery has no refused, short or damaged outcome; DC and gate pass numbers are not given by the server; the COO can run a whole truck alone; rework, hold and correct use browser boxes and the COA deviation note can be empty; old screens not in the new look (Customers, Lists, Correct a record, Reconcile, Production frame, pop-ups); the bench sheet on a phone; the late reason not on the order journey. Checked 31 Dec 2026: delivery outcome and the empty deviation note are done. The rest stands.
 
 ## 7. Tests and records
